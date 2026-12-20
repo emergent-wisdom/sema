@@ -6,6 +6,10 @@ failure mode. Its `_meta.source` records the upstream repository, commit,
 `SKILL.md` path and checksum. Installing the library adds the descriptions
 to Sema. It does not install or run the upstream skills.
 
+Sema's own workflow descriptions and checks in this edition are available
+under [MIT](../../LICENSE). Keep the source links with the cards.
+The linked instructions, tools and assets retain their upstream terms.
+
 ## Browse in Rust
 
 The [Agent Skills companion](../../docs/manuals/agent-skills.md) includes one

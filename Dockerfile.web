@@ -38,7 +38,8 @@ RUN apt-get update \
 # requires `.claude-plugin/` and `skills/` to exist at build time, so
 # they must be copied before `pip install` even though they aren't
 # imported at runtime.
-COPY pyproject.toml README.md LICENSE LICENSE-CONTENT ./
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY verification/rattle/coverage.jsonl ./verification/rattle/coverage.jsonl
 COPY src/ ./src/
 COPY data/ ./data/
 COPY docs/ ./docs/

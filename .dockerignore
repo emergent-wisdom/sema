@@ -3,6 +3,7 @@
 # build avoided copying.
 
 .git
+.local-work
 .github
 .venv
 __pycache__

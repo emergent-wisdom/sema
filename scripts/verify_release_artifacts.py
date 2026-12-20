@@ -33,7 +33,7 @@ FORCE_INCLUDE = {
     "docs/specification/canonicalization-v2-test-vectors.json": "sema/specification/canonicalization-v2-test-vectors.json",
     "docs/specification/canonicalization-v3-test-vectors.json": "sema/specification/canonicalization-v3-test-vectors.json",
 }
-LICENSES = ("LICENSE", "LICENSE-CONTENT", "THIRD_PARTY_NOTICES.md")
+LICENSES = ("LICENSE", "THIRD_PARTY_NOTICES.md")
 SDIST_ONLY = (
     ".gitignore",
     "README.md",
@@ -225,6 +225,11 @@ def verify(root: Path, dist: Path) -> None:
     require(
         metadata["Name"] == "semahash" and metadata["Version"] == version[1],
         "Incorrect release metadata",
+    )
+    require(
+        metadata.get_all("License-Expression") == ["MIT"]
+        and sorted(metadata.get_all("License-File", [])) == sorted(LICENSES),
+        "Expected MIT and the approved license files",
     )
     check_viewer(wheel, STATIC.removeprefix("src/"))
     check_viewer(sdist, STATIC)

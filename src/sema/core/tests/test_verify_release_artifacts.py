@@ -35,8 +35,7 @@ def release(tmp_path, monkeypatch, verifier):
         ".gitignore": b"build/\ndist/\n",
         "pyproject.toml": b'[project]\nname = "semahash"\nversion = "1.2.3"\n',
         "README.md": b"Public readme",
-        "LICENSE": b"Code license",
-        "LICENSE-CONTENT": b"Content license",
+        "LICENSE": b"MIT License",
         "THIRD_PARTY_NOTICES.md": b"Notices",
         "scripts/test_hash_verification.py": b"# hash verification",
         "src/sema/__init__.py": b'__version__ = "1.2.3"',
@@ -91,9 +90,12 @@ def release(tmp_path, monkeypatch, verifier):
         wheel["sema/server/static/" + name] = content
         sdist["src/sema/server/static/" + name] = content
     info = "semahash-1.2.3.dist-info/"
-    for name in ("LICENSE", "LICENSE-CONTENT", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         wheel[info + "licenses/" + name] = sources[name]
-    metadata = b"Metadata-Version: 2.4\nName: semahash\nVersion: 1.2.3\n"
+    metadata = (
+        b"Metadata-Version: 2.4\nName: semahash\nVersion: 1.2.3\n"
+        b"License-Expression: MIT\nLicense-File: LICENSE\nLicense-File: THIRD_PARTY_NOTICES.md\n"
+    )
     wheel.update(
         {
             info + "METADATA": metadata,
@@ -112,6 +114,18 @@ def release(tmp_path, monkeypatch, verifier):
 def test_complete_matching_release_passes(verifier, release):
     root, dist, _, _ = release
     verifier.verify(root, dist)
+
+
+@pytest.mark.parametrize(
+    "old", [b"License-Expression: MIT", b"License-File: THIRD_PARTY_NOTICES.md"]
+)
+def test_missing_license_metadata_fails_even_when_archives_agree(verifier, release, old):
+    root, dist, wheel, sdist = release
+    metadata = sdist["PKG-INFO"].replace(old + b"\n", b"")
+    sdist["PKG-INFO"] = wheel["semahash-1.2.3.dist-info/METADATA"] = metadata
+    write_archives(dist, wheel, sdist)
+    with pytest.raises(ValueError, match="Expected MIT"):
+        verifier.verify(root, dist)
 
 
 @pytest.mark.parametrize("target,prefix", [("wheel", "sema/"), ("sdist", "")])

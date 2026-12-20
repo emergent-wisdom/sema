@@ -3,7 +3,7 @@ name = "sema-native"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
-license = "MIT AND CC-BY-4.0"
+license = "MIT"
 description = "Native Sema agent runtime and offline Bootstrap demo"
 publish = false
 

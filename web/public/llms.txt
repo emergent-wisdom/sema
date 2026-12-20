@@ -79,5 +79,5 @@ All endpoints are GET, JSON, CORS-open. No auth required for reads.
 - PyPI: https://pypi.org/project/semahash/
 - Changelog: https://github.com/emergent-wisdom/sema/blob/main/CHANGELOG.md
 - Authors: Henrik Westerberg (emergent-wisdom)
-- License: code MIT, content (patterns + docs) CC-BY-4.0
+- License: MIT for Sema's code, language, Bootstrap vocabulary and documentation.
 - Companion site: https://emergentwisdom.org

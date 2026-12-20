@@ -36,6 +36,11 @@ separately in the same batch. Reviews leave card IDs and rule digests intact.
 
 ### Changed
 
+The [MIT License](LICENSE) now covers Sema's language, Bootstrap library,
+code, Rattle rules and first-party documentation. Bootstrap releases
+include the MIT license alongside the archive. Earlier releases retain
+their terms. See [earlier contributions](CONTRIBUTING.md#earlier-contributions).
+
 The additional definitions change the Bootstrap roots. A peer with 642
 cards can still verify a context that uses the previous 620 definitions
 and rules. A strict comparison of the entire catalogs halts on the mismatch.

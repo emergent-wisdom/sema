@@ -13,8 +13,7 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-blue)](https://registry.modelcontextprotocol.io/servers/io.github.emergent-wisdom/semahash)
 [![Paper](https://img.shields.io/badge/Paper-PDF-red)](https://github.com/emergent-wisdom/sema/blob/main/paper/sema.pdf)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19462702.svg)](https://doi.org/10.5281/zenodo.19462702)
-[![Code: MIT](https://img.shields.io/badge/Code-MIT-green)](https://github.com/emergent-wisdom/sema/blob/main/LICENSE)
-[![Content: CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-lightgrey)](https://github.com/emergent-wisdom/sema/blob/main/LICENSE-CONTENT)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 Sema is a content-addressed reference system for reasoning and communication. Participants encode and hash information under an agreed representation, then reuse the content address as a verifiable reference, optionally paired with a human-readable handle. Matching full references establishes identity of the resolved hashed content; semantic equivalence, correctness, and enforcement remain separate questions.
 
@@ -478,19 +477,16 @@ The long-term goal is cryptographically enforced safety constraints on agent-to-
 
 ## License
 
-Sema is dual-licensed:
+**Sema and the full Bootstrap library are [MIT licensed](LICENSE).**
+You can embed, modify and distribute them, including in commercial products.
+Keep the copyright and permission notice with copies or substantial portions.
 
-- **Code** (everything in `src/`, `web/`, `experiments/`, `scripts/`, and the
-  package config) — [MIT](LICENSE). Self-host it, fork it, build commercial
-  products on top of it.
-- **Content** (the pattern vocabulary in `data/`, the documentation in `docs/`,
-  the academic paper in `paper/`, and the prose displayed on
-  [semahash.org](https://semahash.org)) —
-  [CC BY 4.0](LICENSE-CONTENT). Reuse the patterns and prose anywhere, for any
-  purpose including commercial. Suggested attribution when sharing the
-  vocabulary:
-
-  > Vocabulary from [Sema](https://github.com/emergent-wisdom/sema), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The MIT grant covers Sema’s language, runtimes, vocabulary and exports,
+Rattle rules, verification data, examples and Sema-authored documentation
+in this edition. It also covers Sema’s own descriptions in the optional
+Agent Skills library. Upstream projects retain their own licenses.
+See [third-party notices](THIRD_PARTY_NOTICES.md) and
+[earlier contributions](CONTRIBUTING.md#earlier-contributions).
 
 For academic citation, see [`CITATION.cff`](CITATION.cff). GitHub renders this
 as a "Cite this repository" button on the project page that generates APA and

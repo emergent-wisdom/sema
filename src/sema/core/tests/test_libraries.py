@@ -301,6 +301,8 @@ def test_bootstrap_release_is_deterministic_root_equivalent_and_installable(
     manifest = json.loads(first_manifest.read_text())
     bundled = vocabulary_info(str(repository / "data" / "taxonomy.db"))
     assert first_archive.read_bytes() == second_archive.read_bytes()
+    assert (first_dir / "LICENSE").read_bytes() == (repository / "LICENSE").read_bytes()
+    assert (second_dir / "LICENSE").read_bytes() == (repository / "LICENSE").read_bytes()
     assert first_manifest.read_bytes() == second_manifest.read_bytes()
     assert manifest["pattern_count"] == bundled["pattern_count"]
     assert manifest["roots"]["semantic"]["sha256"] == bundled["semantic_root"]
