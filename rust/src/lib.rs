@@ -7,6 +7,7 @@ mod browse;
 mod catalog;
 mod context;
 mod coordination;
+mod coverage;
 mod identity;
 mod json;
 mod mcp;
@@ -64,7 +65,7 @@ fn canonical(handle: &str, records: &[Value]) -> Option<String> {
     Some(field(boot(&records[i]), "sema_id").to_string())
 }
 
-fn evaluate(state: &session::Session, id: usize, args: &Value) -> Answer {
+fn evaluate(state: &session::Session, id: usize, args: &Value, batch: &[usize]) -> Answer {
     let rec = &state.rows[id];
     let variant = rec
         .get("variant")
@@ -102,6 +103,9 @@ fn evaluate(state: &session::Session, id: usize, args: &Value) -> Answer {
         "predicate_result":outcome,
         "kind":field(variant,"kind"),
         "scope":field(variant,"scope"),
+        "result_scope":"predicate_only",
+        "coverage":state.reviews.get(id).map(|review| &review.summary),
+        "direct_dependencies":coverage::direct(id, batch, &state.rows)?,
         "variant_sha256":field(rec,"variant_sha256")
     })
     .to_string())
@@ -113,21 +117,8 @@ fn tree(start: usize, rows: &[Value]) -> Answer {
     let mut i = 0;
     while i < todo.len() {
         let card = boot(&rows[todo[i]]);
-        let mut edges = Vec::new();
-        if let Some(Value::Obj(kinds)) = card.get("dependencies") {
-            for (_, group) in kinds {
-                if let Value::Obj(refs) = group {
-                    for (_, v) in refs {
-                        edges.push(v.text().unwrap_or(""));
-                    }
-                }
-            }
-        }
-        if let Some(parent) = card.get("extends") {
-            edges.push(parent.text().unwrap_or(""));
-        }
         let mut labels = Vec::new();
-        for edge in edges {
+        for (_, _, edge) in coverage::links(card) {
             let next = protocol::resolve(edge, rows)?;
             if !todo.contains(&next) {
                 todo.push(next);
@@ -217,7 +208,8 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
             schema::payload(boot(rec), args.get("value").ok_or("Expected a JSON value")?)
         }
         "sema_lookup" => Ok(boot(rec).encode()),
-        "sema_resolve" => Ok(rec.encode()),
+        "sema_resolve" => coverage::resolve(id, state),
+        "sema_coverage" => coverage::report(id, args, state),
         "sema_variant" => Ok(format!(
             "{{\"variant\":{},\"variant_sha256\":{}}}",
             rec.get("variant")
@@ -226,7 +218,7 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
             quote(field(rec, "variant_sha256"))
         )),
         "sema_tree" => tree(id, rows),
-        "sema_check" => evaluate(state, id, args),
+        "sema_check" => evaluate(state, id, args, &[]),
         _ => Err("Unknown Sema tool".to_string()),
     }
 }

@@ -1,0 +1,132 @@
+"""Clause reviews must never follow an edited card by handle alone."""
+
+import json
+import sys
+
+import pytest
+
+from sema.cli import main as cli
+from sema.core import coverage
+from sema.core.hashing import generate_sema_hash
+from sema.core.registry import RegistryManager, get_bundled_db_path
+
+
+@pytest.fixture(scope="module")
+def bootstrap():
+    path = get_bundled_db_path()
+    assert path
+    return RegistryManager(db_path=path)
+
+
+def test_bundled_reviews_match_the_full_bootstrap(bootstrap):
+    cards = bootstrap.registry
+    assert cards.keys() == coverage._reviews().keys()
+    for handle, card in cards.items():
+        report = coverage.coverage_report(cards, card["sema_id"])
+        assert report["root"] == handle
+        assert report["count"] == 1
+        row = report["records"][handle]
+        assert row["ref"] == card["sema_id"]
+        assert row["schema"] == "sema-coverage-v1"
+
+
+def test_depth_and_distinct_targets(bootstrap):
+    cards = bootstrap.registry
+    report = coverage.coverage_report(cards, cards["Think"]["sema_ref"], 2)
+    assert report["depth"] == 2
+    assert report["count"] == 5
+    assert set(report["records"]) == {"Think", "Context", "Datum", "Identity", "Constraint"}
+    report = coverage.coverage_report(cards, "ExponentialBackoff", 1)
+    assert report["count"] == 2
+    assert "Backoff" in report["records"]
+    edges = report["records"]["ExponentialBackoff"]["dependencies"]
+    assert {edge["relation"] for edge in edges} == {"extends", "references"}
+
+
+def test_reports_do_not_share_mutable_reviews(bootstrap):
+    report = coverage.coverage_report(bootstrap.registry, "Think")
+    report["records"]["Think"]["dependencies"].clear()
+    assert coverage.coverage_report(bootstrap.registry, "Think", 1)["count"] == 3
+
+
+def test_active_handle_must_match_before_normalization(bootstrap):
+    cards = bootstrap.registry.copy()
+    cards["Think"] = dict(cards["Think"], handle="Think!")
+    with pytest.raises(ValueError, match="Think"):
+        coverage.coverage_report(cards, "Think")
+
+
+@pytest.mark.parametrize("ref", ["Unknown", "Think#", "Think#5", "Think#0000", "Think#" + "f" * 64])
+def test_rejects_bad_reference(bootstrap, ref):
+    with pytest.raises(ValueError):
+        coverage.coverage_report(bootstrap.registry, ref)
+
+
+@pytest.mark.parametrize("depth", [-1, True, 0.1])
+def test_rejects_invalid_depth(bootstrap, depth):
+    with pytest.raises(ValueError, match="nonnegative integer"):
+        coverage.coverage_report(bootstrap.registry, "Think", depth)
+
+
+@pytest.mark.parametrize("handle,depth", [("Think", 0), ("Context", 0), ("Constraint", 2)])
+@pytest.mark.parametrize("keep_stale_id", [False, True])
+def test_edited_definitions_cannot_borrow_a_review(bootstrap, handle, depth, keep_stale_id):
+    cards = bootstrap.registry.copy()
+    changed = cards[handle] = dict(cards[handle], mechanism="Local replacement")
+    if not keep_stale_id:
+        changed["sema_id"] = generate_sema_hash(changed)["full_id"]
+    with pytest.raises(ValueError, match=handle):
+        coverage.coverage_report(cards, "Think", depth)
+
+
+def test_missing_dependency_and_unreviewed_local_card(bootstrap):
+    cards = bootstrap.registry.copy()
+    del cards["Datum"]
+    with pytest.raises(ValueError, match="Datum"):
+        coverage.coverage_report(cards, "Think")
+    cards["Local"] = {"handle": "Local", "mechanism": "Local definition"}
+    with pytest.raises(ValueError, match="No clause review for Local"):
+        coverage.coverage_report(cards, "Local")
+
+
+def test_rejects_changed_review_file(bootstrap, monkeypatch):
+    coverage._reviews.cache_clear()
+    monkeypatch.setattr(coverage, "COVERAGE_SHA256", "0" * 64)
+    with pytest.raises(ValueError, match="digest mismatch"):
+        coverage.coverage_report(bootstrap.registry, "Think")
+
+
+def test_coverage_command(bootstrap, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "_registry_manager", bootstrap)
+    monkeypatch.setattr(sys, "argv", ["sema", "coverage", "Think", "--depth", "1"])
+    cli.main()
+    assert json.loads(capsys.readouterr().out) == coverage.coverage_report(
+        bootstrap.registry, "Think", 1
+    )
+    monkeypatch.setattr(sys, "argv", ["sema", "coverage", "Think#bad"])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code != 0
+    assert "Think" in capsys.readouterr().err
+
+
+def test_mcp_coverage_uses_active_store_and_sees_changes(bootstrap, monkeypatch, tmp_path):
+    pytest.importorskip("mcp")
+    import shutil
+    import sqlite3
+
+    from sema.mcp import server
+
+    db = tmp_path / "workspace.db"
+    shutil.copyfile(bootstrap.db_path, db)
+    monkeypatch.setattr(server, "REGISTRY_MGR", RegistryManager(db_path=str(db)))
+    assert json.loads(server.sema_coverage("Think")) == coverage.coverage_report(
+        bootstrap.registry, "Think"
+    )
+    con = sqlite3.connect(db)
+    try:
+        con.execute("DELETE FROM nodes WHERE node_type='PATTERN' AND text='Context'")
+        con.commit()
+    finally:
+        con.close()
+    assert "error" in json.loads(server.sema_coverage("Think"))

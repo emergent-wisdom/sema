@@ -23,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Check recorded Rattle inputs
         run: python3 -B verification/rattle/verify.py
+      - name: Check Bootstrap clause coverage and rejection of stale reviews
+        run: python3 -B -m unittest verification.rattle.test_clause_coverage
       - name: Rebuild the offline skills package
         run: python3 -B libraries/agent-skills/pack.py --output-dir "$RUNNER_TEMP/agent-skills"
       - name: Check native code

@@ -84,7 +84,7 @@ fn selected_libraries_have_independent_rules_and_contexts() {
     for available in ["sema_check", "sema_variant", "sema_coordinate"] {
         assert!(tools.contains(&available));
     }
-    for unavailable in ["sema_tally", "sema_mint"] {
+    for unavailable in ["sema_tally", "sema_mint", "sema_coverage"] {
         assert!(!tools.contains(&unavailable));
     }
     let base_root = call(&mut bootstrap, "sema_root", json!({}));
@@ -121,6 +121,86 @@ fn selected_libraries_have_independent_rules_and_contexts() {
             server,
             "sema_coordinate",
             json!({"context":context,"observations":{}}),
+        );
+    }
+}
+
+#[test]
+fn coverage_is_discoverable_and_rejects_bad_depths_and_stale_references() {
+    let mut s = Sema::open(None).unwrap();
+    let tools: Value = serde_json::from_str(
+        &s.rpc(r#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#)
+            .unwrap(),
+    )
+    .unwrap();
+    let schema = &tools["result"]["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["name"] == "sema_coverage")
+        .unwrap()["inputSchema"];
+    assert_eq!(schema["required"], json!(["ref"]));
+    assert_eq!(schema["properties"]["depth"]["minimum"], 0);
+    for depth in [json!(-1), json!(1.5), json!(true), json!("1"), Value::Null] {
+        rejects(
+            &mut s,
+            "sema_coverage",
+            json!({"ref":"Think","depth":depth}),
+        );
+    }
+    for reference in ["UnknownCoverageCard", "Think#", "Think#0000"] {
+        rejects(&mut s, "sema_coverage", json!({"ref":reference}));
+    }
+    let response = Command::new(env!("CARGO_BIN_EXE_sema"))
+        .args(["coverage", "Think"])
+        .output()
+        .unwrap();
+    assert!(response.status.success());
+    let cli: Value = serde_json::from_slice(&response.stdout).unwrap();
+    assert_eq!(cli, call(&mut s, "sema_coverage", json!({"ref":"Think"})));
+    assert_eq!(cli["count"], 1);
+    assert_eq!(
+        cli["records"]["Think"]["dependencies"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+}
+
+#[test]
+fn a_named_dependency_runs_its_own_check_and_the_others_stay_separate() {
+    let mut s = Sema::open(None).unwrap();
+    let context = call(
+        &mut s,
+        "sema_propose_context",
+        json!({"refs":["Vote","Quorum"]}),
+    );
+    assert!(context.get("coverage").is_none());
+    let mut annotated = context.clone();
+    annotated["coverage"] = json!({});
+    assert_eq!(
+        call(&mut s, "sema_verify_context", json!({"context":annotated}))["verdict"],
+        "HALT"
+    );
+    for (count, verdict) in [(3, "PASS"), (1, "FAIL")] {
+        let args = json!({"context":context,"observations":{
+            "Vote":{"n_members":3,"n_k":2,"n_ayes":2,"n_nays":1},
+            "Quorum":{"n_members":3,"n_initial_k":2,"n_current_k":2,"n_participants":count}
+        }});
+        let report = call(&mut s, "sema_coordinate", args);
+        assert_eq!(report["result"], verdict);
+        assert_eq!(report["result_scope"], "predicate_only");
+        let checks = &report["checks"];
+        assert_eq!(checks[0]["handle"], "Quorum");
+        assert_eq!(checks[0]["predicate_result"], count >= 2);
+        assert_eq!(checks[1]["handle"], "Vote");
+        assert_eq!(checks[1]["predicate_result"], true);
+        assert_eq!(
+            checks[1]["direct_dependencies"],
+            json!({
+                "included":["Quorum"],"separate":["Aggregate","Ballot","Break","Elect","System"]
+            })
         );
     }
 }

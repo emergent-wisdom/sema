@@ -1,4 +1,7 @@
-"""Reconstruct the recorded Rattle crates in memory. Optionally replay with Bazel."""
+"""Check Bootstrap clause coverage and reconstruct the recorded Rattle crates in memory.
+
+Optionally replay the compiler checks with Bazel.
+"""
 
 import argparse
 import hashlib
@@ -7,10 +10,18 @@ import platform
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
+if sys.version_info < (3, 10):  # noqa: UP036 - direct use bypasses the package's version check
+    raise SystemExit("Rattle verification requires Python 3.10 or later.")
+
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parents[1]))
+from verification.rattle.clause_coverage import read_cards, verify_coverage
+
+COVERAGE = ROOT / "coverage.jsonl"
 RECORD = json.loads((ROOT / "verified.json").read_bytes())
 WORKSPACE = {
     ".bazelversion": b"9.3.1\n",
@@ -112,9 +123,14 @@ def catalog(directory, size, ids):
 
 def assemble():
     repo = ROOT.parents[1]
-    exports = (repo / "data/vocabulary").glob("*.json")
-    ids = {p.stem: json.loads(p.read_bytes())["sema_id"] for p in exports}
-    bootstrap, cases, bootstrap_pins = catalog(ROOT, 642, ids)
+    try:
+        cards = read_cards(repo / "data/vocabulary")
+        ids = {name: card["sema_id"] for name, card in cards.items()}
+        bootstrap, cases, bootstrap_pins = catalog(ROOT, 642, ids)
+        clauses, edges = verify_coverage(COVERAGE.read_bytes(), cards, bootstrap)
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Invalid Bootstrap coverage: {error}") from error
+    print(f"Coverage index matched {len(cards)} cards, {clauses} clauses and {edges} direct edges.")
     skill_data = (repo / "libraries/agent-skills/cards.jsonl").read_bytes()
     ids = {c["handle"]: c["sema_id"] for c in map(json.loads, skill_data.splitlines())}
     skills, skill_cases, skill_pins = catalog(ROOT / "skills", 184, ids)

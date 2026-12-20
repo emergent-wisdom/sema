@@ -40,6 +40,22 @@ The compiled demo runs offline without Python, an API key or a Rattle installati
 `./sema` selects the local Rust launcher. The installed `sema` command and the
 Python installation instructions below still work independently.
 
+### What did the agents actually verify?
+
+Read [The fourth clamp](docs/guides/the-fourth-clamp.md), a short story
+about the missing confirmation in the demo. Then inspect the rule yourself.
+
+```sh
+./sema coverage EffectBarrier
+./sema coverage '{"ref":"Reason","depth":1}'
+```
+
+Each Bootstrap card has a [clause review](verification/rattle/README.md#clause-coverage).
+Agents can call `sema_coverage` over MCP to see which conditions a passing
+rule covers, what evidence is missing and which dependencies need their own
+checks. For example, the caller must establish which devices actually
+responded before supplying a count to `EffectBarrier`.
+
 ### Explore 184 optional Agent Skills
 
 How would you check whether a test really detects a missing feature?

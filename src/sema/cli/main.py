@@ -2508,6 +2508,14 @@ def main():
     )
     resolve.add_argument("handle")
 
+    coverage = subparsers.add_parser(
+        "coverage", help="Show what a Bootstrap rule checks and what needs review (JSON)"
+    )
+    coverage.add_argument("ref", help="Handle, Handle#stub, or full Sema ID")
+    coverage.add_argument(
+        "--depth", type=int, default=0, help="Dependency levels to include (default: 0)"
+    )
+
     # Show
     show = subparsers.add_parser(
         "show",
@@ -2770,6 +2778,16 @@ def main():
         )
     elif args.command == "resolve":
         resolve_graph(args.handle)
+    elif args.command == "coverage":
+        from ..core.coverage import coverage_report
+
+        try:
+            result = coverage_report(get_registry().registry, args.ref, args.depth)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            ok = False
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.command == "show":
         show_pattern(args.handle)
     elif args.command == "check":

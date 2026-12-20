@@ -45,6 +45,50 @@ Change `n_participants` from 3 to 2. A well-formed observation that falls
 short of quorum returns `predicate_result: false`. A missing field or wrong
 type produces an error. Read `scope` in the output before using the result.
 
+## See what the rule leaves open
+
+```sh
+./sema coverage Think
+./sema check '{"ref":"Think","inputs":{"n_context_items":3,"n_output_items":1,"n_external_writes":0}}'
+./sema coverage '{"ref":"Vote","depth":1}'
+```
+
+The Think check passes. The rule sees input and output counts and a count
+of external writes. It never sees the conclusion, so someone must still
+decide whether the conclusion follows from the context.
+
+Use `sema_coverage` over MCP with the same `ref` and optional nonnegative
+`depth`. The default depth of zero returns one record and its direct links.
+Depth one also includes a record for each direct dependency. Higher depths
+follow further links, including `extends`. Look up each handle in `records`.
+Several links can point to the same record.
+
+Each clause has its source path, value, relevant inputs and a review note.
+Read its status as a statement about what a **passing predicate on supplied
+observations** establishes.
+
+| Status | How to use it |
+| --- | --- |
+| `checked` | The predicate covers this clause under the stated assumptions. Verify the observations. |
+| `partial` | Inspect the note for the part that still needs evidence. |
+| `unchecked` | Evaluate this clause separately. The predicate gives no answer about it. |
+
+For a failure mode, `checked` means a pass rules out the named failure
+under those assumptions. An `unchecked` failure mode remains possible.
+
+`resolve` by reference includes the full review. Resolution by handle and
+`check` show counts and a pointer to `sema_coverage`. These counts describe
+the rule's reach and stay the same when a case fails. Agent Skills and
+local mints return `coverage: null` on resolution. Only Bootstrap has clause
+reviews. Agent Skills still have typed checks and scope notes.
+
+A batch `PASS` means every named predicate accepted its own observations.
+For each check, `direct_dependencies.included` names dependencies that also
+ran as separate checks in the batch. `direct_dependencies.separate` names
+the ones left out. Including Vote and Quorum runs both rules. It does
+not run Ballot or reconcile Vote's counts with Quorum's. The caller must
+connect the evidence across checks.
+
 ## Check the destination
 
 The request names item 42 in workspace 7. The active settings would route
@@ -172,6 +216,7 @@ or `Sema::rpc`.
 | Agree on one rule | Supply a full `ref` received from the peer, `mode: "strict"`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
 | Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
+| Inspect gaps | `coverage` maps Bootstrap clauses to the inputs that constrain them and lists dependency checks to consider. |
 | Count votes | `tally` replays an ordered binary poll against an agreed Ballot, Quorum and Vote context. The caller supplies the authenticated roster, ordered ballots, integer threshold and times. The first timely vote counts. Ties reject. |
 | Create local cards | `validate` and `mint` check a candidate against the current vocabulary. `use` reports storage and `reset_session` clears search history. |
 
@@ -219,8 +264,13 @@ python3 -B rust/tests/interop.py rust/target/release/sema
 python3 -B verification/rattle/verify.py
 ```
 
-The build pins each library's rule set and combined catalog. For a new
-edition, follow the repository vocabulary workflow, review the affected
+The build pins each library's rule set and combined catalog. A separate
+pin covers the [clause reviews](../verification/rattle/coverage.jsonl).
+Startup checks each review against its card, rule and direct dependencies.
+Review notes are outside the identity and agreement protocol. Two peers
+can agree on a rule even if their review notes differ.
+
+For a new edition, follow the repository vocabulary workflow, review the affected
 rules and examples, regenerate the evidence with the full compiler, then
 update the pins in `rust/build.rs` and rerun these checks. Never change a pin
 just to bypass a mismatch.

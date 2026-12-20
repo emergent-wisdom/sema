@@ -24,6 +24,12 @@ covers 184 optional workflows with separate identities. Each library has
 [Rattle checks](verification/rattle/README.md) with examples and explicit
 limits on what passing establishes.
 
+Rust and Python now expose [clause coverage](verification/rattle/README.md#clause-coverage)
+for all 642 Bootstrap cards through the CLI and the `sema_coverage` MCP tool.
+Each review identifies checked, partial and unchecked clauses and links to
+dependency reviews. Native check results show which direct dependencies ran
+separately in the same batch. Reviews leave card IDs and rule digests intact.
+
 ### Changed
 
 The additional definitions change the Bootstrap roots. A peer with 642

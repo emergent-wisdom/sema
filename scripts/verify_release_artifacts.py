@@ -27,6 +27,7 @@ FORCE_INCLUDE = {
     "data/taxonomy.db": "sema/data/taxonomy.db",
     "data/graph.json": "sema/data/graph.json",
     "data/presets": "sema/data/presets",
+    "verification/rattle/coverage.jsonl": "sema/data/coverage.jsonl",
     ".claude-plugin": "sema/.claude-plugin",
     "skills": "sema/skills",
     "docs/specification/canonicalization-v2-test-vectors.json": "sema/specification/canonicalization-v2-test-vectors.json",

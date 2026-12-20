@@ -1,12 +1,13 @@
 // Per-process workspace. Only the operator can select an optional storage directory.
 // Slot creation is exclusive. A competing writer must reload instead of overwriting.
 use crate::json::{parse, quote, Value};
-use crate::{author, boot, browse, field, find, Answer, Library};
+use crate::{author, boot, browse, coverage, field, find, Answer, Library};
 use std::io::Write;
 use std::path::PathBuf;
 
 pub struct Session {
     pub rows: Vec<Value>,
+    pub reviews: Vec<coverage::Review>,
     seen: Vec<String>,
     directory: Option<PathBuf>,
     pub library: Library,
@@ -58,6 +59,10 @@ impl Session {
 
     pub fn open(library: Library, directory: Option<PathBuf>) -> Result<Self, String> {
         let mut rows = library.load()?;
+        let reviews = match library {
+            Library::Bootstrap => coverage::load(&rows)?,
+            Library::AgentSkills => Vec::new(),
+        };
         if let Some(dir) = &directory {
             if library != Library::Bootstrap || dir.as_os_str().is_empty() {
                 return Err("A workspace requires Bootstrap and a directory".into());
@@ -91,6 +96,7 @@ impl Session {
                     || field(&record, "handle") != handle
                     || record.get("variant").is_some()
                     || record.get("variant_sha256").is_some()
+                    || record.get("coverage").is_some()
                     || field(card, "sema_id").is_empty()
                     || field(card, "sema_ref").is_empty()
                     || field(card, "sema_stub").is_empty()
@@ -105,6 +111,7 @@ impl Session {
         }
         Ok(Self {
             rows,
+            reviews,
             seen: Vec::new(),
             directory,
             library,
@@ -152,7 +159,7 @@ impl Session {
     }
 
     pub fn resolve(&mut self, args: &Value) -> Answer {
-        let raw = browse::resolve(args, &self.rows)?;
+        let raw = browse::resolve(args, self)?;
         if let Some(result) = parse(&raw) {
             if let Some(Value::Obj(items)) = result.get("patterns") {
                 for (key, _) in items {

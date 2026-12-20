@@ -39,21 +39,21 @@ pub fn coordinate(args: &Value, state: &crate::session::Session) -> Answer {
     }
     let mut reports = Vec::new();
     let mut ok = true;
-    for id in ids {
+    for &id in &ids {
         let handle = field(&rows[id], "handle");
         let entry = observations
             .iter()
             .find(|pair| pair.0 == handle)
             .ok_or("Missing an agreed card")?;
         let inputs = Value::Obj(vec![("inputs".to_string(), entry.1.clone())]);
-        let result = evaluate(state, id, &inputs)?;
+        let result = evaluate(state, id, &inputs, &ids)?;
         let value = parse(&result).ok_or("Bad evaluation reply")?;
         ok = ok && matches!(value.get("predicate_result"), Some(Value::Bool(true)));
         reports.push(result);
     }
     let outcome = if ok { "PASS" } else { "FAIL" };
     Ok(format!(
-        "{{\"result\":{},\"variant_hash\":{},\"checks\":[{}]}}",
+        "{{\"result\":{},\"result_scope\":\"predicate_only\",\"message\":\"PASS means every named predicate accepted the supplied observations. Evidence and remaining clauses need separate review.\",\"variant_hash\":{},\"checks\":[{}]}}",
         quote(outcome),
         quote(&digest),
         reports.join(",")

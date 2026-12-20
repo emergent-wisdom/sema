@@ -18,6 +18,7 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   search TEXT           Search by keywords
   lookup REF            Read a card
   variant REF           Inspect its rule, input schema and verification scope
+  coverage REF | JSON   Inspect Bootstrap clauses and dependencies (depth defaults to 0)
   check JSON            Evaluate the rule on typed observations
   payload JSON          Validate an instance against the card's data schema
   handshake JSON        Compare a definition and optionally its executable rule
@@ -32,7 +33,12 @@ Examples
   sema --library agent-skills demo
   sema --library agent-skills variant BehaviorTestSlices
   sema variant Quorum
+  sema coverage Think
+  sema coverage '{"ref":"Vote","depth":1}'
   sema check '{"ref":"Quorum","inputs":{"n_members":5,"n_initial_k":3,"n_current_k":3,"n_participants":3}}'
+
+PASS applies only to the named predicates on supplied observations.
+Review the evidence, remaining clauses and dependency checks separately.
 
 Use an existing private directory for optional local storage. Without it, new
 cards live in memory for one session. Set SEMA_DISABLE_MINT=true for read-only use."#;

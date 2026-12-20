@@ -268,7 +268,79 @@ def check_variants(tool, cards, directory):
     return variants
 
 
-def check_predicates(tool, variants, directory):
+def links(card):
+    for relation, group in card.get("dependencies", {}).items():
+        for alias, ref in group.items():
+            yield relation, alias, ref
+    if "extends" in card:
+        yield "extends", None, card["extends"]
+
+
+def direct_targets(card):
+    return sorted({ref.split("#")[0].removeprefix("sema:") for _, _, ref in links(card)})
+
+
+def check_coverage(tool, cards, variants):
+    rows = list(map(json.loads, (RATTLE / "coverage.jsonl").read_bytes().splitlines()))
+    assert [row["handle"] for row in rows] == sorted(cards)
+    reviews = {row["handle"]: row for row in rows}
+    summaries = {
+        name: {
+            "tool": "sema_coverage",
+            **{
+                status: sum(clause["status"] == status for clause in row["clauses"])
+                for status in ("checked", "partial", "unchecked")
+            },
+        }
+        for name, row in reviews.items()
+    }
+    edge_count = 0
+    for name, card in cards.items():
+        row = reviews[name]
+        assert row["ref"] == card["sema_id"] and row["variant_sha256"] == variants[name]
+        direct = list(links(card))
+        assert len(row["dependencies"]) == len(direct)
+        for edge in row["dependencies"]:
+            target = edge["handle"]
+            direct.remove((edge["relation"], edge["alias"], edge["ref"]))
+            assert edge["ref"] == cards[target]["sema_id"]
+            assert edge["variant_sha256"] == variants[target]
+            assert edge["status"] == "separate"
+            edge_count += 1
+        assert tool("coverage", ref=card["sema_id"]) == {
+            "root": name,
+            "depth": 0,
+            "records": {name: row},
+            "count": 1,
+        }
+        # Preserve every alias in its source row but include each target once.
+        targets = {name, *direct_targets(card)}
+        assert tool("coverage", ref=card["sema_ref"], depth=1) == {
+            "root": name,
+            "depth": 1,
+            "records": {h: reviews[h] for h in targets},
+            "count": len(targets),
+        }
+        resolved = tool("resolve", ref=name)
+        assert resolved["coverage"] == row and resolved["bootstrap"] == card
+        assert resolved["variant_sha256"] == variants[name]
+        for key in ("predicate", "kind", "scope"):
+            assert resolved["variant"][key] == row[key]
+        expanded = tool("resolve", handle=name)
+        assert expanded["coverage"] == {h: summaries[h] for h in expanded["patterns"]}
+    assert edge_count == 1632
+    for name in ("Vote", "OptimisticSolver", "EmpathySim"):
+        targets = {name}
+        for _ in range(3):
+            targets |= {child for h in targets for child in direct_targets(cards[h])}
+        report = tool("coverage", ref=name, depth=3)
+        assert report["count"] == len(targets)
+        assert report["records"] == {h: reviews[h] for h in targets}
+    print(f"Matched {len(rows)} clause reviews and {edge_count} dependency links.")
+    return summaries
+
+
+def check_predicates(tool, variants, directory, cards, summaries):
     examples = (directory / "fixtures/predicates.jsonl").read_text(encoding="utf-8").splitlines()
     batches = {True: {}, False: {}}
     for line in examples:
@@ -277,6 +349,12 @@ def check_predicates(tool, variants, directory):
         result = tool("check", ref=name, inputs=vector["inputs"], your_variant=variants[name])
         assert result["predicate_result"] is expected, (vector, result)
         assert result["variant_sha256"] == variants[name], name
+        assert result["result_scope"] == "predicate_only"
+        assert result["coverage"] == summaries.get(name)
+        assert result["direct_dependencies"] == {
+            "included": [],
+            "separate": direct_targets(cards[name]),
+        }
         assert name not in batches[expected]
         batches[expected][name] = vector["inputs"]
     assert len(examples) == 2 * len(variants)
@@ -285,11 +363,17 @@ def check_predicates(tool, variants, directory):
         assert observations.keys() == variants.keys()
         batch = tool("coordinate", context=context, observations=observations)
         assert batch["result"] == ("PASS" if expected else "FAIL")
+        assert batch["result_scope"] == "predicate_only"
         assert batch["variant_hash"] == context["variant_hash"]
         assert [row["handle"] for row in batch["checks"]] == sorted(variants)
         for row in batch["checks"]:
             assert row["predicate_result"] is expected
             assert row["variant_sha256"] == variants[row["handle"]]
+            assert row["coverage"] == summaries.get(row["handle"])
+            assert row["direct_dependencies"] == {
+                "included": direct_targets(cards[row["handle"]]),
+                "separate": [],
+            }
     sample = next(iter(variants))
     tool("check", ref=sample, your_variant="0" * 64, inputs=batches[True][sample], error=True)
     context["bindings"][0][1] = "0" * 64
@@ -358,6 +442,9 @@ def check_workspace(binary, cwd, bindings):
             == "HALT"
         )
         tool("variant", ref=ref, error=True)
+        tool("coverage", ref=ref, error=True)
+        assert tool("resolve", ref=ref)["coverage"] is None
+        assert tool("coverage", ref="Think")["count"] == 1
         tool("check", ref=ref, inputs={}, error=True)
         assert tool("propose_context", handles=[card["handle"]])["verdict"] == "HALT"
         assert tool("payload", ref=ref, value=0)["valid"] is True
@@ -410,6 +497,8 @@ def check_agent_skills(binary, cwd):
             compare_handshakes(tool, scope, digest, digest[:16], roots[key + "_scheme"])
 
         sample = "AdCreativeTestBrief"
+        tool("coverage", ref=sample, error=True)
+        assert tool("resolve", ref=sample)["coverage"] is None
         hit = tool("search", query=sample, category="Economics", limit=1)[0]
         assert hit["sema_ref"] == cards[sample]["sema_ref"]
         compare_handshakes(tool, sample, identities[sample]["hash"], identities[sample]["stub"])
@@ -448,12 +537,14 @@ def check_agent_skills(binary, cwd):
                     target,
                 )
                 references += 1
-            resolved = tool("resolve", handle=handle, depth=1)["patterns"]
+            reply = tool("resolve", handle=handle, depth=1)
+            resolved = reply["patterns"]
+            assert reply["coverage"] == dict.fromkeys(resolved)
             assert set(resolved) == {handle, *(by_id[target]["handle"] for target in dependencies)}
             for name, pattern in resolved.items():
                 assert pattern["sema_id"] == cards[name]["sema_id"], (handle, name)
         assert references == 200
-        check_predicates(tool, variants, RATTLE / "skills")
+        check_predicates(tool, variants, RATTLE / "skills", cards, {})
         check_contexts(tool, cards, variants, [sample, "BehaviorTestSlices"])
 
         probe = {
@@ -493,7 +584,8 @@ def main(binary):
             status = tool("use")
             assert status["source"] == "Bootstrap" and status["compiled"] == len(cards)
             variants = check_variants(tool, cards, RATTLE)
-            check_predicates(tool, variants, RATTLE)
+            summaries = check_coverage(tool, cards, variants)
+            check_predicates(tool, variants, RATTLE, cards, summaries)
             check_contexts(tool, cards, variants, ["Vote", "Quorum"])
         check_workspace(binary, cwd, bindings)
         check_agent_skills(binary, cwd)

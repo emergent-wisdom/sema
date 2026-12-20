@@ -5,8 +5,10 @@ import os
 import sys
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _pkg_version
+from typing import Annotated
 
 from mcp.server.fastmcp import FastMCP
+from pydantic import Field
 
 # Relative Imports
 from ..core.config import get_config
@@ -29,7 +31,9 @@ mcp = FastMCP(
     name="Sema Vocabulary Server",
     instructions=(
         "Sema is a shared namespace where agents mint, share, and verify cognitive patterns.\n"
-        "Hash the thought, get the name. Same bytes = same meaning, guaranteed.\n\n"
+        "A matching full ID identifies the same canonical definition. Agents can still "
+        "interpret or apply it differently. Use `sema_coverage(ref)` to inspect which "
+        "clauses a Bootstrap rule checks and where judgment is needed.\n\n"
         "WORKFLOW:\n"
         "1. ORIENT: `sema_graph_skeleton()` - map the terrain\n"
         "2. EXPLORE: `sema_search(query)` - find existing patterns by concept\n"
@@ -44,7 +48,7 @@ mcp = FastMCP(
         "session start; pulling cleans up superseded handles by default, which can remove "
         "patterns the user is intentionally pinned to.\n\n"
         "Patterns are reusable thought-chunks. Reference them to compress communication; "
-        "verify them to ensure alignment. Mint new ones when existing patterns don't fit.\n\n"
+        "verify their identity before relying on them. Mint new ones when existing patterns don't fit.\n\n"
         "PROBLEM SOLVING: Patterns are thinking tools, not only names. When a task needs "
         "reasoning (a decision, a design, a diagnosis, a forecast, a disagreement), search Sema "
         "for patterns that fit before improvising your own, resolve the best ones, and use their "
@@ -241,6 +245,24 @@ def sema_lookup(ref: str) -> str:
         Full pattern JSON
     """
     return json.dumps(_active_workspace().lookup(ref), indent=2)
+
+
+@mcp.tool()
+def sema_coverage(ref: str, depth: Annotated[int, Field(strict=True, ge=0)] = 0) -> str:
+    """Inspect clause coverage for a Bootstrap definition in the active vocabulary.
+
+    A checked clause concerns supplied inputs only. This tool does not evaluate evidence.
+    Pass a handle, Handle#stub or full Sema ID. Depth 0 shows one review and its
+    separate dependency links. Increase depth to include those reviews as well.
+    """
+    from ..core.coverage import coverage_report
+
+    workspace = _active_workspace()
+    workspace.refresh()
+    try:
+        return json.dumps(coverage_report(workspace.registry, ref, depth), indent=2)
+    except ValueError as exc:
+        return json.dumps({"error": str(exc)})
 
 
 @mcp.tool()

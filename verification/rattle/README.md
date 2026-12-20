@@ -120,7 +120,55 @@ mismatched call. It also runs the pilot smoke program. The
 same examples. The Rattle proofs do not establish correctness of Rust,
 input provenance, distributed agreement or an entire workflow.
 
+### Clause coverage
+
+The [coverage index](coverage.jsonl) maps the 642 Bootstrap definitions to
+their rules. It describes **what a pass would establish given the supplied
+observations**. Reading the index runs no checks. A failed check gives no
+per-clause verdict. The classifications are review judgments. Rattle proves
+the function's agreement with its specification, leaving the mapping from
+prose to that specification open to challenge.
+
+Run these commands from a checkout, or call `sema_coverage` over MCP with
+the same `ref` and optional `depth`.
+
+```sh
+./sema coverage Think
+./sema coverage '{"ref":"Reason","depth":1}'
+sema coverage Reason --depth 1     # Python CLI from this revision
+```
+
+In `records.Think.clauses`, each entry gives the source path, original
+value, relevant input names and a note. Read the note alongside the
+record's full predicate and scope.
+
+| Status | Example from Think | What the caller still needs |
+| --- | --- | --- |
+| `checked` | `/preconditions/0` requires a positive context count. | Establish that the count is trustworthy. |
+| `partial` | `/invariants/0` requires zero reported external writes. | Check for other ways the step could affect the world. |
+| `unchecked` | `/invariants/1` says the output follows from the context. | Inspect the reasoning or obtain a derivation. |
+
+For a failure mode, `checked` means a pass excludes that failure under
+the stated assumptions. A flag supplied by an observer is only as good as
+that observer. Input names identify the relevant observations. They do
+not define an independently executable test for the clause.
+
+The 4,377 entries preserve source positions. They cover one mechanism per
+card, each precondition, invariant, postcondition, failure mode, parameter
+and signature entry, and each data schema as one value. A compound entry
+is partial if a material part remains open. The 712 checked, 2,162 partial
+and 1,503 unchecked entries differ in importance. These counts cannot
+measure the probability that a task succeeded. The separate payload
+validator handles schemas. The optional Agent Skills library has its own
+rules and scope notes and has no Bootstrap review records.
+
 ### When a decision depends on another rule
+
+At depth zero, a record lists all direct links with relation, alias, full
+target ID, rule digest and `status: "separate"`. Depth one adds each linked
+record once. Larger depths follow further links. The 1,632 links include
+`accepts`, `yields`, `references`, `composes_with` and `extends`. Inspect the
+links at the depth limit too. Following a link never executes its rule.
 
 [Reason](../../docs/manuals/vocabulary-design.md#reason81ec) references
 the definition of Think. Compare the bindings in these two proposals.
@@ -133,6 +181,31 @@ the definition of Think. Compare the bindings in these two proposals.
 Only the second proposal binds the Think rule. Include each rule the
 decision relies on and supply its observations. If the task requires a
 valid inference, neither proposal supplies a derivation.
+
+On a native check, `result_scope: "predicate_only"` limits the result
+to the supplied observations. In a coordination batch, look at each
+check's `direct_dependencies.included` and `direct_dependencies.separate`.
+The former names other predicates run in the batch. The latter names those
+left out. The caller must establish that any two reports refer to the same
+operation and that their evidence is consistent.
+
+### Updating coverage without changing identities
+
+The review has a separate SHA-256 pin. It contributes no bytes to the
+card, rule, catalog roots or handshake. Peers that agree on a rule can
+have different reviews. If local policy requires a particular review,
+check that pin independently.
+
+For a review correction, edit the corresponding compact UTF-8 line in
+`coverage.jsonl`. Keep rows ordered by handle. Review the clause against
+the original text, typed inputs and predicate. Try to produce a passing
+case that violates the claimed condition. If one exists under the stated
+assumptions, narrow the claim. Update the reviewed digest in
+[`coverage.py`](../../src/sema/core/coverage.py) and
+[`build.rs`](../../rust/build.rs), then run the offline check and
+`python3 -B -m unittest verification.rattle.test_clause_coverage`.
+The verifier checks source values, bindings, input names, direct links
+and the reviewed bytes. It cannot decide whether a review is sound.
 
 A stronger check for the same definition changes the rule digest and
 requires fresh compiler evidence. Existing card IDs stay stable. To see

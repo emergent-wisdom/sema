@@ -158,7 +158,8 @@ fn concrete(handle: &str, rows: &[Value]) -> Option<usize> {
     find(handle, rows)
 }
 
-pub fn resolve(args: &Value, rows: &[Value]) -> Result<String, String> {
+pub fn resolve(args: &Value, state: &crate::session::Session) -> Result<String, String> {
+    let rows = &state.rows;
     let handle = args
         .get("handle")
         .and_then(|v| v.text())
@@ -171,10 +172,15 @@ pub fn resolve(args: &Value, rows: &[Value]) -> Result<String, String> {
     let mut seen = vec![false; rows.len()];
     seen[start] = true;
     let mut patterns = Vec::new();
+    let mut coverage = std::collections::BTreeMap::new();
     let mut at = 0;
     while at < queue.len() {
         let (id, hops) = queue[at];
         let (pattern, children) = overlay(boot(&rows[id]), rows);
+        coverage.insert(
+            field(&rows[id], "handle"),
+            state.reviews.get(id).map(|r| &r.summary),
+        );
         patterns.push((field(&rows[id], "handle").to_string(), pattern));
         if hops < depth {
             for next in children {
@@ -187,11 +193,12 @@ pub fn resolve(args: &Value, rows: &[Value]) -> Result<String, String> {
         at += 1;
     }
     Ok(format!(
-        "{{\"root\":{},\"depth\":{},\"patterns\":{},\"count\":{}}}",
+        "{{\"root\":{},\"depth\":{},\"patterns\":{},\"count\":{},\"coverage\":{}}}",
         quote(handle),
         depth,
         Value::Obj(patterns).encode(),
-        queue.len()
+        queue.len(),
+        serde_json::json!(coverage)
     ))
 }
 

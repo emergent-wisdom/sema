@@ -13,12 +13,15 @@ use std::{env, fs};
 
 const BOOTSTRAP_RULES: &str = "../verification/rattle/variants.jsonl";
 const BOOTSTRAP_CARDS: &str = "../data/vocabulary";
+const COVERAGE: &str = "../verification/rattle/coverage.jsonl";
 const SKILL_RULES: &str = "../verification/rattle/skills/variants.jsonl";
 const SKILL_CARDS: &str = "../libraries/agent-skills/cards.jsonl";
 // Updating these pins requires reviewing the source and replaying verification.
 const BOOTSTRAP_RULE_PIN: &str = "bb52e7b1f59699679e92bd0ef5644464b6dfc16f25307d50d86ec7b72c9b5044";
 const BOOTSTRAP_CATALOG_PIN: &str =
     "2bb23a3a437edb85dbe46001208f346d80f0d11ba1b6c55cc608d61c79d3e247";
+// Clause reviews are annotations. Changing them does not change peer identities.
+const COVERAGE_PIN: &str = "e406b0b51870c0f5fe9c5d8407ec8df02395bd55fcaa475390b303dfba0d15fc";
 
 const SKILL_CARDS_PIN: &str = "aaede38e209dbf5688b790862f6dc6c92aa285a0c1448775de5153bc2ed12274";
 const SKILL_RULE_PIN: &str = "02dd7c9697b4ad322c7e31c007c10264c46398c9c338040d323eaeda5f306c0b";
@@ -152,12 +155,20 @@ fn main() {
     for input in [
         BOOTSTRAP_CARDS,
         BOOTSTRAP_RULES,
+        COVERAGE,
         SKILL_CARDS,
         SKILL_RULES,
         "src/json.rs",
     ] {
         println!("cargo:rerun-if-changed={input}");
     }
+    let coverage = fs::read_to_string(COVERAGE).expect("missing Bootstrap clause reviews");
+    assert_eq!(
+        digest(&coverage),
+        COVERAGE_PIN,
+        "Bootstrap coverage changed"
+    );
+    println!("cargo:rustc-env=SEMA_COVERAGE_SHA256={COVERAGE_PIN}");
     let mut bootstrap = Vec::new();
     for entry in fs::read_dir(BOOTSTRAP_CARDS).expect("missing Bootstrap exports") {
         let path = entry.unwrap().path();
