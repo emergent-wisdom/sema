@@ -1,0 +1,178 @@
+// One JSON-RPC message per line. The caller owns stdio and the Sema store.
+use crate::json::{parse, quote, Value};
+
+const NO_ARGS: &str = r#"{"type":"object","properties":{},"additionalProperties":false}"#;
+const REFERENCE: &str = r#"{"type":"object","properties":{"ref":{"type":"string"}},"required":["ref"],"additionalProperties":false}"#;
+const CARD: &str = r#"{"type":"object","properties":{"card":{"type":"object"},"pattern_json":{"type":"string"}},"anyOf":[{"required":["card"]},{"required":["pattern_json"]}],"additionalProperties":false}"#;
+
+const TOOLS: &[(&str, &str, &str)] = &[
+        ("sema_use", "Inspect the active local workspace. Only the operator can select storage at startup.",
+            r#"{"type":"object","properties":{"db_path":{"type":"string","maxLength":0},"default":{"type":"boolean"}},"additionalProperties":false}"#),
+        ("sema_reset_session", "Clear the search detail cache.", NO_ARGS),
+        ("sema_graph_skeleton", "Inspect graph regions and hubs.", NO_ARGS),
+        ("sema_stats", "Summarize the local vocabulary.", NO_ARGS),
+        ("sema_root", "Return the current vocabulary root.", NO_ARGS),
+        ("sema_search", "Find cards by query.",
+            r#"{"type":"object","properties":{"query":{"type":"string"},"category":{"type":"string"},"layer":{"type":"string"},"limit":{"type":"integer"}},"required":["query"],"additionalProperties":false}"#),
+        ("sema_resolve", "Expand a handle or read a full record by ref.", r#"{"type":"object","properties":{"ref":{"type":"string"},"handle":{"type":"string"},"depth":{"type":"integer"}},"anyOf":[{"required":["ref"]},{"required":["handle"]}],"additionalProperties":false}"#),
+        ("sema_lookup", "Look up a card's canonical reference.", REFERENCE),
+        ("sema_variant", "Read the Rattle variant and its check inputs for a card.", REFERENCE),
+        ("sema_handshake", "Compare a reference with a peer. Use strict mode for full identity and your_variant to compare Rattle variants.",
+            r#"{"type":"object","properties":{"ref":{"type":"string"},"your_hash":{"type":"string"},"strict":{"type":"boolean"},"mode":{"type":"string","enum":["cooperative","strict"]},"your_scheme":{"type":"string"},"your_canonicalization":{"type":"integer"},"your_variant":{"type":"string"}},"required":["ref"],"additionalProperties":false}"#),
+        ("sema_tree", "Browse categories or follow all dependencies from a reference.", r#"{"type":"object","properties":{"ref":{"type":"string"},"layer":{"type":"string"},"category":{"type":"string"},"verbose":{"type":"boolean"}},"additionalProperties":false}"#),
+        ("sema_propose_context", "Propose a shared context for a set of references.",
+            r#"{"type":"object","properties":{"refs":{"type":"array","items":{"type":"string"}},"handles":{"type":"array","items":{"type":"string"}}},"anyOf":[{"required":["refs"]},{"required":["handles"]}],"additionalProperties":false}"#),
+        ("sema_verify_context", "Verify a complete context and its variants. Legacy handles and remote_hash detect drift only.",
+            r#"{"type":"object","properties":{"context":{"type":"object"},"handles":{"type":"array","items":{"type":"string"}},"remote_hash":{"type":"string"},"remote_scheme":{"type":"string"}},"oneOf":[{"required":["context"]},{"required":["handles","remote_hash","remote_scheme"]}],"additionalProperties":false}"#),
+        ("sema_coordinate", "Verify a full proposal and evaluate exactly its set of observations. The caller supplies and reconciles the evidence.",
+            r#"{"type":"object","properties":{"context":{"type":"object"},"observations":{"type":"object"}},"required":["context","observations"],"additionalProperties":false}"#),
+        ("sema_tally", "Replay one closed binary poll using an agreed Ballot, Quorum and Vote context. Supply authenticated member IDs and events in order. The first timely vote counts. Ties reject.",
+            r#"{"type":"object","properties":{"context":{"type":"object"},"members":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":100,"uniqueItems":true},"k":{"type":"integer"},"deadline":{"type":"integer"},"closed_at":{"type":"integer"},"ballots":{"type":"array","items":{"type":"object","properties":{"voter":{"type":"string"},"at":{"type":"integer"},"support":{"type":"boolean"}},"required":["voter","at","support"],"additionalProperties":false}}},"required":["context","members","k","deadline","closed_at","ballots"],"additionalProperties":false}"#),
+        ("sema_check", "Evaluate the native implementation of the card's Rattle rule on supplied observations. Use sema_variant to see its limits.",
+            r#"{"type":"object","properties":{"ref":{"type":"string"},"inputs":{"type":"object"},"your_variant":{"type":"string"}},"required":["ref","inputs"],"additionalProperties":false}"#),
+        ("sema_payload", "Check a JSON instance against the card's data schema. Format annotations, including date-time, do not constrain values.",
+            r#"{"type":"object","properties":{"ref":{"type":"string"},"value":{}},"required":["ref","value"],"additionalProperties":false}"#),
+        ("sema_validate", "Check a proposed card without minting it.", CARD),
+        ("sema_mint", "Add a card to this session or the operator-selected local workspace. New cards have no compiled rule.", CARD),
+];
+
+// Use the advertised names for CLI, library and MCP calls alike. A typo in
+// an optional argument (especially your_variant) must never weaken a check.
+pub(crate) fn check_argument_names(tool: &str, args: &Value) -> Result<(), String> {
+    use std::{collections::HashMap, sync::LazyLock};
+    static SCHEMAS: LazyLock<HashMap<&str, Value>> = LazyLock::new(|| {
+        TOOLS
+            .iter()
+            .map(|&(name, _, schema)| (name, parse(schema).expect("Invalid built-in tool schema")))
+            .collect()
+    });
+    let properties = SCHEMAS
+        .get(tool)
+        .ok_or("Unknown Sema tool")?
+        .get("properties")
+        .expect("Missing tool properties");
+    let Value::Obj(fields) = args else {
+        return Err("Expected tool arguments".into());
+    };
+    for (name, _) in fields {
+        if properties.get(name).is_none() {
+            return Err(format!("Unknown {tool} argument {name}"));
+        }
+    }
+    Ok(())
+}
+
+fn list_tools() -> String {
+    let mut out = String::from("{\"tools\":[");
+    let mut first = true;
+    for &(name, description, schema) in TOOLS {
+        if name == "sema_mint" && !crate::session::mint_allowed() {
+            continue;
+        }
+        if !first {
+            out.push(',');
+        }
+        first = false;
+        out.push_str(&format!(
+            "{{\"name\":{},\"description\":{},\"inputSchema\":{}}}",
+            quote(name),
+            quote(description),
+            schema
+        ));
+    }
+    out.push_str("]}");
+    out
+}
+
+fn result(id: &str, body: &str) -> String {
+    format!("{{\"jsonrpc\":\"2.0\",\"id\":{},\"result\":{}}}", id, body)
+}
+
+fn error(id: &str, code: i32, message: &str) -> String {
+    format!(
+        "{{\"jsonrpc\":\"2.0\",\"id\":{},\"error\":{{\"code\":{},\"message\":{}}}}}",
+        id,
+        code,
+        quote(message)
+    )
+}
+
+fn initialize(id: &str, params: &Value) -> String {
+    // Match the protocol versions used by Sema's bundled MCP client.
+    let requested = params
+        .get("protocolVersion")
+        .and_then(|v| v.text())
+        .unwrap_or("");
+    let version = match requested {
+        "2024-11-05" | "2025-03-26" | "2025-06-18" => requested,
+        _ => "2025-11-25",
+    };
+    result(
+        id,
+        &serde_json::json!({
+            "protocolVersion": version,
+            "capabilities":{"tools":{}},
+            "serverInfo":{"name":"sema-native","version":env!("CARGO_PKG_VERSION")}
+        })
+        .to_string(),
+    )
+}
+
+fn call_tool(id: &str, params: &Value, records: &mut crate::session::Session) -> String {
+    let name = match params.get("name").and_then(|v| v.text()) {
+        Some(name) => name,
+        None => return error(id, -32602, "Expected a tool name"),
+    };
+    if !TOOLS.iter().any(|&(tool, _, _)| tool == name) {
+        return error(id, -32602, "Unknown tool");
+    }
+    let empty = Value::Obj(Vec::new());
+    let args = params.get("arguments").unwrap_or(&empty);
+    if !matches!(args, Value::Obj(_)) {
+        return error(id, -32602, "Tool arguments must be an object");
+    }
+    // A tool failure is a regular MCP result so the agent can repair its request.
+    let (text, failed) = match crate::call(name, args, records) {
+        Ok(value) => (value, false),
+        Err(message) => (message, true),
+    };
+    result(
+        id,
+        &format!(
+            "{{\"content\":[{{\"type\":\"text\",\"text\":{}}}],\"isError\":{}}}",
+            quote(&text),
+            failed
+        ),
+    )
+}
+
+pub fn reply(line: &str, records: &mut crate::session::Session) -> Option<String> {
+    let request = match parse(line) {
+        Some(value) => value,
+        None => return Some(error("null", -32700, "Parse error")),
+    };
+    if request.get("jsonrpc").and_then(|v| v.text()) != Some("2.0") {
+        return Some(error("null", -32600, "Invalid Request"));
+    }
+    let method = match request.get("method").and_then(|v| v.text()) {
+        Some(method) => method,
+        None => return Some(error("null", -32600, "Expected a method")),
+    };
+    // A notification must never dispatch a tool, in particular a mint.
+    let id = match request.get("id")? {
+        value @ (Value::Str(_) | Value::Num(_)) => value.encode(),
+        _ => return Some(error("null", -32600, "Expected a string or numeric ID")),
+    };
+    let empty = Value::Obj(Vec::new());
+    let params = request.get("params").unwrap_or(&empty);
+    if !matches!(params, Value::Obj(_)) {
+        return Some(error(&id, -32602, "Expected an object for params"));
+    }
+    Some(match method {
+        "initialize" => initialize(&id, params),
+        "ping" => result(&id, "{}"),
+        "tools/list" => result(&id, &list_tools()),
+        "tools/call" => call_tool(&id, params, records),
+        _ => error(&id, -32601, "Method not found"),
+    })
+}

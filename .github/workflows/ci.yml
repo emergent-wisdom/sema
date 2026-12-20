@@ -10,6 +10,31 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  native:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check recorded Rattle inputs
+        run: python3 -B verification/rattle/verify.py
+      - name: Rebuild the offline skills package
+        run: python3 -B libraries/agent-skills/pack.py --output-dir "$RUNNER_TEMP/agent-skills"
+      - name: Check native code
+        run: |
+          cargo fmt --manifest-path rust/Cargo.toml --check
+          cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+      - name: Run the two-agent demo and tests
+        run: |
+          ./sema demo
+          cargo test --release --locked --manifest-path rust/Cargo.toml
+          python3 -B rust/tests/interop.py rust/target/release/sema
+
   formal-verification:
     runs-on: ubuntu-latest
     steps:

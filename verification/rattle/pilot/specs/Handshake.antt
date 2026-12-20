@@ -1,0 +1,62 @@
+-- The adapter supplies the lookup result, presence and two equality tests.
+-- The verdict is independent of the hash format. Full equality wins if both
+-- tests succeed. A missing candidate is distinct from a presented empty string.
+-- Verdict codes are HALT (0), PROVIDE_HASH (1), REQUIRE_FULL_HASH (2), PROCEED (3).
+from Prim.Native.Nat use ℕ
+from std.Bool use Bool, cond, false, true
+from std.Logic use ◌↔◌, ◌⊎◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub handshake : Bool → Bool → Bool → Bool → Bool → ℕ
+handshake strict available presented fullMatch stubMatch =
+    cond available (cond presented (cond fullMatch 3 (cond stubMatch (cond strict 2 3) 0)) 1) 0
+
+pub unknownAlwaysHalts : (strict presented fullMatch stubMatch : Bool)
+    → handshake strict false presented fullMatch stubMatch ≡ 0
+unknownAlwaysHalts strict presented fullMatch stubMatch = refl
+
+pub missingHashRequestsCanonical :
+    (strict fullMatch stubMatch : Bool) → handshake strict true false fullMatch stubMatch ≡ 1
+missingHashRequestsCanonical strict fullMatch stubMatch = refl
+
+pub mismatchHalts : (strict : Bool) → handshake strict true true false false ≡ 0
+mismatchHalts strict = refl
+
+pub fullHashAlwaysProceeds :
+    (strict stubMatch : Bool) → handshake strict true true true stubMatch ≡ 3
+fullHashAlwaysProceeds strict stubMatch = refl
+
+pub cooperativeStubProceeds : (fullMatch : Bool) → handshake false true true fullMatch true ≡ 3
+cooperativeStubProceeds fullMatch = grind_qf
+
+pub strictStubRequiresFull : handshake true true true false true ≡ 2
+strictStubRequiresFull = refl
+
+pub cooperativeProceedIffAvailableAndAnyMatch : (a p f s : Bool)
+    → handshake false a p f s ≡ 3 ↔ (a ≡ true) × (p ≡ true) × ((f ≡ true) ⊎ (s ≡ true))
+cooperativeProceedIffAvailableAndAnyMatch a p f s = grind_qf
+
+pub strictProceedIffAvailableAndFullMatch :
+    (a p f s : Bool) → handshake true a p f s ≡ 3 ↔ (a ≡ true) × (p ≡ true) × (f ≡ true)
+strictProceedIffAvailableAndFullMatch a p f s = grind_qf
+
+pub strictProceedRequiresFullIdentity :
+    (a p f s : Bool) → handshake true a p f s ≡ 3 → (p ≡ true) × (f ≡ true)
+strictProceedRequiresFullIdentity a p f s h =
+    let evidence = (strictProceedIffAvailableAndFullMatch a p f s).0 h in (evidence.1, evidence.2)
+
+-- Pilot extension. The profile covers the executable rule and session inputs.
+-- 4 means a matching card came with a different or missing profile.
+abbrev pub negotiate : Bool → Bool → Bool → Bool → Bool → ℕ
+negotiate available presented full stub profile =
+    cond available
+      (cond presented (cond full (cond profile 3 4) (cond stub 2 0)) 1)
+      0
+
+pub agreementIff : (a p f s profile : Bool) →
+    (negotiate a p f s profile ≡ 3) ↔
+    ((a ≡ true) × (p ≡ true) × (f ≡ true) × (profile ≡ true))
+agreementIff a p f s profile = grind_qf
+
+pub noSilentFallback : (s : Bool) → negotiate true true true s false ≡ 4
+noSilentFallback s = refl

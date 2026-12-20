@@ -20,6 +20,33 @@ Sema is a content-addressed reference system for reasoning and communication. Pa
 
 **Web:** [semahash.org](https://semahash.org) · **Discord:** [Join](https://discord.gg/hRhVqAuDYQ)
 
+## Try two agents locally
+
+From the repository root on macOS or Linux, run this with Rust and Cargo installed.
+
+```sh
+./sema demo
+```
+
+The first run builds the [Rust runtime](rust/README.md). Two local processes
+then compare all 617 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
+over MCP. Each tries 617 passing and 617 failing examples. Watch what happens
+when the agents agree on the definition of Quorum but disagree on its rule.
+They refuse to count the votes until the rules match.
+
+The compiled demo runs offline without Python, an API key or a Rattle installation.
+`./sema` selects the local Rust launcher. The installed `sema` command and the
+Python installation instructions below still work independently.
+
+### Explore 184 optional Agent Skills
+
+How would you check whether a test really detects a missing feature?
+Try `./sema --library agent-skills lookup BehaviorTestSlices`. The
+[Agent Skills manual](docs/manuals/agent-skills.md) includes a worked check
+for each workflow across 16 domains. The [library](libraries/agent-skills/README.md)
+has separate identities and can also be installed in Python. Its checks
+require a caller to assess the evidence.
+
 ## Install
 
 ### MCP Server (recommended)
@@ -368,7 +395,9 @@ Full walkthrough: [docs/guides/understanding-graph.md](docs/guides/understanding
 
 ```
 sema/
-├── src/sema/              Core library (hashing, validation, MCP server, API)
+├── src/sema/              Python library, CLI, MCP server and API
+├── rust/                  Native runtime, CLI, MCP server and interoperability tests
+├── verification/rattle/   Rattle contracts, examples and verification evidence
 ├── data/                  Vocabulary pattern cards + taxonomy databases
 ├── docs/                  Documentation (philosophy, schema spec, CLI reference)
 ├── paper/                 Academic paper (sema.tex)
@@ -404,7 +433,10 @@ renders a "Cite this repository" button from it).
 
 ## Safety
 
-Sema ships no executable code — it's a library of pattern *definitions* (handles, mechanisms, invariants, dependency graphs). The MCP server hands patterns to clients as data; it does not execute the behaviors they describe.
+Sema exchanges pattern definitions as data. The Rust runtime can evaluate a
+fixed set of compiled predicates over supplied observations. It never runs code
+from a card or peer. Passing a predicate says nothing about whether the
+observations are truthful or the described behavior actually occurred.
 
 **Intended use: reasoning and reference.** Patterns are thinking tools — named concepts agents can search, resolve, and handshake on to reason about coordination, risk, and procedure. See [`docs/manuals/vocabulary-design.md`](docs/manuals/vocabulary-design.md) for the intent behind each pattern and the design choices.
 

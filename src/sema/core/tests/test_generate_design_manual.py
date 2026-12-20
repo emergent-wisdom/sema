@@ -88,3 +88,36 @@ def test_rendered_extends_keeps_exact_parent_identity():
     rendered = manual.render_pattern_entry(pattern, {})
 
     assert f"**Extends (exact parent).** `{parent}`" in rendered
+
+
+def test_skill_companion_covers_the_separate_edition():
+    manual = load_manual_module()
+    source = manual.REPO_ROOT / "libraries" / "agent-skills"
+    cards = [json.loads(row) for row in (source / "cards.jsonl").read_text().splitlines()]
+    result = manual.render_skill_manual(source)
+
+    assert len(cards) == 184
+    assert result == manual.OUTPUT.with_name("agent-skills.md").read_text(encoding="utf-8")
+    headings = [line[4:] for line in result.splitlines() if line.startswith("### ")]
+    assert sorted(headings) == sorted(card["handle"] for card in cards)
+    assert "{{" not in result
+    for card in cards:
+        assert card["sema_ref"] in result
+        assert card["_meta"]["source"]["url"] in result
+
+
+def test_skill_commentary_must_match_the_definition(tmp_path):
+    import pytest
+
+    manual = load_manual_module()
+    card = {"handle": "Trial", "sema_id": "current", "_meta": {"skill_category": "Testing"}}
+    (tmp_path / "cards.jsonl").write_text(json.dumps(card))
+    (tmp_path / "introduction.md").write_text("# Test library")
+    (tmp_path / "design.json").write_text("{}")
+    with pytest.raises(ValueError, match="one to one"):
+        manual.render_skill_manual(tmp_path)
+
+    stale = {"Trial": {"sema_id": "old", "probe": "Test.", "judgment": "A choice."}}
+    (tmp_path / "design.json").write_text(json.dumps(stale))
+    with pytest.raises(ValueError, match="outdated skill commentary for Trial"):
+        manual.render_skill_manual(tmp_path)

@@ -1,0 +1,5 @@
+# The recorded input hashes cover exact LF bytes on every platform.
+*.jsonl text eol=lf
+*.rt text eol=lf
+*.antt text eol=lf
+*.bazel text eol=lf

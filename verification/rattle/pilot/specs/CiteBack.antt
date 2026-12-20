@@ -1,0 +1,41 @@
+-- CiteBack#b840. Positive IDs refer to context passages. The resolver
+-- supplies 0 on lookup failure. Support is an independent judgment.
+from Prim.Native.Nat use ℕ, ◌<◌
+from native.Bool use eqb, ltb
+from std.Bool use Bool, false, true, ◌&&◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Logic use ◌↔◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub linked : ℕ → ℕ → Bool
+linked cited resolved = ltb 0 cited && eqb cited resolved
+
+abbrev pub admit : ℕ → ℕ → Bool → Bool
+admit cited resolved supported = linked cited resolved && supported
+
+pub requiresEvidence : (cited resolved : ℕ) (supported : Bool) →
+    (admit cited resolved supported ≡ true) ↔
+    ((0 < cited) × (cited ≡ resolved) × (supported ≡ true))
+requiresEvidence cited resolved supported = grind_qf
+
+pub laundering : (id : ℕ) → 0 < id →
+    (linked id id ≡ true) × (admit id id false ≡ false)
+laundering id positive = grind_qf
+
+-- All supplied claims must pass. This does not discover omitted claims.
+abbrev pub Evidence : Type 0
+Evidence = ℕ × ℕ × Bool
+
+abbrev pub publish : List Evidence → Bool
+publish [] = true
+publish (item ∷ rest) = admit item.0 item.1 item.2 && publish rest
+
+pub unsupportedBlocks : (before after : List Evidence) (cited resolved : ℕ) →
+    publish (before ++ ((cited, resolved, false) ∷ after)) ≡ false
+unsupportedBlocks [] after cited resolved = grind_qf
+unsupportedBlocks (first ∷ before) after cited resolved =
+    grind_qf (unsupportedBlocks before after cited resolved)
+
+pub realButUnrelated : (linked 7 7 ≡ true) ×
+    (publish [ (2, 2, true), (7, 7, false) ] ≡ false)
+realButUnrelated = (refl, refl)

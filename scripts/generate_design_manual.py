@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate `docs/manuals/vocabulary-design.md` from pattern files + design sidecar.
 
-The manual is fully auto-generated. Everything editable lives in two places:
+The Bootstrap manual uses two editable sources:
 
   - **Pattern definitions** — copy canonical exports from `data/vocabulary/`
     to `data/staging/`, edit there, then apply and export through the authoring
@@ -10,7 +10,8 @@ The manual is fully auto-generated. Everything editable lives in two places:
     handle with `motivation`, `usage`, `design` (tensions/tradeoffs/critique),
     and `family_discussion`).
 
-Every run of this script rewrites the manual from scratch. Do not hand-edit
+The companion uses the card exports, introduction and design notes in
+libraries/agent-skills/. Every run rewrites both volumes from scratch. Do not hand-edit
 the output file or canonical exports — edit the sidecar or staged cards instead.
 
 Usage:
@@ -18,6 +19,7 @@ Usage:
 
 Writes:
     docs/manuals/vocabulary-design.md
+    docs/manuals/agent-skills.md (from libraries/agent-skills/)
 """
 
 from __future__ import annotations
@@ -611,6 +613,9 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "the contracts require review. Source links point to the rendered card, "
         "including its staging copy when present.",
         "",
+        "The [Agent Skills companion](agent-skills.md) covers 184 additional workflows "
+        "in a separate library, with examples and decisions for reviewers.",
+        "",
         "See also: `docs/core/philosophy.md` for the protocol-level principles, "
         "`docs/guides/lifecycle.md` for pull / refinement / distribution workflows.",
         "",
@@ -659,6 +664,82 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
     return "\n".join(header) + "\n".join(body) + "\n"
 
 
+def render_skill_manual(directory: Path) -> str:
+    """Bind the commentary to the same skill edition the native runtime uses."""
+    rows = (directory / "cards.jsonl").read_text(encoding="utf-8").splitlines()
+    cards = [json.loads(row) for row in rows]
+    notes = json.loads((directory / "design.json").read_text(encoding="utf-8"))
+    rows_by_name = {card["handle"]: i for i, card in enumerate(cards, 1)}
+    by_id = {card["sema_id"]: card["handle"] for card in cards}
+    if (
+        len(by_id) != len(rows)
+        or len(notes) != len(rows)
+        or set(notes) != {card["handle"] for card in cards}
+    ):
+        raise ValueError("Skill definitions and design notes must correspond one to one")
+    topics: dict[str, list[dict]] = {}
+    for card in cards:
+        topics.setdefault(card["_meta"]["skill_category"], []).append(card)
+
+    def link(handle: str) -> str:
+        return f"[{handle}](#{handle.lower()})"
+
+    lines = [
+        "<!-- Generated with scripts/generate_design_manual.py from libraries/agent-skills/ -->",
+        "",
+        (directory / "introduction.md").read_text(encoding="utf-8").strip(),
+        "",
+        "## Browse by domain",
+        "",
+    ]
+    for topic, group in sorted(topics.items()):
+        anchor = topic.lower().replace(" ", "-")
+        lines.append(f"- [{topic}](#{anchor}) ({len(group)})")
+    for topic, group in sorted(topics.items()):
+        lines.extend(["", f"## {topic}", "", " · ".join(link(c["handle"]) for c in group)])
+        for card in sorted(group, key=lambda row: row["handle"]):
+            name = card["handle"]
+            note = notes[name]
+            if note["sema_id"] != card["sema_id"] or not all(
+                note[key].strip() for key in ("probe", "judgment")
+            ):
+                raise ValueError(f"Missing or outdated skill commentary for {name}")
+            meta = card["_meta"]
+            source = meta["source"]
+            mechanism = card["mechanism"]
+            for alias, ref in card.get("dependencies", {}).get("references", {}).items():
+                mechanism = mechanism.replace("{{" + alias + "}}", link(by_id[ref]))
+            if "{{" in mechanism:
+                raise ValueError(f"Unresolved skill dependency for {name}")
+            lines.extend(
+                [
+                    "",
+                    f"### {name}",
+                    "",
+                    f"`{card['sema_ref']}` · {card['gloss']}",
+                    "",
+                    mechanism,
+                    "",
+                    "**Completion**  " + " ".join(card["postconditions"]),
+                    "",
+                    "**Common failure**  " + " ".join(card["failure_modes"]),
+                    "",
+                    "**Try this**  " + note["probe"],
+                    "",
+                    "**Caller judgment**  " + note["judgment"],
+                    "",
+                ]
+            )
+            if meta.get("related"):
+                related = " · ".join(link(by_id[ref]) for ref in meta["related"])
+                lines.extend([f"**Related skills**  {related}", ""])
+            lines.append(
+                f"[{source['repo']} / {source['slug']}]({source['url']}) · "
+                f"[Full card and identity](../../libraries/agent-skills/cards.jsonl#L{rows_by_name[name]})"
+            )
+    return "\n".join(lines) + "\n"
+
+
 def main() -> int:
     if not VOCAB_DIR.exists():
         print(f"error: {VOCAB_DIR} not found", file=sys.stderr)
@@ -667,8 +748,10 @@ def main() -> int:
     sidecar = load_sidecar(SIDECAR)
 
     content = render_manual(patterns, sidecar)
+    companion = render_skill_manual(REPO_ROOT / "libraries" / "agent-skills")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(content, encoding="utf-8")
+    OUTPUT.with_name("agent-skills.md").write_text(companion, encoding="utf-8")
 
     def _fill_stat(attr_path: tuple) -> int:
         n = 0

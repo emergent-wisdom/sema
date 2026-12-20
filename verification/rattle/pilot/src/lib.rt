@@ -1,0 +1,132 @@
+// Local Sema research prototype. Each clause names an AnTT specification.
+// The caller fixes the profile and threshold when the poll opens.
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn quorum(count: u8, k: u8) -> bool
+    requires { 1 ≤ k }
+    requires { k ≤ 100 }
+    requires { count ≤ 100 }
+    ensures { result ≡ specs.quorum count k }
+{
+    count >= k
+}
+
+// Alternate reading of the same Bootstrap card.
+#[total]
+pub fn exceeds(count: u8, k: u8) -> bool
+    requires { 1 ≤ k }
+    requires { k ≤ 100 }
+    requires { count ≤ 100 }
+    ensures { result ≡ specs.strictQuorum count k }
+{
+    count > k
+}
+
+// The caller holds exactly one slot per eligible principal, per proposal.
+// 0 = empty, 1 = against, 2 = in favour.
+#[total]
+pub fn cast(eligible: bool, prior: u8, support: bool, arrival: u32, deadline: u32) -> u8
+    requires { prior ≤ 2 }
+    ensures { result ≡ specs.cast eligible prior support arrival deadline }
+{
+    if eligible && prior == 0 && arrival <= deadline {
+        if support { 2 } else { 1 }
+    } else {
+        prior
+    }
+}
+
+// After close. 0 = insufficient participation, 1 = reject, 2 = approve.
+#[total]
+pub fn vote(ayes: u8, nays: u8, k: u8, members: u8) -> u8
+    requires { 3 ≤ members }
+    requires { members ≤ 100 }
+    requires { 1 ≤ k }
+    requires { k ≤ members }
+    requires { ayes + nays ≤ members }
+    ensures { result ≡ specs.vote ayes nays k }
+{
+    if quorum(ayes + nays, k) {
+        if ayes > nays { 2 } else { 1 }
+    } else {
+        0
+    }
+}
+
+// (depth, first, second). 0 = FIFO, 1 = LIFO, 2 = higher token first.
+#[total]
+pub fn enqueue(policy: u8, n: u8, a: u8, b: u8, x: u8) -> (u8, u8, u8)
+    requires { n ≤ 2 }
+    requires { policy ≤ 2 }
+    ensures { result ≡ specs.enqueue policy n a b x }
+{
+    if n == 0 {
+        (1, x, 0)
+    } else if n == 1 {
+        if policy == 1 || (policy == 2 && x > a) { (2, x, a) } else { (2, a, x) }
+    } else {
+        (n, a, b)
+    }
+}
+
+// The last field is meaningful only if the previous depth was positive.
+#[total]
+pub fn dequeue(n: u8, a: u8, b: u8) -> (u8, u8, u8, u8)
+    requires { n ≤ 2 }
+    ensures { result ≡ specs.dequeue n a b }
+{
+    if n == 0 { (0, a, b, 0) } else if n == 1 { (0, 0, 0, a) } else { (1, b, 0, a) }
+}
+
+// Authorization for one fused subset. Both attestations refer to this write.
+#[total]
+pub fn can_write(held: bool, member: bool, sig_a: bool, sig_b: bool) -> bool
+    ensures { result ≡ specs.can_write held member sig_a sig_b }
+{
+    held && member && sig_a && sig_b
+}
+
+#[total]
+pub fn still_held(held: bool, complete: bool, timeout: bool) -> bool
+    ensures { result ≡ specs.still_held held complete timeout }
+{
+    held && !complete && !timeout
+}
+
+// Context IDs start at 1. The resolver returns 0 when lookup fails.
+#[total]
+pub fn linked(cited: u32, resolved: u32) -> bool
+    ensures { result ≡ specs.linked cited resolved }
+{
+    cited > 0 && cited == resolved
+}
+
+#[total]
+pub fn admit(cited: u32, resolved: u32, supported: bool) -> bool
+    ensures { result ≡ specs.admit cited resolved supported }
+{
+    linked(cited, resolved) && supported
+}
+
+// Normalized inputs. 0 = halt, 1 = provide hash, 2 = require full, 3 = proceed.
+#[total]
+pub fn handshake(strict: bool, available: bool, presented: bool, full: bool, stub: bool) -> u8
+    ensures { result ≡ specs.handshake strict available presented full stub }
+{
+    if !available { 0 }
+    else if !presented { 1 }
+    else if full { 3 }
+    else if !stub { 0 }
+    else if strict { 2 }
+    else { 3 }
+}
+
+// Experimental extension. A missing or mismatched contract never passes.
+#[total]
+pub fn negotiate(available: bool, presented: bool, full: bool, stub: bool, profile: bool) -> u8
+    ensures { result ≡ specs.negotiate available presented full stub profile }
+{
+    let verdict = handshake(true, available, presented, full, stub);
+    if verdict == 3 && !profile { 4 } else { verdict }
+}

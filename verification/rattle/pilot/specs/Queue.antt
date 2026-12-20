@@ -1,0 +1,71 @@
+-- Queue#5689. One fixed policy per two-slot queue. Slots hold natural tokens.
+-- Depth distinguishes empty slots from an item whose value is zero.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, ltb
+from std.Bool use Bool, cond, false, ◌&&◌, ◌||◌
+from std.Path use refl, ◌≡◌
+
+-- 0 = FIFO, 1 = LIFO, 2 = priority by token value, older wins ties.
+abbrev pub new_first : ℕ → ℕ → ℕ → Bool
+new_first policy a x = eqb policy 1 || (eqb policy 2 && ltb a x)
+
+-- Return (depth, first, second). A full queue rejects the new item.
+abbrev pub enqueue : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × ℕ × ℕ
+enqueue policy n a b x =
+    cond (eqb n 0) (1, x, 0)
+      (cond (eqb n 1) (cond (new_first policy a x) (2, x, a) (2, a, x)) (n, a, b))
+
+-- Return (depth, first, second, removed). Empty means no item was removed.
+abbrev pub dequeue : ℕ → ℕ → ℕ → ℕ × ℕ × ℕ × ℕ
+dequeue n a b =
+    cond (eqb n 0) (0, a, b, 0)
+      (cond (eqb n 1) (0, 0, 0, a) (1, b, 0, a))
+
+pub enqueue_one : (policy n a b x : ℕ) → n < 2 →
+    (enqueue policy n a b x).0 ≡ n + 1
+enqueue_one policy n a b x room = grind_qf
+
+pub dequeue_one : (n a b : ℕ) → 0 < n → n ≤ 2 →
+    ((dequeue n a b).0 + 1 ≡ n) × ((dequeue n a b).3 ≡ a)
+dequeue_one n a b nonempty bounded = grind_qf
+
+pub full_preserved : (policy a b x : ℕ) → enqueue policy 2 a b x ≡ (2, a, b)
+full_preserved policy a b x = refl
+
+pub empty_preserved : (a b : ℕ) → dequeue 0 a b ≡ (0, a, b, 0)
+empty_preserved a b = refl
+
+pub singleton_roundtrip : (policy x : ℕ) →
+    let q = enqueue policy 0 0 0 x in dequeue q.0 q.1 q.2 ≡ (0, 0, 0, x)
+singleton_roundtrip policy x = refl
+
+-- Observe both removals and the final depth after two insertions.
+abbrev pub drain_pair : ℕ → ℕ → ℕ → ℕ × ℕ × ℕ
+drain_pair policy a x =
+    let q = enqueue policy 0 0 0 a in
+    let r = enqueue policy q.0 q.1 q.2 x in
+    let s = dequeue r.0 r.1 r.2 in
+    let t = dequeue s.0 s.1 s.2 in
+    (s.3, t.3, t.0)
+
+pub fifo_order : (a x : ℕ) → drain_pair 0 a x ≡ (a, x, 0)
+fifo_order a x = refl
+
+pub lifo_order : (a x : ℕ) → drain_pair 1 a x ≡ (x, a, 0)
+lifo_order a x = refl
+
+pub priority_higher : (a x : ℕ) → a < x → drain_pair 2 a x ≡ (x, a, 0)
+priority_higher a x h = grind_qf
+
+pub priority_lower_or_equal : (a x : ℕ) → x ≤ a → drain_pair 2 a x ≡ (a, x, 0)
+priority_lower_or_equal a x h = grind_qf
+
+-- Inspect the choice too, since equal tokens alone cannot distinguish the slots.
+pub priority_tie : (a : ℕ) → new_first 2 a a ≡ false
+priority_tie a = grind_qf
+
+-- Even with arbitrary pre-existing contents, inserting into a valid priority
+-- queue preserves the order of its occupied slots.
+pub priority_preserved : (n a b x : ℕ) → n ≤ 2 → (n ≡ 2 → b ≤ a) →
+    let q = enqueue 2 n a b x in q.0 ≡ 2 → q.2 ≤ q.1
+priority_preserved n a b x bounded ordered full = grind_qf

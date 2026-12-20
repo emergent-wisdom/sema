@@ -1,0 +1,42 @@
+-- StateLock#c9c2. One fused subset, two distinct principals and one lock session.
+-- Membership and both signature checks for this exact write are external evidence.
+-- A closed session grants no right here, irrespective of ordinary access outside it.
+from std.Bool use Bool, false, not, true, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌↔◌
+from std.Path use refl, ◌≡◌
+
+abbrev pub can_write : Bool → Bool → Bool → Bool → Bool
+can_write held member sigA sigB = held && member && sigA && sigB
+
+abbrev pub still_held : Bool → Bool → Bool → Bool
+still_held held complete timeout = held && not complete && not timeout
+
+-- Necessary and sufficient conditions rule out both a unilateral write and a
+-- vacuous implementation that denies everything.
+pub write_iff : (held member sigA sigB : Bool) →
+    (can_write held member sigA sigB ≡ true) ↔
+    ((held ≡ true) × (member ≡ true) × (sigA ≡ true) × (sigB ≡ true))
+write_iff held member sigA sigB = grind_qf
+
+pub release_iff : (complete timeout : Bool) →
+    (still_held true complete timeout ≡ false) ↔ ((complete || timeout) ≡ true)
+release_iff complete timeout = grind_qf
+
+-- A trace consists of (completion, timeout) events for this session.
+abbrev pub held_after : Bool → List (Bool × Bool) → Bool
+held_after held [] = held
+held_after held (e ∷ rest) = held_after (still_held held e.0 e.1) rest
+
+pub no_implicit_reopen : (later : List (Bool × Bool)) → held_after false later ≡ false
+no_implicit_reopen [] = refl
+no_implicit_reopen (e ∷ rest) = no_implicit_reopen rest
+
+-- In this profile a terminal event precedes a simultaneous write. The session
+-- cannot authorize that write or any write after a finite suffix of events.
+pub terminal_blocks_write : (complete timeout member sigA sigB : Bool) →
+    (later : List (Bool × Bool)) → (complete || timeout) ≡ true →
+    can_write (held_after true ((complete, timeout) ∷ later)) member sigA sigB ≡ false
+terminal_blocks_write complete timeout member sigA sigB later ended =
+    let released = (release_iff complete timeout).1 ended in
+    rw (released, no_implicit_reopen later) refl
