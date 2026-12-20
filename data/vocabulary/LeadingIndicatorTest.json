@@ -1,0 +1,30 @@
+{
+  "handle": "LeadingIndicatorTest",
+  "gloss": "Check whether an early observation distinguishes later outcomes without using future information",
+  "mechanism": "Define a population at entry, an early observation window and a later outcome window. Assign cases using only information available by the early cutoff. Compare the subsequent outcomes across those groups and repeat on cases outside the ones used to choose the indicator.",
+  "invariants": [
+    "Eligibility and group assignment use no information from the outcome window.",
+    "Use comparable follow-up periods and account for incomplete observation in each group.",
+    "Keep discovery cases separate from the independent evaluation. Report missing groups as an unresolved comparison."
+  ],
+  "postconditions": [
+    "Report group sizes, observed later outcomes and missing follow-up on the evaluation cases. Limit the finding to predictive separation under the stated conditions."
+  ],
+  "failure_modes": [
+    "A predictor includes part of the very result it is supposed to anticipate.",
+    "New arrivals without time to reach the outcome are counted as failures."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Inference"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:LeadingIndicatorTest#mh:SHA-256:780bfdcf5d4846b2efe00c334b9755568e0a361b12ca323e85ae0fa559070586",
+  "sema_ref": "LeadingIndicatorTest#780b",
+  "sema_stub": "780b",
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
+}

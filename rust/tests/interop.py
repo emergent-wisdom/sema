@@ -179,17 +179,56 @@ def compact_json(value):
 
 
 def check_original_bootstrap():
-    # New rule rows follow the original verified source. Native lookup order may change.
+    # New rows follow both verified editions. Native lookup order may change.
     for path, size, expected in (
         ("variants.jsonl", 617, "1ae6feb7b84c2d58029206a8e2f5a62c1f23aeb35802548c0f2c5dfd0f7125fb"),
+        ("variants.jsonl", 620, "87e5e47d4740e71bdfcab9b6a71200b097910f6d00f26b95f18cd6fe4a2eaa89"),
         (
             "fixtures/predicates.jsonl",
             1234,
             "8a60ff267b79b82e1e419cf782d7c510b8913841f2828a5521d3c8749f017bb6",
         ),
+        (
+            "fixtures/predicates.jsonl",
+            1240,
+            "50daffbf641522687697a05c7fd57c8c57870dd06ae52bc6f7c0478becca4c72",
+        ),
     ):
         prefix = (RATTLE / path).read_bytes().splitlines(keepends=True)[:size]
-        assert hashlib.sha256(b"".join(prefix)).hexdigest() == expected, path
+        assert hashlib.sha256(b"".join(prefix)).hexdigest() == expected, (path, size)
+
+
+def catalog_digest(records):
+    # The catalog binds the complete exports and checks in native lookup order.
+    catalog = b"".join(compact_json(records[name]) + b"\n" for name in sorted(records))
+    return hashlib.sha256(catalog).hexdigest()
+
+
+def check_previous_edition(tool, records):
+    # The previous edition remains a usable subset, but no longer names the whole library.
+    previous = dict(list(records.items())[:620])
+    digest = catalog_digest(previous)
+    assert digest == "429773b1036cab2c93c23b8abe45504c25ceeb978b526954f766c5ac023568fc"
+    names = sorted(previous)
+    cards = [previous[name]["bootstrap"] for name in names]
+    root = _compute_context_hash(cards, names, 64)
+    context = tool("propose_context", refs=names)
+    assert context["catalog_root"] == root
+    assert context["bindings"] == [
+        [card["sema_id"], previous[card["handle"]]["variant_sha256"]] for card in cards
+    ]
+    verified = tool("verify_context", context=context)
+    assert verified["verdict"] == "PROCEED" and verified["variant_checked"] is True
+    old = tool(
+        "handshake",
+        ref="catalog",
+        mode="strict",
+        your_hash=root,
+        your_scheme=CATALOG_ROOT_SCHEME,
+        your_canonicalization=3,
+        your_variant=digest,
+    )
+    assert old["verdict"] == "HALT" and old["variant_checked"] is False
 
 
 def check_variants(tool, cards, directory):
@@ -209,9 +248,9 @@ def check_variants(tool, cards, directory):
             variant=row["variant"], variant_sha256=digest
         ), name
     assert variants.keys() == cards.keys()
-    # The catalog binds the complete exports and checks in native lookup order.
-    catalog = b"".join(compact_json(records[name]) + b"\n" for name in sorted(records))
-    expected = hashlib.sha256(catalog).hexdigest()
+    if directory == RATTLE:
+        check_previous_edition(tool, records)
+    expected = catalog_digest(records)
     roots = tool("root")
     assert roots["variant_catalog_sha256"] == expected
     for scope, key in (("vocab", "semantic_root"), ("catalog", "catalog_root")):
@@ -328,7 +367,7 @@ def check_workspace(binary, cwd, bindings):
         assert tool("payload", ref="Probability", value=1.1)["valid"] is False
     # A previous base library used a smaller index. Its records must never be skipped.
     stored = workspace / f"sema-{len(bindings)}.json"
-    legacy = workspace / f"sema-{len(bindings) - 1}.json"
+    legacy = workspace / "sema-620.json"
     stored.rename(legacy)
     before = legacy.read_bytes()
     result = subprocess.run(
@@ -437,7 +476,7 @@ def main(binary):
     check_original_bootstrap()
     exports = sorted((ROOT / "data/vocabulary").glob("*.json"))
     cards = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in exports}
-    assert len(cards) == len(exports) == 620
+    assert len(cards) == len(exports) == 642
     identities = {
         name: generate_sema_hash(card, canonicalization=3) for name, card in cards.items()
     }

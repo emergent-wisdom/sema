@@ -1,0 +1,30 @@
+{
+  "handle": "ScenarioCoverageCheck",
+  "gloss": "Make each required scenario leave evidence that the run reached it",
+  "mechanism": "Before a run, name the situations that must occur, how each occurrence will be recognized and the minimum number of distinct occurrences required. Reconcile observations from the run with that plan before accepting a coverage claim.",
+  "invariants": [
+    "At least one scenario is required and each minimum is positive.",
+    "Credit evidence of reaching the situation itself. A plan or attempt to induce it is insufficient.",
+    "Count each occurrence at most once per scenario and only within the declared run boundary."
+  ],
+  "postconditions": [
+    "Report which minima were met, which fell short and which could not be assessed. Claim full coverage only when every minimum is evidenced."
+  ],
+  "failure_modes": [
+    "A fault is scheduled but the run ends before the system encounters it.",
+    "Repeated delivery of one observation is mistaken for multiple occurrences."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:ScenarioCoverageCheck#mh:SHA-256:5b91fdbcdb71964fcc7f1bfb8c7f984a2290a4f16b8a9501ff1c56bfde7363d8",
+  "sema_ref": "ScenarioCoverageCheck#5b91",
+  "sema_stub": "5b91",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

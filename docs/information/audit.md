@@ -7,9 +7,9 @@ All audits below are **advisory**. Heuristic audits generate false positives; us
 Source: `sema.audit.hash_validity` (ok)
 
 ```text
-Checking hash validity for 620 patterns (canonicalization v3)...
+Checking hash validity for 642 patterns (canonicalization v3)...
 
-All 620 hashes valid.
+All 642 hashes valid.
 ```
 
 ## Missing or short fields
@@ -17,7 +17,7 @@ All 620 hashes valid.
 Source: `sema.audit.missing_or_short` (ok)
 
 ```text
-Auditing 620 patterns in data/vocabulary...
+Auditing 642 patterns in data/vocabulary...
 ✅ No issues found.
 ```
 
@@ -27,7 +27,7 @@ Source: `sema.audit.graph` (ok)
 
 ```text
 Loading graph...
-Graph loaded with 2591 nodes and 5075 edges.
+Graph loaded with 2701 nodes and 5186 edges.
 Checking for orphaned patterns...
 Checking for orphaned components...
 Checking for missing metadata...
@@ -45,10 +45,10 @@ Source: `sema.audit.rigor` (ok)
 
 ```text
 {
-  "total": 620,
-  "with_invariants": 580,
+  "total": 642,
+  "with_invariants": 602,
   "with_preconditions": 182,
-  "with_postconditions": 175,
+  "with_postconditions": 197,
   "with_all_contract_fields": 169,
   "without_explicit_contracts": 38
 }
@@ -77,9 +77,9 @@ Source: `sema.audit.missing_links` (ok)
 
 ```text
 🔍 Scanning data/vocabulary for missing links...
-Loaded 620 patterns.
+Loaded 642 patterns.
 
-Found 390 potential missing links.
+Found 406 potential missing links.
 
 🔹 AbsenceEvidence
    ❓ Mentions 'Silence' but not linked.
@@ -109,6 +109,8 @@ Found 390 potential missing links.
 🔹 AtomicBid
    ❓ Mentions 'Bid' but not linked.
    ❓ Mentions 'Permission' but not linked.
+🔹 AttemptOutcomeAccounting
+   ❓ Mentions 'State' but not linked.
 🔹 AttentionMarkets
    ❓ Mentions 'Bid' but not linked.
    ❓ Mentions 'Queue' but not linked.
@@ -169,6 +171,8 @@ Found 390 potential missing links.
    ❓ Mentions 'Variable' but not linked.
 🔹 Combine
    ❓ Mentions 'Result' but not linked.
+🔹 CombinedPermissionCheck
+   ❓ Mentions 'Check' but not linked.
 🔹 Compromise
    ❓ Mentions 'Protocol' but not linked.
 🔹 ComputeBudget
@@ -194,6 +198,8 @@ Found 390 potential missing links.
    ❓ Mentions 'Condition' but not linked.
 🔹 DataMinimization
    ❓ Mentions 'Goal' but not linked.
+🔹 DeclaredInputReplay
+   ❓ Mentions 'Judge' but not linked.
 🔹 DeepResearch
    ❓ Mentions 'Plan' but not linked.
    ❓ Mentions 'Search' but not linked.
@@ -216,6 +222,8 @@ Found 390 potential missing links.
 🔹 Distance
    ❓ Mentions 'Identity' but not linked.
    ❓ Mentions 'Metric' but not linked.
+🔹 EditBoundaryCheck
+   ❓ Mentions 'Check' but not linked.
 🔹 Elect
    ❓ Mentions 'Result' but not linked.
 🔹 Eliminate
@@ -244,6 +252,8 @@ Found 390 potential missing links.
    ❓ Mentions 'Noise' but not linked.
 🔹 FinalizedIntervalRead
    ❓ Mentions 'Estimate' but not linked.
+🔹 ForecastAlignment
+   ❓ Mentions 'Compare' but not linked.
 🔹 Forest
    ❓ Mentions 'Topology' but not linked.
    ❓ Mentions 'Tree' but not linked.
@@ -299,6 +309,9 @@ Found 390 potential missing links.
    ❓ Mentions 'Optimize' but not linked.
    ❓ Mentions 'Reframe' but not linked.
    ❓ Mentions 'Translate' but not linked.
+🔹 LeadingIndicatorTest
+   ❓ Mentions 'Check' but not linked.
+   ❓ Mentions 'Compare' but not linked.
 🔹 Leapdebt
    ❓ Mentions 'Work' but not linked.
 🔹 Leapsettle
@@ -347,6 +360,9 @@ Found 390 potential missing links.
 🔹 Observe
    ❓ Mentions 'Actor' but not linked.
    ❓ Mentions 'State' but not linked.
+🔹 OperationMappingCheck
+   ❓ Mentions 'Check' but not linked.
+   ❓ Mentions 'Compare' but not linked.
 🔹 OpportunityCost
    ❓ Mentions 'Resource' but not linked.
 🔹 OptimisticSolver
@@ -476,10 +492,15 @@ Found 390 potential missing links.
    ❓ Mentions 'Step' but not linked.
 🔹 RedTeam
    ❓ Mentions 'Goal' but not linked.
+🔹 ReferenceIntegrityCheck
+   ❓ Mentions 'Check' but not linked.
+   ❓ Mentions 'Compare' but not linked.
 🔹 Refine
    ❓ Mentions 'Critique' but not linked.
 🔹 RegimeSense
    ❓ Mentions 'Score' but not linked.
+🔹 ReproductionCheck
+   ❓ Mentions 'Compare' but not linked.
 🔹 RequestFraming
    ❓ Mentions 'FrameSpec' but not linked.
 🔹 Resonate
@@ -591,6 +612,8 @@ Found 390 potential missing links.
    ❓ Mentions 'Estimate' but not linked.
 🔹 SynergisticMode
    ❓ Mentions 'Protocol' but not linked.
+🔹 TargetBinding
+   ❓ Mentions 'Check' but not linked.
 🔹 TaskLifecycle
    ❓ Mentions 'Heartbeat' but not linked.
    ❓ Mentions 'State' but not linked.
@@ -659,7 +682,7 @@ Found 390 potential missing links.
 Source: `sema.audit.unlinked_mentions` (ok)
 
 ```text
-Scanning 620 patterns for unlinked handle mentions...
+Scanning 642 patterns for unlinked handle mentions...
 
 ⚠️  Abduction:
    • Mentions 'Anomaly' (unlinked). Should it be '{{{ghost}}}'?
@@ -770,6 +793,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Permission' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Subject' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  AttemptOutcomeAccounting:
+   • Mentions 'Identity' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  AttentionMarkets:
    • Mentions 'Bid' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Budget' (unlinked). Should it be '{{{ghost}}}'?
@@ -958,6 +984,8 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Protocol' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Combine:
    • Mentions 'Identity' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  CombinedPermissionCheck:
+   • Mentions 'Role' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  CommitmentDevice:
    • Mentions 'Contract' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Value' (unlinked). Should it be '{{{ghost}}}'?
@@ -1019,6 +1047,11 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Boolean' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Context' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Trait' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  ConditionalFeasibilityTest:
+   • Mentions 'Plan' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  ConfidenceCalibrate:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Noise' (unlinked). Should it be '{{{ghost}}}'?
@@ -1096,12 +1129,19 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Reason' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Cooldown:
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  CorrectionSensitivityTest:
+   • Mentions 'Judge' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Correctionwelcome:
    • Mentions 'Decision' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Correlation:
    • Mentions 'Causation' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  CostBreakdownTest:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Parallel' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Costeer:
    • Mentions 'Silence' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
@@ -1157,6 +1197,15 @@ Scanning 620 patterns for unlinked handle mentions...
 ⚠️  Decision:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Assumption' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  DecisionRedistributionTest:
+   • Mentions 'Outcome' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Trace' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  DeclaredInputReplay:
+   • Mentions 'Equivalence' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Route' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Decompose:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Yield' (unlinked). Should it be '{{{ghost}}}'?
@@ -1287,6 +1336,13 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Edgehold:
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  EditBoundaryCheck:
+   • Mentions 'Check' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  EffectBarrier:
+   • Mentions 'Parallel' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Step' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  EffectDelayCheck:
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  EjectionSeat:
@@ -1313,6 +1369,10 @@ Scanning 620 patterns for unlinked handle mentions...
 ⚠️  EmpathySim:
    • Mentions 'Context' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Simulation' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  EndToEndIncrement:
+   • Mentions 'Observe' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Endsettle:
    • Mentions 'Role' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  EntropyPump:
@@ -1477,6 +1537,12 @@ Scanning 620 patterns for unlinked handle mentions...
 ⚠️  Focalpeer:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Role' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  ForecastAlignment:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Decision' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Event' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Outcome' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Probability' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Forest:
    • Mentions 'Solver' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Topology' (unlinked). Should it be '{{{ghost}}}'?
@@ -1567,6 +1633,10 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Protocol' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Verification' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  GuaranteeTrial:
+   • Mentions 'Proposal' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Step' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  HackDetect:
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Check' (unlinked). Should it be '{{{ghost}}}'?
@@ -1711,6 +1781,10 @@ Scanning 620 patterns for unlinked handle mentions...
 ⚠️  LazyConsensus:
    • Mentions 'Consensus' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Global' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  LeadingIndicatorTest:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Outcome' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Leapdebt:
    • Mentions 'Check' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
@@ -1936,6 +2010,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  OntologyAdapt:
    • Mentions 'Event' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  OperationMappingCheck:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  OpportunityCost:
    • Mentions 'Search' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Value' (unlinked). Should it be '{{{ghost}}}'?
@@ -2104,6 +2181,8 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Search' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  PrespecifiedAnalysis:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Prioritize:
    • Mentions 'Resource' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Score' (unlinked). Should it be '{{{ghost}}}'?
@@ -2272,6 +2351,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Mode' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Risk' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  ReferenceIntegrityCheck:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Identity' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Refine:
    • Mentions 'Assessment' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Condition' (unlinked). Should it be '{{{ghost}}}'?
@@ -2302,6 +2384,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Prompt' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Score' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  RegressionWitness:
+   • Mentions 'Check' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  RegretMinimization:
    • Mentions 'Value' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  ReleaseArtifactVerification:
@@ -2316,6 +2401,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Protocol' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Verification' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  ReproductionCheck:
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Score' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  RequestFraming:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
@@ -2435,6 +2523,9 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'State' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  ScenarioCoverageCheck:
+   • Mentions 'Plan' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  ScopeFreeze:
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Goal' (unlinked). Should it be '{{{ghost}}}'?
@@ -2476,6 +2567,12 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Problem' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Protocol' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Solution' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  SeparateRoleTrial:
+   • Mentions 'Message' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Role' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Trace' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Workflow' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Shard:
    • Mentions 'Decision' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  ShoutWhisper:
@@ -2681,6 +2778,8 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Optimize' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Search' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Signal' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  TargetBinding:
+   • Mentions 'Identity' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  TaskLifecycle:
    • Mentions 'Agent' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Decision' (unlinked). Should it be '{{{ghost}}}'?
@@ -2764,6 +2863,8 @@ Scanning 620 patterns for unlinked handle mentions...
    • Mentions 'Reason' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Value' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Yield' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  UnaidedRecallInterview:
+   • Mentions 'Discover' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Uncertain:
    • Mentions 'Status' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
@@ -2876,7 +2977,7 @@ Scanning 620 patterns for unlinked handle mentions...
 ⚠️  Yield:
    • Mentions 'Ledger' (unlinked). Should it be '{{{ghost}}}'?
 
-Scan complete. Found unlinked handle mentions in 528 patterns.
+Scan complete. Found unlinked handle mentions in 550 patterns.
 ```
 
 ## Semantic similarity between patterns

@@ -1,0 +1,30 @@
+{
+  "handle": "GuaranteeTrial",
+  "gloss": "Establish whether a supplier can meet a promise that a consumer can actually use",
+  "mechanism": "The supplier and consumer state exactly what the supplier promises to deliver. The supplier demonstrates delivery under those conditions. The consumer attempts its next step with only what the guarantee provides. Revise the proposal and repeat when either side falls short.",
+  "invariants": [
+    "Both demonstrations address the same version of the guarantee.",
+    "The consumer exercises a permitted limiting case when one is defined. Additional help outside the guarantee is recorded separately.",
+    "A revised guarantee requires fresh evidence for both sides."
+  ],
+  "postconditions": [
+    "Record what the supplier met, what the consumer could use unaided, and where the two demonstrations still disagree. Limit the claim to the cases tried."
+  ],
+  "failure_modes": [
+    "A sample includes a convenient extra field that the supplier may omit.",
+    "The slower delivery promise is accepted using the trial of the faster one."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:GuaranteeTrial#mh:SHA-256:b324cd773a08d097dd331f6574119961a9acc518b8bd80b213726a0cb0106e18",
+  "sema_ref": "GuaranteeTrial#b324",
+  "sema_stub": "b324",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

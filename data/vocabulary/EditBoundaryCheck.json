@@ -1,0 +1,30 @@
+{
+  "handle": "EditBoundaryCheck",
+  "gloss": "Check that an edit made the requested change and preserved the protected remainder",
+  "mechanism": "Before making an edit, identify what may change and how to compare what must remain intact. Record the original protected properties. On the saved result, check the intended change and compare the protected properties against that baseline.",
+  "invariants": [
+    "Set the boundary and the equivalence rules before inspecting the result.",
+    "Include properties inside the edited region that the edit must preserve.",
+    "Account for the protected remainder, including protected items missing from the result."
+  ],
+  "postconditions": [
+    "Report the requested change, unintended differences and unchecked properties separately. Confirm preservation only for the scope actually checked."
+  ],
+  "failure_modes": [
+    "A spreadsheet displays the correct numbers after a save silently replaces its formulas with constants.",
+    "An editor verifies every surviving item and overlooks a deleted one."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:EditBoundaryCheck#mh:SHA-256:994dfb8541fa599510c57ebafa8a864d09e6fd34abff199a6c79096ab27a2b21",
+  "sema_ref": "EditBoundaryCheck#994d",
+  "sema_stub": "994d",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

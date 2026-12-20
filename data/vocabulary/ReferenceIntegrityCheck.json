@@ -1,0 +1,30 @@
+{
+  "handle": "ReferenceIntegrityCheck",
+  "gloss": "Check that each required reference resolves to the intended kind of target in the delivered version",
+  "mechanism": "Enumerate reference sites and target declarations in a fixed version. Resolve each site under the rules and permissions of the intended reader. Compare the matches with the declared multiplicity, target kind and any required identity.",
+  "invariants": [
+    "Include references in disconnected parts of the declared scope.",
+    "Keep unresolved, ambiguous, inaccessible and wrong-kind targets distinct.",
+    "Use the delivered namespace and version. Local aliases available only to the author cannot supply a missing target."
+  ],
+  "postconditions": [
+    "Report the scope, references checked, violations and unexamined sites. Claim complete integrity only when every required site was checked and satisfies its binding rules."
+  ],
+  "failure_modes": [
+    "The author\u2019s local directory supplies a file missing from the release.",
+    "A duplicate identifier resolves differently for two readers."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:ReferenceIntegrityCheck#mh:SHA-256:92eecf90356c29637eac693008ce44f9b40a3f923676c230aa2dc22473cb0a60",
+  "sema_ref": "ReferenceIntegrityCheck#92ee",
+  "sema_stub": "92ee",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

@@ -20464,5 +20464,599 @@
       ]
     },
     "family_discussion": "RoutingSanityCheck tests whether sample work fits a proposed decomposition. EvaluatorOptimizer uses feedback to improve an output. SelectiveAidEvaluation measures the aid's contribution and the selector's errors before choosing what to improve."
+  },
+  "TargetBinding": {
+    "motivation": {
+      "why_it_exists": "Two files share a title and both are writable. A successful edit followed by a perfect read-back can still damage the wrong file.",
+      "why_this_layer": "Given resolvers and identity rules, a program can compare destinations and refuse an unsafe dispatch.",
+      "removability": "StateAudit checks the effect after a write. ContextFirst asks for context. Neither requires comparing the intended destination with the one the operation will actually reach before it runs."
+    },
+    "usage": {
+      "intended": "Check the project and document behind an edit link.",
+      "future": "Match a sample label to the actual position a laboratory instrument will read.",
+      "broad_contexts": "Documents, database connections and physical inventory.",
+      "every_context_needs": "An intended identity, an independently resolved effective target and a binding valid through use.",
+      "varies": "Identifier scheme, aliases, scope boundaries and who can resolve ambiguity.",
+      "extensions": "A database variant could pin a connection to a database and branch for one transaction."
+    },
+    "design": {
+      "tensions": [
+        "A stale view can invalidate a useful shortcut."
+      ],
+      "tradeoffs": [
+        "Rechecking adds work, especially where stable object handles would suffice."
+      ],
+      "critique": [
+        "Two accounts have an inbox named Orders. Both allow edits. Select account A, then switch the session to B. The operation must remain bound to A or stop."
+      ]
+    },
+    "family_discussion": "ConfusedDeputy checks authority. ToolInvoke performs the call. TargetBinding catches a permitted call to an unintended object."
+  },
+  "RegressionWitness": {
+    "motivation": {
+      "why_it_exists": "A test that has always passed may also pass when the old bug returns.",
+      "why_this_layer": "With versions, an oracle and a failure matcher supplied, the two runs and their comparison are mechanical.",
+      "removability": "DetectorSelfTest challenges a detector with a fault. This check also requires the corrected version to pass the same case and keeps the pair as evidence for later changes."
+    },
+    "usage": {
+      "intended": "Keep a rounding case that lost a cent on a previous invoice.",
+      "future": "Check a routing policy that formerly sent a particular request to the wrong desk.",
+      "broad_contexts": "Accounting, routing rules and data conversion.",
+      "every_context_needs": "A specific failure, a stable reproducer, an independent expectation and comparable runs.",
+      "varies": "How to reconstruct the old behavior and how often the check is rerun.",
+      "extensions": "A conversion variant could keep the smallest original input with the faulty transformation."
+    },
+    "design": {
+      "tensions": [
+        "A historical environment may no longer be reproducible."
+      ],
+      "tradeoffs": [
+        "A preserved case catches recurrence within the case and can miss neighboring defects."
+      ],
+      "critique": [
+        "The old system times out before evaluating the disputed result. The new one succeeds. The test has yet to demonstrate that it detects this defect."
+      ]
+    },
+    "family_discussion": "FailurePreservingReduction shrinks a failing case. MeaningChangeSweep checks readers after a meaning changes. This case also applies when the required meaning has stayed fixed."
+  },
+  "SeparateRoleTrial": {
+    "motivation": {
+      "why_it_exists": "An agent can write a request, approve it and execute it from memory. Three agents may discover that nobody sent the approved version.",
+      "why_this_layer": "The trial needs participants with independent state. One operator remembering both sides defeats the test.",
+      "removability": "Handoff transfers authority across a known boundary. This trial can uncover a boundary where nobody realized an exchange was required."
+    },
+    "usage": {
+      "intended": "Have separate agents prepare and fulfill the same order using only the recorded workflow.",
+      "future": "Ask an archivist to locate an item using only the accession information a contributor supplies.",
+      "broad_contexts": "Agent teams, order processing and archive intake.",
+      "every_context_needs": "A working combined case, isolated participants, explicit channels and a common test of success.",
+      "varies": "Which roles to separate, which state is shared and how assistance is logged.",
+      "extensions": "A service variant could replay a successful single-account transaction under separate operator accounts."
+    },
+    "design": {
+      "tensions": [
+        "Differences in experience can resemble missing information."
+      ],
+      "tradeoffs": [
+        "A paired trial costs more than inspecting the workflow but exposes reliance on memory and permissions."
+      ],
+      "critique": [
+        "The first operator quietly tells the second which revision to ship. Delivery succeeds. Record an assisted completion and the missing revision reference."
+      ]
+    },
+    "family_discussion": "FreshReaderTest probes comprehension of a text. RoutingSanityCheck checks assignment. DogfoodFirst exercises the creation in the hands of its maker. This trial takes shared private state away."
+  },
+  "CombinedPermissionCheck": {
+    "motivation": {
+      "why_it_exists": "An agent can legitimately submit an expense and legitimately review expenses. The two grants together may allow it to approve its own submission.",
+      "why_this_layer": "Once the policy and effective rights are supplied, set membership decides the check.",
+      "removability": "Permission describes one grant. ConfusedDeputy checks whose rights apply. Even the right caller can accumulate a prohibited combination."
+    },
+    "usage": {
+      "intended": "Keep the ability to submit a payment and to release that same payment separate.",
+      "future": "Check whether one account would gain both the authority to change a grading rubric and to approve its own grade.",
+      "broad_contexts": "Finance, review systems and shared administration.",
+      "every_context_needs": "An effective rights inventory, a scope, an incompatibility policy and a decision tied to the grant operation.",
+      "varies": "How to resolve delegation, which combinations are prohibited and how to serialize changes.",
+      "extensions": "An approval service could bind issuance to the version of its role directory."
+    },
+    "design": {
+      "tensions": [
+        "Counting rights that cannot be used together can block legitimate work."
+      ],
+      "tradeoffs": [
+        "Strict evaluation costs additional lookups where authority is distributed."
+      ],
+      "critique": [
+        "Two requests grant complementary rights. Approve both against the same starting state and the policy fails. The later grant must face the updated state."
+      ]
+    },
+    "family_discussion": "PermissionEscalate routes requests for additional approval. This check also applies to ordinary grants issued without escalation."
+  },
+  "ScenarioCoverageCheck": {
+    "motivation": {
+      "why_it_exists": "A clean test suite can turn green without ever taking the recovery path it was meant to check.",
+      "why_this_layer": "With occurrence rules and event identities supplied, reconciliation is mechanical.",
+      "removability": "DetectorSelfTest checks the response to known faults. This check establishes whether any required situation, faulty or ordinary, occurred before interpreting the response."
+    },
+    "usage": {
+      "intended": "Confirm that a recovery drill actually lost the primary control channel before judging recovery.",
+      "future": "Verify that a training exercise included both an ordinary intake and an escalation.",
+      "broad_contexts": "Software qualification, operator drills and service rehearsals.",
+      "every_context_needs": "A prior coverage obligation and attributed evidence for distinct occurrences.",
+      "varies": "Whether occurrence is recorded by a trace, a sensor or an observer and how many cases are required.",
+      "extensions": "A simulator could require entry into every safety mode."
+    },
+    "design": {
+      "tensions": [
+        "The easiest marker to collect may fire before the situation exists."
+      ],
+      "tradeoffs": [
+        "Instrumentation adds work and can change timing."
+      ],
+      "critique": [
+        "Three probes share one occurrence ID. A requirement for three independent occurrences remains unmet. Passing this check establishes exposure only, leaving correctness to a separate test."
+      ]
+    },
+    "family_discussion": "Trace records what ran. AbsenceEvidence limits conclusions from silence. This check explicitly reconciles the required cases with what the record demonstrates."
+  },
+  "EffectBarrier": {
+    "motivation": {
+      "why_it_exists": "All destinations accepted a copy job. Deleting the original still loses data if one destination never stored its copy.",
+      "why_this_layer": "Given a required set and valid observations, the release condition is decidable.",
+      "removability": "StateAudit checks an individual write. A quorum can count responses. This condition binds a downstream step to the particular effects that every required destination must independently exhibit."
+    },
+    "usage": {
+      "intended": "Read back the committed copies from each destination before retiring the original.",
+      "future": "Wait for measured room conditions before moving a collection into storage.",
+      "broad_contexts": "Multi-site storage, coordinated equipment and physical transfers.",
+      "every_context_needs": "A nonempty required set, run-bound observations, a deadline and a dependent step.",
+      "varies": "How to observe effects, how long evidence remains current and the response to expiry.",
+      "extensions": "A storage variant could require independent reads at the promised durability level."
+    },
+    "design": {
+      "tensions": [
+        "Independence of evidence depends on how the observation was obtained."
+      ],
+      "tradeoffs": [
+        "One unresponsive target can stall the entire step. Use this only when every listed effect is necessary."
+      ],
+      "critique": [
+        "Four receipts arrive for four required targets. Two concern the same target. The missing target keeps the barrier closed even when all receipts say success."
+      ]
+    },
+    "family_discussion": "Heartbeat establishes liveness. CausalBarrier orders messages. A scenario can occur without producing its required effect. This barrier requires evidence of the effect itself before releasing further work."
+  },
+  "ForecastAlignment": {
+    "motivation": {
+      "why_it_exists": "The word likely can lead a scheduler to reserve a backup while the person making the forecast expects no action.",
+      "why_this_layer": "The speaker and listener contribute separate interpretations.",
+      "removability": "Probability represents a chance. ConfidenceCalibrate compares predictions with outcomes. Here the error can be found before an outcome, by comparing what one party conveyed with what another understood."
+    },
+    "usage": {
+      "intended": "Check what a delivery forecast means before reserving extra capacity.",
+      "future": "Clarify an agent’s estimate of finishing a research task before transferring work.",
+      "broad_contexts": "Scheduling, resource planning and agent coordination.",
+      "every_context_needs": "A common event, independent readings of one verbal forecast and a record of the difference.",
+      "varies": "Permitted intervals, action thresholds and how to handle a disagreement.",
+      "extensions": "A dispatch variant could require an explicit action whenever the readings straddle a capacity threshold."
+    },
+    "design": {
+      "tensions": [
+        "Demanding precise numbers can manufacture false confidence."
+      ],
+      "tradeoffs": [
+        "Intervals preserve uncertainty but may leave a decision unresolved."
+      ],
+      "critique": [
+        "The speaker means a 60 percent chance and the listener hears 85 percent. The booking rule changes at 75 percent. Even if both later settle on 70 percent, retain the original discrepancy."
+      ]
+    },
+    "family_discussion": "Meaningpause asks the speaker to confirm a paraphrase. This protocol preserves both initial numerical readings before either side hears the other. Belongbend studies movement toward a group view."
+  },
+  "CorrectionSensitivityTest": {
+    "motivation": {
+      "why_it_exists": "A system that changes its answer whenever challenged can appear unusually receptive on a test that presents only good advice.",
+      "why_this_layer": "One evaluator can design and assess this comparison. Judgment is needed to choose credible matched challenges.",
+      "removability": "Correctionwelcome protects the person speaking up. This trial tests the receiver by varying whether the challenge is justified while keeping pressure comparable."
+    },
+    "usage": {
+      "intended": "Evaluate an assistant responding to suggested changes in a worked calculation.",
+      "future": "Compare how reviewers react to sound and unsound proposed corrections to a classification.",
+      "broad_contexts": "Agent evaluation, moderation and training.",
+      "every_context_needs": "An independent standard, initial answers, both directions of challenge and separate outcome counts.",
+      "varies": "How to match challenge strength and handle partial credit.",
+      "extensions": "An evaluation variant could also record unchanged answers without a challenge to measure spontaneous changes."
+    },
+    "design": {
+      "tensions": [
+        "A polished falsehood may be more convincing than a plainly phrased truth."
+      ],
+      "tradeoffs": [
+        "Paired reporting costs more examples but prevents improvements and reversals from cancelling in a headline score."
+      ],
+      "critique": [
+        "An agent repairs eight wrong answers and abandons eight right ones. A net change of zero hides both behaviors. The design alone cannot isolate every cause of a revision."
+      ]
+    },
+    "family_discussion": "DistinguishingTest selects observations to separate hypotheses. Belongbend compares private and public positions. This test grades movement in both directions against an independent answer key."
+  },
+  "ConditionalFeasibilityTest": {
+    "motivation": {
+      "why_it_exists": "Teams can spend months resolving the first obstacle before discovering that success there would still leave the plan unusable.",
+      "why_this_layer": "One planner can run the test. Assessing which constraints survive the substitution requires judgment.",
+      "removability": "Build can test the risky component itself. This procedure grants that component its promised result to discover what would still fail elsewhere."
+    },
+    "usage": {
+      "intended": "Give a planning agent an ideal route and see whether the loading schedule can still be met.",
+      "future": "Supply an example translation with the promised delay and try to finish a live captioning workflow.",
+      "broad_contexts": "Logistics, research planning and service design.",
+      "every_context_needs": "One explicitly bounded substitute, a real downstream attempt and a conclusion limited to the tested conditions.",
+      "varies": "The form of the substitute, acceptable fidelity and the cost of the rehearsal.",
+      "extensions": "A contracting variant could supply an agreed sample delivery to a buyer before a supplier invests in capacity."
+    },
+    "design": {
+      "tensions": [
+        "It is easy to smuggle in a second assumption."
+      ],
+      "tradeoffs": [
+        "An early negative result can redirect investment, while a positive result remains conditional."
+      ],
+      "critique": [
+        "An ideal route takes 20 minutes but the mock returns it after the only truck has gone. Better routing alone cannot meet this dispatch deadline."
+      ]
+    },
+    "family_discussion": "Assumption records an unverified premise. Prototype supplies a sample. This test deliberately holds one obstacle aside and looks for another."
+  },
+  "GuaranteeTrial": {
+    "motivation": {
+      "why_it_exists": "Two parties can agree on a document format while the recipient depends on a field the agreement leaves optional.",
+      "why_this_layer": "The parties control different sides of an exchange and must demonstrate each side separately.",
+      "removability": "Overlap finds terms both parties accept. The trial asks whether the supplier can meet those terms and the consumer can work with the least they permit."
+    },
+    "usage": {
+      "intended": "Test a supplier’s smallest valid order record against the receiving agent’s booking operation.",
+      "future": "Try an agreed minimum notice period with both a dispatcher and a receiving team.",
+      "broad_contexts": "Data interchange, scheduling and service agreements.",
+      "every_context_needs": "One promise, evidence of delivery and a consumer trial without unpromised extras.",
+      "varies": "How many boundary cases to exercise, who witnesses the trials and what counts as timely delivery.",
+      "extensions": "A message protocol could require a test that omits each optional field and one that omits all of them together."
+    },
+    "design": {
+      "tensions": [
+        "One limiting case may miss another combination of optional features."
+      ],
+      "tradeoffs": [
+        "A practical demonstration costs more than assent and gives more specific evidence of feasibility."
+      ],
+      "critique": [
+        "The sample booking contains an optional address. Remove it as the agreement permits. If fulfillment stops, acceptance of the original sample was insufficient."
+      ]
+    },
+    "family_discussion": "AcceptSpec defines acceptance criteria. Compromise negotiates preferences. This trial checks both sides of one candidate guarantee without claiming it is the weakest possible agreement."
+  },
+  "OperationMappingCheck": {
+    "motivation": {
+      "why_it_exists": "Two agents can agree on the meaning of an object and still disagree on what cancelling or updating it will do.",
+      "why_this_layer": "Given the two operations, mappings and comparison rules, a test runner can perform both paths.",
+      "removability": "Roundtrace checks a round trip. This test compares the consequences of acting on either side of the mapping. It specializes a relation between runs to the translation of operations."
+    },
+    "usage": {
+      "intended": "Check that cancelling a reservation through either system releases the same capacity.",
+      "future": "Convert units before and after applying a price increment to expose a rounding disagreement.",
+      "broad_contexts": "Interoperable tools, simulation models and accounting systems.",
+      "every_context_needs": "A mapping, paired operations, aligned starting states and an explicit comparison of effects.",
+      "varies": "Supported directions, observable effects and equivalence tolerances.",
+      "extensions": "A scheduling variant could include the notifications emitted by each system."
+    },
+    "design": {
+      "tensions": [
+        "A coarse comparison can hide real side effects."
+      ],
+      "tradeoffs": [
+        "Extra cases expose more discrepancies but cannot prove equivalence of arbitrary operations."
+      ],
+      "critique": [
+        "Both calendars show the event as cancelled. Only one frees the room. Comparing event status alone misses the failure."
+      ]
+    },
+    "family_discussion": "OntologyHandshake maps terms. CompatibilityCheck checks direct compatibility. MetamorphicTesting provides the general comparison method. This specialization requires the two orders of execution and translation."
+  },
+  "EditBoundaryCheck": {
+    "motivation": {
+      "why_it_exists": "An edit can achieve its purpose and still destroy unrelated work.",
+      "why_this_layer": "With the boundary, item identities and comparison rules supplied, a program can perform the checks.",
+      "removability": "StateAudit can confirm the requested state. This check also requires an explicit protected remainder and a baseline that survives deletion of a protected item."
+    },
+    "usage": {
+      "intended": "Change quantities while preserving the relationships that recalculate totals.",
+      "future": "Revise the wording on a form while preserving its field identifiers and routing.",
+      "broad_contexts": "Documents, configuration changes and structured records.",
+      "every_context_needs": "A previously defined change boundary, preserved properties and a before-and-after comparison.",
+      "varies": "Which differences are immaterial and how to match corresponding items.",
+      "extensions": "An application could check behavior by changing one input on a disposable copy."
+    },
+    "design": {
+      "tensions": [
+        "A byte comparison can reject harmless rewrites. A visual comparison can miss changed behavior."
+      ],
+      "tradeoffs": [
+        "A narrow protected set costs less to check and justifies a narrower claim."
+      ],
+      "critique": [
+        "The total still reads 42 but stops changing when a quantity changes. A check of the displayed value passes. A check of the protected formula fails."
+      ]
+    },
+    "family_discussion": "Roundtrace diagnoses losses in a conversion. ReleaseArtifactVerification binds evidence to the delivered version. This check distinguishes authorized change from collateral effects on that version."
+  },
+  "DecisionRedistributionTest": {
+    "motivation": {
+      "why_it_exists": "A central desk can look expensive until every team has to interpret the same rules without it.",
+      "why_this_layer": "One analyst can reconstruct both designs. It takes judgment to recognize the same decision in different procedures.",
+      "removability": "Parsimony asks whether removing a part loses a function. When both alternatives work, this test exposes the new distribution of decisions needed to keep that function."
+    },
+    "usage": {
+      "intended": "Compare a central purchasing desk with teams ordering directly under the same spending rules.",
+      "future": "Compare a shared data adapter with each caller interpreting the source format.",
+      "broad_contexts": "Organizational design, software interfaces and shared services.",
+      "every_context_needs": "Comparable outcomes, responsibilities in both designs and a trace of who takes each decision.",
+      "varies": "Level of detail, which cases represent use and how repeated work is valued.",
+      "extensions": "A service review could estimate training effort from the decisions each new user must learn."
+    },
+    "design": {
+      "tensions": [
+        "A common decision can be cheaper when centralized and better informed when local."
+      ],
+      "tradeoffs": [
+        "The trace makes a tradeoff visible without deciding it for the organization."
+      ],
+      "critique": [
+        "Remove the purchasing desk and delegate every exception to local teams. Purchases still arrive. The added decisions about eligibility and policy interpretation belong in the comparison."
+      ]
+    },
+    "family_discussion": "RoutingSanityCheck checks where tasks go in one decomposition. DecompositionGate tests a proposed set of dimensions. This comparison follows individual decisions across two workable designs."
+  },
+  "PrespecifiedAnalysis": {
+    "motivation": {
+      "why_it_exists": "When a comparison has many possible measures, a surprising winner can always look like the goal after the fact.",
+      "why_this_layer": "One analyst can carry out the procedure. Deciding whether a departure changes the claim requires judgment.",
+      "removability": "Experiment controls what differs between groups. The same groups can support many analyses. This procedure fixes how the evidence will be read and makes later deviations visible."
+    },
+    "usage": {
+      "intended": "Record a conversion comparison before reviewing customer behavior.",
+      "future": "Set the benchmark cases, metric and end condition before comparing two agents.",
+      "broad_contexts": "Product experiments, benchmark comparisons and policy evaluations.",
+      "every_context_needs": "An identifiable prior plan, a record of what actually ran and an account of subsequent changes.",
+      "varies": "Statistical method, disclosure format and which adaptive rules the plan permits.",
+      "extensions": "A sequential study could specify intermediate examinations and stopping criteria in advance."
+    },
+    "design": {
+      "tensions": [
+        "Unexpected evidence can justify a new analysis without making it a prior prediction."
+      ],
+      "tradeoffs": [
+        "Keeping the original analysis visible can cost an extra run."
+      ],
+      "critique": [
+        "The original result was neutral. A subgroup looks promising. Report both and test that subgroup on fresh cases before treating the exploratory finding as confirmed."
+      ]
+    },
+    "family_discussion": "CounterfactualAnchor preserves a prediction. OptimalStop selects a stopping point. This procedure checks the timing and consistency of the whole analysis plan."
+  },
+  "EndToEndIncrement": {
+    "motivation": {
+      "why_it_exists": "Teams can finish a stack of deliverables and still have no way to show that a user can complete one task.",
+      "why_this_layer": "A planner can propose the cut alone. Judgment decides whether the result matters to the intended user.",
+      "removability": "Decompose can divide work by component. This strategy selects the boundary of each increment by the result it can demonstrate across components."
+    },
+    "usage": {
+      "intended": "Deliver one request type from intake through confirmation before adding a second.",
+      "future": "Prove one archival item can be deposited, indexed and retrieved before expanding the collection.",
+      "broad_contexts": "Service design, software delivery and operational rollouts.",
+      "every_context_needs": "An outcome per increment, a way to demonstrate it and stated prerequisites.",
+      "varies": "Which users count, which capabilities belong in the first increment and how to manage common infrastructure.",
+      "extensions": "A product variant could require a demonstration by a representative user."
+    },
+    "design": {
+      "tensions": [
+        "Very narrow increments can duplicate integration work."
+      ],
+      "tradeoffs": [
+        "Early evidence of integration may justify that additional cost."
+      ],
+      "critique": [
+        "A form saves a request, but the only way to retrieve it is an unfinished reporting service. Treat saving as enabling work unless storage alone was the agreed observable result."
+      ]
+    },
+    "family_discussion": "Canary exposes a limited deployment. ManifestPlanning declares deliverables and dependencies. This strategy chooses the unit of delivery before either step."
+  },
+  "AttemptOutcomeAccounting": {
+    "motivation": {
+      "why_it_exists": "A system reports 100 dispatches and 100 delivery receipts. One receipt was duplicated. Another parcel has no known outcome.",
+      "why_this_layer": "A program can reconcile identifiers once the caller defines the unit and settlement rule.",
+      "removability": "SurvivorCorrect seeks missing failures in the evidence. This procedure prevents losing them by tracking every attempt and leaving unknown outcomes visible."
+    },
+    "usage": {
+      "intended": "Reconcile submitted orders with accepted, declined and pending orders.",
+      "future": "Trace delegated jobs from dispatch through confirmed completion or reported failure.",
+      "broad_contexts": "Agent work, orders and message delivery.",
+      "every_context_needs": "A common unit, a result source, an observation cutoff and one disposition per attempt.",
+      "varies": "Whether a retry is a new attempt, the identity scheme and which evidence settles a result.",
+      "extensions": "A workflow variant could distinguish rejected requests from failures after acceptance."
+    },
+    "design": {
+      "tensions": [
+        "An unresolved outcome is often exactly what a report needs to expose."
+      ],
+      "tradeoffs": [
+        "Per-attempt evidence can require more retention than aggregate counters."
+      ],
+      "critique": [
+        "Two requests produce two identical success records for the first request. The correct report shows one success and one unresolved attempt."
+      ]
+    },
+    "family_discussion": "StateAudit checks a single change. FinalizedIntervalRead governs finality. EffectBarrier gates a next action, while this procedure accounts for a population even when many attempts fail."
+  },
+  "LeadingIndicatorTest": {
+    "motivation": {
+      "why_it_exists": "A team may invest in an early milestone when the apparent association comes from measuring long-standing users and newcomers for different lengths of time.",
+      "why_this_layer": "One analyst can make the comparison. Selecting fair groups and interpreting missing observations requires judgment.",
+      "removability": "Metricmirror asks what measuring a target does to behavior. This test asks whether the early signal separates outcomes on later unseen cases in the first place."
+    },
+    "usage": {
+      "intended": "Check whether completing an introductory exercise predicts independent work a month later.",
+      "future": "Check whether early queue growth predicts a missed delivery window.",
+      "broad_contexts": "Learning, service operations and retention studies.",
+      "every_context_needs": "An early signal, later outcomes, disjoint evaluation cases and comparable exposure to observation.",
+      "varies": "Entry conditions, time periods, error costs and how to handle incomplete follow-up.",
+      "extensions": "A forecasting variant could repeat the evaluation on successive time periods to check stability."
+    },
+    "design": {
+      "tensions": [
+        "A strong predictor can be a poor intervention target."
+      ],
+      "tradeoffs": [
+        "Waiting for follow-up slows decisions and avoids crediting an early signal for information acquired later."
+      ],
+      "critique": [
+        "A course uses week-four results to decide who counted as engaged in week one. Reconstruct the groups using week-one records alone. If that is impossible, the predictive claim remains untested."
+      ]
+    },
+    "family_discussion": "Correlation measures association. SurvivorCorrect looks for missing failures. FinalizedIntervalRead closes one interval. This test separates the timing of prediction from evaluation."
+  },
+  "ReferenceIntegrityCheck": {
+    "motivation": {
+      "why_it_exists": "A package can parse correctly even when an edge points to a missing object or a link resolves to a different edition.",
+      "why_this_layer": "Given a resolver and binding rules, a program can test the sites.",
+      "removability": "ConceptAnchor binds a meaning to immutable content. This check also handles ordinary names, scoped links and duplicate declarations across a whole artifact, including disconnected pieces."
+    },
+    "usage": {
+      "intended": "Resolve the required links in a packaged vocabulary under its declared edition.",
+      "future": "Check each connector in a diagram against the supplied node and port declarations.",
+      "broad_contexts": "Packages, diagrams, document collections and manifests.",
+      "every_context_needs": "A fixed scope, a reference inventory, reader resolution rules and a test for acceptable targets.",
+      "varies": "Permitted multiplicity, external references, access rights and treatment of optional sites.",
+      "extensions": "A vocabulary variant could require the exact digest and handle recorded at each dependency."
+    },
+    "design": {
+      "tensions": [
+        "An inaccessible target may exist even though a reader cannot use it."
+      ],
+      "tradeoffs": [
+        "Enumerating disconnected objects takes additional work and catches defects missed by a walk from one root."
+      ],
+      "critique": [
+        "A diagram has two disconnected groups. The first is sound and the second contains a missing endpoint. Traversal from the first group alone cannot establish integrity."
+      ]
+    },
+    "family_discussion": "Validate checks form. InternalConsistency checks propositions. TargetBinding protects a proposed operation against a wrong destination, while this check examines an artifact’s entire set of references."
+  },
+  "ReproductionCheck": {
+    "motivation": {
+      "why_it_exists": "Matching the number alone can allow a failed attempt to pass. A difference under changed conditions can also be mistaken for a refutation.",
+      "why_this_layer": "Reviewing material differences can require domain judgment even when the arithmetic is exact.",
+      "removability": "Verification permits many forms of evidence. A reproduction requires agreement about which conditions matter and a separate verdict on whether those conditions were met."
+    },
+    "usage": {
+      "intended": "Replay a reported benchmark with a recorded evaluation population and tolerance.",
+      "future": "Recompute a published total from an archived ledger using the original cutoff rules.",
+      "broad_contexts": "Benchmarks, analyses and accounting reports.",
+      "every_context_needs": "A pinned claim, prior agreement rules, an attempted rerun and separate judgments of comparability and result.",
+      "varies": "Which differences are material, how to treat random variation and how many trials are needed.",
+      "extensions": "A numerical variant could record the rounding policy and distinguish sampling uncertainty from execution error."
+    },
+    "design": {
+      "tensions": [
+        "A narrow rule rejects harmless variations while a loose one hides changed conditions."
+      ],
+      "tradeoffs": [
+        "Recording deviations costs time and keeps a result interpretable."
+      ],
+      "critique": [
+        "Two reports both show 94 percent. One excludes all incomplete cases and the other counts them as failures. Under a fixed population and counting rule those numbers are incomparable."
+      ]
+    },
+    "family_discussion": "SpecBinding connects an implementation to a specification. ReleaseArtifactVerification connects checks to an artifact. Leapsettle deliberately varies conditions. Here the comparison depends on maintaining the ones that matter."
+  },
+  "UnaidedRecallInterview": {
+    "motivation": {
+      "why_it_exists": "An interviewer can hear their own theory repeated and mistake the repetition for a second source.",
+      "why_this_layer": "The account and the interviewer’s hypotheses originate with different parties.",
+      "removability": "An interview can ask questions in exactly the right order and still plant its answer in the opening sentence. This procedure preserves the boundary between recall and suggestion."
+    },
+    "usage": {
+      "intended": "Ask a customer what happened the last time they abandoned an order before suggesting price as a reason.",
+      "future": "Collect an incident account before describing the team’s suspected explanation.",
+      "broad_contexts": "User research, operational reviews and discovery conversations.",
+      "every_context_needs": "A respondent with relevant experience, an open invitation, and a record of what preceded each suggestion.",
+      "varies": "The acceptable prompt format, recording method and follow-up strategy.",
+      "extensions": "A team review could collect accounts independently before anyone hears a common explanation."
+    },
+    "design": {
+      "tensions": [
+        "Even an open question can narrow recall through its framing."
+      ],
+      "tradeoffs": [
+        "A longer opening allows unexpected evidence to emerge."
+      ],
+      "critique": [
+        "Ask whether a delay caused the cancellation. A yes can count as a prompted response. It cannot count as a delay the respondent spontaneously named."
+      ]
+    },
+    "family_discussion": "FreshReaderTest checks comprehension of an artifact. DistinguishingTest helps choose subsequent probes. This interview preserves the independent account those probes might otherwise alter."
+  },
+  "DeclaredInputReplay": {
+    "motivation": {
+      "why_it_exists": "A system can reproduce a result repeatedly in one session while depending on information absent from its declared inputs.",
+      "why_this_layer": "An executable harness can replay the inputs and compare observations under a supplied rule.",
+      "removability": "Trace permits gaps. SimulationTrace concerns a predicted sequence. This procedure actively changes the surrounding history and requires regeneration from the declared inputs."
+    },
+    "usage": {
+      "intended": "Seek directly to a frame after different prior frames and compare it with a fresh render.",
+      "future": "Run an allocation calculation in fresh processes with different local clocks and the same recorded inputs.",
+      "broad_contexts": "Agent simulations, rendering and calculations.",
+      "every_context_needs": "Explicit state and inputs, a fixed implementation, a fresh execution and at least one deliberate variation outside the declared inputs.",
+      "varies": "Which disturbances to test, how external observations are captured and what equivalence means.",
+      "extensions": "A simulator could record event order alongside the random generator and its initial state."
+    },
+    "design": {
+      "tensions": [
+        "The same output under one disturbance does not prove that all hidden dependencies have been found."
+      ],
+      "tradeoffs": [
+        "More controlled inputs make replays more diagnostic and increase the cost of capture."
+      ],
+      "critique": [
+        "The same scene at the same instant changes after a different navigation history. The declared input record is insufficient for this case even if ordinary playback looks stable."
+      ]
+    },
+    "family_discussion": "MetamorphicTesting supplies the general idea of related trials. ReproductionCheck asks whether two studies are comparable. This procedure deliberately varies a suspected hidden input."
+  },
+  "CostBreakdownTest": {
+    "motivation": {
+      "why_it_exists": "A 50 percent improvement to one step can leave the end user waiting exactly as long as before.",
+      "why_this_layer": "An analyst must select a representative workload and decide which costs can affect the outcome.",
+      "removability": "Prioritize ranks opportunities and Experiment compares alternatives. Neither requires reconciling measured parts with the total before and after the change."
+    },
+    "usage": {
+      "intended": "Break down a slow page load, improve the suspected limiting resource and repeat the same page load.",
+      "future": "Trace delays in a dispatch process where packing and authorization run concurrently.",
+      "broad_contexts": "Service latency, operations and resource use.",
+      "every_context_needs": "A measurable whole, attributable parts, a targeted change and a second measurement of both levels.",
+      "varies": "Which costs can be added, what variation matters and how to represent overlapping work.",
+      "extensions": "A timing variant could identify which path controls the finish time."
+    },
+    "design": {
+      "tensions": [
+        "The largest measured share can be expensive to change or irrelevant to the limiting path."
+      ],
+      "tradeoffs": [
+        "Measuring the whole again costs time but detects work shifted elsewhere."
+      ],
+      "critique": [
+        "Packing falls from eight minutes to four. Authorization still takes ten minutes in parallel. Report the local saving and the unchanged ten-minute completion time."
+      ]
+    },
+    "family_discussion": "Optimize tracks a chosen objective. This procedure checks the link between a proposed local saving and a measured system result, including a null result."
   }
 }

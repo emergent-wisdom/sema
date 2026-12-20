@@ -1,0 +1,35 @@
+{
+  "handle": "OperationMappingCheck",
+  "gloss": "Check whether an operation retains its effect across two representations",
+  "mechanism": "Apply {{metamorphic_testing}} to a translation. For each declared direction, pair an operation in one representation with its counterpart in the other. From the same starting case, compare applying the operation before translation with translating first and applying the counterpart. Compare declared effects as well as resulting state.",
+  "invariants": [
+    "Fix the supported starting states, operation pairs and equivalence rule before running the comparisons. A claim of agreement needs at least one operation pair executed on a common case.",
+    "Both paths start from corresponding states and compare outcomes under the same conditions.",
+    "Record unsupported operations, refusals and missing observations explicitly."
+  ],
+  "postconditions": [
+    "Report which cases agree, differ or remain unresolved in each tested direction. Make no claim for untested cases."
+  ],
+  "failure_modes": [
+    "A translated record makes a perfect round trip while its update affects a different field.",
+    "A failed operation is discarded from one side of the comparison."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:OperationMappingCheck#mh:SHA-256:3f1d43826bd2bdac6b544aad150b0fbadc08d704a920653f550df5d21a6bca34",
+  "sema_ref": "OperationMappingCheck#3f1d",
+  "sema_stub": "3f1d",
+  "dependencies": {
+    "composes_with": {
+      "metamorphic_testing": "sema:MetamorphicTesting#mh:SHA-256:7129619c60f2d3773b9a985ae4365bf2dbdba782131b9c804e079142656dae9c"
+    }
+  },
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

@@ -2,13 +2,13 @@
 
 ## System Status
 
-- **Semantic-set Root**: `964fdc1a79e0631a85e03b4caa9cc62eb3bf65266c9cc468393aab4925f5751a`
+- **Semantic-set Root**: `104b6891226063b0ff39301e5ac07dd53e73aa1286f182ada75ceba6c9fa02be`
 - **Semantic-set Scheme**: `sema-semantic-set-v1`
-- **Catalog Root**: `7d10c9f18cab1b2f9eec9cf1132683ab1e0790567e035eece773f22dce8821d1`
+- **Catalog Root**: `8cf80833e759f443af85231907b9ee63c065296a25b26bbea04d28b29f38cf81`
 - **Catalog Scheme**: `sema-catalog-v1`
-- **Pattern Count**: 620
-- **Unique Definition Count**: 620
-- **Verified Against Semantic Root**: `964fdc1a79e0631a…`
+- **Pattern Count**: 642
+- **Unique Definition Count**: 642
+- **Verified Against Semantic Root**: `104b6891226063b0…`
 
 ## Usage
 
@@ -24,7 +24,7 @@ rules](../specification/schema.md) for how v3 also preserves placeholder binding
 import json
 
 # Agent A shares semantic-set root + scheme
-semantic_root_A = "964fdc1a79e0631a85e03b4caa9cc62eb3bf65266c9cc468393aab4925f5751a"
+semantic_root_A = "104b6891226063b0ff39301e5ac07dd53e73aa1286f182ada75ceba6c9fa02be"
 scheme_A = "sema-semantic-set-v1"
 
 # Agent B independently reads its local versioned roots
@@ -50,32 +50,32 @@ Breakdown of patterns by Civilization Layer and Functional Category.
 | Dynamics | 6 |
 | Time | 1 |
 
-### Mind (267)
+### Mind (275)
 
 | Category | Count |
 | :--- | :---: |
-| Strategy | 106 |
-| Reasoning | 102 |
-| Inference | 27 |
+| Strategy | 112 |
+| Reasoning | 103 |
+| Inference | 28 |
 | Memory | 18 |
 | Dynamics | 14 |
 
-### Society (158)
+### Society (162)
 
 | Category | Count |
 | :--- | :---: |
-| Protocols | 93 |
+| Protocols | 97 |
 | Governance | 24 |
 | Dynamics | 20 |
 | Coordination | 12 |
 | Economics | 9 |
 
-### Infrastructure (173)
+### Infrastructure (183)
 
 | Category | Count |
 | :--- | :---: |
 | Data Structures | 101 |
 | Primitives | 54 |
-| Verification | 14 |
+| Verification | 24 |
 | Dynamics | 3 |
 | Safety | 1 |

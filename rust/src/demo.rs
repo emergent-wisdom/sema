@@ -319,6 +319,55 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     Ok(())
 }
 
+fn handoff(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
+    let context = agree(a, b, &["EffectBarrier", "TargetBinding"])?;
+    let required = ["A", "B", "C", "D"];
+    // The caller identifies distinct required effects. Peers check the supplied counts.
+    for (workspace, reports, effects_ok, target_ok) in [
+        (8, required, true, false),
+        (7, ["A", "B", "C", "C"], false, true),
+        (7, required, true, true),
+    ] {
+        let distinct = required.iter().filter(|id| reports.contains(id)).count();
+        let args = json!({"context":context,"observations":{
+            "TargetBinding":{
+                "n_request_matches":1, "n_operation_matches":1,
+                "n_requested_target_id":42, "n_operation_target_id":42,
+                "n_requested_scope_id":7, "n_operation_scope_id":workspace,
+                "request_resolved_without_routing_default":true,
+                "n_binding_changes_since_check":0
+            },
+            "EffectBarrier":{
+                "n_required_effects":required.len(), "n_distinct_required_effects_established":distinct,
+                "n_credited_from_acknowledgement":0, "n_credited_from_wrong_run_or_target":0,
+                "n_credited_after_deadline":0, "n_effects_contradicted":0
+            }
+        }});
+        let expected = if effects_ok && target_ok {
+            "PASS"
+        } else {
+            "FAIL"
+        };
+        for peer in [&mut *a, &mut *b] {
+            let reply = peer.tool("sema_coordinate", args.clone())?;
+            if reply["result"] != expected
+                || reply["variant_hash"] != context["variant_hash"]
+                || reply["checks"][0]["predicate_result"] != effects_ok
+                || reply["checks"][1]["predicate_result"] != target_ok
+            {
+                return Err(format!(
+                    "Unexpected handoff result for workspace {workspace}, {reports:?}"
+                ));
+            }
+        }
+    }
+    println!("\nA + B   The next step needs item 42 in workspace 7 and four effects.");
+    println!("        TargetBinding   FAIL   Item 42 is in workspace 8.");
+    println!("        EffectBarrier   FAIL   Right workspace, but A B C C leaves D unconfirmed.");
+    println!("        Both checks     PASS   Workspace 7, effects A B C D.");
+    Ok(())
+}
+
 pub fn run(library: Library) -> Result<(), String> {
     let mut a = Peer::start("Agent A", library)?;
     let mut b = Peer::start("Agent B", library)?;
@@ -328,6 +377,7 @@ pub fn run(library: Library) -> Result<(), String> {
     );
     examples(&mut a, &mut b, library)?;
     if library == Library::Bootstrap {
+        handoff(&mut a, &mut b)?;
         poll(&mut a, &mut b)?;
     }
     a.finish()?;

@@ -1,0 +1,30 @@
+{
+  "handle": "UnaidedRecallInterview",
+  "gloss": "Collect a person\u2019s account of an event before suggesting an explanation",
+  "mechanism": "Ask the respondent to describe a specific experience in their own terms before offering possible causes or preferred answers. Record that account. Use later questions to distinguish explanations while preserving which details the interviewer introduced.",
+  "invariants": [
+    "The opening question leaves disputed facts and causes open.",
+    "Keep the initial account distinct from answers given after suggestions.",
+    "Mark assumptions or explanations first supplied by the interviewer."
+  ],
+  "postconditions": [
+    "Report what the respondent volunteered, what appeared only after prompting and what remains uncertain."
+  ],
+  "failure_modes": [
+    "A question presumes the cause the interview was supposed to discover.",
+    "A later agreement with a suggested explanation is presented as independent corroboration."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:UnaidedRecallInterview#mh:SHA-256:4bf5740e1c5b4b1fef57baf656247c73f9dfcd1dedb1de8c6b2a5743799ed0f0",
+  "sema_ref": "UnaidedRecallInterview#4bf5",
+  "sema_stub": "4bf5",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

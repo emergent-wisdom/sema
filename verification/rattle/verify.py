@@ -114,7 +114,7 @@ def assemble():
     repo = ROOT.parents[1]
     exports = (repo / "data/vocabulary").glob("*.json")
     ids = {p.stem: json.loads(p.read_bytes())["sema_id"] for p in exports}
-    bootstrap, cases, bootstrap_pins = catalog(ROOT, 620, ids)
+    bootstrap, cases, bootstrap_pins = catalog(ROOT, 642, ids)
     skill_data = (repo / "libraries/agent-skills/cards.jsonl").read_bytes()
     ids = {c["handle"]: c["sema_id"] for c in map(json.loads, skill_data.splitlines())}
     skills, skill_cases, skill_pins = catalog(ROOT / "skills", 184, ids)

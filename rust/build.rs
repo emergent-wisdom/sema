@@ -16,9 +16,9 @@ const BOOTSTRAP_CARDS: &str = "../data/vocabulary";
 const SKILL_RULES: &str = "../verification/rattle/skills/variants.jsonl";
 const SKILL_CARDS: &str = "../libraries/agent-skills/cards.jsonl";
 // Updating these pins requires reviewing the source and replaying verification.
-const BOOTSTRAP_RULE_PIN: &str = "87e5e47d4740e71bdfcab9b6a71200b097910f6d00f26b95f18cd6fe4a2eaa89";
+const BOOTSTRAP_RULE_PIN: &str = "bb52e7b1f59699679e92bd0ef5644464b6dfc16f25307d50d86ec7b72c9b5044";
 const BOOTSTRAP_CATALOG_PIN: &str =
-    "429773b1036cab2c93c23b8abe45504c25ceeb978b526954f766c5ac023568fc";
+    "2bb23a3a437edb85dbe46001208f346d80f0d11ba1b6c55cc608d61c79d3e247";
 
 const SKILL_CARDS_PIN: &str = "aaede38e209dbf5688b790862f6dc6c92aa285a0c1448775de5153bc2ed12274";
 const SKILL_RULE_PIN: &str = "02dd7c9697b4ad322c7e31c007c10264c46398c9c338040d323eaeda5f306c0b";

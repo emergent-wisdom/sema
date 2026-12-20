@@ -1,7 +1,7 @@
 # Sema in Rust
 
 Two agents can agree on the word **Quorum** while using different thresholds
-to count votes. The Bootstrap demo gives each agent 620 definitions and
+to count votes. The Bootstrap demo gives each agent 642 definitions and
 their typed rules. It deliberately changes one rule digest and checks that
 the second agent refuses to tally the poll.
 
@@ -23,8 +23,10 @@ offline with no Python, Rattle, model, credentials or separate database.
 
 The parent launches two independent MCP servers over local pipes. Each
 checks one accepting and one rejecting example for every card in the
-selected library. That means 1,240 examples for Bootstrap and 368 for
-Agent Skills. Both demos deliberately trigger `CONTRACT_MISMATCH`.
+selected library. That means 1,284 fixtures for Bootstrap and 368 for
+Agent Skills. Bootstrap also tests a misrouted request and a repeated
+observation that leaves one required effect unconfirmed.
+Both demos deliberately trigger `CONTRACT_MISMATCH`.
 Bootstrap restores the original proposal and both agents report
 `APPROVE  2–1`. Agent Skills stops at `HALT` after detecting an altered
 rule for BehaviorTestSlices. A failed expectation exits nonzero.
@@ -42,6 +44,56 @@ rule for BehaviorTestSlices. A failed expectation exits nonzero.
 Change `n_participants` from 3 to 2. A well-formed observation that falls
 short of quorum returns `predicate_result: false`. A missing field or wrong
 type produces an error. Read `scope` in the output before using the result.
+
+## Check the destination
+
+The request names item 42 in workspace 7. The active settings would route
+the operation to item 42 in workspace 8.
+
+```sh
+./sema check '{
+  "ref": "TargetBinding",
+  "inputs": {
+    "n_request_matches": 1,
+    "n_operation_matches": 1,
+    "n_requested_target_id": 42,
+    "n_operation_target_id": 42,
+    "n_requested_scope_id": 7,
+    "n_operation_scope_id": 8,
+    "request_resolved_without_routing_default": true,
+    "n_binding_changes_since_check": 0
+  }
+}'
+```
+
+The result is `false`. Set `n_operation_scope_id` to 7 to see it pass.
+Now set `n_binding_changes_since_check` to 1. The check fails again because
+the earlier observation is stale. The caller supplies both identities and
+must enforce the decision. Sema performs no operation on the item.
+
+## Check whether the next step can start
+
+Four required effects are labeled A, B, C and D. The observer saw A, B, C
+and C again. The caller counts three distinct required effects.
+
+```sh
+./sema check '{
+  "ref": "EffectBarrier",
+  "inputs": {
+    "n_required_effects": 4,
+    "n_distinct_required_effects_established": 3,
+    "n_credited_from_acknowledgement": 0,
+    "n_credited_from_wrong_run_or_target": 0,
+    "n_credited_after_deadline": 0,
+    "n_effects_contradicted": 0
+  }
+}'
+```
+
+The check fails until D is confirmed. Change the distinct count to 4
+and it passes. If D came from an earlier run, setting
+`n_credited_from_wrong_run_or_target` to 1 makes it fail again. The rule
+checks the counts supplied. It cannot detect a duplicate the caller missed.
 
 ## Replay a handshake
 
@@ -62,6 +114,11 @@ initial `b` in the rule digest to `0` and repeat. The definition still matches,
 but the verdict becomes `CONTRACT_MISMATCH`. In a real session, take both
 values from the incoming proposal. A locally constructed message like this
 one only tests the comparison. Neither digest authenticates the sender.
+
+The 642-card edition preserves all 620 previous Bootstrap definitions
+and rules. Two agents running different editions can still agree on those
+620 cards through `propose_context` and `verify_context`. A strict handshake
+for the entire catalog returns `HALT` because the 22 additions change its root.
 
 ## Check an Agent Skill
 

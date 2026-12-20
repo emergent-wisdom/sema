@@ -2,7 +2,7 @@
 
 These 184 cards describe workflows from 32 repositories across 16 domains.
 Use them when an agent needs a concrete way to carry out a task or review
-the result. The [Bootstrap volume](vocabulary-design.md) covers the 620
+the result. The [Bootstrap volume](vocabulary-design.md) covers the 642
 shared definitions that agents use by default. This companion keeps its own
 identities, sources and vocabulary roots.
 
@@ -34,13 +34,26 @@ on what evidence to collect. The review considered neighboring cards and
 counterexamples. It establishes a reason to include the pattern without
 claiming a measured improvement or a history of deployment incidents.
 
-| Source skill | Bootstrap pattern | What another agent can now challenge |
+| Related skills | Bootstrap pattern | What another agent can now challenge |
 | --- | --- | --- |
 | [ReaderTestedDraft](#readertesteddraft) | [FreshReaderTest](vocabulary-design.md#freshreadertest4262) | A new reader of a proposal or handoff must recover the required answers from that version alone. An answer supplied after a hint gets no credit. |
 | [SkillEvaluationLoop](#skillevaluationloop) | [SelectiveAidEvaluation](vocabulary-design.md#selectiveaidevaluation3794) | A tool or checklist can help when used and still activate on the wrong tasks. Compare paired outcomes separately from missed and unwanted activations. |
 | [DesignDecisionInterview](#designdecisioninterview) | [DependencyOrderedInterview](vocabulary-design.md#dependencyorderedinterview6920) | In a design review or a service intake, an earlier choice can remove a later option. Set the dependent answer aside when its premise changes. |
+| [AnalyticsEventDiscovery](#analyticseventdiscovery), [AnalyticsInstrumentationPlan](#analyticsinstrumentationplan), [EventMeasurementPlan](#eventmeasurementplan) | [AttemptOutcomeAccounting](vocabulary-design.md#attemptoutcomeaccounting53a4) | Two success records refer to one request. A second request still needs an outcome. |
+| [AnimationFrameBudget](#animationframebudget), [BrowserPerformanceAudit](#browserperformanceaudit), [ReactNativeListPerformance](#reactnativelistperformance), [ReactPerformanceReview](#reactperformancereview), [MeasuredPerformanceChange](#measuredperformancechange) | [CostBreakdownTest](vocabulary-design.md#costbreakdownteste817) | Faster packing saves no delivery time if a parallel approval still takes longer. Measure both the part and the whole. |
+| [ArchitectureOpportunityReview](#architectureopportunityreview), [DeepModuleDesign](#deepmoduledesign) | [DecisionRedistributionTest](vocabulary-design.md#decisionredistributiontest6124) | After removing a central desk, who now decides whether each exception qualifies? Count new decisions at every affected team. |
+| [HyperFramesComposition](#hyperframescomposition), [RemotionFrameDrivenMarkup](#remotionframedrivenmarkup), [SeededGenerativeArt](#seededgenerativeart), [HyperFramesMediaAssets](#hyperframesmediaassets) | [DeclaredInputReplay](vocabulary-design.md#declaredinputreplaydb47) | Replay the same inputs after a different navigation history. A changed result reveals a missing dependency. |
+| [WordDocumentEditing](#worddocumentediting), [SpreadsheetFormulaEditing](#spreadsheetformulaediting), [CopyEditingPasses](#copyeditingpasses), [LarkDocumentEditing](#larkdocumentediting), [LarkWhiteboardEditing](#larkwhiteboardediting) | [EditBoundaryCheck](vocabulary-design.md#editboundarycheck994d) | A spreadsheet can display the same total after a formula becomes a constant. Check the protected formula as well as the displayed number. |
+| [VerticalSliceTickets](#verticalslicetickets) | [EndToEndIncrement](vocabulary-design.md#endtoendincrement441a) | Saving a request falls short of a promised round trip when the recipient cannot retrieve it. |
+| [ActivationJourney](#activationjourney) | [LeadingIndicatorTest](vocabulary-design.md#leadingindicatortest780b) | Reconstruct the first-week groups using only records available then. Later outcomes cannot decide who was engaged in week one. |
+| [ConversionExperiment](#conversionexperiment) | [PrespecifiedAnalysis](vocabulary-design.md#prespecifiedanalysiseb37) | Keep a neutral primary result visible when a later subgroup search looks promising. Test the new hypothesis on fresh cases. |
+| [ObsidianCanvasGraph](#obsidiancanvasgraph), [ObsidianNote](#obsidiannote) | [ReferenceIntegrityCheck](vocabulary-design.md#referenceintegritycheck92ee) | Check links in every component of a diagram. A walk from the first node can miss an entire disconnected group. |
+| [RegressionFeedbackLoop](#regressionfeedbackloop), [BehaviorTestSlices](#behaviortestslices), [RedGreenRefactor](#redgreenrefactor), [RootCauseComparison](#rootcausecomparison) | [RegressionWitness](vocabulary-design.md#regressionwitness4fd4) | An old version that times out before reaching the assertion gives no evidence that the test detects the defect. |
+| [DocumentedResearchReproduction](#documentedresearchreproduction), [ResearchRunEvidence](#researchrunevidence), [PaperImplementationEvidence](#paperimplementationevidence) | [ReproductionCheck](vocabulary-design.md#reproductioncheckda4b) | Two reports show 94 percent. Check whether both counted incomplete cases the same way before accepting a match. |
+| [GoogleDriveFileLookup](#googledrivefilelookup), [LarkTaskLookup](#larktasklookup), [LarkBaseRecordWork](#larkbaserecordwork), [BrowserSnapshotActions](#browsersnapshotactions), [NeonDatabaseConnection](#neondatabaseconnection), [AzureValidatedDeployment](#azurevalidateddeployment), [LarkMeetingArtifactLookup](#larkmeetingartifactlookup), [PrismaPostgresProvisioning](#prismapostgresprovisioning), [NeonBranchStorage](#neonbranchstorage), [NeonBackendSelection](#neonbackendselection), [FirebaseProjectSetup](#firebaseprojectsetup) | [TargetBinding](vocabulary-design.md#targetbinding11c2) | When two accounts each have an Orders inbox, an agent must check which one will receive the write. |
+| [UserInterviewGuide](#userinterviewguide) | [UnaidedRecallInterview](vocabulary-design.md#unaidedrecallinterview4bf5) | A delay first mentioned by the interviewer cannot count as a reason the respondent volunteered. |
 
-These three cards have their own identities. The 184 workflows stay in this
+These 16 patterns have their own identities. The 184 workflows stay in this
 library so a shared mechanism can travel without its originating tool,
 vendor or editorial conventions. A workflow with no distinct general
 mechanism can still be useful here.

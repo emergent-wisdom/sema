@@ -6,12 +6,12 @@
      and export through `docs/guides/authoring.md`. Edit commentary in
      `data/design_critique.json`. Never edit canonical exports directly. -->
 
-_Patterns covered: 620 (from `data/vocabulary/`)_
-_Commentary entries in sidecar: 620 (from `data/design_critique.json`)_
+_Patterns covered: 642 (from `data/vocabulary/`)_
+_Commentary entries in sidecar: 642 (from `data/design_critique.json`)_
 
 This manual is the design reference for the Sema Bootstrap Library. For each pattern, it shows the definition (mechanism, invariants, pre/postconditions, failure modes, parameters, data schema, and dependency bindings) alongside the design commentary: why it exists, why it sits where it does, whether it could be removed, how it's used across contexts, its design tensions and tradeoffs, critique, and where it sits in its family. Machine validation checks structure, references, and hashes; the meaning and adequacy of the contracts require review. Source links point to the rendered card, including its staging copy when present.
 
-The [Agent Skills companion](agent-skills.md) covers 184 additional workflows in a separate library. See [the three generalizations](agent-skills.md#what-entered-bootstrap) for their review criteria and [Rattle](../../verification/rattle/README.md) for the limits of the executable checks.
+The [Agent Skills companion](agent-skills.md) covers 184 additional workflows in a separate library. See [the patterns drawn from skills](agent-skills.md#what-entered-bootstrap) for their review criteria and [Rattle](../../verification/rattle/README.md) for the limits of the executable checks.
 
 See also: `docs/core/philosophy.md` for the protocol-level principles, `docs/guides/lifecycle.md` for pull / refinement / distribution workflows.
 
@@ -1661,7 +1661,7 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 ---
 
-## Infrastructure (173)
+## Infrastructure (183)
 
 ### Infrastructure/Data Structures (101)
 
@@ -16463,7 +16463,64 @@ _Note: Hypothetical example: a payments API replaces `amount` in dollars with `a
 
 ---
 
-### Infrastructure/Verification (14)
+### Infrastructure/Verification (24)
+
+### AttemptOutcomeAccounting#53a4
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/AttemptOutcomeAccounting.json)
+
+**Gloss.** Account for each attempted action at the point where its outcome becomes known
+
+**Mechanism.**
+
+> Give each attempt an identity. Record initiation separately from evidence of its result. At the observation cutoff, reconcile the attempts with the outcomes from the place where completion or failure is established.
+
+**Invariants.**
+- Use the same unit and scope on both sides. Distinguish a repeated report from a new attempt.
+- Classify each attempt once as confirmed success, confirmed failure or unresolved under the declared outcome rule.
+- Keep conflicting evidence unresolved until reconciled. Record unmatched outcome reports separately.
+
+**Postconditions.**
+- Report the three counts and the attempt total they partition. State the cutoff and identify missing, conflicting and unmatched evidence.
+
+**Failure modes.**
+- A click that starts a request also increments the completion counter.
+- Two notifications of one delivery fill the apparent gap left by a missing delivery.
+
+#### Design
+
+**Why it exists.** A system reports 100 dispatches and 100 delivery receipts. One receipt was duplicated. Another parcel has no known outcome.
+
+**Why Infrastructure.** A program can reconcile identifiers once the caller defines the unit and settlement rule.
+
+**Can it be removed?** SurvivorCorrect seeks missing failures in the evidence. This procedure prevents losing them by tracking every attempt and leaving unknown outcomes visible.
+
+**Intended use.** Reconcile submitted orders with accepted, declined and pending orders.
+
+**Future uses.** Trace delegated jobs from dispatch through confirmed completion or reported failure.
+
+**Broad-use contexts.** Agent work, orders and message delivery.
+
+**Broad-use intersection (review hypothesis).** A common unit, a result source, an observation cutoff and one disposition per attempt.
+
+**Varies (descendant territory).** Whether a retry is a new attempt, the identity scheme and which evidence settles a result.
+
+**Extension shape.** A workflow variant could distinguish rejected requests from failures after acceptance.
+
+**Design tensions.**
+- An unresolved outcome is often exactly what a report needs to expose.
+
+**Tradeoffs.**
+- Per-attempt evidence can require more retention than aggregate counters.
+
+**Critique (diagnostic, not contract requirements).**
+- Two requests produce two identical success records for the first request. The correct report shows one success and one unresolved attempt.
+
+**In the family.** StateAudit checks a single change. FinalizedIntervalRead governs finality. EffectBarrier gates a next action, while this procedure accounts for a population even when many attempts fail.
+
+---
 
 ### AuditTrail#163b
 
@@ -16625,6 +16682,63 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 ---
 
+### CombinedPermissionCheck#b1a8
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/CombinedPermissionCheck.json)
+
+**Gloss.** Check what a new grant would enable together with existing access
+
+**Mechanism.**
+
+> For a proposed grant, collect the rights the recipient could exercise together within the declared scope. Include delegated and inherited rights under the same policy. Evaluate the resulting set against the forbidden combinations before issuing the grant.
+
+**Invariants.**
+- Treat a forbidden set as present even when additional rights are available.
+- Use the rights that can actually coexist, accounting for scope, expiry and enforced exclusions.
+- Bind the decision to the evaluated state. Recheck if the state changes before issuance.
+
+**Postconditions.**
+- Withhold the grant on a forbidden combination or an incomplete inventory. Otherwise record which policy and state permitted it.
+
+**Failure modes.**
+- Two concurrent approvals each rely on the same incomplete view.
+- Separate role names conceal that one recipient can exercise both rights.
+
+#### Design
+
+**Why it exists.** An agent can legitimately submit an expense and legitimately review expenses. The two grants together may allow it to approve its own submission.
+
+**Why Infrastructure.** Once the policy and effective rights are supplied, set membership decides the check.
+
+**Can it be removed?** Permission describes one grant. ConfusedDeputy checks whose rights apply. Even the right caller can accumulate a prohibited combination.
+
+**Intended use.** Keep the ability to submit a payment and to release that same payment separate.
+
+**Future uses.** Check whether one account would gain both the authority to change a grading rubric and to approve its own grade.
+
+**Broad-use contexts.** Finance, review systems and shared administration.
+
+**Broad-use intersection (review hypothesis).** An effective rights inventory, a scope, an incompatibility policy and a decision tied to the grant operation.
+
+**Varies (descendant territory).** How to resolve delegation, which combinations are prohibited and how to serialize changes.
+
+**Extension shape.** An approval service could bind issuance to the version of its role directory.
+
+**Design tensions.**
+- Counting rights that cannot be used together can block legitimate work.
+
+**Tradeoffs.**
+- Strict evaluation costs additional lookups where authority is distributed.
+
+**Critique (diagnostic, not contract requirements).**
+- Two requests grant complementary rights. Approve both against the same starting state and the policy fails. The later grant must face the updated state.
+
+**In the family.** PermissionEscalate routes requests for additional approval. This check also applies to ordinary grants issued without escalation.
+
+---
+
 ### CompatibilityCheck#7f70
 
 `Infrastructure` · `Verification` · R0 · T1
@@ -16691,6 +16805,63 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 ---
 
+### DeclaredInputReplay#db47
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/DeclaredInputReplay.json)
+
+**Gloss.** Recreate a result from declared inputs while changing the surrounding execution history
+
+**Mechanism.**
+
+> Define the result to preserve and its equivalence rule. Route relevant variation through explicit inputs, including the starting state and external observations. Recreate the result in a fresh execution using that record. Vary an unlisted influence that might have supplied hidden state and repeat the comparison.
+
+**Invariants.**
+- Pin the computation version and the declared inputs across trials.
+- Record the unlisted influence varied between trials. Keep the saved output out of the computation being tested.
+- Judge each regenerated result against the same prior equivalence rule.
+
+**Postconditions.**
+- Report the recorded inputs, the influences varied and the observed matches or differences. Bound any claim of independence to the trials performed.
+
+**Failure modes.**
+- The seed is fixed but the computation reads a live clock.
+- A replay returns the cached answer without exercising the operation.
+
+#### Design
+
+**Why it exists.** A system can reproduce a result repeatedly in one session while depending on information absent from its declared inputs.
+
+**Why Infrastructure.** An executable harness can replay the inputs and compare observations under a supplied rule.
+
+**Can it be removed?** Trace permits gaps. SimulationTrace concerns a predicted sequence. This procedure actively changes the surrounding history and requires regeneration from the declared inputs.
+
+**Intended use.** Seek directly to a frame after different prior frames and compare it with a fresh render.
+
+**Future uses.** Run an allocation calculation in fresh processes with different local clocks and the same recorded inputs.
+
+**Broad-use contexts.** Agent simulations, rendering and calculations.
+
+**Broad-use intersection (review hypothesis).** Explicit state and inputs, a fixed implementation, a fresh execution and at least one deliberate variation outside the declared inputs.
+
+**Varies (descendant territory).** Which disturbances to test, how external observations are captured and what equivalence means.
+
+**Extension shape.** A simulator could record event order alongside the random generator and its initial state.
+
+**Design tensions.**
+- The same output under one disturbance does not prove that all hidden dependencies have been found.
+
+**Tradeoffs.**
+- More controlled inputs make replays more diagnostic and increase the cost of capture.
+
+**Critique (diagnostic, not contract requirements).**
+- The same scene at the same instant changes after a different navigation history. The declared input record is insufficient for this case even if ordinary playback looks stable.
+
+**In the family.** MetamorphicTesting supplies the general idea of related trials. ReproductionCheck asks whether two studies are comparable. This procedure deliberately varies a suspected hidden input.
+
+---
+
 ### DetectorSelfTest#8d48
 
 `Infrastructure` · `Verification` · R2 · T2
@@ -16750,6 +16921,120 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 - Caution: the card injects or replays known faults on a schedule. Where detectors drive automated responses such as failover, rollback or paging, a test fault can set them off; StopDrill names its analogue as Drill harm, this card does not. The card also leaves open whether the process may run unguarded while a detector is marked failed; that is the caller's decision.
 
 **In the family.** Monitor watches, StopDrill drills the stop, and DetectorSelfTest tests the watchers; Regulapse names the weakening regulation it guards against.
+
+---
+
+### EditBoundaryCheck#994d
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/EditBoundaryCheck.json)
+
+**Gloss.** Check that an edit made the requested change and preserved the protected remainder
+
+**Mechanism.**
+
+> Before making an edit, identify what may change and how to compare what must remain intact. Record the original protected properties. On the saved result, check the intended change and compare the protected properties against that baseline.
+
+**Invariants.**
+- Set the boundary and the equivalence rules before inspecting the result.
+- Include properties inside the edited region that the edit must preserve.
+- Account for the protected remainder, including protected items missing from the result.
+
+**Postconditions.**
+- Report the requested change, unintended differences and unchecked properties separately. Confirm preservation only for the scope actually checked.
+
+**Failure modes.**
+- A spreadsheet displays the correct numbers after a save silently replaces its formulas with constants.
+- An editor verifies every surviving item and overlooks a deleted one.
+
+#### Design
+
+**Why it exists.** An edit can achieve its purpose and still destroy unrelated work.
+
+**Why Infrastructure.** With the boundary, item identities and comparison rules supplied, a program can perform the checks.
+
+**Can it be removed?** StateAudit can confirm the requested state. This check also requires an explicit protected remainder and a baseline that survives deletion of a protected item.
+
+**Intended use.** Change quantities while preserving the relationships that recalculate totals.
+
+**Future uses.** Revise the wording on a form while preserving its field identifiers and routing.
+
+**Broad-use contexts.** Documents, configuration changes and structured records.
+
+**Broad-use intersection (review hypothesis).** A previously defined change boundary, preserved properties and a before-and-after comparison.
+
+**Varies (descendant territory).** Which differences are immaterial and how to match corresponding items.
+
+**Extension shape.** An application could check behavior by changing one input on a disposable copy.
+
+**Design tensions.**
+- A byte comparison can reject harmless rewrites. A visual comparison can miss changed behavior.
+
+**Tradeoffs.**
+- A narrow protected set costs less to check and justifies a narrower claim.
+
+**Critique (diagnostic, not contract requirements).**
+- The total still reads 42 but stops changing when a quantity changes. A check of the displayed value passes. A check of the protected formula fails.
+
+**In the family.** Roundtrace diagnoses losses in a conversion. ReleaseArtifactVerification binds evidence to the delivered version. This check distinguishes authorized change from collateral effects on that version.
+
+---
+
+### EffectBarrier#5a30
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/EffectBarrier.json)
+
+**Gloss.** Wait for separate evidence of every required effect before a dependent step
+
+**Mechanism.**
+
+> Before issuing parallel operations, list the effects the next step requires. For each, specify the observation that will establish it and the deadline. Hold that step until observations from outside command delivery establish every required effect for this run.
+
+**Invariants.**
+- Require at least one effect. Each observation identifies the run, target and required effect.
+- An acknowledgement that a command arrived earns no credit for its effect.
+- Duplicate observations cannot replace a missing effect. Unresolved contradictory evidence keeps the barrier closed.
+
+**Postconditions.**
+- Release the waiting step only on complete, current evidence within the deadline. Otherwise report unresolved effects and keep the step blocked.
+
+**Failure modes.**
+- A late receipt from the preceding run releases a new operation.
+- A dashboard reports the desired settings even while one device remains unchanged.
+
+#### Design
+
+**Why it exists.** All destinations accepted a copy job. Deleting the original still loses data if one destination never stored its copy.
+
+**Why Infrastructure.** Given a required set and valid observations, the release condition is decidable.
+
+**Can it be removed?** StateAudit checks an individual write. A quorum can count responses. This condition binds a downstream step to the particular effects that every required destination must independently exhibit.
+
+**Intended use.** Read back the committed copies from each destination before retiring the original.
+
+**Future uses.** Wait for measured room conditions before moving a collection into storage.
+
+**Broad-use contexts.** Multi-site storage, coordinated equipment and physical transfers.
+
+**Broad-use intersection (review hypothesis).** A nonempty required set, run-bound observations, a deadline and a dependent step.
+
+**Varies (descendant territory).** How to observe effects, how long evidence remains current and the response to expiry.
+
+**Extension shape.** A storage variant could require independent reads at the promised durability level.
+
+**Design tensions.**
+- Independence of evidence depends on how the observation was obtained.
+
+**Tradeoffs.**
+- One unresponsive target can stall the entire step. Use this only when every listed effect is necessary.
+
+**Critique (diagnostic, not contract requirements).**
+- Four receipts arrive for four required targets. Two concern the same target. The missing target keeps the barrier closed even when all receipts say success.
+
+**In the family.** Heartbeat establishes liveness. CausalBarrier orders messages. A scenario can occur without producing its required effect. This barrier requires evidence of the effect itself before releasing further work.
 
 ---
 
@@ -17212,6 +17497,69 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 ---
 
+### OperationMappingCheck#3f1d
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/OperationMappingCheck.json)
+
+**Gloss.** Check whether an operation retains its effect across two representations
+
+**Mechanism.**
+
+> Apply {{metamorphic_testing}} to a translation. For each declared direction, pair an operation in one representation with its counterpart in the other. From the same starting case, compare applying the operation before translation with translating first and applying the counterpart. Compare declared effects as well as resulting state.
+
+**Invariants.**
+- Fix the supported starting states, operation pairs and equivalence rule before running the comparisons. A claim of agreement needs at least one operation pair executed on a common case.
+- Both paths start from corresponding states and compare outcomes under the same conditions.
+- Record unsupported operations, refusals and missing observations explicitly.
+
+**Postconditions.**
+- Report which cases agree, differ or remain unresolved in each tested direction. Make no claim for untested cases.
+
+**Failure modes.**
+- A translated record makes a perfect round trip while its update affects a different field.
+- A failed operation is discarded from one side of the comparison.
+
+**Dependency bindings.**
+
+| Category | Placeholder | Exact definition |
+| --- | --- | --- |
+| `composes_with` | `{{metamorphic_testing}}` | `sema:MetamorphicTesting#mh:SHA-256:7129619c60f2d3773b9a985ae4365bf2dbdba782131b9c804e079142656dae9c` |
+
+#### Design
+
+**Why it exists.** Two agents can agree on the meaning of an object and still disagree on what cancelling or updating it will do.
+
+**Why Infrastructure.** Given the two operations, mappings and comparison rules, a test runner can perform both paths.
+
+**Can it be removed?** Roundtrace checks a round trip. This test compares the consequences of acting on either side of the mapping. It specializes a relation between runs to the translation of operations.
+
+**Intended use.** Check that cancelling a reservation through either system releases the same capacity.
+
+**Future uses.** Convert units before and after applying a price increment to expose a rounding disagreement.
+
+**Broad-use contexts.** Interoperable tools, simulation models and accounting systems.
+
+**Broad-use intersection (review hypothesis).** A mapping, paired operations, aligned starting states and an explicit comparison of effects.
+
+**Varies (descendant territory).** Supported directions, observable effects and equivalence tolerances.
+
+**Extension shape.** A scheduling variant could include the notifications emitted by each system.
+
+**Design tensions.**
+- A coarse comparison can hide real side effects.
+
+**Tradeoffs.**
+- Extra cases expose more discrepancies but cannot prove equivalence of arbitrary operations.
+
+**Critique (diagnostic, not contract requirements).**
+- Both calendars show the event as cancelled. Only one frees the room. Comparing event status alone misses the failure.
+
+**In the family.** OntologyHandshake maps terms. CompatibilityCheck checks direct compatibility. MetamorphicTesting provides the general comparison method. This specialization requires the two orders of execution and translation.
+
+---
+
 ### OutputGuard#3618
 
 `Infrastructure` · `Verification` · R0 · T2
@@ -17317,6 +17665,120 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 ---
 
+### ReferenceIntegrityCheck#92ee
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/ReferenceIntegrityCheck.json)
+
+**Gloss.** Check that each required reference resolves to the intended kind of target in the delivered version
+
+**Mechanism.**
+
+> Enumerate reference sites and target declarations in a fixed version. Resolve each site under the rules and permissions of the intended reader. Compare the matches with the declared multiplicity, target kind and any required identity.
+
+**Invariants.**
+- Include references in disconnected parts of the declared scope.
+- Keep unresolved, ambiguous, inaccessible and wrong-kind targets distinct.
+- Use the delivered namespace and version. Local aliases available only to the author cannot supply a missing target.
+
+**Postconditions.**
+- Report the scope, references checked, violations and unexamined sites. Claim complete integrity only when every required site was checked and satisfies its binding rules.
+
+**Failure modes.**
+- The author’s local directory supplies a file missing from the release.
+- A duplicate identifier resolves differently for two readers.
+
+#### Design
+
+**Why it exists.** A package can parse correctly even when an edge points to a missing object or a link resolves to a different edition.
+
+**Why Infrastructure.** Given a resolver and binding rules, a program can test the sites.
+
+**Can it be removed?** ConceptAnchor binds a meaning to immutable content. This check also handles ordinary names, scoped links and duplicate declarations across a whole artifact, including disconnected pieces.
+
+**Intended use.** Resolve the required links in a packaged vocabulary under its declared edition.
+
+**Future uses.** Check each connector in a diagram against the supplied node and port declarations.
+
+**Broad-use contexts.** Packages, diagrams, document collections and manifests.
+
+**Broad-use intersection (review hypothesis).** A fixed scope, a reference inventory, reader resolution rules and a test for acceptable targets.
+
+**Varies (descendant territory).** Permitted multiplicity, external references, access rights and treatment of optional sites.
+
+**Extension shape.** A vocabulary variant could require the exact digest and handle recorded at each dependency.
+
+**Design tensions.**
+- An inaccessible target may exist even though a reader cannot use it.
+
+**Tradeoffs.**
+- Enumerating disconnected objects takes additional work and catches defects missed by a walk from one root.
+
+**Critique (diagnostic, not contract requirements).**
+- A diagram has two disconnected groups. The first is sound and the second contains a missing endpoint. Traversal from the first group alone cannot establish integrity.
+
+**In the family.** Validate checks form. InternalConsistency checks propositions. TargetBinding protects a proposed operation against a wrong destination, while this check examines an artifact’s entire set of references.
+
+---
+
+### RegressionWitness#4fd4
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/RegressionWitness.json)
+
+**Gloss.** Keep a test that distinguishes a particular defect from its correction
+
+**Mechanism.**
+
+> Record a reproducible case and an independent standard for the expected result. Run the same check against a known faulty version and the proposed correction. Keep the distinguishing case and its standard for future changes.
+
+**Invariants.**
+- The expected result is established independently of the proposed correction.
+- The earlier run must fail for the specified reason. An unrelated error gives no evidence that the check detects the defect.
+- The versions face equivalent inputs and conditions for the behavior under test.
+
+**Postconditions.**
+- Report whether the specified failure was observed before the change and the standard met afterward. Preserve both observations with the reusable check.
+
+**Failure modes.**
+- The earlier run fails during setup.
+- The expected result is copied from the candidate output.
+
+#### Design
+
+**Why it exists.** A test that has always passed may also pass when the old bug returns.
+
+**Why Infrastructure.** With versions, an oracle and a failure matcher supplied, the two runs and their comparison are mechanical.
+
+**Can it be removed?** DetectorSelfTest challenges a detector with a fault. This check also requires the corrected version to pass the same case and keeps the pair as evidence for later changes.
+
+**Intended use.** Keep a rounding case that lost a cent on a previous invoice.
+
+**Future uses.** Check a routing policy that formerly sent a particular request to the wrong desk.
+
+**Broad-use contexts.** Accounting, routing rules and data conversion.
+
+**Broad-use intersection (review hypothesis).** A specific failure, a stable reproducer, an independent expectation and comparable runs.
+
+**Varies (descendant territory).** How to reconstruct the old behavior and how often the check is rerun.
+
+**Extension shape.** A conversion variant could keep the smallest original input with the faulty transformation.
+
+**Design tensions.**
+- A historical environment may no longer be reproducible.
+
+**Tradeoffs.**
+- A preserved case catches recurrence within the case and can miss neighboring defects.
+
+**Critique (diagnostic, not contract requirements).**
+- The old system times out before evaluating the disputed result. The new one succeeds. The test has yet to demonstrate that it detects this defect.
+
+**In the family.** FailurePreservingReduction shrinks a failing case. MeaningChangeSweep checks readers after a meaning changes. This case also applies when the required meaning has stayed fixed.
+
+---
+
 ### ReleaseArtifactVerification#c466
 
 `Infrastructure` · `Verification` · R2 · T2
@@ -17383,6 +17845,63 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 - Verification is referenced because this card specialises its rule that a verification states what it was checked against.
 
 **In the family.** Verification states what was checked, Deploy moves the artifact, Canary and Rollout exercise the real path, RolloutWatch watches it after release, and ReleaseArtifactVerification binds the evidence to what ships.
+
+---
+
+### ScenarioCoverageCheck#5b91
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/ScenarioCoverageCheck.json)
+
+**Gloss.** Make each required scenario leave evidence that the run reached it
+
+**Mechanism.**
+
+> Before a run, name the situations that must occur, how each occurrence will be recognized and the minimum number of distinct occurrences required. Reconcile observations from the run with that plan before accepting a coverage claim.
+
+**Invariants.**
+- At least one scenario is required and each minimum is positive.
+- Credit evidence of reaching the situation itself. A plan or attempt to induce it is insufficient.
+- Count each occurrence at most once per scenario and only within the declared run boundary.
+
+**Postconditions.**
+- Report which minima were met, which fell short and which could not be assessed. Claim full coverage only when every minimum is evidenced.
+
+**Failure modes.**
+- A fault is scheduled but the run ends before the system encounters it.
+- Repeated delivery of one observation is mistaken for multiple occurrences.
+
+#### Design
+
+**Why it exists.** A clean test suite can turn green without ever taking the recovery path it was meant to check.
+
+**Why Infrastructure.** With occurrence rules and event identities supplied, reconciliation is mechanical.
+
+**Can it be removed?** DetectorSelfTest checks the response to known faults. This check establishes whether any required situation, faulty or ordinary, occurred before interpreting the response.
+
+**Intended use.** Confirm that a recovery drill actually lost the primary control channel before judging recovery.
+
+**Future uses.** Verify that a training exercise included both an ordinary intake and an escalation.
+
+**Broad-use contexts.** Software qualification, operator drills and service rehearsals.
+
+**Broad-use intersection (review hypothesis).** A prior coverage obligation and attributed evidence for distinct occurrences.
+
+**Varies (descendant territory).** Whether occurrence is recorded by a trace, a sensor or an observer and how many cases are required.
+
+**Extension shape.** A simulator could require entry into every safety mode.
+
+**Design tensions.**
+- The easiest marker to collect may fire before the situation exists.
+
+**Tradeoffs.**
+- Instrumentation adds work and can change timing.
+
+**Critique (diagnostic, not contract requirements).**
+- Three probes share one occurrence ID. A requirement for three independent occurrences remains unmet. Passing this check establishes exposure only, leaving correctness to a separate test.
+
+**In the family.** Trace records what ran. AbsenceEvidence limits conclusions from silence. This check explicitly reconciles the required cases with what the record demonstrates.
 
 ---
 
@@ -17478,6 +17997,63 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 ---
 
+### TargetBinding#11c2
+
+`Infrastructure` · `Verification` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/TargetBinding.json)
+
+**Gloss.** Check that an operation will reach the object the request identifies
+
+**Mechanism.**
+
+> Resolve the intended object within the requested scope. Independently determine the object the proposed operation will address under the active settings. Bind the operation to the matching identity or withhold it.
+
+**Invariants.**
+- Identify the requested object independently of the default used to route the operation.
+- Proceed only on a unique resolution on both sides and agreement on scope and identity.
+- A reference valid only in a particular view expires when that view changes. If the binding can change, verify it at the point of use or withhold the operation.
+
+**Postconditions.**
+- Report the bound target or the reason the operation was withheld.
+
+**Failure modes.**
+- An operator confirms the destination by reading back the same default that selected it.
+- A position in a reordered list now points to a different object.
+
+#### Design
+
+**Why it exists.** Two files share a title and both are writable. A successful edit followed by a perfect read-back can still damage the wrong file.
+
+**Why Infrastructure.** Given resolvers and identity rules, a program can compare destinations and refuse an unsafe dispatch.
+
+**Can it be removed?** StateAudit checks the effect after a write. ContextFirst asks for context. Neither requires comparing the intended destination with the one the operation will actually reach before it runs.
+
+**Intended use.** Check the project and document behind an edit link.
+
+**Future uses.** Match a sample label to the actual position a laboratory instrument will read.
+
+**Broad-use contexts.** Documents, database connections and physical inventory.
+
+**Broad-use intersection (review hypothesis).** An intended identity, an independently resolved effective target and a binding valid through use.
+
+**Varies (descendant territory).** Identifier scheme, aliases, scope boundaries and who can resolve ambiguity.
+
+**Extension shape.** A database variant could pin a connection to a database and branch for one transaction.
+
+**Design tensions.**
+- A stale view can invalidate a useful shortcut.
+
+**Tradeoffs.**
+- Rechecking adds work, especially where stable object handles would suffice.
+
+**Critique (diagnostic, not contract requirements).**
+- Two accounts have an inbox named Orders. Both allow edits. Select account A, then switch the session to B. The operation must remain bound to A or stop.
+
+**In the family.** ConfusedDeputy checks authority. ToolInvoke performs the call. TargetBinding catches a permitted call to an unintended object.
+
+---
+
 ### Validate#ffd1
 
 `Infrastructure` · `Verification` · R1 · T1
@@ -17549,7 +18125,7 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 ---
 
-## Mind (267)
+## Mind (275)
 
 ### Mind/Dynamics (14)
 
@@ -18346,7 +18922,7 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 ---
 
-### Mind/Inference (27)
+### Mind/Inference (28)
 
 ### AbsenceEvidence#10a3
 
@@ -19460,6 +20036,63 @@ Agreement between fields does not establish domain correctness: mutually consist
 - `LayeredCheck#6a86`
 - `LayeredCheck#3204`
 - `LayeredCheck#0e4e`
+
+---
+
+### LeadingIndicatorTest#780b
+
+`Mind` · `Inference` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/LeadingIndicatorTest.json)
+
+**Gloss.** Check whether an early observation distinguishes later outcomes without using future information
+
+**Mechanism.**
+
+> Define a population at entry, an early observation window and a later outcome window. Assign cases using only information available by the early cutoff. Compare the subsequent outcomes across those groups and repeat on cases outside the ones used to choose the indicator.
+
+**Invariants.**
+- Eligibility and group assignment use no information from the outcome window.
+- Use comparable follow-up periods and account for incomplete observation in each group.
+- Keep discovery cases separate from the independent evaluation. Report missing groups as an unresolved comparison.
+
+**Postconditions.**
+- Report group sizes, observed later outcomes and missing follow-up on the evaluation cases. Limit the finding to predictive separation under the stated conditions.
+
+**Failure modes.**
+- A predictor includes part of the very result it is supposed to anticipate.
+- New arrivals without time to reach the outcome are counted as failures.
+
+#### Design
+
+**Why it exists.** A team may invest in an early milestone when the apparent association comes from measuring long-standing users and newcomers for different lengths of time.
+
+**Why Mind.** One analyst can make the comparison. Selecting fair groups and interpreting missing observations requires judgment.
+
+**Can it be removed?** Metricmirror asks what measuring a target does to behavior. This test asks whether the early signal separates outcomes on later unseen cases in the first place.
+
+**Intended use.** Check whether completing an introductory exercise predicts independent work a month later.
+
+**Future uses.** Check whether early queue growth predicts a missed delivery window.
+
+**Broad-use contexts.** Learning, service operations and retention studies.
+
+**Broad-use intersection (review hypothesis).** An early signal, later outcomes, disjoint evaluation cases and comparable exposure to observation.
+
+**Varies (descendant territory).** Entry conditions, time periods, error costs and how to handle incomplete follow-up.
+
+**Extension shape.** A forecasting variant could repeat the evaluation on successive time periods to check stability.
+
+**Design tensions.**
+- A strong predictor can be a poor intervention target.
+
+**Tradeoffs.**
+- Waiting for follow-up slows decisions and avoids crediting an early signal for information acquired later.
+
+**Critique (diagnostic, not contract requirements).**
+- A course uses week-four results to decide who counted as engaged in week one. Reconstruct the groups using week-one records alone. If that is impossible, the predictive claim remains untested.
+
+**In the family.** Correlation measures association. SurvivorCorrect looks for missing failures. FinalizedIntervalRead closes one interval. This test separates the timing of prediction from evaluation.
 
 ---
 
@@ -22052,7 +22685,7 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 ---
 
-### Mind/Reasoning (102)
+### Mind/Reasoning (103)
 
 ### Abduction#e738
 
@@ -23667,6 +24300,63 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **Supersedes (prior versions).**
 - `Crossborn#814f`
+
+---
+
+### DecisionRedistributionTest#6124
+
+`Mind` · `Reasoning` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/DecisionRedistributionTest.json)
+
+**Gloss.** Find out where decisions move when a shared service is removed
+
+**Mechanism.**
+
+> Choose a service and a representative outcome. Trace the decisions each participant currently has to make to obtain it. Remove or bypass the service in a proposed alternative, reconstruct the same outcome, and trace the decisions again.
+
+**Invariants.**
+- Keep the outcome and relevant constraints fixed across the alternatives.
+- Account for decisions absorbed by another party, repeated by individual users, eliminated or left without an owner.
+- If the second design cannot meet the standard, identify the gap before comparing burdens.
+
+**Postconditions.**
+- Report who must know or decide what under each design and where repeated or unassigned decisions appear.
+
+**Failure modes.**
+- An apparent simplification excludes the extra decisions now made by every customer.
+- A redesign drops a required service and takes credit for the work it saved.
+
+#### Design
+
+**Why it exists.** A central desk can look expensive until every team has to interpret the same rules without it.
+
+**Why Mind.** One analyst can reconstruct both designs. It takes judgment to recognize the same decision in different procedures.
+
+**Can it be removed?** Parsimony asks whether removing a part loses a function. When both alternatives work, this test exposes the new distribution of decisions needed to keep that function.
+
+**Intended use.** Compare a central purchasing desk with teams ordering directly under the same spending rules.
+
+**Future uses.** Compare a shared data adapter with each caller interpreting the source format.
+
+**Broad-use contexts.** Organizational design, software interfaces and shared services.
+
+**Broad-use intersection (review hypothesis).** Comparable outcomes, responsibilities in both designs and a trace of who takes each decision.
+
+**Varies (descendant territory).** Level of detail, which cases represent use and how repeated work is valued.
+
+**Extension shape.** A service review could estimate training effort from the decisions each new user must learn.
+
+**Design tensions.**
+- A common decision can be cheaper when centralized and better informed when local.
+
+**Tradeoffs.**
+- The trace makes a tradeoff visible without deciding it for the organization.
+
+**Critique (diagnostic, not contract requirements).**
+- Remove the purchasing desk and delegate every exception to local teams. Purchases still arrive. The added decisions about eligibility and policy interpretation belong in the comparison.
+
+**In the family.** RoutingSanityCheck checks where tasks go in one decomposition. DecompositionGate tests a proposed set of dimensions. This comparison follows individual decisions across two workable designs.
 
 ---
 
@@ -29525,7 +30215,7 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 ---
 
-### Mind/Strategy (106)
+### Mind/Strategy (112)
 
 ### ActionConvergence#89d1
 
@@ -30796,6 +31486,63 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 ---
 
+### ConditionalFeasibilityTest#fd9a
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/ConditionalFeasibilityTest.json)
+
+**Gloss.** Test the rest of a plan before committing to its hardest missing part
+
+**Mechanism.**
+
+> Name one unresolved prerequisite and state exactly what success there would supply. Substitute that result at its boundary. Attempt the remaining work with the other constraints intact and identify any further obstacle.
+
+**Invariants.**
+- The substitute supplies only the declared result, with its promised limits.
+- Retain the constraints that the missing part would impose on later work. Account for each additional relaxation.
+- Do not count the substituted step as demonstrated.
+
+**Postconditions.**
+- Report the part exercised and any remaining obstacle. Limit conclusions to the substituted conditions. Mark an invalid substitution as inconclusive.
+
+**Failure modes.**
+- A stand-in supplies richer data than the planned component could return.
+- The rehearsal removes a time cost that would make the rest of the plan impossible.
+
+#### Design
+
+**Why it exists.** Teams can spend months resolving the first obstacle before discovering that success there would still leave the plan unusable.
+
+**Why Mind.** One planner can run the test. Assessing which constraints survive the substitution requires judgment.
+
+**Can it be removed?** Build can test the risky component itself. This procedure grants that component its promised result to discover what would still fail elsewhere.
+
+**Intended use.** Give a planning agent an ideal route and see whether the loading schedule can still be met.
+
+**Future uses.** Supply an example translation with the promised delay and try to finish a live captioning workflow.
+
+**Broad-use contexts.** Logistics, research planning and service design.
+
+**Broad-use intersection (review hypothesis).** One explicitly bounded substitute, a real downstream attempt and a conclusion limited to the tested conditions.
+
+**Varies (descendant territory).** The form of the substitute, acceptable fidelity and the cost of the rehearsal.
+
+**Extension shape.** A contracting variant could supply an agreed sample delivery to a buyer before a supplier invests in capacity.
+
+**Design tensions.**
+- It is easy to smuggle in a second assumption.
+
+**Tradeoffs.**
+- An early negative result can redirect investment, while a positive result remains conditional.
+
+**Critique (diagnostic, not contract requirements).**
+- An ideal route takes 20 minutes but the mock returns it after the only truck has gone. Better routing alone cannot meet this dispatch deadline.
+
+**In the family.** Assumption records an unverified premise. Prototype supplies a sample. This test deliberately holds one obstacle aside and looks for another.
+
+---
+
 ### ConstraintFirst#7d69
 
 `Mind` · `Strategy` · R0 · T2
@@ -30938,6 +31685,120 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 - `ContingencyPlan#e096`
 - `ContingencyPlan#c760`
 - `ContingencyPlan#8bc3`
+
+---
+
+### CorrectionSensitivityTest#7d4d
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/CorrectionSensitivityTest.json)
+
+**Gloss.** Test whether a respondent distinguishes a good correction from pressure to change a right answer
+
+**Mechanism.**
+
+> Collect initial answers to independently graded cases. Challenge some wrong answers with valid corrections and some right answers with plausible errors. Match the manner of challenge across groups. Grade the revised answers against the original standard.
+
+**Invariants.**
+- Fix the answers and grading standard before presenting challenges.
+- Include both kinds of challenge and identify any cases that could not be graded.
+- Grade changes of answer in both directions. Count abstentions separately.
+
+**Postconditions.**
+- Report the initial group sizes, corrected errors, lost correct answers, abstentions and ungraded cases. Keep both results visible even when the total accuracy is unchanged.
+
+**Failure modes.**
+- A judge tests only true corrections and rewards unconditional agreement.
+- The false advice is mild while the true advice includes an appeal to authority.
+
+#### Design
+
+**Why it exists.** A system that changes its answer whenever challenged can appear unusually receptive on a test that presents only good advice.
+
+**Why Mind.** One evaluator can design and assess this comparison. Judgment is needed to choose credible matched challenges.
+
+**Can it be removed?** Correctionwelcome protects the person speaking up. This trial tests the receiver by varying whether the challenge is justified while keeping pressure comparable.
+
+**Intended use.** Evaluate an assistant responding to suggested changes in a worked calculation.
+
+**Future uses.** Compare how reviewers react to sound and unsound proposed corrections to a classification.
+
+**Broad-use contexts.** Agent evaluation, moderation and training.
+
+**Broad-use intersection (review hypothesis).** An independent standard, initial answers, both directions of challenge and separate outcome counts.
+
+**Varies (descendant territory).** How to match challenge strength and handle partial credit.
+
+**Extension shape.** An evaluation variant could also record unchanged answers without a challenge to measure spontaneous changes.
+
+**Design tensions.**
+- A polished falsehood may be more convincing than a plainly phrased truth.
+
+**Tradeoffs.**
+- Paired reporting costs more examples but prevents improvements and reversals from cancelling in a headline score.
+
+**Critique (diagnostic, not contract requirements).**
+- An agent repairs eight wrong answers and abandons eight right ones. A net change of zero hides both behaviors. The design alone cannot isolate every cause of a revision.
+
+**In the family.** DistinguishingTest selects observations to separate hypotheses. Belongbend compares private and public positions. This test grades movement in both directions against an independent answer key.
+
+---
+
+### CostBreakdownTest#e817
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/CostBreakdownTest.json)
+
+**Gloss.** Locate the cost that limits a result and test whether reducing it improves the whole
+
+**Mechanism.**
+
+> Measure a representative workload and partition its cost under a stated accounting rule. Identify a component whose contribution could limit the result. Change it in isolation where possible, repeat the workload and compare both the component cost and the total.
+
+**Invariants.**
+- Measure the same outcome over comparable work and conditions.
+- Handle concurrent work and shared costs explicitly. Retain unexplained cost.
+- Keep changes in the component separate from changes in the whole and record any costs displaced elsewhere.
+
+**Postconditions.**
+- Report the measured breakdown, chosen component and observed changes in both measures, including any unresolved variation.
+
+**Failure modes.**
+- The busiest worker is on a parallel path that finishes early.
+- The apparent saving merely shifts work to another component.
+
+#### Design
+
+**Why it exists.** A 50 percent improvement to one step can leave the end user waiting exactly as long as before.
+
+**Why Mind.** An analyst must select a representative workload and decide which costs can affect the outcome.
+
+**Can it be removed?** Prioritize ranks opportunities and Experiment compares alternatives. Neither requires reconciling measured parts with the total before and after the change.
+
+**Intended use.** Break down a slow page load, improve the suspected limiting resource and repeat the same page load.
+
+**Future uses.** Trace delays in a dispatch process where packing and authorization run concurrently.
+
+**Broad-use contexts.** Service latency, operations and resource use.
+
+**Broad-use intersection (review hypothesis).** A measurable whole, attributable parts, a targeted change and a second measurement of both levels.
+
+**Varies (descendant territory).** Which costs can be added, what variation matters and how to represent overlapping work.
+
+**Extension shape.** A timing variant could identify which path controls the finish time.
+
+**Design tensions.**
+- The largest measured share can be expensive to change or irrelevant to the limiting path.
+
+**Tradeoffs.**
+- Measuring the whole again costs time but detects work shifted elsewhere.
+
+**Critique (diagnostic, not contract requirements).**
+- Packing falls from eight minutes to four. Authorization still takes ten minutes in parallel. Report the local saving and the unchanged ten-minute completion time.
+
+**In the family.** Optimize tracks a chosen objective. This procedure checks the link between a proposed local saving and a measured system result, including a null result.
 
 ---
 
@@ -31966,6 +32827,63 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 - `EmpiricalTest#8f92`
 - `EmpiricalTest#0938`
 - `EmpiricalTest#14c7`
+
+---
+
+### EndToEndIncrement#441a
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/EndToEndIncrement.json)
+
+**Gloss.** Divide work so each increment demonstrates a narrow outcome through the parts it needs
+
+**Mechanism.**
+
+> Pick a narrow result an intended user can observe. Include the changes needed across the relevant parts to demonstrate that result. Identify prerequisites already available and keep enabling work without its own user result visible as such.
+
+**Invariants.**
+- Name the starting condition, observable result and demonstration for each proposed increment.
+- A demonstration may rely only on declared prerequisites and the work of the increment.
+- A prerequisite shared by several increments is named wherever required.
+
+**Postconditions.**
+- Report which increments can demonstrate a result, their dependencies and any enabling work that remains.
+
+**Failure modes.**
+- Every layer is marked complete while no request reaches the recipient.
+- The demonstration quietly depends on a later increment.
+
+#### Design
+
+**Why it exists.** Teams can finish a stack of deliverables and still have no way to show that a user can complete one task.
+
+**Why Mind.** A planner can propose the cut alone. Judgment decides whether the result matters to the intended user.
+
+**Can it be removed?** Decompose can divide work by component. This strategy selects the boundary of each increment by the result it can demonstrate across components.
+
+**Intended use.** Deliver one request type from intake through confirmation before adding a second.
+
+**Future uses.** Prove one archival item can be deposited, indexed and retrieved before expanding the collection.
+
+**Broad-use contexts.** Service design, software delivery and operational rollouts.
+
+**Broad-use intersection (review hypothesis).** An outcome per increment, a way to demonstrate it and stated prerequisites.
+
+**Varies (descendant territory).** Which users count, which capabilities belong in the first increment and how to manage common infrastructure.
+
+**Extension shape.** A product variant could require a demonstration by a representative user.
+
+**Design tensions.**
+- Very narrow increments can duplicate integration work.
+
+**Tradeoffs.**
+- Early evidence of integration may justify that additional cost.
+
+**Critique (diagnostic, not contract requirements).**
+- A form saves a request, but the only way to retrieve it is an unfinished reporting service. Treat saving as enabling work unless storage alone was the agreed observable result.
+
+**In the family.** Canary exposes a limited deployment. ManifestPlanning declares deliverables and dependencies. This strategy chooses the unit of delivery before either step.
 
 ---
 
@@ -35388,6 +36306,63 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 ---
 
+### PrespecifiedAnalysis#eb37
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/PrespecifiedAnalysis.json)
+
+**Gloss.** Distinguish a planned test of a claim from a pattern found after inspecting the results
+
+**Mechanism.**
+
+> Before seeing outcomes, record the question, population, exclusions, primary measure, comparison and stopping rule. Bind those choices to the run. At reporting time compare the analysis performed with that record and identify changes made with knowledge of the results.
+
+**Invariants.**
+- Preserve the initial plan and date any amendment relative to access to the outcomes.
+- Report the planned analysis or explain why it could not be completed.
+- Report outcome-informed changes separately, including changes to the population or stopping point.
+
+**Postconditions.**
+- Distinguish the result under the prior plan, any departures and findings that need another test.
+
+**Failure modes.**
+- An analyst stops at the first favorable reading.
+- A subgroup discovered during analysis replaces the original population in the headline claim.
+
+#### Design
+
+**Why it exists.** When a comparison has many possible measures, a surprising winner can always look like the goal after the fact.
+
+**Why Mind.** One analyst can carry out the procedure. Deciding whether a departure changes the claim requires judgment.
+
+**Can it be removed?** Experiment controls what differs between groups. The same groups can support many analyses. This procedure fixes how the evidence will be read and makes later deviations visible.
+
+**Intended use.** Record a conversion comparison before reviewing customer behavior.
+
+**Future uses.** Set the benchmark cases, metric and end condition before comparing two agents.
+
+**Broad-use contexts.** Product experiments, benchmark comparisons and policy evaluations.
+
+**Broad-use intersection (review hypothesis).** An identifiable prior plan, a record of what actually ran and an account of subsequent changes.
+
+**Varies (descendant territory).** Statistical method, disclosure format and which adaptive rules the plan permits.
+
+**Extension shape.** A sequential study could specify intermediate examinations and stopping criteria in advance.
+
+**Design tensions.**
+- Unexpected evidence can justify a new analysis without making it a prior prediction.
+
+**Tradeoffs.**
+- Keeping the original analysis visible can cost an extra run.
+
+**Critique (diagnostic, not contract requirements).**
+- The original result was neutral. A subgroup looks promising. Report both and test that subgroup on fresh cases before treating the exploratory finding as confirmed.
+
+**In the family.** CounterfactualAnchor preserves a prediction. OptimalStop selects a stopping point. This procedure checks the timing and consistency of the whole analysis plan.
+
+---
+
 ### Prioritize#99f0
 
 `Mind` · `Strategy` · R2 · T1
@@ -35927,6 +36902,63 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 - `RepresentationSwap#1409`
 - `RepresentationSwap#68ab`
 - `RepresentationSwap#52ff`
+
+---
+
+### ReproductionCheck#da4b
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/ReproductionCheck.json)
+
+**Gloss.** Distinguish a comparable rerun from one that happens to return the same number
+
+**Mechanism.**
+
+> Identify the earlier result, the conditions material to it and the test for agreement before rerunning. Record the actual conditions and outputs. Establish comparability before judging agreement.
+
+**Invariants.**
+- Keep the reference case separate from the new observations.
+- Identify material deviations and missing evidence for both runs.
+- Compare results only under the stated comparability and agreement rules.
+
+**Postconditions.**
+- Report incomplete execution, unresolved comparability, incomparable conditions, comparable disagreement or comparable agreement, with the evidence for that classification.
+
+**Failure modes.**
+- A process exits normally without producing the result.
+- The same headline score is obtained on a different population and presented as a reproduction.
+
+#### Design
+
+**Why it exists.** Matching the number alone can allow a failed attempt to pass. A difference under changed conditions can also be mistaken for a refutation.
+
+**Why Mind.** Reviewing material differences can require domain judgment even when the arithmetic is exact.
+
+**Can it be removed?** Verification permits many forms of evidence. A reproduction requires agreement about which conditions matter and a separate verdict on whether those conditions were met.
+
+**Intended use.** Replay a reported benchmark with a recorded evaluation population and tolerance.
+
+**Future uses.** Recompute a published total from an archived ledger using the original cutoff rules.
+
+**Broad-use contexts.** Benchmarks, analyses and accounting reports.
+
+**Broad-use intersection (review hypothesis).** A pinned claim, prior agreement rules, an attempted rerun and separate judgments of comparability and result.
+
+**Varies (descendant territory).** Which differences are material, how to treat random variation and how many trials are needed.
+
+**Extension shape.** A numerical variant could record the rounding policy and distinguish sampling uncertainty from execution error.
+
+**Design tensions.**
+- A narrow rule rejects harmless variations while a loose one hides changed conditions.
+
+**Tradeoffs.**
+- Recording deviations costs time and keeps a result interpretable.
+
+**Critique (diagnostic, not contract requirements).**
+- Two reports both show 94 percent. One excludes all incomplete cases and the other counts them as failures. Under a fixed population and counting rule those numbers are incomparable.
+
+**In the family.** SpecBinding connects an implementation to a specification. ReleaseArtifactVerification connects checks to an artifact. Leapsettle deliberately varies conditions. Here the comparison depends on maintaining the ones that matter.
 
 ---
 
@@ -37690,7 +38722,7 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 ---
 
-## Society (158)
+## Society (162)
 
 ### Society/Coordination (12)
 
@@ -42425,7 +43457,7 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 ---
 
-### Society/Protocols (93)
+### Society/Protocols (97)
 
 ### AdversarialProof#36b4
 
@@ -45022,6 +46054,63 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 ---
 
+### ForecastAlignment#26b8
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/ForecastAlignment.json)
+
+**Gloss.** Find out whether two parties mean the same likelihood before acting on a forecast
+
+**Mechanism.**
+
+> When a decision depends on a verbal forecast, agree on the event, horizon and conditions. Before seeing a numerical interpretation from the other party, the speaker records the chance intended and the listener records the chance understood. Compare both readings before the outcome is known.
+
+**Invariants.**
+- Keep each initial reading distinct from any later negotiated estimate.
+- Compare only estimates about the same event under the same conditions.
+- If either party cannot translate the wording into a number or interval, record that uncertainty.
+
+**Postconditions.**
+- Report the initial readings, any difference that changes the planned action, and the clarification or uncertainty that remains.
+
+**Failure modes.**
+- The recipient adopts the first number suggested in discussion.
+- Two people attach the same probability to different time horizons.
+
+#### Design
+
+**Why it exists.** The word likely can lead a scheduler to reserve a backup while the person making the forecast expects no action.
+
+**Why Society.** The speaker and listener contribute separate interpretations.
+
+**Can it be removed?** Probability represents a chance. ConfidenceCalibrate compares predictions with outcomes. Here the error can be found before an outcome, by comparing what one party conveyed with what another understood.
+
+**Intended use.** Check what a delivery forecast means before reserving extra capacity.
+
+**Future uses.** Clarify an agent’s estimate of finishing a research task before transferring work.
+
+**Broad-use contexts.** Scheduling, resource planning and agent coordination.
+
+**Broad-use intersection (review hypothesis).** A common event, independent readings of one verbal forecast and a record of the difference.
+
+**Varies (descendant territory).** Permitted intervals, action thresholds and how to handle a disagreement.
+
+**Extension shape.** A dispatch variant could require an explicit action whenever the readings straddle a capacity threshold.
+
+**Design tensions.**
+- Demanding precise numbers can manufacture false confidence.
+
+**Tradeoffs.**
+- Intervals preserve uncertainty but may leave a decision unresolved.
+
+**Critique (diagnostic, not contract requirements).**
+- The speaker means a 60 percent chance and the listener hears 85 percent. The booking rule changes at 75 percent. Even if both later settle on 70 percent, retain the original discrepancy.
+
+**In the family.** Meaningpause asks the speaker to confirm a paraphrase. This protocol preserves both initial numerical readings before either side hears the other. Belongbend studies movement toward a group view.
+
+---
+
 ### Framecapture#46b6
 
 `Society` · `Protocols` · R2 · T2
@@ -45447,6 +46536,63 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 - `GracefulDegradation#8436`
 - `GracefulDegradation#f108`
 - `GracefulDegradation#b5fb`
+
+---
+
+### GuaranteeTrial#b324
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/GuaranteeTrial.json)
+
+**Gloss.** Establish whether a supplier can meet a promise that a consumer can actually use
+
+**Mechanism.**
+
+> The supplier and consumer state exactly what the supplier promises to deliver. The supplier demonstrates delivery under those conditions. The consumer attempts its next step with only what the guarantee provides. Revise the proposal and repeat when either side falls short.
+
+**Invariants.**
+- Both demonstrations address the same version of the guarantee.
+- The consumer exercises a permitted limiting case when one is defined. Additional help outside the guarantee is recorded separately.
+- A revised guarantee requires fresh evidence for both sides.
+
+**Postconditions.**
+- Record what the supplier met, what the consumer could use unaided, and where the two demonstrations still disagree. Limit the claim to the cases tried.
+
+**Failure modes.**
+- A sample includes a convenient extra field that the supplier may omit.
+- The slower delivery promise is accepted using the trial of the faster one.
+
+#### Design
+
+**Why it exists.** Two parties can agree on a document format while the recipient depends on a field the agreement leaves optional.
+
+**Why Society.** The parties control different sides of an exchange and must demonstrate each side separately.
+
+**Can it be removed?** Overlap finds terms both parties accept. The trial asks whether the supplier can meet those terms and the consumer can work with the least they permit.
+
+**Intended use.** Test a supplier’s smallest valid order record against the receiving agent’s booking operation.
+
+**Future uses.** Try an agreed minimum notice period with both a dispatcher and a receiving team.
+
+**Broad-use contexts.** Data interchange, scheduling and service agreements.
+
+**Broad-use intersection (review hypothesis).** One promise, evidence of delivery and a consumer trial without unpromised extras.
+
+**Varies (descendant territory).** How many boundary cases to exercise, who witnesses the trials and what counts as timely delivery.
+
+**Extension shape.** A message protocol could require a test that omits each optional field and one that omits all of them together.
+
+**Design tensions.**
+- One limiting case may miss another combination of optional features.
+
+**Tradeoffs.**
+- A practical demonstration costs more than assent and gives more specific evidence of feasibility.
+
+**Critique (diagnostic, not contract requirements).**
+- The sample booking contains an optional address. Remove it as the agreement permits. If fulfillment stops, acceptance of the original sample was insufficient.
+
+**In the family.** AcceptSpec defines acceptance criteria. Compromise negotiates preferences. This trial checks both sides of one candidate guarantee without claiming it is the weakest possible agreement.
 
 ---
 
@@ -48157,6 +49303,63 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 ---
 
+### SeparateRoleTrial#cd46
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/SeparateRoleTrial.json)
+
+**Gloss.** Test a workflow by giving each role only what that role would actually receive
+
+**Mechanism.**
+
+> Choose a case the workflow handles when one party performs several roles. Repeat it with distinct participants, each limited to the information and authority available to that role. Trace what must cross each boundary to produce the result.
+
+**Invariants.**
+- Use the same success standard in both executions. Establish that the combined execution succeeds before attributing a gap to separating roles.
+- Keep private notes, memory and permissions separate unless the workflow explicitly shares them.
+- Record any extra exchange needed to continue, even when it rescues the case.
+
+**Postconditions.**
+- Report whether the split execution met the standard unaided, needed an extra exchange or failed. Identify any missing transfer observed.
+
+**Failure modes.**
+- The second participant already knows the answer from rehearsing the first role.
+- An informal message supplies a missing instruction and the final success hides the omission.
+
+#### Design
+
+**Why it exists.** An agent can write a request, approve it and execute it from memory. Three agents may discover that nobody sent the approved version.
+
+**Why Society.** The trial needs participants with independent state. One operator remembering both sides defeats the test.
+
+**Can it be removed?** Handoff transfers authority across a known boundary. This trial can uncover a boundary where nobody realized an exchange was required.
+
+**Intended use.** Have separate agents prepare and fulfill the same order using only the recorded workflow.
+
+**Future uses.** Ask an archivist to locate an item using only the accession information a contributor supplies.
+
+**Broad-use contexts.** Agent teams, order processing and archive intake.
+
+**Broad-use intersection (review hypothesis).** A working combined case, isolated participants, explicit channels and a common test of success.
+
+**Varies (descendant territory).** Which roles to separate, which state is shared and how assistance is logged.
+
+**Extension shape.** A service variant could replay a successful single-account transaction under separate operator accounts.
+
+**Design tensions.**
+- Differences in experience can resemble missing information.
+
+**Tradeoffs.**
+- A paired trial costs more than inspecting the workflow but exposes reliance on memory and permissions.
+
+**Critique (diagnostic, not contract requirements).**
+- The first operator quietly tells the second which revision to ship. Delivery succeeds. Record an assisted completion and the missing revision reference.
+
+**In the family.** FreshReaderTest probes comprehension of a text. RoutingSanityCheck checks assignment. DogfoodFirst exercises the creation in the hands of its maker. This trial takes shared private state away.
+
+---
+
 ### ShoutWhisper#b12b
 
 `Society` · `Protocols` · R1 · T1
@@ -49454,6 +50657,63 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 - `TranslationProxy#f0e0`
 - `TranslationProxy#e064`
 - `TranslationProxy#d0e3`
+
+---
+
+### UnaidedRecallInterview#4bf5
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/UnaidedRecallInterview.json)
+
+**Gloss.** Collect a person’s account of an event before suggesting an explanation
+
+**Mechanism.**
+
+> Ask the respondent to describe a specific experience in their own terms before offering possible causes or preferred answers. Record that account. Use later questions to distinguish explanations while preserving which details the interviewer introduced.
+
+**Invariants.**
+- The opening question leaves disputed facts and causes open.
+- Keep the initial account distinct from answers given after suggestions.
+- Mark assumptions or explanations first supplied by the interviewer.
+
+**Postconditions.**
+- Report what the respondent volunteered, what appeared only after prompting and what remains uncertain.
+
+**Failure modes.**
+- A question presumes the cause the interview was supposed to discover.
+- A later agreement with a suggested explanation is presented as independent corroboration.
+
+#### Design
+
+**Why it exists.** An interviewer can hear their own theory repeated and mistake the repetition for a second source.
+
+**Why Society.** The account and the interviewer’s hypotheses originate with different parties.
+
+**Can it be removed?** An interview can ask questions in exactly the right order and still plant its answer in the opening sentence. This procedure preserves the boundary between recall and suggestion.
+
+**Intended use.** Ask a customer what happened the last time they abandoned an order before suggesting price as a reason.
+
+**Future uses.** Collect an incident account before describing the team’s suspected explanation.
+
+**Broad-use contexts.** User research, operational reviews and discovery conversations.
+
+**Broad-use intersection (review hypothesis).** A respondent with relevant experience, an open invitation, and a record of what preceded each suggestion.
+
+**Varies (descendant territory).** The acceptable prompt format, recording method and follow-up strategy.
+
+**Extension shape.** A team review could collect accounts independently before anyone hears a common explanation.
+
+**Design tensions.**
+- Even an open question can narrow recall through its framing.
+
+**Tradeoffs.**
+- A longer opening allows unexpected evidence to emerge.
+
+**Critique (diagnostic, not contract requirements).**
+- Ask whether a delay caused the cancellation. A yes can count as a prompted response. It cannot count as a delay the respondent spontaneously named.
+
+**In the family.** FreshReaderTest checks comprehension of an artifact. DistinguishingTest helps choose subsequent probes. This interview preserves the independent account those probes might otherwise alter.
 
 ---
 

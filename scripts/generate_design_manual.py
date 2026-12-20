@@ -616,7 +616,7 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "including its staging copy when present.",
         "",
         "The [Agent Skills companion](agent-skills.md) covers 184 additional workflows "
-        "in a separate library. See [the three generalizations](agent-skills.md#what-entered-bootstrap) "
+        "in a separate library. See [the patterns drawn from skills](agent-skills.md#what-entered-bootstrap) "
         "for their review criteria and [Rattle](../../verification/rattle/README.md) "
         "for the limits of the executable checks.",
         "",

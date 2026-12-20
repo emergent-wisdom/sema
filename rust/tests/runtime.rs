@@ -16,6 +16,11 @@ fn rejects(sema: &mut Sema, name: &str, args: Value) {
     );
 }
 
+fn predicate(s: &mut Sema, handle: &str, inputs: &Value) -> bool {
+    let result = call(s, "sema_check", json!({"ref":handle,"inputs":inputs}));
+    result["predicate_result"].as_bool().unwrap()
+}
+
 #[test]
 fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
     for (options, count) in [
@@ -43,8 +48,12 @@ fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
         }
         if options.is_empty() {
             assert!(log.contains("Refused to tally") && log.contains("APPROVE"));
+            assert!(log.contains("TargetBinding") && log.contains("workspace 8"));
+            assert!(log.contains("EffectBarrier") && log.contains("A B C C"));
         } else {
-            assert!(log.contains("HALT") && !log.contains("tally"));
+            assert!(
+                log.contains("HALT") && !log.contains("tally") && !log.contains("TargetBinding")
+            );
         }
     }
 }
@@ -216,6 +225,87 @@ fn generalized_workflows_check_each_reported_boundary() {
             json!({"n_unwanted":4}),
         ],
     );
+}
+
+#[test]
+fn effect_barrier_rejects_missing_or_ineligible_evidence() {
+    let mut s = Sema::open(None).unwrap();
+    let inputs = json!({
+        "n_required_effects":4, "n_distinct_required_effects_established":4,
+        "n_credited_from_acknowledgement":0, "n_credited_from_wrong_run_or_target":0,
+        "n_credited_after_deadline":0, "n_effects_contradicted":0
+    });
+    let mut check = |values: &Value| predicate(&mut s, "EffectBarrier", values);
+    assert!(check(&inputs));
+    for (field, count) in [
+        ("n_distinct_required_effects_established", 3),
+        ("n_distinct_required_effects_established", 5),
+        ("n_credited_from_acknowledgement", 1),
+        ("n_credited_from_wrong_run_or_target", 1),
+        ("n_credited_after_deadline", 1),
+        ("n_effects_contradicted", 1),
+    ] {
+        let mut changed = inputs.clone();
+        changed[field] = json!(count);
+        assert!(!check(&changed), "accepted {changed}");
+    }
+    let mut empty = inputs;
+    empty["n_required_effects"] = json!(0);
+    empty["n_distinct_required_effects_established"] = json!(0);
+    assert!(!check(&empty));
+}
+
+#[test]
+fn coverage_requires_distinct_pairs_even_when_every_scenario_is_reported_met() {
+    let mut s = Sema::open(None).unwrap();
+    for (credited, distinct, expected) in [
+        (0, 0, false),
+        (2, 2, false),
+        (3, 2, false),
+        (4, 3, false),
+        (3, 3, true),
+        (4, 4, true),
+    ] {
+        let inputs = json!({
+            "plan_recorded_before_run":true, "n_required_scenarios":3,
+            "n_scenarios_with_positive_minimum":3, "n_scenarios_meeting_minimum":3,
+            "n_credited_pairs":credited, "n_distinct_reached_pairs_in_run":distinct
+        });
+        assert_eq!(
+            predicate(&mut s, "ScenarioCoverageCheck", &inputs),
+            expected,
+            "{inputs}"
+        );
+    }
+}
+
+#[test]
+fn guarantee_trials_need_current_evidence_from_both_sides() {
+    let mut s = Sema::open(None).unwrap();
+    let mut inputs = json!({
+        "n_current_guarantee_version":2, "n_supplier_trial_guarantee_version":2,
+        "n_consumer_trial_guarantee_version":2, "n_consumer_inputs_outside_guarantee":0,
+        "supplier_delivered_as_promised":true, "consumer_completed_next_step":true,
+        "limiting_case_defined":true, "consumer_exercised_limiting_case":true
+    });
+    let mut accepted = |evidence: &Value| predicate(&mut s, "GuaranteeTrial", evidence);
+    assert!(accepted(&inputs));
+    for (field, value) in [
+        ("n_supplier_trial_guarantee_version", json!(1)),
+        ("n_consumer_trial_guarantee_version", json!(1)),
+        ("n_current_guarantee_version", json!(3)),
+        ("n_consumer_inputs_outside_guarantee", json!(1)),
+        ("supplier_delivered_as_promised", json!(false)),
+        ("consumer_completed_next_step", json!(false)),
+    ] {
+        let mut changed = inputs.clone();
+        changed[field] = value;
+        assert!(!accepted(&changed), "accepted changed {field}");
+    }
+    inputs["consumer_exercised_limiting_case"] = json!(false);
+    assert!(!accepted(&inputs));
+    inputs["limiting_case_defined"] = json!(false);
+    assert!(accepted(&inputs));
 }
 
 #[test]

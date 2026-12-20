@@ -1,0 +1,30 @@
+{
+  "handle": "ReproductionCheck",
+  "gloss": "Distinguish a comparable rerun from one that happens to return the same number",
+  "mechanism": "Identify the earlier result, the conditions material to it and the test for agreement before rerunning. Record the actual conditions and outputs. Establish comparability before judging agreement.",
+  "invariants": [
+    "Keep the reference case separate from the new observations.",
+    "Identify material deviations and missing evidence for both runs.",
+    "Compare results only under the stated comparability and agreement rules."
+  ],
+  "postconditions": [
+    "Report incomplete execution, unresolved comparability, incomparable conditions, comparable disagreement or comparable agreement, with the evidence for that classification."
+  ],
+  "failure_modes": [
+    "A process exits normally without producing the result.",
+    "The same headline score is obtained on a different population and presented as a reproduction."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:ReproductionCheck#mh:SHA-256:da4b32bb68f20b2a8c3a2381e88c1988d49a3228d9969707365f2d12485609f6",
+  "sema_ref": "ReproductionCheck#da4b",
+  "sema_stub": "da4b",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

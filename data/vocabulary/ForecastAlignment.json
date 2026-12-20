@@ -1,0 +1,30 @@
+{
+  "handle": "ForecastAlignment",
+  "gloss": "Find out whether two parties mean the same likelihood before acting on a forecast",
+  "mechanism": "When a decision depends on a verbal forecast, agree on the event, horizon and conditions. Before seeing a numerical interpretation from the other party, the speaker records the chance intended and the listener records the chance understood. Compare both readings before the outcome is known.",
+  "invariants": [
+    "Keep each initial reading distinct from any later negotiated estimate.",
+    "Compare only estimates about the same event under the same conditions.",
+    "If either party cannot translate the wording into a number or interval, record that uncertainty."
+  ],
+  "postconditions": [
+    "Report the initial readings, any difference that changes the planned action, and the clarification or uncertainty that remains."
+  ],
+  "failure_modes": [
+    "The recipient adopts the first number suggested in discussion.",
+    "Two people attach the same probability to different time horizons."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:ForecastAlignment#mh:SHA-256:26b8617159b1adedef9f422c03a21d429a642fa3f88e972dced60b0be712990e",
+  "sema_ref": "ForecastAlignment#26b8",
+  "sema_stub": "26b8",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

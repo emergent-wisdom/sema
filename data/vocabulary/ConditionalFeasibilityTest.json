@@ -1,0 +1,30 @@
+{
+  "handle": "ConditionalFeasibilityTest",
+  "gloss": "Test the rest of a plan before committing to its hardest missing part",
+  "mechanism": "Name one unresolved prerequisite and state exactly what success there would supply. Substitute that result at its boundary. Attempt the remaining work with the other constraints intact and identify any further obstacle.",
+  "invariants": [
+    "The substitute supplies only the declared result, with its promised limits.",
+    "Retain the constraints that the missing part would impose on later work. Account for each additional relaxation.",
+    "Do not count the substituted step as demonstrated."
+  ],
+  "postconditions": [
+    "Report the part exercised and any remaining obstacle. Limit conclusions to the substituted conditions. Mark an invalid substitution as inconclusive."
+  ],
+  "failure_modes": [
+    "A stand-in supplies richer data than the planned component could return.",
+    "The rehearsal removes a time cost that would make the rest of the plan impossible."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:ConditionalFeasibilityTest#mh:SHA-256:fd9ac3fe73914341d3ab8d266343fe6a49d4d2b37ec2e0613a553b979a22026e",
+  "sema_ref": "ConditionalFeasibilityTest#fd9a",
+  "sema_stub": "fd9a",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

@@ -1,0 +1,30 @@
+{
+  "handle": "TargetBinding",
+  "gloss": "Check that an operation will reach the object the request identifies",
+  "mechanism": "Resolve the intended object within the requested scope. Independently determine the object the proposed operation will address under the active settings. Bind the operation to the matching identity or withhold it.",
+  "invariants": [
+    "Identify the requested object independently of the default used to route the operation.",
+    "Proceed only on a unique resolution on both sides and agreement on scope and identity.",
+    "A reference valid only in a particular view expires when that view changes. If the binding can change, verify it at the point of use or withhold the operation."
+  ],
+  "postconditions": [
+    "Report the bound target or the reason the operation was withheld."
+  ],
+  "failure_modes": [
+    "An operator confirms the destination by reading back the same default that selected it.",
+    "A position in a reordered list now points to a different object."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:TargetBinding#mh:SHA-256:11c216841ef5cb119b2bbd181da835a7b59775327b9665220441208d258734db",
+  "sema_ref": "TargetBinding#11c2",
+  "sema_stub": "11c2",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

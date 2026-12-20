@@ -1,0 +1,30 @@
+{
+  "handle": "CostBreakdownTest",
+  "gloss": "Locate the cost that limits a result and test whether reducing it improves the whole",
+  "mechanism": "Measure a representative workload and partition its cost under a stated accounting rule. Identify a component whose contribution could limit the result. Change it in isolation where possible, repeat the workload and compare both the component cost and the total.",
+  "invariants": [
+    "Measure the same outcome over comparable work and conditions.",
+    "Handle concurrent work and shared costs explicitly. Retain unexplained cost.",
+    "Keep changes in the component separate from changes in the whole and record any costs displaced elsewhere."
+  ],
+  "postconditions": [
+    "Report the measured breakdown, chosen component and observed changes in both measures, including any unresolved variation."
+  ],
+  "failure_modes": [
+    "The busiest worker is on a parallel path that finishes early.",
+    "The apparent saving merely shifts work to another component."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:CostBreakdownTest#mh:SHA-256:e81785242aac29b64ae0b857b22987e674e7f052b45f56d32d448f611f26b22a",
+  "sema_ref": "CostBreakdownTest#e817",
+  "sema_stub": "e817",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

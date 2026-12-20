@@ -29,10 +29,12 @@ From the repository root on macOS or Linux, run this with Rust and Cargo install
 ```
 
 The first run builds the [Rust runtime](rust/README.md). Two local processes
-then compare all 620 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
-over MCP. Each tries 620 passing and 620 failing examples. Watch what happens
-when the agents agree on the definition of Quorum but disagree on its rule.
-They refuse to count the votes until the rules match.
+then compare all 642 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
+over MCP. Each tries 642 passing and 642 failing examples. In a simulated
+handoff a wrong workspace blocks the write, and four reports for A, B,
+C and C leave the agents waiting for D. Then the agents agree on the
+definition of Quorum but disagree on its rule. They refuse to count
+the votes until the rules match. See [what a passing check establishes](verification/rattle/README.md#how-to-read-a-passing-check).
 
 The compiled demo runs offline without Python, an API key or a Rattle installation.
 `./sema` selects the local Rust launcher. The installed `sema` command and the

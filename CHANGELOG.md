@@ -10,6 +10,26 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ## [Unreleased]
 
+### Added
+
+Bootstrap now has 642 patterns. The 617 definitions in 0.11.0 keep their
+identities. Three additions cover unaided reading, evaluating an aid and
+ordering dependent decisions. A further 22 include `TargetBinding` and
+`EffectBarrier`, which the [Rust demo](rust/README.md) uses to catch a
+wrong destination and a missing confirmation.
+
+The [design manual](docs/manuals/vocabulary-design.md) explains the new
+patterns. The [Agent Skills companion](docs/manuals/agent-skills.md)
+covers 184 optional workflows with separate identities. Each library has
+[Rattle checks](verification/rattle/README.md) with examples and explicit
+limits on what passing establishes.
+
+### Changed
+
+The additional definitions change the Bootstrap roots. A peer with 642
+cards can still verify a context that uses the previous 620 definitions
+and rules. A strict comparison of the entire catalogs halts on the mismatch.
+
 ## [0.11.0] - 2026-11-17
 
 ### Changed
