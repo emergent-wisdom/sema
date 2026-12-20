@@ -141,10 +141,11 @@ def generate_markdown_content(
 
 ### Handshake Protocol
 
-Agents use the semantic-set root to compare canonical-v2 definition sets and
+Agents use the semantic-set root to compare sets of definition digests and
 the catalog root when exact handle-to-definition bindings must also agree.
-Because canonicalization v2 hashes target handles in structured references,
-a target rename can also change dependent definition digests:
+Both v2 and v3 include target handles in structured references, so renaming
+a target can change dependent definitions. See the [canonicalization
+rules](../specification/schema.md) for how v3 also preserves placeholder bindings.
 
 ```python
 import json

@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 mod demo;
 
-use sema_native::Sema;
+use sema_native::{Library, Sema};
 use std::io::{self, BufRead, Read, Write};
 use std::path::Path;
 use std::process::ExitCode;
@@ -10,9 +10,9 @@ const HELP: &str = r#"Sema · native agent runtime
 
 Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFERENCE]
 
-  --library agent-skills  Select 184 read-only skills with their own identities
+  --library agent-skills  Select the read-only Agent Skills rules and cards
 
-  demo                  Run the offline two-agent demo on all 617 Bootstrap cards
+  demo                  Run two offline agents on the selected library
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
   stats | root          Show the vocabulary or its content identities
   search TEXT           Search by keywords
@@ -24,12 +24,13 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   propose_context JSON  Prepare a shared vocabulary
   verify_context JSON   Verify a peer's proposal
   coordinate JSON       Check a full agreed batch
-  tally JSON            Replay a binary poll
+  tally JSON            Replay a binary poll (Bootstrap only)
   resolve | tree | graph_skeleton | use | validate | mint | reset_session
 
 Examples
   sema demo
-  sema --library agent-skills lookup BehaviorTestSlices
+  sema --library agent-skills demo
+  sema --library agent-skills variant BehaviorTestSlices
   sema variant Quorum
   sema check '{"ref":"Quorum","inputs":{"n_members":5,"n_initial_k":3,"n_current_k":3,"n_participants":3}}'
 
@@ -37,7 +38,7 @@ Use an existing private directory for optional local storage. Without it, new
 cards live in memory for one session. Set SEMA_DISABLE_MINT=true for read-only use."#;
 
 fn serve(mut runtime: Sema) -> io::Result<()> {
-    // Limit untrusted single-line messages while accepting 617-card batches.
+    // Limit untrusted single-line messages while accepting full-library batches.
     const MAX_LINE: u64 = 8 * 1024 * 1024;
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();
@@ -63,19 +64,22 @@ fn serve(mut runtime: Sema) -> io::Result<()> {
 
 fn run() -> Result<(), String> {
     let mut args = std::env::args().skip(1).peekable();
-    let skills = args.peek().is_some_and(|s| s == "--library");
-    if skills {
+    let library = if args.peek().is_some_and(|s| s == "--library") {
         args.next();
         if args.next().as_deref() != Some("agent-skills") {
             return Err("Expected --library agent-skills".into());
         }
-    }
-    let directory = if !skills && args.peek().is_some_and(|s| s == "--workspace") {
-        args.next();
-        Some(args.next().ok_or("Expected --workspace DIR")?)
+        Library::AgentSkills
     } else {
-        None
+        Library::Bootstrap
     };
+    let directory =
+        if library == Library::Bootstrap && args.peek().is_some_and(|s| s == "--workspace") {
+            args.next();
+            Some(args.next().ok_or("Expected --workspace DIR")?)
+        } else {
+            None
+        };
     let command = args.next().unwrap_or_else(|| "--help".into());
     let arg = args.next();
     if args.next().is_some() {
@@ -93,21 +97,18 @@ fn run() -> Result<(), String> {
             println!("sema-native {}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
-        "demo" if directory.is_some() || skills => {
-            return Err(
-                "The demo uses isolated Bootstrap sessions. Omit --workspace and --library.".into(),
-            )
+        "demo" if directory.is_some() => {
+            return Err("The demo uses isolated sessions. Omit --workspace.".into())
         }
-        "demo" => return demo::run(),
+        "demo" => return demo::run(library),
         _ => {}
     }
     if command.starts_with("--") {
         return Err("Unexpected option. See sema --help.".into());
     }
-    let mut runtime = if skills {
-        Sema::agent_skills()?
-    } else {
-        Sema::open(directory.as_deref().map(Path::new))?
+    let mut runtime = match library {
+        Library::Bootstrap => Sema::open(directory.as_deref().map(Path::new))?,
+        Library::AgentSkills => Sema::agent_skills()?,
     };
     if command == "mcp" {
         return serve(runtime).map_err(|e| e.to_string());

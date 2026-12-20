@@ -1,10 +1,10 @@
-<!-- Generated with scripts/generate_design_manual.py from libraries/agent-skills/ -->
+<!-- Generated with scripts/generate_design_manual.py from the skills library and Rattle rules. -->
 
 # Sema design manual · Agent Skills
 
 These 184 cards describe workflows from 32 repositories across 16 domains.
 Use them when an agent needs a concrete way to carry out a task or review
-the result. The [Bootstrap volume](vocabulary-design.md) covers the 617
+the result. The [Bootstrap volume](vocabulary-design.md) covers the 620
 shared definitions that agents use by default. This companion keeps its own
 identities, sources and vocabulary roots.
 
@@ -15,43 +15,82 @@ for the missing behavior. Ask another agent to look up the same card and
 check its full identity before using that expectation to review an implementation.
 
 ```sh
-./sema --library agent-skills lookup BehaviorTestSlices
+./sema --library agent-skills demo
+./sema --library agent-skills variant BehaviorTestSlices
 ./sema --library agent-skills search "tdd"
 ./sema --library agent-skills resolve '{"handle":"DocumentedDesignInterview","depth":1}'
 ```
 
 The [library guide](../../libraries/agent-skills/README.md) covers Python installation.
-The skills retain their 0.2.0 definitions. Their completion criteria describe
-evidence to collect. A matching identity establishes which definition was
-shared. Evaluating the evidence is a separate task, and these cards have no
-compiled Rattle rules. The pinned source link opens the original instructions.
-Installing the cards does not install or run the upstream software.
+The skills retain their 0.2.0 definitions. Their separate
+[Rattle rules](../../verification/rattle/README.md) check evidence supplied
+by the caller. The source link opens the original instructions. Installing
+a card leaves the upstream software untouched.
 
-## What might belong in Bootstrap
+## What entered Bootstrap
 
-A workflow earns a place in this volume by making a particular task easier
-to perform or assess. To promote a mechanism to Bootstrap, first show what
-two independent users would otherwise misunderstand or skip. The
-[governing principles](vocabulary-design.md#governing-principles) apply.
-These are three candidates for testing across domains.
+We reviewed proposed definitions in the [Bootstrap manual](vocabulary-design.md)
+before adding them. For this curated expansion the test was whether two agents
+could use the mechanism across domains, identify a distinct failure and agree
+on what evidence to collect. The review considered neighboring cards and
+counterexamples. It establishes a reason to include the pattern without
+claiming a measured improvement or a history of deployment incidents.
 
-| Skill | Reusable idea | Test before promotion |
+| Source skill | Bootstrap pattern | What another agent can now challenge |
 | --- | --- | --- |
-| [ReaderTestedDraft](#readertesteddraft) | A new reader must recover a decision from the artifact alone. The Lucence commentary already anticipates a reader test. | Try the same questions on a support handoff and a design proposal. Check whether a reader can identify the next action without coaching. |
-| [SkillEvaluationLoop](#skillevaluationloop) | A useful skill can still activate at the wrong times. Measure the quality difference on paired requests separately from missed and unwanted activations. | Test an agent tool and a document workflow. Compare the extra information with what Experiment and RoutingSanityCheck already supply. |
-| [DesignDecisionInterview](#designdecisioninterview) | One answer can invalidate the premise of another question. Ask independent questions together and revisit dependencies after each answer. | Try a design review and a service intake. Check whether this adds a reusable question selection strategy to SocraticLoop. |
+| [ReaderTestedDraft](#readertesteddraft) | [FreshReaderTest](vocabulary-design.md#freshreadertest4262) | A new reader of a proposal or handoff must recover the required answers from that version alone. An answer supplied after a hint gets no credit. |
+| [SkillEvaluationLoop](#skillevaluationloop) | [SelectiveAidEvaluation](vocabulary-design.md#selectiveaidevaluation3794) | A tool or checklist can help when used and still activate on the wrong tasks. Compare paired outcomes separately from missed and unwanted activations. |
+| [DesignDecisionInterview](#designdecisioninterview) | [DependencyOrderedInterview](vocabulary-design.md#dependencyorderedinterview6920) | In a design review or a service intake, an earlier choice can remove a later option. Set the dependent answer aside when its premise changes. |
 
-Changing the Bootstrap definitions would also change the identities that
-other agents rely on. For now, keep service-specific instructions in this
-volume and use the original handles when discussing the workflows.
+These three cards have their own identities. The 184 workflows stay in this
+library so a shared mechanism can travel without its originating tool,
+vendor or editorial conventions. A workflow with no distinct general
+mechanism can still be useful here.
 
 ## Reading an entry
 
 **Completion** and **Common failure** come from the skill card. **Try this**
 is a diagnostic example. **Caller judgment** identifies a choice the caller
-retains. These two notes are editorial guidance outside the identity hash.
-The source describes the upstream skill at a specific commit. Follow a
+retains. These notes and the rule sit outside the card identity. Follow a
 linked dependency to see the local definition used by this edition.
+
+**Mechanical** means the core result can be checked against supplied
+observations, such as a set of returned IDs. **Assisted** means a reviewer
+must establish a material condition, such as whether a citation supports a
+claim. **Judgment** means the check covers only a process or evidence
+requirement. A seed replay can reproduce a frame without telling you whether
+the artwork succeeds.
+
+For [BehaviorTestSlices](#behaviortestslices), try two behavior changes with
+independent expectations. If only one test failed before the change and
+passed afterward, the check fails even when both pass today. A reviewer
+must still examine where the expectations came from.
+
+Counts refer to distinct items in the stated set. Use the same units,
+time window and population on both sides of a comparison. Supply actual
+observations for every input. An unknown count must stay unknown until
+measured. Entering zero can turn missing evidence into a false pass.
+A proof establishes that a function computes its stated test for all typed
+inputs. The agent collecting those inputs remains responsible for their accuracy.
+
+| Check type | Skills | What a passing result establishes |
+| --- | ---: | --- |
+| Mechanical | 65 | The supplied measurements meet the stated test. |
+| Assisted | 98 | The measurable conditions hold, subject to review. |
+| Judgment | 21 | There is a record of the process or evidence. |
+
+## Where judgment is essential
+
+A passing check for any of the following skills only establishes that the listed process or evidence conditions hold. A person still has to assess the outcome.
+
+- **Agent workflows** · [DesignDecisionInterview](#designdecisioninterview) · [DesignPlayback](#designplayback)
+- **Design** · [InterfaceMotionReview](#interfacemotionreview) · [SeededGenerativeArt](#seededgenerativeart) · [SubjectLedInterface](#subjectledinterface) · [VisualArtDirection](#visualartdirection)
+- **Documents** · [InternalUpdateWriting](#internalupdatewriting)
+- **Engineering** · [ArchitectureDecisionRecord](#architecturedecisionrecord) · [ArchitectureOpportunityReview](#architectureopportunityreview) · [ConversationToSpec](#conversationtospec) · [DeepModuleDesign](#deepmoduledesign) · [DomainGlossary](#domainglossary)
+- **Learning** · [MissionBasedLessons](#missionbasedlessons)
+- **Marketing** · [CopyEditingPasses](#copyeditingpasses) · [ProductPositioningBrief](#productpositioningbrief)
+- **Research** · [IndependentDraftCritique](#independentdraftcritique) · [MarketplaceProductViability](#marketplaceproductviability) · [PressureTestAnIdea](#pressuretestanidea) · [UserInterviewGuide](#userinterviewguide)
+- **Writing** · [CollectWritingFragments](#collectwritingfragments) · [DevelopAnArticle](#developanarticle)
 
 ## Browse by domain
 
@@ -90,6 +129,10 @@ Read the installed agent-browser core guide and select a session for the task. N
 
 **Caller judgment**  Choose a stable product identifier and an observable sign that the update succeeded.
 
+**Rattle check · assisted**  Checks each element action used a current snapshot and targeted the intended element, with an observed result in the task session. A reviewer judges element identity and whether that sign proves success.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L28) · `./sema --library agent-skills variant BrowserSnapshotActions`
+
 [vercel-labs/agent-browser / agent-browser](https://github.com/vercel-labs/agent-browser/blob/f0a98351ec920bd826b22c98dacf8414f04b9832/skills/agent-browser/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L28)
 
 ### DesignDecisionInterview
@@ -105,6 +148,10 @@ Draw the open choices as a tree of prerequisites. Look up factual questions in t
 **Try this**  Ask whether caching is warranted before comparing cache providers. If the answer is no, the second decision disappears.
 
 **Caller judgment**  Choose which open decisions are independent enough to settle together.
+
+**Rattle check · judgment**  Checks branch accounting, recommendations on presented decisions, prerequisite order and participant confirmation. Participants judge whether branches were correctly pruned and everyone understands the same design.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L45) · `./sema --library agent-skills variant DesignDecisionInterview`
 
 [mattpocock/skills / grilling](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/grilling/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L45)
 
@@ -122,6 +169,10 @@ Inspect the existing project to separate known facts from open decisions. Discus
 
 **Caller judgment**  You judge how much detail the written design needs before planning can safely begin.
 
+**Rattle check · judgment**  Checks review of the written design, alternatives and trade-offs, with approval covering the current design before planning begins. A reviewer judges whether agreement covers the decisive trade-offs and the design has sufficient detail.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L46) · `./sema --library agent-skills variant DesignPlayback`
+
 [obra/superpowers / brainstorming](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L46)
 
 ### DocumentedDesignInterview
@@ -137,6 +188,10 @@ Use grilling to resolve open decisions by dependency. Alongside it, use domain-m
 **Try this**  Hand the decision to someone who missed the conversation. If they must ask what a key word meant, the glossary entry is missing even though the interview finished.
 
 **Caller judgment**  Which trade-offs are consequential enough to earn a decision record is a threshold you set.
+
+**Rattle check · assisted**  Checks the interview resolved terms or decisions, each agreed term appears in its glossary and each consequential decision has a rationale. A reviewer identifies consequential choices and judges clarity.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L49) · `./sema --library agent-skills variant DocumentedDesignInterview`
 
 [mattpocock/skills / grill-with-docs](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/grill-with-docs/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L49)
 
@@ -154,6 +209,10 @@ Describe the task using its domain and intended output. Check the popular direct
 
 **Caller judgment**  Weighing adoption evidence against a closer fit from a lesser-known publisher is a judgment you must own.
 
+**Rattle check · assisted**  Checks that every recommended skill carries its publisher, source link and install instruction and that each link leads to the named skill. A reviewer judges whether the skill fits the task and how adoption evidence was weighed.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L58) · `./sema --library agent-skills variant FindAgentSkills`
+
 [vercel-labs/skills / find-skills](https://github.com/vercel-labs/skills/blob/57217cf86ba38148a57af9e90d14a4c049558330/skills/find-skills/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L58)
 
 ### GoogleAgentDevelopment
@@ -169,6 +228,10 @@ Record the goal, tools and acceptance examples. Study a relevant recipe, scaffol
 **Try this**  A demo that handles your favorite prompt is convincing. The stronger evidence is the recorded acceptance examples passing in an evaluation you can rerun after the next change.
 
 **Caller judgment**  What evaluation result is good enough to justify deployment is a bar you set.
+
+**Rattle check · assisted**  Checks a runnable agent and evaluation of the task examples, with deployment conditional on prior evaluation meeting the caller's bar. A reviewer judges example coverage and whether the bar is sufficient.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L69) · `./sema --library agent-skills variant GoogleAgentDevelopment`
 
 **Related skills**  [GoogleAgentEvaluation](#googleagentevaluation) · [GoogleAgentScaffolding](#googleagentscaffolding) · [GoogleAgentTelemetry](#googleagenttelemetry)
 
@@ -188,6 +251,10 @@ Clarify the task, tools and prototype or deployment requirements first. Choose t
 
 **Caller judgment**  Whether the work is a prototype or headed for deployment is your call, and it selects the template.
 
+**Rattle check · assisted**  Checks execution in the selected language, entry point review and presence of the files specified for this development path. A reviewer verifies whether that set fits the requested project.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L71) · `./sema --library agent-skills variant GoogleAgentScaffolding`
+
 **Related skills**  [GoogleAgentDevelopment](#googleagentdevelopment) · [GoogleAgentEvaluation](#googleagentevaluation)
 
 [google/agents-cli / google-agents-cli-scaffold](https://github.com/google/agents-cli/blob/ea7a3c9003d11514c5ba5a46a7ceaffb333e5b76/skills/google-agents-cli-scaffold/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L71)
@@ -205,6 +272,10 @@ Identify the runtime, target deployment and whether the need is tracing, prompt-
 **Try this**  Send a synthetic request with a distinct marker and record the time and deployment. Find the matching trace, log entry or change in the selected metric.
 
 **Caller judgment**  You choose between tracing, prompt-response logs and aggregate analytics according to the question you need answered.
+
+**Rattle check · assisted**  Checks each test request was served by the intended deployment and correlated with telemetry at the chosen destination. A reviewer judges whether the evidence, especially an aggregate metric change, identifies that request.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L72) · `./sema --library agent-skills variant GoogleAgentTelemetry`
 
 **Related skills**  [GoogleAgentDevelopment](#googleagentdevelopment) · [GoogleAgentScaffolding](#googleagentscaffolding)
 
@@ -224,6 +295,10 @@ Group issues by independent cause or subsystem. Give each agent a bounded questi
 
 **Caller judgment**  How finely to cut the groups is yours to set, and each boundary is a bet about hidden coupling.
 
+**Rattle check · assisted**  Checks integrated tests passed, each worker's conclusions survived spot checks and overlapping edits were inspected. A reviewer assesses those checks and whether the split concealed shared causes.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L86) · `./sema --library agent-skills variant IndependentAgentTasks`
+
 [obra/superpowers / dispatching-parallel-agents](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/dispatching-parallel-agents/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L86)
 
 ### InlinePlanExecution
@@ -239,6 +314,10 @@ Check the plan against its spec and initialize or resume its progress ledger. Im
 **Try this**  Pretend the session ended now and a stranger opened the ledger. They should be able to name the next task and the reason behind the last decision.
 
 **Caller judgment**  When observed output differs from the plan, you decide whether the code or the plan is wrong.
+
+**Rattle check · mechanical**  Checks completion against the current plan, ledger results and test evidence per finished task, decisions on deviations and final review of the current branch. A reviewer assesses the evidence and decisions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L88) · `./sema --library agent-skills variant InlinePlanExecution`
 
 **Related skills**  [ImplementationPlan](#implementationplan)
 
@@ -258,6 +337,10 @@ Create a plan-specific ledger and capture the revision before dispatch. Supply t
 
 **Caller judgment**  Which unresolved findings may ride into the final whole-branch review remains the caller's judgment.
 
+**Rattle check · mechanical**  Checks the ledger records implemented revisions and review results per task, full diffs received fresh review, findings have statuses and a branch review is recorded. A reviewer judges which unresolved findings can carry forward.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L161) · `./sema --library agent-skills variant ReviewedAgentImplementation`
+
 [obra/superpowers / subagent-driven-development](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L161)
 
 ### SkillBehaviorTrials
@@ -273,6 +356,10 @@ Create a realistic pressure scenario and observe baseline agent responses withou
 **Try this**  If every baseline run succeeds, try a realistic case that exposes the target mistake. A perfect baseline leaves no room to measure improvement on that outcome.
 
 **Caller judgment**  You set how much pressure makes the scenario realistic and how many repeat trials count as enough.
+
+**Rattle check · assisted**  Checks a baseline mistake and repeated independent trials meeting the agreed count, with desired behavior and manual inspection for every success. A reviewer assesses the behavior and realism of the scenario.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L165) · `./sema --library agent-skills variant SkillBehaviorTrials`
 
 [obra/superpowers / writing-skills](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L165)
 
@@ -290,6 +377,10 @@ Choose representative requests and define what success looks like before examini
 
 **Caller judgment**  Choose representative requests and decide how to weigh missed activations against unnecessary ones.
 
+**Rattle check · assisted**  Checks paired grading against prior criteria, reviewer feedback, fresh post-revision trials and separate held-out activation tests in both directions. A reviewer judges whether the evidence justifies the changes and how to weigh activation errors.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L166) · `./sema --library agent-skills variant SkillEvaluationLoop`
+
 [anthropics/skills / skill-creator](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/skill-creator/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L166)
 
 ### StartDesignInterview
@@ -306,6 +397,10 @@ Resolve the upstream alias to grilling. Identify the choices the plan leaves ope
 
 **Caller judgment**  Ask the user to confirm the proposed decisions and identify anything they still want to leave open.
 
+**Rattle check · assisted**  Checks the alias reached the intended interview and the user confirmed an outcome accounting for each open choice in one plan. A reviewer checks prerequisite order and whether deferred choices were explicit.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L170) · `./sema --library agent-skills variant StartDesignInterview`
+
 [mattpocock/skills / grill-me](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/grill-me/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L170)
 
 ### TaskHandoff
@@ -321,6 +416,10 @@ Identify the incoming session's focus. Summarize the outstanding decisions and l
 **Try this**  Read the handoff as if you had no history. You should reach the first task and every linked artifact, and find no paragraph lifted from the spec.
 
 **Caller judgment**  You decide which outstanding decisions the next session needs and which details count as sensitive.
+
+**Rattle check · assisted**  Checks recipient access to linked artifacts, unaided identification of the first task, temporary storage and a redaction review. A reviewer decides which outstanding decisions matter and checks for remaining sensitive details.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L174) · `./sema --library agent-skills variant TaskHandoff`
 
 [mattpocock/skills / handoff](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/handoff/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L174)
 
@@ -342,6 +441,10 @@ Locate the person's planning cycle and fetch the relevant objective and key resu
 
 **Caller judgment**  Confirm whether the requester wants the draft or published cycle updated before recording progress.
 
+**Rattle check · mechanical**  Checks the reread key result in the confirmed draft or published cycle shows the requested progress percentage and an unchanged formal score. It does not cover narrative progress text or whether the reported figure is accurate.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L103) · `./sema --library agent-skills variant LarkObjectiveProgress`
+
 [larksuite/cli / lark-okr](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-okr/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L103)
 
 ## Cloud operations
@@ -362,6 +465,10 @@ Identify the language, framework and hosting platform. Check whether automatic i
 
 **Caller judgment**  Where automatic instrumentation is supported, you still choose whether application changes are worth making.
 
+**Rattle check · assisted**  Checks recommendations cite stack support, identify a test request or trace and name the SDK and connection setting when code changes are needed. A reviewer verifies compatibility and checks for overlapping instrumentation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L11) · `./sema --library agent-skills variant ApplicationInsightsSetupGuide`
+
 [microsoft/azure-skills / appinsights-instrumentation](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/appinsights-instrumentation/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L11)
 
 ### AzureArchitectureDiagram
@@ -377,6 +484,10 @@ Inventory the group and read resource settings that identify network, compute, s
 **Try this**  Point at any edge and ask which setting holds the other resource's identifier. An edge with no such setting and no inference mark is a guess drawn as fact.
 
 **Caller judgment**  Functional groupings are an editorial choice, and yours will shape how readers understand the system.
+
+**Rattle check · mechanical**  Checks depicted resources against the inventory and each edge for a setting linking the endpoints or an explicit inference mark. A reviewer judges completeness and functional grouping.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L14) · `./sema --library agent-skills variant AzureArchitectureDiagram`
 
 [microsoft/azure-skills / azure-resource-visualizer](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-resource-visualizer/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L14)
 
@@ -394,6 +505,10 @@ Distinguish bare VM or scale-set work from deploying an application. For sizing,
 
 **Caller judgment**  Ranking the constraints is yours, since CPU, memory, region and availability rarely all win at once.
 
+**Rattle check · assisted**  Checks that all required workload constraints were collected, the recommended family is obtainable in the requested region and a next provisioning step is named. A reviewer ranks the constraints when they conflict.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L15) · `./sema --library agent-skills variant AzureComputeSizing`
+
 [microsoft/azure-skills / azure-compute](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-compute/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L15)
 
 ### AzureDeploymentPlan
@@ -409,6 +524,10 @@ Use this workflow when the project has azure.yaml or the user explicitly selects
 **Try this**  Trace one request from the app's start command through each planned service. If the runtime needs a worker or database the plan omits, valid infrastructure still cannot host it.
 
 **Caller judgment**  Agree on the target architecture and provisioning approach before generating application and infrastructure configuration.
+
+**Rattle check · assisted**  Checks the plan names a target and approach, approval preceded generation and the application and listed services have configuration. A reviewer judges whether the inventory covers the runtime's needs.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L16) · `./sema --library agent-skills variant AzureDeploymentPlan`
 
 **Related skills**  [AzureDeploymentPreflight](#azuredeploymentpreflight) · [AzureValidatedDeployment](#azurevalidateddeployment)
 
@@ -428,6 +547,10 @@ Read the prepared deployment plan and verify its approval status. Use the upstre
 
 **Caller judgment**  After a repair, you decide which checks the change touched and must run again.
 
+**Rattle check · mechanical**  Checks the workflow reports a pass for the approved plan and current configuration, with current passes for each required check and no open failures. A reviewer identifies which repairs require reruns.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L17) · `./sema --library agent-skills variant AzureDeploymentPreflight`
+
 **Related skills**  [AzureDeploymentPlan](#azuredeploymentplan) · [AzureValidatedDeployment](#azurevalidateddeployment)
 
 [microsoft/azure-skills / azure-validate](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-validate/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L17)
@@ -446,6 +569,10 @@ Identify the service, SDK, receiver type and observed error. Check namespace con
 
 **Caller judgment**  Which observation would convince you that normal processing has returned is yours to specify.
 
+**Rattle check · assisted**  Checks connectivity and identity were examined, at least one failure is linked to a mechanism of the identified service and a recovery check exists. A reviewer weighs conflicting evidence and judges causation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L18) · `./sema --library agent-skills variant AzureMessageDiagnosis`
+
 [microsoft/azure-skills / azure-messaging](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-messaging/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L18)
 
 ### AzureQuotaHeadroom
@@ -461,6 +588,10 @@ Map the desired resource family to the provider's quota name. Read the subscript
 **Try this**  Read the quota name beside the number. Forty free cores in one VM family say nothing about the family you requested, even in the same region and subscription.
 
 **Caller judgment**  You decide whether to wait on a quota increase or move to a region with headroom.
+
+**Rattle check · mechanical**  Checks each region's comparison uses the requested quota, units and subscription and records whether limiting quotas can increase. A reviewer verifies the family mapping and decides whether to wait or move.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L19) · `./sema --library agent-skills variant AzureQuotaHeadroom`
 
 [microsoft/azure-skills / azure-quotas](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-quotas/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L19)
 
@@ -478,6 +609,10 @@ Discover the supported applications and their hosting plans, then inspect their 
 
 **Caller judgment**  Which applications justify the cost of redundancy, and which may knowingly stay single-zone, is yours to settle.
 
+**Rattle check · assisted**  Checks coverage including unsupported and unknown states, a plan setting per redundancy claim and reassessment after changes. A reviewer confirms whether each plan's configuration actually provides redundancy.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L20) · `./sema --library agent-skills variant AzureReliabilityAssessment`
+
 [microsoft/azure-skills / azure-reliability](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-reliability/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L20)
 
 ### AzureResourceInventory
@@ -493,6 +628,10 @@ Set the subscription scope and the resource types or tags to find. Use a dedicat
 **Try this**  When three subscriptions were requested, the result should account for all three, even with zero matches. A tidy list from one reads as complete while omitting the others.
 
 **Caller judgment**  The resource types or tags that define a match are your choice and shape everything returned.
+
+**Rattle check · mechanical**  Checks that every requested subscription is accounted for and every returned resource matches the filter and carries a stable ID. It cannot tell whether the chosen types or tags capture what the requester meant to find.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L21) · `./sema --library agent-skills variant AzureResourceInventory`
 
 [microsoft/azure-skills / azure-resource-lookup](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-resource-lookup/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L21)
 
@@ -510,6 +649,10 @@ Identify the affected resource, time window and symptom. Check resource health a
 
 **Caller judgment**  Naming a cause requires your judgment that the correlated evidence is strong enough.
 
+**Rattle check · assisted**  Checks at least one cited observation links the failure to a cause in the named service and time window and a recovery check exists. A reviewer judges whether the evidence supports causation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L22) · `./sema --library agent-skills variant AzureServiceDiagnosis`
+
 [microsoft/azure-skills / azure-diagnostics](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-diagnostics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L22)
 
 ### AzureStorageSelection
@@ -526,6 +669,10 @@ Identify whether the workload needs object reads, shared file access, queues, ke
 
 **Caller judgment**  You weigh retention and availability needs when choosing an access tier and a redundancy level.
 
+**Rattle check · assisted**  Checks that the proposed service supports every required access operation, that tiers and redundancy were compared and that the target account was inspected. A reviewer weighs retention and availability needs to settle the tier and redundancy level.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L23) · `./sema --library agent-skills variant AzureStorageSelection`
+
 [microsoft/azure-skills / azure-storage](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-storage/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L23)
 
 ### AzureValidatedDeployment
@@ -541,6 +688,10 @@ Locate the deployment plan, check the Validated status and read its Validation P
 **Try this**  A green deployment says the command ran. Check the subscription and environment of the resource that answers against the plan, since success elsewhere looks identical in the log.
 
 **Caller judgment**  What response from the endpoint counts as the application behaving as expected is for you to define.
+
+**Rattle check · assisted**  Checks validation status and ties successful response checks to the planned endpoint or resource, subscription and environment. A reviewer determines which responses demonstrate the intended behavior.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L24) · `./sema --library agent-skills variant AzureValidatedDeployment`
 
 **Related skills**  [AzureDeploymentPlan](#azuredeploymentplan) · [AzureDeploymentPreflight](#azuredeploymentpreflight)
 
@@ -560,6 +711,10 @@ Inspect the project configuration before choosing how to run development, builds
 
 **Caller judgment**  Authorization to move from preview to applied change must come from you.
 
+**Rattle check · mechanical**  Checks the preview targeted the intended account and resource, the applied request matched it and had authorization, and a separate read confirmed each change there. A reviewer assesses whether the change is appropriate.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L30) · `./sema --library agent-skills variant CloudflareCliOperation`
+
 [cloudflare/skills / cf-cli](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/cf-cli/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L30)
 
 ### FirebaseFullStackHosting
@@ -575,6 +730,10 @@ Check framework support, the Firebase project and its billing plan. Choose sourc
 **Try this**  Fetch the raw HTML of a server-rendered route. Vary a harmless test input and verify the expected change before client JavaScript runs.
 
 **Caller judgment**  You choose between deploying from local source and connecting a repository, which shapes every later rollout.
+
+**Rattle check · mechanical**  Checks completed rollout and expected server output on the deployed target before client scripts run. A reviewer confirms the chosen route requires server rendering.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L61) · `./sema --library agent-skills variant FirebaseFullStackHosting`
 
 [firebase/agent-skills / firebase-app-hosting-basics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-app-hosting-basics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L61)
 
@@ -592,6 +751,10 @@ Check the available Firebase tooling and authenticated account. Resolve the inte
 
 **Caller judgment**  Reusing an existing app registration or creating a new one for this platform is a decision you own.
 
+**Rattle check · mechanical**  Checks the authenticated CLI and local configuration against full project and registered app identifiers for the intended platform. A reviewer confirms the target and whether to reuse the registration.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L63) · `./sema --library agent-skills variant FirebaseProjectSetup`
+
 [firebase/agent-skills / firebase-basics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-basics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L63)
 
 ### FirebaseStaticHosting
@@ -607,6 +770,10 @@ Identify the Firebase project, build directory and routing needs. Configure the 
 **Try this**  Request a route two segments deep on the preview and watch the stylesheet load. Relative asset paths that work at the root break silently at depth.
 
 **Caller judgment**  Unknown paths can fall through to the app shell or return a missing page, and you choose which.
+
+**Rattle check · mechanical**  Checks the preview serves the build, direct application route requests reach expected pages and referenced assets load. A reviewer chooses routes that exercise the application's routing needs.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L65) · `./sema --library agent-skills variant FirebaseStaticHosting`
 
 [firebase/agent-skills / firebase-hosting-basics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-hosting-basics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L65)
 
@@ -624,6 +791,10 @@ Inspect the Prisma 8 CLI version, Composer packages and module.ts service declar
 
 **Caller judgment**  Reusing an existing preview stage or naming a new one for this change is your call.
 
+**Rattle check · mechanical**  Checks the preview stage, expected service IDs, endpoint set and build identifier returned by every URL. The caller defines which endpoints should exist.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L129) · `./sema --library agent-skills variant PrismaComputePreview`
+
 [prisma/skills / prisma-compute](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-compute/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L129)
 
 ### WorkerRuntimeProfile
@@ -640,6 +811,10 @@ Identify the symptom and pin the account, Worker, environment and deployed versi
 
 **Caller judgment**  You pick the traffic window that fairly represents the reported symptom.
 
+**Rattle check · assisted**  Checks deployment identity, samples in the symptom window, a finding tied to a measured stack or allocation site and comparison after one change. A reviewer assesses workload representativeness and causality.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L183) · `./sema --library agent-skills variant WorkerRuntimeProfile`
+
 [cloudflare/skills / workers-profiling](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/workers-profiling/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L183)
 
 ### WranglerProjectChange
@@ -655,6 +830,10 @@ Identify its Wrangler config, package manager, local version and environment-spe
 **Try this**  A change validated in the default environment can pass while the staging environment never received the new binding. Validate in the environment the request actually named.
 
 **Caller judgment**  You judge whether a preview or dry run truly covers the operation or leaves part of it untested.
+
+**Rattle check · mechanical**  Checks the project's Wrangler version accepted the configuration in the requested environment and each expected binding resolves to its intended target. A reviewer verifies whether the preview covered the operation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L184) · `./sema --library agent-skills variant WranglerProjectChange`
 
 [cloudflare/skills / wrangler](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/wrangler/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L184)
 
@@ -676,6 +855,10 @@ Use the triage helper to collect unread senders, subjects and dates. Read the re
 
 **Caller judgment**  You still choose which unread entries are relevant enough to read in full.
 
+**Rattle check · assisted**  Checks distinct relevant threads were read and each action has a source and latest reply check with no previously settled actions listed. A reviewer judges relevance and whether replies resolve requests.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L68) · `./sema --library agent-skills variant GmailThreadTriage`
+
 [googleworkspace/cli / gws-gmail](https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-gmail/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L68)
 
 ### GoogleDriveFileLookup
@@ -692,6 +875,10 @@ Choose the files resource and inspect the method schema. Filter the search by th
 
 **Caller judgment**  When several candidates legitimately match, the caller names the one that was meant.
 
+**Rattle check · mechanical**  Checks complete pagination, ambiguity resolution, matching file identity and metadata, and use of the full fetched ID on any subsequent operations. A reviewer confirms caller intent.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L73) · `./sema --library agent-skills variant GoogleDriveFileLookup`
+
 [googleworkspace/cli / gws-drive](https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-drive/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L73)
 
 ### LarkBaseRecordWork
@@ -707,6 +894,10 @@ Resolve the shared URL to a base and its target object. Inspect the table, view 
 **Try this**  Ask whether the read-back names the table and view. Two tables in one base can both hold a row called Q3 Budget, and only one was requested.
 
 **Caller judgment**  If several rows match, confirm the record ID with the requester before editing.
+
+**Rattle check · mechanical**  Checks the table, view, record ID and all requested field names and values on a read-back by the same actor. The caller must resolve ambiguous records first.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L95) · `./sema --library agent-skills variant LarkBaseRecordWork`
 
 **Related skills**  [LarkDocumentEditing](#larkdocumentediting) · [LarkDriveFileOperations](#larkdrivefileoperations)
 
@@ -726,6 +917,10 @@ Identify the calendar owner and express the time window with a timezone. Use sch
 
 **Caller judgment**  You choose whose timezone anchors the window when participants are spread across several.
 
+**Rattle check · mechanical**  Checks the local interval, calendar, exact participant set and requested recurrence scope, including unchanged neighboring occurrences for a single edit. The caller supplies the intended timezone.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L96) · `./sema --library agent-skills variant LarkCalendarScheduling`
+
 [larksuite/cli / lark-calendar](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-calendar/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L96)
 
 ### LarkDailyAgenda
@@ -742,6 +937,10 @@ As the signed-in user, resolve the day into a bounded local-time interval and fe
 
 **Caller judgment**  You decide whether the brief lists all pending work or only what today can hold.
 
+**Rattle check · mechanical**  Checks a complete calendar window, matching event IDs and open status of listed tasks. A request for all pending work also requires complete pagination and exact task coverage. The caller chooses the timezone and scope.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L97) · `./sema --library agent-skills variant LarkDailyAgenda`
+
 [larksuite/cli / lark-workflow-standup-report](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-workflow-standup-report/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L97)
 
 ### LarkDocumentEditing
@@ -757,6 +956,10 @@ Resolve the document or block link and establish whether the task is reading, cr
 **Try this**  Reopen the original link and inspect the requested block. Confirm the revision appears there and the neighboring blocks remain intact.
 
 **Caller judgment**  You judge whether the request touches one block or justifies rewriting the surrounding section.
+
+**Rattle check · assisted**  Checks the refetched original document shows the revision in the target block, no other block changed and no new document appeared. A reviewer judges whether the wording meets the request and whether one block was the right extent.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L98) · `./sema --library agent-skills variant LarkDocumentEditing`
 
 **Related skills**  [LarkDriveFileOperations](#larkdrivefileoperations) · [LarkWhiteboardEditing](#larkwhiteboardediting)
 
@@ -776,6 +979,10 @@ Identify the resource type and token from the shared URL or narrow a title searc
 
 **Caller judgment**  If a title search returns several files, you determine which is the original worth copying.
 
+**Rattle check · assisted**  Checks source selection, native copy, type, destination and a successful open with native structure. A reviewer must assess whether the online features that matter survived.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L99) · `./sema --library agent-skills variant LarkDriveFileOperations`
+
 **Related skills**  [LarkBaseRecordWork](#larkbaserecordwork) · [LarkDocumentEditing](#larkdocumentediting) · [LarkWikiNavigation](#larkwikinavigation)
 
 [larksuite/cli / lark-drive](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-drive/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L99)
@@ -794,6 +1001,10 @@ Determine whether the target belongs to the signed-in person or the application 
 
 **Caller judgment**  Use the actor authorized for the requested resource and action. Clarify whose identity to use if needed.
 
+**Rattle check · mechanical**  Checks the intended actor and an inspected response with either the expected resource or a specific error. An empty success is insufficient. This checks response handling, without granting permission or assuring operation success.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L100) · `./sema --library agent-skills variant LarkIdentityAndOutput`
+
 [larksuite/cli / lark-shared](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-shared/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L100)
 
 ### LarkMeetingArtifactLookup
@@ -809,6 +1020,10 @@ Carry the same user or application identity through the lookup. Resolve the meet
 **Try this**  Ask for what was decided in a meeting that has both handwritten notes and a generated summary. A returned document with the correct title can still be the wrong kind.
 
 **Caller judgment**  Whether a verbatim transcript or a condensed summary serves the request is your reading to make.
+
+**Rattle check · assisted**  Checks identity continuity and an opened artifact from the requested meeting of the requested kind, with at least one matching token inspected. A reviewer judges the content.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L101) · `./sema --library agent-skills variant LarkMeetingArtifactLookup`
 
 [larksuite/cli / lark-meeting](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-meeting/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L101)
 
@@ -826,6 +1041,10 @@ Use the signed-in user’s meeting history. Split long date ranges into interval
 
 **Caller judgment**  Which remarks count as decisions worth attributing, and which were only discussion, is your judgment.
 
+**Rattle check · assisted**  Checks that month-sized or shorter intervals cover the window, pagination finished and meeting IDs match. Each meeting needs a source or a missing-material note. A reviewer judges attribution.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L102) · `./sema --library agent-skills variant LarkMeetingDigest`
+
 [larksuite/cli / lark-workflow-meeting-summary](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-workflow-meeting-summary/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L102)
 
 ### LarkTaskLookup
@@ -841,6 +1060,10 @@ Determine whether the target section belongs to a task list or the user's own ta
 **Try this**  Look up Backlog in two lists with identically named sections. Confirm the returned section ID belongs to the requested list.
 
 **Caller judgment**  When names collide, you infer the owner from context or put the question to the requester.
+
+**Rattle check · mechanical**  Checks section selection and ID within the requested owner and excludes returned tasks from other sections or owners. The caller must supply the intended owner.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L104) · `./sema --library agent-skills variant LarkTaskLookup`
 
 [larksuite/cli / lark-task](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-task/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L104)
 
@@ -858,6 +1081,10 @@ Inspect the target range with cell metadata when formulas or styles matter. Use 
 
 **Caller judgment**  You rule on whether a value like 2026-03 is a date, a label or a version.
 
+**Rattle check · mechanical**  Checks types and values across the requested range, exact identifier text and formula contents at their intended addresses. The caller must settle ambiguous representations such as dates and version labels.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L105) · `./sema --library agent-skills variant LarkTypedSheetEdit`
+
 [larksuite/cli / lark-sheets](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-sheets/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L105)
 
 ### LarkWhiteboardEditing
@@ -873,6 +1100,10 @@ Inspect the existing board and choose a preview, SVG or source export to suit th
 **Try this**  Count the objects on the board before and after. A preview can look identical when forty editable shapes have become one flat picture with the new box added.
 
 **Caller judgment**  Whether the request extends the existing diagram or replaces it outright is a reading you must make.
+
+**Rattle check · assisted**  Checks a prior inspection, preservation outside the edit, and recorded coverage of each requested change in a new preview. A reviewer judges whether the diagram communicates the intended relationships.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L106) · `./sema --library agent-skills variant LarkWhiteboardEditing`
 
 **Related skills**  [LarkBaseRecordWork](#larkbaserecordwork) · [LarkDocumentEditing](#larkdocumentediting)
 
@@ -896,6 +1127,10 @@ Identify the base and head revisions and classify the changed files. Read the ap
 
 **Caller judgment**  Choose a base revision that captures the whole feature while excluding unrelated changes.
 
+**Rattle check · assisted**  Checks file classification and either a diff location per behavior claim or an explicit finding of no behavior change. A reviewer checks the base revision and whether the diff supports that account.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L4) · `./sema --library agent-skills variant AnalyticsChangeBrief`
+
 **Related skills**  [AnalyticsEventDiscovery](#analyticseventdiscovery) · [AnalyticsInstrumentationPlan](#analyticsinstrumentationplan)
 
 [amplitude/mcp-marketplace / diff-intake](https://github.com/amplitude/mcp-marketplace/blob/86ac8bd403e11080b2a3c555d7475b449f9e4a29/plugins/amplitude/skills/diff-intake/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L4)
@@ -913,6 +1148,10 @@ Read the YAML change_brief and trace each changed journey from entry to outcome 
 **Try this**  Trace a save that the server rejects. Record the tap as an attempt and count a completed save only after confirmation.
 
 **Caller judgment**  Ranking which product questions deserve the highest priority is a judgment about the business.
+
+**Rattle check · assisted**  Checks each candidate has a code location and product question, with success events placed after confirmation. A reviewer traces the handlers to verify what counts as success and ranks product questions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L5) · `./sema --library agent-skills variant AnalyticsEventDiscovery`
 
 **Related skills**  [AnalyticsChangeBrief](#analyticschangebrief) · [AnalyticsTrackingConventions](#analyticstrackingconventions)
 
@@ -932,6 +1171,10 @@ Read the YAML event_candidates and take the priority-3 events. If none qualify, 
 
 **Caller judgment**  Select the properties each event truly needs to answer its product question.
 
+**Rattle check · assisted**  Checks coverage of distinct priority-three events, with wrapper, destination and verification step per call or an explicit empty finding. A reviewer confirms routing and property choices against the application.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L6) · `./sema --library agent-skills variant AnalyticsInstrumentationPlan`
+
 **Related skills**  [AnalyticsEventDiscovery](#analyticseventdiscovery) · [AnalyticsTrackingConventions](#analyticstrackingconventions)
 
 [amplitude/mcp-marketplace / instrument-events](https://github.com/amplitude/mcp-marketplace/blob/86ac8bd403e11080b2a3c555d7475b449f9e4a29/plugins/amplitude/skills/instrument-events/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L6)
@@ -950,6 +1193,10 @@ Retrieve the event and property catalog across pages and identify the organizati
 
 **Caller judgment**  Of two names with one meaning, you decide which survives as the standard.
 
+**Rattle check · assisted**  Checks that every catalog page was retrieved, every proposal cites catalog data and every proposed removal had its dependent queries inspected. A reviewer decides which of two names survives and whether a rarely fired event still matters.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L7) · `./sema --library agent-skills variant AnalyticsTaxonomyAudit`
+
 [amplitude/mcp-marketplace / taxonomy](https://github.com/amplitude/mcp-marketplace/blob/86ac8bd403e11080b2a3c555d7475b449f9e4a29/plugins/amplitude/skills/taxonomy/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L7)
 
 ### AnalyticsTrackingConventions
@@ -965,6 +1212,10 @@ Read any repository-specific instrumentation policy. Sample real product events 
 **Try this**  Check where your sample events came from. If the names all match what the SDK emits on its own, you have documented the vendor's style and missed the team's.
 
 **Caller judgment**  Where two wrappers coexist, someone must say which one new events should follow.
+
+**Rattle check · assisted**  Checks sampled product events have call sites and each wrapper or SDK pattern has a naming example, with guidance where several coexist. A reviewer verifies the sample reflects the team's practice.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L8) · `./sema --library agent-skills variant AnalyticsTrackingConventions`
 
 **Related skills**  [AnalyticsInstrumentationPlan](#analyticsinstrumentationplan)
 
@@ -984,6 +1235,10 @@ Identify the registered Android or iOS app and its linked analytics property. Co
 
 **Caller judgment**  Pick the screen or event representative enough to stand for the whole integration.
 
+**Rattle check · mechanical**  Checks full property identity and exactly one expected event with matching parameters per tested interaction on the debug device. A reviewer decides whether that interaction represents the integration.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L62) · `./sema --library agent-skills variant FirebaseMobileEventVerification`
+
 [firebase/agent-skills / firebase-analytics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-analytics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L62)
 
 ### FirestoreAccessRules
@@ -999,6 +1254,10 @@ Inventory client collection paths, queries, read and write operations, and the i
 **Try this**  In an isolated test, let a test owner edit a permitted field, then try changing a protected field such as the account role. Expect the second write to fail.
 
 **Caller judgment**  Which fields stay immutable after creation is a product policy the rules cannot infer.
+
+**Rattle check · assisted**  Checks syntax, intended access and explicit denials for unauthorized tests, including a protected field change where applicable. A reviewer judges whether tests cover product policy, fields and ownership.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L66) · `./sema --library agent-skills variant FirestoreAccessRules`
 
 [firebase/agent-skills / firestore-rules-creation](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firestore-rules-creation/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L66)
 
@@ -1016,6 +1275,10 @@ Identify the database, edition and access mode before choosing its query or admi
 
 **Caller judgment**  You choose which identity stands for an ordinary user in the test, because access differs by who asks.
 
+**Rattle check · mechanical**  Checks the intended project, database and test identity, with expected successes and explicit denials for prohibited operations. A reviewer chooses representative requests and verifies the applicable access policy.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L67) · `./sema --library agent-skills variant FirestoreEditionWorkflow`
+
 [firebase/agent-skills / firebase-firestore](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-firestore/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L67)
 
 ### KustoQueryAnalysis
@@ -1032,6 +1295,10 @@ Locate the candidate cluster and database, inspect the table columns and sample 
 
 **Caller judgment**  You pick the grouping interval, trading smoothness against the ability to see short spikes.
 
+**Rattle check · assisted**  Checks the result names its source, time window and grain, a sample confirmed the timestamp column, and an empty result came after checking every candidate workspace. A reviewer judges whether the grain suits the question.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L94) · `./sema --library agent-skills variant KustoQueryAnalysis`
+
 [microsoft/azure-skills / azure-kusto](https://github.com/microsoft/azure-skills/blob/7847020998043c6231929b364c35393b7cdab270/skills/azure-kusto/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L94)
 
 ### NeonBackendSelection
@@ -1047,6 +1314,10 @@ Inventory the application’s existing database driver, identity provider and fi
 **Try this**  On a development branch, create a uniquely labeled test record through the app and confirm it appears on the intended branch under the expected role.
 
 **Caller judgment**  Whether to keep a working identity provider or storage service you already have is your decision.
+
+**Rattle check · mechanical**  Checks each missing capability has a service in the region, the linked branch is intended, and a labeled record created through the app appears there under the expected role. It cannot decide which existing services to keep.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L111) · `./sema --library agent-skills variant NeonBackendSelection`
 
 **Related skills**  [NeonBranchStorage](#neonbranchstorage) · [NeonDatabaseConnection](#neondatabaseconnection) · [NeonIdentityIntegration](#neonidentityintegration) · [NeonLiveQuery](#neonlivequery)
 
@@ -1066,6 +1337,10 @@ Identify the target Neon project and branch. Use the Neon Files adapter, or conf
 
 **Caller judgment**  The caller selects either the Neon Files adapter or a configured S3 client.
 
+**Rattle check · mechanical**  Checks the target endpoint, round trip of a uniquely named file, one row referencing it and absence from the other branches tested. Untested branches remain outside this check.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L112) · `./sema --library agent-skills variant NeonBranchStorage`
+
 **Related skills**  [NeonBackendSelection](#neonbackendselection)
 
 [neondatabase/agent-skills / neon-object-storage](https://github.com/neondatabase/agent-skills/blob/d3601d9e1f9398b96a1ee25047bafba5f04199eb/skills/neon-object-storage/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L112)
@@ -1083,6 +1358,10 @@ Reuse an existing project reference or database URL when supplied. Identify the 
 **Try this**  A simple query can succeed on any branch, so ask for a table only the intended one holds. Success there says more than a returned constant ever could.
 
 **Caller judgment**  Which role the application connects as, and how much that role may change, is yours to set.
+
+**Rattle check · mechanical**  Checks the connection reports the intended database and role, the app driver found a table only the intended branch holds, and any migration was checked on a development branch first. It cannot set the role's permissions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L113) · `./sema --library agent-skills variant NeonDatabaseConnection`
 
 **Related skills**  [NeonBackendSelection](#neonbackendselection) · [NeonIdentityIntegration](#neonidentityintegration) · [NeonLiveQuery](#neonlivequery)
 
@@ -1102,6 +1381,10 @@ Inspect the existing login system and list the features the application needs. K
 
 **Caller judgment**  Keeping the existing provider or adopting Managed Better Auth depends on requirements only you can rank.
 
+**Rattle check · mechanical**  Checks sign-up, sign-in, a protected page after reload and denied access on a fresh request after sign-out, with no private items returned. Other accounts and routes require separate tests.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L114) · `./sema --library agent-skills variant NeonIdentityIntegration`
+
 **Related skills**  [NeonBackendSelection](#neonbackendselection)
 
 [neondatabase/agent-skills / neon-auth](https://github.com/neondatabase/agent-skills/blob/d3601d9e1f9398b96a1ee25047bafba5f04199eb/skills/neon-auth/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L114)
@@ -1119,6 +1402,10 @@ Identify the target branch and a stable key for each result row. Authorize the u
 **Try this**  Change a field that leaves sorting and filtering intact. Confirm the row keeps its key, then switch test accounts and check that the previous account’s rows disappear.
 
 **Caller judgment**  Choose the column that keeps each row's identity stable while its contents change.
+
+**Rattle check · mechanical**  Checks a server-authorized change appeared in the live view under an unchanged row key and the earlier account's rows vanished after switching accounts. It cannot choose which column gives rows a stable identity.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L115) · `./sema --library agent-skills variant NeonLiveQuery`
 
 **Related skills**  [NeonBackendSelection](#neonbackendselection)
 
@@ -1138,6 +1425,10 @@ Start with the slow query or constrained connection pool. Read the relevant Supa
 
 **Caller judgment**  How much extra write cost a faster read deserves depends on a workload only you know.
 
+**Rattle check · mechanical**  Checks that one change was applied, the same workload returns identical rows, the plan or pool figures show the change in use and the dominant step got cheaper. It cannot weigh added write cost against the faster read.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L124) · `./sema --library agent-skills variant PostgresPerformanceReview`
+
 [supabase/agent-skills / supabase-postgres-best-practices](https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L124)
 
 ### PrismaOrmConnectionSetup
@@ -1153,6 +1444,10 @@ Read the manifest, lockfile, generator, configuration and client imports to esta
 **Try this**  Compare the ORM major version in the lockfile with the intended version after the repair. Investigate any unplanned change even if the connection works.
 
 **Caller judgment**  Staying on the existing major version or explicitly selecting a newer one is a choice for the caller.
+
+**Rattle check · mechanical**  Checks that the lockfile major version equals the intended one, the provider is the intended one, the client generated and a small database operation succeeded. It cannot choose which major version the caller wants.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L130) · `./sema --library agent-skills variant PrismaOrmConnectionSetup`
 
 [prisma/skills / prisma-orm-setup](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-orm-setup/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L130)
 
@@ -1170,6 +1465,10 @@ Inspect the framework, driver and configured connection without printing secrets
 
 **Caller judgment**  You pick a persistent database or a temporary one, and you tell the owner which.
 
+**Rattle check · mechanical**  Checks that the application's client queried the recorded project and environment, no unplanned database was created, no secret was printed and the owner was told about expiry. It cannot judge whether reusing a database was the right fit.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L131) · `./sema --library agent-skills variant PrismaPostgresProvisioning`
+
 [prisma/skills / prisma-postgres-setup](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-postgres-setup/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L131)
 
 ### PrismaQueryDesign
@@ -1185,6 +1484,10 @@ Inspect the schema, generated entry point and project version. Choose a model me
 **Try this**  In an isolated test database, attempt to insert two users with the same email. If the lookup requires uniqueness, check that the second insert fails or the lookup reports ambiguity.
 
 **Caller judgment**  You decide whether an empty result is a normal answer or an error for the calling code.
+
+**Rattle check · mechanical**  Checks field coverage and cardinality examples. When atomic writes are required, a forced failure must leave no partial writes. The caller defines the expected empty and multiple-match outcomes.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L132) · `./sema --library agent-skills variant PrismaQueryDesign`
 
 [prisma/skills / prisma-client-api](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-client-api/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L132)
 
@@ -1202,6 +1505,10 @@ Identify the ORM version from the project, locate its configuration and choose t
 
 **Caller judgment**  Whether this change is a development iteration or a deployment to shared data is your classification.
 
+**Rattle check · mechanical**  Checks the intended database, command selection, final migration IDs and counts reported by the project CLI, and client freshness. The caller classifies the change as development or deployment.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L133) · `./sema --library agent-skills variant PrismaSevenCliWorkflow`
+
 [prisma/skills / prisma-cli](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-cli/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L133)
 
 ### PrismaSevenMigration
@@ -1217,6 +1524,10 @@ Inventory the generator, imports, SQL provider and connection URL. Update the ge
 **Try this**  Search for the old client import. For each match, check whether the file still ships and whether it uses the newly generated client.
 
 **Caller judgment**  You choose between the direct driver adapter and Accelerate based on how the project connects today.
+
+**Rattle check · mechanical**  Checks that generation and type checking pass, no shipped file imports the old client, some import the new one and a real query reached the intended database. It cannot choose between the direct driver adapter and Accelerate.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L134) · `./sema --library agent-skills variant PrismaSevenMigration`
 
 [prisma/skills / prisma-upgrade-v7](https://github.com/prisma/skills/blob/a6f192959cf43b08aa330fe1ffca090267215812/prisma-upgrade-v7/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L134)
 
@@ -1238,6 +1549,10 @@ Capture the troublesome interaction on representative hardware and inspect layou
 
 **Caller judgment**  Which hardware counts as representative is for you to say, and it sets how strict the budget is.
 
+**Rattle check · assisted**  Checks for a named operation and a comparison of frame timings for the same interaction on the recorded device. A reviewer assesses causality and whether the device represents users.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L9) · `./sema --library agent-skills variant AnimationFrameBudget`
+
 [emilkowalski/skills / animation-performance](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animation-performance/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L9)
 
 ### GsapReactLifecycle
@@ -1253,6 +1568,10 @@ Attach a container ref and initialize the animation in a client-side useGSAP hoo
 **Try this**  Mount two instances, unmount one, then trigger the survivor. Confirm it animates once and the removed instance leaves no active triggers.
 
 **Caller judgment**  Choosing which dependency changes justify a full rebuild of the animation falls to you.
+
+**Rattle check · mechanical**  Checks a two-instance trial leaves the expected triggers on the survivor and none on the removed instance, with one play per activation. A reviewer decides which changes require rebuilding.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L74) · `./sema --library agent-skills variant GsapReactLifecycle`
 
 **Related skills**  [GsapScrollScene](#gsapscrollscene) · [GsapSequence](#gsapsequence)
 
@@ -1272,6 +1591,10 @@ Choose the trigger and scroll container, define the start and end boundaries, an
 
 **Caller judgment**  The caller must settle whether progress follows the scrollbar continuously or fires as one discrete transition.
 
+**Rattle check · mechanical**  Checks expected progress at sampled positions, including both boundaries, in both directions before and after a layout change. A reviewer chooses the expected behavior and representative layout changes.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L75) · `./sema --library agent-skills variant GsapScrollScene`
+
 **Related skills**  [GsapReactLifecycle](#gsapreactlifecycle) · [GsapSequence](#gsapsequence)
 
 [greensock/gsap-skills / gsap-scrolltrigger](https://github.com/greensock/gsap-skills/blob/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L75)
@@ -1289,6 +1612,10 @@ Give the timeline shared defaults, name the major beats with labels, and positio
 **Try this**  Lengthen the first tween and scrub through the next two labeled beats. Check whether each overlap still follows its intended cue.
 
 **Caller judgment**  Deciding which moments are beats worth naming is a matter of taste the timeline cannot supply.
+
+**Rattle check · assisted**  Checks each labeled beat was sought and reviewed for the expected pose and overlap and parent reversal mirrors forward order. A reviewer assesses poses, overlap and which moments merit labels.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L76) · `./sema --library agent-skills variant GsapSequence`
 
 **Related skills**  [GsapReactLifecycle](#gsapreactlifecycle) · [GsapScrollScene](#gsapscrollscene)
 
@@ -1308,6 +1635,10 @@ List the transitions touched by a change and identify what each communicates and
 
 **Caller judgment**  You judge whether a motion that plays a hundred times daily still earns its duration.
 
+**Rattle check · judgment**  Checks keyboard, reversal and reduced motion coverage and a named transition, change and visible effect per finding. A reviewer judges whether the change improves the interaction.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L89) · `./sema --library agent-skills variant InterfaceMotionReview`
+
 [emilkowalski/skills / review-animations](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/review-animations/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L89)
 
 ### InterruptibleDrag
@@ -1323,6 +1654,10 @@ Map pointer displacement directly to the element's transform while contact is he
 **Try this**  Release the sheet at the same displacement once slowly and once with a fast flick. Check both outcomes against the intended velocity thresholds.
 
 **Caller judgment**  Tune how strongly velocity outweighs distance when the two disagree at release.
+
+**Rattle check · assisted**  Checks immediate tracking on sampled drags, continuity within a chosen tolerance on regrabs and expected release destinations including a fast flick. A reviewer judges visible jumps and velocity tuning.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L91) · `./sema --library agent-skills variant InterruptibleDrag`
 
 [emilkowalski/skills / gestures](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/gestures/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L91)
 
@@ -1340,6 +1675,10 @@ Enumerate the fields and states the component renders. Feed long and short names
 
 **Caller judgment**  Which extremes are plausible in production and which exist only in a test is a judgment call.
 
+**Rattle check · assisted**  Checks that the unedited component ran every listed state from at least two named datasets and every reported defect reproduced that way. A reviewer judges whether each state looks broken and whether the extremes are plausible.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L143) · `./sema --library agent-skills variant RealisticUiStressTest`
+
 [emilkowalski/skills / break-ui](https://github.com/emilkowalski/skills/blob/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/break-ui/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L143)
 
 ### SeededGenerativeArt
@@ -1355,6 +1694,10 @@ Express a visual idea as rules governing particles, forces, noise or repetition.
 **Try this**  Save a frame, move a slider away and back, then re-enter the seed. Compare the same frame at the same canvas size to check for state the controls failed to reset.
 
 **Caller judgment**  You choose which few parameters to expose, favoring ones whose effect a viewer can see immediately.
+
+**Rattle check · judgment**  Checks replay at fixed settings reproduces the saved frame and changing an exposed parameter changes the image. A viewer judges whether the variation is visible, related and expressive of the intended idea.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L164) · `./sema --library agent-skills variant SeededGenerativeArt`
 
 [anthropics/skills / algorithmic-art](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/algorithmic-art/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L164)
 
@@ -1372,6 +1715,10 @@ Choose the emoji or message display size and storyboard a short loop that reads 
 
 **Caller judgment**  Trading smoothness against color fidelity is your decision when the file must shrink.
 
+**Rattle check · assisted**  Checks nonempty GIF size against the byte limit, positive dimensions matching the selected size and playback at display size. A viewer judges whether the action remains legible there.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L167) · `./sema --library agent-skills variant SlackLoopAnimation`
+
 [anthropics/skills / slack-gif-creator](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/slack-gif-creator/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L167)
 
 ### SleekMobileScreen
@@ -1387,6 +1734,10 @@ Use the authenticated Sleek project to send the design brief and keep the projec
 **Try this**  The phone-viewport shot can look finished while the full-height shot reveals a cut-off pricing table below the fold, so compare the two before sharing either.
 
 **Caller judgment**  Picking which screen version becomes the implementation reference is yours once several look acceptable.
+
+**Rattle check · assisted**  Checks each component received full-height review and the implementation was compared with the chosen version at phone size. A reviewer judges visual agreement and looks for clipped content below the fold.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L168) · `./sema --library agent-skills variant SleekMobileScreen`
 
 [designed-by-ai/skills / design-mobile-apps](https://github.com/designed-by-ai/skills/blob/03c20aec6dcedb5fabfb03dc37982eb52ef19ed6/skills/design-mobile-apps/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L168)
 
@@ -1404,6 +1755,10 @@ Identify the audience and the primary task. Compare layout sketches using real c
 
 **Caller judgment**  You choose which material or action is most characteristic of the subject and deserves the first view.
 
+**Rattle check · judgment**  Checks comparison of layouts using real content, a critique against the brief and a reviewer's account of purpose and visual choices. A human judges whether typography, imagery and layout serve that purpose.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L172) · `./sema --library agent-skills variant SubjectLedInterface`
+
 [anthropics/skills / frontend-design](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L172)
 
 ### VisualArtDirection
@@ -1419,6 +1774,10 @@ Write a short design statement defining the work's use of space, scale, rhythm a
 **Try this**  Blur the export until no word is readable. If the central idea still registers through scale and color, the composition is doing the work.
 
 **Caller judgment**  The intended viewing size is yours to settle, since a poster and a thumbnail demand different text.
+
+**Rattle check · judgment**  Checks a design statement, review of the exported composition against it at intended size and no clipped essential text. A viewer judges how the composition conveys the central idea.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L179) · `./sema --library agent-skills variant VisualArtDirection`
 
 [anthropics/skills / canvas-design](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/canvas-design/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L179)
 
@@ -1440,6 +1799,10 @@ Determine whether the reader needs a team update, newsletter, FAQ or another bri
 
 **Caller judgment**  When one message serves two audiences, you judge whose format wins.
 
+**Rattle check · judgment**  Checks audience format, sourced developments in each populated section and separation of completed work, plans and problems for team updates. A reviewer judges whether the draft answers the reader's question.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L90) · `./sema --library agent-skills variant InternalUpdateWriting`
+
 [anthropics/skills / internal-comms](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/internal-comms/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L90)
 
 ### PdfPageProcessing
@@ -1455,6 +1818,10 @@ Check whether the source has a text layer. Use a page library to reorder or merg
 **Try this**  Extract a row with a wrapped cell. Compare the row count and column boundaries with the visible table.
 
 **Caller judgment**  You choose which passage or table row is representative enough to stand for the whole document.
+
+**Rattle check · assisted**  Checks requested page order, agreement with sampled source values and OCR where required. A reviewer validates the sample against the visible pages and judges its coverage.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L123) · `./sema --library agent-skills variant PdfPageProcessing`
 
 [anthropics/skills / pdf](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pdf/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L123)
 
@@ -1472,6 +1839,10 @@ Read the slide text and make a thumbnail grid to identify layouts. For a templat
 
 **Caller judgment**  When new content fits no layout well, the caller picks which compromise the deck can live with.
 
+**Rattle check · assisted**  Checks the rendered count, order, review coverage, absence of reported layout and legibility issues, and media links. A reviewer judges whether each label and figure can be read.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L125) · `./sema --library agent-skills variant PowerPointDeckEditing`
+
 [anthropics/skills / pptx](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/pptx/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L125)
 
 ### ReaderTestedDraft
@@ -1487,6 +1858,10 @@ Establish the intended reader and the decision they should make. Draft and refin
 **Try this**  Give the proposal to a reader who missed the meeting. Ask them to identify the decision, the person responsible and the next step.
 
 **Caller judgment**  Agree beforehand which answers the intended audience must be able to recover unaided.
+
+**Rattle check · assisted**  Checks an uninvolved reader given only the document and agreed questions identified the action and answered each question correctly. A reviewer assesses the answers and whether the questions represent the intended audience.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L142) · `./sema --library agent-skills variant ReaderTestedDraft`
 
 [anthropics/skills / doc-coauthoring](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/doc-coauthoring/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L142)
 
@@ -1504,6 +1879,10 @@ Read formula strings and cached values separately. Preserve sheet names and rang
 
 **Caller judgment**  Whether an inherited error cell gets repaired or only reported against the original is for you to say.
 
+**Rattle check · mechanical**  Checks the reopened workbook reflects expected changes after recalculation, preserves dependent formulas and identifies inherited errors without introducing new ones. A reviewer chooses representative inputs and expected results.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L169) · `./sema --library agent-skills variant SpreadsheetFormulaEditing`
+
 [anthropics/skills / xlsx](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/xlsx/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L169)
 
 ### WordDocumentEditing
@@ -1519,6 +1898,10 @@ For a new file, define page geometry, real heading levels and table widths befor
 **Try this**  Add a list item in the middle of a numbered sequence and view the render. Numbering that restarts or skips exposes a reference the edit broke.
 
 **Caller judgment**  A table that outgrows the margins forces a choice among fewer columns, smaller text and different page geometry.
+
+**Rattle check · mechanical**  Checks the file opens, rendered pages were inspected, intended headings appear in navigation, edited tables fit the margins and no unexpected numbering breaks were found. A reviewer judges page layout and intended numbering.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L182) · `./sema --library agent-skills variant WordDocumentEditing`
 
 [anthropics/skills / docx](https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/docx/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L182)
 
@@ -1540,6 +1923,10 @@ Locate the project's existing decision-record convention. Describe the constrain
 
 **Caller judgment**  Whether a choice is consequential enough to earn a record is left to you.
 
+**Rattle check · judgment**  Checks for the constraint, choice, rationale, alternatives and consequences and a code comparison for affected documentation. A maintainer judges whether the trade-offs explain when to reopen the decision.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L12) · `./sema --library agent-skills variant ArchitectureDecisionRecord`
+
 [addyosmani/agent-skills / documentation-and-adrs](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/documentation-and-adrs/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L12)
 
 ### ArchitectureOpportunityReview
@@ -1555,6 +1942,10 @@ Inspect actual callers to locate decisions spread across modules. Apply the dele
 **Try this**  Walk one real caller through both interfaces. Which decisions move behind the proposed boundary, and which does the caller still make?
 
 **Caller judgment**  You and the maintainer still weigh whether the migration cost is worth the complexity each candidate hides.
+
+**Rattle check · judgment**  Checks that each candidate had a real caller walked through both drawn interfaces and that the discussed selection moves a decision behind its boundary. The maintainer judges whether the hidden complexity is worth the migration cost.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L13) · `./sema --library agent-skills variant ArchitectureOpportunityReview`
 
 [mattpocock/skills / improve-codebase-architecture](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/improve-codebase-architecture/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L13)
 
@@ -1572,6 +1963,10 @@ Run the relevant checks and identify the actual base and working-tree state. Pre
 
 **Caller judgment**  The maintainer picks the outcome from the options presented, and passing checks never make that choice.
 
+**Rattle check · mechanical**  Checks the observed branch state matches the selection, cleanup waited for verification and every required merge check passed on the merged code where applicable. A maintainer selects the outcome and required checks.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L26) · `./sema --library agent-skills variant BranchIntegrationChoice`
+
 [obra/superpowers / finishing-a-development-branch](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/finishing-a-development-branch/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L26)
 
 ### ConversationToSpec
@@ -1587,6 +1982,10 @@ Check the discussion against the existing code, glossary and decisions. Agree wh
 **Try this**  Strike every sentence that names a file, class or library. If no user outcome survives, the draft transcribed implementation guesses and a contributor cannot tell what done means.
 
 **Caller judgment**  Sorting discussed ideas into scope and exclusions is a decision the draft cannot make for you.
+
+**Rattle check · judgment**  Checks every story names an outcome, scope exclusions are addressed, the test location is agreed and approval preceded filing. A reviewer judges whether readers can tell what completion means.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L34) · `./sema --library agent-skills variant ConversationToSpec`
 
 [mattpocock/skills / to-spec](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/to-spec/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L34)
 
@@ -1604,6 +2003,10 @@ Agree on the destination and list unknowns. Create a map and child tickets only 
 
 **Caller judgment**  You judge when an unknown has become specific enough to deserve its own ticket.
 
+**Rattle check · assisted**  Checks the map names the destination, includes listed unknowns and decisions and links known blockers without assuming their outcomes. A reviewer decides which questions can be ticketed and which work can begin.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L43) · `./sema --library agent-skills variant DecisionTicketMap`
+
 [mattpocock/skills / wayfinder](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/wayfinder/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L43)
 
 ### DeepModuleDesign
@@ -1619,6 +2022,10 @@ List what each caller must learn, including preconditions and error behavior. Im
 **Try this**  A function with seven optional flags can look small on paper. Count the decisions a caller makes to use it, and the flags reveal every internal choice.
 
 **Caller judgment**  You choose which decisions callers genuinely need to control and which the module should own.
+
+**Rattle check · judgment**  Checks candidate interfaces list caller decisions and the representative caller's sampled behaviors are tested through the same interface. A reviewer judges whether the chosen boundary hides the right decisions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L44) · `./sema --library agent-skills variant DeepModuleDesign`
 
 [mattpocock/skills / codebase-design](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/codebase-design/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L44)
 
@@ -1636,6 +2043,10 @@ Identify whether the uncertainty concerns state transitions or visual design. Fo
 
 **Caller judgment**  The single disputed case the demonstration must make easy to exercise is yours to pick.
 
+**Rattle check · assisted**  Checks the disputed case ran, its resulting state or variant was visible and each verdict points to an experiment. A reviewer judges whether the result distinguishes the available choices.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L47) · `./sema --library agent-skills variant DesignQuestionPrototype`
+
 [mattpocock/skills / prototype](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/prototype/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L47)
 
 ### DomainGlossary
@@ -1652,6 +2063,10 @@ Find the glossary for the relevant project context. Test an ambiguous word with 
 
 **Caller judgment**  When code and proposed meaning disagree, you decide which one should move.
 
+**Rattle check · judgment**  Checks an ambiguous term was tested against an example and code, with agreement recorded in the relevant glossary. A reviewer decides whether the definition resolves the example and how to reconcile discrepancies.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L51) · `./sema --library agent-skills variant DomainGlossary`
+
 [mattpocock/skills / domain-modeling](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/domain-modeling/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L51)
 
 ### ImplementationPlan
@@ -1667,6 +2082,10 @@ Map affected files and interfaces and separate independently reviewable delivera
 **Try this**  Give one task to someone who missed every design discussion. If their first question is what counts as valid input, the task left a policy decision to them.
 
 **Caller judgment**  You choose how finely to cut the tasks, trading review clarity against coordination overhead.
+
+**Rattle check · assisted**  Checks each task states a change, verification command and expected result, with coverage of the listed design requirements. A reviewer judges whether contributors can start unblocked work and recognize completion.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L83) · `./sema --library agent-skills variant ImplementationPlan`
 
 **Related skills**  [InlinePlanExecution](#inlineplanexecution)
 
@@ -1686,6 +2105,10 @@ Provide the replacement and a migration guide. Measure use of the old path and m
 
 **Caller judgment**  You set how long the old path must stay quiet before it is retired.
 
+**Rattle check · assisted**  Checks migration of identified active consumers, a measured quiet period meeting the chosen duration in common units and passing checks for both versions during overlap. A reviewer judges whether rare consumers were covered.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L85) · `./sema --library agent-skills variant IncrementalDeprecation`
+
 [addyosmani/agent-skills / deprecation-and-migration](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/deprecation-and-migration/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L85)
 
 ### IsolatedWorktreeBaseline
@@ -1701,6 +2124,10 @@ Determine whether the current checkout is already an isolated worktree. Reuse it
 **Try this**  A baseline reading all green in two seconds may have run zero tests because dependencies never installed. Check that the recorded result includes a test count.
 
 **Caller judgment**  Proceeding on a baseline with known failures or pausing until they are explained is the caller's decision.
+
+**Rattle check · mechanical**  Checks the working path identifies the intended isolated checkout and a nonempty baseline test result with consistent counts was recorded before implementation. The caller decides whether to proceed with known failures.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L92) · `./sema --library agent-skills variant IsolatedWorktreeBaseline`
 
 [obra/superpowers / using-git-worktrees](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/using-git-worktrees/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L92)
 
@@ -1718,6 +2145,10 @@ Read the complete issue history and any proposed diff. Search the code for exist
 
 **Caller judgment**  You recommend a state, and whether a past exclusion still applies is a judgment to discuss.
 
+**Rattle check · assisted**  Checks every statement has a source tag, the observed support count is positive and bounded by the record size, and a next actor and action or information gap are recorded. Reviewers assess the disposition.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L93) · `./sema --library agent-skills variant IssueTriage`
+
 [mattpocock/skills / triage](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/triage/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L93)
 
 ### MeasuredPerformanceChange
@@ -1733,6 +2164,10 @@ Measure the workload repeatedly under fixed conditions and locate the dominant c
 **Try this**  Run the unchanged baseline twice and compare those two results first. If they differ by eight percent, a patch showing six percent has demonstrated nothing yet.
 
 **Caller judgment**  How large a gain must be to earn a guarding budget is your judgment.
+
+**Rattle check · mechanical**  Checks repeated baseline runs under the same conditions, a single change, a gain larger than the baseline spread, and all behavior checks passing. It cannot say whether the gain is large enough to deserve a guarding budget.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L109) · `./sema --library agent-skills variant MeasuredPerformanceChange`
 
 [addyosmani/agent-skills / performance-optimization](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/performance-optimization/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L109)
 
@@ -1750,6 +2185,10 @@ Define the observable signs of healthy behavior. Map questions to structured eve
 
 **Caller judgment**  Decide which conditions deserve to wake a person and which are merely recorded.
 
+**Rattle check · assisted**  Checks a staged actionable alert, runbook coverage, correlation IDs, bounded labels and an operator locating the failure. A reviewer judges whether the runbook gives a concrete first step.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L136) · `./sema --library agent-skills variant ProductionSignalDesign`
+
 [addyosmani/agent-skills / observability-and-instrumentation](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/observability-and-instrumentation/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L136)
 
 ### PublicAPIContract
@@ -1765,6 +2204,10 @@ Specify the input, result and error shapes before coding. Validate at the bounda
 **Try this**  In a test environment, retry a request under the same caller and key with a different amount. Check the response and confirm that no second payment was created.
 
 **Caller judgment**  Settle whether a duplicate request receives the stored result or a conflict error.
+
+**Rattle check · mechanical**  Checks that an ordinary call, an invalid input, a same-key retry and a key reused with a different payload each behave as the contract states, with one effect created. It cannot choose between stored result and conflict error.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L137) · `./sema --library agent-skills variant PublicAPIContract`
 
 [addyosmani/agent-skills / api-and-interface-design](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/api-and-interface-design/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L137)
 
@@ -1782,6 +2225,10 @@ Read the full review and clarify ambiguous requests. Check proposed changes agai
 
 **Caller judgment**  Decide which preferences fit the project’s conventions. Record the evidence behind any decision to decline a substantive change.
 
+**Rattle check · assisted**  Checks every material comment has a listed disposition, applied fixes were verified individually and declines cite evidence. A reviewer judges the dispositions and evidence.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L159) · `./sema --library agent-skills variant ReviewFeedbackVerification`
+
 [obra/superpowers / receiving-code-review](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L159)
 
 ### ReviewRequest
@@ -1797,6 +2244,10 @@ Record the base and ending revisions. Supply the implementation summary, intende
 **Try this**  Have the reviewer regenerate the diff from the two recorded revisions. If a migration from three commits back is absent, the range began too late.
 
 **Caller judgment**  You decide which findings to act on and record why the others were declined.
+
+**Rattle check · mechanical**  Checks recorded revisions cover all change commits, the reviewed diff reproduces and every material finding has a reference and disposition. A reviewer judges whether the references substantiate each finding.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L160) · `./sema --library agent-skills variant ReviewRequest`
 
 [obra/superpowers / requesting-code-review](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/requesting-code-review/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L160)
 
@@ -1814,6 +2265,10 @@ Pin the comparison revision. Identify the project's standards and the spec or is
 
 **Caller judgment**  When the two reports pull in different directions, weighing a standards finding against a requirement gap falls to you.
 
+**Rattle check · mechanical**  Checks separate standards and requirements reports identify the same comparison, locate every finding and consistently record any missing specification. A reviewer judges accuracy, completeness and conflicts between findings.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L175) · `./sema --library agent-skills variant TwoAxisCodeReview`
+
 [mattpocock/skills / code-review](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/code-review/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L175)
 
 ### VerticalSliceTickets
@@ -1829,6 +2284,10 @@ Read the source issue and its comments. Cut narrow paths through the affected la
 **Try this**  Ask what you could demonstrate after closing only this ticket. A ticket that adds an orders table shows nothing, while one that saves and displays a single order does.
 
 **Caller judgment**  It falls to you to call whether a change is a feature to slice or a migration to stage.
+
+**Rattle check · assisted**  Checks that every ticket states a result to verify, blocking links point to existing tickets without cycles, the recorded order follows them and the user confirmed the graph. A reviewer judges whether each result is demonstrable alone.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L178) · `./sema --library agent-skills variant VerticalSliceTickets`
 
 [mattpocock/skills / to-tickets](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/to-tickets/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L178)
 
@@ -1850,6 +2309,10 @@ Choose the identity that owns or can read the space, resolve the wiki node and i
 
 **Caller judgment**  Confirm the destination space and parent with the requester if more than one location fits the move.
 
+**Rattle check · mechanical**  Checks one node was resolved under an identity that can read the space, its reported space is the intended one, the object opened, and a move landed under the intended parent. It cannot choose between several fitting destinations.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L107) · `./sema --library agent-skills variant LarkWikiNavigation`
+
 **Related skills**  [LarkBaseRecordWork](#larkbaserecordwork) · [LarkDocumentEditing](#larkdocumentediting) · [LarkDriveFileOperations](#larkdrivefileoperations)
 
 [larksuite/cli / lark-wiki](https://github.com/larksuite/cli/blob/c5fbf1a52df77d5cb9cac2b1501770b2fb9af7d2/skills/lark-wiki/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L107)
@@ -1868,6 +2331,10 @@ Define a .base file with filters for the intended folder, tags or properties. De
 
 **Caller judgment**  Decide whether folder, tag or property best expresses membership in this view.
 
+**Rattle check · mechanical**  Checks inclusion and exclusion against seeded examples and nonempty computed cells for valid inputs. The caller supplies the expected membership and computed columns.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L116) · `./sema --library agent-skills variant ObsidianBaseView`
+
 [obsidianmd/obsidian-skills / obsidian-bases](https://github.com/obsidianmd/obsidian-skills/blob/b110b2f8e9eb1f287892f937050dfd40af862cbb/plugins/obsidian/skills/obsidian-bases/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L116)
 
 ### ObsidianCanvasGraph
@@ -1883,6 +2350,10 @@ Parse the existing canvas or start with node and edge lists. Assign unique IDs, 
 **Try this**  Count distinct IDs against the node count before trusting the picture. A map with twelve boxes and eleven IDs parses fine while one edge quietly belongs elsewhere.
 
 **Caller judgment**  What an arrow's direction means, such as cause or sequence, is yours to define.
+
+**Rattle check · assisted**  Checks unique node IDs, resolved edge endpoints, nonoverlapping nodes and an opened diagram. A viewer must judge label visibility and the meaning of each arrow.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L117) · `./sema --library agent-skills variant ObsidianCanvasGraph`
 
 [obsidianmd/obsidian-skills / json-canvas](https://github.com/obsidianmd/obsidian-skills/blob/b110b2f8e9eb1f287892f937050dfd40af862cbb/plugins/obsidian/skills/json-canvas/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L117)
 
@@ -1900,6 +2371,10 @@ Add the properties that the vault uses, then structure the note with headings. L
 
 **Caller judgment**  Whether referenced content deserves an embed or a link the reader may follow is an editorial call.
 
+**Rattle check · mechanical**  Checks that properties parse, every internal link reaches an existing note or heading, every embed renders and no table cell is split by an alias. It cannot judge whether a reference deserved an embed or a link.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L118) · `./sema --library agent-skills variant ObsidianNote`
+
 [obsidianmd/obsidian-skills / obsidian-markdown](https://github.com/obsidianmd/obsidian-skills/blob/b110b2f8e9eb1f287892f937050dfd40af862cbb/plugins/obsidian/skills/obsidian-markdown/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L118)
 
 ### ObsidianVaultOperations
@@ -1916,6 +2391,10 @@ Confirm that the desktop app and its CLI can communicate, then select the intend
 
 **Caller judgment**  Naming the intended vault and note is yours to settle when titles collide.
 
+**Rattle check · mechanical**  Checks that the command reached the named vault and path, printed no error lines, the edit reads back there and no other note changed. It cannot know which vault and note the caller meant when titles collide.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L119) · `./sema --library agent-skills variant ObsidianVaultOperations`
+
 [obsidianmd/obsidian-skills / obsidian-cli](https://github.com/obsidianmd/obsidian-skills/blob/b110b2f8e9eb1f287892f937050dfd40af862cbb/plugins/obsidian/skills/obsidian-cli/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L119)
 
 ### WebArticleExtraction
@@ -1931,6 +2410,10 @@ Check that the Defuddle CLI is available. Parse the supplied URL with Markdown o
 **Try this**  Compare the last paragraph of the output with the article's real ending. Clean headings above a truncated body or a sign-in notice still mean a failed capture.
 
 **Caller judgment**  Consider whether the reader needs the title and source domain kept for attribution.
+
+**Rattle check · assisted**  Checks a nonempty article with matching endpoints, retained source headings and no detected navigation or access notice replacing content. A reviewer checks the intervening text for omissions and unrelated material.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L180) · `./sema --library agent-skills variant WebArticleExtraction`
 
 [obsidianmd/obsidian-skills / defuddle](https://github.com/obsidianmd/obsidian-skills/blob/b110b2f8e9eb1f287892f937050dfd40af862cbb/plugins/obsidian/skills/defuddle/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L180)
 
@@ -1952,6 +2435,10 @@ Extract the section order and exercise variants from the course plan. Create the
 
 **Caller judgment**  An ambiguous plan entry needs your ruling on how it splits into variants.
 
+**Rattle check · mechanical**  Checks every numbered entry and title against the planned variant at that position, with equal totals and a passing exercise linter. A reviewer resolves ambiguous plan entries.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L39) · `./sema --library agent-skills variant CourseExerciseScaffold`
+
 [mattpocock/skills / scaffold-exercises](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/misc/scaffold-exercises/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L39)
 
 ### MissionBasedLessons
@@ -1967,6 +2454,10 @@ Establish the learner's practical goal and current understanding. Choose one rea
 **Try this**  Close the lesson and ask the learner to do the task cold a little later. Nodding along while reading and performing without the page are different evidence.
 
 **Caller judgment**  The next capability is your pick, sized to be reachable from what the learner just showed.
+
+**Rattle check · judgment**  Checks a goal and one target capability were recorded, the learner attempted the task unaided with the lesson closed, and the next challenge cites that outcome. A reviewer judges whether the attempt showed the capability.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L110) · `./sema --library agent-skills variant MissionBasedLessons`
 
 [mattpocock/skills / teach](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/teach/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L110)
 
@@ -1988,6 +2479,10 @@ Choose an early observation window and a later retention window that fits the pr
 
 **Caller judgment**  Pick a retention window that matches how often a healthy user would naturally return.
 
+**Rattle check · mechanical**  Checks distinct signup counts and their intersection for complete follow-up, with activation ending before retention begins on a common clock. A reviewer selects windows that match product use.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L2) · `./sema --library agent-skills variant ActivationJourney`
+
 [coreyhaines31/marketingskills / onboarding](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/onboarding/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L2)
 
 ### AdCreativeTestBrief
@@ -2003,6 +2498,10 @@ Identify the audience, offer, placement and available evidence. Build distinct a
 **Try this**  Ask what result would make the team drop each angle. A hypothesis that survives every possible outcome was a preference dressed as a prediction.
 
 **Caller judgment**  You pick the metric that defines winning, since clicks and purchases can crown different angles.
+
+**Rattle check · assisted**  Checks that every angle states a result that would drop it, fits the placement limits and has sourced material claims, with the metric fixed first. A reviewer judges whether the angles truly differ and which metric defines winning.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L3) · `./sema --library agent-skills variant AdCreativeTestBrief`
 
 [coreyhaines31/marketingskills / ad-creative](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/ad-creative/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L3)
 
@@ -2020,6 +2519,10 @@ Identify the store, audience and listing funnel. Compare the current metadata, s
 
 **Caller judgment**  Which competing listings form the fair comparison set for this audience remains your call.
 
+**Rattle check · assisted**  Checks each change names a store field or asset, hypothesis and metric for a funnel step, with competitor comparisons and separate discovery and conversion measures. A reviewer judges the comparison set.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L10) · `./sema --library agent-skills variant AppStoreListingAudit`
+
 [coreyhaines31/marketingskills / aso](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/aso/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L10)
 
 ### BuyerSpecificSalesMaterials
@@ -2035,6 +2538,10 @@ Identify the buyer, deal stage and decision the material should support. Compare
 **Try this**  Look for the paragraph saying when another option fits better. A battle card without one reads as confident and collapses the moment a buyer raises that exact case.
 
 **Caller judgment**  You pick which segment's wins and losses are relevant enough to compare for this buyer.
+
+**Rattle check · assisted**  Checks that every material claim cites attributable evidence, the material says when another option fits better and lists deliverables, responsibilities and decision path. A reviewer judges whether the evidence is strong enough and the compared segment is relevant.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L29) · `./sema --library agent-skills variant BuyerSpecificSalesMaterials`
 
 **Related skills**  [DatedCompetitorProfiles](#datedcompetitorprofiles)
 
@@ -2054,6 +2561,10 @@ Use a specific observation to predict how one change affects a named audience. D
 
 **Caller judgment**  The smallest effect worth acting on is a business judgment that no formula derives from the data.
 
+**Rattle check · assisted**  Checks a prespecified comparison, allocation review, adherence to the stopping rule and reporting of uncertainty and sample adequacy. A reviewer judges whether imbalance or insufficient evidence prevents a decision.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L35) · `./sema --library agent-skills variant ConversionExperiment`
+
 **Related skills**  [EventMeasurementPlan](#eventmeasurementplan) · [PageCopyDraft](#pagecopydraft)
 
 [coreyhaines31/marketingskills / ab-testing](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/ab-testing/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L35)
@@ -2071,6 +2582,10 @@ Mark unclear passages first, then review tone, customer benefit, evidence, speci
 **Try this**  Lay the source and revision side by side and hunt for vanished qualifiers. An edit that shortened 'most customers' to 'customers' reads smoother and promises more than the evidence allows.
 
 **Caller judgment**  How far the requested scope extends when fixing one line exposes its neighbor is yours to rule on.
+
+**Rattle check · judgment**  Checks the requested scope was edited, the revision was compared with the source and required qualifications remain. A reviewer identifies those qualifications and judges whether the revision resolves the issue while preserving voice.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L38) · `./sema --library agent-skills variant CopyEditingPasses`
 
 **Related skills**  [PageCopyDraft](#pagecopydraft)
 
@@ -2090,6 +2605,10 @@ Choose the decision the research should inform and collect relevant material by 
 
 **Caller judgment**  You name the decision the research serves, which determines what counts as relevant material.
 
+**Rattle check · assisted**  Checks source links and stated customer coverage for each theme and retention of identified contradictory accounts. A reviewer judges relevance, whether customers are distinct and whether the evidence supports the themes.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L40) · `./sema --library agent-skills variant CustomerEvidenceSynthesis`
+
 [coreyhaines31/marketingskills / customer-research](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/customer-research/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L40)
 
 ### EditorialTopicPortfolio
@@ -2105,6 +2624,10 @@ Collect recurring questions from customer conversations, support, search and sal
 **Try this**  Swap two scheduled items and ask whether anything is lost. If the calendar survives any shuffle, its ordering carries no reasoning about buyer stage or dependency.
 
 **Caller judgment**  The caller sets how customer impact trades against effort when a high-value topic is expensive to produce.
+
+**Rattle check · assisted**  Checks that every scheduled item records an audience question, a reason for its calendar position and a distribution route. A reviewer judges whether those reasons are sound and how impact was weighed against effort.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L53) · `./sema --library agent-skills variant EditorialTopicPortfolio`
 
 **Related skills**  [PageCopyDraft](#pagecopydraft) · [SearchIndexAudit](#searchindexaudit) · [WebsiteNavigationMap](#websitenavigationmap)
 
@@ -2124,6 +2647,10 @@ Write down the decision and the observable user actions it depends on. Specify a
 
 **Caller judgment**  The denominator is yours to choose, whether per visitor, per session or per eligible account.
 
+**Rattle check · mechanical**  Checks one expected event per controlled action and compares the reported rate with an independent calculation using the stated counts, scale and rounding over matching completed windows. A reviewer judges denominator choice.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L54) · `./sema --library agent-skills variant EventMeasurementPlan`
+
 **Related skills**  [ConversionExperiment](#conversionexperiment) · [SearchIndexAudit](#searchindexaudit)
 
 [coreyhaines31/marketingskills / analytics](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/analytics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L54)
@@ -2142,6 +2669,10 @@ Identify the triggering action and value the user has already experienced. Expla
 
 **Caller judgment**  Someone has to judge which limit signals earned value and merits an interruption.
 
+**Rattle check · assisted**  Checks that price and decline path are shown, exposure is tracked through payment, test purchases let the blocked action finish and test declines let work resume. A reviewer judges whether users understand the prompt and the interruption is earned.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L84) · `./sema --library agent-skills variant InProductUpgradePrompt`
+
 [coreyhaines31/marketingskills / paywalls](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/paywalls/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L84)
 
 ### OfferDesignDiagnosis
@@ -2158,6 +2689,10 @@ Write the current promise, price, deliverables and conditions in plain language.
 
 **Caller judgment**  You must name the weakest element when buyers doubt both the outcome and the effort.
 
+**Rattle check · assisted**  Checks that an obstacle is named, price, deliverables or risk actually changed, no deadline or guarantee was invented and both offers have recorded results. A reviewer judges whether the change answers that obstacle.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L120) · `./sema --library agent-skills variant OfferDesignDiagnosis`
+
 [coreyhaines31/marketingskills / offers](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/offers/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L120)
 
 ### PageCopyDraft
@@ -2173,6 +2708,10 @@ Identify the reader, action and evidence for the offer. Determine whether the in
 **Try this**  Pick the strongest claim on the page and trace it to its supporting evidence. If the evidence covers only a narrower result, revise the claim to match.
 
 **Caller judgment**  Publishing the modest supported claim now or waiting for evidence behind the stronger one is your call.
+
+**Rattle check · assisted**  Checks one main claim per section, evidence links, verified figures, a stated next action and a reader response. Reviewers judge comprehension and whether each claim follows from its source.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L121) · `./sema --library agent-skills variant PageCopyDraft`
 
 **Related skills**  [ConversionExperiment](#conversionexperiment) · [CopyEditingPasses](#copyeditingpasses)
 
@@ -2192,6 +2731,10 @@ Separate which capabilities a tier includes, which unit determines the bill and 
 
 **Caller judgment**  You set the observation that would prompt a change before attachment to the first tiers sets in.
 
+**Rattle check · assisted**  Checks that every tier states capabilities, billing unit and amount, buyers were tested, at least one worked out their bill change and a change trigger is recorded. A reviewer judges whether the unit tracks value.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L127) · `./sema --library agent-skills variant PricingDesign`
+
 [coreyhaines31/marketingskills / pricing](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/pricing/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L127)
 
 ### ProductPositioningBrief
@@ -2207,6 +2750,10 @@ Check for an existing positioning document and compare it with the product and c
 **Try this**  Replace the product name with a rival's and reread the differentiators. If the brief still sounds true, it describes the category and gives a writer nothing to choose.
 
 **Caller judgment**  The owner resolves each marked gap by deciding whether to find proof or drop the claim.
+
+**Rattle check · judgment**  Checks coverage, source attribution for quotes and owner decisions for each marked section gap. Reviewers judge whether the brief gives a writer a credible reason to choose the product.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L135) · `./sema --library agent-skills variant ProductPositioningBrief`
 
 [coreyhaines31/marketingskills / product-marketing](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/product-marketing/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L135)
 
@@ -2224,6 +2771,10 @@ Gather positioning, customer evidence, current funnel performance and resource c
 
 **Caller judgment**  The decision maker chooses which funnel stage receives the scarce first effort.
 
+**Rattle check · assisted**  Checks that every initiative has an owner, budget and measure, one is named first, no owner exceeds their available hours and total budget fits. Whether these are the right initiatives is for the decision maker.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L157) · `./sema --library agent-skills variant ResourceBoundMarketingPlan`
+
 [coreyhaines31/marketingskills / marketing-plan](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/marketing-plan/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L157)
 
 ### RevenueAttributionReadout
@@ -2240,6 +2791,10 @@ Start with a specific budget decision and a verified conversion total from the b
 
 **Caller judgment**  Set the maximum unexplained gap that the budget decision can tolerate.
 
+**Rattle check · assisted**  Checks platform comparisons, an overlap review, distinct credited verified conversions bounded by the backend total and disclosure of confidence and remaining gap. A reviewer judges reconciliation and whether the gap permits the budget decision.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L158) · `./sema --library agent-skills variant RevenueAttributionReadout`
+
 [coreyhaines31/marketingskills / attribution](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/attribution/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L158)
 
 ### SearchIndexAudit
@@ -2255,6 +2810,10 @@ Define the affected URLs, dates and traffic symptoms. Check crawling, indexing d
 **Try this**  Test the report against a page with flawless titles and a stray noindex directive. A sound audit puts that directive first and treats the titles as an afterthought.
 
 **Caller judgment**  You choose which URLs and dates define the symptom, and that boundary decides what counts as impact.
+
+**Rattle check · assisted**  Checks URL inspection, a rendered page or structured data check, evidence and validation steps for each finding and blocker priority. A reviewer judges whether the URLs and ranking reflect the symptom.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L163) · `./sema --library agent-skills variant SearchIndexAudit`
 
 **Related skills**  [EventMeasurementPlan](#eventmeasurementplan) · [WebsiteNavigationMap](#websitenavigationmap)
 
@@ -2274,6 +2833,10 @@ Separate customer-initiated cancellations from payment failures. For a cancellat
 
 **Caller judgment**  Matching each offer to a stated reason, and knowing when to show none, stays with the caller.
 
+**Rattle check · mechanical**  Checks cancellation completion and date display after declining any offers, separate cohort reporting and exclusion of payment recoveries and abandonments from accepted offers. A reviewer determines whether offers fit stated reasons.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L173) · `./sema --library agent-skills variant SubscriptionRetention`
+
 [coreyhaines31/marketingskills / churn-prevention](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/churn-prevention/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L173)
 
 ### WebsiteNavigationMap
@@ -2289,6 +2852,10 @@ Inventory existing and planned pages, group them by purpose and draw the hierarc
 **Try this**  Follow two old routes that now share a destination. Can each audience still find the information or action it came for?
 
 **Caller judgment**  You judge which pages are important enough to earn a navigation slot over a contextual link.
+
+**Rattle check · mechanical**  Checks each important page is reachable, every page has a unique intended route and old routes map to existing destinations. A reviewer judges page importance and whether destinations preserve user intent.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L181) · `./sema --library agent-skills variant WebsiteNavigationMap`
 
 **Related skills**  [EditorialTopicPortfolio](#editorialtopicportfolio) · [SearchIndexAudit](#searchindexaudit)
 
@@ -2312,6 +2879,10 @@ Lay out one file per scene, place the media in local assets, and give each clip 
 
 **Caller judgment**  Scene boundaries are yours to draw, and each file becomes a unit someone edits later.
 
+**Rattle check · assisted**  Checks sampled scene midpoints agree between direct seek and playback and the duration covers the final action's exclusive end frame. A reviewer determines whether those frames show the intended images.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L77) · `./sema --library agent-skills variant HyperFramesComposition`
+
 **Related skills**  [HyperFramesMediaAssets](#hyperframesmediaassets) · [HyperFramesRegistryBlock](#hyperframesregistryblock) · [HyperFramesRenderCheck](#hyperframesrendercheck)
 
 [heygen-com/hyperframes / hyperframes](https://github.com/heygen-com/hyperframes/blob/7359dc95e4dd495b06a601e7d98db21078b8e811/skills/hyperframes/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L77)
@@ -2330,6 +2901,10 @@ Assign each slide its own scene ID and interval. Declare the main route, absolut
 
 **Caller judgment**  You decide which digressions deserve a branch and where each one rejoins the main route.
 
+**Rattle check · mechanical**  Checks presenter playback coverage, reveal timing, tested branch returns and absence of visible notes in the audience view. A reviewer decides where each branch should rejoin.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L78) · `./sema --library agent-skills variant HyperFramesLiveDeck`
+
 [heygen-com/hyperframes / slideshow](https://github.com/heygen-com/hyperframes/blob/7359dc95e4dd495b06a601e7d98db21078b8e811/skills/slideshow/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L78)
 
 ### HyperFramesMediaAssets
@@ -2345,6 +2920,10 @@ Describe each required asset by type and intended use. Inspect existing candidat
 **Try this**  Render a preview offline. Match each clip to its local file and check the ledger for the source and required credits.
 
 **Caller judgment**  A missing asset forces a choice between spending budget and accepting a near match already on hand.
+
+**Rattle check · assisted**  Checks media references resolve offline, used assets have ledger entries and required credits are present. A reviewer confirms content, source accuracy and any acceptable substitutions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L79) · `./sema --library agent-skills variant HyperFramesMediaAssets`
 
 **Related skills**  [HyperFramesComposition](#hyperframescomposition)
 
@@ -2364,6 +2943,10 @@ Inspect each source scene and decide whether its elements can be translated, hos
 
 **Caller judgment**  Each element asks you to trade fidelity against editability, since retained footage gives up later edits.
 
+**Rattle check · assisted**  Checks source frame rate use, comparisons around each cut, a list of the worst matching frames and editability recorded per part. A reviewer judges whether visible differences are acceptable.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L80) · `./sema --library agent-skills variant HyperFramesMigration`
+
 [heygen-com/hyperframes / remotion-to-hyperframes](https://github.com/heygen-com/hyperframes/blob/7359dc95e4dd495b06a601e7d98db21078b8e811/skills/remotion-to-hyperframes/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L80)
 
 ### HyperFramesRegistryBlock
@@ -2379,6 +2962,10 @@ Search the registry for the visual action and inspect the matching items. Mount 
 **Try this**  Mount the same item twice in one scene. If the second copy animates the first copy's elements, the ID prefixes were probably lost during integration.
 
 **Caller judgment**  Several registry items may match the search, and you judge which one truly performs the needed action.
+
+**Rattle check · assisted**  Checks two or more mounted instances animate only their own elements and each starts at its planned frame. A reviewer judges the timing choice, typography and color match.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L81) · `./sema --library agent-skills variant HyperFramesRegistryBlock`
 
 **Related skills**  [HyperFramesComposition](#hyperframescomposition)
 
@@ -2398,6 +2985,10 @@ Inspect the timeline and use the structured check report to fix errors. Sample t
 
 **Caller judgment**  How many decoded samples are enough for a film of this length is left to you.
 
+**Rattle check · assisted**  Checks the report passed and each scene has a reviewed midpoint. For exports it checks dimensions, duration and decoded sample comparisons, leaving visual fidelity and sample sufficiency to the reviewer.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L82) · `./sema --library agent-skills variant HyperFramesRenderCheck`
+
 **Related skills**  [HyperFramesComposition](#hyperframescomposition) · [HyperFramesMediaAssets](#hyperframesmediaassets) · [HyperFramesRegistryBlock](#hyperframesregistryblock)
 
 [heygen-com/hyperframes / hyperframes-cli](https://github.com/heygen-com/hyperframes/blob/7359dc95e4dd495b06a601e7d98db21078b8e811/skills/hyperframes-cli/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L82)
@@ -2415,6 +3006,10 @@ Identify the things a person will want to select, move or trim independently. Gi
 **Try this**  Ask an editor to change one headline's colour without opening code. If the only route is editing a formula that also feeds three other headlines, the layer is hidden.
 
 **Caller judgment**  You judge which things a person will want to move alone, since every extra layer adds clutter.
+
+**Rattle check · assisted**  Checks each intended layer was selected and edited in Studio without changing unrelated instances. A reviewer decides which layers need separate controls and which changes should propagate.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L147) · `./sema --library agent-skills variant RemotionEditableLayers`
 
 **Related skills**  [RemotionFrameDrivenMarkup](#remotionframedrivenmarkup)
 
@@ -2434,6 +3029,10 @@ List the registered composition IDs, choose the requested one, and pass its inpu
 
 **Caller judgment**  For transparent delivery, you choose a format the receiving editor or player can actually open.
 
+**Rattle check · mechanical**  Checks composition identity, prompt-free selection, a readable export, requested values on inspected frames and alpha when requested. A reviewer chooses revealing frames and verifies compatibility with the receiving editor.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L148) · `./sema --library agent-skills variant RemotionExport`
+
 [remotion-dev/skills / remotion-render](https://github.com/remotion-dev/skills/blob/a3f4098a2afd0e13f6a6f8c8760e275f75457ea9/skills/remotion-render/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L148)
 
 ### RemotionFrameDrivenMarkup
@@ -2449,6 +3048,10 @@ Identify the elements that need independent timing and editing. Read the current
 **Try this**  Switch from 30 to 60 frames per second. A two-second fade should take 60 frames at the first rate and 120 at the second.
 
 **Caller judgment**  You decide which elements deserve independent timing and which may move together as one layer.
+
+**Rattle check · assisted**  Checks seek and still agreement and compares durations at two frame rates using common time units. A reviewer confirms expected layer states and accounts for frame rounding.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L149) · `./sema --library agent-skills variant RemotionFrameDrivenMarkup`
 
 **Related skills**  [RemotionEditableLayers](#remotioneditablelayers) · [RemotionProduction](#remotionproduction) · [RemotionTimedCaptions](#remotiontimedcaptions)
 
@@ -2468,6 +3071,10 @@ Specify whether the shot needs a static base with overlays, an interactive map s
 
 **Caller judgment**  Whether the shot truly needs live 3D or a still image with overlays is your creative call.
 
+**Rattle check · assisted**  Checks access to the selected map source and visibility of each required feature at both endpoints. A reviewer assesses legibility at each scale and suitability of the map technique.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L150) · `./sema --library agent-skills variant RemotionMapShot`
+
 [remotion-dev/skills / remotion-maps](https://github.com/remotion-dev/skills/blob/a3f4098a2afd0e13f6a6f8c8760e275f75457ea9/skills/remotion-maps/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L150)
 
 ### RemotionProduction
@@ -2483,6 +3090,10 @@ Determine whether the request starts a composition, changes its markup or media,
 **Try this**  A request to export last week's intro belongs to the existing timeline. If your first step creates a project, the stage was misread and the scenes are orphaned.
 
 **Caller judgment**  When a request mixes edits and an export, you choose which stage to treat first.
+
+**Rattle check · mechanical**  Checks preview identity and, for an export, matching composition and required input values in the handoff. A reviewer identifies the intended stage and required inputs.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L151) · `./sema --library agent-skills variant RemotionProduction`
 
 **Related skills**  [RemotionEditableLayers](#remotioneditablelayers) · [RemotionScaffold](#remotionscaffold) · [RemotionTimedCaptions](#remotiontimedcaptions)
 
@@ -2502,6 +3113,10 @@ Inspect the folder, including hidden files, and reuse an existing Remotion proje
 
 **Caller judgment**  You decide whether the video belongs inside the existing project or in its own subdirectory.
 
+**Rattle check · mechanical**  Checks from a listing with hidden files that every earlier file remains, the scaffold avoided occupied space and the composition is selectable. It cannot tell whether earlier files kept their contents, which a reviewer should confirm.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L152) · `./sema --library agent-skills variant RemotionScaffold`
+
 **Related skills**  [RemotionEditableLayers](#remotioneditablelayers) · [RemotionProduction](#remotionproduction)
 
 [remotion-dev/skills / remotion-create](https://github.com/remotion-dev/skills/blob/a3f4098a2afd0e13f6a6f8c8760e275f75457ea9/skills/remotion-create/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L152)
@@ -2519,6 +3134,10 @@ Transcribe the source audio or import the supplied subtitles. Store the words or
 **Try this**  Check a caption late in the video as well as the first. A unit mix-up between milliseconds and frames can look fine at zero and drift further with every minute.
 
 **Caller judgment**  Word-by-word captions or readable phrases is a pacing choice the timing data leaves to you.
+
+**Rattle check · mechanical**  Checks timestamped text segments and matching source onsets and clear times for sampled captions, including one near a scene boundary. A reviewer judges wording and pacing.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L153) · `./sema --library agent-skills variant RemotionTimedCaptions`
 
 **Related skills**  [RemotionProduction](#remotionproduction)
 
@@ -2542,6 +3161,10 @@ Choose competitors and a consistent list of questions. Collect dated pricing, pr
 
 **Caller judgment**  You write the question list, and it should be one every chosen competitor can be asked.
 
+**Rattle check · assisted**  Checks that every comparison has a dated source or a hypothesis label, no missing feature is reported as a proven limit and each question covers every competitor. A reviewer judges whether measures are like for like.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L41) · `./sema --library agent-skills variant DatedCompetitorProfiles`
+
 **Related skills**  [BuyerSpecificSalesMaterials](#buyerspecificsalesmaterials)
 
 [coreyhaines31/marketingskills / competitor-profiling](https://github.com/coreyhaines31/marketingskills/blob/8fd2fcade2fd6629026e9dfe6d133b55b36968b9/skills/competitor-profiling/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L41)
@@ -2560,6 +3183,10 @@ Identify the intended respondent and the information only they can provide. List
 
 **Caller judgment**  You judge how much context the respondent needs and how many questions they will tolerate.
 
+**Rattle check · assisted**  Checks respondent identification and links between questions, decisions and information gaps. A reviewer judges whether answers could change a decision and whether the respondent has sufficient context.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L42) · `./sema --library agent-skills variant DecisionQuestionnaire`
+
 [mattpocock/skills / to-questionnaire](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/productivity/to-questionnaire/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L42)
 
 ### DocumentedResearchReproduction
@@ -2575,6 +3202,10 @@ Read the README and select a documented inference or evaluation target with its 
 **Try this**  Suppose the run reports 71.9 against a documented 72.4. Without a stated tolerance fixed beforehand, calling that a match is a judgment made after seeing the number.
 
 **Caller judgment**  You decide which recorded deviations are tolerable for your purpose and which end the comparison.
+
+**Rattle check · assisted**  Checks bundle verification, full plan fingerprint agreement, command and outcome and any match against a prior reference and tolerance in common units. A reviewer decides whether deviations permit comparison.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L50) · `./sema --library agent-skills variant DocumentedResearchReproduction`
 
 **Related skills**  [ResearchRunEvidence](#researchrunevidence)
 
@@ -2594,6 +3225,10 @@ Agree on the topic and whether the user wants facilitation, collaboration or aut
 
 **Caller judgment**  Only the participant can say when generating has run its course and narrowing may begin.
 
+**Rattle check · assisted**  Checks all generated ideas were recorded, with prior agreement and recorded selections if the group narrowed them. Participants judge readiness and the value of the directions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L57) · `./sema --library agent-skills variant FacilitatedIdeaGeneration`
+
 [bmad-code-org/bmad-method / bmad-brainstorming](https://github.com/bmad-code-org/bmad-method/blob/e435a22574fe55722841086e5566420178b98df3/skills/core-tools/bmad-brainstorming/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L57)
 
 ### IndependentDraftCritique
@@ -2609,6 +3244,10 @@ Bound the target to a particular passage, decision or document. Give independent
 **Try this**  Compare the readers' findings side by side. Three critiques that all praise the framing and quibble over wording suggest they shared the author's assumptions through a common briefing.
 
 **Caller judgment**  The author declares which constraints are settled and therefore off limits to the readers.
+
+**Rattle check · judgment**  Checks that readers used distinct methods without the author's discussion, each proposed change cites a finding and the author made the final choice. It cannot tell whether any finding is sound or the revision improves the draft.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L87) · `./sema --library agent-skills variant IndependentDraftCritique`
 
 [bmad-code-org/bmad-method / bmad-advanced-elicitation](https://github.com/bmad-code-org/bmad-method/blob/e435a22574fe55722841086e5566420178b98df3/skills/core-tools/bmad-advanced-elicitation/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L87)
 
@@ -2626,6 +3265,10 @@ Compare demand and seasonality signals with current competing listings and their
 
 **Caller judgment**  How thin an estimated margin still justifies further work is a risk appetite only you hold.
 
+**Rattle check · judgment**  Checks the report rests on observed competing listings, an estimate for every required cost type, flagged uncertain inputs and a margin recomputed under higher advertising cost. It cannot vouch for the estimates or the decision to proceed.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L108) · `./sema --library agent-skills variant MarketplaceProductViability`
+
 [nexscope-ai/amazon-skills / amazon-product-research](https://github.com/nexscope-ai/amazon-skills/blob/2bcb8cb019cfac6a1e420b11f86209df5ea47686/amazon-product-research/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L108)
 
 ### PaperImplementationEvidence
@@ -2641,6 +3284,10 @@ State the missing fact, such as a data split, evaluation protocol or checkpoint 
 **Try this**  Hand the recorded location to someone who has seen neither source. If the passage they find never mentions the data split in question, the answer was inferred.
 
 **Caller judgment**  When paper and repository disagree, you choose which one the implementation follows and say so.
+
+**Rattle check · assisted**  Checks source locations, recorded passage matches, conflict coverage and an explicit account of remaining gaps. A reviewer decides whether each passage resolves the implementation question.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L122) · `./sema --library agent-skills variant PaperImplementationEvidence`
 
 [lllllllama/rigorpilot-skills / paper-context-resolver](https://github.com/lllllllama/rigorpilot-skills/blob/47036640f38e06095a97fa35ffefb699df76288b/skills/paper-context-resolver/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L122)
 
@@ -2658,6 +3305,10 @@ Establish what the proposer wants to learn and how they would recognize a useful
 
 **Caller judgment**  The proposer decides whether a surviving uncertainty calls for another trial or a change of plan.
 
+**Rattle check · judgment**  Checks that a learning goal, a challenged assumption, a recorded change of view, one closing decision and a finding that would reverse it are written down. Whether the proposer's reasoning holds is for a person to judge.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L126) · `./sema --library agent-skills variant PressureTestAnIdea`
+
 [bmad-code-org/bmad-method / bmad-forge-idea](https://github.com/bmad-code-org/bmad-method/blob/e435a22574fe55722841086e5566420178b98df3/skills/core-tools/bmad-forge-idea/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L126)
 
 ### PrimarySourceBrief
@@ -2673,6 +3324,10 @@ Give the research agent a bounded question. Trace each substantive finding to th
 **Try this**  Follow one consequential citation. If it lands on a blog post paraphrasing a specification, the note inherits that author's reading and the claim remains unsupported.
 
 **Caller judgment**  You set the question's boundary, which decides what the research agent may leave unexplored.
+
+**Rattle check · assisted**  Checks every consequential claim has a recorded primary citation, all citations open and none leads to a secondary summary. A reviewer validates source provenance and whether the passage supports the claim.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L128) · `./sema --library agent-skills variant PrimarySourceBrief`
 
 [mattpocock/skills / research](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/research/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L128)
 
@@ -2690,6 +3345,10 @@ Define the question and run the installed research engine on the selected source
 
 **Caller judgment**  Set how far back recent reaches for this question and which sources belong.
 
+**Rattle check · assisted**  Checks dated citations, coverage notes for each requested source and time window, and distinct origins for observations counted as independent. A reviewer checks provenance, independence and whether citations support the findings.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L144) · `./sema --library agent-skills variant RecentCommunityResearch`
+
 [mvanhorn/last30days-skill / last30days](https://github.com/mvanhorn/last30days-skill/blob/7c2e1c2b099b13abd4397910168c4f53e638bb21/skills/last30days/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L144)
 
 ### ResearchEnvironmentPreparation
@@ -2705,6 +3364,10 @@ Start from the chosen command and list its interpreter, dependencies, datasets a
 **Try this**  For each checkpoint in the inventory, ask where the repository will look for it. A file that exists somewhere on disk under a similar name answers a different question.
 
 **Caller judgment**  Decide whether to wait for the missing checkpoint or run a separate experiment that explicitly identifies the substitute.
+
+**Rattle check · assisted**  Checks the interpreter is recorded, each listed resource was checked at its expected location, unavailable inputs are marked open and substitutes are labeled. A reviewer verifies the inventory covers the command's needs.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L154) · `./sema --library agent-skills variant ResearchEnvironmentPreparation`
 
 [lllllllama/rigorpilot-skills / env-and-assets-bootstrap](https://github.com/lllllllama/rigorpilot-skills/blob/47036640f38e06095a97fa35ffefb699df76288b/skills/env-and-assets-bootstrap/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L154)
 
@@ -2722,6 +3385,10 @@ Read the README and locate the documented inference, evaluation and training ent
 
 **Caller judgment**  You must weigh a tiny documented demo against a slower evaluation that speaks to your actual question.
 
+**Rattle check · assisted**  Checks the documented entry point, prerequisite review, coverage of required inputs and blockers and a named expected artifact. A reviewer confirms which inputs are needed and whether the first run addresses the question.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L155) · `./sema --library agent-skills variant ResearchRepositoryIntake`
+
 [lllllllama/rigorpilot-skills / repo-intake-and-plan](https://github.com/lllllllama/rigorpilot-skills/blob/47036640f38e06095a97fa35ffefb699df76288b/skills/repo-intake-and-plan/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L155)
 
 ### ResearchRunEvidence
@@ -2737,6 +3404,10 @@ Use the agreed target, environment and input assets. Run the smallest documented
 **Try this**  Could a reader distinguish a run with the intended checkpoint from one with random weights? Record the checkpoint identifier and compare a representative output with its expected result.
 
 **Caller judgment**  How narrowly to word the claim one small run supports remains your call.
+
+**Rattle check · assisted**  Checks the invocation, inputs and exit status, with a comparison or stopping point. Success claims require a successful exit and matching outputs, while a reviewer assesses whether those outputs support the claim.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L156) · `./sema --library agent-skills variant ResearchRunEvidence`
 
 **Related skills**  [DocumentedResearchReproduction](#documentedresearchreproduction)
 
@@ -2756,6 +3427,10 @@ Clarify what the team needs to learn and how it will use the answer. Reuse exist
 
 **Caller judgment**  Session time is finite, so you choose which uncertainties the guide leaves out.
 
+**Rattle check · judgment**  Checks that the decision is stated, every question traces to it, probes exist and a neutrality review left no question flagged as leading. Whether a moderator could run a useful session from the guide is a human judgment.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L176) · `./sema --library agent-skills variant UserInterviewGuide`
+
 [uxpilot-ai/user-interview-skill / user-interview-guide](https://github.com/uxpilot-ai/user-interview-skill/blob/7f550e1019bf35375cfa7ff704e35481d4e0268e/skills/user-interview-guide/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L176)
 
 ### VersionMatchedSources
@@ -2771,6 +3446,10 @@ Read the dependency declarations and determine the installed versions. Check off
 **Try this**  Take one option from your implementation and look for it in the pinned version's reference. A citation to the latest docs page proves nothing about the installed release.
 
 **Caller judgment**  You rule on whether an unresolved conflict between sources blocks the work or ships flagged.
+
+**Rattle check · assisted**  Checks installed versions were read, each consequential API choice cites an applicable first-party reference and unresolved conflicts were flagged. A reviewer identifies consequential choices and confirms the references support the implementation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L177) · `./sema --library agent-skills variant VersionMatchedSources`
 
 [addyosmani/agent-skills / source-driven-development](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/source-driven-development/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L177)
 
@@ -2792,6 +3471,10 @@ Run an automated audit over the relevant states. Walk the same flows by keyboard
 
 **Caller judgment**  Naming the browser and screen-reader pairing that represents real users is your call.
 
+**Rattle check · assisted**  Checks that every audited state was also walked by keyboard and screen reader, the pairing is recorded and no failures remain after rechecking. A reviewer judges whether that pairing represents real users and whether each walk was thorough.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L1) · `./sema --library agent-skills variant AccessibleInterfaceAudit`
+
 [addyosmani/agent-skills / accessibility-engineering](https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/skills/accessibility-engineering/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L1)
 
 ### BehaviorTestSlices
@@ -2807,6 +3490,10 @@ Agree on the interfaces worth testing and what they can observe. Choose an expec
 **Try this**  Rename a private helper. If the test breaks, check whether it relied on implementation details. Trace its expected value back to an independent example.
 
 **Caller judgment**  Choose a small observable behavior that makes the next test meaningful.
+
+**Rattle check · assisted**  Checks each slice has an expectation from an example or requirement and a test that failed then passed. A reviewer assesses independence from internals, especially where no internal change was tried.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L25) · `./sema --library agent-skills variant BehaviorTestSlices`
 
 [mattpocock/skills / tdd](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/tdd/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L25)
 
@@ -2824,6 +3511,10 @@ State the claim and choose a check that directly demonstrates it. Run the comple
 
 **Caller judgment**  Limit the claim to what the current check demonstrates and state what remains untested.
 
+**Rattle check · assisted**  Checks each claim cites a completed check on the current state and reports the observed result. A reviewer judges whether the check would fail if the claim were false.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L33) · `./sema --library agent-skills variant CompletionEvidence`
+
 [obra/superpowers / verification-before-completion](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L33)
 
 ### GoogleAgentEvaluation
@@ -2839,6 +3530,10 @@ Start with a dataset of representative requests and metrics aligned to the task.
 **Try this**  Split the score by request type. An average that rose from eighty to eighty-five can conceal refund requests falling from five passes out of five to two.
 
 **Caller judgment**  You choose which small class of requests matters enough to block a change on its own.
+
+**Rattle check · assisted**  Checks the same named dataset and metric were used for both runs and changed cases are identified with their direction. A reviewer judges representativeness and which regressions matter.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L70) · `./sema --library agent-skills variant GoogleAgentEvaluation`
 
 **Related skills**  [GoogleAgentDevelopment](#googleagentdevelopment) · [GoogleAgentScaffolding](#googleagentscaffolding) · [GoogleAgentTelemetry](#googleagenttelemetry)
 
@@ -2858,6 +3553,10 @@ Write a small test for the next behavior and observe the expected missing-behavi
 
 **Caller judgment**  How small the next behavior should be is your choice, and it sets the size of every step.
 
+**Rattle check · assisted**  Checks each added behavior had a check that failed for the missing behavior before implementation and passed afterward, with passing final checks. A reviewer verifies the failure reason and test coverage.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L145) · `./sema --library agent-skills variant RedGreenRefactor`
+
 [obra/superpowers / test-driven-development](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L145)
 
 ### RegressionFeedbackLoop
@@ -2874,6 +3573,10 @@ Create a small test, replay or fixture that exposes the reported behavior. Minim
 
 **Caller judgment**  Which boundary to inspect first is your bet about what best separates the likely causes.
 
+**Rattle check · mechanical**  Checks the same retained case reproduced the failure on the old revision and passed every run on the fixed one, with temporary probes removed. A reviewer judges whether the fix addresses the cause.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L146) · `./sema --library agent-skills variant RegressionFeedbackLoop`
+
 [mattpocock/skills / diagnosing-bugs](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/engineering/diagnosing-bugs/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L146)
 
 ### RootCauseComparison
@@ -2889,6 +3592,10 @@ Reproduce the symptom and inspect the data crossing component boundaries. Compar
 **Try this**  Ask whether the hypothesis also explains why the working path works. A cause that would break both paths equally cannot account for only one of them failing.
 
 **Caller judgment**  You choose which working example is close enough to the failure for a fair comparison.
+
+**Rattle check · assisted**  Confirms the check failed before the change and passes after it, with a working example compared, one hypothesis named and one variable changed. A reviewer judges whether that hypothesis explains the difference.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L162) · `./sema --library agent-skills variant RootCauseComparison`
 
 [obra/superpowers / systematic-debugging](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L162)
 
@@ -2910,6 +3617,10 @@ Capture a representative page-load trace and inspect its largest visible element
 
 **Caller judgment**  You define a representative load, including the device, the network and whether the cache starts warm.
 
+**Rattle check · assisted**  Checks that both traces were captured under the same recorded conditions with one change between them and the report names the affected metric. A reviewer judges whether the load is representative and the gain exceeds ordinary variation.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L27) · `./sema --library agent-skills variant BrowserPerformanceAudit`
+
 [cloudflare/skills / web-perf](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/web-perf/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L27)
 
 ### CloudflareWorkerReview
@@ -2925,6 +3636,10 @@ Read the compatibility date, dependencies and generated binding types. Trace eac
 **Try this**  Find a handler that starts a log write and returns without anything holding that promise. The response looks correct while the background work may never complete.
 
 **Caller judgment**  Which API behaviors are uncertain enough to check against the matching documentation is a reviewer's judgment.
+
+**Rattle check · assisted**  Checks expected responses and background completions during runtime tests, binding types and documentation lookups for flagged APIs. A reviewer checks the configured runtime and whether work can be lost on other paths.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L31) · `./sema --library agent-skills variant CloudflareWorkerReview`
 
 [cloudflare/skills / workers-best-practices](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/workers-best-practices/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L31)
 
@@ -2942,6 +3657,10 @@ Decide which tables and operations the component should own. Put the schema and 
 
 **Caller judgment**  Ownership is the open question, namely which tables move into the component and which stay with the host.
 
+**Rattle check · assisted**  Checks that the host calls the component's public functions, touches none of its private tables and passes tests that cross the boundary. Which tables the component should own is a design decision for the reviewer.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L36) · `./sema --library agent-skills variant ConvexComponentBoundary`
+
 [convex/agent-skills / convex-create-component](https://github.com/convex/agent-skills/blob/603f4920e15334e26614dcdca44816a4007ee255/skills/convex-create-component/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L36)
 
 ### ConvexLocalPrototype
@@ -2957,6 +3676,10 @@ Select the upstream quickstart template for the idea. Run its setup recipe once 
 **Try this**  Write a distinctive test value through the local app and verify it directly in the intended development backend. A reload could serve cached data.
 
 **Caller judgment**  You name the first feature to add, ideally the smallest one that would test the idea.
+
+**Rattle check · mechanical**  Checks one setup run with no duplicate deployments, local loading and distinct test values written through the app and found in the intended development backend. A reviewer chooses the first feature.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L37) · `./sema --library agent-skills variant ConvexLocalPrototype`
 
 [convex/agent-skills / convex-quickstart](https://github.com/convex/agent-skills/blob/603f4920e15334e26614dcdca44816a4007ee255/skills/convex-quickstart/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L37)
 
@@ -2974,6 +3697,10 @@ Choose the unit of coordination and give each instance a stable identity. Bind t
 
 **Caller judgment**  You choose the unit of coordination, trading stricter ordering within it against throughput across it.
 
+**Rattle check · mechanical**  Checks a changed numeric value survives eviction on repeated requests while a second identity with a distinct value stays unchanged. A reviewer chooses the unit of coordination and assesses untested interleavings.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L52) · `./sema --library agent-skills variant DurableObjectCoordination`
+
 [cloudflare/skills / durable-objects](https://github.com/cloudflare/skills/blob/ff191de7d903788eceaf516a514ae7d3b56b924a/skills/durable-objects/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L52)
 
 ### ExpoNativeDevelopmentBuild
@@ -2989,6 +3716,10 @@ Identify native modules or configuration absent from Expo Go. Set up the develop
 **Try this**  If a native module is missing after a JavaScript reload, check whether the installed client includes it. Rebuild with the dependency and exercise the feature again.
 
 **Caller judgment**  You weigh whether a simulator suffices or the capability demands a physical device.
+
+**Rattle check · mechanical**  Checks that the installed client loads the project, contains required native modules and ran the capability on target after the latest native dependency change. A reviewer decides whether a simulator suffices.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L55) · `./sema --library agent-skills variant ExpoNativeDevelopmentBuild`
 
 [expo/skills / expo-dev-client](https://github.com/expo/skills/blob/c5e536273b6b4a7a3ad5dd9d74b6098c15138b21/plugins/expo/skills/expo-dev-client/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L55)
 
@@ -3006,6 +3737,10 @@ Select the project's registered app and enable the intended sign-in provider. Co
 
 **Caller judgment**  You define which records belong to which user, since rules can only enforce an ownership model you chose.
 
+**Rattle check · mechanical**  Checks the expected identity and fresh reads of the same protected test record, requiring owner access and explicit permission denials for other and signed-out clients. A reviewer chooses records representative of ownership policy.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L59) · `./sema --library agent-skills variant FirebaseAuthentication`
+
 [firebase/agent-skills / firebase-auth-basics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-auth-basics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L59)
 
 ### FirebaseCrashReporting
@@ -3021,6 +3756,10 @@ Select the platform-specific Crashlytics setup for the registered app and config
 **Try this**  A test crash can appear promptly yet sit under last month's version number. Confirm the event's version matches the build you just made before trusting the pipeline.
 
 **Caller judgment**  Which contextual keys earn a place is your call, weighing diagnostic value against what users would want recorded.
+
+**Rattle check · assisted**  Checks the event appears for the tested application and build with identifiable application frames. A reviewer judges whether the trace and contextual information suffice for diagnosis.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L60) · `./sema --library agent-skills variant FirebaseCrashReporting`
 
 [firebase/agent-skills / firebase-crashlytics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-crashlytics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L60)
 
@@ -3038,6 +3777,10 @@ Set an in-app default and choose the parameter type and targeting condition. Int
 
 **Caller judgment**  The moment of activation is your choice, weighing fresher values against a screen that changes under the user.
 
+**Rattle check · mechanical**  Checks reviewed and published template versions agree, tested cohort clients receive the new value and clients tested before the first fetch retain the default. A reviewer judges default usability and activation timing.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L64) · `./sema --library agent-skills variant FirebaseRemoteConfiguration`
+
 [firebase/agent-skills / firebase-remote-config-basics](https://github.com/firebase/agent-skills/blob/99954a30898bb5ddc8152ee10e124dc3b4106bf7/skills/firebase-remote-config-basics/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L64)
 
 ### ReactComponentComposition
@@ -3053,6 +3796,10 @@ List the supported variants and identify the state they actually share. Lift sha
 **Try this**  Try to write the old nonsense combination, such as a compact layout that is also expanded. In a good redesign that sentence cannot be typed through the public API.
 
 **Caller judgment**  You must declare which variants are truly supported and which flag combinations were accidents.
+
+**Rattle check · mechanical**  Checks that every declared variant can be written through the public API, no contradictory combination is accepted and migrated call sites render as before. It cannot say which variants deserve support or whether call sites read more easily.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L138) · `./sema --library agent-skills variant ReactComponentComposition`
 
 [vercel-labs/agent-skills / vercel-composition-patterns](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/composition-patterns/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L138)
 
@@ -3070,6 +3817,10 @@ Start with a representative long list and profile scrolling on a target device. 
 
 **Caller judgment**  You choose which device stands for your users, since a fast phone can hide the problem.
 
+**Rattle check · assisted**  Checks a lower scroll cost, such as dropped frames, on the same device and sequence with each sampled row present and current. A reviewer judges the metric and device and checks for unsampled regressions.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L139) · `./sema --library agent-skills variant ReactNativeListPerformance`
+
 [vercel-labs/agent-skills / vercel-react-native-skills](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-native-skills/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L139)
 
 ### ReactPerformanceReview
@@ -3085,6 +3836,10 @@ Trace the route's data dependencies and start independent requests concurrently.
 **Try this**  Trace three independent requests. If each starts only after the previous one finishes, try starting them together and compare when the page becomes usable.
 
 **Caller judgment**  You decide which route and which user-visible moment the measurements should protect.
+
+**Rattle check · assisted**  Checks intended content appears with fewer identified avoidable waits or fewer transferred code bytes under comparable conditions. A reviewer determines which dependencies can safely run concurrently and what visible outcome needs protecting.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L140) · `./sema --library agent-skills variant ReactPerformanceReview`
 
 [vercel-labs/agent-skills / vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L140)
 
@@ -3102,6 +3857,10 @@ Identify the object or relationship the animation should explain. Mark the relev
 
 **Caller judgment**  The caller picks the single object or relationship worth explaining and lets everything else change without ceremony.
 
+**Rattle check · assisted**  Checks each tracked identity appears on exactly one visible element on each side and navigation reaches the destination with and without transitions. A viewer judges whether the motion communicates continuity.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L141) · `./sema --library agent-skills variant ReactViewContinuity`
+
 [vercel-labs/agent-skills / vercel-react-view-transitions](https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-view-transitions/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L141)
 
 ### StripeIntegrationSelection
@@ -3117,6 +3876,10 @@ Identify whether the flow is a one-time checkout, saved payment method, subscrip
 **Try this**  For a subscription test, compare the sandbox payment and subscription states with the intended first charge and renewal schedule.
 
 **Caller judgment**  You classify the flow honestly, since a future subscription treated as a one-time checkout selects the wrong reference.
+
+**Rattle check · mechanical**  Checks sandbox objects and payment state against the selected journey, including expected schedules or later outcomes. A reviewer confirms the journey represents the integration needed.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L171) · `./sema --library agent-skills variant StripeIntegrationSelection`
 
 [stripe/ai / stripe-best-practices](https://github.com/stripe/ai/blob/d4b19a989bf12bdbd4d42de1f9bfd3aec56fd9da/skills/stripe-best-practices/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L171)
 
@@ -3138,6 +3901,10 @@ Listen for concrete scenes, examples, phrases or names in the author's account. 
 
 **Caller judgment**  Verify the wording against the source. Decide which details to preserve in the author’s own words.
 
+**Rattle check · judgment**  Checks saved fragments against the source, a reread before each append and survival of intervening edits. The author judges whether the fragments are distinct and recognizable.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L32) · `./sema --library agent-skills variant CollectWritingFragments`
+
 [mattpocock/skills / writing-fragments](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/in-progress/writing-fragments/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L32)
 
 ### DevelopAnArticle
@@ -3154,6 +3921,10 @@ Agree on what the audience knows, then show different openings with genuinely di
 
 **Caller judgment**  You still choose whether a strong fragment serving a rejected thesis gets cut or reshaped.
 
+**Rattle check · judgment**  Checks audience agreement, distinct opening theses, the author's selection and inclusion of the agreed blocks. A reader must judge whether the body supports that thesis and introduces necessary concepts in time.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L48) · `./sema --library agent-skills variant DevelopAnArticle`
+
 [mattpocock/skills / writing-shape](https://github.com/mattpocock/skills/blob/6f7f7831a625f040a8e06a0e7954826b87ce775a/skills/in-progress/writing-shape/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L48)
 
 ### FacilitatedDocumentDraft
@@ -3169,5 +3940,9 @@ Read the available material and choose a template that matches the document's pu
 **Try this**  Trace a sentence that sounds like a settled decision to the expert’s confirmation or a source. Mark it as open if neither supports it.
 
 **Caller judgment**  The expert rules on which open questions must close before the reader can act.
+
+**Rattle check · assisted**  Checks section coverage, sources for settled statements, a named next action and no outstanding blockers. The expert identifies blockers and a reader judges whether the action is clear.
+
+[Rule and specification](../../verification/rattle/skills/variants.jsonl#L56) · `./sema --library agent-skills variant FacilitatedDocumentDraft`
 
 [bmad-code-org/bmad-method / bmad-facilitate](https://github.com/bmad-code-org/bmad-method/blob/e435a22574fe55722841086e5566420178b98df3/skills/core-tools/bmad-facilitate/SKILL.md) · [Full card and identity](../../libraries/agent-skills/cards.jsonl#L56)

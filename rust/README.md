@@ -1,9 +1,9 @@
 # Sema in Rust
 
 Two agents can agree on the word **Quorum** while using different thresholds
-to count votes. The demo gives each agent all 617 Bootstrap definitions and
-the typed rule attached to each one. It deliberately changes one rule digest
-and checks that the second agent refuses to tally the poll.
+to count votes. The Bootstrap demo gives each agent 620 definitions and
+their typed rules. It deliberately changes one rule digest and checks that
+the second agent refuses to tally the poll.
 
 ## Run it
 
@@ -12,19 +12,22 @@ run this on macOS or Linux.
 
 ```sh
 ./sema demo
+./sema --library agent-skills demo
 ```
 
 From source, install Rust 1.85+ with Cargo and a platform linker. The first
 run downloads the locked crates and builds a release binary. Once built, you
 can copy `rust/target/release/sema` elsewhere and run it alone. All cards,
-rules and 1,234 examples are embedded. The executable runs offline with no
-Python, Rattle, model, credentials or separate database.
+rules and examples for both libraries are embedded. The executable runs
+offline with no Python, Rattle, model, credentials or separate database.
 
 The parent launches two independent MCP servers over local pipes. Each
-checks the same 617 positive and 617 negative examples. The intentional
-`CONTRACT_MISMATCH` is part of the test. After restoring the original
-proposal both agents should report `APPROVE  2–1`. A failed expectation
-exits nonzero.
+checks one accepting and one rejecting example for every card in the
+selected library. That means 1,240 examples for Bootstrap and 368 for
+Agent Skills. Both demos deliberately trigger `CONTRACT_MISMATCH`.
+Bootstrap restores the original proposal and both agents report
+`APPROVE  2–1`. Agent Skills stops at `HALT` after detecting an altered
+rule for BehaviorTestSlices. A failed expectation exits nonzero.
 
 ## Try a rule
 
@@ -60,20 +63,36 @@ but the verdict becomes `CONTRACT_MISMATCH`. In a real session, take both
 values from the incoming proposal. A locally constructed message like this
 one only tests the comparison. Neither digest authenticates the sender.
 
-## Browse Agent Skills
+## Check an Agent Skill
 
 ```sh
 ./sema --library agent-skills search tdd
 ./sema --library agent-skills lookup BehaviorTestSlices
+./sema --library agent-skills variant BehaviorTestSlices
+./sema --library agent-skills check '{
+  "ref": "BehaviorTestSlices",
+  "inputs": {
+    "n_slices": 2,
+    "n_slices_with_test_failing_before_and_passing_after": 1,
+    "n_slices_with_expectation_from_example_or_requirement": 2,
+    "n_tests_broken_by_internal_changes": 0
+  }
+}'
+./sema --library agent-skills propose_context '{"refs":["BehaviorTestSlices"]}'
 ./sema --library agent-skills root
 ```
 
-This read-only library has 184 definitions, its own vocabulary roots, and
-200 local links. Use the same option before `mcp` to serve this collection.
+Only one of two behaviors has a test that failed before implementation
+and passed afterward. The example returns `predicate_result: false`.
+Change that count from 1 to 2 to see the accepting case. A reviewer still
+needs to assess whether the tests depend on implementation details.
+
+This read-only library has 184 definitions and rules, its own vocabulary
+roots and 200 local links. Use the same option before `mcp` to serve it.
 The [manual](../docs/manuals/agent-skills.md) pairs each workflow with a
-diagnostic example and a decision for the caller. Agents can compare card
-identities. The skills have no Rattle variants, so requests to check a
-compiled rule or negotiate a rule batch fail.
+diagnostic example and a decision for the caller. Use `check`, `handshake`
+and `coordinate` the same way as for Bootstrap. Each server runs one
+library per session. Only Bootstrap supports minting and tallying votes.
 
 ## Connect an agent
 
@@ -86,39 +105,47 @@ SEMA_DISABLE_MINT=true ./sema mcp
 ```
 
 The server uses newline-delimited JSON-RPC over stdio with an 8 MiB request
-limit. Call `tools/list` for the 19 tool schemas. CLI names omit the `sema_`
-prefix. The Rust library exposes `Sema::open`, `Sema::call` and `Sema::rpc`.
+limit. Call `tools/list` for the active tool schemas. CLI names omit the `sema_`
+prefix. Use `Sema::open` or `Sema::agent_skills` in Rust, then `Sema::call`
+or `Sema::rpc`.
 
 | Agent task | How it works |
 | --- | --- |
 | Discover cards | `search` uses keywords. `lookup`, `resolve`, `tree`, `graph_skeleton`, `stats` and `root` inspect definitions, dependencies and identities. |
 | Agree on one rule | Supply a full `ref` received from the peer, `mode: "strict"`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
-| Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` validates data for the 120 cards with a data schema and returns an error for the other 497. |
+| Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
 | Count votes | `tally` replays an ordered binary poll against an agreed Ballot, Quorum and Vote context. The caller supplies the authenticated roster, ordered ballots, integer threshold and times. The first timely vote counts. Ties reject. |
 | Create local cards | `validate` and `mint` check a candidate against the current vocabulary. `use` reports storage and `reset_session` clears search history. |
 
 A default server keeps new cards in memory for one session. For persistence,
 start it with `./sema --workspace /path/to/existing-private-directory mcp`.
 Give each workspace one writer. The runtime binds append-only JSON records to
-the embedded edition. Keep that directory intact. Additional cards have no
-compiled rule and cannot be used in a verified rule batch. The operator alone
-chooses the directory. Python SQLite stores remain separate.
+the embedded edition. If the catalog changes, the new binary rejects old
+workspace records. Keep the directory and matching binary together and use
+a fresh directory for a new edition. Additional cards have no compiled rule
+and cannot join a verified rule batch. They also leave the full library's
+`variant_catalog_sha256` unset. Agents can still agree on a subset of the
+built-in cards. Python SQLite stores remain separate.
 
 ## Where verification stops
 
-The agents exchange JSON. The build pairs each exported card with the exact
-Rattle source for its rule and compiles the supported Boolean and unsigned
-integer expressions into Rust. Startup recomputes each v3 identity and
-variant digest. A peer can supply data, never new executable code.
+The agents exchange JSON. The build pairs each exported card with its Rattle
+source by handle and full ID, then compiles the supported Boolean and
+unsigned integer expressions into Rust. Each library has its own function
+table and catalog digest, ordered by handle. Startup recomputes the selected
+catalog digest, every v3 identity and every variant digest. A peer supplies
+observations and references only.
 
-The rules cover 211 mechanical checks, 230 assisted checks and 176 checks
-that depend on judgment. A supplied judgment or observation can be wrong.
-Eleven rules specify an interpretation of ambiguous card wording. Original
-card IDs and the Python vocabulary are unchanged. The [Rattle
-verification guide](../verification/rattle/README.md) explains the proof
-scope and how to replay the compiler. We test Rust against the same examples.
-The Rattle proofs apply to the Rattle functions.
+Use `stats` to see the breakdown of mechanical, assisted and judgment
+checks in the selected library. A supplied judgment or observation can be
+wrong. Some rules specify an interpretation of ambiguous card wording.
+For example, SelectiveAidEvaluation can accept an accurate report that an
+aid activated on every excluded case and missed every required case. The
+rule checks the report's consistency. Assessing the aid's effect still
+requires the paired outcomes. The [Rattle verification guide](../verification/rattle/README.md)
+explains the proof scope and how to replay the compiler. We test Rust against
+the same examples. The Rattle proofs apply to the Rattle functions.
 
 ## Development checks
 
@@ -129,12 +156,13 @@ scripts. Both use only the standard library.
 cargo fmt --manifest-path rust/Cargo.toml --check
 cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
 ./sema demo
+./sema --library agent-skills demo
 cargo test --locked --release --manifest-path rust/Cargo.toml
 python3 -B rust/tests/interop.py rust/target/release/sema
 python3 -B verification/rattle/verify.py
 ```
 
-The build pins the rule set and the combined Bootstrap catalog. For a new
+The build pins each library's rule set and combined catalog. For a new
 edition, follow the repository vocabulary workflow, review the affected
 rules and examples, regenerate the evidence with the full compiler, then
 update the pins in `rust/build.rs` and rerun these checks. Never change a pin

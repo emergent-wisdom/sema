@@ -1,0 +1,30 @@
+{
+  "handle": "FreshReaderTest",
+  "mechanism": "Give the text to a new reader from its intended audience. Ask what it tells them and, where it calls for action, what they would do next. Compare their unaided answers with what the audience must be able to recover.",
+  "gloss": "Test what a new reader can recover from a text without coaching",
+  "invariants": [
+    "Before the reading, record the version, intended audience, assumed background and at least one required question with its answer standard. Include the next action when the text calls for one.",
+    "The reader fits the stated audience, took no part in drafting and has seen no drafting discussion, prior answers or answer key. Supply only the text and questions that leave the answers open.",
+    "Credit an answer only when the reader can ground it in the text given the assumed background, before any hint or correction."
+  ],
+  "postconditions": [
+    "The result names the version and records each answer or omission against its standard. The reading passes exactly when every required answer earned credit."
+  ],
+  "failure_modes": [
+    "A prompt supplies the very distinction the reader had to find.",
+    "A reader recalls a missing instruction from an earlier briefing."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:FreshReaderTest#mh:SHA-256:42627f98fe49f2ca220cb98b5969148b628b6fa6a8c68aec9c90e6989b852fda",
+  "sema_ref": "FreshReaderTest#4262",
+  "sema_stub": "4262",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

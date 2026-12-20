@@ -6,12 +6,12 @@
      and export through `docs/guides/authoring.md`. Edit commentary in
      `data/design_critique.json`. Never edit canonical exports directly. -->
 
-_Patterns covered: 617 (from `data/vocabulary/`)_
-_Commentary entries in sidecar: 617 (from `data/design_critique.json`)_
+_Patterns covered: 620 (from `data/vocabulary/`)_
+_Commentary entries in sidecar: 620 (from `data/design_critique.json`)_
 
 This manual is the design reference for the Sema Bootstrap Library. For each pattern, it shows the definition (mechanism, invariants, pre/postconditions, failure modes, parameters, data schema, and dependency bindings) alongside the design commentary: why it exists, why it sits where it does, whether it could be removed, how it's used across contexts, its design tensions and tradeoffs, critique, and where it sits in its family. Machine validation checks structure, references, and hashes; the meaning and adequacy of the contracts require review. Source links point to the rendered card, including its staging copy when present.
 
-The [Agent Skills companion](agent-skills.md) covers 184 additional workflows in a separate library, with examples and decisions for reviewers.
+The [Agent Skills companion](agent-skills.md) covers 184 additional workflows in a separate library. See [the three generalizations](agent-skills.md#what-entered-bootstrap) for their review criteria and [Rattle](../../verification/rattle/README.md) for the limits of the executable checks.
 
 See also: `docs/core/philosophy.md` for the protocol-level principles, `docs/guides/lifecycle.md` for pull / refinement / distribution workflows.
 
@@ -17549,7 +17549,7 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 ---
 
-## Mind (266)
+## Mind (267)
 
 ### Mind/Dynamics (14)
 
@@ -29525,7 +29525,7 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 ---
 
-### Mind/Strategy (105)
+### Mind/Strategy (106)
 
 ### ActionConvergence#89d1
 
@@ -36458,6 +36458,78 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 ---
 
+### SelectiveAidEvaluation#3794
+
+`Mind` · `Strategy` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/SelectiveAidEvaluation.json)
+
+**Gloss.** Measure the effect of using an aid separately from missed and unwanted activations
+
+**Mechanism.**
+
+> Evaluate an aid offered on some occasions and withheld on others. Run a paired {{experiment}} with and without the aid to measure what using it changes. Separately test when the selection rule actually invokes it.
+
+**Invariants.**
+- Fix the aid version, selection rule, outcome standard and test cases before observing results. Select comparison cases independently of activation.
+- For every case in a nonempty comparison set, assess the same task with the aid applied and with it withheld under the same standard. Record other differences and keep failed attempts.
+- On cases held out from tuning, record whether the rule activates the aid without intervention. Label each case in advance, with at least one requiring the aid and one excluding it.
+
+**Postconditions.**
+- Report paired outcomes separately from missed activations among required cases and unwanted activations among excluded cases. Give both group sizes and identify any unobserved results.
+
+**Failure modes.**
+- Only cases that triggered the aid enter the comparison, hiding missed opportunities.
+- A rise in activation frequency is reported as an improvement in the work.
+
+**Dependency bindings.**
+
+| Category | Placeholder | Exact definition |
+| --- | --- | --- |
+| `composes_with` | `{{experiment}}` | `sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748` |
+
+#### Design
+
+**Why it exists.** An aid can do excellent work whenever it is used and still miss most occasions that call for it. A change that makes it appear more often can also interrupt work it cannot help. Which part needs repair depends on separating these observations.
+
+**Why Mind.** One evaluator can choose comparable tasks, decide where the aid belongs and interpret the evidence. Counting activations alone would be a mechanical operation.
+
+**Can it be removed?** An Experiment can estimate the difference made by using the aid while bypassing the selector entirely. Testing selection alone can reward a rule that invokes a useless aid at exactly the intended times. The joint report matters whenever either part can change independently.
+
+**Intended use.** evaluating an optional agent skill whose description controls when it is offered.
+
+**Future uses.** comparing a revised aid with a revised selection rule before deciding which to deploy.
+
+**Broad-use contexts.** agent tools, conditional document checks, support suggestions and diagnostic prompts offered during an investigation.
+
+**Broad-use intersection (review hypothesis).** a fixed aid and selector, paired outcomes on tasks chosen independently of selection, and a separate test of both required and excluded activations on cases withheld from tuning.
+
+**Varies (descendant territory).** the outcome measure, the source of the case labels, sample sizes, repeated trials, the cost of each error and the threshold for adoption.
+
+**Extension shape.** A document review variant could compare omissions found per draft. A routing variant could report missed and unwanted activations by task family.
+
+_Note: Suppose a checklist helps readers catch a missing deadline on three paired drafts. The selector may still miss two deadline cases and interrupt four unrelated drafts. The group sizes are needed to interpret those counts._
+
+_Note: The Agent Skills entry SkillEvaluationLoop adds revision and reviewer feedback. This evaluation can also be used once to decide which part warrants revision._
+
+**Design tensions.**
+- Forcing the aid on and off isolates its contribution but bypasses the very rule that will govern everyday use.
+- A selection rule can disagree with the case labels because the labels themselves encode a disputed policy.
+
+**Tradeoffs.**
+- Keeping the two results separate lets an evaluator distinguish weak assistance from poor timing.
+- Matched runs and reserved cases cost more than counting uses. A deployment decision still needs the frequency and consequences of each kind of error.
+
+**Critique (diagnostic, not contract requirements).**
+- Choosing comparison tasks independently of activation prevents the selector from silently defining the sample. The caller still owns how well that sample represents real work.
+- Reporting paired outcomes separately from each activation error exposes claims based on frequency alone. A negative or inconclusive result is admissible. Missing observations cannot count as successes.
+- The held-out cases test the rule as deployed. The evaluator must reserve fresh cases after using earlier results to tune it. A missing required or excluded group leaves one error type untested.
+- Experiment supplies the comparison and its discipline of recording other differences. The selection test observes a rule in operation and does not require a second causal claim.
+
+**In the family.** RoutingSanityCheck tests whether sample work fits a proposed decomposition. EvaluatorOptimizer uses feedback to improve an output. SelectiveAidEvaluation measures the aid's contribution and the selector's errors before choosing what to improve.
+
+---
+
 ### Silence#1645
 
 `Mind` · `Strategy` · R0 · T1
@@ -37618,7 +37690,7 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 ---
 
-## Society (156)
+## Society (158)
 
 ### Society/Coordination (12)
 
@@ -42353,7 +42425,7 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 ---
 
-### Society/Protocols (91)
+### Society/Protocols (93)
 
 ### AdversarialProof#36b4
 
@@ -43864,6 +43936,73 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 ---
 
+### DependencyOrderedInterview#6920
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/DependencyOrderedInterview.json)
+
+**Gloss.** Ask questions in prerequisite order and revisit dependent answers when their premises change
+
+**Mechanism.**
+
+> An interviewer maps open questions for a respondent. A question is a prerequisite for another if answering it could change whether the other applies, what it means or which answers are available. Ask ready questions together and revise the map as replies arrive.
+
+**Invariants.**
+- Record each question's prerequisites. At the start of a round every question asked has its prerequisites settled and none depends on another in that round.
+- Record each reply or absence of a reply. An unanswered question stays open while it applies.
+- After each reply, update the dependencies and set aside answers affected by a changed premise until the respondent confirms or replaces them.
+
+**Postconditions.**
+- At the end, distinguish settled answers, open questions with any blockers, and questions retired with the reason they no longer apply.
+
+**Failure modes.**
+- The wording of a follow-up presumes a choice the respondent has yet to make.
+- An old answer survives a change that removed its option.
+- Mutual prerequisites leave no question ready to ask.
+
+#### Design
+
+**Why it exists.** Asking which data to retain alongside whether to retain anything can turn a hypothetical choice into an apparent instruction. The interviewer needs a way to decide what is ready to ask and what an answer has just made obsolete.
+
+**Why Society.** The respondent supplies answers the interviewer cannot settle alone. A list of questions prepared in advance is only a plan for the exchange.
+
+**Can it be removed?** SocraticLoop allows a choice of questions but would also accept the two together. A static ordering works while the premises stay fixed. This protocol earns its place when a reply changes which questions remain meaningful.
+
+**Intended use.** eliciting decisions when one answer can remove a whole branch of a design.
+
+**Future uses.** service intake, research planning and interviews to settle the scope of delegated work.
+
+**Broad-use contexts.** An architect clarifies storage requirements, a coordinator arranges a visit, and a support agent works out which remedy a customer wants.
+
+**Broad-use intersection (review hypothesis).** a respondent, recorded prerequisites, rounds of questions with settled premises, and a record that distinguishes current answers from open and retired questions.
+
+**Varies (descendant territory).** how the interviewer discovers dependencies, the number of independent questions asked together, how long to wait and who can resolve a deadlock.
+
+**Extension shape.** An intake variant could give the respondent a summary to confirm. A planning variant could link open questions to the work each blocks.
+
+_Note: If a visit is in person, ask for a location. A switch to a remote visit retires that question. A date can stand if the change of format leaves it available._
+
+_Note: The Agent Skills entry DesignDecisionInterview applies this method to design choices. Looking up project facts and proposing a recommendation for each choice belong to that workflow._
+
+**Design tensions.**
+- A missing dependency puts a question too early. A spurious dependency delays an answer that could have made the next round shorter.
+- A respondent can answer several questions in one message and reveal a dependency the interviewer missed when grouping them.
+
+**Tradeoffs.**
+- The map shows why a question was deferred and why an earlier answer lost force.
+- Maintaining that record costs more than a fixed questionnaire when the branches rarely change.
+
+**Critique (diagnostic, not contract requirements).**
+- The rule for starting a round prevents premature follow-ups on recorded dependencies. An unrecognised dependency remains a risk for the interviewer to check against the respondent's replies.
+- Setting affected answers aside prevents silent reuse after a changed premise. Reconfirming an answer can be enough when the same option still exists.
+- A cycle is detected as a blocker when no question is ready. The interviewer can reframe it as a joint choice or return the questions as open. The protocol accepts an unresolved outcome.
+- A SocraticLoop descendant would need to honour its confidence threshold and question bound. This interview can elicit new choices even when the request is clear. Sema’s DAG requires a single root and cannot represent a cycle of blocked questions.
+
+**In the family.** RequestFraming establishes the task, SocraticLoop asks for clarification and Hearshift records what consultation changed. DependencyOrderedInterview governs which questions can share a round and which earlier answers still apply.
+
+---
+
 ### Deploy#bc5c
 
 `Society` · `Protocols` · R1 · T1
@@ -44942,6 +45081,72 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 - Novelty, from recall and unverified: known. Nearest known concepts: agenda-setting power.
 
 **In the family.** ProblemFramer frames for one solver, Reframe changes a frame, Askwiden records new askable questions, and Framecapture distributes framing.
+
+---
+
+### FreshReaderTest#4262
+
+`Society` · `Protocols` · R2 · T2
+
+[Source card (JSON)](../../data/vocabulary/FreshReaderTest.json)
+
+**Gloss.** Test what a new reader can recover from a text without coaching
+
+**Mechanism.**
+
+> Give the text to a new reader from its intended audience. Ask what it tells them and, where it calls for action, what they would do next. Compare their unaided answers with what the audience must be able to recover.
+
+**Invariants.**
+- Before the reading, record the version, intended audience, assumed background and at least one required question with its answer standard. Include the next action when the text calls for one.
+- The reader fits the stated audience, took no part in drafting and has seen no drafting discussion, prior answers or answer key. Supply only the text and questions that leave the answers open.
+- Credit an answer only when the reader can ground it in the text given the assumed background, before any hint or correction.
+
+**Postconditions.**
+- The result names the version and records each answer or omission against its standard. The reading passes exactly when every required answer earned credit.
+
+**Failure modes.**
+- A prompt supplies the very distinction the reader had to find.
+- A reader recalls a missing instruction from an earlier briefing.
+
+#### Design
+
+**Why it exists.** Authors can supply a missing step from memory while reading their own instructions. Asking a new reader to recover the step exposes how much work the drafting conversation was doing.
+
+**Why Society.** The author or tester needs another reader with separate knowledge. Imagining what that reader might do cannot supply the observation.
+
+**Can it be removed?** Lucence checks a rewrite against the distinctions it must keep. A text can keep every distinction and still leave a reader unable to act. The test also works on an original text with no earlier version to compare.
+
+**Intended use.** finding where a proposal depends on context its recipient will never see.
+
+**Future uses.** testing instructions for an incoming agent or checking a public explanation before publication.
+
+**Broad-use contexts.** design proposals, shift handovers, policy explanations, teaching material and questionnaires sent outside the drafting team.
+
+**Broad-use intersection (review hypothesis).** an identified version and audience, a fresh reader, at least one question with a standard fixed beforehand, and an account of what the reader recovered unaided.
+
+**Varies (descendant territory).** the audience's expected knowledge, acceptable paraphrases, how the reader shows support in the text, how many readers take part and what the author changes afterward.
+
+**Extension shape.** A handover variant could ask the reader to locate the first supporting record. A teaching variant could ask them to apply a distinction to a new case.
+
+_Note: Ask what happens after a return is approved. Asking which team issues the refund already tells the reader to expect a refund._
+
+_Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting and revision. A failed reading can be a useful result even if the tester cannot edit the text._
+
+**Design tensions.**
+- A question can help the reader find the right passage while also giving away the answer.
+- Assuming too much background hides omissions. Assuming too little can make clear specialist instructions look incomplete.
+
+**Tradeoffs.**
+- The recorded answer shows where an individual reader lost the thread.
+- The result is limited to this version, these questions and this reading. Generalising to an audience takes further evidence.
+
+**Critique (diagnostic, not contract requirements).**
+- Open questions and the requirement to ground each credited answer in the text guard against prompting. The tester still has to inspect the wording for clues.
+- Excluding drafters and past answers limits recall from prior briefings. The caller must recruit a reader with the stated background and check for other exposure.
+- A wrong answer, a skipped question and an answer supplied after coaching all fail to earn credit. A reader who saw the answer key was ineligible in the first place. A fresh trial is needed.
+- The extension note for Lucence explicitly anticipates testing comprehension. A Lucence descendant would also require rewriting and accounting for omissions. Keeping the test separate lets it follow a rewrite or assess a first draft.
+
+**In the family.** Farsimple builds an explanation in two phases. CollaborativeWritingProtocol observes the work as it is produced. SpecIntentCheck asks the holder of the intent to judge consequences. FreshReaderTest asks someone outside the drafting process what the words convey.
 
 ---
 

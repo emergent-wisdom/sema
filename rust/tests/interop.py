@@ -178,36 +178,88 @@ def compact_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
-def variant_hashes(cards):
+def check_original_bootstrap():
+    # New rule rows follow the original verified source. Native lookup order may change.
+    for path, size, expected in (
+        ("variants.jsonl", 617, "1ae6feb7b84c2d58029206a8e2f5a62c1f23aeb35802548c0f2c5dfd0f7125fb"),
+        (
+            "fixtures/predicates.jsonl",
+            1234,
+            "8a60ff267b79b82e1e419cf782d7c510b8913841f2828a5521d3c8749f017bb6",
+        ),
+    ):
+        prefix = (RATTLE / path).read_bytes().splitlines(keepends=True)[:size]
+        assert hashlib.sha256(b"".join(prefix)).hexdigest() == expected, path
+
+
+def check_variants(tool, cards, directory):
     variants = {}
-    for line in (RATTLE / "variants.jsonl").read_text(encoding="utf-8").splitlines():
+    records = {}
+    for line in (directory / "variants.jsonl").read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         name = row["handle"]
         assert name not in variants and row["variant"]["ref"] == cards[name]["sema_id"], name
         digest = hashlib.sha256(compact_json(row["variant"])).hexdigest()
         assert digest == row["variant_sha256"], name
         variants[name] = digest
+        records[name] = dict(
+            handle=name, bootstrap=cards[name], variant=row["variant"], variant_sha256=digest
+        )
+        assert tool("variant", ref=cards[name]["sema_id"]) == dict(
+            variant=row["variant"], variant_sha256=digest
+        ), name
     assert variants.keys() == cards.keys()
+    # The catalog binds the complete exports and checks in native lookup order.
+    catalog = b"".join(compact_json(records[name]) + b"\n" for name in sorted(records))
+    expected = hashlib.sha256(catalog).hexdigest()
+    roots = tool("root")
+    assert roots["variant_catalog_sha256"] == expected
+    for scope, key in (("vocab", "semantic_root"), ("catalog", "catalog_root")):
+        strict = dict(
+            ref=scope,
+            strict=True,
+            your_hash=roots[key],
+            your_scheme=roots[key + "_scheme"],
+            your_canonicalization=3,
+        )
+        same = tool("handshake", **strict, your_variant=expected)
+        assert same["verdict"] == "PROCEED" and same["variant_checked"] is True
+        drift = tool("handshake", **strict, your_variant="0" * 64)
+        assert drift["verdict"] == "CONTRACT_MISMATCH" and drift["variant_checked"] is False
     return variants
 
 
-def check_predicates(tool, variants):
-    examples = (RATTLE / "fixtures/predicates.jsonl").read_text(encoding="utf-8").splitlines()
-    seen = set()
+def check_predicates(tool, variants, directory):
+    examples = (directory / "fixtures/predicates.jsonl").read_text(encoding="utf-8").splitlines()
+    batches = {True: {}, False: {}}
     for line in examples:
         vector = json.loads(line)
         name, expected = vector["ref"], vector["expected"]
-        result = tool("check", ref=name, inputs=vector["inputs"])
+        result = tool("check", ref=name, inputs=vector["inputs"], your_variant=variants[name])
         assert result["predicate_result"] is expected, (vector, result)
         assert result["variant_sha256"] == variants[name], name
-        seen.add((name, expected))
+        assert name not in batches[expected]
+        batches[expected][name] = vector["inputs"]
     assert len(examples) == 2 * len(variants)
-    assert seen == {(name, expected) for name in variants for expected in (True, False)}
+    context = tool("propose_context", refs=list(variants))
+    for expected, observations in batches.items():
+        assert observations.keys() == variants.keys()
+        batch = tool("coordinate", context=context, observations=observations)
+        assert batch["result"] == ("PASS" if expected else "FAIL")
+        assert batch["variant_hash"] == context["variant_hash"]
+        assert [row["handle"] for row in batch["checks"]] == sorted(variants)
+        for row in batch["checks"]:
+            assert row["predicate_result"] is expected
+            assert row["variant_sha256"] == variants[row["handle"]]
+    sample = next(iter(variants))
+    tool("check", ref=sample, your_variant="0" * 64, inputs=batches[True][sample], error=True)
+    context["bindings"][0][1] = "0" * 64
+    tool("coordinate", context=context, observations=batches[True], error=True)
     print(f"Matched all {len(examples)} accepting and rejecting predicate examples.")
 
 
-def check_contexts(tool, cards, variants):
-    for names in ([], ["Vote"], ["Vote", "Quorum"], list(reversed(cards))):
+def check_contexts(tool, cards, variants, pair):
+    for names in ([], pair[:1], pair, list(reversed(cards))):
         patterns = [cards[name] for name in names]
         short = _compute_context_hash(patterns, names)
         proposal = tool("propose_context", handles=names)
@@ -248,9 +300,24 @@ def check_workspace(binary, cwd, bindings):
         assert minted["sema_id"] == ref and minted["compiled"] is False
         tool("mint", card=dict(card, mechanism="Different."), error=True)
         check_roots(tool("root"), expanded)
+        assert tool("root")["variant_catalog_sha256"] is None
     with peer(binary, cwd, workspace) as tool:
         assert tool("lookup", ref=ref) == minted["card"]
         check_roots(tool("root"), expanded)
+        assert tool("root")["variant_catalog_sha256"] is None
+        assert tool("use")["uncompiled"] == 1
+        assert (
+            tool(
+                "handshake",
+                ref="catalog",
+                strict=True,
+                your_canonicalization=3,
+                your_hash=expanded["catalog_root"],
+                your_scheme=CATALOG_ROOT_SCHEME,
+                your_variant="0" * 64,
+            )["verdict"]
+            == "HALT"
+        )
         tool("variant", ref=ref, error=True)
         tool("check", ref=ref, inputs={}, error=True)
         assert tool("propose_context", handles=[card["handle"]])["verdict"] == "HALT"
@@ -259,6 +326,16 @@ def check_workspace(binary, cwd, bindings):
             assert tool("payload", ref=ref, value=bad)["valid"] is False
         assert tool("payload", ref="Probability", value=0.5)["valid"] is True
         assert tool("payload", ref="Probability", value=1.1)["valid"] is False
+    # A previous base library used a smaller index. Its records must never be skipped.
+    stored = workspace / f"sema-{len(bindings)}.json"
+    legacy = workspace / f"sema-{len(bindings) - 1}.json"
+    stored.rename(legacy)
+    before = legacy.read_bytes()
+    result = subprocess.run(
+        [binary, "--workspace", workspace, "root"], cwd=cwd, capture_output=True, timeout=30
+    )
+    assert result.returncode != 0 and b"Workspace slot" in result.stderr
+    assert legacy.read_bytes() == before
     print("Verified a persisted mint, restart, updated roots and uncompiled schema checks.")
 
 
@@ -283,11 +360,12 @@ def check_agent_skills(binary, cwd):
     with peer(binary, cwd, library="agent-skills") as tool:
         status = tool("use")
         assert status["source"] == "agent-skills" and status["total_patterns"] == len(cards)
-        assert status["compiled"] == 0 and status["mint_enabled"] is False
-        assert tool("stats")["by_kind"] == {"uncompiled": len(cards)}
-        actual = tool("root")
-        check_roots(actual, roots)
-        assert actual["variant_catalog_sha256"] is None
+        assert status["compiled"] == len(cards) and status["uncompiled"] == 0
+        assert status["mint_enabled"] is False
+        kinds = tool("stats")["by_kind"]
+        assert "uncompiled" not in kinds and sum(kinds.values()) == len(cards)
+        check_roots(tool("root"), roots)
+        variants = check_variants(tool, cards, RATTLE / "skills")
         for scope, key in (("vocab", "semantic_root"), ("catalog", "catalog_root")):
             digest = roots[key]
             compare_handshakes(tool, scope, digest, digest[:16], roots[key + "_scheme"])
@@ -312,9 +390,11 @@ def check_agent_skills(binary, cwd):
             strict = dict(ref=ref, strict=True, your_canonicalization=3)
             match = tool("handshake", **strict)
             assert match["verdict"] == "PROCEED" and match["assurance"] == "full_hash", handle
-            assert match["variant_checked"] is False and match["variant_sha256"] is None, handle
-            assert tool("handshake", **strict, your_variant="0" * 64)["verdict"] == "HALT"
-            tool("variant", ref=ref, error=True)
+            assert match["variant_checked"] is False and match["variant_sha256"] == variants[handle]
+            same = tool("handshake", **strict, your_variant=variants[handle])
+            assert same["verdict"] == "PROCEED" and same["variant_checked"] is True
+            drift = tool("handshake", **strict, your_variant="0" * 64)
+            assert drift["verdict"] == "CONTRACT_MISMATCH" and drift["variant_checked"] is False
             tool("check", ref=ref, inputs={}, error=True)
 
             # Only dependency links expand at depth one. Related IDs must resolve too.
@@ -334,7 +414,8 @@ def check_agent_skills(binary, cwd):
             for name, pattern in resolved.items():
                 assert pattern["sema_id"] == cards[name]["sema_id"], (handle, name)
         assert references == 200
-        assert tool("propose_context", handles=list(cards))["verdict"] == "HALT"
+        check_predicates(tool, variants, RATTLE / "skills")
+        check_contexts(tool, cards, variants, [sample, "BehaviorTestSlices"])
 
         probe = {
             "handle": "ReadOnlyInteropProbe",
@@ -353,9 +434,10 @@ def check_agent_skills(binary, cwd):
 def main(binary):
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")
+    check_original_bootstrap()
     exports = sorted((ROOT / "data/vocabulary").glob("*.json"))
     cards = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in exports}
-    assert len(cards) == 617
+    assert len(cards) == len(exports) == 620
     identities = {
         name: generate_sema_hash(card, canonicalization=3) for name, card in cards.items()
     }
@@ -369,9 +451,11 @@ def main(binary):
         with peer(binary, cwd) as tool:
             check_catalog(tool, cards, identities, roots)
             check_alias_bindings(tool, cards)
-            variants = variant_hashes(cards)
-            check_predicates(tool, variants)
-            check_contexts(tool, cards, variants)
+            status = tool("use")
+            assert status["source"] == "Bootstrap" and status["compiled"] == len(cards)
+            variants = check_variants(tool, cards, RATTLE)
+            check_predicates(tool, variants, RATTLE)
+            check_contexts(tool, cards, variants, ["Vote", "Quorum"])
         check_workspace(binary, cwd, bindings)
         check_agent_skills(binary, cwd)
 

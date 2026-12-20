@@ -1,0 +1,35 @@
+{
+  "handle": "SelectiveAidEvaluation",
+  "mechanism": "Evaluate an aid offered on some occasions and withheld on others. Run a paired {{experiment}} with and without the aid to measure what using it changes. Separately test when the selection rule actually invokes it.",
+  "gloss": "Measure the effect of using an aid separately from missed and unwanted activations",
+  "invariants": [
+    "Fix the aid version, selection rule, outcome standard and test cases before observing results. Select comparison cases independently of activation.",
+    "For every case in a nonempty comparison set, assess the same task with the aid applied and with it withheld under the same standard. Record other differences and keep failed attempts.",
+    "On cases held out from tuning, record whether the rule activates the aid without intervention. Label each case in advance, with at least one requiring the aid and one excluding it."
+  ],
+  "postconditions": [
+    "Report paired outcomes separately from missed activations among required cases and unwanted activations among excluded cases. Give both group sizes and identify any unobserved results."
+  ],
+  "failure_modes": [
+    "Only cases that triggered the aid enter the comparison, hiding missed opportunities.",
+    "A rise in activation frequency is reported as an improvement in the work."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:SelectiveAidEvaluation#mh:SHA-256:379459aa3da44125328f34e611b713ea8082c3c9f56f0ce2a20563037eb4887a",
+  "sema_ref": "SelectiveAidEvaluation#3794",
+  "sema_stub": "3794",
+  "dependencies": {
+    "composes_with": {
+      "experiment": "sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748"
+    }
+  },
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

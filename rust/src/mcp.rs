@@ -62,11 +62,13 @@ pub(crate) fn check_argument_names(tool: &str, args: &Value) -> Result<(), Strin
     Ok(())
 }
 
-fn list_tools() -> String {
+fn list_tools(records: &crate::session::Session) -> String {
     let mut out = String::from("{\"tools\":[");
     let mut first = true;
     for &(name, description, schema) in TOOLS {
-        if name == "sema_mint" && !crate::session::mint_allowed() {
+        if (name == "sema_mint" && !records.mint_allowed())
+            || (name == "sema_tally" && records.library != crate::Library::Bootstrap)
+        {
             continue;
         }
         if !first {
@@ -171,7 +173,7 @@ pub fn reply(line: &str, records: &mut crate::session::Session) -> Option<String
     Some(match method {
         "initialize" => initialize(&id, params),
         "ping" => result(&id, "{}"),
-        "tools/list" => result(&id, &list_tools()),
+        "tools/list" => result(&id, &list_tools(records)),
         "tools/call" => call_tool(&id, params, records),
         _ => error(&id, -32601, "Method not found"),
     })

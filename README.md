@@ -29,8 +29,8 @@ From the repository root on macOS or Linux, run this with Rust and Cargo install
 ```
 
 The first run builds the [Rust runtime](rust/README.md). Two local processes
-then compare all 617 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
-over MCP. Each tries 617 passing and 617 failing examples. Watch what happens
+then compare all 620 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
+over MCP. Each tries 620 passing and 620 failing examples. Watch what happens
 when the agents agree on the definition of Quorum but disagree on its rule.
 They refuse to count the votes until the rules match.
 
@@ -41,11 +41,12 @@ Python installation instructions below still work independently.
 ### Explore 184 optional Agent Skills
 
 How would you check whether a test really detects a missing feature?
-Try `./sema --library agent-skills lookup BehaviorTestSlices`. The
+Run `./sema --library agent-skills demo` to check all 184 rules, then inspect
+`./sema --library agent-skills variant BehaviorTestSlices`. The
 [Agent Skills manual](docs/manuals/agent-skills.md) includes a worked check
 for each workflow across 16 domains. The [library](libraries/agent-skills/README.md)
-has separate identities and can also be installed in Python. Its checks
-require a caller to assess the evidence.
+has separate identities and can also be installed in Python. See [where judgment is essential](docs/manuals/agent-skills.md#where-judgment-is-essential)
+before treating a passing check as a successful outcome.
 
 ## Install
 

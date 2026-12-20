@@ -1,4 +1,4 @@
-use sema_native::{Sema, BOOTSTRAP_COUNT};
+use sema_native::{Sema, AGENT_SKILLS_COUNT, BOOTSTRAP_COUNT};
 use serde_json::{json, Value};
 use std::process::Command;
 
@@ -17,33 +17,210 @@ fn rejects(sema: &mut Sema, name: &str, args: Value) {
 }
 
 #[test]
-fn demo_runs_two_agents_and_recovers_from_a_rule_disagreement() {
-    let output = Command::new(env!("CARGO_BIN_EXE_sema"))
-        .arg("demo")
-        .output()
-        .unwrap();
-    assert!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    let log = String::from_utf8(output.stdout).unwrap();
-    for milestone in [
-        "Two local agents",
-        "617 cards",
-        "1234 examples",
-        "CONTRACT_MISMATCH",
-        "Refused to tally",
-        "APPROVE",
+fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
+    for (options, count) in [
+        (&[][..], BOOTSTRAP_COUNT),
+        (&["--library", "agent-skills"][..], AGENT_SKILLS_COUNT),
     ] {
-        assert!(log.contains(milestone), "Missing {milestone} in {log}");
+        let output = Command::new(env!("CARGO_BIN_EXE_sema"))
+            .args(options)
+            .arg("demo")
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let log = String::from_utf8(output.stdout).unwrap();
+        for milestone in [
+            "Two local agents",
+            &format!("{count} cards"),
+            &format!("{} examples", count * 2),
+            "CONTRACT_MISMATCH",
+        ] {
+            assert!(log.contains(milestone), "Missing {milestone} in {log}");
+        }
+        if options.is_empty() {
+            assert!(log.contains("Refused to tally") && log.contains("APPROVE"));
+        } else {
+            assert!(log.contains("HALT") && !log.contains("tally"));
+        }
     }
+}
+
+#[test]
+fn selected_libraries_have_independent_rules_and_contexts() {
+    let mut bootstrap = Sema::open(None).unwrap();
+    let mut skills = Sema::agent_skills().unwrap();
+    assert_eq!(AGENT_SKILLS_COUNT, 184);
+    let status = call(&mut skills, "sema_use", json!({}));
+    assert_eq!(status["source"], "agent-skills");
+    assert_eq!(status["compiled"], AGENT_SKILLS_COUNT);
+    assert_eq!(status["uncompiled"], 0);
+    assert_eq!(status["mint_enabled"], false);
+    rejects(&mut skills, "sema_use", json!({"default":true}));
+    let list: Value = serde_json::from_str(
+        &skills
+            .rpc(r#"{"jsonrpc":"2.0","id":9,"method":"tools/list"}"#)
+            .unwrap(),
+    )
+    .unwrap();
+    let tools: Vec<_> = list["result"]["tools"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| t["name"].as_str().unwrap())
+        .collect();
+    for available in ["sema_check", "sema_variant", "sema_coordinate"] {
+        assert!(tools.contains(&available));
+    }
+    for unavailable in ["sema_tally", "sema_mint"] {
+        assert!(!tools.contains(&unavailable));
+    }
+    let base_root = call(&mut bootstrap, "sema_root", json!({}));
+    let skill_root = call(&mut skills, "sema_root", json!({}));
+    let digest = &skill_root["variant_catalog_sha256"];
+    assert_eq!(digest.as_str().unwrap().len(), 64);
+    assert_ne!(base_root["variant_catalog_sha256"], *digest);
+    let mut args = json!({"ref":"catalog","mode":"strict","your_canonicalization":3,
+        "your_scheme":skill_root["catalog_root_scheme"],"your_hash":skill_root["catalog_root"],
+        "your_variant":base_root["variant_catalog_sha256"]});
+    assert_eq!(
+        call(&mut skills, "sema_handshake", args.clone())["verdict"],
+        "CONTRACT_MISMATCH"
+    );
+    args["your_variant"] = digest.clone();
+    assert_eq!(
+        call(&mut skills, "sema_handshake", args)["variant_checked"],
+        true
+    );
+    let skill = "BehaviorTestSlices";
+    let card = call(&mut skills, "sema_lookup", json!({"ref":skill}));
+    assert_eq!(card["sema_ref"], "BehaviorTestSlices#2255");
+    let proposal = call(&mut skills, "sema_propose_context", json!({"refs":[skill]}));
+    let poll = call(
+        &mut bootstrap,
+        "sema_propose_context",
+        json!({"refs":["Quorum","Ballot","Vote"]}),
+    );
+    for (server, context) in [(&mut bootstrap, proposal), (&mut skills, poll)] {
+        let verified = call(server, "sema_verify_context", json!({"context":context}));
+        assert_eq!(verified["verdict"], "HALT");
+        assert_eq!(verified["variant_checked"], false);
+        rejects(
+            server,
+            "sema_coordinate",
+            json!({"context":context,"observations":{}}),
+        );
+    }
+}
+
+#[test]
+fn a_minted_card_cannot_borrow_a_skill_rule_by_handle() {
+    let mut bootstrap = Sema::open(None).unwrap();
+    let mut skills = Sema::agent_skills().unwrap();
+    let name = "AdCreativeTestBrief";
+    let rule = call(&mut skills, "sema_variant", json!({"ref":name}));
+    let card = json!({"handle":name, "mechanism":"Record an observation.",
+        "_meta":{"path":["Infrastructure","Primitives"],"ring":2,"tier":3}});
+    rejects(&mut skills, "sema_mint", json!({"card":card}));
+    let minted = call(&mut bootstrap, "sema_mint", json!({"card":card}));
+    assert_eq!(minted["compiled"], false);
+    assert!(call(&mut bootstrap, "sema_root", json!({}))["variant_catalog_sha256"].is_null());
+    let args = json!({"ref":minted["sema_id"],"mode":"strict","your_canonicalization":3,"your_variant":rule["variant_sha256"]});
+    assert_eq!(
+        call(&mut bootstrap, "sema_handshake", args)["verdict"],
+        "HALT"
+    );
+    assert_eq!(
+        call(
+            &mut bootstrap,
+            "sema_propose_context",
+            json!({"refs":[name]})
+        )["verdict"],
+        "HALT"
+    );
+    rejects(&mut bootstrap, "sema_variant", json!({"ref":name}));
+    rejects(
+        &mut bootstrap,
+        "sema_check",
+        json!({"ref":name,"inputs":{}}),
+    );
+}
+
+#[test]
+fn generalized_workflows_check_each_reported_boundary() {
+    let mut s = Sema::open(None).unwrap();
+    let mut check = |handle: &str, inputs: Value, failures: &[Value]| {
+        let run = |s: &mut Sema, values: &Value| {
+            let result = call(s, "sema_check", json!({"ref":handle,"inputs":values}));
+            assert_eq!(result["kind"], "assisted");
+            result["predicate_result"].as_bool().unwrap()
+        };
+        assert!(run(&mut s, &inputs), "{handle} rejected {inputs}");
+        for change in failures {
+            let mut observed = inputs.clone();
+            for (field, value) in change.as_object().unwrap() {
+                observed[field] = value.clone();
+            }
+            assert!(!run(&mut s, &observed), "{handle} accepted {observed}");
+        }
+    };
+    check(
+        "DependencyOrderedInterview",
+        json!({"n_questions_asked":2, "n_asked_with_unsettled_prerequisite":0,
+            "n_asked_depending_on_same_round":0, "n_outcomes_recorded":2,
+            "n_affected_answers_set_aside":0, "n_affected_answers":0}),
+        &[
+            json!({"n_questions_asked":0,"n_outcomes_recorded":0}),
+            json!({"n_asked_with_unsettled_prerequisite":1}),
+            json!({"n_asked_depending_on_same_round":1}),
+            json!({"n_outcomes_recorded":1}),
+            json!({"n_affected_answers":1}),
+            json!({"n_affected_answers_set_aside":1}),
+        ],
+    );
+    check(
+        "FreshReaderTest",
+        json!({"n_required_questions":1, "n_credited_before_hint":1,
+            "n_result_version_id":7,"n_registered_version_id":7,
+            "n_reader_prior_exposures":0,"standards_recorded_before_reading":true}),
+        &[
+            json!({"n_required_questions":0,"n_credited_before_hint":0}),
+            json!({"n_credited_before_hint":0}),
+            json!({"n_credited_before_hint":2}),
+            json!({"n_result_version_id":8}),
+            json!({"n_reader_prior_exposures":1}),
+            json!({"standards_recorded_before_reading":false}),
+        ],
+    );
+    // A report can account for every case even when every activation was wrong.
+    check(
+        "SelectiveAidEvaluation",
+        json!({"n_comparison_cases":1, "n_cases_assessed_both_ways":1,
+            "n_required_cases":2, "n_excluded_cases":3,
+            "n_required_cases_observed":2, "n_excluded_cases_observed":3,
+            "plan_fixed_before_results":true,"activation_cases_held_out_from_tuning":true,
+            "n_missed":2, "n_unwanted":3}),
+        &[
+            json!({"n_comparison_cases":0,"n_cases_assessed_both_ways":0}),
+            json!({"n_cases_assessed_both_ways":0}),
+            json!({"n_required_cases":0,"n_required_cases_observed":0,"n_missed":0}),
+            json!({"n_excluded_cases":0,"n_excluded_cases_observed":0,"n_unwanted":0}),
+            json!({"n_required_cases_observed":1}),
+            json!({"n_excluded_cases_observed":2}),
+            json!({"plan_fixed_before_results":false}),
+            json!({"activation_cases_held_out_from_tuning":false}),
+            json!({"n_missed":3}),
+            json!({"n_unwanted":4}),
+        ],
+    );
 }
 
 #[test]
 fn search_summaries_reset_and_resolution_respects_depth() {
     let mut s = Sema::open(None).unwrap();
-    assert_eq!(BOOTSTRAP_COUNT, 617);
     assert_eq!(
         call(&mut s, "sema_stats", json!({}))["total_patterns"],
         BOOTSTRAP_COUNT

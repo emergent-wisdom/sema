@@ -105,6 +105,31 @@ def test_skill_companion_covers_the_separate_edition():
         assert card["sema_ref"] in result
         assert card["_meta"]["source"]["url"] in result
 
+    rules = [json.loads(row) for row in manual.SKILL_RULES.read_text().splitlines()]
+    assert len(rules) == len(cards)
+    judgment_index = result.split("## Where judgment is essential\n")[1].split("\n## ")[0]
+    for line, row in enumerate(rules, 1):
+        name, rule = row["handle"], row["variant"]
+        entry = result.split(f"### {name}\n")[1].split("\n##")[0]
+        assert f"**Rattle check · {rule['kind']}**  {rule['scope']}" in entry
+        assert f"skills/variants.jsonl#L{line})" in entry
+        assert (f"[{name}]" in judgment_index) == (rule["kind"] == "judgment")
+
+
+def test_skill_rule_must_match_the_definition(tmp_path):
+    import pytest
+
+    manual = load_manual_module()
+    source = manual.REPO_ROOT / "libraries" / "agent-skills"
+    manual.SKILL_RULES = tmp_path / "variants.jsonl"
+    manual.SKILL_RULES.write_text("")
+    with pytest.raises(ValueError, match="one to one"):
+        manual.render_skill_manual(source)
+    stale = {"handle": "BehaviorTestSlices", "variant": {"ref": "old"}}
+    manual.SKILL_RULES.write_text(json.dumps(stale))
+    with pytest.raises(ValueError, match="stale skill rule for BehaviorTestSlices"):
+        manual.render_skill_manual(source)
+
 
 def test_skill_commentary_must_match_the_definition(tmp_path):
     import pytest

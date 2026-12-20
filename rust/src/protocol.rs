@@ -56,7 +56,7 @@ fn roots(rows: &[Value]) -> Result<(String, String), String> {
     Ok((semantic, catalog))
 }
 
-pub fn root(rows: &[Value], edition: &str) -> Answer {
+pub fn root(rows: &[Value], edition: Option<&str>) -> Answer {
     let (semantic, catalog) = roots(rows)?;
     let definitions: HashSet<_> = rows.iter().map(|row| hexref(boot(row))).collect();
     Ok(json!({
@@ -69,7 +69,7 @@ pub fn root(rows: &[Value], edition: &str) -> Answer {
         "catalog_root_stub": &catalog[..16],
         "pattern_count":rows.len(), "definition_count":definitions.len(),
         "canonicalization":3,
-        "variant_catalog_sha256":(rows.len()==crate::rules::COUNT).then_some(edition)
+        "variant_catalog_sha256":edition
     })
     .to_string())
 }
@@ -98,7 +98,7 @@ fn halt(reason: &str) -> Answer {
     Ok(json!({"verdict":"HALT","variant_checked":false,"reason":reason}).to_string())
 }
 
-pub fn handshake(args: &Value, rows: &[Value], edition: &str) -> Answer {
+pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer {
     let (name, suffix) = split(field(args, "ref"));
     let flag = match args.get("strict") {
         None => None,
@@ -161,11 +161,7 @@ pub fn handshake(args: &Value, rows: &[Value], edition: &str) -> Answer {
             return halt("Root scheme required or mismatched");
         }
         stub = full[..16].to_string();
-        variant = if rows.len() == crate::rules::COUNT {
-            edition.to_string()
-        } else {
-            String::new()
-        };
+        variant = edition.unwrap_or_default().to_owned();
     } else {
         let Some(i) = find(name, rows) else {
             return halt("Unknown pattern");

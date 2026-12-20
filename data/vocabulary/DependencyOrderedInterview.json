@@ -1,0 +1,31 @@
+{
+  "handle": "DependencyOrderedInterview",
+  "mechanism": "An interviewer maps open questions for a respondent. A question is a prerequisite for another if answering it could change whether the other applies, what it means or which answers are available. Ask ready questions together and revise the map as replies arrive.",
+  "gloss": "Ask questions in prerequisite order and revisit dependent answers when their premises change",
+  "invariants": [
+    "Record each question's prerequisites. At the start of a round every question asked has its prerequisites settled and none depends on another in that round.",
+    "Record each reply or absence of a reply. An unanswered question stays open while it applies.",
+    "After each reply, update the dependencies and set aside answers affected by a changed premise until the respondent confirms or replaces them."
+  ],
+  "postconditions": [
+    "At the end, distinguish settled answers, open questions with any blockers, and questions retired with the reason they no longer apply."
+  ],
+  "failure_modes": [
+    "The wording of a follow-up presumes a choice the respondent has yet to make.",
+    "An old answer survives a change that removed its option.",
+    "Mutual prerequisites leave no question ready to ask."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2
+  },
+  "sema_id": "sema:DependencyOrderedInterview#mh:SHA-256:692017d03ce09ce545d21d130362f9c82c44bbce2c98dfae7657a9a5e43b718b",
+  "sema_ref": "DependencyOrderedInterview#6920",
+  "sema_stub": "6920",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

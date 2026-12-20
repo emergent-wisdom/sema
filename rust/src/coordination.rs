@@ -28,7 +28,8 @@ fn agreed(args: &Value, rows: &[Value]) -> Result<(Vec<usize>, String), String> 
     Ok((ids, field(&v, "variant_hash").to_string()))
 }
 
-pub fn coordinate(args: &Value, rows: &[Value]) -> Answer {
+pub fn coordinate(args: &Value, state: &crate::session::Session) -> Answer {
+    let rows = &state.rows;
     let (ids, digest) = agreed(args, rows)?;
     let Some(Value::Obj(observations)) = args.get("observations") else {
         return Err("Expected observations".to_string());
@@ -45,7 +46,7 @@ pub fn coordinate(args: &Value, rows: &[Value]) -> Answer {
             .find(|pair| pair.0 == handle)
             .ok_or("Missing an agreed card")?;
         let inputs = Value::Obj(vec![("inputs".to_string(), entry.1.clone())]);
-        let result = evaluate(id, &rows[id], &inputs)?;
+        let result = evaluate(state, id, &inputs)?;
         let value = parse(&result).ok_or("Bad evaluation reply")?;
         ok = ok && matches!(value.get("predicate_result"), Some(Value::Bool(true)));
         reports.push(result);
@@ -124,7 +125,7 @@ pub fn tally(args: &Value, rows: &[Value]) -> Answer {
             return Err("Missing binary choice".to_string());
         };
         if let Some(i) = names.iter().position(|name| *name == voter) {
-            if !crate::rules::check_ballot(
+            if !crate::rules::bootstrap::check_ballot(
                 if *support { 1 } else { 0 },
                 2,
                 1,
@@ -152,8 +153,8 @@ pub fn tally(args: &Value, rows: &[Value]) -> Answer {
         }
     }
     let n = members.len() as u32;
-    let quorum = crate::rules::check_quorum(n, threshold, threshold, ayes + nays);
-    let approve = crate::rules::check_vote(n, threshold, ayes, nays);
+    let quorum = crate::rules::bootstrap::check_quorum(n, threshold, threshold, ayes + nays);
+    let approve = crate::rules::bootstrap::check_vote(n, threshold, ayes, nays);
     let outcome = if !quorum {
         "NO_QUORUM"
     } else if approve {

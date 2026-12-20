@@ -7,9 +7,9 @@ All audits below are **advisory**. Heuristic audits generate false positives; us
 Source: `sema.audit.hash_validity` (ok)
 
 ```text
-Checking hash validity for 617 patterns (canonicalization v3)...
+Checking hash validity for 620 patterns (canonicalization v3)...
 
-All 617 hashes valid.
+All 620 hashes valid.
 ```
 
 ## Missing or short fields
@@ -17,7 +17,7 @@ All 617 hashes valid.
 Source: `sema.audit.missing_or_short` (ok)
 
 ```text
-Auditing 617 patterns in data/vocabulary...
+Auditing 620 patterns in data/vocabulary...
 ✅ No issues found.
 ```
 
@@ -27,7 +27,7 @@ Source: `sema.audit.graph` (ok)
 
 ```text
 Loading graph...
-Graph loaded with 2576 nodes and 5059 edges.
+Graph loaded with 2591 nodes and 5075 edges.
 Checking for orphaned patterns...
 Checking for orphaned components...
 Checking for missing metadata...
@@ -45,10 +45,10 @@ Source: `sema.audit.rigor` (ok)
 
 ```text
 {
-  "total": 617,
-  "with_invariants": 577,
+  "total": 620,
+  "with_invariants": 580,
   "with_preconditions": 182,
-  "with_postconditions": 172,
+  "with_postconditions": 175,
   "with_all_contract_fields": 169,
   "without_explicit_contracts": 38
 }
@@ -77,9 +77,9 @@ Source: `sema.audit.missing_links` (ok)
 
 ```text
 🔍 Scanning data/vocabulary for missing links...
-Loaded 617 patterns.
+Loaded 620 patterns.
 
-Found 388 potential missing links.
+Found 390 potential missing links.
 
 🔹 AbsenceEvidence
    ❓ Mentions 'Silence' but not linked.
@@ -254,6 +254,8 @@ Found 388 potential missing links.
    ❓ Mentions 'Value' but not linked.
 🔹 FrameError
    ❓ Mentions 'Solver' but not linked.
+🔹 FreshReaderTest
+   ❓ Mentions 'Compare' but not linked.
 🔹 Gate
    ❓ Mentions 'Decision' but not linked.
 🔹 Generalize
@@ -657,7 +659,7 @@ Found 388 potential missing links.
 Source: `sema.audit.unlinked_mentions` (ok)
 
 ```text
-Scanning 617 patterns for unlinked handle mentions...
+Scanning 620 patterns for unlinked handle mentions...
 
 ⚠️  Abduction:
    • Mentions 'Anomaly' (unlinked). Should it be '{{{ghost}}}'?
@@ -1194,6 +1196,8 @@ Scanning 617 patterns for unlinked handle mentions...
    • Mentions 'Risk' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Step' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  DependencyOrderedInterview:
+   • Mentions 'Option' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Deploy:
    • Mentions 'Artifact' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'System' (unlinked). Should it be '{{{ghost}}}'?
@@ -1501,6 +1505,9 @@ Scanning 617 patterns for unlinked handle mentions...
 ⚠️  FreeRiderProblem:
    • Mentions 'Solution' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Value' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  FreshReaderTest:
+   • Mentions 'Compare' (unlinked). Should it be '{{{ghost}}}'?
+   • Mentions 'Prompt' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Futureclaim:
    • Mentions 'Act' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  Futurestretch:
@@ -2450,6 +2457,8 @@ Scanning 617 patterns for unlinked handle mentions...
 ⚠️  Select:
    • Mentions 'Criteria' (unlinked). Should it be '{{{ghost}}}'?
    • Mentions 'Result' (unlinked). Should it be '{{{ghost}}}'?
+⚠️  SelectiveAidEvaluation:
+   • Mentions 'Work' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  SelfConsistency:
    • Mentions 'Mode' (unlinked). Should it be '{{{ghost}}}'?
 ⚠️  SelfReminder:
@@ -2867,7 +2876,7 @@ Scanning 617 patterns for unlinked handle mentions...
 ⚠️  Yield:
    • Mentions 'Ledger' (unlinked). Should it be '{{{ghost}}}'?
 
-Scan complete. Found unlinked handle mentions in 525 patterns.
+Scan complete. Found unlinked handle mentions in 528 patterns.
 ```
 
 ## Semantic similarity between patterns

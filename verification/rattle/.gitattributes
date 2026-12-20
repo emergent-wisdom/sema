@@ -3,3 +3,4 @@
 *.rt text eol=lf
 *.antt text eol=lf
 *.bazel text eol=lf
+*.sha256 text eol=lf

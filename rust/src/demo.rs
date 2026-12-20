@@ -1,11 +1,10 @@
 //! A local client for two independent copies of this executable's MCP server.
+use sema_native::Library;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdout, Command, Stdio};
 
-const EXAMPLES: &str = include_str!("../../verification/rattle/fixtures/predicates.jsonl");
-const COUNT: usize = 617;
 const VERSION: &str = "2025-11-25";
 
 struct Peer {
@@ -23,9 +22,13 @@ impl Drop for Peer {
 }
 
 impl Peer {
-    fn start(name: &str) -> Result<Self, String> {
+    fn start(name: &str, library: Library) -> Result<Self, String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-        let mut child = Command::new(exe)
+        let mut command = Command::new(exe);
+        if library == Library::AgentSkills {
+            command.args(["--library", library.name()]);
+        }
+        let mut child = command
             .arg("mcp")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -150,10 +153,17 @@ fn agree(a: &mut Peer, b: &mut Peer, handles: &[&str]) -> Result<Value, String> 
     Ok(proposal)
 }
 
-fn examples(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
+fn examples(a: &mut Peer, b: &mut Peer, library: Library) -> Result<(), String> {
+    let count = library.count();
+    let cases = match library {
+        Library::Bootstrap => include_str!("../../verification/rattle/fixtures/predicates.jsonl"),
+        Library::AgentSkills => {
+            include_str!("../../verification/rattle/skills/fixtures/predicates.jsonl")
+        }
+    };
     let mut positive = BTreeMap::new();
     let mut negative = BTreeMap::new();
-    for line in EXAMPLES.lines() {
+    for line in cases.lines() {
         let mut case: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
         let batch = match case["expected"].as_bool() {
             Some(true) => &mut positive,
@@ -170,25 +180,25 @@ fn examples(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
             return Err(format!("Invalid or duplicate fixture for {name}"));
         }
     }
-    if positive.len() != COUNT || !positive.keys().eq(negative.keys()) {
+    if positive.len() != count || !positive.keys().eq(negative.keys()) {
         return Err(format!(
-            "Expected one positive and one negative example for all {COUNT} cards"
+            "Expected one positive and one negative example for all {count} cards"
         ));
     }
     let names: Vec<_> = positive.keys().map(String::as_str).collect();
     let context = agree(a, b, &names)?;
-    println!("A → B   All {COUNT} cards match by full definition hash and rule hash.");
+    println!("A → B   All {count} cards match by full definition hash and rule hash.");
     for (batch, expected, verdict) in [(&positive, true, "PASS"), (&negative, false, "FAIL")] {
         let args = json!({"context":context, "observations":batch});
         for peer in [&mut *a, &mut *b] {
             let report = peer.tool("sema_coordinate", args.clone())?;
             let checks = report["checks"].as_array().ok_or("Missing check results")?;
-            if checks.len() != COUNT
+            if checks.len() != count
                 || report["result"] != verdict
                 || report["variant_hash"] != context["variant_hash"]
             {
                 return Err(format!(
-                    "Expected {COUNT} checks and batch verdict {verdict}"
+                    "Expected {count} checks and batch verdict {verdict}"
                 ));
             }
             for (i, check) in checks.iter().enumerate() {
@@ -205,38 +215,68 @@ fn examples(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
         }
     }
     println!(
-        "A + B   Both agents matched all {} examples. Each accepted {COUNT} and rejected {COUNT}.",
-        COUNT * 2
+        "A + B   Both agents matched all {} examples. Each accepted {count} and rejected {count}.",
+        count * 2
     );
+    if library == Library::AgentSkills {
+        let handle = "BehaviorTestSlices";
+        let i = names
+            .binary_search(&handle)
+            .map_err(|_| "Missing demo skill")?;
+        let failed = &negative[handle];
+        let total = failed["n_slices"]
+            .as_u64()
+            .ok_or("Missing behavior count")?;
+        let observed = failed["n_slices_with_test_failing_before_and_passing_after"]
+            .as_u64()
+            .ok_or("Missing failing-then-passing test count")?;
+        println!("A + B   {handle} rejected an example where only {observed} of {total} behaviors");
+        println!("        had a test that failed before implementation and passed afterward.");
+        let changed = mismatch(b, handle, &context["bindings"][i])?;
+        let mut altered = context;
+        altered["bindings"][i][1] = json!(changed);
+        let denied = b.tool("sema_verify_context", json!({"context":altered}))?;
+        if denied["verdict"] != "HALT" || denied["variant_checked"] != false {
+            return Err("Expected the altered context to halt coordination".into());
+        }
+        println!("B       HALT   Refused the altered context before running any checks on it.");
+    }
     Ok(())
 }
 
-fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
-    let context = agree(a, b, &["Ballot", "Quorum", "Vote"])?;
-    let quorum = &context["bindings"][1];
-    let original = digest(&quorum[1])?;
+fn mismatch(b: &mut Peer, handle: &str, binding: &Value) -> Result<String, String> {
+    let original = digest(&binding[1])?;
     let mut changed = original.to_owned();
     let digit = if changed.starts_with('0') { "1" } else { "0" };
     changed.replace_range(..1, digit);
     let reply = b.tool(
         "sema_handshake",
         json!({
-            "ref":quorum[0], "mode":"strict", "your_canonicalization":3, "your_variant":changed
+            "ref":binding[0], "mode":"strict", "your_canonicalization":3, "your_variant":changed
         }),
     )?;
     if reply["verdict"] != "CONTRACT_MISMATCH"
         || reply["variant_checked"] != false
-        || reply["full_sema_id"] != quorum[0]
-        || reply["variant_sha256"] != quorum[1]
+        || reply["full_sema_id"] != binding[0]
+        || reply["variant_sha256"] != binding[1]
     {
-        return Err("The synthetic Quorum disagreement was not detected".into());
+        return Err(format!(
+            "The synthetic {handle} disagreement was not detected"
+        ));
     }
     println!(
-        "\nA → B   Synthetic test. Keep Quorum's definition and change one digit of its rule hash."
+        "\nA → B   Synthetic test. Keep the {handle} definition and change one digit of its rule hash."
     );
     println!("        {}… → {}…", &original[..8], &changed[..8]);
     println!("B       CONTRACT_MISMATCH");
 
+    Ok(changed)
+}
+
+fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
+    let context = agree(a, b, &["Ballot", "Quorum", "Vote"])?;
+    let binding = &context["bindings"][1];
+    let changed = mismatch(b, "Quorum", binding)?;
     let mut poll = json!({
         "context":context, "members":["Ada","Ben","Cy"], "k":2, "deadline":10, "closed_at":12,
         "ballots":[
@@ -259,7 +299,7 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     }
     println!("B       Refused to tally the poll with the altered hash.");
 
-    poll["context"]["bindings"][1][1] = quorum[1].clone();
+    poll["context"]["bindings"][1][1] = binding[1].clone();
     let tally = a.tool("sema_tally", poll.clone())?;
     let replay = b.tool("sema_tally", poll)?;
     if tally != replay
@@ -279,12 +319,17 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     Ok(())
 }
 
-pub fn run() -> Result<(), String> {
-    let mut a = Peer::start("Agent A")?;
-    let mut b = Peer::start("Agent B")?;
-    println!("Sema Bootstrap   ·   Two local agents connected over MCP\n");
-    examples(&mut a, &mut b)?;
-    poll(&mut a, &mut b)?;
+pub fn run(library: Library) -> Result<(), String> {
+    let mut a = Peer::start("Agent A", library)?;
+    let mut b = Peer::start("Agent B", library)?;
+    println!(
+        "Sema {}   ·   Two local agents connected over MCP\n",
+        library.name()
+    );
+    examples(&mut a, &mut b, library)?;
+    if library == Library::Bootstrap {
+        poll(&mut a, &mut b)?;
+    }
     a.finish()?;
     b.finish()
 }

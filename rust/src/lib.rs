@@ -4,6 +4,7 @@
 
 mod author;
 mod browse;
+mod catalog;
 mod context;
 mod coordination;
 mod identity;
@@ -12,16 +13,22 @@ mod mcp;
 mod protocol;
 mod schema;
 mod session;
-mod skills;
 
 // These functions use the exact parenthesized expressions and typed signatures
 // in the Rattle rule set. Keep lints for generated code scoped to this module.
 #[allow(unused_parens, clippy::all)]
 mod rules {
-    include!(concat!(env!("OUT_DIR"), "/predicates.rs"));
+    pub mod bootstrap {
+        include!(concat!(env!("OUT_DIR"), "/bootstrap.rs"));
+    }
+    pub mod agent_skills {
+        include!(concat!(env!("OUT_DIR"), "/agent_skills.rs"));
+    }
 }
 
-pub const BOOTSTRAP_COUNT: usize = rules::COUNT;
+pub use catalog::Library;
+pub const BOOTSTRAP_COUNT: usize = Library::Bootstrap.count();
+pub const AGENT_SKILLS_COUNT: usize = Library::AgentSkills.count();
 
 use json::{parse, quote, Value};
 use std::path::Path;
@@ -39,7 +46,8 @@ fn boot(item: &Value) -> &Value {
 
 fn find(name: &str, records: &[Value]) -> Option<usize> {
     // Either embedded library is sorted. Only Bootstrap can append workspace rows.
-    let (builtins, local) = records.split_at(records.len().min(rules::COUNT));
+    let (builtins, local) =
+        records.split_at(records.partition_point(|r| r.get("variant").is_some()));
     builtins
         .binary_search_by(|row| field(row, "handle").cmp(name))
         .ok()
@@ -56,42 +64,16 @@ fn canonical(handle: &str, records: &[Value]) -> Option<String> {
     Some(field(boot(&records[i]), "sema_id").to_string())
 }
 
-fn load() -> Option<Vec<Value>> {
-    let data = include_str!(concat!(env!("OUT_DIR"), "/catalog.jsonl"));
-    let mut records = Vec::new();
-    for line in data.lines() {
-        let row = parse(line)?;
-        let card = row.get("bootstrap")?;
-        let variant = row.get("variant")?;
-        let handle = field(&row, "handle");
-        let id = format!("sema:{}#mh:SHA-256:{}", handle, identity::card_hash(card)?);
-        if handle != field(card, "handle")
-            || id != field(card, "sema_id")
-            || id != field(variant, "ref")
-            || variant.get("inputs").is_none()
-            || identity::sha256(variant.encode().as_bytes()) != field(&row, "variant_sha256")
-        {
-            return None;
-        }
-        records.push(row);
-    }
-    if records.len() != rules::COUNT
-        || records
-            .windows(2)
-            .any(|p| field(&p[0], "handle") >= field(&p[1], "handle"))
-    {
-        return None;
-    }
-    Some(records)
-}
-
-fn evaluate(id: usize, rec: &Value, args: &Value) -> Answer {
+fn evaluate(state: &session::Session, id: usize, args: &Value) -> Answer {
+    let rec = &state.rows[id];
+    let variant = rec
+        .get("variant")
+        .ok_or("No compiled variant for this card")?;
     if let Some(v) = args.get("your_variant") {
         if v.text() != Some(field(rec, "variant_sha256")) {
             return Err("Contract mismatch".to_string());
         }
     }
-    let variant = rec.get("variant").unwrap();
     let Some(Value::Obj(schema)) = variant.get("inputs") else {
         return Err("Missing input schema".to_string());
     };
@@ -114,7 +96,7 @@ fn evaluate(id: usize, rec: &Value, args: &Value) -> Answer {
         };
         a.push(n);
     }
-    let outcome = rules::run(id, &a);
+    let outcome = state.library.run(id, &a);
     Ok(serde_json::json!({
         "handle":field(rec,"handle"),
         "predicate_result":outcome,
@@ -199,7 +181,10 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
     }
     let rows = &state.rows;
     match tool {
-        "sema_coordinate" => return coordination::coordinate(args, rows),
+        "sema_coordinate" => return coordination::coordinate(args, state),
+        "sema_tally" if state.library != Library::Bootstrap => {
+            return Err("Polls require the Bootstrap library".into())
+        }
         "sema_tally" => return coordination::tally(args, rows),
         "sema_graph_skeleton" => return browse::graph_skeleton(args, rows),
         "sema_tree" if args.get("ref").is_none() => return browse::tree(args, rows),
@@ -220,16 +205,13 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
             }
             return context::verify_legacy(args, rows);
         }
-        "sema_root" => return protocol::root(rows, rules::DIGEST),
+        "sema_root" => return protocol::root(rows, state.variant_digest()),
         "sema_stats" => return protocol::stats(rows),
-        "sema_handshake" => return protocol::handshake(args, rows, rules::DIGEST),
+        "sema_handshake" => return protocol::handshake(args, rows, state.variant_digest()),
         _ => {}
     }
     let id = protocol::resolve(field(args, "ref"), rows)?;
     let rec = &rows[id];
-    if (tool == "sema_check" || tool == "sema_variant") && rec.get("variant").is_none() {
-        return Err("No compiled variant for this card".to_string());
-    }
     match tool {
         "sema_payload" => {
             schema::payload(boot(rec), args.get("value").ok_or("Expected a JSON value")?)
@@ -238,11 +220,13 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
         "sema_resolve" => Ok(rec.encode()),
         "sema_variant" => Ok(format!(
             "{{\"variant\":{},\"variant_sha256\":{}}}",
-            rec.get("variant").unwrap().encode(),
+            rec.get("variant")
+                .ok_or("No compiled variant for this card")?
+                .encode(),
             quote(field(rec, "variant_sha256"))
         )),
         "sema_tree" => tree(id, rows),
-        "sema_check" => evaluate(id, rec, args),
+        "sema_check" => evaluate(state, id, args),
         _ => Err("Unknown Sema tool".to_string()),
     }
 }
@@ -253,15 +237,12 @@ pub struct Sema(session::Session);
 impl Sema {
     /// Load the embedded Bootstrap vocabulary. New cards are ephemeral by default.
     pub fn open(workspace: Option<&Path>) -> Result<Self, String> {
-        let rows = load().ok_or("Embedded catalog failed Sema identity checks")?;
-        session::Session::open(rows, workspace.map(Path::to_owned))
-            .map(Self)
-            .ok_or_else(|| "Invalid workspace directory, catalog version or stored card".into())
+        session::Session::open(Library::Bootstrap, workspace.map(Path::to_owned)).map(Self)
     }
 
     /// Open the read-only Agent Skills edition with its own vocabulary roots.
     pub fn agent_skills() -> Result<Self, String> {
-        Ok(Self(session::Session::agent_skills(skills::load()?)))
+        session::Session::open(Library::AgentSkills, None).map(Self)
     }
 
     /// Run one agent tool with JSON arguments and return its JSON result.

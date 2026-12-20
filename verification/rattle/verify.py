@@ -31,9 +31,17 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def digest(files):
+def manifest(files):
     lines = "".join(f"{sha(data)}  {path}\n" for path, data in sorted(files.items()))
-    return sha(lines.encode("ascii"))
+    return lines.encode("ascii")
+
+
+def digest(files):
+    return sha(manifest(files))
+
+
+def rejection_digest(names):
+    return sha("".join(f"{name}\n" for name in sorted(names)).encode("ascii"))
 
 
 def require(ok, message):
@@ -41,13 +49,77 @@ def require(ok, message):
         raise SystemExit(message)
 
 
-def reconstruct():
-    variants = (ROOT / "variants.jsonl").read_bytes()
-    fixtures = (ROOT / "fixtures/predicates.jsonl").read_bytes()
-    require(sha(variants) == RECORD["variants_sha256"], "Changed variants.jsonl")
-    require(sha(fixtures) == RECORD["fixtures_sha256"], "Changed fixtures/predicates.jsonl")
-    rows = [json.loads(line) for line in variants.splitlines()]
-    require(len(rows) == 617, "Expected 617 variants")
+def example_program(crate, rows, cases):
+    """Prove and execute a positive and negative concrete call per rule."""
+    lines = [
+        '#![targets("x86_64-linux")]',
+        "",
+        "#[total]",
+        "fn main() -> u8",
+        "    ensures { result ≡ 0 }",
+        "{",
+    ]
+    index = 0
+    for row in rows:
+        v = row["variant"]
+        for accepted in (True, False):
+            values = cases[row["handle"], accepted]
+            args = ", ".join(str(values[k]).lower() for k in v["inputs"])
+            call = f"{crate}::{v['function']}({args})"
+            index += 1
+            lines.append(f"    if {'!' if accepted else ''}{call} {{ return {index}; }}")
+    lines.extend(["    0", "}", ""])
+    folder = f"examples/{crate}"
+    build = 'load("@rattle//bazel:rules.bzl", "rattle_binary")\n\n'
+    build += f'rattle_binary(name = "examples_{crate}", deps = ["//rules/{crate}:{crate}"])\n'
+    return folder, {
+        f"{folder}/src/main.rt": "\n".join(lines).encode(),
+        f"{folder}/BUILD.bazel": build.encode(),
+        f"{folder}/proofs/Lib.antt": (ROOT / "pilot/smoke/proofs/Lib.antt").read_bytes(),
+    }
+
+
+def catalog(directory, size, ids):
+    source = (directory / "variants.jsonl").read_bytes()
+    fixtures = (directory / "fixtures/predicates.jsonl").read_bytes()
+    rows = [json.loads(line) for line in source.splitlines()]
+    require(len(rows) == size == len(ids), f"Unexpected count in {directory}")
+    require({r["handle"] for r in rows} == ids.keys(), "Card and variant handles differ")
+    cases = {}
+    for line in fixtures.splitlines():
+        case = json.loads(line)
+        key = case["ref"], case["expected"]
+        require(type(key[1]) is bool and key not in cases, f"Bad fixture {key}")
+        cases[key] = case["inputs"]
+    require(len(cases) == size * 2, "Expected two fixtures per rule")
+    for row in rows:
+        name, variant = row["handle"], row["variant"]
+        require(variant["ref"] == ids[name], f"Stale card ID for {name}")
+        require(variant["kind"] in {"mechanical", "assisted", "judgment"}, name)
+        require(variant["scope"].strip(), f"Missing scope for {name}")
+        for expected in (True, False):
+            inputs = cases.get((name, expected), {})
+            require(inputs.keys() == variant["inputs"].keys() and inputs, f"Bad inputs for {name}")
+            for key, ty in variant["inputs"].items():
+                x = inputs[key]
+                valid = (ty == "bool" and type(x) is bool) or (
+                    ty == "u32" and type(x) is int and 0 <= x < 2**32
+                )
+                require(valid, f"Invalid {ty} value for {name}.{key}")
+    pins = {"count": size, "variants_sha256": sha(source), "fixtures_sha256": sha(fixtures)}
+    return rows, cases, pins
+
+
+def assemble():
+    repo = ROOT.parents[1]
+    exports = (repo / "data/vocabulary").glob("*.json")
+    ids = {p.stem: json.loads(p.read_bytes())["sema_id"] for p in exports}
+    bootstrap, cases, bootstrap_pins = catalog(ROOT, 620, ids)
+    skill_data = (repo / "libraries/agent-skills/cards.jsonl").read_bytes()
+    ids = {c["handle"]: c["sema_id"] for c in map(json.loads, skill_data.splitlines())}
+    skills, skill_cases, skill_pins = catalog(ROOT / "skills", 184, ids)
+    require(cases.keys().isdisjoint(skill_cases), "Overlapping rule handles")
+    cases.update(skill_cases)
     packages = {"workspace": WORKSPACE, "pilot": {}, "pilot/smoke": {}}
     for path in (ROOT / "pilot").rglob("*"):
         if path.suffix in {".bazel", ".rt", ".antt"}:
@@ -57,12 +129,15 @@ def reconstruct():
 
     names = set()
     mutants = {}
-    for i in range(0, len(rows), 24):
-        crate = f"g{i // 24:02d}"
+    groups = [
+        (f"{prefix}{i // 24:02d}", rows[i : i + 24])
+        for prefix, rows in [("g", bootstrap), ("s", skills)]
+        for i in range(0, len(rows), 24)
+    ]
+    for crate, group in groups:
         folder = f"rules/{crate}"
         code = '#![targets("x86_64-linux")]\n\n'
         specs = PRELUDE
-        group = rows[i : i + 24]
         for row in group:
             v = row["variant"]
             data = json.dumps(v, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
@@ -86,12 +161,36 @@ def reconstruct():
         require(count == len(group), f"Unexpected function shape in {src}")
         mutants[src] = negated.encode()
 
-    require(len(names) == 617, "Duplicate function")
-    require(packages.keys() == RECORD["inputs_sha256"].keys(), "Changed package list")
-    for package, files in packages.items():
-        require(digest(files) == RECORD["inputs_sha256"][package], f"Changed inputs for {package}")
-    require(digest(mutants) == RECORD["mutants_sha256"], "Changed mutation inputs")
-    print("Offline match for 617 variants, 26 rule crates, pilot, smoke, fixtures and mutations.")
+        example, files = example_program(crate, group, cases)
+        packages[example] = files
+    require(len(names) == len(bootstrap) + len(skills), "Duplicate function")
+    pins = {
+        "bootstrap": bootstrap_pins,
+        "skills": skill_pins,
+        "inputs_sha256": {name: digest(files) for name, files in sorted(packages.items())},
+        "mutants_sha256": digest(mutants),
+    }
+    return packages, mutants, names, pins
+
+
+def reconstruct():
+    packages, mutants, names, pins = assemble()
+    for key, value in pins.items():
+        require(value == RECORD[key], f"Changed verification inputs for {key}")
+    paths, _ = output_paths(packages)
+    evidence = (ROOT / "outputs.sha256").read_bytes()
+    require(sha(evidence) == RECORD["outputs_sha256"], "Changed output manifest")
+    outputs = re.findall(rb"^[0-9a-f]{64}  (.+)$", evidence, re.M)
+    require(
+        len(paths) == RECORD["output_count"] and outputs == sorted(p.encode() for p in paths),
+        "Unexpected output paths",
+    )
+    require(
+        len(names) == RECORD["rejected_count"]
+        and rejection_digest(names) == RECORD["rejected_sha256"],
+        "Changed set of rejected functions",
+    )
+    print(f"Offline match for {len(names)} rules, both catalogs, examples, pilot and mutations.")
     return packages, mutants, names
 
 
@@ -113,20 +212,36 @@ def stage_toolchain(work, rattle, compiler):
     target.chmod(0o755)
 
 
-def check_outputs(work, packages):
-    smoke = "bazel-bin/pilot/smoke/smoke"
-    paths = [smoke, smoke + ".verdict", smoke + ".theorem"]
-    for package in packages:
+def output_paths(packages):
+    binaries = ["bazel-bin/pilot/smoke/smoke"]
+    paths = []
+    for package in sorted(packages):
+        name = package.split("/")[-1]
         if package == "pilot" or package.startswith("rules/"):
-            target = "sema_pilot" if package == "pilot" else package.split("/")[1]
+            target = "sema_pilot" if package == "pilot" else name
             for suffix in ("theorem", "typing", "contracts"):
                 paths.append(f"bazel-bin/{package}/{target}.{suffix}")
+        elif package.startswith("examples/"):
+            binaries.append(f"bazel-bin/{package}/examples_{name}")
+    for exe in binaries:
+        paths.extend([exe, exe + ".verdict", exe + ".theorem"])
+    return paths, binaries
+
+
+def check_outputs(work, packages):
+    paths, binaries = output_paths(packages)
     outputs = {path: (work / path).read_bytes() for path in paths}
-    require(len(outputs) == 84 and all(outputs.values()), "Missing proof output")
-    require(outputs[smoke] == outputs[smoke + ".verdict"], "Executable differs from verdict")
-    require(digest(outputs) == RECORD["outputs_sha256"], "Proof outputs differ from recorded run")
-    subprocess.run([work / smoke], check=True, timeout=30)
-    print("All 84 outputs match the recorded run and the smoke executable passed.")
+    require(
+        len(outputs) == RECORD["output_count"] and all(outputs.values()), "Missing proof output"
+    )
+    require(
+        manifest(outputs) == (ROOT / "outputs.sha256").read_bytes(),
+        "Proof outputs differ from recorded run",
+    )
+    for exe in binaries:
+        require(outputs[exe] == outputs[exe + ".verdict"], f"Verdict mismatch for {exe}")
+        subprocess.run([work / exe], check=True, timeout=30)
+    print(f"All {len(paths)} outputs matched and {len(binaries)} executables passed.")
 
 
 def replay(args, work, packages, mutants, names):
@@ -150,7 +265,7 @@ def replay(args, work, packages, mutants, names):
         "--sandbox_default_allow_network=false",
         "--color=no",
     ]
-    targets = ["//pilot:sema_pilot", "//pilot/smoke:smoke", "//rules/..."]
+    targets = ["//pilot:sema_pilot", "//pilot/smoke:smoke", "//rules/...", "//examples/..."]
     subprocess.run([*build, *targets], cwd=work, check=True)
     check_outputs(work, packages)
     if args.negative:
@@ -168,7 +283,9 @@ def replay(args, work, packages, mutants, names):
         if run.returncode == 0 or rejected != names:
             print(run.stdout[-3000:])
             raise SystemExit(f"Unexpected mutation diagnostics for {sorted(names ^ rejected)[:10]}")
-        print("The compiler rejected all 617 negated bodies on their own proof obligations.")
+        print(
+            f"The compiler rejected all {len(names)} negated bodies on their own proof obligations."
+        )
 
 
 def main():

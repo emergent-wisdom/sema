@@ -32,6 +32,7 @@ jobs:
       - name: Run the two-agent demo and tests
         run: |
           ./sema demo
+          ./sema --library agent-skills demo
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema
 

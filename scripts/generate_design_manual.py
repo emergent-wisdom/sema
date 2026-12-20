@@ -11,7 +11,8 @@ The Bootstrap manual uses two editable sources:
     and `family_discussion`).
 
 The companion uses the card exports, introduction and design notes in
-libraries/agent-skills/. Every run rewrites both volumes from scratch. Do not hand-edit
+libraries/agent-skills/ and the reviewed rules in verification/rattle/skills/.
+Every run rewrites both volumes from scratch. Do not hand-edit
 the output file or canonical exports — edit the sidecar or staged cards instead.
 
 Usage:
@@ -32,6 +33,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VOCAB_DIR = REPO_ROOT / "data" / "vocabulary"
 STAGING_DIR = REPO_ROOT / "data" / "staging"
+SKILL_RULES = REPO_ROOT / "verification" / "rattle" / "skills" / "variants.jsonl"
 SIDECAR = REPO_ROOT / "data" / "design_critique.json"
 OUTPUT = REPO_ROOT / "docs" / "manuals" / "vocabulary-design.md"
 
@@ -614,7 +616,9 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "including its staging copy when present.",
         "",
         "The [Agent Skills companion](agent-skills.md) covers 184 additional workflows "
-        "in a separate library, with examples and decisions for reviewers.",
+        "in a separate library. See [the three generalizations](agent-skills.md#what-entered-bootstrap) "
+        "for their review criteria and [Rattle](../../verification/rattle/README.md) "
+        "for the limits of the executable checks.",
         "",
         "See also: `docs/core/philosophy.md` for the protocol-level principles, "
         "`docs/guides/lifecycle.md` for pull / refinement / distribution workflows.",
@@ -679,19 +683,56 @@ def render_skill_manual(directory: Path) -> str:
         raise ValueError("Skill definitions and design notes must correspond one to one")
     topics: dict[str, list[dict]] = {}
     for card in cards:
+        name = card["handle"]
+        note = notes[name]
+        if note["sema_id"] != card["sema_id"] or not all(
+            note[key].strip() for key in ("probe", "judgment")
+        ):
+            raise ValueError(f"Missing or outdated skill commentary for {name}")
         topics.setdefault(card["_meta"]["skill_category"], []).append(card)
+
+    groups: dict[str, list[str]] = {"mechanical": [], "assisted": [], "judgment": []}
+    rules = {}
+    for i, row in enumerate(SKILL_RULES.read_text(encoding="utf-8").splitlines(), 1):
+        record = json.loads(row)
+        name, rule = record["handle"], record["variant"]
+        if (
+            name in rules
+            or by_id.get(rule["ref"]) != name
+            or rule["kind"] not in groups
+            or not rule["scope"].strip()
+        ):
+            raise ValueError(f"Invalid or stale skill rule for {name}")
+        rules[name] = (i, rule)
+        groups[rule["kind"]].append(name)
+    if rules.keys() != rows_by_name.keys():
+        raise ValueError("Skill definitions and rules must correspond one to one")
 
     def link(handle: str) -> str:
         return f"[{handle}](#{handle.lower()})"
 
     lines = [
-        "<!-- Generated with scripts/generate_design_manual.py from libraries/agent-skills/ -->",
+        "<!-- Generated with scripts/generate_design_manual.py from the skills library and Rattle rules. -->",
         "",
         (directory / "introduction.md").read_text(encoding="utf-8").strip(),
         "",
-        "## Browse by domain",
+        "| Check type | Skills | What a passing result establishes |",
+        "| --- | ---: | --- |",
+        f"| Mechanical | {len(groups['mechanical'])} | The supplied measurements meet the stated test. |",
+        f"| Assisted | {len(groups['assisted'])} | The measurable conditions hold, subject to review. |",
+        f"| Judgment | {len(groups['judgment'])} | There is a record of the process or evidence. |",
+        "",
+        "## Where judgment is essential",
+        "",
+        "A passing check for any of the following skills only establishes that the listed "
+        "process or evidence conditions hold. A person still has to assess the outcome.",
         "",
     ]
+    for topic, group in sorted(topics.items()):
+        names = [c["handle"] for c in group if c["handle"] in groups["judgment"]]
+        if names:
+            lines.append(f"- **{topic}** · " + " · ".join(map(link, sorted(names))))
+    lines.extend(["", "## Browse by domain", ""])
     for topic, group in sorted(topics.items()):
         anchor = topic.lower().replace(" ", "-")
         lines.append(f"- [{topic}](#{anchor}) ({len(group)})")
@@ -700,10 +741,7 @@ def render_skill_manual(directory: Path) -> str:
         for card in sorted(group, key=lambda row: row["handle"]):
             name = card["handle"]
             note = notes[name]
-            if note["sema_id"] != card["sema_id"] or not all(
-                note[key].strip() for key in ("probe", "judgment")
-            ):
-                raise ValueError(f"Missing or outdated skill commentary for {name}")
+            line, rule = rules[name]
             meta = card["_meta"]
             source = meta["source"]
             mechanism = card["mechanism"]
@@ -727,6 +765,11 @@ def render_skill_manual(directory: Path) -> str:
                     "**Try this**  " + note["probe"],
                     "",
                     "**Caller judgment**  " + note["judgment"],
+                    "",
+                    f"**Rattle check · {rule['kind']}**  {rule['scope']}",
+                    "",
+                    f"[Rule and specification](../../verification/rattle/skills/variants.jsonl#L{line}) · "
+                    f"`./sema --library agent-skills variant {name}`",
                     "",
                 ]
             )

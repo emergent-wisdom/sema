@@ -2,28 +2,29 @@
 
 ## System Status
 
-- **Semantic-set Root**: `a6a3d1ff0f982ee30430c5b42f3784c8ec901fd68482cfc1bc30899c1e5e48c5`
+- **Semantic-set Root**: `964fdc1a79e0631a85e03b4caa9cc62eb3bf65266c9cc468393aab4925f5751a`
 - **Semantic-set Scheme**: `sema-semantic-set-v1`
-- **Catalog Root**: `bd1e476a176f94e0b6c2fad2eb058782e3f0798ba1aedec8822383b187bbd99b`
+- **Catalog Root**: `7d10c9f18cab1b2f9eec9cf1132683ab1e0790567e035eece773f22dce8821d1`
 - **Catalog Scheme**: `sema-catalog-v1`
-- **Pattern Count**: 617
-- **Unique Definition Count**: 617
-- **Verified Against Semantic Root**: `a6a3d1ff0f982ee3…`
+- **Pattern Count**: 620
+- **Unique Definition Count**: 620
+- **Verified Against Semantic Root**: `964fdc1a79e0631a…`
 
 ## Usage
 
 ### Handshake Protocol
 
-Agents use the semantic-set root to compare canonical-v2 definition sets and
+Agents use the semantic-set root to compare sets of definition digests and
 the catalog root when exact handle-to-definition bindings must also agree.
-Because canonicalization v2 hashes target handles in structured references,
-a target rename can also change dependent definition digests:
+Both v2 and v3 include target handles in structured references, so renaming
+a target can change dependent definitions. See the [canonicalization
+rules](../specification/schema.md) for how v3 also preserves placeholder bindings.
 
 ```python
 import json
 
 # Agent A shares semantic-set root + scheme
-semantic_root_A = "a6a3d1ff0f982ee30430c5b42f3784c8ec901fd68482cfc1bc30899c1e5e48c5"
+semantic_root_A = "964fdc1a79e0631a85e03b4caa9cc62eb3bf65266c9cc468393aab4925f5751a"
 scheme_A = "sema-semantic-set-v1"
 
 # Agent B independently reads its local versioned roots
@@ -49,21 +50,21 @@ Breakdown of patterns by Civilization Layer and Functional Category.
 | Dynamics | 6 |
 | Time | 1 |
 
-### Mind (266)
+### Mind (267)
 
 | Category | Count |
 | :--- | :---: |
-| Strategy | 105 |
+| Strategy | 106 |
 | Reasoning | 102 |
 | Inference | 27 |
 | Memory | 18 |
 | Dynamics | 14 |
 
-### Society (156)
+### Society (158)
 
 | Category | Count |
 | :--- | :---: |
-| Protocols | 91 |
+| Protocols | 93 |
 | Governance | 24 |
 | Dynamics | 20 |
 | Coordination | 12 |

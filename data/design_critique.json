@@ -20356,5 +20356,113 @@
       ]
     },
     "family_discussion": "SpecBinding binds code to a pinned specification, Verification checks conformance, SpecIntentCheck checks the specification against intent, and BoundaryReview tests stated limits against practice."
+  },
+  "DependencyOrderedInterview": {
+    "motivation": {
+      "why_this_layer": "The respondent supplies answers the interviewer cannot settle alone. A list of questions prepared in advance is only a plan for the exchange.",
+      "why_it_exists": "Asking which data to retain alongside whether to retain anything can turn a hypothetical choice into an apparent instruction. The interviewer needs a way to decide what is ready to ask and what an answer has just made obsolete.",
+      "removability": "SocraticLoop allows a choice of questions but would also accept the two together. A static ordering works while the premises stay fixed. This protocol earns its place when a reply changes which questions remain meaningful."
+    },
+    "usage": {
+      "intended": "eliciting decisions when one answer can remove a whole branch of a design.",
+      "future": "service intake, research planning and interviews to settle the scope of delegated work.",
+      "broad_contexts": "An architect clarifies storage requirements, a coordinator arranges a visit, and a support agent works out which remedy a customer wants.",
+      "every_context_needs": "a respondent, recorded prerequisites, rounds of questions with settled premises, and a record that distinguishes current answers from open and retired questions.",
+      "varies": "how the interviewer discovers dependencies, the number of independent questions asked together, how long to wait and who can resolve a deadlock.",
+      "extensions": "An intake variant could give the respondent a summary to confirm. A planning variant could link open questions to the work each blocks.",
+      "notes": [
+        "If a visit is in person, ask for a location. A switch to a remote visit retires that question. A date can stand if the change of format leaves it available.",
+        "The Agent Skills entry DesignDecisionInterview applies this method to design choices. Looking up project facts and proposing a recommendation for each choice belong to that workflow."
+      ]
+    },
+    "design": {
+      "tensions": [
+        "A missing dependency puts a question too early. A spurious dependency delays an answer that could have made the next round shorter.",
+        "A respondent can answer several questions in one message and reveal a dependency the interviewer missed when grouping them."
+      ],
+      "tradeoffs": [
+        "The map shows why a question was deferred and why an earlier answer lost force.",
+        "Maintaining that record costs more than a fixed questionnaire when the branches rarely change."
+      ],
+      "critique": [
+        "The rule for starting a round prevents premature follow-ups on recorded dependencies. An unrecognised dependency remains a risk for the interviewer to check against the respondent's replies.",
+        "Setting affected answers aside prevents silent reuse after a changed premise. Reconfirming an answer can be enough when the same option still exists.",
+        "A cycle is detected as a blocker when no question is ready. The interviewer can reframe it as a joint choice or return the questions as open. The protocol accepts an unresolved outcome.",
+        "A SocraticLoop descendant would need to honour its confidence threshold and question bound. This interview can elicit new choices even when the request is clear. Sema’s DAG requires a single root and cannot represent a cycle of blocked questions."
+      ]
+    },
+    "family_discussion": "RequestFraming establishes the task, SocraticLoop asks for clarification and Hearshift records what consultation changed. DependencyOrderedInterview governs which questions can share a round and which earlier answers still apply."
+  },
+  "FreshReaderTest": {
+    "motivation": {
+      "why_this_layer": "The author or tester needs another reader with separate knowledge. Imagining what that reader might do cannot supply the observation.",
+      "why_it_exists": "Authors can supply a missing step from memory while reading their own instructions. Asking a new reader to recover the step exposes how much work the drafting conversation was doing.",
+      "removability": "Lucence checks a rewrite against the distinctions it must keep. A text can keep every distinction and still leave a reader unable to act. The test also works on an original text with no earlier version to compare."
+    },
+    "usage": {
+      "intended": "finding where a proposal depends on context its recipient will never see.",
+      "future": "testing instructions for an incoming agent or checking a public explanation before publication.",
+      "broad_contexts": "design proposals, shift handovers, policy explanations, teaching material and questionnaires sent outside the drafting team.",
+      "every_context_needs": "an identified version and audience, a fresh reader, at least one question with a standard fixed beforehand, and an account of what the reader recovered unaided.",
+      "varies": "the audience's expected knowledge, acceptable paraphrases, how the reader shows support in the text, how many readers take part and what the author changes afterward.",
+      "extensions": "A handover variant could ask the reader to locate the first supporting record. A teaching variant could ask them to apply a distinction to a new case.",
+      "notes": [
+        "Ask what happens after a return is approved. Asking which team issues the refund already tells the reader to expect a refund.",
+        "The Agent Skills entry ReaderTestedDraft combines the test with drafting and revision. A failed reading can be a useful result even if the tester cannot edit the text."
+      ]
+    },
+    "design": {
+      "tensions": [
+        "A question can help the reader find the right passage while also giving away the answer.",
+        "Assuming too much background hides omissions. Assuming too little can make clear specialist instructions look incomplete."
+      ],
+      "tradeoffs": [
+        "The recorded answer shows where an individual reader lost the thread.",
+        "The result is limited to this version, these questions and this reading. Generalising to an audience takes further evidence."
+      ],
+      "critique": [
+        "Open questions and the requirement to ground each credited answer in the text guard against prompting. The tester still has to inspect the wording for clues.",
+        "Excluding drafters and past answers limits recall from prior briefings. The caller must recruit a reader with the stated background and check for other exposure.",
+        "A wrong answer, a skipped question and an answer supplied after coaching all fail to earn credit. A reader who saw the answer key was ineligible in the first place. A fresh trial is needed.",
+        "The extension note for Lucence explicitly anticipates testing comprehension. A Lucence descendant would also require rewriting and accounting for omissions. Keeping the test separate lets it follow a rewrite or assess a first draft."
+      ]
+    },
+    "family_discussion": "Farsimple builds an explanation in two phases. CollaborativeWritingProtocol observes the work as it is produced. SpecIntentCheck asks the holder of the intent to judge consequences. FreshReaderTest asks someone outside the drafting process what the words convey."
+  },
+  "SelectiveAidEvaluation": {
+    "motivation": {
+      "why_this_layer": "One evaluator can choose comparable tasks, decide where the aid belongs and interpret the evidence. Counting activations alone would be a mechanical operation.",
+      "why_it_exists": "An aid can do excellent work whenever it is used and still miss most occasions that call for it. A change that makes it appear more often can also interrupt work it cannot help. Which part needs repair depends on separating these observations.",
+      "removability": "An Experiment can estimate the difference made by using the aid while bypassing the selector entirely. Testing selection alone can reward a rule that invokes a useless aid at exactly the intended times. The joint report matters whenever either part can change independently."
+    },
+    "usage": {
+      "intended": "evaluating an optional agent skill whose description controls when it is offered.",
+      "future": "comparing a revised aid with a revised selection rule before deciding which to deploy.",
+      "broad_contexts": "agent tools, conditional document checks, support suggestions and diagnostic prompts offered during an investigation.",
+      "every_context_needs": "a fixed aid and selector, paired outcomes on tasks chosen independently of selection, and a separate test of both required and excluded activations on cases withheld from tuning.",
+      "varies": "the outcome measure, the source of the case labels, sample sizes, repeated trials, the cost of each error and the threshold for adoption.",
+      "extensions": "A document review variant could compare omissions found per draft. A routing variant could report missed and unwanted activations by task family.",
+      "notes": [
+        "Suppose a checklist helps readers catch a missing deadline on three paired drafts. The selector may still miss two deadline cases and interrupt four unrelated drafts. The group sizes are needed to interpret those counts.",
+        "The Agent Skills entry SkillEvaluationLoop adds revision and reviewer feedback. This evaluation can also be used once to decide which part warrants revision."
+      ]
+    },
+    "design": {
+      "tensions": [
+        "Forcing the aid on and off isolates its contribution but bypasses the very rule that will govern everyday use.",
+        "A selection rule can disagree with the case labels because the labels themselves encode a disputed policy."
+      ],
+      "tradeoffs": [
+        "Keeping the two results separate lets an evaluator distinguish weak assistance from poor timing.",
+        "Matched runs and reserved cases cost more than counting uses. A deployment decision still needs the frequency and consequences of each kind of error."
+      ],
+      "critique": [
+        "Choosing comparison tasks independently of activation prevents the selector from silently defining the sample. The caller still owns how well that sample represents real work.",
+        "Reporting paired outcomes separately from each activation error exposes claims based on frequency alone. A negative or inconclusive result is admissible. Missing observations cannot count as successes.",
+        "The held-out cases test the rule as deployed. The evaluator must reserve fresh cases after using earlier results to tune it. A missing required or excluded group leaves one error type untested.",
+        "Experiment supplies the comparison and its discipline of recording other differences. The selection test observes a rule in operation and does not require a second causal claim."
+      ]
+    },
+    "family_discussion": "RoutingSanityCheck tests whether sample work fits a proposed decomposition. EvaluatorOptimizer uses feedback to improve an output. SelectiveAidEvaluation measures the aid's contribution and the selector's errors before choosing what to improve."
   }
 }

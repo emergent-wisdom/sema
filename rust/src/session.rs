@@ -1,8 +1,7 @@
 // Per-process workspace. Only the operator can select an optional storage directory.
 // Slot creation is exclusive. A competing writer must reload instead of overwriting.
 use crate::json::{parse, quote, Value};
-use crate::rules::{COUNT, DIGEST};
-use crate::{author, boot, browse, field, find, Answer};
+use crate::{author, boot, browse, field, find, Answer, Library};
 use std::io::Write;
 use std::path::PathBuf;
 
@@ -10,17 +9,24 @@ pub struct Session {
     pub rows: Vec<Value>,
     seen: Vec<String>,
     directory: Option<PathBuf>,
-    skills: bool,
-}
-
-pub fn mint_allowed() -> bool {
-    match std::env::var("SEMA_DISABLE_MINT") {
-        Ok(v) => !matches!(v.to_ascii_lowercase().as_str(), "true" | "1" | "yes"),
-        Err(_) => true,
-    }
+    pub library: Library,
 }
 
 impl Session {
+    pub fn mint_allowed(&self) -> bool {
+        self.library == Library::Bootstrap
+            && match std::env::var("SEMA_DISABLE_MINT") {
+                Ok(v) => !matches!(v.to_ascii_lowercase().as_str(), "true" | "1" | "yes"),
+                Err(_) => true,
+            }
+    }
+
+    // All uncompiled workspace cards are appended after the embedded catalog.
+    pub fn variant_digest(&self) -> Option<&'static str> {
+        self.rows.last()?.get("variant")?;
+        Some(self.library.digest())
+    }
+
     pub fn status(&self, args: &Value) -> Answer {
         if args.get("db_path").is_some() && args.get("db_path").and_then(|v| v.text()) != Some("") {
             return Err(
@@ -31,7 +37,8 @@ impl Session {
         if let Some(value) = args.get("default") {
             if !matches!(value, Value::Bool(false))
                 && (!matches!(value, Value::Bool(true))
-                    || self.rows.len() != COUNT
+                    || self.library != Library::Bootstrap
+                    || self.variant_digest().is_none()
                     || self.directory.is_some())
             {
                 return Err(
@@ -39,31 +46,47 @@ impl Session {
                 );
             }
         }
-        let compiled = if self.skills { 0 } else { COUNT };
+        let compiled = self.library.count();
         Ok(serde_json::json!({
-            "source":if self.skills { "agent-skills" } else { "Bootstrap" },
+            "source":self.library.name(),
             "total_patterns":self.rows.len(), "compiled":compiled,
             "uncompiled":self.rows.len()-compiled,"persistent":self.directory.is_some(),
-            "mint_enabled":!self.skills && mint_allowed()
+            "mint_enabled":self.mint_allowed()
         })
         .to_string())
     }
 
-    pub fn open(mut rows: Vec<Value>, directory: Option<PathBuf>) -> Option<Session> {
+    pub fn open(library: Library, directory: Option<PathBuf>) -> Result<Self, String> {
+        let mut rows = library.load()?;
         if let Some(dir) = &directory {
-            if dir.as_os_str().is_empty() || !std::fs::metadata(dir).ok()?.is_dir() {
-                return None;
+            if library != Library::Bootstrap || dir.as_os_str().is_empty() {
+                return Err("A workspace requires Bootstrap and a directory".into());
             }
-            loop {
-                let name = dir.join(format!("sema-{}.json", rows.len()));
-                if !std::fs::exists(&name).ok()? {
-                    break;
+            // Scan every slot so an upgrade that adds built-in cards cannot
+            // silently hide records written under a previous catalog digest.
+            let mut slots = Vec::new();
+            for entry in std::fs::read_dir(dir).map_err(|e| e.to_string())? {
+                let name = entry.map_err(|e| e.to_string())?.file_name();
+                if let Some(index) = name
+                    .to_str()
+                    .and_then(|s| s.strip_prefix("sema-"))
+                    .and_then(|s| s.strip_suffix(".json"))
+                    .and_then(|s| s.parse::<usize>().ok())
+                {
+                    slots.push(index);
                 }
-                let s = std::fs::read_to_string(&name).ok()?;
-                let record = parse(&s)?;
-                let card = record.get("bootstrap")?;
+            }
+            slots.sort_unstable();
+            for index in slots {
+                if index != rows.len() {
+                    return Err(format!("Workspace slot {index} belongs to an older catalog or leaves a gap. Expected slot {}.", rows.len()));
+                }
+                let s = std::fs::read_to_string(dir.join(format!("sema-{index}.json")))
+                    .map_err(|e| e.to_string())?;
+                let record = parse(&s).ok_or("Malformed workspace record")?;
+                let card = record.get("bootstrap").ok_or("Missing workspace card")?;
                 let handle = field(card, "handle");
-                if field(&record, "base") != DIGEST
+                if field(&record, "base") != library.digest()
                     || find(handle, &rows).is_some()
                     || field(&record, "handle") != handle
                     || record.get("variant").is_some()
@@ -72,27 +95,20 @@ impl Session {
                     || field(card, "sema_ref").is_empty()
                     || field(card, "sema_stub").is_empty()
                 {
-                    return None;
+                    return Err(format!(
+                        "Invalid workspace card or catalog version in slot {index}"
+                    ));
                 }
-                author::author(card, false, &rows).ok()?;
+                author::author(card, false, &rows)?;
                 rows.push(record);
             }
         }
-        Some(Session {
+        Ok(Self {
             rows,
             seen: Vec::new(),
             directory,
-            skills: false,
+            library,
         })
-    }
-
-    pub fn agent_skills(rows: Vec<Value>) -> Self {
-        Self {
-            rows,
-            seen: Vec::new(),
-            directory: None,
-            skills: true,
-        }
     }
 
     pub fn reset(&mut self) -> Answer {
@@ -153,7 +169,7 @@ impl Session {
     }
 
     pub fn mint(&mut self, candidate: &Value) -> Answer {
-        if self.skills || !mint_allowed() {
+        if !self.mint_allowed() {
             return Err("Minting disabled".to_string());
         }
         let raw = author::author(candidate, true, &self.rows)?;
@@ -173,7 +189,10 @@ impl Session {
         let row = Value::Obj(vec![
             ("handle".to_string(), Value::Str(name.to_string())),
             ("bootstrap".to_string(), card.clone()),
-            ("base".to_string(), Value::Str(DIGEST.to_owned())),
+            (
+                "base".to_string(),
+                Value::Str(self.library.digest().to_owned()),
+            ),
         ]);
         if let Some(dir) = &self.directory {
             let path = dir.join(format!("sema-{}.json", self.rows.len()));

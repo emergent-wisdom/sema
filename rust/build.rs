@@ -6,15 +6,23 @@ mod json;
 
 use json::{parse, quote, Value};
 use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::path::Path;
 use std::{env, fs};
 
-const RULES: &str = "../verification/rattle/variants.jsonl";
-const CARDS: &str = "../data/vocabulary";
+const BOOTSTRAP_RULES: &str = "../verification/rattle/variants.jsonl";
+const BOOTSTRAP_CARDS: &str = "../data/vocabulary";
+const SKILL_RULES: &str = "../verification/rattle/skills/variants.jsonl";
+const SKILL_CARDS: &str = "../libraries/agent-skills/cards.jsonl";
 // Updating these pins requires reviewing the source and replaying verification.
-const RULE_PIN: &str = "1ae6feb7b84c2d58029206a8e2f5a62c1f23aeb35802548c0f2c5dfd0f7125fb";
-const CATALOG_PIN: &str = "dedfe3959564865a107662dc5784ddb024e99650fc3d47bfd79ab2a31a7b87a1";
+const BOOTSTRAP_RULE_PIN: &str = "87e5e47d4740e71bdfcab9b6a71200b097910f6d00f26b95f18cd6fe4a2eaa89";
+const BOOTSTRAP_CATALOG_PIN: &str =
+    "429773b1036cab2c93c23b8abe45504c25ceeb978b526954f766c5ac023568fc";
+
+const SKILL_CARDS_PIN: &str = "aaede38e209dbf5688b790862f6dc6c92aa285a0c1448775de5153bc2ed12274";
+const SKILL_RULE_PIN: &str = "02dd7c9697b4ad322c7e31c007c10264c46398c9c338040d323eaeda5f306c0b";
+const SKILL_CATALOG_PIN: &str = "2ef6732eff295d4a23a3d64cc89cb31a98f05aed12b3ab36503fbe878f5c9857";
 
 fn digest(input: &str) -> String {
     format!("{:x}", Sha256::digest(input.as_bytes()))
@@ -66,47 +74,50 @@ fn emit(handle: &str, rule: &Value, id: usize, functions: &mut String, cases: &m
     writeln!(cases, "{id} => {name}({}),", args.join(", ")).unwrap();
 }
 
-fn main() {
-    println!("cargo:rerun-if-changed={CARDS}");
-    println!("cargo:rerun-if-changed={RULES}");
-    println!("cargo:rerun-if-changed=src/json.rs");
-    let variants = fs::read_to_string(RULES).expect("missing Rattle rules");
-    assert_eq!(digest(&variants), RULE_PIN, "Rattle rule set changed");
+fn compile(name: &str, cards: &[Value], source: &str, rule_pin: &str, catalog_pin: &str) {
+    let variants =
+        fs::read_to_string(source).unwrap_or_else(|e| panic!("Cannot read {source}: {e}"));
+    assert_eq!(
+        digest(&variants),
+        rule_pin,
+        "{name} Rattle rule set changed"
+    );
+    // Rattle crates stay in verification order. The lookup table, function
+    // indices and catalog digest all follow the same byte-sorted handle order.
+    let mut rules = BTreeMap::new();
+    for line in variants.lines() {
+        let row = parse(line).expect("invalid variant");
+        let handle = text(&row, "handle").to_owned();
+        assert!(rules.insert(handle, row).is_none(), "{name} duplicate rule");
+    }
+    let count = cards.len();
+    let exports: BTreeMap<_, _> = cards
+        .iter()
+        .map(|card| (text(card, "handle"), card))
+        .collect();
+    assert_eq!(exports.len(), count, "{name} duplicate card");
+    assert_eq!(
+        rules.len(),
+        count,
+        "Every {name} card needs one verified rule"
+    );
     let mut catalog = String::new();
     let mut functions = String::new();
     let mut cases = String::new();
-    let mut exports = fs::read_dir(CARDS)
-        .expect("missing Bootstrap exports")
-        .map(|entry| entry.unwrap().path())
-        .filter(|p| p.extension().is_some_and(|s| s == "json"))
-        .collect::<Vec<_>>();
-    exports.sort();
-    let count = exports.len();
-    assert_eq!(
-        count,
-        variants.lines().count(),
-        "Every Bootstrap card needs a corresponding verified rule"
-    );
-    for (i, (path, line)) in exports.iter().zip(variants.lines()).enumerate() {
-        let row = parse(line).expect("invalid variant");
-        let handle = text(&row, "handle");
-        assert_eq!(
-            path.file_stem().unwrap(),
-            handle,
-            "Unexpected export for {handle}"
-        );
-        let card = parse(&fs::read_to_string(path).unwrap()).expect("invalid Bootstrap card");
+    for (i, (handle, card)) in exports.into_iter().enumerate() {
+        let row = rules
+            .get(handle)
+            .unwrap_or_else(|| panic!("missing rule for {handle}"));
         let rule = row.get("variant").expect("missing variant");
-        assert_eq!(text(&card, "handle"), handle);
         assert_eq!(
-            text(&card, "sema_id"),
+            text(card, "sema_id"),
             text(rule, "ref"),
             "stale rule for {handle}"
         );
         let hash = digest(&rule.encode());
         assert_eq!(
             hash,
-            text(&row, "variant_sha256"),
+            text(row, "variant_sha256"),
             "invalid rule digest for {handle}"
         );
         emit(handle, rule, i, &mut functions, &mut cases);
@@ -122,17 +133,62 @@ fn main() {
     }
     assert_eq!(
         digest(&catalog),
-        CATALOG_PIN,
-        "Catalog differs from the verified edition"
+        catalog_pin,
+        "{name} catalog differs from the verified edition"
     );
     let out = env::var_os("OUT_DIR").unwrap();
     let output = Path::new(&out);
     writeln!(
         functions,
-        "pub const COUNT: usize = {count};\npub const DIGEST: &str = {CATALOG_PIN:?};"
+        "pub const COUNT: usize = {count};\npub const DIGEST: &str = {catalog_pin:?};"
     )
     .unwrap();
     writeln!(functions,"pub fn run(id: usize, a: &[u32]) -> bool {{ match id {{ {cases} _ => unreachable!(\"invalid card index\") }} }}").unwrap();
-    fs::write(output.join("catalog.jsonl"), catalog).unwrap();
-    fs::write(output.join("predicates.rs"), functions).unwrap();
+    fs::write(output.join(format!("{name}.jsonl")), catalog).unwrap();
+    fs::write(output.join(format!("{name}.rs")), functions).unwrap();
+}
+
+fn main() {
+    for input in [
+        BOOTSTRAP_CARDS,
+        BOOTSTRAP_RULES,
+        SKILL_CARDS,
+        SKILL_RULES,
+        "src/json.rs",
+    ] {
+        println!("cargo:rerun-if-changed={input}");
+    }
+    let mut bootstrap = Vec::new();
+    for entry in fs::read_dir(BOOTSTRAP_CARDS).expect("missing Bootstrap exports") {
+        let path = entry.unwrap().path();
+        if path.extension().is_some_and(|s| s == "json") {
+            let card = parse(&fs::read_to_string(&path).unwrap()).expect("invalid Bootstrap card");
+            assert_eq!(path.file_stem().unwrap(), text(&card, "handle"));
+            bootstrap.push(card);
+        }
+    }
+    compile(
+        "bootstrap",
+        &bootstrap,
+        BOOTSTRAP_RULES,
+        BOOTSTRAP_RULE_PIN,
+        BOOTSTRAP_CATALOG_PIN,
+    );
+    let source = fs::read_to_string(SKILL_CARDS).expect("missing Agent Skills exports");
+    assert_eq!(
+        digest(&source),
+        SKILL_CARDS_PIN,
+        "Agent Skills exports changed"
+    );
+    let skills: Vec<_> = source
+        .lines()
+        .map(|line| parse(line).expect("invalid Agent Skills card"))
+        .collect();
+    compile(
+        "agent_skills",
+        &skills,
+        SKILL_RULES,
+        SKILL_RULE_PIN,
+        SKILL_CATALOG_PIN,
+    );
 }
