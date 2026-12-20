@@ -69,10 +69,11 @@ requires exit code zero.
 ### How to read a passing check
 
 Consider [Think](../../docs/manuals/vocabulary-design.md#think5177). Its
-definition requires the conclusion to follow from the context. Run this
-example from the repository root.
+definition requires the conclusion to follow from the context. Read the
+definition and rule together, then try the check.
 
 ```sh
+./sema resolve '{"ref":"Think"}'
 ./sema check '{"ref":"Think","inputs":{"n_context_items":3,"n_output_items":1,"n_external_writes":0}}'
 ```
 
@@ -80,6 +81,12 @@ The check passes. Change the write count to one and it fails. Replace a
 sound conclusion with nonsense and keep the counts fixed, and the result
 stays the same. The function never sees the conclusion. This is why the
 runtime returns the scope and classifies this rule as `judgment`.
+
+Use `variant.kind` and `variant.scope` on the resolved record. A plain
+`lookup` returns the card alone. A direct check repeats `kind` and
+`scope`, as does each entry in a coordination result's `checks` array.
+Read these even on `PASS`. Leave a required claim unresolved if it falls
+outside the rule and you have no other evidence for it.
 
 The [Quorum card](../../docs/manuals/vocabulary-design.md#quorum2a33)
 describes a minimum in its gloss and uses “exceeds” in its mechanism.
@@ -112,6 +119,27 @@ mismatched call. It also runs the pilot smoke program. The
 [Rust interoperability tests](../../rust/tests/interop.py) exercise the
 same examples. The Rattle proofs do not establish correctness of Rust,
 input provenance, distributed agreement or an entire workflow.
+
+### When a decision depends on another rule
+
+[Reason](../../docs/manuals/vocabulary-design.md#reason81ec) references
+the definition of Think. Compare the bindings in these two proposals.
+
+```sh
+./sema propose_context '{"refs":["Reason"]}'
+./sema propose_context '{"refs":["Reason","Think"]}'
+```
+
+Only the second proposal binds the Think rule. Include each rule the
+decision relies on and supply its observations. If the task requires a
+valid inference, neither proposal supplies a derivation.
+
+A stronger check for the same definition changes the rule digest and
+requires fresh compiler evidence. Existing card IDs stay stable. To see
+how many IDs would change if the definition itself changed, run
+`python3 scripts/audit/fan_in.py cascade Think` in the source checkout.
+The 642-card edition has 254 direct or indirect dependents, so the total
+including Think is 255. This count follows ordinary dependencies only.
 
 ## Check the recorded inputs offline
 
