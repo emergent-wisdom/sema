@@ -1,9 +1,12 @@
 //! A local client for two independent copies of this executable's MCP server.
-use sema_native::Library;
+use ed25519_dalek::SigningKey;
+use rand_core::OsRng;
+use sema_native::{sign_reading, Library};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdout, Command, Stdio};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 const VERSION: &str = "2025-11-25";
 
@@ -22,9 +25,14 @@ impl Drop for Peer {
 }
 
 impl Peer {
-    fn start(name: &str, library: Library) -> Result<Self, String> {
+    fn start(name: &str, library: Library, policy: Option<&str>) -> Result<Self, String> {
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
         let mut command = Command::new(exe);
+        // A demo must never depend on the operator's real dock configuration.
+        command.env_remove("SEMA_EVIDENCE_POLICY");
+        if let Some(policy) = policy {
+            command.env("SEMA_EVIDENCE_POLICY", policy);
+        }
         if library == Library::AgentSkills {
             command.args(["--library", library.name()]);
         }
@@ -319,6 +327,14 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     Ok(())
 }
 
+fn barrier_counts(required: usize, established: usize) -> Value {
+    json!({
+        "n_required_effects":required, "n_distinct_required_effects_established":established,
+        "n_credited_from_acknowledgement":0, "n_credited_from_wrong_run_or_target":0,
+        "n_credited_after_deadline":0, "n_effects_contradicted":0
+    })
+}
+
 fn handoff(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     let context = agree(a, b, &["EffectBarrier", "TargetBinding"])?;
     let required = ["A", "B", "C", "D"];
@@ -337,11 +353,7 @@ fn handoff(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
                 "request_resolved_without_routing_default":true,
                 "n_binding_changes_since_check":0
             },
-            "EffectBarrier":{
-                "n_required_effects":required.len(), "n_distinct_required_effects_established":distinct,
-                "n_credited_from_acknowledgement":0, "n_credited_from_wrong_run_or_target":0,
-                "n_credited_after_deadline":0, "n_effects_contradicted":0
-            }
+            "EffectBarrier":barrier_counts(required.len(), distinct)
         }});
         let expected = if effects_ok && target_ok {
             "PASS"
@@ -361,24 +373,184 @@ fn handoff(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
             }
         }
     }
-    println!("\nA + B   The next step needs item 42 in workspace 7 and four effects.");
-    println!("        TargetBinding   FAIL   Item 42 is in workspace 8.");
-    println!("        EffectBarrier   FAIL   Right workspace, but A B C C leaves D unconfirmed.");
-    println!("        Both checks     PASS   Workspace 7, effects A B C D.");
+    println!("A + B   TargetBinding blocked a write to item 42 in workspace 8.");
+    println!("        The handoff passed in workspace 7 once all four effects were reported.");
     Ok(())
 }
 
+const CLAMPS: [&str; 4] = ["A", "B", "C", "D"];
+
+fn now_ms() -> Result<u64, String> {
+    let elapsed = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|e| e.to_string())?;
+    Ok(elapsed.as_millis() as u64)
+}
+
+// Only this supervisor plays the sensors. The MCP processes each receive
+// the same public policy before either has a chance to send a message.
+fn simulated_dock() -> Result<(String, [SigningKey; 4]), String> {
+    let keys = std::array::from_fn(|_| SigningKey::generate(&mut OsRng));
+    let mut required = json!({});
+    for (effect, key) in CLAMPS.iter().zip(&keys) {
+        let public: String = key
+            .verifying_key()
+            .as_bytes()
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        required[*effect] = json!({
+            "source":format!("jaw-{effect}"), "key":public, "expected":"open"
+        });
+    }
+    let start = now_ms()?;
+    let policy = json!({
+        "run":format!("departure-{start}"), "target":"saturn-liner",
+        "start_ms":start, "deadline_ms":start + 60_000, "required":required
+    });
+    Ok((policy.to_string(), keys))
+}
+
+fn ship_claim(ship: &mut Peer, readings: &[Value]) -> Result<Value, String> {
+    let packet = ship.tool(
+        "sema_create_claim",
+        json!({
+            "claimed_count":CLAMPS.len(), "readings":readings
+        }),
+    )?;
+    if packet["readings"].as_array().map(Vec::as_slice) != Some(readings) {
+        return Err("The ship did not forward the original sensor readings".into());
+    }
+    let labels: Vec<_> = readings
+        .iter()
+        .map(|r| r["effect"].as_str().unwrap_or("?"))
+        .collect();
+    println!("Ship    Signed readings    {}", labels.join(" "));
+    Ok(packet)
+}
+
+fn tow(
+    ship: &mut Peer,
+    nell: &mut Peer,
+    policy: &str,
+    keys: &[SigningKey; 4],
+) -> Result<(), String> {
+    println!("The Fourth Clamp   ·   Simulated sensors sign each reading with Ed25519");
+    let context = agree(ship, nell, &["EffectBarrier"])?;
+    let binding = &context["bindings"][0];
+    println!("Nell, the tug’s AGI, and the ship agree on EffectBarrier and its Rattle rule.\n");
+    let count_only = nell.tool(
+        "sema_check",
+        json!({
+            "ref":binding[0], "your_variant":binding[1],
+            "inputs":barrier_counts(CLAMPS.len(), CLAMPS.len())
+        }),
+    )?;
+    if count_only["predicate_result"] != true || count_only["result_scope"] != "predicate_only" {
+        return Err("Expected the reported count alone to satisfy EffectBarrier".into());
+    }
+    println!("Ship    “All four clamps are open. Start the tow.”");
+    println!("Rule    PASS   EffectBarrier accepts the reported count of four.");
+    println!("Nell    “Send the readings.”");
+
+    // The radio retransmits C's signed observation while D is silent.
+    let mut readings = Vec::new();
+    for (effect, key) in CLAMPS.iter().zip(keys).take(3) {
+        readings.push(sign_reading(
+            policy,
+            effect,
+            now_ms()?,
+            "reading",
+            "open",
+            key,
+        )?);
+    }
+    readings.push(readings[2].clone());
+    let mut packet = ship_claim(ship, &readings)?;
+    let hold = nell.tool("sema_verify_claim", json!({"packet":packet}))?;
+    if hold["result"] != "FAIL"
+        || hold["claimed_count"] != 4
+        || hold["established_count"] != 3
+        || hold["claim_matches"] != false
+        || hold["missing"] != json!(["D"])
+        || hold["duplicates"] != json!(["C"])
+        || hold["check"]["variant_sha256"] != binding[1]
+        || hold["check"]["predicate_result"] != false
+    {
+        return Err("Nell must detect the duplicate C and missing D".into());
+    }
+    println!(
+        "Nell    HOLD   {}/4 confirmed. C reported twice. D is missing.",
+        hold["established_count"]
+    );
+    println!("        “Show me the one from D.”");
+
+    // Keep C's signature but change both its effect and its alleged source.
+    packet["readings"][3]["effect"] = json!("D");
+    packet["readings"][3]["source"] = json!("jaw-D");
+    let rejected = nell.rpc(
+        "tools/call",
+        json!({
+            "name":"sema_verify_claim", "arguments":{"packet":packet}
+        }),
+    )?;
+    if rejected["isError"] != true
+        || !rejected["content"][0]["text"]
+            .as_str()
+            .is_some_and(|s| s.contains("signature"))
+    {
+        return Err("Nell must reject C relabeled as D for an invalid signature".into());
+    }
+    println!("Test    HOLD   C relabeled as D. The signature fails.");
+
+    println!("Dock    A dockhand frees the jammed latch on D.");
+    readings[3] = sign_reading(policy, "D", now_ms()?, "reading", "open", &keys[3])?;
+    let complete = ship_claim(ship, &readings)?;
+    let pass = nell.tool("sema_verify_claim", json!({"packet":complete}))?;
+    if pass["result"] != "PASS"
+        || pass["established_count"] != 4
+        || pass["claim_matches"] != true
+        || pass["missing"] != json!([])
+        || pass["check"]["variant_sha256"] != binding[1]
+        || pass["check"]["predicate_result"] != true
+    {
+        return Err("Expected four distinct, verified releases to pass".into());
+    }
+    println!(
+        "Nell    PASS   {}/4 confirmed. “Starting the tow.”\n",
+        pass["established_count"]
+    );
+    Ok(())
+}
+
+pub fn fourth_clamp() -> Result<(), String> {
+    run_demo(Library::Bootstrap, true)
+}
+
 pub fn run(library: Library) -> Result<(), String> {
-    let mut a = Peer::start("Agent A", library)?;
-    let mut b = Peer::start("Agent B", library)?;
+    run_demo(library, false)
+}
+
+fn run_demo(library: Library, clamp_only: bool) -> Result<(), String> {
+    let dock = (library == Library::Bootstrap)
+        .then(simulated_dock)
+        .transpose()?;
+    let policy = dock.as_ref().map(|(policy, _)| policy.as_str());
+    let mut a = Peer::start("Agent A", library, policy)?;
+    let mut b = Peer::start("Agent B", library, policy)?;
     println!(
         "Sema {}   ·   Two local agents connected over MCP\n",
         library.name()
     );
-    examples(&mut a, &mut b, library)?;
-    if library == Library::Bootstrap {
-        handoff(&mut a, &mut b)?;
-        poll(&mut a, &mut b)?;
+    if let Some((policy, keys)) = dock {
+        tow(&mut a, &mut b, &policy, &keys)?;
+    }
+    if !clamp_only {
+        examples(&mut a, &mut b, library)?;
+        if library == Library::Bootstrap {
+            handoff(&mut a, &mut b)?;
+            poll(&mut a, &mut b)?;
+        }
     }
     a.finish()?;
     b.finish()

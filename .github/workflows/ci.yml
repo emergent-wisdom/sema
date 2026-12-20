@@ -33,10 +33,15 @@ jobs:
           cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
       - name: Run the two-agent demo and tests
         run: |
+          ./sema demo fourth-clamp
           ./sema demo
           ./sema --library agent-skills demo
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema
+      - name: Verify independent sensor readings over the CLI and MCP
+        run: |
+          python3 -m pip install 'cryptography>=40'
+          python3 -B rust/tests/evidence.py rust/target/release/sema
 
   formal-verification:
     runs-on: ubuntu-latest

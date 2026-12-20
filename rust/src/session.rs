@@ -8,6 +8,7 @@ use std::path::PathBuf;
 pub struct Session {
     pub rows: Vec<Value>,
     pub reviews: Vec<coverage::Review>,
+    pub policy: Option<crate::evidence::Policy>,
     seen: Vec<String>,
     directory: Option<PathBuf>,
     pub library: Library,
@@ -112,6 +113,7 @@ impl Session {
         Ok(Self {
             rows,
             reviews,
+            policy: None,
             seen: Vec::new(),
             directory,
             library,

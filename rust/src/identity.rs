@@ -8,7 +8,7 @@ use unicode_normalization::UnicodeNormalization;
 fn digest(bytes: &[u8]) -> [u8; 32] {
     Sha256::digest(bytes).into()
 }
-fn hex(bytes: &[u8]) -> String {
+pub(crate) fn hex(bytes: &[u8]) -> String {
     let digits = b"0123456789abcdef";
     let mut out = String::new();
     for &byte in bytes {

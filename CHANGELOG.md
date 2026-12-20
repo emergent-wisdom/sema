@@ -12,6 +12,10 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ### Added
 
+The native `./sema demo fourth-clamp` shows two agents exchanging signed
+observations. The [claim tools](docs/guides/signed-evidence.md) verify
+individual sources and recompute the inputs to `EffectBarrier`.
+
 Bootstrap now has 642 patterns. The 617 definitions in 0.11.0 keep their
 identities. Three additions cover unaided reading, evaluating an aid and
 ordering dependent decisions. A further 22 include `TargetBinding` and

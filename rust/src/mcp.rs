@@ -26,6 +26,10 @@ const TOOLS: &[(&str, &str, &str)] = &[
             r#"{"type":"object","properties":{"refs":{"type":"array","items":{"type":"string"}},"handles":{"type":"array","items":{"type":"string"}}},"anyOf":[{"required":["refs"]},{"required":["handles"]}],"additionalProperties":false}"#),
         ("sema_verify_context", "Verify a complete context and its variants. Legacy handles and remote_hash detect drift only.",
             r#"{"type":"object","properties":{"context":{"type":"object"},"handles":{"type":"array","items":{"type":"string"}},"remote_hash":{"type":"string"},"remote_scheme":{"type":"string"}},"oneOf":[{"required":["context"]},{"required":["handles","remote_hash","remote_scheme"]}],"additionalProperties":false}"#),
+        ("sema_create_claim", "Package a claimed count and original signed observations for the locally configured EffectBarrier run. Forward the complete result as packet. Packaging does not endorse the count. Never send private keys.",
+            r#"{"type":"object","properties":{"claimed_count":{"type":"integer","minimum":0,"maximum":4294967295},"readings":{"type":"array","maxItems":1024,"items":{"type":"object","required":["run","target","effect","source","at_ms","kind","value","signature"]}}},"required":["claimed_count","readings"],"additionalProperties":false}"#),
+        ("sema_verify_claim", "Check the complete peer packet against the local policy and trusted keys. Recompute distinct effects and evaluate EffectBarrier. PASS concerns the supplied signed readings only. Verify physical state and omitted evidence separately.",
+            r#"{"type":"object","properties":{"packet":{"type":"object","required":["schema","ref","variant_sha256","policy_sha256","run","target","claimed_count","readings"]}},"required":["packet"],"additionalProperties":false}"#),
         ("sema_coordinate", "Verify a proposal and run only its named checks. PASS applies to the predicates on supplied observations. Each check lists direct dependencies included in this batch or left separate. The caller must reconcile evidence.",
             r#"{"type":"object","properties":{"context":{"type":"object"},"observations":{"type":"object"}},"required":["context","observations"],"additionalProperties":false}"#),
         ("sema_tally", "Replay one closed binary poll using an agreed Ballot, Quorum and Vote context. Supply authenticated member IDs and events in order. The first timely vote counts. Ties reject.",
@@ -69,6 +73,8 @@ fn list_tools(records: &crate::session::Session) -> String {
     let mut first = true;
     for &(name, description, schema) in TOOLS {
         if (name == "sema_mint" && !records.mint_allowed())
+            || (matches!(name, "sema_create_claim" | "sema_verify_claim")
+                && records.policy.is_none())
             || (matches!(name, "sema_tally" | "sema_coverage")
                 && records.library != crate::Library::Bootstrap)
         {

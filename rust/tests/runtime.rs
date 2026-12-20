@@ -47,15 +47,63 @@ fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
             assert!(log.contains(milestone), "Missing {milestone} in {log}");
         }
         if options.is_empty() {
+            assert!(log.contains("The Fourth Clamp") && log.contains("4/4 confirmed"));
             assert!(log.contains("Refused to tally") && log.contains("APPROVE"));
             assert!(log.contains("TargetBinding") && log.contains("workspace 8"));
             assert!(log.contains("EffectBarrier") && log.contains("A B C C"));
         } else {
+            assert!(!log.contains("The Fourth Clamp"));
             assert!(
                 log.contains("HALT") && !log.contains("tally") && !log.contains("TargetBinding")
             );
         }
     }
+}
+
+#[test]
+fn fourth_clamp_demo_recounts_the_evidence_before_towing() {
+    let output = Command::new(env!("CARGO_BIN_EXE_sema"))
+        .args(["demo", "fourth-clamp"])
+        .env(
+            "SEMA_EVIDENCE_POLICY",
+            "the demo must use its own simulated dock",
+        )
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let log = String::from_utf8(output.stdout).unwrap();
+    let mut remaining = log.as_str();
+    for step in [
+        "Two local agents",
+        "The Fourth Clamp",
+        "Simulated sensors",
+        "Rattle rule",
+        "EffectBarrier accepts the reported count",
+        "A B C C",
+        "HOLD",
+        "3/4 confirmed",
+        "Show me the one from D.",
+        "signature fails",
+        "A B C D",
+        "PASS",
+        "4/4 confirmed",
+    ] {
+        remaining = remaining
+            .split_once(step)
+            .unwrap_or_else(|| panic!("Missing or out-of-order {step} in {log}"))
+            .1;
+    }
+    assert!(!log.contains("tally") && !log.contains("CONTRACT_MISMATCH"));
+    let skills = Command::new(env!("CARGO_BIN_EXE_sema"))
+        .args(["--library", "agent-skills", "demo", "fourth-clamp"])
+        .output()
+        .unwrap();
+    assert!(!skills.status.success());
+    assert!(String::from_utf8_lossy(&skills.stderr).contains("requires Bootstrap"));
 }
 
 #[test]

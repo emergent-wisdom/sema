@@ -8,6 +8,7 @@ mod catalog;
 mod context;
 mod coordination;
 mod coverage;
+mod evidence;
 mod identity;
 mod json;
 mod mcp;
@@ -28,6 +29,7 @@ mod rules {
 }
 
 pub use catalog::Library;
+pub use evidence::sign_reading;
 pub const BOOTSTRAP_COUNT: usize = Library::Bootstrap.count();
 pub const AGENT_SKILLS_COUNT: usize = Library::AgentSkills.count();
 
@@ -172,6 +174,7 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
     }
     let rows = &state.rows;
     match tool {
+        "sema_create_claim" | "sema_verify_claim" => return evidence::call(tool, args, state),
         "sema_coordinate" => return coordination::coordinate(args, state),
         "sema_tally" if state.library != Library::Bootstrap => {
             return Err("Polls require the Bootstrap library".into())
@@ -237,11 +240,25 @@ impl Sema {
         session::Session::open(Library::AgentSkills, None).map(Self)
     }
 
+    /// Pin the operator's expected run and trusted sensor keys for this session.
+    /// Callers must obtain the policy independently of the untrusted packet.
+    pub fn with_evidence_policy(mut self, policy_json: &str) -> Result<Self, String> {
+        if self.0.library != Library::Bootstrap {
+            return Err("Evidence verification requires Bootstrap".into());
+        }
+        self.0.policy = Some(evidence::Policy::parse(policy_json)?);
+        Ok(self)
+    }
+
     /// Run one agent tool with JSON arguments and return its JSON result.
+    /// For direct piping, verify_claim also accepts the raw create_claim output.
     pub fn call(&mut self, tool: &str, arguments: &str) -> Result<String, String> {
-        let args = parse(arguments).ok_or("Invalid JSON arguments")?;
+        let mut args = parse(arguments).ok_or("Invalid JSON arguments")?;
         if !matches!(args, Value::Obj(_)) {
             return Err("Expected an object".into());
+        }
+        if tool == "sema_verify_claim" && args.get("schema").is_some() {
+            args = Value::Obj(vec![("packet".into(), args)]);
         }
         call(tool, &args, &mut self.0)
     }

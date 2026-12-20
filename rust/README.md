@@ -1,9 +1,9 @@
 # Sema in Rust
 
-Two agents can agree on the word **Quorum** while using different thresholds
-to count votes. The Bootstrap demo gives each agent 642 definitions and
-their typed rules. It deliberately changes one rule digest and checks that
-the second agent refuses to tally the poll.
+The [Fourth Clamp](../docs/guides/the-fourth-clamp.md) demo lets one agent
+challenge another's claim by checking the signed observations. The full
+Bootstrap demo gives each agent 642 definitions and their typed rules.
+It also tests what happens when two agents use different voting rules.
 
 ## Run it
 
@@ -11,6 +11,7 @@ In the repository root or the directory containing the unpacked executable,
 run this on macOS or Linux.
 
 ```sh
+./sema demo fourth-clamp
 ./sema demo
 ./sema --library agent-skills demo
 ```
@@ -21,7 +22,10 @@ can copy `rust/target/release/sema` elsewhere and run it alone. All cards,
 rules and examples for both libraries are embedded. The executable runs
 offline with no Python, Rattle, model, credentials or separate database.
 
-The parent launches two independent MCP servers over local pipes. Each
+The parent launches two independent MCP servers over local pipes. The
+focused demo generates temporary keys for four simulated sensors. See the
+[evidence guide](../docs/guides/signed-evidence.md) to use your own sensors.
+In each full demo, each server
 checks one accepting and one rejecting example for every card in the
 selected library. That means 1,284 fixtures for Bootstrap and 368 for
 Agent Skills. Bootstrap also tests a misrouted request and a repeated
@@ -139,6 +143,14 @@ and it passes. If D came from an earlier run, setting
 `n_credited_from_wrong_run_or_target` to 1 makes it fail again. The rule
 checks the counts supplied. It cannot detect a duplicate the caller missed.
 
+With a locally configured `SEMA_EVIDENCE_POLICY`, the native runtime can
+also verify the original observations. Use `create_claim` to package
+readings signed outside the agent. Pass the packet to `verify_claim` on
+the other agent. The receiver checks the authorized source, run, target,
+time and value of each reading and supplies its own counts to this rule.
+The resulting decision covers the included observations. Verify their
+completeness independently.
+
 ## Replay a handshake
 
 Here is the peer message for Quorum in this edition. The full reference
@@ -216,6 +228,7 @@ or `Sema::rpc`.
 | Agree on one rule | Supply a full `ref` received from the peer, `mode: "strict"`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
 | Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
+| Exchange signed readings | With a trusted local policy, `create_claim` packages the readings and `verify_claim` checks them independently for EffectBarrier. |
 | Inspect gaps | `coverage` maps Bootstrap clauses to the inputs that constrain them and lists dependency checks to consider. |
 | Count votes | `tally` replays an ordered binary poll against an agreed Ballot, Quorum and Vote context. The caller supplies the authenticated roster, ordered ballots, integer threshold and times. The first timely vote counts. Ties reject. |
 | Create local cards | `validate` and `mint` check a candidate against the current vocabulary. `use` reports storage and `reset_session` clears search history. |

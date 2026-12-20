@@ -13,6 +13,7 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   --library agent-skills  Select the read-only Agent Skills rules and cards
 
   demo                  Run two offline agents on the selected library
+  demo fourth-clamp     Replay a ship's claim and signed sensor readings
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
   stats | root          Show the vocabulary or its content identities
   search TEXT           Search by keywords
@@ -25,11 +26,14 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   propose_context JSON  Prepare a shared vocabulary
   verify_context JSON   Verify a peer's proposal
   coordinate JSON       Check a full agreed batch
+  create_claim JSON     Bundle a count with signed EffectBarrier readings
+  verify_claim JSON     Verify a peer packet and independently recount
   tally JSON            Replay a binary poll (Bootstrap only)
   resolve | tree | graph_skeleton | use | validate | mint | reset_session
 
 Examples
   sema demo
+  sema demo fourth-clamp
   sema --library agent-skills demo
   sema --library agent-skills variant BehaviorTestSlices
   sema variant Quorum
@@ -39,13 +43,16 @@ Examples
 
 PASS applies only to the named predicates on supplied observations.
 Review the evidence, remaining clauses and dependency checks separately.
+For claim tools set SEMA_EVIDENCE_POLICY to trusted local policy JSON.
+Use - to read the JSON argument from stdin. Never accept peer-supplied policy.
 
 Use an existing private directory for optional local storage. Without it, new
 cards live in memory for one session. Set SEMA_DISABLE_MINT=true for read-only use."#;
 
+const MAX_LINE: u64 = 8 * 1024 * 1024;
+
 fn serve(mut runtime: Sema) -> io::Result<()> {
     // Limit untrusted single-line messages while accepting full-library batches.
-    const MAX_LINE: u64 = 8 * 1024 * 1024;
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();
     let mut line = String::new();
@@ -91,7 +98,8 @@ fn run() -> Result<(), String> {
     if args.next().is_some() {
         return Err("Expected one JSON argument. See sema --help.".into());
     }
-    if arg.is_some() && matches!(command.as_str(), "demo" | "mcp") {
+    let clamp = command == "demo" && arg.as_deref() == Some("fourth-clamp");
+    if arg.is_some() && !clamp && matches!(command.as_str(), "demo" | "mcp") {
         return Err(format!("Unexpected argument for {command}"));
     }
     match command.as_str() {
@@ -106,6 +114,10 @@ fn run() -> Result<(), String> {
         "demo" if directory.is_some() => {
             return Err("The demo uses isolated sessions. Omit --workspace.".into())
         }
+        "demo" if clamp && library != Library::Bootstrap => {
+            return Err("The Fourth Clamp requires Bootstrap".into())
+        }
+        "demo" if clamp => return demo::fourth_clamp(),
         "demo" => return demo::run(library),
         _ => {}
     }
@@ -116,12 +128,31 @@ fn run() -> Result<(), String> {
         Library::Bootstrap => Sema::open(directory.as_deref().map(Path::new))?,
         Library::AgentSkills => Sema::agent_skills()?,
     };
+    let name = command.strip_prefix("sema_").unwrap_or(&command);
+    if library == Library::Bootstrap
+        && (command == "mcp" || matches!(name, "create_claim" | "verify_claim"))
+    {
+        if let Some(policy) = std::env::var_os("SEMA_EVIDENCE_POLICY") {
+            runtime =
+                runtime.with_evidence_policy(policy.to_str().ok_or("Expected UTF-8 policy")?)?;
+        }
+    }
     if command == "mcp" {
         return serve(runtime).map_err(|e| e.to_string());
     }
-    let name = command.strip_prefix("sema_").unwrap_or(&command);
     let params = match arg {
         None => "{}".to_owned(),
+        Some(s) if s == "-" && matches!(name, "create_claim" | "verify_claim") => {
+            let mut input = String::new();
+            io::stdin()
+                .take(MAX_LINE + 1)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() as u64 > MAX_LINE {
+                return Err("Claim request exceeds 8 MiB".into());
+            }
+            input
+        }
         Some(s) if s.trim_start().starts_with('{') => s,
         Some(s) if name == "search" => serde_json::json!({"query":s}).to_string(),
         Some(s) => serde_json::json!({"ref":s}).to_string(),

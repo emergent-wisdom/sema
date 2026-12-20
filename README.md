@@ -25,6 +25,19 @@ Sema is a content-addressed reference system for reasoning and communication. Pa
 From the repository root on macOS or Linux, run this with Rust and Cargo installed.
 
 ```sh
+./sema demo fourth-clamp
+```
+
+The ship says all four clamps are open. Nell asks for the signed readings.
+She gets A, B, C and C. Watch her catch the duplicate, reject an altered
+reading and wait for D. The sensors are simulated. Two independent MCP
+processes exchange real signed observations.
+
+Read [The Fourth Clamp](docs/guides/the-fourth-clamp.md) or
+[send a claim between your own agents](docs/guides/signed-evidence.md).
+To include the complete library and voting demo, run
+
+```sh
 ./sema demo
 ```
 
@@ -42,8 +55,7 @@ Python installation instructions below still work independently.
 
 ### What did the agents actually verify?
 
-Read [The fourth clamp](docs/guides/the-fourth-clamp.md), a short story
-about the missing confirmation in the demo. Then inspect the rule yourself.
+Inspect the rule and its limits.
 
 ```sh
 ./sema coverage EffectBarrier
@@ -53,8 +65,9 @@ about the missing confirmation in the demo. Then inspect the rule yourself.
 Each Bootstrap card has a [clause review](verification/rattle/README.md#clause-coverage).
 Agents can call `sema_coverage` over MCP to see which conditions a passing
 rule covers, what evidence is missing and which dependencies need their own
-checks. For example, the caller must establish which devices actually
-responded before supplying a count to `EffectBarrier`.
+checks. A plain `EffectBarrier` check trusts the supplied count. With
+`sema_verify_claim`, the recipient checks each signature against its
+own configuration and recomputes the count before running that rule.
 
 ### Explore 184 optional Agent Skills
 
