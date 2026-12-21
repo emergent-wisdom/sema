@@ -60,10 +60,7 @@ impl Session {
 
     pub fn open(library: Library, directory: Option<PathBuf>) -> Result<Self, String> {
         let mut rows = library.load()?;
-        let reviews = match library {
-            Library::Bootstrap => coverage::load(&rows)?,
-            Library::AgentSkills => Vec::new(),
-        };
+        let reviews = coverage::load(library, &rows)?;
         if let Some(dir) = &directory {
             if library != Library::Bootstrap || dir.as_os_str().is_empty() {
                 return Err("A workspace requires Bootstrap and a directory".into());

@@ -1,4 +1,4 @@
-"""Check Bootstrap clause coverage and reconstruct the recorded Rattle crates in memory.
+"""Check both clause indexes and reconstruct the recorded Rattle crates in memory.
 
 Optionally replay the compiler checks with Bazel.
 """
@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT.parents[1]))
 from verification.rattle.clause_coverage import read_cards, verify_coverage
 
 COVERAGE = ROOT / "coverage.jsonl"
+SKILL_COVERAGE = ROOT / "skills/coverage.jsonl"
 RECORD = json.loads((ROOT / "verified.json").read_bytes())
 WORKSPACE = {
     ".bazelversion": b"9.3.1\n",
@@ -132,8 +133,20 @@ def assemble():
         raise SystemExit(f"Invalid Bootstrap coverage: {error}") from error
     print(f"Coverage index matched {len(cards)} cards, {clauses} clauses and {edges} direct edges.")
     skill_data = (repo / "libraries/agent-skills/cards.jsonl").read_bytes()
-    ids = {c["handle"]: c["sema_id"] for c in map(json.loads, skill_data.splitlines())}
-    skills, skill_cases, skill_pins = catalog(ROOT / "skills", 184, ids)
+    try:
+        records = [json.loads(line) for line in skill_data.splitlines()]
+        skill_cards = {card["handle"]: card for card in records}
+        require(len(skill_cards) == len(records), "Duplicate Agent Skills handle")
+        ids = {name: card["sema_id"] for name, card in skill_cards.items()}
+        skills, skill_cases, skill_pins = catalog(ROOT / "skills", 184, ids)
+        clauses, edges = verify_coverage(
+            SKILL_COVERAGE.read_bytes(), skill_cards, skills, skills=True
+        )
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Invalid Agent Skills coverage: {error}") from error
+    print(
+        f"Coverage index matched {len(skills)} skills, {clauses} clauses and {edges} direct edges."
+    )
     require(cases.keys().isdisjoint(skill_cases), "Overlapping rule handles")
     cases.update(skill_cases)
     packages = {"workspace": WORKSPACE, "pilot": {}, "pilot/smoke": {}}
@@ -153,7 +166,13 @@ def assemble():
     for crate, group in groups:
         folder = f"rules/{crate}"
         code = '#![targets("x86_64-linux")]\n\n'
-        specs = PRELUDE
+        # Extend only the crates that actually need these natural-number operations.
+        imports = "".join(
+            f", ◌{op}◌"
+            for op in ("-", "*")
+            if any(f" {op} " in r["variant"]["specification"] for r in group)
+        )
+        specs = PRELUDE.replace("ℕ, ◌+◌", "ℕ, ◌+◌" + imports)
         for row in group:
             v = row["variant"]
             data = json.dumps(v, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
@@ -264,6 +283,15 @@ def replay(args, work, packages, mutants, names):
     require((platform.system(), platform.machine()) == ("Linux", "x86_64"), "Need x86-64 Linux")
     require("avx2" in Path("/proc/cpuinfo").read_text().split(), "Need AVX2")
     stage_toolchain(work, args.rattle.resolve(), args.compiler)
+    build, targets = prepare_build(work, packages)
+    subprocess.run([*build, *targets], cwd=work, check=True)
+    check_outputs(work, packages)
+    if args.negative:
+        check_negative(work, build, mutants, names)
+
+
+def prepare_build(work, packages):
+    """Write the reviewed crates and return the shared, proof-enabled Bazel invocation."""
     for files in packages.values():
         for path, data in files.items():
             (work / path).parent.mkdir(parents=True, exist_ok=True)
@@ -282,26 +310,25 @@ def replay(args, work, packages, mutants, names):
         "--color=no",
     ]
     targets = ["//pilot:sema_pilot", "//pilot/smoke:smoke", "//rules/...", "//examples/..."]
-    subprocess.run([*build, *targets], cwd=work, check=True)
-    check_outputs(work, packages)
-    if args.negative:
-        for path, data in mutants.items():
-            (work / path).write_bytes(data)
-        run = subprocess.run(
-            [*build, "--keep_going", "//rules/..."],
-            cwd=work,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-        )
-        pattern = r"error: `(check_\w+)` has goals that its tactic doesn't prove"
-        rejected = set(re.findall(pattern, run.stdout))
-        if run.returncode == 0 or rejected != names:
-            print(run.stdout[-3000:])
-            raise SystemExit(f"Unexpected mutation diagnostics for {sorted(names ^ rejected)[:10]}")
-        print(
-            f"The compiler rejected all {len(names)} negated bodies on their own proof obligations."
-        )
+    return build, targets
+
+
+def check_negative(work, build, mutants, names, targets=("//rules/...",)):
+    for path, data in mutants.items():
+        (work / path).write_bytes(data)
+    run = subprocess.run(
+        [*build, "--keep_going", *targets],
+        cwd=work,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    pattern = r"error: `(\w+)` has goals that its tactic doesn't prove"
+    rejected = set(re.findall(pattern, run.stdout))
+    if run.returncode == 0 or rejected != names:
+        print(run.stdout[-3000:])
+        raise SystemExit(f"Unexpected mutation diagnostics for {sorted(names ^ rejected)[:10]}")
+    print(f"The compiler rejected all {len(names)} changed bodies on their own proof obligations.")
 
 
 def main():

@@ -14,18 +14,20 @@ use std::{env, fs};
 const BOOTSTRAP_RULES: &str = "../verification/rattle/variants.jsonl";
 const BOOTSTRAP_CARDS: &str = "../data/vocabulary";
 const COVERAGE: &str = "../verification/rattle/coverage.jsonl";
+const SKILL_COVERAGE: &str = "../verification/rattle/skills/coverage.jsonl";
 const SKILL_RULES: &str = "../verification/rattle/skills/variants.jsonl";
 const SKILL_CARDS: &str = "../libraries/agent-skills/cards.jsonl";
 // Updating these pins requires reviewing the source and replaying verification.
-const BOOTSTRAP_RULE_PIN: &str = "bb52e7b1f59699679e92bd0ef5644464b6dfc16f25307d50d86ec7b72c9b5044";
+const BOOTSTRAP_RULE_PIN: &str = "a7141d2f5bea994c2641160716c6a1567a8c036075929bc26a46514af5630b9a";
 const BOOTSTRAP_CATALOG_PIN: &str =
-    "2bb23a3a437edb85dbe46001208f346d80f0d11ba1b6c55cc608d61c79d3e247";
+    "482cc561795ac13aaedc0972e654e1ef17f0d8cdc4d1d538fd2a714694ac4047";
 // Clause reviews are annotations. Changing them does not change peer identities.
-const COVERAGE_PIN: &str = "e406b0b51870c0f5fe9c5d8407ec8df02395bd55fcaa475390b303dfba0d15fc";
+const COVERAGE_PIN: &str = "fb4b165024b4fb3182b7d82ab48c51501ba30cf9ae5fe8352cdf94d725222396";
 
+const SKILL_COVERAGE_PIN: &str = "b8780b1a3e02c8d83e453d2b3c9c4934da8fbc4f82d56b75772c68d70e6bbd2b";
 const SKILL_CARDS_PIN: &str = "aaede38e209dbf5688b790862f6dc6c92aa285a0c1448775de5153bc2ed12274";
-const SKILL_RULE_PIN: &str = "02dd7c9697b4ad322c7e31c007c10264c46398c9c338040d323eaeda5f306c0b";
-const SKILL_CATALOG_PIN: &str = "2ef6732eff295d4a23a3d64cc89cb31a98f05aed12b3ab36503fbe878f5c9857";
+const SKILL_RULE_PIN: &str = "6b077cbad21e29b5c92c2e3fc18e9c7a82d66901705a1907bd4acb19ea12c5e4";
+const SKILL_CATALOG_PIN: &str = "f233a60509baacdfb4e39ef9cc59e9480fe4b038f2dfa3f91cf51a4c9a9b28f7";
 
 fn digest(input: &str) -> String {
     format!("{:x}", Sha256::digest(input.as_bytes()))
@@ -70,7 +72,7 @@ fn emit(handle: &str, rule: &Value, id: usize, functions: &mut String, cases: &m
         .unwrap_or_else(|| panic!("unsupported contract form in {name}"));
     assert!(
         body.bytes()
-            .all(|c| c.is_ascii_alphanumeric() || b" _!&|()+<=>".contains(&c)),
+            .all(|c| c.is_ascii_alphanumeric() || b" _!&|()+*-<=>".contains(&c)),
         "unexpected expression in {name}"
     );
     writeln!(functions, "{sig} {{ {body} }}").unwrap();
@@ -156,19 +158,25 @@ fn main() {
         BOOTSTRAP_CARDS,
         BOOTSTRAP_RULES,
         COVERAGE,
+        SKILL_COVERAGE,
         SKILL_CARDS,
         SKILL_RULES,
         "src/json.rs",
     ] {
         println!("cargo:rerun-if-changed={input}");
     }
-    let coverage = fs::read_to_string(COVERAGE).expect("missing Bootstrap clause reviews");
-    assert_eq!(
-        digest(&coverage),
-        COVERAGE_PIN,
-        "Bootstrap coverage changed"
-    );
-    println!("cargo:rustc-env=SEMA_COVERAGE_SHA256={COVERAGE_PIN}");
+    for (path, pin, variable) in [
+        (COVERAGE, COVERAGE_PIN, "SEMA_COVERAGE_SHA256"),
+        (
+            SKILL_COVERAGE,
+            SKILL_COVERAGE_PIN,
+            "SEMA_SKILL_COVERAGE_SHA256",
+        ),
+    ] {
+        let data = fs::read_to_string(path).expect("missing clause reviews");
+        assert_eq!(digest(&data), pin, "coverage changed in {path}");
+        println!("cargo:rustc-env={variable}={pin}");
+    }
     let mut bootstrap = Vec::new();
     for entry in fs::read_dir(BOOTSTRAP_CARDS).expect("missing Bootstrap exports") {
         let path = entry.unwrap().path();

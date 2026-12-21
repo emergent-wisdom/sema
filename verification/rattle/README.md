@@ -8,11 +8,14 @@ full card ID to a function, an AnTT specification and a statement of scope.
 | [Bootstrap](variants.jsonl) | 642 | [1,284](fixtures/predicates.jsonl) |
 | [Agent Skills](skills/variants.jsonl) | 184 | [368](skills/fixtures/predicates.jsonl) |
 
-The original 617 Bootstrap rows and examples retain their bytes from
-the first verification and their card IDs from Sema revision
-`3c81b538d00181b7a7bf648930a2c319067fa92d`. Eleven rows document interpretations of
-ambiguous wording in `corrected_rule`. The next three rows brought Bootstrap to 620.
-All 620 rows and their examples retain their original bytes. The last 22
+The [rule revision guide](review.md) describes the candidate. It revises
+190 Bootstrap and 19 skill rules, with 125 and 19 input schema changes
+respectively. The process tests also run [668 Bootstrap](fixtures/regressions.jsonl)
+and [250 skill](skills/fixtures/regressions.jsonl) regression cases.
+All 642 definition IDs are preserved. The first 617 definitions retain their
+IDs from Sema revision `3c81b538d00181b7a7bf648930a2c319067fa92d`. Eleven
+rows record readings of ambiguous wording in `corrected_rule`. The next
+three definitions brought Bootstrap to 620. The last 22
 follow in alphabetical order. The [design manual](../../docs/manuals/vocabulary-design.md)
 records the rationale and alternatives for each pattern. The
 [companion](../../docs/manuals/agent-skills.md#what-entered-bootstrap)
@@ -37,7 +40,7 @@ function, specification, input types and scope. A caller can inspect both
 identities with `./sema variant EffectBarrier`. The [Rust build](../../rust/build.rs)
 checks the pinned set and compiles the supported Boolean expressions
 directly into the executable. Agents exchange JSON over MCP and can check
-the same evidence offline. Rattle runs during verification.
+the same evidence offline. For the Rust agent, Rattle runs during verification.
 
 Of the 642 Bootstrap rules, 219 check a mechanical condition, 246 require
 review of a material condition, and 177 check only part of a task that
@@ -99,8 +102,9 @@ must agree on the rule digest as well as the card ID before counting votes.
 The [demo](../../rust/README.md) applies two new checks before a handoff.
 [TargetBinding](../../docs/manuals/vocabulary-design.md#targetbinding11c2) blocks a
 write to item 42 in the wrong workspace. [EffectBarrier](../../docs/manuals/vocabulary-design.md#effectbarrier5a30)
-keeps the next step waiting when the four reports are A, B, C, C. The
-caller counts only three distinct required effects. With independent,
+holds the next step when the caller supplies an accurate count. For A, B,
+C, C the correct count is three. A false count of four can pass the bare
+predicate. In the signed demo, the receiver verifies and recounts readings. With independent,
 timely evidence for A, B, C and D and the correct workspace, both checks
 pass. The caller must establish which target each report actually concerns.
 
@@ -122,8 +126,30 @@ input provenance, distributed agreement or an entire workflow.
 
 ### Clause coverage
 
-The [coverage index](coverage.jsonl) maps the 642 Bootstrap definitions to
-their rules. It describes **what a pass would establish given the supplied
+The card governs meaning. A rule can be too weak for a particular claim
+or require extra evidence that the general word leaves to the caller.
+Work through the [failure guide](../../docs/guides/verification-gaps.md)
+and [30 replay inputs](fixtures/interpretations.jsonl) before treating a
+check as a decision.
+
+Each `sema-coverage-v2` record explicitly says
+`definition_verification: "incomplete"`. Every reviewed word has at least
+one open clause. This status concerns the fit of a rule to the entire
+definition. A verified program can implement a partial rule exactly.
+A review with every clause marked checked would still call for an
+independent assessment of whether the specification captures the word.
+
+The Rust and Rattle agents repeat the status and the full reference when
+evaluating a rule. The `coverage.open_on_pass` array lists partial and
+unchecked paths even on a failed check. After a failure, infer no individual
+clause verdict. Older responses and unreviewed local mints can lack this
+metadata. Treat them as unassessed. A review digest is edition-specific.
+Upgrade the review data with its reader. Definition IDs, rule fingerprints,
+the canonical card returned by lookup and signed messages exclude this status.
+
+The [Bootstrap index](coverage.jsonl) maps 642 definitions to their rules.
+The [Agent Skills index](skills/coverage.jsonl) maps 184 workflows to their
+own rules. Each describes **what a pass would establish given the supplied
 observations**. Reading the index runs no checks. A failed check gives no
 per-clause verdict. The classifications are review judgments. Rattle proves
 the function's agreement with its specification, leaving the mapping from
@@ -134,6 +160,7 @@ the same `ref` and optional `depth`.
 
 ```sh
 ./sema coverage Think
+./sema --library agent-skills coverage '{"ref":"BehaviorTestSlices","depth":1}'
 ./sema coverage '{"ref":"Reason","depth":1}'
 sema coverage Reason --depth 1     # Python CLI from this revision
 ```
@@ -156,11 +183,13 @@ not define an independently executable test for the clause.
 The 4,377 entries preserve source positions. They cover one mechanism per
 card, each precondition, invariant, postcondition, failure mode, parameter
 and signature entry, and each data schema as one value. A compound entry
-is partial if a material part remains open. The 712 checked, 2,162 partial
-and 1,503 unchecked entries differ in importance. These counts cannot
+is partial if a material part remains open. The 717 checked, 2,207 partial
+and 1,453 unchecked entries differ in importance. These counts cannot
 measure the probability that a task succeeded. The separate payload
-validator handles schemas. The optional Agent Skills library has its own
-rules and scope notes and has no Bootstrap review records.
+validator handles schemas. The [skills manual](../../docs/manuals/agent-skills.md) shows what the
+rule covers for each of the 552 workflow, completion and failure clauses.
+Of those, 117 are checked on the supplied inputs, 422 partial and 13
+unchecked. The 111 direct skill links are independent of the Bootstrap graph.
 
 ### When a decision depends on another rule
 
@@ -191,19 +220,21 @@ operation and that their evidence is consistent.
 
 ### Updating coverage without changing identities
 
-The review has a separate SHA-256 pin. It contributes no bytes to the
+Each review index has a separate SHA-256 pin. It contributes no bytes to the
 card, rule, catalog roots or handshake. Peers that agree on a rule can
 have different reviews. If local policy requires a particular review,
 check that pin independently.
 
 For a review correction, edit the corresponding compact UTF-8 line in
-`coverage.jsonl`. Keep rows ordered by handle. Review the clause against
+`coverage.jsonl` or `skills/coverage.jsonl`. Keep rows ordered by handle.
+Review the clause against
 the original text, typed inputs and predicate. Try to produce a passing
 case that violates the claimed condition. If one exists under the stated
 assumptions, narrow the claim. Update the reviewed digest in
 [`coverage.py`](../../src/sema/core/coverage.py) and
 [`build.rs`](../../rust/build.rs), then run the offline check and
 `python3 -B -m unittest verification.rattle.test_clause_coverage`.
+For skill reviews also run `python3 scripts/generate_design_manual.py`.
 The verifier checks source values, bindings, input names, direct links
 and the reviewed bytes. It cannot decide whether a review is sound.
 
@@ -267,8 +298,8 @@ The recorded Linux builds used `--define checked=off`, which
 Replay checks the theorem, typing and contracts for each of the 35 rule
 libraries and the pilot. For each of the 36 programs it checks the
 executable, theorem and verdict, compares the executable byte for byte
-with its verdict and runs it. The original build and a fresh replay from
-the pinned Git revision on x86-64 Linux agreed on all 216 output digests.
+with its verdict and runs it. The candidate build and a fresh replay from
+the pinned source archive on x86-64 Linux agreed on all 216 output digests.
 
 The optional `--negative` step negates all 826 function bodies together
 while keeping the specifications fixed. The recorded compiler rejected

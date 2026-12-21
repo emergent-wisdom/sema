@@ -129,10 +129,15 @@ fn selected_libraries_have_independent_rules_and_contexts() {
         .iter()
         .map(|t| t["name"].as_str().unwrap())
         .collect();
-    for available in ["sema_check", "sema_variant", "sema_coordinate"] {
+    for available in [
+        "sema_check",
+        "sema_variant",
+        "sema_coordinate",
+        "sema_coverage",
+    ] {
         assert!(tools.contains(&available));
     }
-    for unavailable in ["sema_tally", "sema_mint", "sema_coverage"] {
+    for unavailable in ["sema_tally", "sema_mint"] {
         assert!(!tools.contains(&unavailable));
     }
     let base_root = call(&mut bootstrap, "sema_root", json!({}));
@@ -155,6 +160,24 @@ fn selected_libraries_have_independent_rules_and_contexts() {
     let skill = "BehaviorTestSlices";
     let card = call(&mut skills, "sema_lookup", json!({"ref":skill}));
     assert_eq!(card["sema_ref"], "BehaviorTestSlices#2255");
+    let reviews = call(&mut skills, "sema_coverage", json!({"ref":skill,"depth":1}));
+    assert_eq!(reviews["count"], 3);
+    assert_eq!(
+        reviews["records"][skill]["clauses"][2]["path"],
+        "/failure_modes/0"
+    );
+    assert_eq!(reviews["records"][skill]["clauses"][2]["status"], "partial");
+    assert_eq!(
+        reviews["records"]["DeepModuleDesign"]["handle"],
+        "DeepModuleDesign"
+    );
+    rejects(&mut skills, "sema_coverage", json!({"ref":"Think"}));
+    rejects(&mut bootstrap, "sema_coverage", json!({"ref":skill}));
+    rejects(
+        &mut skills,
+        "sema_coverage",
+        json!({"ref":"BehaviorTestSlices#aaaa"}),
+    );
     let proposal = call(&mut skills, "sema_propose_context", json!({"refs":[skill]}));
     let poll = call(
         &mut bootstrap,

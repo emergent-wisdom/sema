@@ -40,6 +40,7 @@ RUN apt-get update \
 # imported at runtime.
 COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
 COPY verification/rattle/coverage.jsonl ./verification/rattle/coverage.jsonl
+COPY verification/rattle/skills/coverage.jsonl ./verification/rattle/skills/coverage.jsonl
 COPY src/ ./src/
 COPY data/ ./data/
 COPY docs/ ./docs/

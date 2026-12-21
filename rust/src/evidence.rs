@@ -362,6 +362,7 @@ pub(crate) fn call(tool: &str, args: &Value, state: &Session) -> Answer {
     }
     Ok(json!({
         "result":if pass {"PASS"} else {"FAIL"},"result_scope":"signed_observations",
+        "definition_verification":check["definition_verification"],
         "ref":REF,"run":policy.run,"target":policy.target,"policy_sha256":policy.digest,
         "claimed_count":count,"claim_matches":matches,"established_count":seen.established.len(),
         "established":seen.established,"missing":missing,"contradicted":seen.contradicted,

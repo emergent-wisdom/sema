@@ -179,19 +179,30 @@ def compact_json(value):
 
 
 def check_original_bootstrap():
-    # New rows follow both verified editions. Native lookup order may change.
+    # Definitions keep their original order and full IDs through rule revisions.
+    lines = (RATTLE / "variants.jsonl").read_bytes().splitlines()
+    refs = [json.loads(line)["variant"]["ref"] for line in lines]
+    for size, digest in (
+        (617, "0ce5d8ecf9af44da8fc7564cf693ace1a4648ca8d52d016f74c25553c6b14aaf"),
+        (620, "2d02f1cfc64c59914db0eb93dc300fb3227efec444540f525495c76801ffefde"),
+        (642, "f15667da45c69e61182551cb796600ff45e77ec57e00b249711712543c119c8b"),
+    ):
+        identities = b"".join(compact_json(ref) + b"\n" for ref in refs[:size])
+        assert hashlib.sha256(identities).hexdigest() == digest
+
+    # Pin the revised rule and fixture prefixes separately from definition identity.
     for path, size, expected in (
-        ("variants.jsonl", 617, "1ae6feb7b84c2d58029206a8e2f5a62c1f23aeb35802548c0f2c5dfd0f7125fb"),
-        ("variants.jsonl", 620, "87e5e47d4740e71bdfcab9b6a71200b097910f6d00f26b95f18cd6fe4a2eaa89"),
+        ("variants.jsonl", 617, "3512a8255f89a57b70c01cc48ec8ee4a54ad8cc17b22de08e6316fc9fd264f15"),
+        ("variants.jsonl", 620, "4bb678b51daa0eadf1d67b4e0614295f5072ac46af555a8559fc538473e13b4d"),
         (
             "fixtures/predicates.jsonl",
             1234,
-            "8a60ff267b79b82e1e419cf782d7c510b8913841f2828a5521d3c8749f017bb6",
+            "c6e25d80eb3c677c634f1b7a98c2076898d95aca4de2f5cb375dade7510bfb82",
         ),
         (
             "fixtures/predicates.jsonl",
             1240,
-            "50daffbf641522687697a05c7fd57c8c57870dd06ae52bc6f7c0478becca4c72",
+            "bcdc8a23465edd8497309b24a3a15fb10bbecda622f1baf37d7f64baeba1b37a",
         ),
     ):
         prefix = (RATTLE / path).read_bytes().splitlines(keepends=True)[:size]
@@ -208,7 +219,7 @@ def check_previous_edition(tool, records):
     # The previous edition remains a usable subset, but no longer names the whole library.
     previous = dict(list(records.items())[:620])
     digest = catalog_digest(previous)
-    assert digest == "429773b1036cab2c93c23b8abe45504c25ceeb978b526954f766c5ac023568fc"
+    assert digest == "73c1b23c14b076e89f92f3de2f2ba7e625d3b11ce261c92d56b920782b07a86e"
     names = sorted(previous)
     cards = [previous[name]["bootstrap"] for name in names]
     root = _compute_context_hash(cards, names, 64)
@@ -280,13 +291,16 @@ def direct_targets(card):
     return sorted({ref.split("#")[0].removeprefix("sema:") for _, _, ref in links(card)})
 
 
-def check_coverage(tool, cards, variants):
-    rows = list(map(json.loads, (RATTLE / "coverage.jsonl").read_bytes().splitlines()))
+def check_coverage(tool, cards, variants, *, skills=False):
+    directory = RATTLE / "skills" if skills else RATTLE
+    rows = list(map(json.loads, (directory / "coverage.jsonl").read_bytes().splitlines()))
     assert [row["handle"] for row in rows] == sorted(cards)
     reviews = {row["handle"]: row for row in rows}
     summaries = {
         name: {
             "tool": "sema_coverage",
+            "definition_verification": "incomplete",
+            "open_on_pass": [c["path"] for c in row["clauses"] if c["status"] != "checked"],
             **{
                 status: sum(clause["status"] == status for clause in row["clauses"])
                 for status in ("checked", "partial", "unchecked")
@@ -297,6 +311,8 @@ def check_coverage(tool, cards, variants):
     edge_count = 0
     for name, card in cards.items():
         row = reviews[name]
+        assert row["definition_verification"] == "incomplete"
+        assert summaries[name]["open_on_pass"]
         assert row["ref"] == card["sema_id"] and row["variant_sha256"] == variants[name]
         direct = list(links(card))
         assert len(row["dependencies"]) == len(direct)
@@ -328,8 +344,13 @@ def check_coverage(tool, cards, variants):
             assert resolved["variant"][key] == row[key]
         expanded = tool("resolve", handle=name)
         assert expanded["coverage"] == {h: summaries[h] for h in expanded["patterns"]}
-    assert edge_count == 1632
-    for name in ("Vote", "OptimisticSolver", "EmpathySim"):
+    assert edge_count == (111 if skills else 1632)
+    probes = (
+        ("BehaviorTestSlices", "InProductUpgradePrompt", "LarkMeetingDigest")
+        if skills
+        else ("Vote", "OptimisticSolver", "EmpathySim")
+    )
+    for name in probes:
         targets = {name}
         for _ in range(3):
             targets |= {child for h in targets for child in direct_targets(cards[h])}
@@ -350,7 +371,10 @@ def check_predicates(tool, variants, directory, cards, summaries):
         assert result["predicate_result"] is expected, (vector, result)
         assert result["variant_sha256"] == variants[name], name
         assert result["result_scope"] == "predicate_only"
-        assert result["coverage"] == summaries.get(name)
+        assert result["coverage"] == summaries[name]
+        assert result["ref"] == cards[name]["sema_id"]
+        assert result["definition_verification"] == "incomplete"
+        assert ("predicate passed" if expected else "predicate failed") in result["message"]
         assert result["direct_dependencies"] == {
             "included": [],
             "separate": direct_targets(cards[name]),
@@ -364,10 +388,12 @@ def check_predicates(tool, variants, directory, cards, summaries):
         batch = tool("coordinate", context=context, observations=observations)
         assert batch["result"] == ("PASS" if expected else "FAIL")
         assert batch["result_scope"] == "predicate_only"
+        assert batch["definition_verification"] == "incomplete"
         assert batch["variant_hash"] == context["variant_hash"]
         assert [row["handle"] for row in batch["checks"]] == sorted(variants)
         for row in batch["checks"]:
             assert row["predicate_result"] is expected
+            assert row["definition_verification"] == "incomplete"
             assert row["variant_sha256"] == variants[row["handle"]]
             assert row["coverage"] == summaries.get(row["handle"])
             assert row["direct_dependencies"] == {
@@ -497,8 +523,8 @@ def check_agent_skills(binary, cwd):
             compare_handshakes(tool, scope, digest, digest[:16], roots[key + "_scheme"])
 
         sample = "AdCreativeTestBrief"
-        tool("coverage", ref=sample, error=True)
-        assert tool("resolve", ref=sample)["coverage"] is None
+        summaries = check_coverage(tool, cards, variants, skills=True)
+        tool("coverage", ref="Vote", error=True)
         hit = tool("search", query=sample, category="Economics", limit=1)[0]
         assert hit["sema_ref"] == cards[sample]["sema_ref"]
         compare_handshakes(tool, sample, identities[sample]["hash"], identities[sample]["stub"])
@@ -539,12 +565,12 @@ def check_agent_skills(binary, cwd):
                 references += 1
             reply = tool("resolve", handle=handle, depth=1)
             resolved = reply["patterns"]
-            assert reply["coverage"] == dict.fromkeys(resolved)
+            assert reply["coverage"] == {h: summaries[h] for h in resolved}
             assert set(resolved) == {handle, *(by_id[target]["handle"] for target in dependencies)}
             for name, pattern in resolved.items():
                 assert pattern["sema_id"] == cards[name]["sema_id"], (handle, name)
         assert references == 200
-        check_predicates(tool, variants, RATTLE / "skills", cards, {})
+        check_predicates(tool, variants, RATTLE / "skills", cards, summaries)
         check_contexts(tool, cards, variants, [sample, "BehaviorTestSlices"])
 
         probe = {

@@ -100,13 +100,22 @@ fn evaluate(state: &session::Session, id: usize, args: &Value, batch: &[usize]) 
         a.push(n);
     }
     let outcome = state.library.run(id, &a);
+    let coverage = &state.reviews.get(id).ok_or("Missing rule review")?.summary;
+    let message = if outcome {
+        "Only this predicate passed. Check the definition, evidence, relevant open clauses and required dependencies before acting."
+    } else {
+        "This predicate failed. It gives no clause verdicts. Hold actions requiring this check and review whether the rule fits the claim."
+    };
     Ok(serde_json::json!({
         "handle":field(rec,"handle"),
         "predicate_result":outcome,
         "kind":field(variant,"kind"),
         "scope":field(variant,"scope"),
         "result_scope":"predicate_only",
-        "coverage":state.reviews.get(id).map(|review| &review.summary),
+        "ref":field(variant,"ref"),
+        "definition_verification":coverage["definition_verification"],
+        "message":message,
+        "coverage":coverage,
         "direct_dependencies":coverage::direct(id, batch, &state.rows)?,
         "variant_sha256":field(rec,"variant_sha256")
     })

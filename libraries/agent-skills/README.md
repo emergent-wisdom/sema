@@ -13,7 +13,7 @@ The linked instructions, tools and assets retain their upstream terms.
 ## Browse in Rust
 
 The [Agent Skills companion](../../docs/manuals/agent-skills.md) includes one
-review example and one caller decision for every skill. The Rust executable
+review example, a caller decision and a clause review for every skill. The Rust executable
 opens this library read-only. The [Rattle variants](../../verification/rattle/skills/variants.jsonl)
 are bound to the same full card IDs. Their [checks and limits](../../verification/rattle/README.md)
 are independent of the Python installation and the original ZIP.
@@ -21,6 +21,7 @@ are independent of the Python installation and the original ZIP.
 ```sh
 ./sema --library agent-skills demo
 ./sema --library agent-skills variant BehaviorTestSlices
+./sema --library agent-skills coverage '{"ref":"BehaviorTestSlices","depth":1}'
 ./sema --library agent-skills search tdd
 ./sema --library agent-skills lookup BehaviorTestSlices
 ./sema --library agent-skills mcp
@@ -32,7 +33,8 @@ For each new edition, keep the full identity in [design.json](design.json)
 alongside each diagnostic example and caller decision. Review both whenever
 the identity changes. Edit [introduction.md](introduction.md) for the scope
 and promotion discussion. Review each rule, scope and example pair against
-the same card ID and refresh the compiler evidence for any rule change.
+the same card ID. Update the [clause reviews](../../verification/rattle/skills/coverage.jsonl)
+and their separate pins. Refresh the compiler evidence for any rule change.
 Then run `python3 scripts/generate_design_manual.py`
 from the repository root to regenerate both volumes. The verification workflow
 checks them together. The skill definitions, library roots and native loader
@@ -70,6 +72,7 @@ leaving the normal active library unchanged.
   python3 -B -m sema.cli.main install "$work/release/library.json"
   python3 -B -m sema.cli.main use agent-skills
   python3 -B -m sema.cli.main show BehaviorTestSlices
+  python3 -B -m sema.cli.main coverage BehaviorTestSlices --depth 1
 )
 ```
 

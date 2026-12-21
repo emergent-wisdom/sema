@@ -46,6 +46,7 @@ def release(tmp_path, monkeypatch, verifier):
         "data/graph.json": b"{}",
         "data/presets/full.txt": b"Example",
         "verification/rattle/coverage.jsonl": b'{"handle":"Example"}\n',
+        "verification/rattle/skills/coverage.jsonl": b'{"handle":"ExampleSkill"}\n',
         ".claude-plugin/plugin.json": b"{}",
         "skills/sema-usage/SKILL.md": b"Public instructions",
         "docs/specification/canonicalization-v2-test-vectors.json": b"[]",
@@ -78,6 +79,7 @@ def release(tmp_path, monkeypatch, verifier):
         "sema/data/vocabulary/Example.json": sources["data/vocabulary/Example.json"],
         "sema/data/taxonomy.db": sources["data/taxonomy.db"],
         "sema/data/coverage.jsonl": sources["verification/rattle/coverage.jsonl"],
+        "sema/data/skills/coverage.jsonl": sources["verification/rattle/skills/coverage.jsonl"],
         "sema/data/graph.json": b"{}",
         "sema/data/presets/full.txt": b"Example",
         "sema/.claude-plugin/plugin.json": b"{}",
@@ -130,7 +132,15 @@ def test_missing_license_metadata_fails_even_when_archives_agree(verifier, relea
 
 @pytest.mark.parametrize("target,prefix", [("wheel", "sema/"), ("sdist", "")])
 @pytest.mark.parametrize(
-    "mutation", ["extra", "missing_card", "altered_card", "altered_db", "missing_coverage"]
+    "mutation",
+    [
+        "extra",
+        "missing_card",
+        "altered_card",
+        "altered_db",
+        "missing_coverage",
+        "missing_skill_coverage",
+    ],
 )
 def test_rejects_unapproved_or_incomplete_payload(verifier, release, target, prefix, mutation):
     root, dist, wheel, sdist = release
@@ -142,8 +152,10 @@ def test_rejects_unapproved_or_incomplete_payload(verifier, release, target, pre
         del files[card]
     elif mutation == "altered_card":
         files[card] = b"{}"
-    elif mutation == "missing_coverage":
+    elif mutation in {"missing_coverage", "missing_skill_coverage"}:
         folder = "sema/data" if target == "wheel" else "verification/rattle"
+        if mutation == "missing_skill_coverage":
+            folder += "/skills"
         del files[folder + "/coverage.jsonl"]
     else:
         files[prefix + "data/taxonomy.db"] = b"Other database"

@@ -2,6 +2,7 @@
 
 import json
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -27,7 +28,41 @@ def test_bundled_reviews_match_the_full_bootstrap(bootstrap):
         assert report["count"] == 1
         row = report["records"][handle]
         assert row["ref"] == card["sema_id"]
-        assert row["schema"] == "sema-coverage-v1"
+        assert row["schema"] == "sema-coverage-v2"
+        assert row["definition_verification"] == "incomplete"
+        assert any(c["status"] != "checked" for c in row["clauses"])
+
+
+def test_active_skills_and_dependency_pins(bootstrap):
+    path = Path(__file__).resolve().parents[4] / "libraries/agent-skills/cards.jsonl"
+    if not path.is_file():
+        pytest.skip("Agent Skills definitions are a separate install")
+    skills = {c["handle"]: c for c in map(json.loads, path.read_bytes().splitlines())}
+    assert coverage._reviews(skills=True).keys() == skills.keys()
+    cards = bootstrap.registry | skills
+    for name, card in skills.items():
+        report = coverage.coverage_report(cards, card["sema_id"], 1)
+        review = report["records"][name]
+        assert len(review["clauses"]) == 3
+        assert review["schema"] == "sema-coverage-v2"
+        assert review["definition_verification"] == "incomplete"
+        assert any(c["status"] != "checked" for c in review["clauses"])
+        assert report["records"].keys() == {name, *(d["handle"] for d in review["dependencies"])}
+    with pytest.raises(ValueError, match="Unknown pattern"):
+        coverage.coverage_report(bootstrap.registry, "BehaviorTestSlices")
+    with pytest.raises(ValueError, match="Reference does not match"):
+        coverage.coverage_report(skills, "BehaviorTestSlices#aaaa")
+    cards["DeepModuleDesign"] = dict(cards["DeepModuleDesign"], mechanism="Local revision")
+    with pytest.raises(ValueError, match="DeepModuleDesign"):
+        coverage.coverage_report(cards, "BehaviorTestSlices")
+
+
+def test_review_pins_are_independent(monkeypatch):
+    coverage._reviews.cache_clear()
+    monkeypatch.setattr(coverage, "SKILL_COVERAGE_SHA256", "0" * 64)
+    with pytest.raises(ValueError, match="Agent Skills clause review digest mismatch"):
+        coverage._reviews(skills=True)
+    assert len(coverage._reviews()) == 642
 
 
 def test_depth_and_distinct_targets(bootstrap):

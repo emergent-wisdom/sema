@@ -2509,7 +2509,7 @@ def main():
     resolve.add_argument("handle")
 
     coverage = subparsers.add_parser(
-        "coverage", help="Show what a Bootstrap rule checks and what needs review (JSON)"
+        "coverage", help="Show what a bundled rule checks and what needs review (JSON)"
     )
     coverage.add_argument("ref", help="Handle, Handle#stub, or full Sema ID")
     coverage.add_argument(

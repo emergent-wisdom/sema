@@ -2,11 +2,12 @@
 // They never enter a workspace record, a card hash or a peer's proposal.
 use crate::json::{parse, quote, Value};
 use crate::session::Session;
-use crate::{boot, field, identity, protocol, Answer};
+use crate::{boot, field, identity, protocol, Answer, Library};
 use serde_json::{json, Value as Json};
 use std::collections::{BTreeSet, VecDeque};
 
 const SOURCE: &str = include_str!("../../verification/rattle/coverage.jsonl");
+const SKILLS: &str = include_str!("../../verification/rattle/skills/coverage.jsonl");
 
 pub struct Review {
     raw: &'static str,
@@ -39,7 +40,8 @@ fn validate(raw: &str, row: &Value, rows: &[Value]) -> Result<Json, String> {
     let handle = field(row, "handle");
     let review = parse(raw).ok_or("Malformed clause review")?;
     let rule = row.get("variant").ok_or("Missing variant")?;
-    if field(&review, "schema") != "sema-coverage-v1"
+    if field(&review, "schema") != "sema-coverage-v2"
+        || field(&review, "definition_verification") != "incomplete"
         || field(&review, "handle") != handle
         || field(&review, "ref") != field(boot(row), "sema_id")
         || field(&review, "variant_sha256") != field(row, "variant_sha256")
@@ -79,7 +81,11 @@ fn validate(raw: &str, row: &Value, rows: &[Value]) -> Result<Json, String> {
         return Err(format!("Missing clauses for {handle}"));
     };
     let (mut checked, mut partial, mut unchecked) = (0, 0, 0);
+    let mut open = Vec::new();
     for clause in clauses {
+        if field(clause, "status") != "checked" {
+            open.push(field(clause, "path"));
+        }
         match field(clause, "status") {
             "checked" => checked += 1,
             "partial" => partial += 1,
@@ -87,16 +93,24 @@ fn validate(raw: &str, row: &Value, rows: &[Value]) -> Result<Json, String> {
             _ => return Err(format!("Invalid clause status for {handle}")),
         }
     }
-    Ok(json!({"tool":"sema_coverage","checked":checked,"partial":partial,"unchecked":unchecked}))
+    Ok(json!({
+        "tool":"sema_coverage", "definition_verification":field(&review, "definition_verification"),
+        "checked":checked, "partial":partial, "unchecked":unchecked, "open_on_pass":open
+    }))
 }
 
-pub fn load(rows: &[Value]) -> Result<Vec<Review>, String> {
-    if identity::sha256(SOURCE.as_bytes()) != env!("SEMA_COVERAGE_SHA256")
-        || SOURCE.lines().count() != rows.len()
-    {
-        return Err("Bootstrap clause review digest or size mismatch".into());
+pub fn load(library: Library, rows: &[Value]) -> Result<Vec<Review>, String> {
+    let (source, pin) = match library {
+        Library::Bootstrap => (SOURCE, env!("SEMA_COVERAGE_SHA256")),
+        Library::AgentSkills => (SKILLS, env!("SEMA_SKILL_COVERAGE_SHA256")),
+    };
+    if identity::sha256(source.as_bytes()) != pin || source.lines().count() != rows.len() {
+        return Err(format!(
+            "{} clause review digest or size mismatch",
+            library.name()
+        ));
     }
-    SOURCE
+    source
         .lines()
         .zip(rows)
         .map(|(raw, row)| {
@@ -190,6 +204,7 @@ mod tests {
         for path in [
             "/ref",
             "/variant_sha256",
+            "/definition_verification",
             "/dependencies/0/variant_sha256",
             "/dependencies/0/alias",
             "/dependencies/0/status",

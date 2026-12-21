@@ -15,6 +15,7 @@ check its full identity before using that expectation to review an implementatio
 ```sh
 ./sema --library agent-skills demo
 ./sema --library agent-skills variant BehaviorTestSlices
+./sema --library agent-skills coverage '{"ref":"BehaviorTestSlices","depth":1}'
 ./sema --library agent-skills search "tdd"
 ./sema --library agent-skills resolve '{"handle":"DocumentedDesignInterview","depth":1}'
 ```
@@ -24,6 +25,18 @@ The skills retain their 0.2.0 definitions. Their separate
 [Rattle rules](../../verification/rattle/README.md) check evidence supplied
 by the caller. The source link opens the original instructions. Installing
 a card leaves the upstream software untouched.
+
+## When the check covers only part of the work
+
+The card defines the workflow. The rule tests a particular claim about it.
+For example, `ReactPerformanceReview` can pass after removing one wait even
+if the code download triples. A receiver protecting a download budget needs
+the byte counts and a separate limit. A receiver checking only whether the
+wait was removed can proceed on trustworthy measurements of that change.
+
+Read the clause notes after either answer. Ask for the missing evidence
+that the next decision depends on. Keep agreed requirements in force until
+both parties explicitly change the plan. See [failure cases and recovery](../guides/verification-gaps.md).
 
 ## What entered Bootstrap
 
@@ -64,6 +77,21 @@ mechanism can still be useful here.
 is a diagnostic example. **Caller judgment** identifies a choice the caller
 retains. These notes and the rule sit outside the card identity. Follow a
 linked dependency to see the local definition used by this edition.
+
+Each skill has three reviewed clauses. Read **Workflow** for the mechanism,
+**Completion** for the desired result and **Failure** for the risk the
+workflow addresses. A `checked` clause follows from a pass given the stated
+input meanings and truthful observations. For a failure, that means the
+pass excludes it on those assumptions. `partial` identifies an open part.
+`unchecked` means the rule provides no evidence about the clause.
+**Verification of the full definition is incomplete for every skill in this
+edition.** Use the three notes to decide which observations matter to the
+next step. When a review is missing, leave the question open.
+
+Use the coverage command above to see the observations behind each judgment.
+Depth one also shows the reviews of directly referenced skills. Those links
+identify separate checks. Looking them up never runs them. A stronger review
+can change the notes while preserving the original card and rule identities.
 
 **Mechanical** means the core result can be checked against supplied
 observations, such as a set of returned IDs. **Assisted** means a reviewer

@@ -28,6 +28,7 @@ FORCE_INCLUDE = {
     "data/graph.json": "sema/data/graph.json",
     "data/presets": "sema/data/presets",
     "verification/rattle/coverage.jsonl": "sema/data/coverage.jsonl",
+    "verification/rattle/skills/coverage.jsonl": "sema/data/skills/coverage.jsonl",
     ".claude-plugin": "sema/.claude-plugin",
     "skills": "sema/skills",
     "docs/specification/canonicalization-v2-test-vectors.json": "sema/specification/canonicalization-v2-test-vectors.json",

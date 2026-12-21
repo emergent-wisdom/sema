@@ -21,6 +21,26 @@ class CoverageTest(unittest.TestCase):
         cls.data = (ROOT / "coverage.jsonl").read_bytes()
         cls.rows = {r["handle"]: r for r in map(json.loads, cls.data.splitlines())}
 
+    def test_complete_and_pinned_skill_index(self):
+        src = ROOT.parents[1] / "libraries/agent-skills/cards.jsonl"
+        cards = {r["handle"]: r for r in map(json.loads, src.read_bytes().splitlines())}
+        rules = list(map(json.loads, (ROOT / "skills/variants.jsonl").read_bytes().splitlines()))
+        data = verify.SKILL_COVERAGE.read_bytes()
+        self.assertEqual(len(cards), 184)
+        self.assertTrue(cards.keys().isdisjoint(self.cards))
+        self.assertEqual(verify_coverage(data, cards, rules, skills=True), (552, 111))
+        with self.assertRaisesRegex(ValueError, "coverage digest"):
+            verify_coverage(data, cards, rules)  # Cannot use the Bootstrap pin.
+        for value, error in (
+            (data.split(b"\n", 1)[1], "one coverage row"),
+            (data.replace(b'"status":"partial"', b'"status":"checked"', 1), "coverage digest"),
+            (data.replace(b'"status":"separate"', b'"status":"checked"', 1), "dependencies"),
+        ):
+            with self.subTest(error=error), patch.object(verify, "SKILL_COVERAGE") as source:
+                source.read_bytes.return_value = value
+                with self.assertRaisesRegex(SystemExit, error):
+                    verify.assemble()
+
     def test_complete_bootstrap(self):
         self.assertEqual(len(self.rows), 642)
         self.assertEqual(verify_coverage(self.data, self.cards, self.rules), (4377, 1632))
@@ -98,6 +118,17 @@ class CoverageTest(unittest.TestCase):
             row["clauses"][0].update(change)
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check_row(row, self.cards[name], self.by_name)
+
+    def test_review_cannot_claim_whole_definition_verification(self):
+        for changed, error in (
+            (self.data.replace(b'"incomplete"', b'"complete"', 1), "definition_verification"),
+            (
+                self.data.replace(b'"definition_verification":"incomplete"', b'"complete":true', 1),
+                "coverage fields",
+            ),
+        ):
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                verify_coverage(changed, self.cards, self.rules)
 
     def test_dependency_cannot_be_omitted_or_treated_as_checked(self):
         for name in ("Vote", "DensityRatchet"):

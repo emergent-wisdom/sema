@@ -22,8 +22,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check recorded Rattle inputs
-        run: python3 -B verification/rattle/verify.py
-      - name: Check Bootstrap clause coverage and rejection of stale reviews
+        run: |
+          python3 -B verification/rattle/verify.py
+      - name: Check both design manuals against the reviewed rules
+        run: python3 -B scripts/generate_design_manual.py --check
+      - name: Check both clause indexes and rejection of stale reviews
         run: python3 -B -m unittest verification.rattle.test_clause_coverage
       - name: Rebuild the offline skills package
         run: python3 -B libraries/agent-skills/pack.py --output-dir "$RUNNER_TEMP/agent-skills"
@@ -38,6 +41,7 @@ jobs:
           ./sema --library agent-skills demo
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema
+          python3 -B rust/tests/repaired_rules.py rust/target/release/sema
       - name: Verify independent sensor readings over the CLI and MCP
         run: |
           python3 -m pip install 'cryptography>=40'

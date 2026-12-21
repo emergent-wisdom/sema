@@ -19,7 +19,7 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   search TEXT           Search by keywords
   lookup REF            Read a card
   variant REF           Inspect its rule, input schema and verification scope
-  coverage REF | JSON   Inspect Bootstrap clauses and dependencies (depth defaults to 0)
+  coverage REF | JSON   Inspect clauses and dependencies (depth defaults to 0)
   check JSON            Evaluate the rule on typed observations
   payload JSON          Validate an instance against the card's data schema
   handshake JSON        Compare a definition and optionally its executable rule

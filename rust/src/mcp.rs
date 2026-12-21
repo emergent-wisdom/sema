@@ -15,11 +15,11 @@ const TOOLS: &[(&str, &str, &str)] = &[
         ("sema_search", "Find cards by query.",
             r#"{"type":"object","properties":{"query":{"type":"string"},"category":{"type":"string"},"layer":{"type":"string"},"limit":{"type":"integer"}},"required":["query"],"additionalProperties":false}"#),
         ("sema_resolve", "Expand a handle with dependency and coverage summaries, or use ref for a full record with its rule and clause review when available.", r#"{"type":"object","properties":{"ref":{"type":"string"},"handle":{"type":"string"},"depth":{"type":"integer"}},"anyOf":[{"required":["ref"]},{"required":["handle"]}],"additionalProperties":false}"#),
-        ("sema_lookup", "Look up a card's canonical reference.", REFERENCE),
-        ("sema_variant", "Read the Rattle variant and its check inputs for a card.", REFERENCE),
-        ("sema_coverage", "Inspect a Bootstrap rule clause by clause. Checked means covered on supplied inputs. Review partial and unchecked clauses separately. Depth 0 shows one card and its links. Higher depths include linked reviews once each.",
+        ("sema_lookup", "Read the authoritative card definition. To inspect its separate verification limits use sema_coverage.", REFERENCE),
+        ("sema_variant", "Read a scoped Rattle rule and its inputs. Use sema_lookup for meaning and sema_coverage for limits.", REFERENCE),
+        ("sema_coverage", "Inspect definition_verification and the clause limits of one rule. Checked means covered on supplied inputs. Review partial and unchecked clauses separately. Depth 0 shows one card and its links. Higher depths include linked reviews once each.",
             r#"{"type":"object","properties":{"ref":{"type":"string"},"depth":{"type":"integer","minimum":0,"default":0}},"required":["ref"],"additionalProperties":false}"#),
-        ("sema_handshake", "Compare a reference with a peer. Use strict mode for full identity and your_variant to compare Rattle variants.",
+        ("sema_handshake", "Compare a reference with a peer. PROCEED means agreement only. Use strict mode for full identity and your_variant to compare Rattle rules.",
             r#"{"type":"object","properties":{"ref":{"type":"string"},"your_hash":{"type":"string"},"strict":{"type":"boolean"},"mode":{"type":"string","enum":["cooperative","strict"]},"your_scheme":{"type":"string"},"your_canonicalization":{"type":"integer"},"your_variant":{"type":"string"}},"required":["ref"],"additionalProperties":false}"#),
         ("sema_tree", "Browse categories or follow all dependencies from a reference.", r#"{"type":"object","properties":{"ref":{"type":"string"},"layer":{"type":"string"},"category":{"type":"string"},"verbose":{"type":"boolean"}},"additionalProperties":false}"#),
         ("sema_propose_context", "Propose a shared context for a set of references.",
@@ -34,7 +34,7 @@ const TOOLS: &[(&str, &str, &str)] = &[
             r#"{"type":"object","properties":{"context":{"type":"object"},"observations":{"type":"object"}},"required":["context","observations"],"additionalProperties":false}"#),
         ("sema_tally", "Replay one closed binary poll using an agreed Ballot, Quorum and Vote context. Supply authenticated member IDs and events in order. The first timely vote counts. Ties reject.",
             r#"{"type":"object","properties":{"context":{"type":"object"},"members":{"type":"array","items":{"type":"string"},"minItems":3,"maxItems":100,"uniqueItems":true},"k":{"type":"integer"},"deadline":{"type":"integer"},"closed_at":{"type":"integer"},"ballots":{"type":"array","items":{"type":"object","properties":{"voter":{"type":"string"},"at":{"type":"integer"},"support":{"type":"boolean"}},"required":["voter","at","support"],"additionalProperties":false}}},"required":["context","members","k","deadline","closed_at","ballots"],"additionalProperties":false}"#),
-        ("sema_check", "Evaluate a single Rattle predicate on supplied observations. Read scope and use sema_coverage for Bootstrap clause limits. Dependencies require separate checks.",
+        ("sema_check", "Evaluate one predicate on supplied observations. A pass or failure concerns this rule alone. Use the definition for meaning and sema_coverage for open clauses. Check required dependencies separately.",
             r#"{"type":"object","properties":{"ref":{"type":"string"},"inputs":{"type":"object"},"your_variant":{"type":"string"}},"required":["ref","inputs"],"additionalProperties":false}"#),
         ("sema_payload", "Check a JSON instance against the card's data schema. Format annotations, including date-time, do not constrain values.",
             r#"{"type":"object","properties":{"ref":{"type":"string"},"value":{}},"required":["ref","value"],"additionalProperties":false}"#),
@@ -75,8 +75,7 @@ fn list_tools(records: &crate::session::Session) -> String {
         if (name == "sema_mint" && !records.mint_allowed())
             || (matches!(name, "sema_create_claim" | "sema_verify_claim")
                 && records.policy.is_none())
-            || (matches!(name, "sema_tally" | "sema_coverage")
-                && records.library != crate::Library::Bootstrap)
+            || (name == "sema_tally" && records.library != crate::Library::Bootstrap)
         {
             continue;
         }

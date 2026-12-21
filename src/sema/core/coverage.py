@@ -1,4 +1,4 @@
-"""Read Bootstrap clause reviews for exact definitions in the active vocabulary."""
+"""Read Bootstrap and Agent Skills clause reviews for exact definitions in the active vocabulary."""
 
 import hashlib
 import json
@@ -10,22 +10,26 @@ from pathlib import Path
 from .hashing import CANONICALIZATION_V3, generate_sema_hash
 
 # Independent of both the canonical definition and the executable rule.
-COVERAGE_SHA256 = "e406b0b51870c0f5fe9c5d8407ec8df02395bd55fcaa475390b303dfba0d15fc"
+COVERAGE_SHA256 = "fb4b165024b4fb3182b7d82ab48c51501ba30cf9ae5fe8352cdf94d725222396"
+SKILL_COVERAGE_SHA256 = "b8780b1a3e02c8d83e453d2b3c9c4934da8fbc4f82d56b75772c68d70e6bbd2b"
 
 
 @cache
-def _reviews() -> dict[str, dict]:
+def _reviews(*, skills: bool = False) -> dict[str, dict]:
     """Load the bundled review only when requested, independently of the active DB."""
     package = Path(__file__).resolve().parents[1]
-    path = package / "data" / "coverage.jsonl"
+    relative = "skills/coverage.jsonl" if skills else "coverage.jsonl"
+    label = "Agent Skills" if skills else "Bootstrap"
+    digest = SKILL_COVERAGE_SHA256 if skills else COVERAGE_SHA256
+    path = package / "data" / relative
     if not path.is_file() and package.parent.name == "src":
-        path = package.parent.parent / "verification" / "rattle" / "coverage.jsonl"
+        path = package.parent.parent / "verification" / "rattle" / relative
     try:
         data = path.read_bytes()
     except OSError as exc:
-        raise ValueError("Bootstrap clause review unavailable") from exc
-    if hashlib.sha256(data).hexdigest() != COVERAGE_SHA256:
-        raise ValueError("Bootstrap clause review digest mismatch")
+        raise ValueError(f"{label} clause review unavailable") from exc
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f"{label} clause review digest mismatch")
     rows = (json.loads(line) for line in data.splitlines())
     return {row["handle"]: row for row in rows}
 
@@ -39,7 +43,10 @@ def coverage_report(registry: dict[str, dict], ref: str, depth: int = 0) -> dict
     root, requested = split_handshake_ref(ref)
     if root not in registry:
         raise ValueError(f"Unknown pattern: {root}")
+    # Catalogs have disjoint handles. Only a card with the exact ID can use a review.
     reviews = _reviews()
+    if root not in reviews:
+        reviews = _reviews(skills=True)
     checked: set[str] = set()
 
     def verified(handle: str) -> dict:

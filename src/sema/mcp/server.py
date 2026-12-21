@@ -33,7 +33,9 @@ mcp = FastMCP(
         "Sema is a shared namespace where agents mint, share, and verify cognitive patterns.\n"
         "A matching full ID identifies the same canonical definition. Agents can still "
         "interpret or apply it differently. Use `sema_coverage(ref)` to inspect which "
-        "clauses a Bootstrap rule checks and where judgment is needed.\n\n"
+        "clauses a Bootstrap or Agent Skills rule checks. The definition governs meaning. "
+        "Verification is incomplete. Check the evidence and required dependencies "
+        "before relying on a scoped result.\n\n"
         "WORKFLOW:\n"
         "1. ORIENT: `sema_graph_skeleton()` - map the terrain\n"
         "2. EXPLORE: `sema_search(query)` - find existing patterns by concept\n"
@@ -249,9 +251,11 @@ def sema_lookup(ref: str) -> str:
 
 @mcp.tool()
 def sema_coverage(ref: str, depth: Annotated[int, Field(strict=True, ge=0)] = 0) -> str:
-    """Inspect clause coverage for a Bootstrap definition in the active vocabulary.
+    """Inspect clause coverage for a Bootstrap or Agent Skills definition in the active vocabulary.
 
-    A checked clause concerns supplied inputs only. This tool does not evaluate evidence.
+    The card defines the word. Read definition_verification first. A checked clause
+    concerns supplied inputs only. This tool does not evaluate evidence. Resolve
+    required gaps before acting, and keep unrelated work moving.
     Pass a handle, Handle#stub or full Sema ID. Depth 0 shows one review and its
     separate dependency links. Increase depth to include those reviews as well.
     """

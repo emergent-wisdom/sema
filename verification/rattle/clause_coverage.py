@@ -1,4 +1,4 @@
-"""Check the Bootstrap coverage index against the cards and their recorded rules.
+"""Check the coverage indexes against the cards and their recorded rules.
 
 These are structural checks. Whether the named inputs justify a reviewer's
 classification requires reading the corresponding card and predicate together.
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from sema.core.coverage import COVERAGE_SHA256
+from sema.core.coverage import COVERAGE_SHA256, SKILL_COVERAGE_SHA256
 from sema.core.hashing import (
     canonical_json,
     extract_handle_from_ref,
@@ -108,7 +108,10 @@ def check_row(row, card, rules_by_handle):
     if generate_sema_hash(card, canonicalization=3)["full_id"] != variant["ref"]:
         raise ValueError(f"{name}: current card does not match rule ID")
     expected = {
-        "schema": "sema-coverage-v1",
+        "schema": "sema-coverage-v2",
+        # No review in this edition establishes the whole definition. Even
+        # complete path coverage would still require an adequacy review.
+        "definition_verification": "incomplete",
         "handle": name,
         "ref": variant["ref"],
         "variant_sha256": rule["variant_sha256"],
@@ -130,12 +133,12 @@ def check_row(row, card, rules_by_handle):
         raise ValueError(f"{name}: dependencies differ from direct card and rule bindings")
 
 
-def verify_coverage(data, cards, rules):
-    """Validate one sorted JSON line per Bootstrap card, using the verifier's pinned rules."""
+def verify_coverage(data, cards, rules, *, skills=False):
+    """Validate one sorted JSON line per card, using the verifier's pinned rules."""
     by_name = {r["handle"]: r for r in rules}
     lines = data.splitlines()
     if len(lines) != len(cards) or len(rules) != len(cards) or by_name.keys() != cards.keys():
-        raise ValueError("Expected one coverage row and one rule per Bootstrap card")
+        raise ValueError("Expected one coverage row and one rule per card")
     clauses = dependencies = 0
     for name, line in zip(sorted(cards), lines, strict=True):
         card = cards[name]
@@ -149,6 +152,7 @@ def verify_coverage(data, cards, rules):
         dependencies += len(row["dependencies"])
     # A change from partial to checked can preserve every structural constraint.
     # The reviewed bytes have a separate pin, independent of compiler evidence.
-    if hashlib.sha256(data).hexdigest() != COVERAGE_SHA256:
+    digest = SKILL_COVERAGE_SHA256 if skills else COVERAGE_SHA256
+    if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError("coverage digest differs from the reviewed classifications")
     return clauses, dependencies

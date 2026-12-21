@@ -53,7 +53,7 @@ pub fn coordinate(args: &Value, state: &crate::session::Session) -> Answer {
     }
     let outcome = if ok { "PASS" } else { "FAIL" };
     Ok(format!(
-        "{{\"result\":{},\"result_scope\":\"predicate_only\",\"message\":\"PASS means every named predicate accepted the supplied observations. Evidence and remaining clauses need separate review.\",\"variant_hash\":{},\"checks\":[{}]}}",
+        "{{\"result\":{},\"result_scope\":\"predicate_only\",\"definition_verification\":\"incomplete\",\"message\":\"PASS and FAIL refer to the named predicates. Check each definition, evidence and required dependencies. Hold any action that still lacks a required check.\",\"variant_hash\":{},\"checks\":[{}]}}",
         quote(outcome),
         quote(&digest),
         reports.join(",")
@@ -125,6 +125,12 @@ pub fn tally(args: &Value, rows: &[Value]) -> Answer {
             return Err("Missing binary choice".to_string());
         };
         if let Some(i) = names.iter().position(|name| *name == voter) {
+            // Only a first timely cast fills an empty slot. Later events
+            // never edit it. Authentication of the input log stays external.
+            let first_cast = choices[i].is_none();
+            if !first_cast || arrival > deadline {
+                continue;
+            }
             if !crate::rules::bootstrap::check_ballot(
                 if *support { 1 } else { 0 },
                 2,
@@ -133,14 +139,11 @@ pub fn tally(args: &Value, rows: &[Value]) -> Answer {
                 false,
                 0,
                 0,
-                false,
+                first_cast,
             ) {
                 return Err("Ballot did not satisfy its rule".to_string());
             }
-            // One immutable choice per member. The deadline is inclusive.
-            if choices[i].is_none() && arrival <= deadline {
-                choices[i] = Some(*support);
-            }
+            choices[i] = Some(*support);
         }
     }
     let mut ayes = 0u32;

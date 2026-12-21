@@ -11,12 +11,13 @@ The Bootstrap manual uses two editable sources:
     and `family_discussion`).
 
 The companion uses the card exports, introduction and design notes in
-libraries/agent-skills/ and the reviewed rules in verification/rattle/skills/.
-Every run rewrites both volumes from scratch. Do not hand-edit
+libraries/agent-skills/ and the reviewed rules and clauses in verification/rattle/skills/.
+By default this rewrites both volumes. Use --check to detect drift without writing. Do not hand-edit
 the output file or canonical exports — edit the sidecar or staged cards instead.
 
 Usage:
     python scripts/generate_design_manual.py
+    python scripts/generate_design_manual.py --check
 
 Writes:
     docs/manuals/vocabulary-design.md
@@ -25,6 +26,7 @@ Writes:
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -304,6 +306,45 @@ abstract nouns, and extension points may intentionally omit contracts that
 would merely restate the mechanism or narrow legitimate composition. Audit the
 reason for the omission; do not optimize for the number of populated fields.
 
+### When a rule and a word differ
+
+**Use the agreed definition for meaning. Use the agreed check for the
+specific claim it tests.** A Rattle proof can establish that a program meets
+a specification while the specification captures only one use of a word.
+The proof can be sound even when the choice of specification needs revision.
+
+Apply the broad-use test to a proposed rule before relying on it.
+
+1. Find a case that passes while a required part of the task is missing.
+   A fast stop can leave a broken rollback undiscovered. A pass for
+   `Brakefade` signals a warning on the tested control. A negative result
+   on that control leaves the other controls open.
+2. Find a legitimate use that this check might exclude. `Budget` permits
+   an overdraft policy. Its unsigned ledger check cannot express a negative
+   remaining balance. `StopDrill` requires repair before growth resumes.
+   A timed live retest is one specific standard of evidence for repair.
+   It remains binding in an operation whose parties required that test.
+3. Ask the sender to name the exact claim, definition ID, rule digest,
+   observations and conditions the next action relies on. Check the
+   evidence and each relevant dependency. A required failure, an unresolved
+   disagreement or missing evidence holds that action. Continue independent
+   work. A clause irrelevant to this claim need not be proved to use the word.
+4. Keep a narrower procedure with a declared rule or caller policy. Give a
+   reusable specialization a child definition when it needs its own meaning.
+   A revision to a review changes its review digest. A new check needs a new
+   rule digest and agreement. A changed definition needs a new ID and a review
+   of dependents that will adopt it. Preserve the earlier bindings for replay.
+
+**Verification of the full definition is incomplete for every word in this
+edition.** Each entry names the claim its current rule checks. Use the clause
+review to see which conditions remain open after a pass. A fresh mint or an
+edited draft may have no matching review. A missing label gives no assurance.
+
+A narrower check can still settle a useful question. If the task requires
+four distinct confirmations, three are insufficient. Once all four arrive,
+their existence alone cannot tell you whether the observations were accurate.
+See [failure cases and recovery](../guides/verification-gaps.md).
+
 ### Reading the design commentary
 
 The sidecar is review evidence, not a normative extension of the pattern. Its
@@ -410,7 +451,42 @@ def _pattern_location(pattern: dict) -> tuple[str, str]:
     return layer, category
 
 
-def render_pattern_entry(pattern: dict, commentary: dict | None) -> str:
+def reviewed_bootstrap(patterns: dict[str, dict]) -> dict[str, tuple[int, str, str]]:
+    """Only attach a reviewed scope to the same card and rule, even during staging."""
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from sema.core.coverage import _reviews
+    from sema.core.hashing import generate_sema_hash
+
+    rules = {
+        row["handle"]: row
+        for row in map(
+            json.loads, (SKILL_RULES.parent.parent / "variants.jsonl").read_bytes().splitlines()
+        )
+    }
+    out = {}
+    for number, (name, review) in enumerate(_reviews().items(), 1):
+        card = patterns.get(name)
+        rule = rules.get(name)
+        if not card or not rule or card.get("sema_id") != review["ref"]:
+            continue
+        if "/staging/" in card.get("_manual_source_path", ""):
+            continue
+        if generate_sema_hash(card, canonicalization=3)["full_id"] != review["ref"]:
+            continue
+        if (
+            review["definition_verification"] == "incomplete"
+            and rule["variant_sha256"] == review["variant_sha256"]
+            and rule["variant"]["ref"] == review["ref"]
+            and rule["variant"]["scope"] == review["scope"]
+        ):
+            mechanism = next(c for c in review["clauses"] if c["path"] == "/mechanism")
+            out[name] = (number, review["scope"], mechanism["note"])
+    return out
+
+
+def render_pattern_entry(
+    pattern: dict, commentary: dict | None, review: tuple[int, str, str] | None = None
+) -> str:
     meta = pattern.get("_meta") or {}
     layer, category = _pattern_location(pattern)
     tier = meta.get("tier")
@@ -575,6 +651,21 @@ def render_pattern_entry(pattern: dict, commentary: dict | None) -> str:
         lines.append(f"**In the family.** {family}")
         lines.append("")
 
+    if review:
+        number, scope, note = review
+        lines.extend(
+            [
+                f"**Rattle check**  {scope}",
+                "",
+                *([f"**Interpretation**  {note}", ""] if note != scope else []),
+                f"[Clause review](../../verification/rattle/coverage.jsonl#L{number}) · "
+                f"`./sema coverage {pattern['handle']}`",
+                "",
+            ]
+        )
+    else:
+        lines.extend(["**Verification status unknown.** No matching review for this draft.", ""])
+
     # Lineage.
     if extends:
         lines.append(f"**Extends (exact parent).** `{extends}`")
@@ -632,6 +723,7 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "",
     ]
 
+    reviews = reviewed_bootstrap(patterns) if patterns else {}
     body: list[str] = []
     by_layer: dict[str, dict[str, list[str]]] = {layer: {} for layer in LAYER_ORDER}
     unknown: list[str] = []
@@ -655,7 +747,9 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
             body.append(f"### {layer}/{category} ({len(handles)})")
             body.append("")
             for handle in handles:
-                body.append(render_pattern_entry(patterns[handle], sidecar.get(handle)))
+                body.append(
+                    render_pattern_entry(patterns[handle], sidecar.get(handle), reviews.get(handle))
+                )
                 body.append("")
 
     if unknown:
@@ -693,6 +787,7 @@ def render_skill_manual(directory: Path) -> str:
 
     groups: dict[str, list[str]] = {"mechanical": [], "assisted": [], "judgment": []}
     rules = {}
+    records = []
     for i, row in enumerate(SKILL_RULES.read_text(encoding="utf-8").splitlines(), 1):
         record = json.loads(row)
         name, rule = record["handle"], record["variant"]
@@ -704,9 +799,22 @@ def render_skill_manual(directory: Path) -> str:
         ):
             raise ValueError(f"Invalid or stale skill rule for {name}")
         rules[name] = (i, rule)
+        records.append(record)
         groups[rule["kind"]].append(name)
     if rules.keys() != rows_by_name.keys():
         raise ValueError("Skill definitions and rules must correspond one to one")
+
+    # Read the same pinned annotations the agents use. Never attach a stale verdict
+    # to a new card or a revised check just because the handle still matches.
+    sys.path.insert(0, str(REPO_ROOT))
+    from verification.rattle.clause_coverage import verify_coverage
+
+    data = SKILL_RULES.with_name("coverage.jsonl").read_bytes()
+    verify_coverage(data, {c["handle"]: c for c in cards}, records, skills=True)
+    reviews = {
+        row["handle"]: (index, row["clauses"])
+        for index, row in enumerate(map(json.loads, data.splitlines()), 1)
+    }
 
     def link(handle: str) -> str:
         return f"[{handle}](#{handle.lower()})"
@@ -742,6 +850,7 @@ def render_skill_manual(directory: Path) -> str:
             name = card["handle"]
             note = notes[name]
             line, rule = rules[name]
+            coverage_line, clauses = reviews[name]
             meta = card["_meta"]
             source = meta["source"]
             mechanism = card["mechanism"]
@@ -768,8 +877,16 @@ def render_skill_manual(directory: Path) -> str:
                     "",
                     f"**Rattle check · {rule['kind']}**  {rule['scope']}",
                     "",
+                    *(
+                        f"- **{label}** · `{clause['status']}` · {clause['note']}"
+                        for label, clause in zip(
+                            ("Workflow", "Completion", "Failure"), clauses, strict=True
+                        )
+                    ),
+                    "",
                     f"[Rule and specification](../../verification/rattle/skills/variants.jsonl#L{line}) · "
-                    f"`./sema --library agent-skills variant {name}`",
+                    f"[Clause inputs](../../verification/rattle/skills/coverage.jsonl#L{coverage_line}) · "
+                    f"`./sema --library agent-skills coverage {name}`",
                     "",
                 ]
             )
@@ -783,7 +900,12 @@ def render_skill_manual(directory: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate the two Sema design manuals.")
+    parser.add_argument(
+        "--check", action="store_true", help="Compare both volumes without writing."
+    )
+    check = parser.parse_args(argv).check
     if not VOCAB_DIR.exists():
         print(f"error: {VOCAB_DIR} not found", file=sys.stderr)
         return 1
@@ -792,6 +914,17 @@ def main() -> int:
 
     content = render_manual(patterns, sidecar)
     companion = render_skill_manual(REPO_ROOT / "libraries" / "agent-skills")
+    if check:
+        stale = [
+            p.name
+            for p, text in ((OUTPUT, content), (OUTPUT.with_name("agent-skills.md"), companion))
+            if not p.is_file() or p.read_bytes() != text.encode("utf-8")
+        ]
+        if stale:
+            print("Regenerate " + ", ".join(stale), file=sys.stderr)
+            return 1
+        print("Both design manuals match their sources.")
+        return 0
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(content, encoding="utf-8")
     OUTPUT.with_name("agent-skills.md").write_text(companion, encoding="utf-8")
