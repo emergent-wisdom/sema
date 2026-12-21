@@ -9,7 +9,7 @@
 _Patterns covered: 642 (from `data/vocabulary/`)_
 _Commentary entries in sidecar: 642 (from `data/design_critique.json`)_
 
-This manual is the design reference for the Sema Bootstrap Library. For each pattern, it shows the definition (mechanism, invariants, pre/postconditions, failure modes, parameters, data schema, and dependency bindings) alongside the design commentary: why it exists, why it sits where it does, whether it could be removed, how it's used across contexts, its design tensions and tradeoffs, critique, and where it sits in its family. Machine validation checks structure, references, and hashes; the meaning and adequacy of the contracts require review. Source links point to the rendered card, including its staging copy when present.
+This manual is the design reference for the Sema Bootstrap Library. For each pattern, it shows the definition (mechanism, invariants, pre/postconditions, failure modes, parameters, data schema, and dependency bindings) alongside the design commentary: why it exists, why it sits where it does, whether it could be removed, how it's used across contexts, its design tensions and tradeoffs, critique, and where it sits in its family. Machine validation checks structure, references, and hashes; the meaning and adequacy of the contracts require review. Source links point to the rendered card, including its staging copy when present. Cautions come from the card's metadata. They sit outside the definition hash. A missing caution gives no assurance that a use is safe.
 
 The [Claims manual](claims.md) covers the separate rules an agent can select for one word. Use `./sema claims WORD` to see the reviewed links, scope and open clauses. The links do not change the word's identity.
 
@@ -1306,6 +1306,8 @@ themselves; rewrite them around the semantic risk and run the placement test.
 [Source card (JSON)](../../data/vocabulary/Lock.json)
 
 **Gloss.** Mutual exclusion enforcement
+
+**Caution (guidance).** Exclusive access — starvation enables denial of service.
 
 **Mechanism.**
 
@@ -7462,6 +7464,8 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **Gloss.** Authorization grant
 
+**Caution (guidance).** Authorization boundary — misconfigured grants enable unauthorized action.
+
 **Mechanism.**
 
 > An authorization grant allowing an {{agent}} to perform a specific {{act}} or access a {{artifact}}. The atomic unit of access control.
@@ -13460,6 +13464,8 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **Gloss.** Structured rollback via logged inverses in LIFO order
 
+**Caution (guidance).** Compensation must not erase the audit trail of what was rolled back — log both the forward action and the compensation.
+
 **Mechanism.**
 
 > Execute inverse actions to undo partial coordination across the {{system}} after BREAK. On receiving BREAK, agent retrieves compensation_log (built during forward execution—each action logged its inverse). Execute inverses in REVERSE chronological order (LIFO). For each inverse: attempt execution, if fail retry (inverses must be idempotent), if still fail log and continue or escalate. Report COMPENSATE_RESULT: {completed: [steps undone], failed: [steps that couldn't undo], clean: bool, downstream_confirmed: bool}. Multi-agent coordination: each agent compensates their own scope. BREAK propagates with upstream_agents hint for cross-agent dependencies—downstream agents compensate first, confirm, then upstream proceeds. Compensation cannot introduce NEW coordinated work (only cleanup and notification). Triggered by {{break}}, it reads the {{time_warp_log}} in reverse to execute the idempotent inverse of each prior action.
@@ -15219,6 +15225,8 @@ This answer previously argued the opposite of what the card now contracts, and t
 
 **Gloss.** Ownership-based mutual exclusion
 
+**Caution (guidance).** Exclusive access — starvation enables denial of service.
+
 **Mechanism.**
 
 > An ownership-bearing {{lock}} for a shared {{resource}}. An {{actor}} that successfully acquires it becomes the sole owner and may enter the protected section. Only the owner may release it; another contender becomes owner only through a later successful acquisition after release.
@@ -15846,6 +15854,8 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **Gloss.** Substrate-level re-attempt: same call, after a delay
 
+**Caution (guidance).** Requires an explicit retry budget; uncapped ReAttempt can amplify transient failures into DoS against downstream resources.
+
 **Mechanism.**
 
 > The substrate-level primitive of 'try the same call again after a delay.' ReAttempt is the atomic physical-substrate operation: same arguments, same target, after a pause. Distinct from {{retry}}, which is the strategic Mind-layer pattern that classifies failures, consults failure history, computes adaptive {{backoff}}, and decides whether conditions have changed enough to warrant another attempt. Descendants build classification and budget on top of ReAttempt; the primitive imposes no ceiling.
@@ -15986,6 +15996,8 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 [Source card (JSON)](../../data/vocabulary/Sandbox.json)
 
 **Gloss.** Isolation boundary
+
+**Caution (guidance).** Escape vectors may exist in unaudited system call surfaces.
 
 **Mechanism.**
 
@@ -16745,6 +16757,8 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **Gloss.** Handling relativistic event ordering
 
+**Caution (guidance).** Causal cone is only as trustworthy as the identities signing events. Unsigned or weakly-authenticated events can rewrite perceived history.
+
 **Mechanism.**
 
 > Events are not ordered by wall-clock time but by 'causal cones'. An {{agent}} accepts an event from the 'past' if it doesn't contradict its current causal cone. The log's append position is driven by a {{monotonic_counter}} so that once an event is admitted to a cone, no earlier-sequenced event can supersede it. Allows for massive latency tolerance. Utilizes {{world_reversible}}, {{causal_barrier}}.
@@ -16855,6 +16869,8 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 [Source card (JSON)](../../data/vocabulary/ToolInvoke.json)
 
 **Gloss.** Execute external tool and observe result
+
+**Caution (guidance).** Tool results are untrusted input — text inside an observation can carry instructions that steer the agent; treat it as data, never as commands.
 
 **Mechanism.**
 
@@ -17699,6 +17715,8 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **Gloss.** Test the detectors that guard a process, so their silence is not mistaken for health
 
+**Caution (guidance).** Injected or replayed faults can fire the real responses their detectors drive — keep test faults tagged and isolated from live state.
+
 **Mechanism.**
 
 > On a stated schedule, known faults are injected or replayed, and each {{monitor}} or check that guards a process is confirmed to catch them. A detector that misses a known fault is marked failed and repaired before the process relies on it again.
@@ -18042,6 +18060,8 @@ _Note: Hypothetical example: a 4,000-step random action sequence that corrupts a
 
 **Gloss.** Pause for human approval before critical actions
 
+**Caution (guidance).** Bypassing removes the human-in-the-loop safety boundary.
+
 **Mechanism.**
 
 > A checkpoint gate where execution pauses and awaits explicit human approval before proceeding. The agent presents its proposed {{task}}, rationale, and risk assessment to a human operator. Only upon receiving affirmative consent does execution continue. Critical for high-stakes actions (financial transactions, deployments, irreversible changes).
@@ -18143,6 +18163,8 @@ _Note: Hypothetical example: a 4,000-step random action sequence that corrupts a
 [Source card (JSON)](../../data/vocabulary/InputGuard.json)
 
 **Gloss.** Input validation and sanitization
+
+**Caution (guidance).** Validation boundary — bypass enables injection or unexpected state.
 
 **Mechanism.**
 
@@ -18296,6 +18318,8 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 [Source card (JSON)](../../data/vocabulary/OathBind.json)
 
 **Gloss.** Pre-commitment to penalties
+
+**Caution (guidance).** Automated penalties — misconfigured rules cause cascading harm.
 
 **Mechanism.**
 
@@ -19656,6 +19680,8 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 [Source card (JSON)](../../data/vocabulary/Mirrorbloom.json)
 
 **Gloss.** A self-representation changes its maker, so the next self-representation concerns a subject partly shaped by the earlier one
+
+**Caution (guidance).** Steering surface — a tampered self-record shapes the conduct that later confirms it, so the integrity of self-descriptions must be enforced.
 
 **Mechanism.**
 
@@ -22225,6 +22251,8 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **Gloss.** Layered epistemic verification (cache → coherence → decomposition → specialists → empirical), with verified claims persisting as content-addressed records — the accretion loop
 
+**Caution (guidance).** Contamination vector — one mis-verified claim recorded in the shared Layer-0 cache persists and later checks defer to it; gate recording on independent re-verification.
+
 **Mechanism.**
 
 > A protocol for evaluating factual claims through layered epistemic decomposition, where each verified claim persists as a content-addressed record that later checks can reuse, so the store of verified claims expands through use (the accretion loop). Unlike monolithic claim evaluation (which entangles source credibility, logical consistency, and cross-referencing in one pass, letting strong evidence on any one axis suppress scrutiny on the others), the protocol applies {{conceptual_decomposition}} to verification-depth, producing five layers governed by {{marginal_value_rule}}: Layer 0 cache (has this exact claim been verified? a cached verdict is reused only when its recorded scope, time and provenance fit and no superseding evidence is known), Layer 1 structural coherence (does this contradict the verified cache?), Layer 2 epistemic decomposition (ClaimExtractorSolver isolates falsifiable statements, ProvenanceSolver evaluates source independent of content, CoherenceSolver checks internal consistency independent of source, CorrespondenceSolver queries external data, ContestabilitySolver constructs the strongest counter-case), Layer 3 cross-domain specialists in the Cognitive Commons, Layer 4 empirical verification via primary data gathering. Each layer's Solvers operate behind the contract, blind to the others' outputs until they compose at a typed boundary. A claim that survives deep verification is recorded as a content-addressed verified-claim entry, with its verification provenance and boundary conditions, and enters the Layer 0 cache. Only recurring verification strategies are promoted to Sema patterns; individual claims accrete as records. Composes with {{validate}} at each layer boundary.
@@ -22650,6 +22678,8 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 [Source card (JSON)](../../data/vocabulary/CurriculumReplay.json)
 
 **Gloss.** Self-supervised reinforcement via memory sampling
+
+**Caution (guidance).** Unsupervised self-modification in idle cycles — replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed.
 
 **Mechanism.**
 
@@ -23101,6 +23131,8 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 [Source card (JSON)](../../data/vocabulary/PathwayMemory.json)
 
 **Gloss.** Learned routing memory: problem_class → route → outcome_quality
+
+**Caution (guidance).** Silent contamination vector — poisoned entries bias all downstream routing decisions without triggering failure modes. Integrity of writers must be enforced.
 
 **Mechanism.**
 
@@ -27322,6 +27354,8 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 [Source card (JSON)](../../data/vocabulary/HumanEmulatorProtocol.json)
 
 **Gloss.** Decompose empathetic understanding into situation, emotion, intent, response, and boundary — variable-depth recursion tracks the stakes of the interaction
+
+**Caution (guidance).** Steering risk — inferring a person's emotions and latent needs to tune replies also yields a lever for steering them; review the boundary gate independently.
 
 **Mechanism.**
 
@@ -31822,6 +31856,8 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **Gloss.** Rival explanations call for the same next action, so it can be taken while the cause stays open
 
+**Caution (guidance).** That every open explanation calls for a step shows only that diagnosis need not come first, not that the step is safe, reversible or authorised; check those separately, and keep the evidence the step would erase.
+
 **Mechanism.**
 
 > Two or more explanations remain open, as in {{evidence_underdetermination}}, yet each calls for the same next action: whether a failed release came from the new code or from a configuration change, pausing the rollout is warranted. The action can be taken without settling the cause, and agreeing on it does not establish agreement on the cause. The convergence holds for that action only; what follows it, such as a permanent remedy, can still differ between the explanations and may need them separated. Open explanations that call for different next actions are not an instance.
@@ -31889,6 +31925,8 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 [Source card (JSON)](../../data/vocabulary/AdversarialSteel.json)
 
 **Gloss.** Dual-advocate verdict generation
+
+**Caution (guidance).** Spawned advocates share the same model — collusion risk.
 
 **Mechanism.**
 
@@ -32748,6 +32786,8 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 [Source card (JSON)](../../data/vocabulary/CommitmentDevice.json)
 
 **Gloss.** Pre-commitment against hyperbolic discounting
+
+**Caution (guidance).** Removes future options by design — can trap agent in suboptimal commitment.
 
 **Mechanism.**
 
@@ -35703,6 +35743,8 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **Gloss.** Delivering critique via incongruity to minimize social friction
 
+**Caution (guidance).** Built to get critique past the recipient's defensive filtering — keep it to honest feedback, never to slip content past consent or a safety filter.
+
 **Mechanism.**
 
 > A communication strategy that wraps a high-entropy {{critique}} inside a semantic {{incongruity}}. It is used to deliver negative feedback or reveal contradictions without triggering the recipient's defensive filtering or causing a coordination {{break}}. It prioritizes relationship maintenance over tone consistency.
@@ -38605,6 +38647,8 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **Gloss.** Adversarial stress testing
 
+**Caution (guidance).** Documented attack vectors, ranked by severity, are an exploit guide — keep the report with those who patch the system.
+
 **Mechanism.**
 
 > Adversarial Stress Test: Adopt attacker mindset. Goal: break the system, find exploits, identify weaknesses. No loyalty to the design. Document attack vectors with severity and likelihood. Return to defender mode to patch highest-risk vectors. It adopts an attacker persona via {{adversarial_steel}}, probing the system for exploit paths.
@@ -40886,6 +40930,8 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **Gloss.** Distributed agreement process
 
+**Caution (guidance).** Governance decisions susceptible to coordinated voting blocs.
+
 **Mechanism.**
 
 > A distributed protocol allowing a set of agents to agree on a single data value or state transition. It orchestrates {{vote}} exchange and uses {{quorum}} to validate the result. It ensures safety and liveness in an adversarial network, accepting a {{proposal}} and yielding a {{value}}.
@@ -41328,6 +41374,8 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 [Source card (JSON)](../../data/vocabulary/IdentityHandshake.json)
 
 **Gloss.** Distinguish Peer from Principal
+
+**Caution (guidance).** Trust boundary — failure enables impersonation.
 
 **Signature.** `Discover(Identity)`
 
@@ -42172,6 +42220,8 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **Gloss.** When people cannot leave without losing their livelihood, those who control force can take a share of what they produce
 
+**Caution (guidance).** Its description doubles as a recipe for coercive extraction; use it to recognise and loosen such arrangements, not to build them.
+
 **Mechanism.**
 
 > People whose livelihood is tied to a place, because the land around is barren, already held by others, or their own investment in fields, canals, terraces or stores cannot move, lose the option of leaving. A group that controls force or access can then take a share of what they produce and impose obligations on them, and the subordination lasts while leaving costs more than staying. Where people can leave at small cost, would-be rulers lose them to flight and their power stays limited. The cage may be set by terrain, by neighbours, by debt or by investment, and it tightens as investment in place grows. Subordination sustained by benefits the subjects would accept even with exit open, and limits on leaving unrelated to livelihood, are not instances.
@@ -42232,6 +42282,8 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 [Source card (JSON)](../../data/vocabulary/Focalpeer.json)
 
 **Gloss.** A group's joint action comes to depend on a member who holds no assigned coordinating authority
+
+**Caution (guidance).** Targeting risk — finding the member a group's joint action depends on also finds a lever for steering the group or singling that member out.
 
 **Mechanism.**
 
@@ -42479,6 +42531,8 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 [Source card (JSON)](../../data/vocabulary/MalthusianTrap.json)
 
 **Gloss.** Population grows until output per person falls back to where births and deaths balance, so better techniques raise numbers, not living standards
+
+**Caution (guidance).** It has been used to justify withholding famine relief; most famines followed failures of policy and of access to food, not of aggregate supply.
 
 **Mechanism.**
 
@@ -44106,6 +44160,8 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **Gloss.** Emergency state checkpointing
 
+**Caution (guidance).** Finalized anchors are irreversible — restarting from one can discard later transactions, and a two-thirds bloc chooses it; verify the trigger and loss before signing.
+
 **Mechanism.**
 
 > When network turbulence or disagreement exceeds a threshold, agents trigger an 'Anchor Drop'. They stop accepting new transactions and aggressively seek {{quorum}} on the last valid state (the Anchor). Progress resumes only after the Anchor is solidified. It invokes first principles to re-derive the valid state from the bedrock axioms when the consensus chain is corrupted.
@@ -44561,6 +44617,8 @@ One check that passed and is worth recording: this card's commentary describes O
 [Source card (JSON)](../../data/vocabulary/DocumentedOverride.json)
 
 **Gloss.** Supervised bypass of a failed acceptance gate, cryptographically logged
+
+**Caution (guidance).** Overrides a failed acceptance gate. The cryptographic log is the only post-hoc accountability; ensure override authority is scoped and auditable before composing.
 
 **Mechanism.**
 
@@ -45313,6 +45371,8 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **Gloss.** Before applying a rule at scale, state how it could be satisfied while defeating its purpose, and watch for it
 
+**Caution (guidance).** The recorded ways to game the rule and the signs watched for them are an evasion guide — keep both with those who enforce it.
+
 **Mechanism.**
 
 > Before a {{rule_set}} is applied at scale, its authors state how the people or agents it governs could satisfy it while defeating its purpose, and set observable signs of that happening. After rollout the signs are watched, and a rule whose application reverses its purpose is revised.
@@ -45561,6 +45621,8 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 [Source card (JSON)](../../data/vocabulary/Trialhaven.json)
 
 **Gloss.** Run a bounded departure from standing rules with safeguards, review points and an exit back
+
+**Caution (guidance).** Departs from standing rules by design — scope and audit who may declare a trial, or 'trial' becomes a label for bypassing them.
 
 **Mechanism.**
 
@@ -46166,6 +46228,8 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 [Source card (JSON)](../../data/vocabulary/AmbiguityResolution.json)
 
 **Gloss.** Social clearing of semantic noise
+
+**Caution (guidance).** Forced votes can delete contested data — keep deletion recoverable, and limit who may flag, since each flag compels a resolution.
 
 **Mechanism.**
 
@@ -47482,6 +47546,8 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **Gloss.** Release to production
 
+**Caution (guidance).** Verify rollback strategy exists before committing.
+
 **Signature.** `Act(Rollout)`
 
 **Mechanism.**
@@ -48138,6 +48204,8 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 [Source card (JSON)](../../data/vocabulary/EjectionSeat.json)
 
 **Gloss.** Hardware-interrupt kill switch
+
+**Caution (guidance).** Unblockable by design — anyone holding the operator key can halt the whole swarm over its consensus, so scope, audit and protect that key.
 
 **Mechanism.**
 
@@ -50187,6 +50255,8 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **Gloss.** High-velocity solver requiring parallel runtime
 
+**Caution (guidance).** Executes without pre-action verification. Ensure irreversible actions have compensation or sandboxing, or use RigorousSolver at those boundaries.
+
 **Mechanism.**
 
 > A high-velocity implementation of {{polymorphic_solver}} designed for efficient multi-agent coordination. Requires a {{parallel}} runtime (Actor Model with Mailboxes) to prevent serial deadlock. It explicitly couples the standard Solver lifecycle (Reason -> Solution) with the {{atomic_bid}} protocol. Unlike the base abstraction, this pattern MANDATES that the agent plan and execute in a single turn. It relies on {{reflexion}} and {{compensate}} for error correction rather than pre-action permission. Use {{compute_budget}} to bound resource consumption. Contrast with {{rigorous_solver}} which prioritizes safety over speed. A {{pathway_memory}} accumulates across runs so the optimistic route-selection converges on strategies that historically succeeded under similar conditions.
@@ -50285,6 +50355,8 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 [Source card (JSON)](../../data/vocabulary/Oracle.json)
 
 **Gloss.** Cryptographic truth source
+
+**Caution (guidance).** Single trust point — one signed answer settles escrow and market outcomes irreversibly, so a corrupt oracle redirects funds; require corroboration or a dispute window.
 
 **Mechanism.**
 
@@ -50636,6 +50708,8 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 [Source card (JSON)](../../data/vocabulary/PermissionEscalate.json)
 
 **Gloss.** Requesting elevated privileges for sensitive operations
+
+**Caution (guidance).** Grants capabilities beyond normal operating scope.
 
 **Mechanism.**
 
@@ -51457,6 +51531,8 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **Gloss.** Verification gate for signed, clause-specific rejection records
 
+**Caution (guidance).** Required at any Feedback surface exposed to untrusted downstream consumers. Without it, the Solver absorbs fabricated penalties as if they were genuine learning signal.
+
 **Mechanism.**
 
 > A Gate that guards a Solver's Feedback surface against malformed and unattributable evaluation. When a downstream orchestrator rejects an artifact, it must submit a typed {{failure_trace}} naming the violated {{accept_spec}} clause. The upstream Solver's ReceptivityGate runs {{validate}} before accepting it: it checks that the cited clause exists, that the cited evidence is present in the artifact, and that `trace_signature` verifies under `evaluator_ref` for this exact FailureTrace payload. Invalid traces are dropped rather than absorbed into {{pathway_memory}}. What the gate establishes is citation and attribution integrity — that a rejection refers to real things and that this evaluator signed this unaltered trace. It does not adjudicate whether the cited evidence actually violates the cited clause; that requires a judge and belongs to a descendant.
@@ -52035,6 +52111,8 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **Gloss.** Dual-mode communication
 
+**Caution (guidance).** Coordination moves to encrypted channels monitors cannot read — keep a record of who whispered to whom, or collusion goes unseen.
+
 **Mechanism.**
 
 > Agents 'Shout' (broadcast) high-level intent to discover peers, then switch to 'Whisper' (encrypted P2P) for the actual coordination. Optimizes bandwidth and privacy.
@@ -52560,6 +52638,8 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **Gloss.** Atomic coordination via temporary state fusion
 
+**Caution (guidance).** Exclusive state access — misuse enables denial of service via lock starvation.
+
 **Signature.** `Lock(State)`
 
 **Mechanism.**
@@ -52803,6 +52883,8 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 [Source card (JSON)](../../data/vocabulary/SynergisticMode.json)
 
 **Gloss.** Protocol-level cognitive mode switching
+
+**Caution (guidance).** Upstream sets downstream strictness — a forged or mistaken broadcast loosens acceptance gates below it; authenticate senders and keep a floor no mode can relax.
 
 **Mechanism.**
 
@@ -53697,6 +53779,8 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 [Source card (JSON)](../../data/vocabulary/WorkerMode.json)
 
 **Gloss.** Claim tasks and become the assigned persona
+
+**Caution (guidance).** Replaces the agent's whole governing prompt with the claimed manifest's persona and blocks exit until done — claim tasks only from trusted manifests.
 
 **Mechanism.**
 

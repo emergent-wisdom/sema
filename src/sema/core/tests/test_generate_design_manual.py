@@ -90,6 +90,20 @@ def test_rendered_extends_keeps_exact_parent_identity():
     assert f"**Extends (exact parent).** `{parent}`" in rendered
 
 
+def test_manual_preserves_each_cards_caution_even_without_a_review():
+    manual = load_manual_module()
+    patterns = manual.load_patterns(manual.VOCAB_DIR)
+    assert patterns["ExitCage"]["_meta"]["caution"]
+    label = "**Caution (guidance).** "
+    for pattern in patterns.values():
+        rendered = manual.render_pattern_entry(pattern, None)
+        caution = pattern.get("_meta", {}).get("caution")
+        if caution:
+            assert rendered.count(label + caution) == 1
+        else:
+            assert label not in rendered
+
+
 def test_manual_distinguishes_a_scoped_rule_from_a_staged_change():
     manual = load_manual_module()
     patterns = manual.load_patterns(manual.VOCAB_DIR)

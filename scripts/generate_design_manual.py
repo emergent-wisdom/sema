@@ -527,6 +527,9 @@ def render_pattern_entry(
     if gloss:
         lines.append(f"**Gloss.** {gloss}")
         lines.append("")
+    if meta.get("caution"):
+        lines.append(f"**Caution (guidance).** {meta['caution']}")
+        lines.append("")
     if signature:
         lines.append(f"**Signature.** `{', '.join(signature)}`")
         lines.append("")
@@ -704,7 +707,9 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "tradeoffs, critique, and where it sits in its family. Machine validation "
         "checks structure, references, and hashes; the meaning and adequacy of "
         "the contracts require review. Source links point to the rendered card, "
-        "including its staging copy when present.",
+        "including its staging copy when present. Cautions come from the card's "
+        "metadata. They sit outside the definition hash. A missing caution gives "
+        "no assurance that a use is safe.",
         "",
         "The [Claims manual](claims.md) covers the separate rules an agent can "
         "select for one word. Use `./sema claims WORD` to see the reviewed links, "
