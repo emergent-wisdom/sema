@@ -117,9 +117,24 @@ fn taxonomy(meta: &Value) -> Result<(&str, &str), String> {
     Ok((layer, category))
 }
 
+fn string_list(value: &Value) -> bool {
+    let Value::List(items) = value else {
+        return false;
+    };
+    items.iter().all(|v| v.text().is_some()) && crate::schema::unique(items)
+}
+
+fn subschema(value: &Value) -> bool {
+    matches!(value, Value::Bool(_)) || schema_fields(value)
+}
+
 // Conservative subset of Draft 7 keywords used in Bootstrap. Reject
 // unsupported schema features instead of claiming full schema validation.
 pub fn schema_ok(schema: &Value) -> bool {
+    crate::schema::supported(schema) && schema_fields(schema)
+}
+
+fn schema_fields(schema: &Value) -> bool {
     let Value::Obj(fields) = schema else {
         return false;
     };
@@ -139,46 +154,56 @@ pub fn schema_ok(schema: &Value) -> bool {
                     return false;
                 };
                 for (_, child) in props {
-                    if !schema_ok(child) {
+                    if !subschema(child) {
                         return false;
                     }
                 }
             }
-            "additionalProperties" | "items" => {
-                if !matches!(value, Value::Bool(_)) && !schema_ok(value) {
+            "additionalProperties" | "items" | "propertyNames" | "not" => {
+                if !subschema(value) {
                     return false;
                 }
             }
-            "minimum" | "maximum" => {
+            "anyOf" | "oneOf" => {
+                let Value::List(branches) = value else {
+                    return false;
+                };
+                if branches.is_empty() || !branches.iter().all(subschema) {
+                    return false;
+                }
+            }
+            "dependencies" => {
+                let Value::Obj(deps) = value else {
+                    return false;
+                };
+                if !deps.iter().all(|(_, names)| string_list(names)) {
+                    return false;
+                }
+            }
+            "minimum" | "maximum" | "exclusiveMinimum" | "exclusiveMaximum" => {
                 if !matches!(value, Value::Num(_)) {
                     return false;
                 }
             }
-            "minItems" | "maxItems" | "minLength" | "maxLength" => {
+            "minItems" | "maxItems" | "minLength" | "maxLength" | "minProperties"
+            | "maxProperties" => {
                 let Value::Num(n) = value else { return false };
                 if n.starts_with('-') || n.contains('.') || n.contains('e') || n.contains('E') {
                     return false;
                 }
             }
-            "required" | "enum" => {
+            "enum" => {
                 let Value::List(items) = value else {
                     return false;
                 };
-                if name == "enum" && items.is_empty() {
+                if items.is_empty() || !crate::schema::unique(items) {
                     return false;
                 }
-                let mut seen = Vec::new();
-                for item in items {
-                    if name == "required" && item.text().is_none() {
-                        return false;
-                    }
-                    let repr = item.encode();
-                    if seen.contains(&repr) {
-                        return false;
-                    }
-                    seen.push(repr);
-                }
             }
+            "required" if string_list(value) => {}
+            "uniqueItems" if matches!(value, Value::Bool(_)) => {}
+            // The one regex used by Bootstrap. Reject other patterns at mint.
+            "pattern" if value.text() == Some(r"\S") => {}
             "default" | "const" => {}
             _ => return false,
         }

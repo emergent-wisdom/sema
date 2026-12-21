@@ -62,41 +62,68 @@ fn compare(a: &Decimal, b: &Decimal) -> i8 {
     }
 }
 
-// Const and enum use numeric value equality, ordered arrays and unordered
-// object members. The JSON reader has already rejected duplicate names.
-fn equal(a: &Value, b: &Value, path: &str) -> Result<bool, String> {
-    match (a, b) {
-        (Value::Null, Value::Null) => Ok(true),
-        (Value::Bool(x), Value::Bool(y)) => Ok(x == y),
-        (Value::Str(x), Value::Str(y)) => Ok(x == y),
-        (Value::Num(x), Value::Num(y)) => Ok(compare(&decimal(x, path)?, &decimal(y, path)?) == 0),
-        (Value::List(xs), Value::List(ys)) => {
-            if xs.len() != ys.len() {
-                return Ok(false);
-            }
-            for i in 0..xs.len() {
-                if !equal(&xs[i], &ys[i], path)? {
-                    return Ok(false);
-                }
-            }
-            Ok(true)
+// A comparison key for JSON equality. The derived order is used only to
+// detect duplicates in a set. Numeric bounds still use decimal comparison.
+#[derive(Eq, PartialEq, Ord, PartialOrd)]
+enum Key<'a> {
+    Null,
+    Boolean(bool),
+    Text(&'a str),
+    Number(i8, i64, String),
+    Array(Vec<Key<'a>>),
+    Object(std::collections::BTreeMap<&'a str, Key<'a>>),
+}
+
+fn key<'a>(value: &'a Value, path: &str) -> Result<Key<'a>, String> {
+    Ok(match value {
+        Value::Null => Key::Null,
+        Value::Bool(v) => Key::Boolean(*v),
+        Value::Str(s) => Key::Text(s),
+        Value::Num(token) => {
+            let n = decimal(token, path)?;
+            Key::Number(n.sign, if n.sign == 0 { 0 } else { n.order }, n.digits)
         }
-        (Value::Obj(xs), Value::Obj(ys)) => {
-            if xs.len() != ys.len() {
-                return Ok(false);
-            }
-            for (name, value) in xs {
-                let Some(other) = b.get(name) else {
-                    return Ok(false);
-                };
-                if !equal(value, other, path)? {
-                    return Ok(false);
-                }
-            }
-            Ok(true)
-        }
-        _ => Ok(false),
+        Value::List(items) => Key::Array(
+            items
+                .iter()
+                .map(|v| key(v, path))
+                .collect::<Result<_, _>>()?,
+        ),
+        Value::Obj(fields) => Key::Object(
+            fields
+                .iter()
+                .map(|(k, v)| Ok((k.as_str(), key(v, path)?)))
+                .collect::<Result<_, String>>()?,
+        ),
+    })
+}
+
+pub fn unique(items: &[Value]) -> bool {
+    let mut seen = std::collections::BTreeSet::new();
+    items
+        .iter()
+        .all(|v| key(v, "$").is_ok_and(|k| seen.insert(k)))
+}
+
+// A numeric limit is an unsupported input, not a failed predicate that
+// could turn into a success inside "not" or the second branch of "oneOf".
+pub fn supported(value: &Value) -> bool {
+    match value {
+        Value::Num(n) => decimal(n, "$").is_ok(),
+        Value::List(items) => items.iter().all(supported),
+        Value::Obj(fields) => fields.iter().all(|(_, v)| supported(v)),
+        _ => true,
     }
+}
+
+fn require_fields(value: &Value, required: &[Value], path: &str) -> Result<(), String> {
+    for field in required {
+        let name = field.text().ok_or("Malformed required list")?;
+        if value.get(name).is_none() {
+            return Err(format!("{}[{}] is required", path, quote(name)));
+        }
+    }
+    Ok(())
 }
 
 fn length(schema: &Value, size: usize, low: &str, high: &str, path: &str) -> Result<(), String> {
@@ -112,7 +139,7 @@ fn length(schema: &Value, size: usize, low: &str, high: &str, path: &str) -> Res
 }
 
 fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
-    // Boolean schemas occur in items and additionalProperties.
+    // Boolean subschemas can also forbid a named field in a branch.
     if let Value::Bool(allowed) = schema {
         return if *allowed {
             Ok(())
@@ -135,14 +162,15 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
         return Err(format!("{} expected {}", path, kind));
     }
     if let Some(constant) = schema.get("const") {
-        if !equal(value, constant, path)? {
+        if key(value, path)? != key(constant, path)? {
             return Err(format!("{} differs from const", path));
         }
     }
     if let Some(Value::List(options)) = schema.get("enum") {
+        let needle = key(value, path)?;
         let mut found = false;
         for option in options {
-            if equal(value, option, path)? {
+            if needle == key(option, path)? {
                 found = true;
                 break;
             }
@@ -152,20 +180,56 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
         }
     }
 
+    if let Some(negative) = schema.get("not") {
+        if check(negative, value, path).is_ok() {
+            return Err(format!("{} matches a forbidden schema", path));
+        }
+    }
+    if let Some(Value::List(branches)) = schema.get("anyOf") {
+        if !branches.iter().any(|b| check(b, value, path).is_ok()) {
+            return Err(format!("{} matches no anyOf branch", path));
+        }
+    }
+    if let Some(Value::List(branches)) = schema.get("oneOf") {
+        if branches
+            .iter()
+            .filter(|b| check(b, value, path).is_ok())
+            .take(2)
+            .count()
+            != 1
+        {
+            return Err(format!("{} must match exactly one oneOf branch", path));
+        }
+    }
+
     // Each remaining keyword constrains only instances of its own type.
     match value {
         Value::Obj(fields) => {
+            length(schema, fields.len(), "minProperties", "maxProperties", path)?;
             if let Some(Value::List(required)) = schema.get("required") {
-                for key in required {
-                    let name = key.text().ok_or("Malformed required list")?;
-                    if value.get(name).is_none() {
-                        return Err(format!("{}[{}] is required", path, quote(name)));
+                require_fields(value, required, path)?;
+            }
+            if let Some(Value::Obj(deps)) = schema.get("dependencies") {
+                for (field, rule) in deps {
+                    if value.get(field).is_some() {
+                        let Value::List(required) = rule else {
+                            return Err("Malformed property dependency".into());
+                        };
+                        require_fields(value, required, path)?;
                     }
                 }
             }
+            let names = schema.get("propertyNames");
             let properties = schema.get("properties");
             let extra = schema.get("additionalProperties");
             for (name, item) in fields {
+                if let Some(child) = names {
+                    check(
+                        child,
+                        &Value::Str(name.clone()),
+                        &format!("{} key {}", path, quote(name)),
+                    )?;
+                }
                 let rule = properties.and_then(|props| props.get(name)).or(extra);
                 if let Some(child) = rule {
                     check(child, item, &format!("{}[{}]", path, quote(name)))?;
@@ -174,6 +238,9 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
         }
         Value::List(items) => {
             length(schema, items.len(), "minItems", "maxItems", path)?;
+            if matches!(schema.get("uniqueItems"), Some(Value::Bool(true))) && !unique(items) {
+                return Err(format!("{} has duplicate items", path));
+            }
             if let Some(child) = schema.get("items") {
                 for (i, item) in items.iter().enumerate() {
                     check(child, item, &format!("{}[{}]", path, i))?;
@@ -181,6 +248,14 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
             }
         }
         Value::Str(s) => {
+            // Match Python Draft7Validator's Unicode \S semantics, including
+            // the four ASCII information separators Python treats as space.
+            if schema.get("pattern").is_some()
+                && s.chars()
+                    .all(|c| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
+            {
+                return Err(format!("{} requires a non-whitespace character", path));
+            }
             length(schema, s.chars().count(), "minLength", "maxLength", path)?;
         }
         Value::Num(token) => {
@@ -188,10 +263,14 @@ fn check(schema: &Value, value: &Value, path: &str) -> Result<(), String> {
             if kind == "integer" && n.sign != 0 && n.order < n.digits.len() as i64 {
                 return Err(format!("{} expected integer", path));
             }
-            for key in ["minimum", "maximum"] {
+            for key in ["minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum"] {
                 if let Some(Value::Num(bound)) = schema.get(key) {
                     let order = compare(&n, &decimal(bound, path)?);
-                    if (key == "minimum" && order < 0) || (key == "maximum" && order > 0) {
+                    if (key == "minimum" && order < 0)
+                        || (key == "maximum" && order > 0)
+                        || (key == "exclusiveMinimum" && order <= 0)
+                        || (key == "exclusiveMaximum" && order >= 0)
+                    {
                         return Err(format!("{} violates {} {}", path, key, bound));
                     }
                 }
@@ -209,8 +288,90 @@ pub fn payload(card: &Value, instance: &Value) -> crate::Answer {
     if !crate::author::schema_ok(schema) {
         return Err("Unsupported or malformed data_schema".to_string());
     }
+    if !supported(instance) {
+        return Ok(r#"{"valid":false,"reason":"Unsupported numeric representation"}"#.into());
+    }
     match check(schema, instance, "$") {
         Ok(()) => Ok("{\"valid\":true}".to_string()),
         Err(reason) => Ok(format!("{{\"valid\":false,\"reason\":{}}}", quote(&reason))),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::json::parse;
+
+    fn valid(schema: &str, value: &str) -> bool {
+        let card = parse(&format!(r#"{{"data_schema":{schema}}}"#)).unwrap();
+        let reply = payload(&card, &parse(value).unwrap()).unwrap();
+        matches!(parse(&reply).unwrap().get("valid"), Some(Value::Bool(true)))
+    }
+
+    #[test]
+    fn rejects_unknown_patterns_and_malformed_subschemas_even_in_unused_branches() {
+        for schema in [
+            r#"{"pattern":"^a"}"#,
+            r#"{"dependentRequired":{"x":["y"]}}"#,
+            r#"{"dependencies":{"x":[1]}}"#,
+            r#"{"dependencies":{"x":["y","y"]}}"#,
+            r#"{"anyOf":[]}"#,
+            r#"{"oneOf":[true,{"type":"unknown"}]}"#,
+            r#"{"properties":{"x":2}}"#,
+            r#"{"propertyNames":null}"#,
+            r#"{"uniqueItems":"yes"}"#,
+            r#"{"minProperties":-1}"#,
+            r#"{"exclusiveMinimum":false}"#,
+            r#"{"enum":[1,1.0]}"#,
+            r#"{"not":{"const":1e9999999999}}"#,
+        ] {
+            assert!(
+                !crate::author::schema_ok(&parse(schema).unwrap()),
+                "{schema}"
+            );
+        }
+    }
+
+    #[test]
+    fn exactly_one_branch_is_stricter_than_any_and_negation_cannot_hide_numeric_errors() {
+        let one = r#"{"oneOf":[{"type":"integer"},{"type":"number"}]}"#;
+        assert!(valid(one, "0.5"));
+        assert!(!valid(one, "1.0"));
+        assert!(!valid(one, "false"));
+        assert!(valid(&one.replace("oneOf", "anyOf"), "1.0"));
+        assert!(!valid(r#"{"not":{"const":1}}"#, "1e9999999999"));
+        assert!(!valid(r#"{"not":{"enum":[null,"",[],{}]}}"#, "[]"));
+        assert!(valid(r#"{"not":{"enum":[null,"",[],{}]}}"#, "0"));
+    }
+
+    #[test]
+    fn uniqueness_uses_json_value_equality_and_exact_decimals() {
+        let distinct = r#"{"uniqueItems":true}"#;
+        assert!(!valid(
+            distinct,
+            r#"[{"a":1,"b":[0]},{"b":[-0.00],"a":10e-1}]"#
+        ));
+        assert!(valid(distinct, r#"[true,1,"1",false,0,{},[],null]"#));
+        assert!(valid(distinct, "[9007199254740992,9007199254740993]"));
+        assert!(valid(r#"{"uniqueItems":false}"#, "[1,1]"));
+    }
+
+    #[test]
+    fn draft_seven_dependencies_and_nested_object_constraints() {
+        let schema = r#"{"minProperties":1,"maxProperties":2,"propertyNames":{"pattern":"\\S"},"dependencies":{"metric":["limit"]},"properties":{"limit":{"exclusiveMinimum":0,"exclusiveMaximum":1},"denied":false}}"#;
+        for value in [r#"{"metric":null,"limit":0.5}"#, r#"{"other":false}"#] {
+            assert!(valid(schema, value), "{value}");
+        }
+        for value in [
+            "{}",
+            r#"{"metric":false}"#,
+            r#"{"limit":0}"#,
+            r#"{"limit":1}"#,
+            r#"{"denied":null}"#,
+            r#"{"\t\u001c\u00a0":true}"#,
+            r#"{"a":1,"b":2,"c":3}"#,
+        ] {
+            assert!(!valid(schema, value), "{value}");
+        }
     }
 }
