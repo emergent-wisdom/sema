@@ -10,6 +10,8 @@ allowed-tools: |
   mcp__sema__sema_search
   mcp__sema__sema_resolve
   mcp__sema__sema_lookup
+  mcp__sema__sema_claims
+  mcp__sema__sema_replay_claim
   mcp__sema__sema_handshake
   mcp__sema__sema_coverage
   mcp__sema__sema_variant
@@ -55,6 +57,25 @@ requires. A pattern never grants permission to act.
 Write `Brakefade#764a` as shorthand for a reader. Use full IDs for identity.
 Different handles can share a four-character prefix. A full ID identifies
 one definition. It says nothing about whether a speaker observed the facts.
+
+## Select the question first
+
+When the native Bootstrap MCP server advertises `sema_claims`, call it
+with the word's full `ref`. Check each scope and boundary. Pick the question
+that bears on the decision. For `Brakefade`, control cost can rise while
+capacity holds and rollback time remains unknown. Preserve all three answers.
+
+Send the selected link's `definition`, `claim` and `binding` together with
+typed `inputs`. The receiver verifies the source observations independently
+and calls `sema_replay_claim` on those four fields. Never substitute a
+same-named rule after a mismatch. A tool error gives no verdict. An unresolved
+result calls for additional evidence. Continue independent work and hold
+any action that requires the missing result.
+
+A supported answer can signal danger. Review uncovered clauses and
+dependencies separately. The Claims tools authenticate no observations
+and grant no authority. The signed Fourth Clamp procedure below has its
+own evidence checks. Without these tools, keep the exact claim open.
 
 ## Agree before relying on an executable check
 

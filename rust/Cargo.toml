@@ -12,6 +12,7 @@ name = "sema"
 path = "src/main.rs"
 
 [dependencies]
+sema-claims = { path = "../libraries/claims" }
 ed25519-dalek = { version = "2.2", features = ["rand_core"] }
 rand_core = { version = "0.6", features = ["getrandom"] }
 serde_json = "1"

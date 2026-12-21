@@ -712,3 +712,30 @@ fn new_mints_reject_legacy_parents_and_canonically_blank_text() {
     card["mechanism"] = json!(" \u{001c} ");
     rejects(&mut s, "sema_validate", json!({"card":card}));
 }
+
+#[test]
+fn claims_mcp_replays_only_the_exact_bootstrap_link() {
+    let mut app = Sema::open(None).unwrap();
+    let mut skills = Sema::agent_skills().unwrap();
+    let record = call(&mut app, "sema_claims", json!({"ref":"Think"}));
+    let def = call(&mut app, "sema_lookup", json!({"ref":"Think"}));
+    assert_eq!(def["sema_id"], record["definition"]);
+    let link = &record["claims"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["name"] == "NoExternalWrites")
+        .unwrap()["link"];
+    let mut packet = json!({"claim":link["claim"],"definition":link["definition"],"binding":link["binding"],"inputs":{"n_external_writes":0}});
+    let answer = call(&mut app, "sema_replay_claim", packet.clone());
+    assert_eq!(answer["state"], "supported");
+    assert_eq!(answer["action_authorized"], false);
+    assert_eq!(answer["definition_verification"], "incomplete");
+    rejects(&mut skills, "sema_claims", json!({"ref":"Think"}));
+    rejects(&mut skills, "sema_replay_claim", packet.clone());
+    packet["definition"] = json!("Think");
+    rejects(&mut app, "sema_replay_claim", packet.clone());
+    packet["definition"] = def["sema_id"].clone();
+    packet["binding"] = json!("old");
+    rejects(&mut app, "sema_replay_claim", packet);
+}

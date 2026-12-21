@@ -68,6 +68,23 @@ checks. A plain `EffectBarrier` check trusts the supplied count. With
 `sema_verify_claim`, the recipient checks each signature against its
 own configuration and recomputes the count before running that rule.
 
+### Ask separate questions about one word
+
+[Claims](libraries/claims/README.md) is a separate, read-only library.
+For example, one test can tell you that stopping costs more, another that
+capacity is unchanged. The time to roll back can still be unknown.
+
+```sh
+./sema --library claims demo
+./sema claims Brakefade
+./sema --library claims lookup RollbackSlower
+```
+
+The [Claims manual](docs/manuals/claims.md) explains how to replay a
+specific result, see the remaining obligations and add another claim
+without changing a word's ID. The [mapping](libraries/claims/bootstrap.jsonl)
+works in both directions. The original definition still governs meaning.
+
 ### Explore 184 optional Agent Skills
 
 How would you check whether a test really detects a missing feature?

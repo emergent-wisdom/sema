@@ -15,6 +15,9 @@ const TOOLS: &[(&str, &str, &str)] = &[
         ("sema_search", "Find cards by query.",
             r#"{"type":"object","properties":{"query":{"type":"string"},"category":{"type":"string"},"layer":{"type":"string"},"limit":{"type":"integer"}},"required":["query"],"additionalProperties":false}"#),
         ("sema_resolve", "Expand a handle with dependency and coverage summaries, or use ref for a full record with its rule and clause review when available.", r#"{"type":"object","properties":{"ref":{"type":"string"},"handle":{"type":"string"},"depth":{"type":"integer"}},"anyOf":[{"required":["ref"]},{"required":["handle"]}],"additionalProperties":false}"#),
+        ("sema_claims", "List independently checkable claims for this exact Bootstrap definition. Read the scope, input types and open clauses before choosing one.", REFERENCE),
+        ("sema_replay_claim", "Replay a pinned Sema Claims rule on supplied values. Copy the full definition, claim and binding from one sema_claims link. No signatures, dependency checks or authorization.",
+            r#"{"type":"object","properties":{"definition":{"type":"string"},"claim":{"type":"string"},"binding":{"type":"string"},"inputs":{"type":"object","maxProperties":32,"additionalProperties":{"oneOf":[{"type":"boolean"},{"type":"integer","minimum":0,"maximum":4294967295}]}}},"required":["definition","claim","binding","inputs"],"additionalProperties":false}"#),
         ("sema_lookup", "Read the authoritative card definition. To inspect its separate verification limits use sema_coverage.", REFERENCE),
         ("sema_variant", "Read a scoped Rattle rule and its inputs. Use sema_lookup for meaning and sema_coverage for limits.", REFERENCE),
         ("sema_coverage", "Inspect definition_verification and the clause limits of one rule. Checked means covered on supplied inputs. Review partial and unchecked clauses separately. Depth 0 shows one card and its links. Higher depths include linked reviews once each.",
@@ -75,7 +78,8 @@ fn list_tools(records: &crate::session::Session) -> String {
         if (name == "sema_mint" && !records.mint_allowed())
             || (matches!(name, "sema_create_claim" | "sema_verify_claim")
                 && records.policy.is_none())
-            || (name == "sema_tally" && records.library != crate::Library::Bootstrap)
+            || (matches!(name, "sema_tally" | "sema_claims" | "sema_replay_claim")
+                && records.library != crate::Library::Bootstrap)
         {
             continue;
         }

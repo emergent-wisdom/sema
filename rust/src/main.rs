@@ -8,7 +8,7 @@ use std::process::ExitCode;
 
 const HELP: &str = r#"Sema · native agent runtime
 
-Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFERENCE]
+Usage    sema [--workspace DIR | --library agent-skills | --library claims] COMMAND [JSON | REFERENCE]
 
   --library agent-skills  Select the read-only Agent Skills rules and cards
 
@@ -20,6 +20,8 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
   lookup REF            Read a card
   variant REF           Inspect its rule, input schema and verification scope
   coverage REF | JSON   Inspect clauses and dependencies (depth defaults to 0)
+  claims REF            Find claims linked to a Bootstrap word
+  replay_claim JSON     Recheck a pinned claim on supplied values
   check JSON            Evaluate the rule on typed observations
   payload JSON          Validate an instance against the card's data schema
   handshake JSON        Compare a definition and optionally its executable rule
@@ -34,6 +36,8 @@ Usage    sema [--workspace DIR | --library agent-skills] COMMAND [JSON | REFEREN
 Examples
   sema demo
   sema demo fourth-clamp
+  sema --library claims for Brakefade
+  sema --library claims demo
   sema --library agent-skills demo
   sema --library agent-skills variant BehaviorTestSlices
   sema variant Quorum
@@ -79,10 +83,11 @@ fn run() -> Result<(), String> {
     let mut args = std::env::args().skip(1).peekable();
     let library = if args.peek().is_some_and(|s| s == "--library") {
         args.next();
-        if args.next().as_deref() != Some("agent-skills") {
-            return Err("Expected --library agent-skills".into());
+        match args.next().as_deref() {
+            Some("claims") => return sema_claims::cli::run(args.collect()),
+            Some("agent-skills") => Library::AgentSkills,
+            _ => return Err("Expected --library agent-skills or --library claims".into()),
         }
-        Library::AgentSkills
     } else {
         Library::Bootstrap
     };
@@ -142,7 +147,7 @@ fn run() -> Result<(), String> {
     }
     let params = match arg {
         None => "{}".to_owned(),
-        Some(s) if s == "-" && matches!(name, "create_claim" | "verify_claim") => {
+        Some(s) if s == "-" && matches!(name, "create_claim" | "verify_claim" | "replay_claim") => {
             let mut input = String::new();
             io::stdin()
                 .take(MAX_LINE + 1)

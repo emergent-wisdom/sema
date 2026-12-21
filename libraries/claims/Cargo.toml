@@ -1,0 +1,16 @@
+[package]
+name = "sema-claims"
+version = "0.1.0"
+license = "MIT"
+edition = "2021"
+rust-version = "1.85"
+description = "Typed, read-only claims and optional links to Sema definitions"
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+strip = true

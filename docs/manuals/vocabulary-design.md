@@ -11,6 +11,8 @@ _Commentary entries in sidecar: 642 (from `data/design_critique.json`)_
 
 This manual is the design reference for the Sema Bootstrap Library. For each pattern, it shows the definition (mechanism, invariants, pre/postconditions, failure modes, parameters, data schema, and dependency bindings) alongside the design commentary: why it exists, why it sits where it does, whether it could be removed, how it's used across contexts, its design tensions and tradeoffs, critique, and where it sits in its family. Machine validation checks structure, references, and hashes; the meaning and adequacy of the contracts require review. Source links point to the rendered card, including its staging copy when present.
 
+The [Claims manual](claims.md) covers the separate rules an agent can select for one word. Use `./sema claims WORD` to see the reviewed links, scope and open clauses. The links do not change the word's identity.
+
 The [Agent Skills companion](agent-skills.md) covers 184 additional workflows in a separate library. See [the patterns drawn from skills](agent-skills.md#what-entered-bootstrap) for their review criteria and [Rattle](../../verification/rattle/README.md) for the limits of the executable checks.
 
 See also: `docs/core/philosophy.md` for the protocol-level principles, `docs/guides/lifecycle.md` for pull / refinement / distribution workflows.

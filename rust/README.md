@@ -5,6 +5,14 @@ challenge another's claim by checking the signed observations. The full
 Bootstrap demo gives each agent 642 definitions and their typed rules.
 It also tests what happens when two agents use different voting rules.
 
+## Sema Claims
+
+Run `./sema --library claims demo` from the checkout. The default Bootstrap
+MCP server exposes `sema_claims` for discovery and `sema_replay_claim` for
+a pinned predicate. Read the [Claims manual](../docs/manuals/claims.md)
+for the request format and the difference from signed Fourth Clamp evidence.
+The [standalone crate](../libraries/claims/) also runs without Bootstrap.
+
 ## Run it
 
 In the repository root or the directory containing the unpacked executable,

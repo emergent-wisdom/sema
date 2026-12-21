@@ -706,6 +706,10 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "the contracts require review. Source links point to the rendered card, "
         "including its staging copy when present.",
         "",
+        "The [Claims manual](claims.md) covers the separate rules an agent can "
+        "select for one word. Use `./sema claims WORD` to see the reviewed links, "
+        "scope and open clauses. The links do not change the word's identity.",
+        "",
         "The [Agent Skills companion](agent-skills.md) covers 184 additional workflows "
         "in a separate library. See [the patterns drawn from skills](agent-skills.md#what-entered-bootstrap) "
         "for their review criteria and [Rattle](../../verification/rattle/README.md) "

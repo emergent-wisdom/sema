@@ -150,6 +150,15 @@ fn tree(start: usize, rows: &[Value]) -> Answer {
     ))
 }
 
+fn claims() -> Result<&'static sema_claims::Library, String> {
+    static CLAIMS: std::sync::OnceLock<Result<sema_claims::Library, String>> =
+        std::sync::OnceLock::new();
+    CLAIMS
+        .get_or_init(sema_claims::Library::bundled)
+        .as_ref()
+        .map_err(Clone::clone)
+}
+
 fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
     mcp::check_argument_names(tool, args)?;
     for (a, b) in [
@@ -184,6 +193,23 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
     let rows = &state.rows;
     match tool {
         "sema_create_claim" | "sema_verify_claim" => return evidence::call(tool, args, state),
+        "sema_claims" | "sema_replay_claim" if state.library != Library::Bootstrap => {
+            return Err("Claims mappings require Bootstrap".into());
+        }
+        "sema_claims" => {
+            let id = protocol::resolve(field(args, "ref"), rows)?;
+            return claims()?
+                .for_word(field(boot(&rows[id]), "sema_id"))
+                .map(|v| v.to_string());
+        }
+        "sema_replay_claim" => {
+            let reference = field(args, "definition");
+            let id = protocol::resolve(reference, rows)?;
+            if reference != field(boot(&rows[id]), "sema_id") {
+                return Err("A full current definition ID is required".into());
+            }
+            return claims()?.check(&args.encode(), true).map(|v| v.to_string());
+        }
         "sema_coordinate" => return coordination::coordinate(args, state),
         "sema_tally" if state.library != Library::Bootstrap => {
             return Err("Polls require the Bootstrap library".into())
