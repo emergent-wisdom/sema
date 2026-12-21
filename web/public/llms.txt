@@ -1,41 +1,38 @@
 # Sema — When the Hash Is the Word
 
-> Sema is a content-addressed vocabulary protocol: an agent's cognitive
-> patterns are named by the cryptographic hash of their own definition,
-> so any divergence in meaning produces a distinct name. Agents that
-> share a handle provably share a definition — mismatched vocabularies
-> halt rather than silently drift. This site is the interactive browser
-> for the public pattern library (452 patterns, organized by path like
-> `Physics/Primitives` or `Society/Governance`) plus the HTTP API and
-> MCP server that agents use to resolve, search, mint, and pull patterns.
+> Sema lets agents refer to a definition by its content ID. Bootstrap is
+> a shared starting vocabulary. Agents can add words and revise definitions.
+> Read the active catalog with `sema_root` before comparing editions.
 
-Sema exists to solve a coordination problem: two agents that share a
-word are not guaranteed to share its meaning. Prior content-addressing
-systems (Git, IPFS, SDH) keep the hash in an infrastructure layer
-separate from communication. Sema dissolves the hash into language
-itself — agents write sentences where each anchored term is
-simultaneously a word and a cryptographic proof. Any channel that
-carries text carries verified meaning.
+## What to verify
 
-As of 0.2.0, the taxonomy is path-based (`_meta.path: ["Society", "Governance"]`
-rather than flat layer + category fields), and `sema pull` reads
-upstream `_meta.supersedes` to redirect retired handles automatically.
+- **Definition.** A name or short suffix can hide a mismatch. For a single
+  word pass the peer's full ID as `ref` to `sema_handshake`, set `strict=true`
+  and supply the peer's `your_canonicalization`. Require `PROCEED` for
+  agreement. Recheck the exact dependencies the task uses.
+- **Coverage.** Call `sema_coverage(ref, depth)`. Read the definition, the
+  clauses covered by its rule and the remaining conditions. A missing or
+  stale review gives no assurance. A passing rule alone grants no permission.
+- **Evidence.** The Rust runtime in the repository supports a separate
+  Claims library. Discover checks with `sema_claims`. Verify observation
+  sources independently and replay the selected definition, claim and
+  binding with `sema_replay_claim`. Hold any action that needs an unresolved
+  result. See the [Claims manual](https://github.com/emergent-wisdom/sema/blob/main/docs/manuals/claims.md).
 
 ## How Sema is used
 
 - **Humans.** Read or search the pattern library at https://semahash.org.
-  Each pattern has a handle, a stable sema_id (SHA-256 of its canonical
-  form), a mechanism description, invariants, worked examples, and a
-  lineage recorded via `_meta.supersedes`.
+  Each pattern has a handle, a full `sema_id` and a mechanism description.
+  A revision can list earlier IDs in `_meta.supersedes`. A replacement
+  cannot stand in for the original when replaying earlier messages.
 - **AI agents (MCP).** Add the Sema MCP server with one command
   (`claude mcp add sema -- uvx --from "semahash[mcp]" sema mcp` or
   the equivalent for other clients). The agent can then call
   `sema_search`, `sema_resolve`, `sema_handshake`, `sema_tree`,
   `sema_root`, and `sema_mint` during its reasoning.
-- **Python API.** `pip install semahash` gives you the client library,
-  the CLI (`sema search`, `sema pull`, `sema categorize`, `sema build`,
-  `sema use`), and the optional FastAPI server used to run the web UI
-  locally.
+- **Python.** `pip install semahash` installs the CLI. Use
+  `pip install "semahash[full]"` for the MCP server and local viewer.
+  The native Rust executable is built separately.
 - **HTTP API.** Live at https://semahash.org/api/* — documented below.
 
 ## Install
@@ -46,15 +43,16 @@ upstream `_meta.supersedes` to redirect retired handles automatically.
 
 ## Public HTTP API
 
-All endpoints are GET, JSON, CORS-open. No auth required for reads.
+These GET routes support browsing. Use a strict handshake to compare
+identities. The deployed catalog may differ from a local checkout.
 
 - [/api/graph](https://semahash.org/api/graph): The full pattern graph — nodes (patterns, taxonomy paths) and edges (references, composes-with, in-path, parent-path) — as a single JSON object suitable for direct visualization.
 - [/api/patterns](https://semahash.org/api/patterns): List of all patterns.
-- [/api/patterns/{handle}](https://semahash.org/api/patterns/StateLock): Full record for a single pattern, keyed by handle or hash. Returns handle, sema_id, mechanism, invariants, dependencies, `_meta.path`, and `_meta.supersedes`.
-- [/api/patterns/{handle}/source](https://semahash.org/api/patterns/StateLock/source): Canonical definition source for a pattern — the bytes that hash to the pattern's sema_id.
+- [/api/patterns/{handle}](https://semahash.org/api/patterns/StateLock) shows the active card by handle.
+- [/api/patterns/{handle}/source](https://semahash.org/api/patterns/StateLock/source) returns the active record. Its JSON also includes unhashed metadata. Apply the agreed canonicalization to verify identity.
 - [/api/search](https://semahash.org/api/search?q=coordination): Full-text search across the pattern library.
 - [/api/docs](https://semahash.org/api/docs): List of documentation pages.
-- [/api/docs/{slug}](https://semahash.org/api/docs/introduction): A single documentation page.
+- [/api/docs/{slug}](https://semahash.org/api/docs/guides__getting-started) returns a single guide.
 - [/api/paper](https://semahash.org/api/paper): The Sema paper (PDF).
 
 ## MCP discovery
@@ -70,8 +68,7 @@ All endpoints are GET, JSON, CORS-open. No auth required for reads.
 
 ## Paper
 
-- [Sema — When the Hash Is the Word (PDF)](https://emergentwisdom.org/papers/sema.pdf): The paper introducing content-addressed semantics. March 2026.
-- [DOI: 10.5281/zenodo.19462703](https://doi.org/10.5281/zenodo.19462703)
+- [Sema — When the Hash Is the Word](https://doi.org/10.5281/zenodo.19462702) is the archived preprint series. Use the DOI of a specific edition when citing its results.
 
 ## About
 

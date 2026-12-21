@@ -9,6 +9,7 @@ import { LicenseLine } from '@/components/LicenseLine'
 export function DocsPage() {
   const { data: docList, isLoading: isLoadingList } = useDocs()
   const { data: allDocs, isLoading: isLoadingDocs } = useAllDocs()
+  const sections = new Set(allDocs?.map(doc => doc.slug))
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
   const sectionRefs = useRef<Map<string, HTMLElement>>(new Map())
   const tocRef = useRef<HTMLElement>(null)
@@ -123,7 +124,7 @@ export function DocsPage() {
           </nav>
 
           {/* Progress indicator */}
-          <div className="absolute bottom-8 left-6 right-6">
+          <div className="mt-8">
             <div className="h-px bg-zinc-800 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-emerald-500/50 to-emerald-400/50 transition-all duration-300"
@@ -199,7 +200,12 @@ export function DocsPage() {
 
                   {/* Document content */}
                   <article className="docs-content">
-                    <MarkdownContent content={doc.content} onNavigate={scrollToSection} />
+                    <MarkdownContent
+                      content={doc.content}
+                      source={doc.slug}
+                      sections={sections}
+                      onNavigate={scrollToSection}
+                    />
                   </article>
                 </section>
               ))}
@@ -345,8 +351,15 @@ export function DocsPage() {
   )
 }
 
-// Simple markdown renderer
-function MarkdownContent({ content, onNavigate }: { content: string; onNavigate?: (slug: string) => void }) {
+const docsBase = 'https://github.com/emergent-wisdom/sema/blob/main/docs/'
+
+function MarkdownContent({ content, source, sections, onNavigate }: {
+  content: string
+  source: string
+  sections: Set<string>
+  onNavigate: (slug: string) => void
+}) {
+  const sourceUrl = new URL(source.replaceAll('__', '/') + '.md', docsBase)
   // Parse markdown to HTML-like structure
   const lines = content.split('\n')
   const elements: ReactNode[] = []
@@ -400,10 +413,15 @@ function MarkdownContent({ content, onNavigate }: { content: string; onNavigate?
         const href = first.match[2]
         const linkText = first.match[1]
 
-        // Check if it's an internal doc link (ends with .md)
-        if (href.endsWith('.md') && onNavigate) {
-          // Convert path like "core/philosophy.md" to slug "core__philosophy"
-          const slug = href.replace(/\.md$/, '').replace(/\//g, '__')
+        // Resolve links from the current guide, including sibling manuals.
+        // A section anchor or file outside this viewer opens at the source.
+        const target = /^(?:[a-z][a-z0-9+.-]*:|[/?#])/i.test(href)
+          ? href
+          : new URL(href, sourceUrl).href
+        const slug = target.startsWith(docsBase) && target.endsWith('.md')
+          ? target.slice(docsBase.length, -3).replaceAll('/', '__')
+          : null
+        if (slug && sections.has(slug)) {
           parts.push(
             <button
               key={key++}
@@ -415,7 +433,7 @@ function MarkdownContent({ content, onNavigate }: { content: string; onNavigate?
             </button>
           )
         } else {
-          parts.push(<a key={key++} href={href}>{linkText}</a>)
+          parts.push(<a key={key++} href={target}>{linkText}</a>)
         }
       }
 
@@ -426,7 +444,7 @@ function MarkdownContent({ content, onNavigate }: { content: string; onNavigate?
   }
 
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i]
+    let line = lines[i]
 
     // Code blocks
     if (line.startsWith('```')) {
@@ -497,6 +515,19 @@ function MarkdownContent({ content, onNavigate }: { content: string; onNavigate?
     // Skip the first h1 (it's the doc title which we show in section header)
     if (line.startsWith('# ') && elements.length === 0) {
       continue
+    }
+
+    // The manuals wrap sentences and links across source lines. Keep a
+    // paragraph or list item together without swallowing the next block.
+    if (line.trim() && !/^(?:#|>|---)/.test(line)) {
+      const listItem = /^(?:[-*]|\d+\.)\s/.test(line)
+      while (i + 1 < lines.length && !line.endsWith('  ')) {
+        const next = lines[i + 1]
+        if (!next.trim() || /^\s*(?:#|>|---|```|\||(?:[-*]|\d+\.)\s)/.test(next)) break
+        if (listItem && !/^\s/.test(next)) break
+        line += ' ' + next.trimStart()
+        i++
+      }
     }
 
     // Headers

@@ -4,32 +4,44 @@
 
 Sema is a content-addressed vocabulary designed for autonomous safety. In traditional systems, a word like "Safety" points to a mutable definition that can drift over time. In Sema, the word **IS** the definition.
 
-### Hash the Meaning, Get the Word
+### How two agents agree on a definition
 
 We apply the Git principle to semantics. To create a pattern, you define its logic, invariants, and dependencies, and then compute a Merkle Root hash of those fields.
 
-* **The Hash is the Identifier.** If you change one byte of the logic, you get a different hash—and thus a different word.
-* **Fail-Closed Coordination.** If Agent A and Agent B hold different definitions for the same handle, the hash comparison fails immediately. The system halts before execution begins, preventing silent misalignment.
+* **Identity.** A change to the canonical contract changes its digest.
+  Formatting and navigation metadata can change while the digest stays the same.
+* **Coordination.** Agents can share a handle and resolve different definitions.
+  A strict handshake compares full digests under the same canonicalization.
+  The caller must enforce the verdict and hold the dependent action until the
+  comparison succeeds.
+* **Evidence.** A shared definition leaves the facts of a case open. The
+  [Claims manual](../manuals/claims.md) shows how to check individual
+  observations against that definition. Reviewing an additional claim
+  leaves the definition and its dependents unchanged.
 
 ## 2. The "Text is Code" Paradigm
 
-In Sema, the text within a `mechanism` field is not a comment; it is a compilation instruction.
+The `mechanism` field is part of the definition. Its placeholders identify
+the roles played by other words. A reader still has to interpret the prose.
 
 When you write:
 
 > *"Performs the {{act}} of..."*
 
-The compiler treats this as a hard mathematical operation:
+The vocabulary tools perform three steps.
 
-1. **Lookup:** It finds `act` in your `dependencies` block.
-2. **Resolution:** It retrieves the **Full SHA-256 Hash** of the `Act` pattern.
-3. **Welding:** It hashes *that specific version* of `Act` into the identity of your new pattern.
+1. Find `act` in the definition's `dependencies` block.
+2. Resolve the full SHA-256 digest of `Act`.
+3. Include the resolved dependency in the new pattern's identity.
 
-**Consequence:** You have mathematically guaranteed that *this* version of your pattern depends on *that* specific version of `Act`. If the definition of `Act` evolves, your pattern's identity changes to reflect the new dependency.
+If you adopt a revised `Act`, dependent definitions acquire new identities.
+Keep earlier definitions for agents that need to replay an old message.
 
 ## 3. The Civilization Stack (Layers)
 
-The vocabulary is organized into four fundamental layers that mimic a civilization stack. Dependencies must strictly flow from **High-Level → Fundamental** (Gravity Rule).
+The vocabulary is organized into four layers. A pattern can consume inputs
+or invoke procedures in its own layer or a lower one. Outputs and citations
+can also refer to higher layers.
 
 | Layer | Domain | Function | The "Hardware" Analogy |
 | --- | --- | --- | --- |
@@ -38,7 +50,8 @@ The vocabulary is organized into four fundamental layers that mimic a civilizati
 | **Mind** (Layer 2) | **Cognition** | Reasoning, planning, and self-correction. Decomposable processes for transforming information. | **The Software.** (Think, Reason, Interpret) |
 | **Society** (Layer 3) | **Interaction** | Multi-agent coordination, economics, and trust. Patterns that emerge between agents. Most abstract. | **The Network.** (Vote, Consensus, Protocol) |
 
-**Dependency Invariant:** `Infrastructure` constrains `Physics`, which supports `Mind`, which enables `Society`. Hard dependencies (`accepts`, `composes_with`) must flow from higher layers to lower. Soft citations (`references`) and outputs (`yields`) are exempt.
+The layer rule applies to `accepts` and `composes_with`. Citations
+(`references`) and outputs (`yields`) are exempt.
 
 ### 3.1 Tight Layer Definitions (the mechanism-sufficiency test)
 

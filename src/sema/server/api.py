@@ -852,6 +852,9 @@ DOCS_ORDER = [
     ("specification/schema", "The Pattern Card"),
     ("specification/naming", "Naming Taxonomy"),
     # --- GUIDES ---
+    ("guides/bootstrap-review", "Bootstrap Review and Migration"),
+    ("manuals/claims", "Sema Claims Manual"),
+    ("guides/verification-gaps", "Verification Gaps"),
     ("guides/authoring", "Pattern Authoring Guide"),
     ("tools/cli", "CLI Reference"),
     # --- INTEGRATIONS ---

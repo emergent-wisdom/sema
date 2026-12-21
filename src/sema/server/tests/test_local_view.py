@@ -32,6 +32,14 @@ def _writable_copy(tmp_path: Path, name: str) -> Path:
     return destination
 
 
+def test_source_view_lists_and_serves_the_claims_guides(local_client: TestClient):
+    listed = {doc["path"]: doc["slug"] for doc in local_client.get("/api/docs").json()}
+    for guide in ("guides/bootstrap-review", "manuals/claims", "guides/verification-gaps"):
+        page = local_client.get(f"/api/docs/{listed[guide]}")
+        assert page.status_code == 200
+        assert page.json()["content"].startswith("# ")
+
+
 def test_local_view_follows_the_vocabulary_an_agent_selects(
     local_client: TestClient, tmp_path: Path
 ):
