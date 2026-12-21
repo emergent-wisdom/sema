@@ -131,7 +131,12 @@ The [overlay rules](lifecycle.md#what-pull-does) matter here. In 0.11.0
 Pull keeps the dependency. A local navigation hint can still name an
 absent word. For example, a writable copy can retain `SafetyCartographer`
 under `Sandbox` even though the new archive drops that hint. Navigation
-hints are outside both roots.
+hints are outside both roots. In this example the merged copy retains
+16 different cautions and 11 different lists of related words. A saved
+caution can come from an older release or a personal edit. Compare it
+with the current card before acting on it. The preview and the
+`annotation_differences` field in `sema_pull` identify the affected
+words even when a second pull skips every card.
 
 For historical replay, Python can also open a published Bootstrap ZIP or
 an existing installation from 0.5.0 through 0.11.0. These editions share

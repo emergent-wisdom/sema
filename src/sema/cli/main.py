@@ -954,8 +954,9 @@ def update_db(
     Returns a structured dict with success flag, counts, full handle lists for
     each category (added/updated/skipped/cascaded_user/superseded_removed/
     superseded_kept_orphan/upstream_removed), vocabulary_root_before /
-    vocabulary_root_after, and vocabulary_root_scheme so MCP callers can act
-    on the outcome programmatically.
+    vocabulary_root_after, and vocabulary_root_scheme. Successful previews
+    and pulls report annotation_differences by field and handle, without
+    copying the contents of local notes.
     """
     from ..core.dependencies import topological_sort
     from ..core.hashing import (
@@ -1132,13 +1133,36 @@ def update_db(
     # Metadata-only edits (e.g. taxonomy moves) also require a write.
     existing = upstream_patterns.keys() & target_handles
     unchanged = set()
-    for handle in existing:
+    annotation_differences: dict[str, list[str]] = {"caution": [], "related": []}
+    for handle in sorted(existing):
         pattern = upstream_patterns[handle]
         local = target_local_meta[handle] or {}
         merged = _pull_metadata(pattern, local)
+        # A matching root does not cover local annotations. An unchanged
+        # card can still mask an upstream caution or retain an old tip.
+        original = pattern.get("_meta") or {}
+        for field, names in annotation_differences.items():
+            if merged.get(field) != original.get(field):
+                names.append(handle)
         upstream_patterns[handle] = {**pattern, "_meta": merged}
         if upstream_sema_ids[handle] == target_sema_ids[handle] and merged == local:
             unchanged.add(handle)
+
+    def report_annotations() -> None:
+        outcome["annotation_differences"] = annotation_differences
+        for field, names in annotation_differences.items():
+            if not names:
+                continue
+            count = len(names)
+            print(
+                f"  Review _meta.{field} on {count} {'card' if count == 1 else 'cards'}. "
+                "Local values differ from upstream and are outside the definition hash."
+            )
+            if dry_run or count <= 20:
+                print("    " + ", ".join(names))
+            else:
+                print("    Run with --dry-run for the full list.")
+
     new_count = len(upstream_patterns) - len(existing)
     update_count = len(existing) - len(unchanged)
     # Use the unfiltered upstream set so excluded handles aren't falsely
@@ -1243,6 +1267,7 @@ def update_db(
             outcome["canonicalization_after"] = (
                 canonicalization_change  # what the pull would record
             )
+        report_annotations()
         outcome["success"] = True
         return outcome
 
@@ -1671,6 +1696,7 @@ def update_db(
         # Reported only now: a refused or rolled-back pull leaves the old version.
         outcome["canonicalization_after"] = canonicalization_change
 
+    report_annotations()
     outcome["success"] = True
     return outcome
 

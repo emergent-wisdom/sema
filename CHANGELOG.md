@@ -68,7 +68,10 @@ against the exports.
 A stale local link could block the entire upgrade. `--dry-run` distinguishes
 metadata edits from unchanged cards. Python can also reopen published
 Bootstrap archives and installations from 0.5.0 through 0.11.0 despite
-three redundant navigation hints in those editions.
+three redundant navigation hints in those editions. Pull now identifies
+local cautions and related links that differ from upstream, including on
+cards whose hashes match. The CLI and MCP reports give the affected
+handles without copying the notes.
 See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
 
 ## [0.11.0] - 2026-11-17

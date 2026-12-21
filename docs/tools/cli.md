@@ -461,6 +461,12 @@ snapshot, so running `sema pull` twice in a row is safe.
   `supersedes`. Pull preserves local `caution` and additional `related`
   links. A dependency takes precedence over an old related link to the
   same handle. Shared related links use the upstream spelling.
+- **Review local annotations.** The preview lists every card whose merged
+  `caution` or `related` field differs from upstream, including skipped
+  cards. After a successful pull, a long list is summarized. Run
+  `sema pull --dry-run` for the full list. The `sema_pull` MCP result
+  includes the same handles in `annotation_differences.caution` and
+  `annotation_differences.related`. Both fields are outside the roots.
 - **Hash cascade is automatic.** When an upstream pattern's hash changes,
   your local patterns that depend on it get re-hashed too.
 - **Atomic.** The active DB is snapshotted via `sqlite3.Connection.backup()`

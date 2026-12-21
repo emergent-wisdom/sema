@@ -992,7 +992,7 @@ class TestTaxonomyOverlay(unittest.TestCase):
         self.assertEqual(meta.get("caution"), "user note")
 
     def test_promoted_related_link_does_not_break_pull_or_restore_stale_duplicates(self):
-        """A 0.11.0 annotation can now be an upstream dependency (Retry → Backoff)."""
+        """A 0.11.0 annotation can duplicate an upstream dependency (Retry → Backoff)."""
         for db in (self.upstream_db, self.user_db):
             self._add(db, "Backoff")
         previous = "sema:Backoff#mh:SHA-256:" + "a" * 64
@@ -1032,6 +1032,10 @@ class TestTaxonomyOverlay(unittest.TestCase):
             again = update_db(source=self.upstream_db)
             self.assertTrue(again["success"], again)
             self.assertEqual(again["updated"], [])
+            for response in (preview, applied, again):
+                self.assertEqual(
+                    response["annotation_differences"], {"caution": ["Retry"], "related": ["Retry"]}
+                )
 
     def test_upstream_conflict_is_not_masked_by_the_local_overlay(self):
         """Only inherited links can be pruned. Reject conflicting source data."""

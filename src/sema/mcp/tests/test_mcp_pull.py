@@ -1,12 +1,14 @@
 """Tests for the `sema_pull` MCP tool and its env-var opt-out."""
 
 import importlib.util
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -72,7 +74,7 @@ class TestSemaPullOutput(unittest.TestCase):
 
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
-    def _add_pattern(self, db_path, handle, supersedes=None, mechanism="mechanism text"):
+    def _add_pattern(self, db_path, handle, supersedes=None, mechanism="mechanism text", **meta):
         from sema.taxonomy_graph.graph_store import GraphStore
 
         store = GraphStore(db_path)
@@ -84,6 +86,7 @@ class TestSemaPullOutput(unittest.TestCase):
                 "path": ["Infrastructure", "Primitives"],
                 "ring": 0,
                 "tier": 1,
+                **meta,
             },
         }
         if supersedes:
@@ -127,6 +130,7 @@ class TestSemaPullOutput(unittest.TestCase):
             "added",
             "updated",
             "skipped",
+            "annotation_differences",
             "cascaded_user",
             "superseded_removed",
             "superseded_kept_orphan",
@@ -202,6 +206,30 @@ class TestSemaPullOutput(unittest.TestCase):
         self.assertIn("Post-pull aggregate-root verification failed", result["error"])
         self.assertEqual(self._sema_id(self.user_db, "Existing"), before_id)
         self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+    def test_matching_roots_can_hide_different_annotations(self):
+        from sema.mcp.server import _sema_pull
+
+        for handle in ("Zeta", "Alpha", "Same"):
+            self._add_pattern(self.upstream_db, handle, caution="Shared warning")
+        for handle in ("Zeta", "Alpha"):
+            self._add_pattern(self.user_db, handle, caution="Private warning")
+        self._add_pattern(self.user_db, "Same", caution="Shared warning", related=["PrivateHint"])
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            for dry_run in (True, False):
+                log = io.StringIO()
+                with redirect_stdout(log):
+                    raw = _sema_pull(source=self.upstream_db, dry_run=dry_run)
+                response = json.loads(raw)
+                self.assertTrue(response["success"], response)
+                self.assertEqual(response["updated"], [])
+                self.assertEqual(
+                    response["annotation_differences"],
+                    {"caution": ["Alpha", "Zeta"], "related": ["Same"]},
+                )
+                self.assertIn("Review _meta.caution on 2 cards", log.getvalue())
+                self.assertIn("Review _meta.related on 1 card", log.getvalue())
+                self.assertNotIn("Private", raw + log.getvalue())
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

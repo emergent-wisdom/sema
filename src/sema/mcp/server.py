@@ -1003,7 +1003,10 @@ def _sema_pull(
     `upstream_removed`, `vocabulary_root_before`, `vocabulary_root_after`,
     `vocabulary_root_scheme`, `canonicalization_before` and
     `canonicalization_after` so callers can react programmatically instead of
-    parsing the human log.
+    parsing the human log. On success, including previews, the
+    `annotation_differences` lists identify cards whose local `caution`
+    or `related` fields differ from upstream after the merge. Review them
+    even when the roots match. The lists contain handles only.
 
     Exposed by default. Deployments that want a pinned vocabulary can set
     `SEMA_DISABLE_PULL=true` to hide this tool.
