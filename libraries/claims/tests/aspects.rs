@@ -100,3 +100,122 @@ fn complete_inspection_can_find_a_failure() {
         );
     }
 }
+
+#[test]
+fn participation_and_approval_are_independent() {
+    let lib = Library::bundled().unwrap();
+    // Exactly three participants, two of whom opposed the proposal.
+    let votes = json!({"eligible":5,"required":3,"yes_count":1,"no_count":2,"both_sets":0});
+    assert_eq!(
+        replay(&lib, "Quorum", "DistinctTurnoutReached", votes.clone()),
+        "supported"
+    );
+    let majority = json!({"eligible":5,"yes_count":1,"no_count":2});
+    assert_eq!(
+        replay(&lib, "Vote", "StrictBinaryMajority", majority),
+        "contradicted"
+    );
+    let more_yes = json!({"eligible":5,"required":3,"yes_count":2,"no_count":0,"both_sets":0});
+    assert_eq!(
+        replay(&lib, "Vote", "DistinctTurnoutReached", more_yes),
+        "contradicted"
+    );
+    let too_few = json!({"eligible":5,"yes_count":2,"no_count":0});
+    assert_eq!(
+        replay(&lib, "Vote", "StrictBinaryMajority", too_few),
+        "supported"
+    );
+    let mut double = votes;
+    double["both_sets"] = json!(1);
+    assert_eq!(
+        replay(&lib, "Quorum", "DistinctTurnoutReached", double),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_penalty_can_still_bind_after_it_stops_deterring() {
+    let lib = Library::bundled().unwrap();
+    let contract = json!({
+        "enforcement_available":true,"unilateral_exit":false,
+        "terms_sequence":4,"choice_sequence":5
+    });
+    let valuation = json!({"penalty":5,"benefit":7,"penalty_unit":8,"benefit_unit":8});
+    assert_eq!(
+        replay(&lib, "CommitmentDevice", "CommitmentStillBinding", contract),
+        "supported"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "CommitmentDevice",
+            "PenaltyOutweighsTemptation",
+            valuation
+        ),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_correct_audit_can_report_an_unsuccessful_write() {
+    let lib = Library::bundled().unwrap();
+    let audit = json!({
+        "n_audit_time":10,"n_write_time":9,"n_observed":6,
+        "n_expected":5,"reported_match":false
+    });
+    let state = json!({
+        "write_target":1,"read_target":1,"write_sequence":1,
+        "read_sequence":2,"expected_state":5,"observed_state":6
+    });
+    assert_eq!(
+        replay(&lib, "StateAudit", "StateAuditProfile", audit),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "StateAudit", "ReadbackMatchesWrite", state),
+        "contradicted"
+    );
+}
+
+#[test]
+fn the_same_snippet_in_a_different_build_or_spec_does_not_match() {
+    let lib = Library::bundled().unwrap();
+    let mut trace = json!({
+        "signed_artifact":8, "evaluated_artifact":8,
+        "signed_spec":2, "applied_spec":2,
+        "signed_clause":12, "disputed_clause":12
+    });
+    let question = "TraceTargetsThisEvaluation";
+    for word in ["FailureTrace", "ReceptivityGate"] {
+        assert_eq!(replay(&lib, word, question, trace.clone()), "supported");
+        for key in ["evaluated_artifact", "applied_spec", "disputed_clause"] {
+            let original = trace[key].take();
+            trace[key] = json!(999);
+            assert_eq!(replay(&lib, word, question, trace.clone()), "contradicted");
+            trace[key] = original;
+        }
+    }
+}
+
+#[test]
+fn matching_a_replay_cannot_decide_a_statistical_tie() {
+    let lib = Library::bundled().unwrap();
+    // In [4, 8, 8, 4], both values appear twice. Repeating the choice
+    // of 8 is deterministic but violates the declared first-seen rule.
+    let replayed = json!({"n_inputs":4,"n_scalar_outputs":1,"n_first_value":8,"n_replay_value":8});
+    assert_eq!(
+        replay(&lib, "Aggregate", "AggregateProfile", replayed),
+        "supported"
+    );
+    let mut candidate = json!({
+        "sample_length":4,"candidate_count":2,"maximum_count":2,
+        "candidate_index":1,"first_maximum_index":0
+    });
+    let question = "ModalWinnerByFirstOccurrence";
+    assert_eq!(
+        replay(&lib, "Aggregate", question, candidate.clone()),
+        "contradicted"
+    );
+    candidate["candidate_index"] = json!(0);
+    assert_eq!(replay(&lib, "Aggregate", question, candidate), "supported");
+}
