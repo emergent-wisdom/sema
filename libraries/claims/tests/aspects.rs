@@ -808,3 +808,156 @@ fn recording_a_remedy_after_release_is_too_late() {
         "supported"
     );
 }
+
+#[test]
+fn equally_fast_rollbacks_can_be_less_available() {
+    let lib = Library::bundled().unwrap();
+    let time = json!({"same_target":true,"before_ms":1500,"after_ms":1500});
+    assert_eq!(
+        replay(&lib, "Brakefade", "RollbackSlower", time),
+        "contradicted"
+    );
+    let mut observation = json!({"ongoing":true, "previous_objective":7,"current_objective":7,"previous_control":13,"current_control":13,"available_before":9,"attempts_before":10,"available_after":13,"attempts_after":15});
+    let check = |v| replay(&lib, "Brakefade", "ControlAvailabilityDeclined", v);
+    assert_eq!(check(observation.clone()), "supported");
+    observation["available_after"] = json!(18);
+    observation["attempts_after"] = json!(20);
+    assert_eq!(check(observation.clone()), "contradicted");
+    observation["available_after"] = json!(15);
+    observation["current_control"] = json!(14);
+    assert_eq!(check(observation.clone()), "contradicted");
+    observation["current_control"] = json!(13);
+    observation
+        .as_object_mut()
+        .unwrap()
+        .remove("attempts_after");
+    assert_eq!(check(observation), "unresolved");
+}
+
+#[test]
+fn active_funding_and_a_recorded_lock_are_separate_questions() {
+    let lib = Library::bundled().unwrap();
+    let auth = json!({"n_bid_commit":5,"n_contract_commit":5,"n_lock_seq":3,"n_finalization_seq":5,"n_locked_value":15,"n_agreed_value":15,"n_parties":3,"n_parties_with_verified_signature":3});
+    assert_eq!(replay(&lib, "Award", "AwardProfile", auth), "supported");
+    let mut v = json!({"agreement":8,"held_for":8,"lock_seq":3,"final_seq":5,"first_inactive_seq":5,"agreed":15,"held":15});
+    assert_eq!(
+        replay(&lib, "Award", "ActiveAtAward", v.clone()),
+        "contradicted"
+    );
+    v["first_inactive_seq"] = json!(6);
+    assert_eq!(replay(&lib, "Award", "ActiveAtAward", v), "supported");
+}
+#[test]
+fn a_cap_is_checked_against_the_rollup_as_well_as_the_report() {
+    let lib = Library::bundled().unwrap();
+    let asserted = json!({"n_total_cost":10,"n_budget":10,"completed":false});
+    assert_eq!(
+        replay(&lib, "BoundedTask", "BoundedTaskProfile", asserted),
+        "supported"
+    );
+    let mut v = json!({"local":4,"children":6,"retries":1,"reported":10,"cap":10});
+    assert_eq!(
+        replay(&lib, "BoundedTask", "TaskCostReconciled", v.clone()),
+        "contradicted"
+    );
+    v["reported"] = json!(11);
+    assert_eq!(
+        replay(&lib, "BoundedTask", "TaskCostReconciled", v.clone()),
+        "contradicted"
+    );
+    v["cap"] = json!(11);
+    assert_eq!(
+        replay(&lib, "BoundedTask", "TaskCostReconciled", v),
+        "supported"
+    );
+}
+
+#[test]
+fn compute_the_discrepancy_instead_of_trusting_a_summary() {
+    let lib = Library::bundled().unwrap();
+    let summary = json!({"closure_named":true,"n_holders_counted":3,"n_holders":3,"n_absolute_imbalance":0,"n_rounding_bound":1,"injected_imbalance_detected":true});
+    assert_eq!(
+        replay(
+            &lib,
+            "ClosureConservationCheck",
+            "ClosureConservationCheckProfile",
+            summary
+        ),
+        "supported"
+    );
+    let check = |closing: u32| {
+        replay(
+            &lib,
+            "ClosureConservationCheck",
+            "BalanceWithinRounding",
+            json!({"opening":100,"inflows":13,"outflows":4,"closing":closing,"tolerance":1}),
+        )
+    };
+    for qty in 106..=112 {
+        assert_eq!(
+            check(qty),
+            if (108..=110).contains(&qty) {
+                "supported"
+            } else {
+                "contradicted"
+            }
+        );
+    }
+    let control = json!({"opening":100,"inflows":13,"outflows":4,"closing":109,"fault_closing":113,"tolerance":1,"accepted_control":false,"accepted_fault":false});
+    assert_eq!(
+        replay(
+            &lib,
+            "ClosureConservationCheck",
+            "BalancedAndFaultyControls",
+            control
+        ),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_routing_decision_can_use_the_wrong_variance() {
+    let lib = Library::bundled().unwrap();
+    let coarse = json!({"n_simulations":2,"n_planned":2,"n_variance":1,"n_threshold":1,"decomposed":false,"simplest_run":true});
+    assert_eq!(
+        replay(&lib, "CognitiveEcho", "CognitiveEchoProfile", coarse),
+        "supported"
+    );
+    let check = |a: u32, b: u32, cutoff: u32, decomposed: bool| {
+        replay(
+            &lib,
+            "CognitiveEcho",
+            "TwoSketchVarianceRoute",
+            json!({"first":a,"second":b,"threshold":cutoff,"decomposed":decomposed}),
+        )
+    };
+    assert_eq!(check(1, 4, 1, false), "contradicted");
+    assert_eq!(check(4, 1, 1, true), "supported");
+    assert_eq!(check(1, 3, 1, false), "supported");
+    assert_eq!(check(0, u32::MAX, u32::MAX, true), "supported");
+}
+
+#[test]
+fn acknowledgments_cannot_supply_a_vote() {
+    let lib = Library::bundled().unwrap();
+    let coarse = json!({"n_quiet_duration":61,"n_quiet_limit":60,"check_in_sent":true,"n_result_code":0,"reply_received":true});
+    assert_eq!(
+        replay(&lib, "ChannelCheck", "ChannelCheckProfile", coarse),
+        "supported"
+    );
+    let ack = json!({"question":6,"replied_to":6,"response_code":2,"report_code":0});
+    assert_eq!(
+        replay(&lib, "ChannelCheck", "ResponseSupportsAgreement", ack),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_speedup_in_a_parallel_path_need_not_shorten_the_join() {
+    let lib = Library::bundled().unwrap();
+    let record = json!({"old_path":8,"new_path":4,"other":10,"old_total":10,"new_total":10});
+    assert_eq!(
+        replay(&lib, "CostBreakdownTest", "ParallelSavingNoSpeedup", record),
+        "supported"
+    );
+}
