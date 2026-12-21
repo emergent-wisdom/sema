@@ -418,3 +418,162 @@ fn compare_information_value_to_the_best_current_option() {
         );
     }
 }
+
+#[test]
+fn the_right_count_can_hide_a_duplicate_part() {
+    let lib = Library::bundled().unwrap();
+    let counts = json!({
+        "receiver_ready": true,"sender_yielded":true, "n_owner_count":1,"n_owner":8,
+        "n_receiver":8,"n_context_parts_received":2,"n_context_parts_sent":2,
+        "n_ownership_gaps":0,"n_double_ownership":0
+    });
+    let mut parts =
+        json!({"expected_first":1,"expected_second":2,"received_first":1,"received_second":1});
+    assert_eq!(
+        replay(&lib, "Handoff", "HandoffProfile", counts),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Handoff", "BothContextPartsReceived", parts.clone()),
+        "contradicted"
+    );
+    parts["received_first"] = json!(2);
+    assert_eq!(
+        replay(&lib, "Handoff", "BothContextPartsReceived", parts),
+        "supported"
+    );
+}
+
+#[test]
+fn an_orderly_drop_is_a_successful_protocol_check_and_no_connection() {
+    let lib = Library::bundled().unwrap();
+    let drop = json!({"local_authenticated":true, "remote_authenticated":false, "compatible":true, "connected":false,"dropped":true});
+    assert_eq!(
+        replay(&lib, "Greet", "GreetProfile", drop.clone()),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Greet", "MutualConnectionEstablished", drop),
+        "contradicted"
+    );
+}
+
+#[test]
+fn one_permission_cannot_be_swapped_for_another() {
+    let lib = Library::bundled().unwrap();
+    let mut grant =
+        json!({"read_before":false,"read_after":true,"write_before":true,"write_after":false});
+    assert_eq!(
+        replay(&lib, "ExpiringToken", "ReadWriteOnlyShrink", grant.clone()),
+        "contradicted"
+    );
+    grant["read_before"] = json!(true);
+    assert_eq!(
+        replay(&lib, "ExpiringToken", "ReadWriteOnlyShrink", grant),
+        "supported"
+    );
+}
+
+#[test]
+fn participation_and_agreement_can_diverge() {
+    let lib = Library::bundled().unwrap();
+    let tied = json!({
+        "n_judges":4,"n_constitutions":4, "caller_weights":true,"tradeoffs_logged":true,
+        "n_threshold":5000,"n_agreement":5000
+    });
+    let votes = json!({"jury":4,"support":2,"opposed":2,"abstaining":0,"threshold_bps":5000});
+    assert_eq!(
+        replay(&lib, "NormativeJudge", "NormativeJudgeProfile", tied),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "NormativeJudge", "JuryAgreementReached", votes),
+        "contradicted"
+    );
+    let close = json!({"jury":3,"support":2,"opposed":0,"abstaining":1,"threshold_bps":6667});
+    assert_eq!(
+        replay(&lib, "NormativeJudge", "JuryAgreementReached", close),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_rounded_remainder_can_hide_one_item_over_the_limit() {
+    let lib = Library::bundled().unwrap();
+    for (count, other, limit, ok) in [
+        (0, 0, 0, true),
+        (0, 1, 1000, false),
+        (10, 1, 1000, true),
+        (100_009, 10_001, 1000, false),
+    ] {
+        let v = json!({"members":count,"other":other,"limit_bps":limit});
+        assert_eq!(
+            replay(&lib, "MECE", "OtherShareWithinLimit", v),
+            if ok { "supported" } else { "contradicted" }
+        );
+    }
+}
+#[test]
+fn ranking_by_rounded_ratios_can_reverse_two_priorities() {
+    let lib = Library::bundled().unwrap();
+    let rounded = json!({"same_multiset":true,"n_earlier_ratio":1,"n_later_ratio":1});
+    let values = json!({"impact_a":100,"effort_a":100,"impact_b":101,"effort_b":100});
+    assert_eq!(
+        replay(&lib, "Prioritize", "PrioritizeProfile", rounded),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Prioritize", "ExactRatioOrder", values),
+        "contradicted"
+    );
+}
+
+#[test]
+fn distant_outputs_can_coexist_with_a_role_swap() {
+    let lib = Library::bundled().unwrap();
+    let distant =
+        json!({"n_personas":3,"n_rounds":2,"n_rounds_checked":2,"n_max_similarity_milli":500});
+    let swapped = json!({"persona":8,"start_role":6,"end_persona":8,"end_role":7});
+    assert_eq!(
+        replay(
+            &lib,
+            "PerspectiveEnsemble",
+            "PerspectiveEnsembleProfile",
+            distant
+        ),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "PerspectiveEnsemble", "RoleAssignmentStable", swapped),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_complete_small_front_matches_an_independent_enumeration() {
+    let lib = Library::bundled().unwrap();
+    for points in [
+        [[5, 6], [5, 5], [7, 2]],
+        [[1, 1], [1, 1], [1, 0]],
+        [[0, 0], [1, 1], [2, 2]],
+        [[2, 0], [1, 1], [0, 2]],
+    ] {
+        let valid = points.map(|p| {
+            !points
+                .iter()
+                .any(|q| *q != p && q[0] >= p[0] && q[1] >= p[1])
+        });
+        for mask in 0..8 {
+            let candidate = [mask & 1 > 0, mask & 2 > 0, mask & 4 > 0];
+            let values = json!({"ax":points[0][0],"ay":points[0][1],"bx":points[1][0],"by":points[1][1],"cx":points[2][0],"cy":points[2][1],"a":candidate[0],"b":candidate[1],"c":candidate[2]});
+            assert_eq!(
+                replay(&lib, "ParetoFront", "ThreePointFront", values),
+                if candidate == valid {
+                    "supported"
+                } else {
+                    "contradicted"
+                }
+            );
+        }
+    }
+}
