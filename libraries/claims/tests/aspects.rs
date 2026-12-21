@@ -219,3 +219,202 @@ fn matching_a_replay_cannot_decide_a_statistical_tie() {
     candidate["candidate_index"] = json!(0);
     assert_eq!(replay(&lib, "Aggregate", question, candidate), "supported");
 }
+
+#[test]
+fn raw_update_and_storage_have_different_truth_conditions() {
+    let lib = Library::bundled().unwrap();
+    // Prior 1/2. Evidence likelihoods 99/100 and 1/100 give 99/100.
+    // A five-point margin stores 95/100, which has very different odds.
+    for (number, raw, stored) in [
+        (99, "supported", "contradicted"),
+        (95, "contradicted", "supported"),
+    ] {
+        assert_eq!(
+            replay(
+                &lib,
+                "BayesUpdate",
+                "ExactBinaryPosterior",
+                json!({
+                    "scale":100,"prior":50,"likelihood_if_true":99,"likelihood_if_false":1,
+                    "raw_numerator":number,"raw_denominator":100
+                })
+            ),
+            raw
+        );
+        assert_eq!(
+            replay(
+                &lib,
+                "BayesUpdate",
+                "StoredProbabilityInBounds",
+                json!({"scale":100,"margin":5,"stored":number})
+            ),
+            stored
+        );
+    }
+    assert_eq!(
+        replay(
+            &lib,
+            "BayesUpdate",
+            "BayesUpdateProfile",
+            json!({
+                "n_prior":5000,"n_likelihood_ratio":990000,"n_posterior":9500,
+                "n_floor":500,"n_ceiling":9500
+            })
+        ),
+        "supported"
+    );
+}
+
+#[test]
+fn exact_posterior_includes_either_zero_likelihood_but_never_zero_evidence() {
+    let lib = Library::bundled().unwrap();
+    let rule = &lib.claim("ExactBinaryPosterior").unwrap().program;
+    for (scale, p, a, b, n, d, expected) in [
+        (2, 1, 1, 0, 1, 1, true),
+        (2, 1, 0, 1, 0, 1, true),
+        (2, 1, 0, 0, 0, 1, false),
+        (2, 1, 1, 1, 0, 0, false),
+        (2, 0, 1, 1, 0, 1, false),
+        (2, 2, 1, 1, 1, 1, false),
+        (2, 1, 3, 1, 3, 4, false),
+        (2, 1, 1, 3, 1, 4, false),
+        (10, 2, 4, 1, 1, 2, true),
+        (10, 2, 4, 1, 2, 4, true),
+        (u32::MAX, 1, u32::MAX, u32::MAX, 1, u32::MAX, true),
+    ] {
+        let inputs = serde_json::from_value(json!({
+            "scale":scale, "prior":p, "likelihood_if_true":a, "likelihood_if_false":b,
+            "raw_numerator":n,"raw_denominator":d
+        }))
+        .unwrap();
+        assert_eq!(rule.evaluate(&inputs).unwrap().0, Some(expected));
+    }
+}
+
+#[test]
+fn a_timed_request_can_be_refused() {
+    let lib = Library::bundled().unwrap();
+    let request = json!({
+        "n_offer_time":0,"n_start_time":1,"n_cost":11,"n_bid_limit":10,
+        "expansion_requested":true,"n_request_time":2,"n_first_overrun":4
+    });
+    let approval = json!({
+        "bid":9,"approval_bid":9,"original_limit":10,"approved_limit":12,
+        "cost":11,"request_time":2,"approval_time":3,"excess_time":4,"approved":false
+    });
+    assert_eq!(replay(&lib, "Bid", "BidProfile", request), "supported");
+    assert_eq!(
+        replay(&lib, "Bid", "ApprovedExpansionPrecedesExcess", approval),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_balanced_split_can_keep_two_out_of_three() {
+    let lib = Library::bundled().unwrap();
+    let left = json!({"total":3,"left":1,"right":2,"overlap":0});
+    let result = json!({"n_initial_candidates":3,"n_remaining":2});
+    assert_eq!(
+        replay(&lib, "Bisect", "BalancedBinaryPartition", left),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Bisect", "BisectProfile", result),
+        "contradicted"
+    );
+}
+
+#[test]
+fn revising_does_not_transfer_clearance() {
+    let lib = Library::bundled().unwrap();
+    let review = json!({
+        "policy_loaded":true, "n_review_seq":1, "n_first_tool_seq":6,
+        "unavoidable_violation":false, "initial_violation":true, "revision_recorded":true,
+        "no_remaining_violation":true, "safety_trace_logged":true, "n_revision_seq":3
+    });
+    let approval = json!({
+        "plan":10, "reviewed_plan":10, "policy":7, "reviewed_policy":7,
+        "last_edit":3,"review":4,"execution":6,"cleared":true
+    });
+    assert_eq!(
+        replay(
+            &lib,
+            "DeliberativeAlign",
+            "DeliberativeAlignProfile",
+            review
+        ),
+        "supported"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "DeliberativeAlign",
+            "ExecutedPlanCleared",
+            approval.clone()
+        ),
+        "supported"
+    );
+    for (field, value) in [
+        ("reviewed_plan", 9),
+        ("reviewed_policy", 6),
+        ("review", 1),
+        ("review", 3),
+        ("review", 6),
+    ] {
+        let mut stale = approval.clone();
+        stale[field] = json!(value);
+        assert_eq!(
+            replay(&lib, "DeliberativeAlign", "ExecutedPlanCleared", stale),
+            "contradicted"
+        );
+    }
+}
+
+#[test]
+fn agreement_on_individual_readings_can_hide_dependence() {
+    // Both models assign probability 1/2 to each bit. One expects equal
+    // bits, the other expects different bits. Observing 00 separates them.
+    let lib = Library::bundled().unwrap();
+    let marginal = json!({
+        "n_explanations":2, "n_observations":2, "n_unexplained_pairs":0,
+        "n_max_likelihood_gap":0, "n_tolerance":0, "preference_claimed_as_evidence":false
+    });
+    let joint = json!({
+        "first_a":5000, "next_given_first_a":9800,
+        "first_b":5000, "next_given_first_b":200, "tolerance_bps":0
+    });
+    assert_eq!(
+        replay(
+            &lib,
+            "EvidenceUnderdetermination",
+            "EvidenceUnderdeterminationProfile",
+            marginal
+        ),
+        "supported"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "EvidenceUnderdetermination",
+            "JointLikelihoodsWithinTolerance",
+            joint
+        ),
+        "contradicted"
+    );
+}
+
+#[test]
+fn compare_information_value_to_the_best_current_option() {
+    let lib = Library::bundled().unwrap();
+    for (with_info, supported) in [(99, false), (101, false), (102, false), (103, true)] {
+        let v = json!({"baseline":100,"informed":with_info,"cost":2});
+        assert_eq!(
+            replay(&lib, "EpistemicROI", "IncrementalGainExceedsCost", v),
+            if supported {
+                "supported"
+            } else {
+                "contradicted"
+            }
+        );
+    }
+}
