@@ -1746,3 +1746,146 @@ fn an_expired_hold_is_not_a_resolution() {
         "contradicted"
     );
 }
+
+#[test]
+fn the_right_persona_can_belong_to_the_wrong_assignment() {
+    let lib = Library::bundled().unwrap();
+    let role = json!({"n_reset_seq":1,"n_entry_seq":2,"n_emission_seq":3,"n_prompt_id":7,"n_persona_id":7,"n_concurrent_claims":1,"solution_or_error_emitted":true,"n_exit_seq":4});
+    assert_eq!(
+        replay(&lib, "WorkerMode", "WorkerModeProfile", role),
+        "supported"
+    );
+    let mut assignment = json!({"task":11,"output_for":11,"claim_id":43,"output_claim":43,"selected_version":4,"persona":7,"role":7});
+    let check = |x| replay(&lib, "WorkerMode", "WorkerAssignmentMatches", x);
+    assert_eq!(check(assignment.clone()), "unresolved");
+    assignment["active_version"] = json!(3);
+    assert_eq!(check(assignment.clone()), "contradicted");
+    assignment["active_version"] = json!(4);
+    assert_eq!(check(assignment.clone()), "supported");
+    for key in [
+        "task",
+        "output_for",
+        "claim_id",
+        "output_claim",
+        "selected_version",
+        "persona",
+        "role",
+    ] {
+        let mut different = assignment.clone();
+        different[key] = json!(99);
+        assert_eq!(check(different), "contradicted");
+    }
+}
+
+#[test]
+fn a_failed_restore_can_still_be_counted_as_a_test() {
+    let lib = Library::bundled().unwrap();
+    let run = json!({"bounds_declared":true,"safeguards_active":true,"n_review_points":3,"restoration_tested":true,"bound_crossed":false,"trial_ended":false});
+    assert_eq!(
+        replay(&lib, "Trialhaven", "TrialhavenProfile", run),
+        "supported"
+    );
+    let mut check = json!({"exit_plan":2,"tested_plan":2,"scope":10,"tested_scope":10,"tested_at":3,"started":4,"loss":5,"tolerance":4});
+    let assess = |x| replay(&lib, "Trialhaven", "RestorationWithinTolerance", x);
+    assert_eq!(assess(check.clone()), "contradicted");
+    check["loss"] = json!(4);
+    assert_eq!(assess(check.clone()), "supported");
+    check["tested_at"] = json!(4);
+    assert_eq!(assess(check), "contradicted");
+}
+
+#[test]
+fn the_expiry_test_does_not_exclude_a_record_from_the_future() {
+    let lib = Library::bundled().unwrap();
+    let hit = json!({"n_early_cross_reads":0,"record_present":true,"n_request_id":2,"n_cached_claim":2,"n_scope":7,"n_cached_scope":7,"n_now":15,"n_expiry":20,"provenance_accepted":true,"superseding_evidence":false,"reused":true,"escalated":false});
+    assert_eq!(
+        replay(
+            &lib,
+            "TruthseekingProtocol",
+            "TruthseekingProtocolProfile",
+            hit
+        ),
+        "supported"
+    );
+    for start in 14..=21 {
+        for now in 14..=21 {
+            for end in 14..=21 {
+                let inputs =
+                    json!({"selected":2,"record":2,"starts":start,"observed":now,"expires":end});
+                let expected = if start <= now && now <= end {
+                    "supported"
+                } else {
+                    "contradicted"
+                };
+                assert_eq!(
+                    replay(
+                        &lib,
+                        "TruthseekingProtocol",
+                        "WithinValidityInterval",
+                        inputs
+                    ),
+                    expected
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_shared_conversion_can_be_checked_without_a_reserve_declaration() {
+    let lib = Library::bundled().unwrap();
+    let record = json!({"source":1,"target":2,"used_source":1,"used_target":2,"agreed_num":3,"agreed_den":4,"used_num":6,"used_den":8});
+    assert_eq!(
+        replay(&lib, "ValuePeg", "AgreedConversionApplied", record.clone()),
+        "supported"
+    );
+    for key in ["agreed_num", "agreed_den", "used_num", "used_den"] {
+        let mut bad = record.clone();
+        bad[key] = json!(0);
+        assert_eq!(
+            replay(&lib, "ValuePeg", "AgreedConversionApplied", bad),
+            "contradicted"
+        );
+    }
+    let mut reversed = record.clone();
+    reversed["used_target"] = json!(1);
+    reversed["used_source"] = json!(2);
+    assert_eq!(
+        replay(&lib, "ValuePeg", "AgreedConversionApplied", reversed),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_tied_maximum_isnt_a_unique_winner() {
+    let lib = Library::bundled().unwrap();
+    let tie = json!({"n_candidates":2,"n_selected_uptake":17,"n_maximum_uptake":17,"n_winner_id":2,"n_winner_after_date_swap":2});
+    assert_eq!(
+        replay(
+            &lib,
+            "UptakeOverTimestamp",
+            "UptakeOverTimestampProfile",
+            tie
+        ),
+        "supported"
+    );
+    let check = |a, b, w| {
+        replay(
+            &lib,
+            "UptakeOverTimestamp",
+            "UniqueUsageLeader",
+            json!({"first":2,"second":5,"first_uses":a,"second_uses":b,"leader":w}),
+        )
+    };
+    for a in 0..=4 {
+        for b in 0..=4 {
+            for w in [2, 5, 8] {
+                let valid = (w == 2 && a > b) || (w == 5 && b > a);
+                assert_eq!(
+                    check(a, b, w),
+                    if valid { "supported" } else { "contradicted" }
+                );
+            }
+        }
+    }
+}
