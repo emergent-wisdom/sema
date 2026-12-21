@@ -1128,3 +1128,159 @@ fn the_fourth_effect_needs_its_own_current_observation() {
     assert_eq!(credit(12, 4, 15, true), "contradicted");
     assert_eq!(credit(9, 4, 15, false), "contradicted");
 }
+
+#[test]
+fn a_small_solver_can_serve_a_tree_without_five_successful_probes() {
+    let lib = Library::bundled().unwrap();
+    let mut solver = json!({
+        "manifest_callable":true, "execute_callable":true, "consult_declared":false,
+        "consult_callable":false, "verify_declared":false, "verify_callable":false,
+        "feedback_declared":false, "feedback_callable":false, "n_unreported_outages":0
+    });
+    for word in [
+        "FractalIntelligence",
+        "SolverDecomposition",
+        "PolymorphicSolver",
+        "Solver",
+    ] {
+        assert_eq!(
+            replay(&lib, word, "SolverProfile", solver.clone()),
+            "supported"
+        );
+    }
+    let stricter = json!({
+        "n_nodes":2, "n_nodes_on_root_contract":2, "n_nodes_passing_all_five_probes":1,
+        "n_expansions":1, "n_expansions_with_prior_marginal_approval":1,
+        "n_specializations":1, "n_specializations_preserving_context":1
+    });
+    assert_eq!(
+        replay(
+            &lib,
+            "FractalIntelligence",
+            "FractalIntelligenceProfile",
+            stricter
+        ),
+        "contradicted"
+    );
+    solver["verify_declared"] = json!(true);
+    assert_eq!(
+        replay(&lib, "FractalIntelligence", "SolverProfile", solver),
+        "contradicted"
+    );
+}
+
+#[test]
+fn a_merge_cannot_consume_evidence_that_arrives_later() {
+    let lib = Library::bundled().unwrap();
+    let check = |right_end| {
+        replay(
+            &lib,
+            "GraphOfThought",
+            "MergeAfterBothInputs",
+            json!({
+                "left":1,"right":2,"merged":3,"left_end":2,"right_end":right_end,"merge_start":5,
+                "used_left":1,"used_right":2
+            }),
+        )
+    };
+    assert_eq!(check(4), "supported");
+    assert_eq!(check(5), "contradicted");
+}
+
+#[test]
+fn two_honest_readings_can_flip_a_booking_rule() {
+    let lib = Library::bundled().unwrap();
+    let crossing = |a, b| {
+        replay(
+            &lib,
+            "ForecastAlignment",
+            "ForecastsStraddleThreshold",
+            json!({
+                "first_bp":a,"second_bp":b,"threshold_bp":7500
+            }),
+        )
+    };
+    assert_eq!(crossing(6000, 8500), "supported");
+    assert_eq!(crossing(7500, 7499), "supported");
+    assert_eq!(crossing(7500, 8500), "contradicted");
+    assert_eq!(crossing(7000, 10001), "contradicted");
+}
+
+#[test]
+fn no_negating_pair_can_hide_a_three_statement_contradiction() {
+    let lib = Library::bundled().unwrap();
+    let pairs = json!({"n_reachable_nodes":3,"n_reachable_nodes_visited":3,"n_negating_pairs":0});
+    assert_eq!(
+        replay(
+            &lib,
+            "InternalConsistency",
+            "InternalConsistencyProfile",
+            pairs
+        ),
+        "supported"
+    );
+    let conflict = json!({"fact_subject":8,"rule_subject":8,"denied_subject":8,"fact":3,
+        "premise":3,"conclusion":11,"denied":11});
+    assert_eq!(
+        replay(
+            &lib,
+            "InternalConsistency",
+            "ImplicationConflict",
+            conflict.clone()
+        ),
+        "supported"
+    );
+    let mut other = conflict;
+    other["denied_subject"] = json!(9);
+    assert_eq!(
+        replay(&lib, "InternalConsistency", "ImplicationConflict", other),
+        "contradicted"
+    );
+}
+
+#[test]
+fn an_empty_filter_cannot_identify_a_checked_message() {
+    let lib = Library::bundled().unwrap();
+    let old = json!({"n_predicates":0,"n_passed":0,"n_failures":0,"n_evaluation_errors":0,
+        "n_protected_version_before":2,"n_protected_version_after":2});
+    assert_eq!(
+        replay(&lib, "InvariantFilter", "InvariantFilterProfile", old),
+        "supported"
+    );
+    let check = |required, passed, unknown, checked| {
+        replay(
+            &lib,
+            "InvariantFilter",
+            "NonemptyFilterPass",
+            json!({
+                "required":required,"distinct_passes":passed,"failures":0,"errors":0,"unknown":unknown,
+                "policy":8,"checked_policy":8,"version":9,"checked_version":checked
+            }),
+        )
+    };
+    assert_eq!(check(0, 0, 0, 9), "contradicted");
+    assert_eq!(check(2, 2, 0, 9), "supported");
+    assert_eq!(check(2, 2, 1, 9), "contradicted");
+    assert_eq!(check(2, 2, 0, 10), "contradicted");
+}
+
+#[test]
+fn a_routing_decision_needs_a_matching_exchange_and_role() {
+    let lib = Library::bundled().unwrap();
+    let check = |bound, role, allowed| {
+        replay(
+            &lib,
+            "IdentityHandshake",
+            "ModeBoundToExchange",
+            json!({
+                "peer":1,"verified_peer":1,"session":4,"verified_session":bound,
+                "policy":12,"applied_policy":12,"required_role":8,"verified_role":role,
+                "allowed_mode":allowed,"selected_mode":2,"current":true,"reused":false
+            }),
+        )
+    };
+    assert_eq!(check(4, 8, 2), "supported");
+    assert_eq!(check(3, 8, 2), "contradicted");
+    assert_eq!(check(4, 7, 2), "contradicted");
+    assert_eq!(check(4, 8, 1), "contradicted");
+}
