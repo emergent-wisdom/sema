@@ -839,7 +839,13 @@ shared context-state identity, and potentially transferable learned state.
 \label{sec:implementation}
 %==============================================================================
 
-The reference implementation is the open-source Python package \texttt{semahash}. Release-specific line counts, tool inventories, and graph-store type catalogues are maintained in the repository.\footnote{\url{https://github.com/emergent-wisdom/sema}} An experimental Rust runtime adds executable checks for selected claims about the resolved definitions (Section~\ref{sec:verification_scope}).
+Rust is the primary agent runtime. A second agent compiled with Rattle
+uses the same Bootstrap definitions, Agent Skills, clause reviews and Claims
+(Section~\ref{sec:verification_scope}). Both exchange JSON over the Model
+Context Protocol (MCP). The Python package \texttt{semahash} continues to
+provide SQLite vocabulary management, publishing, the web service and the
+Python API. All three implementations and their tests share one
+repository.\footnote{\url{https://github.com/emergent-wisdom/sema}}
 
 Three implementation boundaries delimit the evaluation in
 Section~\ref{sec:analysis}. \emph{Implemented and enforced locally}: JSON
@@ -895,7 +901,7 @@ The Python convenience tools \texttt{sema\_propose\_context} and \texttt{sema\_v
 
 Consider \sema{Think}{7b7e}. Its card requires the output of an inference to follow from its context. The current rule observes only three counts. It accepts a nonempty context, one output and zero reported external writes. Given $x=2$, the conclusions $x+1=3$ and $x+1=9$ both yield the same input $(1,1,0)$. The rule can reject a reported write. It cannot distinguish the valid inference from the invalid one.
 
-\paragraph{What the proof establishes.} Each Bootstrap card has a separately identified rule. The Rattle compiler checks that the rule terminates and returns the value specified in AnTT for every input of the declared types. The function and specification come from the same reviewed expression. A proof can therefore cover every input while the specification covers only part of the card. The Rust runtime evaluates the corresponding expression locally. Shared examples test its agreement with Rattle. The repository records the rules, specifications and verification results under \path{verification/rattle/}.
+\paragraph{What the proof establishes.} Each Bootstrap card has a separately identified rule. The Rattle compiler checks that the rule terminates and returns the value specified in AnTT for every input of the declared types. The function and specification come from the same reviewed expression. A proof can therefore cover every input while the specification covers only part of the card. The Rust runtime evaluates the corresponding expression locally. The Rattle agent calls the compiled function. The repository records the card rules under \path{verification/rattle/} and the agent build and compiler receipt under \path{rattle/}.
 
 \paragraph{What an agent can rely on.} The Rust runtime's \texttt{resolve} command returns the card and its scoped rule together. Each check reports a \texttt{kind} and a \texttt{scope}. A \texttt{mechanical} check evaluates a measurable condition on supplied observations. An \texttt{assisted} check leaves a material condition for review. A \texttt{judgment} check, such as the one for \sema{Think}{7b7e}, tests a requirement of the process while leaving the central judgment open. These categories describe the evidence available. A passing result establishes only the stated predicate on the supplied inputs. An agent that needs a valid inference must obtain separate evidence of derivability or leave that claim unresolved.
 
@@ -917,10 +923,35 @@ interpretation. A receiver checks the identities and the binding, then
 evaluates the rule locally. An answer can be definite despite missing
 inputs if the supplied values already force it. For instance, a false
 conjunct settles a conjunction. In the formal model, a definite result
-agrees with every completion of the observations. For 642 translated
-rules the repository checks correspondence with the AnTT expressions
-in Lean. The other 173 questions have independent programs and examples.
-No check establishes that an observation is authentic or complete.
+agrees with every completion of the observations. For all 815 questions,
+Lean checks the correspondence between the exported formula trees and
+the AnTT expressions under complete and partial observations. This check
+concerns the mathematical model. It leaves the runtime parsers, the
+origin of observations and the adequacy of the questions open.
+
+\paragraph{Reproducing the checks.} The 642 Claims profiles reuse the
+Bootstrap predicates. The other 173 questions have separate functions.
+Together with 184 Agent Skills this gives 999 distinct predicates.
+Two full Rattle builds on x86-64 Linux produced byte-identical copies
+of all 270 recorded outputs. The compiler rejected deliberately changed
+bodies for each of the 999 predicates and three errors in the effect gate.
+The Rust and Rattle agents agreed on 13,322 deterministic replays across
+the 876 links, including missing inputs and boundary values. These tests
+measure implementation agreement. Both agents can agree on a poor
+specification. The tests do not measure how well a language model chooses
+the relevant question.
+
+\paragraph{Evidence and action.} In the Fourth Clamp demonstration,
+a ship reports that four docking clamps have opened. On the reported
+counts the claim \texttt{EffectsCountedOnce} holds. The tug receives
+signed readings for A, B, C and C. It independently authenticates the
+readings, counts three distinct effects and contradicts the same claim.
+Relabeling C as D invalidates the signature. A fresh signed reading
+from D completes the set. Both agents check packets in both directions.
+The Rattle contracts cover the effect transitions and final gate.
+The simulation assumes an operator-supplied policy and trusted sensors.
+The proofs cannot tell whether a sensor observed a real clamp correctly
+or whether the tug has permission to move.
 
 \paragraph{Revision.} A later claim about \sema{Think}{7b7e} might check
 a derivation in a particular logic. Adding the claim and reviewing its
@@ -928,7 +959,7 @@ link leaves the word and its dependents unchanged. Revising a definition
 has a different cost. In the review of 642 Bootstrap cards, 468 direct
 changes led to a further 86 identifier changes through dependencies. All
 815 claim identifiers survived. Affected bindings had to be reviewed again.
-The Rattle programs and specifications remained identical to their earlier
+The Bootstrap predicate programs and specifications remained identical to their earlier
 compiler inputs. Their verification had to be interpreted against the new
 definitions. Every word still has at least one open clause under its
 recorded rule. A peer holding an earlier binding must renegotiate it before
