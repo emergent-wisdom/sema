@@ -1889,3 +1889,97 @@ fn a_tied_maximum_isnt_a_unique_winner() {
         }
     }
 }
+
+#[test]
+fn two_receipts_can_be_late_duplicated_or_for_another_notice() {
+    let lib = Library::bundled().unwrap();
+    let totals = json!({"n_partners":2, "n_acknowledged":2, "n_timeout":10, "n_elapsed":12,
+                        "delivered":true, "escalated":false});
+    assert_eq!(replay(&lib, "Break", "BreakProfile", totals), "supported");
+    let pair = json!({"notice":7,"expected_left":4,"expected_right":9,"sent":100,
+                      "deadline":110,"first_from":9,"first_notice":7,"first_at":104,
+                      "second_from":4,"second_notice":7,"second_at":110});
+    let run = |obs| replay(&lib, "Break", "BothReceiptsTimely", obs);
+    assert_eq!(run(pair.clone()), "supported");
+    for (field, value) in [
+        ("second_from", 9),
+        ("second_notice", 6),
+        ("first_at", 99),
+        ("second_at", 111),
+        ("expected_left", 9),
+        ("deadline", 100),
+    ] {
+        let mut case = pair.clone();
+        case[field] = json!(value);
+        assert_eq!(run(case), "contradicted", "{field}");
+    }
+    let mut missing = pair.clone();
+    missing.as_object_mut().unwrap().remove("second_at");
+    assert_eq!(run(missing), "unresolved");
+    for first in [4, 9, 10] {
+        for second in [4, 9, 10] {
+            for at in 99..=111 {
+                let mut obs = pair.clone();
+                obs["first_from"] = json!(first);
+                obs["second_from"] = json!(second);
+                obs["second_at"] = json!(at);
+                let good = matches!((first, second), (4, 9) | (9, 4)) && (100..=110).contains(&at);
+                assert_eq!(run(obs), if good { "supported" } else { "contradicted" });
+            }
+        }
+    }
+}
+
+#[test]
+fn an_explicitly_direct_action_needs_no_invented_pattern() {
+    let lib = Library::bundled().unwrap();
+    let run = |obs| replay(&lib, "AuditTrail", "TriggerAccountedFor", obs);
+    assert_eq!(
+        run(json!({"triggered":false,"direct_recorded":true,"linked":false})),
+        "supported"
+    );
+    assert_eq!(
+        run(json!({"triggered":false,"direct_recorded":false,"linked":false})),
+        "contradicted"
+    );
+    assert_eq!(
+        run(json!({"triggered":true,"direct_recorded":true,"linked":true})),
+        "contradicted"
+    );
+    assert_eq!(
+        run(json!({"triggered":true,"direct_recorded":false,"linked":true})),
+        "unresolved"
+    );
+    assert_eq!(
+        run(
+            json!({"triggered":true,"direct_recorded":false,"linked":true,
+                        "invoked_id":3,"signed_id":4})
+        ),
+        "contradicted"
+    );
+    let legacy = json!({"n_prior_sequence":2, "n_new_sequence":3,"n_actor":5,"n_signer":5,
+                        "original_prefix_preserved":true,"signature_checked":true,"pattern_linked":false});
+    assert_eq!(
+        replay(&lib, "AuditTrail", "AuditTrailProfile", legacy),
+        "contradicted"
+    );
+}
+
+#[test]
+fn the_current_run_can_attach_a_valid_trace_of_another_output() {
+    let lib = Library::bundled().unwrap();
+    let labels = json!({"n_demonstration_run":4,"n_current_run":4,"n_evidence_process":3,
+                        "n_producer_process":3,"trace_digest_matches":true,"trace_attached":true});
+    assert_eq!(
+        replay(&lib, "LivedProof", "LivedProofProfile", labels),
+        "supported"
+    );
+    let mut detail = json!({"current":4,"trace_run":4,"producer":3,"recorded_producer":3,
+                            "output":1,"recorded_output":2,"observed_at":6,"started_at":4,"finished_at":8});
+    let test = |obs| replay(&lib, "LivedProof", "TraceNamesThisOutput", obs);
+    assert_eq!(test(detail.clone()), "contradicted");
+    detail["recorded_output"] = json!(1);
+    assert_eq!(test(detail.clone()), "supported");
+    detail["observed_at"] = json!(3);
+    assert_eq!(test(detail), "contradicted");
+}
