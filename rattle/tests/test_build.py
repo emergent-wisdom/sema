@@ -16,6 +16,20 @@ from rattle import build, check_proofs
 
 
 class ProofArchiveTests(unittest.TestCase):
+    def test_include_the_unicode_notice_from_the_compiled_tables(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            upstream, out = Path(tmp) / "upstream", Path(tmp) / "out"
+            out.mkdir()
+            (upstream / "rattle").mkdir(parents=True)
+            for name in ("LICENSE", "NOTICE", "rattle/LICENSE", "rattle/NOTICE"):
+                (upstream / name).write_text("upstream notice")
+            build.notices(upstream, out)
+            notice = (out / "notices/sema/unicode/LICENSE").read_text(encoding="utf-8")
+            source = (REPO / "rattle/src/identity/unicode_data.rt").read_text(encoding="utf-8")
+            header = "\n".join("// " + s if s else "//" for s in notice.splitlines())
+            self.assertIn("UNICODE LICENSE V3", header)
+            self.assertIn(header, source)
+
     def test_require_exact_entries_from_both_receipts(self):
         expected = check_proofs.expected_files()
         self.assertEqual(len(expected), 270 + 3)

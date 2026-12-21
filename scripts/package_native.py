@@ -127,7 +127,7 @@ def rattle_files(directory):
             if name.parts[1] == "rust" or any(p.startswith(".") for p in name.parts):
                 raise ValueError(f"Unexpected notice path {name}")
             files[name.as_posix()] = path.read_bytes()
-    for source in ("LICENSE", "NOTICE", "rattle/LICENSE", "rattle/NOTICE"):
+    for source in ("LICENSE", "NOTICE", "rattle/LICENSE", "rattle/NOTICE", "sema/unicode/LICENSE"):
         if not files.get(f"notices/{source}"):
             raise ValueError(f"Missing upstream notice {source}")
     return files

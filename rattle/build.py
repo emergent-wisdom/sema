@@ -15,6 +15,7 @@ REPO = HERE.parent
 sys.path.insert(0, str(REPO))
 
 from rattle import claim_rules
+from rattle.tools.unicode_table import LICENSE as UNICODE_LICENSE
 from verification.rattle import verify as proof
 from verification.rattle.verify import require, sha
 
@@ -174,6 +175,10 @@ def toolchain(args, work):
 def notices(upstream, out):
     shutil.copyfile(REPO / "LICENSE", out / "LICENSE")
     shutil.copyfile(REPO / "THIRD_PARTY_NOTICES.md", out / "THIRD_PARTY_NOTICES.md")
+    # Sema's NFC tables use a later data release than the Rattle standard library.
+    unicode_notice = out / "notices/sema/unicode/LICENSE"
+    unicode_notice.parent.mkdir(parents=True, exist_ok=True)
+    unicode_notice.write_text(UNICODE_LICENSE.strip() + "\n", encoding="utf-8")
     paths = [upstream / name for name in ("NOTICE", "LICENSE", "rattle/LICENSE", "rattle/NOTICE")]
     paths.extend(
         p

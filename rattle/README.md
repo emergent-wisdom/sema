@@ -49,6 +49,10 @@ server, point your client at the executable with argument `mcp` and set
 SEMA_DISABLE_MINT=true ./sema-rattle-core mcp
 ```
 
+Retain the license and notices when redistributing the package. The
+Unicode tables used by Sema have a separate notice in
+`notices/sema/unicode/LICENSE` alongside the Rattle library notices.
+
 Without that flag, Bootstrap supports in-memory additions or an existing
 private directory selected by `--workspace DIR`. Local additions carry
 no compiled rule or clause review. Agent Skills and Claims are read-only. Network
