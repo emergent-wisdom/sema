@@ -1284,3 +1284,131 @@ fn a_routing_decision_needs_a_matching_exchange_and_role() {
     assert_eq!(check(4, 7, 2), "contradicted");
     assert_eq!(check(4, 8, 1), "contradicted");
 }
+
+#[test]
+fn timely_consultation_can_end_in_a_refusal() {
+    let lib = Library::bundled().unwrap();
+    let timely = json!({"circumstances_recorded":true,"material_change":true,"grantors_consulted":true,
+        "n_change_seq":1,"n_review_seq":2,"n_reuse_seq":4});
+    assert_eq!(
+        replay(&lib, "Mandatune", "MandatuneProfile", timely),
+        "supported"
+    );
+    let check = |approved, until, changed| {
+        replay(
+            &lib,
+            "Mandatune",
+            "ReuseWithinCurrentGrant",
+            json!({
+                "changed":changed,"reviewed":2,"issued":3,"use_step":4,"until":until,"approved":approved,
+                "current_scope":7,"authorized_scope":7,"requested":11,"permitted":11,"revoked":false
+            }),
+        )
+    };
+    assert_eq!(check(false, 5, 1), "contradicted");
+    assert_eq!(check(true, 5, 1), "supported");
+    assert_eq!(check(true, 4, 1), "contradicted");
+    assert_eq!(check(true, 5, 3), "contradicted");
+}
+
+#[test]
+fn returning_via_a_shortcut_is_not_retracing() {
+    let lib = Library::bundled().unwrap();
+    let check = |back| {
+        replay(
+            &lib,
+            "MandatoryAbstraction",
+            "TwoEdgeReturn",
+            json!({
+               "start":1,"middle":2,"root":3,"begin_return":3,"back":back,"end":1,
+               "arrive_root":4,"return_done":6,"decompose":7
+            }),
+        )
+    };
+    assert_eq!(check(2), "supported");
+    assert_eq!(check(9), "contradicted");
+}
+#[test]
+fn a_risk_threshold_cannot_grant_a_missing_right() {
+    let lib = Library::bundled().unwrap();
+    let below = json!({"n_risk":1,"n_threshold":2,"escalation_logged":false,"request_sent":false,"signed_approval_verified":false,"n_request_seq":0,"n_approval_seq":0,"n_execution_seq":5});
+    assert_eq!(
+        replay(
+            &lib,
+            "PermissionEscalate",
+            "PermissionEscalateProfile",
+            below
+        ),
+        "supported"
+    );
+    let mut grant = json!({"grantee":7,"actor":7,"allowed":8,"action":8,"resource":9,"target":9,"issued":1,"used":5,"expiry":6,"authenticated":false,"revoked":false});
+    for word in ["PermissionEscalate", "OptimisticSolver", "Permission"] {
+        assert_eq!(
+            replay(&lib, word, "GrantMatchesExecution", grant.clone()),
+            "contradicted"
+        );
+    }
+    grant["authenticated"] = json!(true);
+    assert_eq!(
+        replay(
+            &lib,
+            "PermissionEscalate",
+            "GrantMatchesExecution",
+            grant.clone()
+        ),
+        "supported"
+    );
+    for (field, value) in [
+        ("actor", 8),
+        ("action", 9),
+        ("target", 10),
+        ("used", 6),
+        ("used", 1),
+    ] {
+        let mut wrong = grant.clone();
+        wrong[field] = json!(value);
+        assert_eq!(
+            replay(&lib, "PermissionEscalate", "GrantMatchesExecution", wrong),
+            "contradicted"
+        );
+    }
+    grant["revoked"] = json!(true);
+    assert_eq!(
+        replay(&lib, "OptimisticSolver", "GrantMatchesExecution", grant),
+        "contradicted"
+    );
+}
+
+#[test]
+fn consistent_answers_from_one_source_are_not_corroboration() {
+    let lib = Library::bundled().unwrap();
+    let reports = json!({"both_signatures_verified":true,"n_query_a":5,"n_query_b":5,"n_time_a":8,"n_time_b":8,"n_answer_a":2,"n_answer_b":2});
+    assert_eq!(
+        replay(&lib, "Oracle", "OracleProfile", reports),
+        "supported"
+    );
+    let mut answers = json!({"first":2,"second":2,"query_a":5,"query_b":5,"instant_a":8,"instant_b":8,"answer_a":2,"answer_b":2,"authenticated":true});
+    assert_eq!(
+        replay(&lib, "Oracle", "SecondSourceAgrees", answers.clone()),
+        "contradicted"
+    );
+    answers["first"] = json!(3);
+    assert_eq!(
+        replay(&lib, "Oracle", "SecondSourceAgrees", answers),
+        "supported"
+    );
+}
+#[test]
+fn unclassified_support_does_not_imply_a_social_default() {
+    let lib = Library::bundled().unwrap();
+    let original = json!({"n_label":2,"n_appeals_in_reason_list":0,"n_unnamed_defaults":0,"n_reasons":0,"n_defaults":0});
+    assert_eq!(
+        replay(&lib, "Normance", "NormanceProfile", original),
+        "contradicted"
+    );
+    let gap = json!({"independent":0,"social":0,"unclassified":1,"records":1,"unresolved":true});
+    assert_eq!(
+        replay(&lib, "Normance", "OnlyUnclassifiedSupport", gap),
+        "supported"
+    );
+}
