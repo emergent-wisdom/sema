@@ -1412,3 +1412,106 @@ fn unclassified_support_does_not_imply_a_social_default() {
         "supported"
     );
 }
+#[test]
+fn absolute_loss_and_regret_can_recommend_different_choices() {
+    let lib = Library::bundled().unwrap();
+    let word = "RegretMinimization";
+    let pick_a = json!({"chosen_a":8,"chosen_b":8,"other_a":1,"other_b":10,"limit":11});
+    let pick_b = json!({"chosen_a":1,"chosen_b":10,"other_a":8,"other_b":8,"limit":11});
+    assert_eq!(
+        replay(&lib, word, "MinimumWorstLoss", pick_a.clone()),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, word, "MinimumWorstRegret", pick_a),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(&lib, word, "MinimumWorstLoss", pick_b.clone()),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(&lib, word, "MinimumWorstRegret", pick_b),
+        "supported"
+    );
+    let values = [0u32, 1, 3, u32::MAX];
+    for a in values {
+        for b in values {
+            for c in values {
+                for d in values {
+                    let abs = a.max(b);
+                    let regret = a.saturating_sub(c).max(b.saturating_sub(d));
+                    let other_regret = c.saturating_sub(a).max(d.saturating_sub(b));
+                    let inputs =
+                        json!({"chosen_a":a,"chosen_b":b,"other_a":c,"other_b":d,"limit":3});
+                    for (claim, pass) in [
+                        ("MinimumWorstLoss", abs <= c.max(d) && abs < 3),
+                        ("MinimumWorstRegret", regret <= other_regret && regret < 3),
+                    ] {
+                        assert_eq!(
+                            replay(&lib, word, claim, inputs.clone()),
+                            if pass { "supported" } else { "contradicted" },
+                            "{claim} on {inputs}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn an_enabled_step_can_lose_its_only_permit() {
+    let lib = Library::bundled().unwrap();
+    let earlier = json!({"n_inventory":1,"n_plan":2,"preconditions_recorded":true,"reachable_now":true,"enabled_by_predecessor":false});
+    let later = json!({"held":1,"acquired":0,"consumed":1,"needed":1,"resource":8,"required":8});
+    assert_eq!(
+        replay(&lib, "Reachsense", "ReachsenseProfile", earlier),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Reachsense", "UnitsAtPlannedStep", later),
+        "contradicted"
+    );
+}
+
+#[test]
+fn overlapping_windows_must_not_reuse_a_pulse_in_the_same_window() {
+    let lib = Library::bundled().unwrap();
+    let counts =
+        json!({"n_window_duration":20,"n_pulses_in_window":3,"n_threshold":2,"n_acknowledged":3});
+    let mut pulses =
+        json!({"begin":10,"end":30,"id1":5,"id2":7,"id3":7,"at1":10,"at2":16,"at3":16});
+    assert_eq!(
+        replay(&lib, "QuorumPulse", "QuorumPulseProfile", counts),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "QuorumPulse", "ThreePulsesInWindow", pulses.clone()),
+        "contradicted"
+    );
+    pulses["id3"] = json!(9);
+    assert_eq!(
+        replay(&lib, "QuorumPulse", "ThreePulsesInWindow", pulses.clone()),
+        "supported"
+    );
+    pulses["at3"] = json!(30);
+    assert_eq!(
+        replay(&lib, "QuorumPulse", "ThreePulsesInWindow", pulses),
+        "contradicted"
+    );
+}
+#[test]
+fn a_common_forecast_must_still_be_the_subject_of_the_second_vote() {
+    let lib = Library::bundled().unwrap();
+    let votes = json!({"prediction_vote_passed":true,"n_agents":10,"n_agents_on_prediction":7,"n_threshold_bps":7000,"n_prediction_seq":1,"n_value_seq":2,"desirability_vote_passed":true});
+    let mismatch = json!({"proposal":1,"judged_proposal":1,"prediction":4,"judged_prediction":5,"first_close":18,"second_open":19});
+    assert_eq!(
+        replay(&lib, "PropheticQuorum", "PropheticQuorumProfile", votes),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "PropheticQuorum", "ValueVoteOnForecast", mismatch),
+        "contradicted"
+    );
+}

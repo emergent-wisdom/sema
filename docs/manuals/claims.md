@@ -65,6 +65,33 @@ The [executable examples](../../libraries/claims/tests/aspects.rs) also
 show how a correct ledger can record a forbidden overdraft, and how
 finishing every test can reveal that one requirement failed.
 
+## Keep the original question visible
+
+An agent asks, “May I change the target?” Its peer answers, “The risk
+check passed.” Both statements can concern the same request. The answer
+still leaves permission open. Bootstrap calls presenting the easier
+answer as a resolution of the harder question `QuestionSubstitution`.
+
+Try the two questions below. The risk is 1 and the escalation threshold
+is 2. There is no authenticated grant.
+
+```sh
+./sema --library claims check '{"claim":"PermissionEscalateProfile","inputs":{"n_risk":1,"n_threshold":2,"escalation_logged":false,"request_sent":false,"signed_approval_verified":false,"n_request_seq":0,"n_approval_seq":0,"n_execution_seq":5}}'
+./sema --library claims check '{"claim":"GrantMatchesExecution","inputs":{"grantee":7,"actor":7,"allowed":8,"action":8,"resource":9,"target":9,"issued":1,"used":5,"expiry":6,"authenticated":false,"revoked":false}}'
+```
+
+The first calculation is `supported` because its approval condition only
+applies above the threshold. The second is `contradicted` because the
+reported grant lacks authentication. If the second agent has no record to
+inspect, it must leave the relevant input missing. That yields
+`unresolved` when the remaining observations cannot settle the check.
+
+A useful reply would be “The risk is below the escalation threshold.
+I cannot establish permission for this action on this target. I will
+hold the change until the required authority is established.” The same
+distinction applies to the evidence itself. A signed report can identify
+a source and still describe an event incorrectly.
+
 ## Choose a rule
 
 1. Read the word, its conditions and the roles of its dependencies.
