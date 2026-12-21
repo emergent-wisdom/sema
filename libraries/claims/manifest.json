@@ -1,8 +1,8 @@
 {
   "schema": "sema-claims-v1",
   "version": "0.1.0",
-  "claims_sha256": "f485d861d8a78d01c7fc3750357e4541cd09cbf1df8207d4731d4a307284210e",
+  "claims_sha256": "a05131d78154b942951d64903ce663182a6cbe5101d83d27a3a90e22f7a1a1e7",
   "mapping_version": "0.1.0",
-  "mapping_sha256": "e3b2c1718bfb346da4d8eb9ef8e342de3ed88e02a0089e356a5237e77494c83c",
+  "mapping_sha256": "6f37d9caca4e9d816a44d7ba4a9f0357ff8689f95b765b7a19640ab084dc7f7a",
   "canonicalization": 3
 }

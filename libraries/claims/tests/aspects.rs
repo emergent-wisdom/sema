@@ -1641,3 +1641,108 @@ fn an_irreversible_action_needs_its_own_approval() {
         "contradicted"
     );
 }
+#[test]
+fn no_stop_time_can_coexist_with_a_confirmed_growth_hold() {
+    let lib = Library::bundled().unwrap();
+    let missing = json!({"limit_ms":1250});
+    assert_eq!(
+        replay(&lib, "StopDrill", "StopWithinLimit", missing),
+        "unresolved"
+    );
+    let mut observation = json!({"trial":3,"observed_trial":3,"requested":100,"checked_at":1351,"limit_ms":1250,"confirmed":false,"growth_steps":0,"hold_active":true});
+    assert_eq!(
+        replay(
+            &lib,
+            "StopDrill",
+            "UnconfirmedStopHeld",
+            observation.clone()
+        ),
+        "supported"
+    );
+    observation["growth_steps"] = json!(1);
+    assert_eq!(
+        replay(
+            &lib,
+            "StopDrill",
+            "UnconfirmedStopHeld",
+            observation.clone()
+        ),
+        "contradicted"
+    );
+    observation["growth_steps"] = json!(0);
+    observation["checked_at"] = json!(1350);
+    assert_eq!(
+        replay(&lib, "StopDrill", "UnconfirmedStopHeld", observation),
+        "contradicted"
+    );
+}
+#[test]
+fn terminal_states_do_not_reopen_on_retry() {
+    let lib = Library::bundled().unwrap();
+    let word = "TaskLifecycle";
+    for before in 0..=5 {
+        for after in 0..=5 {
+            let inputs = json!({"n_before":before,"n_after":after,"n_owners":1,"timed_out":false,"exception_attached":after==4,"n_heartbeat_interval_seconds":5,"n_heartbeat_age_seconds":5,"result_attached":after==3});
+            let allowed = matches!(
+                (before, after),
+                (0, 1 | 4 | 5) | (1, 2 | 4 | 5) | (2, 3..=5)
+            );
+            assert_eq!(
+                replay(&lib, word, "TaskLifecycleProfile", inputs),
+                if allowed { "supported" } else { "contradicted" },
+                "{before} -> {after}"
+            );
+        }
+    }
+    let mut retry = json!({"task":6,"restarted_task":6,"failed_attempt":7,"retry_of":7,"new_attempt":7,"failure_seq":11,"pending_seq":12,"terminal_state":4,"new_state":0});
+    assert_eq!(
+        replay(&lib, word, "FreshRetryAfterFailure", retry.clone()),
+        "contradicted"
+    );
+    retry["new_attempt"] = json!(8);
+    assert_eq!(
+        replay(&lib, word, "FreshRetryAfterFailure", retry),
+        "supported"
+    );
+}
+#[test]
+fn fewer_candidates_do_not_imply_retained_membership() {
+    let lib = Library::bundled().unwrap();
+    let counts = json!({"n_candidates_before":3,"n_candidates_after":2,"n_threshold_before":4,"n_threshold_after":5,"final_stage":true,"n_tolerance":0});
+    let changed = json!({"one":8,"two":9,"three":10,"x":10,"y":11});
+    assert_eq!(replay(&lib, "Taper", "TaperProfile", counts), "supported");
+    assert_eq!(
+        replay(&lib, "Taper", "TwoOfThreeRetained", changed),
+        "contradicted"
+    );
+}
+#[test]
+fn tools_can_change_between_discovery_and_use() {
+    let lib = Library::bundled().unwrap();
+    let flags = json!({"tool_found":true,"manifest_verified":true,"n_verification_seq":1,"n_invocation_seq":2,"output_schema_matches":true,"tool_logged":true,"schema_logged":true});
+    let used = json!({"selected":2,"invoked":2,"pinned_schema":6,"used_schema":7,"call":8,"reply_to":8,"verified":1,"execution":2,"reply":3});
+    assert_eq!(
+        replay(&lib, "ToolDiscovery", "ToolDiscoveryProfile", flags),
+        "supported"
+    );
+    for word in ["ToolDiscovery", "ToolInvoke"] {
+        assert_eq!(
+            replay(&lib, word, "ReplyForPinnedTool", used.clone()),
+            "contradicted"
+        );
+    }
+}
+#[test]
+fn an_expired_hold_is_not_a_resolution() {
+    let lib = Library::bundled().unwrap();
+    let flags = json!({"both_bound":true,"single_input_selected":false,"active":false,"synthesized":false,"falsified":false,"expired":true});
+    let after = json!({"hold":3,"record":3,"deadline":20,"now":21,"still_open":false,"dependent_actions":1});
+    assert_eq!(
+        replay(&lib, "TensionHold", "TensionHoldProfile", flags),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "TensionHold", "ExpiredConflictRetained", after),
+        "contradicted"
+    );
+}
