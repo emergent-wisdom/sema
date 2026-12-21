@@ -17,19 +17,20 @@
     "ring": 0,
     "supersedes": [
       "sema:BearerToken#mh:SHA-256:e5bda2f4295b37f411e5a32026a12b31d0f80308f19d077012cf519a16b11825",
-      "sema:BearerToken#mh:SHA-256:a682c6c4c3503f4180e0eed88045b7d58d15d4fc5e5dfe6456e65768bf4d0aad"
+      "sema:BearerToken#mh:SHA-256:a682c6c4c3503f4180e0eed88045b7d58d15d4fc5e5dfe6456e65768bf4d0aad",
+      "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112",
-  "sema_ref": "BearerToken#190a",
-  "sema_stub": "190a",
+  "sema_id": "sema:BearerToken#mh:SHA-256:d4c709e246e73da3135bcc1309a146c9e9d67717fcfbc6c7fce04fce38ca632f",
+  "sema_ref": "BearerToken#d4c7",
+  "sema_stub": "d4c7",
   "dependencies": {
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
     }
   },
   "sema_layer": "Society",

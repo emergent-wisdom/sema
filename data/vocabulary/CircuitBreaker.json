@@ -1,6 +1,6 @@
 {
   "handle": "CircuitBreaker",
-  "mechanism": "{{state}} machine wrapper for fallible operations. Monitors failure rates of a target resource. States: (1) 'CLOSED': Requests pass normally. (2) 'OPEN': Requests fail immediately (Fail Fast) without invoking target. (3) 'HALF-OPEN': Limited trial requests allowed to test recovery. Transitions: 'CLOSED' -> 'OPEN' if failure count > threshold. 'OPEN' -> 'HALF-OPEN' after reset timeout. It wraps operations, switching to an open state on failure to prevent cascading overloads, while using {{backoff}} and retry logic to schedule recovery probes.",
+  "mechanism": "Track failures of a target in a {{state}} machine. CLOSED admits requests and opens when the failure count exceeds failure_threshold. OPEN rejects requests and permits a transition to HALF-OPEN after reset_timeout. Probe recovery within half_open_limit, optionally using {{backoff}}. Successful recovery closes the circuit. Failed recovery reopens it.",
   "gloss": "Fail-fast protection against cascading failures",
   "failure_modes": [
     "Flapping: Threshold too sensitive causes circuit to oscillate between Open/Closed.",
@@ -9,8 +9,8 @@
   ],
   "invariants": [
     "Fail Fast: If {{state}} == 'OPEN', request MUST be rejected immediately with zero backend cost.",
-    "Leakage Protection: In 'HALF-OPEN' state, concurrency is capped (default: 1) to prevent flood during recovery.",
-    "{{state}} Persistence: Failure counts reset only on successful transition to 'CLOSED'."
+    "In HALF-OPEN, concurrent trials cannot exceed half_open_limit.",
+    "Keep the failure count on entering OPEN or HALF-OPEN. Reset it on successful recovery to CLOSED. Within CLOSED, apply the declared counting policy."
   ],
   "preconditions": [
     "Failure threshold defined",
@@ -31,7 +31,7 @@
       "name": "half_open_limit",
       "type": "Integer",
       "range": "[1, 10]",
-      "description": "Max probes allowed in half-open state"
+      "description": "Maximum simultaneous probes in HALF-OPEN."
     },
     {
       "name": "reset_timeout",
@@ -45,23 +45,24 @@
     "ring": 1,
     "supersedes": [
       "sema:CircuitBreaker#mh:SHA-256:41621375faf5609423cb05060fbdccf92c6d8f856607a2ae4bf35a76c90cbaec",
-      "sema:CircuitBreaker#mh:SHA-256:840fee4c2a300c1e17bd44e55debdf58d250ab62f79760f59c0189ca7d485824"
+      "sema:CircuitBreaker#mh:SHA-256:840fee4c2a300c1e17bd44e55debdf58d250ab62f79760f59c0189ca7d485824",
+      "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "StopDrill#dcfb"
+      "StopDrill"
     ]
   },
-  "sema_id": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76",
-  "sema_ref": "CircuitBreaker#3caa",
-  "sema_stub": "3caa",
+  "sema_id": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
+  "sema_ref": "CircuitBreaker#c57e",
+  "sema_stub": "c57e",
   "dependencies": {
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Infrastructure",

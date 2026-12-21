@@ -241,7 +241,7 @@ def sema_lookup(ref: str) -> str:
     """Lookup a pattern by its Sema reference (Handle#stub).
 
     Args:
-        ref: Pattern reference like "ChainOfThought#27ad" or just "ChainOfThought"
+        ref: Pattern reference like "ChainOfThought#d2a4" or just "ChainOfThought"
 
     Returns:
         Full pattern JSON
@@ -632,7 +632,7 @@ def sema_handshake(
     coordinating on a pattern. It does not replace behavioral testing.
 
     Args:
-        ref: Pattern reference (e.g., "StateLock#c9c2", "StateLock", or the
+        ref: Pattern reference (e.g., "StateLock#e585", "StateLock", or the
              full "sema:StateLock#mh:SHA-256:<64 hex>" a document carries),
              "vocab" for the semantic-set root, or "catalog" for exact
              handle-to-definition bindings. A hash inside ref is compared

@@ -4,7 +4,7 @@
   "mechanism": "Consent given for an initiative is a {{permission}} that records the purpose, scope and expected consequences it covers. A change in the initiative beyond any of them needs fresh consent from those who gave it before the change takes effect.",
   "invariants": [
     "Consent records the purpose, scope and consequences it covers.",
-    "A change beyond them needs fresh consent before it takes effect."
+    "Before applying a change beyond the covered purpose, scope or consequences, obtain fresh consent for that change from each original grantor."
   ],
   "failure_modes": [
     "Consent creep: an initiative grows past what was consented to.",
@@ -21,14 +21,17 @@
       "Mandatune",
       "Silencevote"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Consentrenew#mh:SHA-256:9da5f8adc0ed8c9c40f7e9a9884f15ca3d71ee076a1f448f9df9309960332af5"
+    ]
   },
-  "sema_id": "sema:Consentrenew#mh:SHA-256:9da5f8adc0ed8c9c40f7e9a9884f15ca3d71ee076a1f448f9df9309960332af5",
-  "sema_ref": "Consentrenew#9da5",
-  "sema_stub": "9da5",
+  "sema_id": "sema:Consentrenew#mh:SHA-256:75646d22fd797b202859b10968dae3367db4fa94b5c877d2fc094c511fb5da23",
+  "sema_ref": "Consentrenew#7564",
+  "sema_stub": "7564",
   "dependencies": {
     "references": {
-      "permission": "sema:Permission#mh:SHA-256:dd1d6ae125fa009be9d6fdbf2e036ba382ecf69407f780068cbde55318108b23"
+      "permission": "sema:Permission#mh:SHA-256:f6cbbe41792098de17a98ec62748d2c7a53e6ddc5e38d0413ddd393ba15b9ce9"
     }
   },
   "sema_layer": "Society",

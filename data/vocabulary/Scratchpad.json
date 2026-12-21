@@ -1,14 +1,14 @@
 {
   "handle": "Scratchpad",
-  "mechanism": "A designated working memory region where the agent can write intermediate calculations, partial results, and notes-to-self during multi-step reasoning. Unlike the main output, scratchpad content is explicitly for the agent's own use and may be hidden from the final response. Prevents context pollution while enabling complex reasoning. It provides the persistence layer for chain-of-thought, storing the intermediate states of the reasoning process.",
+  "mechanism": "A bounded working area for intermediate calculations, partial results and private notes during one task. Keep working material separate from the final output.",
   "gloss": "Working memory for intermediate reasoning steps",
   "failure_modes": [
     "Scratchpad leak: internal working notes reach user-facing output.",
     "Bound reached mid-reasoning: content must be dropped or summarised to continue, so earlier working is lost while the reasoning that depended on it continues."
   ],
   "invariants": [
-    "Bounded by `max_size`, which every scratchpad declares.",
-    "Persistence: contents survive across reasoning steps within a task.",
+    "The token count under the declared tokenizer stays at or below max_size.",
+    "Retain content between steps except for explicit edits, summaries or evictions.",
     "Separation: scratchpad content is distinct from final output."
   ],
   "_meta": {
@@ -19,12 +19,13 @@
       "Memory"
     ],
     "supersedes": [
-      "sema:Scratchpad#mh:SHA-256:e805c332532cf4a435c48cc87d4db771e1645bb52c47d00dce318e2619ca6749"
+      "sema:Scratchpad#mh:SHA-256:e805c332532cf4a435c48cc87d4db771e1645bb52c47d00dce318e2619ca6749",
+      "sema:Scratchpad#mh:SHA-256:626c5a0a716ab29b51e68429d41e99619201af48d17975d89636b55b8dc852f5"
     ]
   },
-  "sema_id": "sema:Scratchpad#mh:SHA-256:626c5a0a716ab29b51e68429d41e99619201af48d17975d89636b55b8dc852f5",
-  "sema_ref": "Scratchpad#626c",
-  "sema_stub": "626c",
+  "sema_id": "sema:Scratchpad#mh:SHA-256:a4af54d870455f6478235bbfd7a04f444a4415f8238724b5fd865667148ab684",
+  "sema_ref": "Scratchpad#a4af",
+  "sema_stub": "a4af",
   "data_schema": {
     "type": "object",
     "required": [
@@ -38,7 +39,8 @@
       },
       "max_size": {
         "type": "integer",
-        "description": "Maximum allowed size in tokens"
+        "description": "Positive capacity in tokens under the tokenizer declared for the task.",
+        "minimum": 1
       },
       "owner_id": {
         "type": "string",

@@ -1,6 +1,6 @@
 {
   "handle": "StyleSpec",
-  "mechanism": "A structured {{spec}} defining the required {{aesthetics}} and formatting rules. It serves as the reference standard for passes in a {{phased_refinement}} loop focused on polish. Unlike functional requirements, this spec targets the subjective and presentational layer.",
+  "mechanism": "Define a fixed version of a presentation {{spec}}. State testable formatting or style requirements as rules or as a test against examples. A requirement can name an {{aesthetics}} rating and its scale. A {{phased_refinement}} pass can use this standard.",
   "gloss": "Codified aesthetic standards",
   "signature": [
     "Spec(Aesthetics)"
@@ -12,7 +12,8 @@
       "sema:StyleSpec#mh:SHA-256:ec7bae21530d0d22601723e69b9a9a5d0a0cbe26ad8814539a10c800bec37928",
       "sema:StyleSpec#mh:SHA-256:08003149b098fcb0c5dc93eda6111254cb101969d9576f5c592284286b12b3eb",
       "sema:StyleSpec#mh:SHA-256:225dbf07d4721115a98a58a1db740455b8307ec45d54df3934f52d59e39aa64a",
-      "sema:StyleSpec#mh:SHA-256:ee8fe8b71b71c5612c93edeb3718786076458eab061989fc99ba0335909275b1"
+      "sema:StyleSpec#mh:SHA-256:ee8fe8b71b71c5612c93edeb3718786076458eab061989fc99ba0335909275b1",
+      "sema:StyleSpec#mh:SHA-256:00a327cf91f7e5b428ad319f96a2ceb57069126a0924d7da8049dd3506e20a2a"
     ],
     "path": [
       "Infrastructure",
@@ -27,27 +28,48 @@
     ],
     "properties": {
       "style_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "rules": {
         "type": "array",
         "items": {
-          "type": "string"
-        }
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1
       },
       "examples": {
-        "type": "array"
+        "type": "array",
+        "minItems": 1
+      },
+      "example_test": {
+        "type": "string",
+        "pattern": "\\S"
       }
-    }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "rules"
+        ]
+      },
+      {
+        "required": [
+          "examples",
+          "example_test"
+        ]
+      }
+    ]
   },
-  "sema_ref": "StyleSpec#00a3",
-  "sema_id": "sema:StyleSpec#mh:SHA-256:00a327cf91f7e5b428ad319f96a2ceb57069126a0924d7da8049dd3506e20a2a",
-  "sema_stub": "00a3",
+  "sema_ref": "StyleSpec#b396",
+  "sema_id": "sema:StyleSpec#mh:SHA-256:b396e4ab3c9a7cbb7bb641e3e543976f0768919ed2001e817269a481c944ccb9",
+  "sema_stub": "b396",
   "dependencies": {
     "references": {
-      "aesthetics": "sema:Aesthetics#mh:SHA-256:6f6de47c2320dbffb7fb264ddeddbedaed8017e8601a6ffd50826e10e5d24a67",
-      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:54f23b7e6f3657988dffc1ec8b3df73f08b1f54849d20fa4a71ea203ff49f492",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "aesthetics": "sema:Aesthetics#mh:SHA-256:f7107cc65201658b633a73c0fd81c70da8d201296c6a80bb41cc7c8c3bbf33f0",
+      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:a5982c3f3705d070456f25bdeaae1f7fee2cb866dd1c35f44cddebc8928f1d3d",
+      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
     }
   },
   "sema_layer": "Infrastructure",

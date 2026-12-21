@@ -1,9 +1,9 @@
 {
   "handle": "Warmup",
-  "mechanism": "On activation, accept load at `initial_capacity` and raise the accepted-load cap to full over `ramp_duration`, following `curve`. This prevents a thundering herd against a cold system. What the ramp establishes is the cap, not readiness \u2014 a system whose cap has reached full may still be cold inside. Utilizes {{greet}}, {{throttle}}.",
+  "mechanism": "Start a {{system}} with an accepted-load cap of initial_capacity times full capacity. Increase the cap to full over ramp_duration under the chosen curve. A {{throttle}} can enforce the current cap.",
   "gloss": "Gradual capacity increase to stabilize cold systems",
   "failure_modes": [
-    "Premature Load: Traffic arrives before warmup completes.",
+    "An initial burst exceeds what the cold system can handle despite staying within the configured cap.",
     "False Warmth: Timer completes but internal state (e.g. cache) is still cold."
   ],
   "invariants": [
@@ -14,7 +14,7 @@
   ],
   "postconditions": [
     "Accepted-load cap has reached full capacity",
-    "{{system}} is accepting load at full cap \u2014 readiness of internal state (caches, compiled paths) is a separate signal this pattern does not assert"
+    "The {{system}} permits load up to the full cap without asserting actual demand or internal readiness."
   ],
   "parameters": [
     {
@@ -26,13 +26,13 @@
     {
       "name": "initial_capacity",
       "type": "Float",
-      "range": "[0.0, 1.0]",
+      "range": "[0.0, 1.0)",
       "description": "Starting capacity as fraction of full (0 = cold start)"
     },
     {
       "name": "ramp_duration",
       "type": "Duration",
-      "range": "[10s, 1h]",
+      "range": "positive durations",
       "description": "Time to reach full capacity from initial"
     }
   ],
@@ -43,21 +43,21 @@
       "sema:Warmup#mh:SHA-256:28c434be6a4de607158375965b76e4cb67d742481b6b6fb840326a7610703ceb",
       "sema:Warmup#mh:SHA-256:7ad05d8c27bdabb565d72ce56d8a896af84e5c35d5bc56afb7bdecdac5b40551",
       "sema:Warmup#mh:SHA-256:32d4b559fc99f4dfa7a154487385194fe1c4f5cd3589a5910d2ee35eadc38fff",
-      "sema:Warmup#mh:SHA-256:316ee053b8fda86e03974bb8baaf6c82b4de0b07ea7e55fa38d337309cfe25de"
+      "sema:Warmup#mh:SHA-256:316ee053b8fda86e03974bb8baaf6c82b4de0b07ea7e55fa38d337309cfe25de",
+      "sema:Warmup#mh:SHA-256:ed16f499e655d6d252a2bae39a8cc87ec8497426107905501920ac47644be9ef"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Warmup#mh:SHA-256:ed16f499e655d6d252a2bae39a8cc87ec8497426107905501920ac47644be9ef",
-  "sema_ref": "Warmup#ed16",
-  "sema_stub": "ed16",
+  "sema_id": "sema:Warmup#mh:SHA-256:f8e84589bd73070a47e2ff472d0b611c20d85e508f0dc595fac9a640f7cd9663",
+  "sema_ref": "Warmup#f8e8",
+  "sema_stub": "f8e8",
   "dependencies": {
     "references": {
-      "greet": "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "throttle": "sema:Throttle#mh:SHA-256:dd626ad2479e5377339f44e77b61a0264591ed21a906556f020fccb98450fe55"
+      "throttle": "sema:Throttle#mh:SHA-256:37e118dd6aec3dff66c464b41b4bc88c1370d021c85624bad7f6ec5a554c365d"
     }
   },
   "sema_layer": "Infrastructure",

@@ -8,7 +8,7 @@
     "Silent gap: a modification occurs without a record, so the absence of an entry is not evidence that nothing happened."
   ],
   "invariants": [
-    "Causality: Events must be logged in monotonic order.",
+    "Recording order: entries are appended in nondecreasing log sequence, independently of event time.",
     "Immutability: History cannot be rewritten, only appended to."
   ],
   "_meta": {
@@ -17,16 +17,17 @@
     "supersedes": [
       "sema:Trace#mh:SHA-256:90570af650f6362c2a0d7e94b23ed3cfe2c7406f3bd22352dc73582bfdbb3c3d",
       "sema:Trace#mh:SHA-256:314d8d38e6de13bf191dd0d368c8c1bcf7a2d4953b165f66daf7188b90dc37ab",
-      "sema:Trace#mh:SHA-256:b72ad1ec92c488b0a0c997934eaeb4c338f6414faee3654b4944c514d4b26ef8"
+      "sema:Trace#mh:SHA-256:b72ad1ec92c488b0a0c997934eaeb4c338f6414faee3654b4944c514d4b26ef8",
+      "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9",
-  "sema_ref": "Trace#b68d",
-  "sema_stub": "b68d",
+  "sema_id": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960",
+  "sema_ref": "Trace#eb7e",
+  "sema_stub": "eb7e",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

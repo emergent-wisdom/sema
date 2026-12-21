@@ -1,11 +1,11 @@
 {
   "handle": "DiscoveryProtocol",
-  "mechanism": "A protocol for population-based discovery. Distinct from the {{discover}} primitive (query-and-return): Discovery Protocol is the Generate + Reduce architecture for searching a solution space. Decomposes discovery via {{conceptual_decomposition}} into five dimensions that apply wherever a solution space must be searched: variance (generate candidates that are precise in different directions, each generator bound to its own declared cognitive mode), selection (judge which candidates are good), novelty (distinguish structural originality from surface variation, judged by {{novelty}}), composition (merge compatible fragments into solutions no single candidate contains), and saturation (detect when further generation yields diminishing novelty). Two phases behind hard boundaries: generation by many parallel {{solver}}s, then reduction by a solver whose faculty is evaluation and composition rather than generation. The reducing solver routes among modes: aggregation for ensembles, a tournament for adversarial selection, a portfolio for quality-diversity preservation, and {{synthesis}}-based merging of compatible mechanisms. A taxonomist solver classifies outputs into a growing ontological graph for saturation detection. Applies to drug discovery, hypothesis generation, strategic planning, creative production.",
+  "mechanism": "Use {{conceptual_decomposition}} to address variation, selection, novelty, composition and saturation in a search. Unlike {{discover}}, this procedure generates alternatives. Run several {{solver}}s in parallel under distinct modes. At reduction evaluate structural {{novelty}} against the stated reference base. Rank, group or retain alternatives and use {{synthesis}} for compatible parts. Track how much additional variation produces new mechanisms.",
   "gloss": "Population-based discovery: Generate (parallel diverse solvers) + Reduce (composition-aware selection) behind hard boundaries",
   "invariants": [
     "Hard-boundary isolation: generators cannot see each other's outputs during generation; the reduction boundary is the first synthesis point.",
     "Cognitive-mode diversity: each generator is bound to a declared mode that no other generator shares; one model sampled at different temperatures does not make distinct modes.",
-    "Non-compensatory reduction gate: novelty is a gate condition, not a tiebreaker \u2014 a structurally novel mechanism survives even if it scores lower on surface plausibility."
+    "Under the declared criterion for structural novelty, retain every qualifying mechanism for review regardless of its surface plausibility score."
   ],
   "_meta": {
     "tier": 2,
@@ -21,21 +21,22 @@
       "sema:DiscoveryProtocol#mh:SHA-256:cc288bdd90e35df22dcd79bff8650ad11931c16a1bc9b17b45f5f9459e5f4714",
       "sema:DiscoveryProtocol#mh:SHA-256:09e22a4e943f4adda44472dfa0f214f45b88a080bfe50b6b4d777b935e6c7f4c",
       "sema:DiscoveryProtocol#mh:SHA-256:21f45a292154c9e60523bf31bcf26ae0acc5cde91562fc11b4ae648b9c45945a",
-      "sema:DiscoveryProtocol#mh:SHA-256:299c55ff276c74b615236162f0a09b7e6b027ce2780a76ba5273adefee0239ef"
+      "sema:DiscoveryProtocol#mh:SHA-256:299c55ff276c74b615236162f0a09b7e6b027ce2780a76ba5273adefee0239ef",
+      "sema:DiscoveryProtocol#mh:SHA-256:5c8e74ee9833090e8bc5e91f373e165f885cd7b23f79bb55c6127d783ba9d96b"
     ]
   },
-  "sema_id": "sema:DiscoveryProtocol#mh:SHA-256:5c8e74ee9833090e8bc5e91f373e165f885cd7b23f79bb55c6127d783ba9d96b",
-  "sema_ref": "DiscoveryProtocol#5c8e",
-  "sema_stub": "5c8e",
+  "sema_id": "sema:DiscoveryProtocol#mh:SHA-256:b07b976197f38f959c6a02f4bd7a2747b414dbe7ed5a8fe079e70ed60ac33a92",
+  "sema_ref": "DiscoveryProtocol#b07b",
+  "sema_stub": "b07b",
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264",
-      "novelty": "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
+      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
+      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
     },
     "references": {
-      "discover": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-      "solver": "sema:Solver#mh:SHA-256:a4478611882cced1b069f8dc551d401c74b35cefe02ed67d37d1aa135e19825b"
+      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
+      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b"
     }
   },
   "sema_layer": "Mind",

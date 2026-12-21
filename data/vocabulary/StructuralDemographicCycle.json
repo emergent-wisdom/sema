@@ -13,9 +13,9 @@
     "One cause: the crisis is attributed to population alone, ignoring elite and fiscal dynamics, or the reverse.",
     "Prediction by analogy: the cycle is projected onto societies far from their population limit, such as industrial ones, without checking its conditions."
   ],
-  "sema_id": "sema:StructuralDemographicCycle#mh:SHA-256:c94c70f7c7457a4333542fe9e632fd21b58992c37095f78c82747ee3f29fd0e4",
-  "sema_ref": "StructuralDemographicCycle#c94c",
-  "sema_stub": "c94c",
+  "sema_id": "sema:StructuralDemographicCycle#mh:SHA-256:885c30811f07e0ae7809cf10d4a3217f883b21c1ca81ce22864c2780ed2b41a8",
+  "sema_ref": "StructuralDemographicCycle#885c",
+  "sema_stub": "885c",
   "_meta": {
     "path": [
       "Society",
@@ -26,12 +26,15 @@
     "related": [
       "Warsift",
       "DiminishingComplexityReturns"
+    ],
+    "supersedes": [
+      "sema:StructuralDemographicCycle#mh:SHA-256:c94c70f7c7457a4333542fe9e632fd21b58992c37095f78c82747ee3f29fd0e4"
     ]
   },
   "dependencies": {
     "references": {
       "capacitylag": "sema:Capacitylag#mh:SHA-256:977c018cdc8c7a053bad12a6cd98275477f3f106c8ac8bf975fce1dca8b6bb2c",
-      "malthusian_trap": "sema:MalthusianTrap#mh:SHA-256:0f6b99da46aa40c7bc427c5af4545b269837f66722ccfbc34994ab50e2e951da"
+      "malthusian_trap": "sema:MalthusianTrap#mh:SHA-256:71f0701083b33390703cccb8d16ff01d2cd627b791e12447ddc7d80158f102f3"
     }
   },
   "sema_layer": "Society",

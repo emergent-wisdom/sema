@@ -1,26 +1,26 @@
 {
   "handle": "TimeWarpLog",
-  "mechanism": "Events are not ordered by wall-clock time but by 'causal cones'. An {{agent}} accepts an event from the 'past' if it doesn't contradict its current causal cone. The log's append position is driven by a {{monotonic_counter}} so that once an event is admitted to a cone, no earlier-sequenced event can supersede it. Allows for massive latency tolerance. Utilizes {{world_reversible}}, {{causal_barrier}}.",
+  "mechanism": "An {{agent}} appends an event, even a late one, only when consistent with its causal predecessors. Use a fresh increasing position from a {{monotonic_counter}} for each append. A {{causal_barrier}} can enforce processing order. Replay the history of the {{system}} at the requested time. A separate restore may use {{world_reversible}}.",
   "gloss": "Handling relativistic event ordering",
   "failure_modes": [
     "User confusion about 'when' things happened."
   ],
   "invariants": [
     "Immutability: past entries cannot be modified.",
-    "Indexability within retention: Seek(T) returns deterministic {{state}}(T) for any T inside `retention_window`.",
+    "For a fixed log version, resolution and ordering of concurrent events, Seek(T) returns the same {{state}} for each retained time T.",
     "Causal consistency: events are accepted only if they do not contradict the current causal cone."
   ],
   "preconditions": [
     "Storage supports append-only writes"
   ],
   "postconditions": [
-    "{{system}} state matches T_target"
+    "A successful seek returns the reconstructed {{state}} for its retained target time."
   ],
   "parameters": [
     {
       "name": "granularity",
       "type": "Duration",
-      "range": "[1ms, 1min]",
+      "range": "positive duration up to retention_window",
       "description": "Resolution of time travel"
     },
     {
@@ -32,37 +32,38 @@
     {
       "name": "retention_window",
       "type": "Duration",
-      "range": "[1h, 30d]",
+      "range": "positive duration at least granularity",
       "description": "How far back to retain"
     }
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
-    "caution": "Causal cone is only as trustworthy as the identities signing events. Unsigned or weakly-authenticated events can rewrite perceived history.",
+    "caution": "Consistent replay can reproduce a false history. Verify the origin and integrity of events and inspect gaps separately.",
     "supersedes": [
       "sema:TimeWarpLog#mh:SHA-256:d9386c726ba1c96bfae61549b82b16d1137d59b1f2129a19a24568f3117a4720",
       "sema:TimeWarpLog#mh:SHA-256:c60901d1796a1284a17cd5c97604718bd08428a7a9691a7f225c57195efe0a96",
       "sema:TimeWarpLog#mh:SHA-256:2a101afbc167bce00efa25a0439774ab1b30ef094facfaf2b8f9a5edb1b54269",
       "sema:TimeWarpLog#mh:SHA-256:e26edd5011e4842730b23fb11a2d5efaff9a52112e8081f5856893c9c4ce99ff",
-      "sema:TimeWarpLog#mh:SHA-256:7fd7d546477d4389a8c63cde58b1d4a02d20e8a44ac22f7975fa77292c595790"
+      "sema:TimeWarpLog#mh:SHA-256:7fd7d546477d4389a8c63cde58b1d4a02d20e8a44ac22f7975fa77292c595790",
+      "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4",
-  "sema_ref": "TimeWarpLog#755f",
-  "sema_stub": "755f",
+  "sema_id": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380",
+  "sema_ref": "TimeWarpLog#9db2",
+  "sema_stub": "9db2",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "causal_barrier": "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809",
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:d0d3ce256be4bc080a29eab7fda36381a4352a280d9a12d59179c60e71cf9bd0",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "causal_barrier": "sema:CausalBarrier#mh:SHA-256:9ee0384ab7499283f5a8a428cd42c5e7bf5c2af96a868dc8a058b0b542edb0ea",
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:2bf2d541178b0e81642f74bd9f3872e98161d3fa7ca3c6a7abf0816a85134d2e",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "world_reversible": "sema:WorldReversible#mh:SHA-256:462e0937acf2ebdd37d4da4048487b92495b86cb663ec5badb91c747c3373566"
+      "world_reversible": "sema:WorldReversible#mh:SHA-256:64dfb1be953c4d84200ef734ef500a7f92a0862cc8181351ffbe9c96f3b8a84c"
     }
   },
   "sema_layer": "Infrastructure",

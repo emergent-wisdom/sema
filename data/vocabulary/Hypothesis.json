@@ -4,16 +4,20 @@
     "type": "object",
     "required": [
       "proposition",
-      "status"
+      "status",
+      "counter_observations"
     ],
     "properties": {
       "proposition": {
         "type": "string",
-        "description": "The tentative explanation"
+        "description": "The tentative explanation",
+        "pattern": "\\S"
       },
       "confidence": {
         "type": "number",
-        "description": "Initial probability estimate (0-1)"
+        "description": "Initial probability estimate (0-1)",
+        "minimum": 0,
+        "maximum": 1
       },
       "status": {
         "type": "string",
@@ -23,33 +27,43 @@
           "Falsified"
         ],
         "description": "Standing against evidence. No Proven state: surviving falsification attempts corroborates a hypothesis, it does not establish it."
+      },
+      "counter_observations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": "Possible observations that would count against the proposition."
       }
     }
   },
-  "mechanism": "A testable prediction staged for falsification attempts. Distinct from a Claim (asserted as true), an Assumption (held provisionally to make progress), and an Axiom (accepted without proof): a Hypothesis carries an explicit commitment to be checked against evidence and updated or discarded accordingly.",
+  "mechanism": "A tentative proposition with an explicit commitment to test it against evidence. Identify observations that could count against it and revise its standing in light of the results.",
   "gloss": "Testable prediction staged for falsification attempts \u2014 provisional, not asserted",
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Hypothesis#mh:SHA-256:e95b94f3066236d1b543330c46d177a5e2e590ea5bdd97953f589226a9f11812",
-      "sema:Hypothesis#mh:SHA-256:e13b827d9dea5d37bc7431cd20aee5acd49c69e15bf7660a0d563f741ba3fd71"
+      "sema:Hypothesis#mh:SHA-256:e13b827d9dea5d37bc7431cd20aee5acd49c69e15bf7660a0d563f741ba3fd71",
+      "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Callshort#9525"
+      "Callshort"
     ]
   },
   "invariants": [
     "Names at least one observation that, if made, would tell against it.",
-    "Evidence can falsify or corroborate a Hypothesis, never establish it."
+    "Corroboration records support. Never treat survival of attempted refutations alone as proof of the proposition."
   ],
-  "sema_id": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14",
-  "sema_ref": "Hypothesis#0989",
-  "sema_stub": "0989",
+  "sema_id": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
+  "sema_ref": "Hypothesis#2b2e",
+  "sema_stub": "2b2e",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

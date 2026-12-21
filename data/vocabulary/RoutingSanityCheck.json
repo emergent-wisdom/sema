@@ -24,15 +24,18 @@
       "Labelsqueeze",
       "ConceptualDecomposition"
     ],
-    "minted": "2026-10-06T22:20:11+02:00"
+    "minted": "2026-10-06T22:20:11+02:00",
+    "supersedes": [
+      "sema:RoutingSanityCheck#mh:SHA-256:71bdf79f3d471779f7312d699718cab13efef2db27d45873aeb0e91e35c73a8b"
+    ]
   },
-  "sema_id": "sema:RoutingSanityCheck#mh:SHA-256:71bdf79f3d471779f7312d699718cab13efef2db27d45873aeb0e91e35c73a8b",
-  "sema_ref": "RoutingSanityCheck#71bd",
-  "sema_stub": "71bd",
+  "sema_id": "sema:RoutingSanityCheck#mh:SHA-256:a5efd114a5121910a836290798826fc9f27a657b841fc3357ec9398a2fde8478",
+  "sema_ref": "RoutingSanityCheck#a5ef",
+  "sema_stub": "a5ef",
   "dependencies": {
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "route": "sema:Route#mh:SHA-256:186c9df2396591a9a71b80e50f3c323e5e0df6ddf64b6552435a0d555b6dbc85"
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "route": "sema:Route#mh:SHA-256:d8fa17784a71d34da5ac782114d07298718afbab2cf47a283574d1038925150f"
     }
   },
   "sema_layer": "Mind",

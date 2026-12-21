@@ -1,9 +1,11 @@
 {
   "handle": "SkeletonOfThought",
-  "mechanism": "The canonical implementation of parallel reasoning. Instantiates the '{{think}}' primitive with a '{{skeleton}}' topology. Generates an outline first (using {{decompose}}), then expands all points in parallel to minimize latency. It implements the {{think}} primitive by first generating a structural {{skeleton}} and then triggering parallel expansion.",
-  "gloss": "Parallel outline expansion (Macro for Think(Skeleton))",
+  "mechanism": "Use {{decompose}} to generate a flat {{skeleton}} with at least two points. Apply {{think}} during independent concurrent expansion of the points, then assemble the results.",
+  "gloss": "Develop a flat outline in parallel and assemble the result",
   "invariants": [
-    "Structural Completeness: {{skeleton}} covers all required aspects; Point Independence: {{skeleton}} points can be expanded independently; Coherent Assembly: Final output reads as unified response"
+    "The outline covers each stated requirement.",
+    "Each point is expanded without depending on another point\u2019s expansion.",
+    "Assemble all expansions into one coherent response."
   ],
   "_meta": {
     "tier": 2,
@@ -11,24 +13,27 @@
     "supersedes": [
       "sema:SkeletonOfThought#mh:SHA-256:d99ac47fca9164a2de7b43196ce9c8455ab430b31b1c34928bddba952002cda4",
       "sema:SkeletonOfThought#mh:SHA-256:d1de76d91f7ffcd0d27396b6b2e1cf638d5caab161280628d8254e00b5b6e60f",
-      "sema:SkeletonOfThought#mh:SHA-256:35d3671e38652973a5da46a25d33015b7b84e2321a65f5958a19b833d88c3dcc"
+      "sema:SkeletonOfThought#mh:SHA-256:35d3671e38652973a5da46a25d33015b7b84e2321a65f5958a19b833d88c3dcc",
+      "sema:SkeletonOfThought#mh:SHA-256:546fddc8b06269b0fbc3c38475df6e688242ac0f6d586bd597bf20655413f874"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:SkeletonOfThought#mh:SHA-256:546fddc8b06269b0fbc3c38475df6e688242ac0f6d586bd597bf20655413f874",
-  "sema_ref": "SkeletonOfThought#546f",
-  "sema_stub": "546f",
+  "sema_id": "sema:SkeletonOfThought#mh:SHA-256:9479d2d0faafe0f3d20d8f3286850c1c0b2dd5de7d94cd710597a3980b3708ca",
+  "sema_ref": "SkeletonOfThought#9479",
+  "sema_stub": "9479",
   "signature": [
     "Think(Skeleton)"
   ],
   "dependencies": {
+    "composes_with": {
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+    },
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "skeleton": "sema:Skeleton#mh:SHA-256:d9508eade0664b98581ab94a0f86b22d9e6b4cb39c33838097592c2e6c1cb285",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "skeleton": "sema:Skeleton#mh:SHA-256:3a490dd0e7dbd7dcea32208de35d1cb14da80c0bff99866c488facd1c5c4490d"
     }
   },
   "sema_layer": "Mind",

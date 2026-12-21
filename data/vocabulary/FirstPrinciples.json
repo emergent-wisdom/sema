@@ -1,14 +1,14 @@
 {
   "handle": "FirstPrinciples",
-  "mechanism": "Axiomatic Reconstruction: Strip away {{assumption}}s until reaching fundamental truths that cannot be deduced from anything else. Rebuild solution from these {{axiom}}s only. Reject inherited solutions; derive from scratch. It rebuilds the argument from bedrock using {{chain_of_thought}}, explicitly rejecting any cached or inherited {{assumption}}s.",
-  "gloss": "Axiomatic reconstruction of truth",
+  "mechanism": "Identify inherited {{assumption}}s. State the {{axiom}}s accepted within the current frame and rebuild the argument from them under its inference rules.",
+  "gloss": "Rebuild an argument from stated starting premises",
   "failure_modes": [
     "Infinite Regress: Wasting resources proving 1+1=2 instead of solving the actual logistics problem."
   ],
   "invariants": [
-    "{{axiom}}s cannot be derived from other statements.",
+    "Identify the frame in which each {{axiom}} is accepted as a starting premise.",
     "Stripping stops at a stated axiom set, not at whatever feels self-evident.",
-    "The solution is rebuilt from those {{axiom}}s only; no inherited {{assumption}} is carried in."
+    "Every premise used in the reconstruction must be a stated {{axiom}} or derived from the stated set."
   ],
   "_meta": {
     "tier": 2,
@@ -16,21 +16,21 @@
     "supersedes": [
       "sema:FirstPrinciples#mh:SHA-256:c379f7e5629befb5ccbee33b6fccbc3c4f5ec181b2704c4f82064d5cdc810f61",
       "sema:FirstPrinciples#mh:SHA-256:4844b2a6e6d0199f1833caaeba9ae1ffdad7be8cb88a012bb42cf2310d609bbb",
-      "sema:FirstPrinciples#mh:SHA-256:8cf87ac255bd98d0a8707915742e57de6b4523ef8dffc33e735cdb75c38d642b"
+      "sema:FirstPrinciples#mh:SHA-256:8cf87ac255bd98d0a8707915742e57de6b4523ef8dffc33e735cdb75c38d642b",
+      "sema:FirstPrinciples#mh:SHA-256:337221accd9aac33800d03f92127e0eeec9573b81902046b9b2fd447c731067b"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:FirstPrinciples#mh:SHA-256:337221accd9aac33800d03f92127e0eeec9573b81902046b9b2fd447c731067b",
-  "sema_ref": "FirstPrinciples#3372",
-  "sema_stub": "3372",
+  "sema_id": "sema:FirstPrinciples#mh:SHA-256:3b5949f1d580d306218f0b4eaa26afe08177ca31c895a452d921baeb3c73930d",
+  "sema_ref": "FirstPrinciples#3b59",
+  "sema_stub": "3b59",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:d99bf34ffd59aa1c8ca25f5477b1df297b8a2f9cf992c242de73d13aef88a097",
-      "axiom": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c",
-      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95"
+      "assumption": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541",
+      "axiom": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c"
     }
   },
   "sema_layer": "Mind",

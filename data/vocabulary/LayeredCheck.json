@@ -20,30 +20,31 @@
       "sema:LayeredCheck#mh:SHA-256:3fad5e7a1a45108d71e962e4186b7ad170660f00d4cfca98d272238c3ad5d3d0",
       "sema:LayeredCheck#mh:SHA-256:6a86ad58c1141b1555efe8596df42dfaae516abed5c05a41092a3db7e5602aaa",
       "sema:LayeredCheck#mh:SHA-256:32044e5d4fc4f4220e4d91e116d232010f83e13582413309e2b4700a0e7d21f7",
-      "sema:LayeredCheck#mh:SHA-256:0e4e77be2cafaea604d99d39536fc6b9f6ab264c6e8b4b2fea3f2a71e01419e0"
+      "sema:LayeredCheck#mh:SHA-256:0e4e77be2cafaea604d99d39536fc6b9f6ab264c6e8b4b2fea3f2a71e01419e0",
+      "sema:LayeredCheck#mh:SHA-256:6d7379c20e7b733e77ee96409251b53d8e06133944506d9f7443b13178a38042"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_ref": "LayeredCheck#6d73",
-  "sema_id": "sema:LayeredCheck#mh:SHA-256:6d7379c20e7b733e77ee96409251b53d8e06133944506d9f7443b13178a38042",
-  "sema_stub": "6d73",
+  "sema_ref": "LayeredCheck#b6de",
+  "sema_id": "sema:LayeredCheck#mh:SHA-256:b6de2f05ea6ac0848ae776444ab8472517dc21444f0075a3f77b67c8e607c143",
+  "sema_stub": "b6de",
   "failure_modes": [
     "Misordered layers: an expensive check sits below a cheap one, so the halt saves nothing.",
     "Warning inflation: findings are classed as warnings to keep the {{sequence}} running, which defeats the halt."
   ],
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "gate": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434",
       "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a"
     },
     "references": {
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85",
-      "understand": "sema:Understand#mh:SHA-256:9a6aeceb2c276db98b8f62227231f27f1478fccd32e47281c302047c2c806d7d",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:77a265ea219520db336627a97ace18d2f8f22edcbff257996f46d00e39dcf026",
+      "understand": "sema:Understand#mh:SHA-256:3545058d1f6155956d79c9fb9761ca7ce7a56283d41fee3812bf5481d163e294",
+      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
     }
   },
   "sema_layer": "Mind",

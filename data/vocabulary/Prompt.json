@@ -1,13 +1,14 @@
 {
   "handle": "Prompt",
-  "mechanism": "Structured input-instruction submitted to a generative model. May carry a role tag (system, user, assistant). Distinct from a Message (agent-to-agent communication with sender/recipient metadata) and from a raw Signal (no envelope). Tool declarations, multi-turn structure and system/user separation are descendant concerns \u2014 the base is the instruction and its role.",
+  "mechanism": "An instruction for a generative model, represented as text with an optional role tag.",
   "gloss": "Structured instruction to a generative model, optionally role-tagged",
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Prompt#mh:SHA-256:5dedb478148eb9ca7b2621a571316aefcdb475174141a64c04c0a8c890355107",
-      "sema:Prompt#mh:SHA-256:6595e7cad34f36df1e5a1022726d6966db84887f11e1ed00270a281f293c8f97"
+      "sema:Prompt#mh:SHA-256:6595e7cad34f36df1e5a1022726d6966db84887f11e1ed00270a281f293c8f97",
+      "sema:Prompt#mh:SHA-256:1b04d34a0c55d6d2c6fea4f1df4f517073ede2f20f1f8d1d149419010b440a0e"
     ],
     "path": [
       "Infrastructure",
@@ -18,19 +19,21 @@
     "type": "object",
     "properties": {
       "text": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
       "role": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       }
     },
     "required": [
       "text"
     ]
   },
-  "sema_id": "sema:Prompt#mh:SHA-256:1b04d34a0c55d6d2c6fea4f1df4f517073ede2f20f1f8d1d149419010b440a0e",
-  "sema_ref": "Prompt#1b04",
-  "sema_stub": "1b04",
+  "sema_id": "sema:Prompt#mh:SHA-256:fd80dfed932c9bbfd24348a09c8c2ec80f1c384d446207613544fac5d032c439",
+  "sema_ref": "Prompt#fd80",
+  "sema_stub": "fd80",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

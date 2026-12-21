@@ -21,14 +21,17 @@
       "Jointscape",
       "Reasonbridge"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Goalweave#mh:SHA-256:5000ebac35e7934093f9ac1c6583b8b6c446cfec88f30d9d19ae6c1493b1bf92"
+    ]
   },
-  "sema_id": "sema:Goalweave#mh:SHA-256:5000ebac35e7934093f9ac1c6583b8b6c446cfec88f30d9d19ae6c1493b1bf92",
-  "sema_ref": "Goalweave#5000",
-  "sema_stub": "5000",
+  "sema_id": "sema:Goalweave#mh:SHA-256:99d6d2a3bdc236929a7a8ffa93125f0c459342058bb87c0daec3b6d36cb9d23e",
+  "sema_ref": "Goalweave#99d6",
+  "sema_stub": "99d6",
   "dependencies": {
     "references": {
-      "goal": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70"
+      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2"
     }
   },
   "sema_layer": "Society",

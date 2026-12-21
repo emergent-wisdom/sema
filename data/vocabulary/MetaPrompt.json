@@ -1,22 +1,22 @@
 {
   "handle": "MetaPrompt",
-  "mechanism": "A higher-order {{meta}} {{prompt}}ing technique where prompts are used to generate, refine, or analyze other prompts rather than directly answering questions. The LLM acts as a prompt engineer, creating task-specific prompts from templates or improving existing prompts through critique. Enables reusable prompt templates that generalize across problem categories. It constructs a {{prompt_chain}} where the output of the first stage is the prompt instruction for the second.",
-  "gloss": "Use prompts to generate or refine other prompts",
+  "mechanism": "Apply {{meta}} to prompting. Instruct a model to generate, refine or analyze a {{prompt}} for a specified {{task}}. An accepted generated instruction can feed the next step of a {{prompt_chain}}.",
+  "gloss": "Use a prompt to generate, refine or analyze another prompt",
   "failure_modes": [
     "{{prompt}} Drift: Generated prompts diverge from intent over iterations.",
     "{{meta}}-Complexity: {{meta}}-prompt harder to write than direct prompt.",
     "Overfitting: Generated prompts too specific to examples."
   ],
   "invariants": [
-    "Output is a prompt",
-    "{{prompt}} instructs how to prompt"
+    "The output supplies a target prompt, a revision or an analysis of that prompt, according to the request.",
+    "The directing {{prompt}} specifies an operation on a prompt."
   ],
   "preconditions": [
-    "{{prompt}} engineering principles",
+    "The requested prompt operation is identified.",
     "{{task}} description"
   ],
   "postconditions": [
-    "Optimized prompt generated"
+    "Return the requested prompt or analysis. Report improvement only when supported by a comparison."
   ],
   "_meta": {
     "tier": 1,
@@ -27,25 +27,26 @@
       "sema:MetaPrompt#mh:SHA-256:a66501101ec29854bb461a93e28bea471b5726a17085db26987c60ac65c1488d",
       "sema:MetaPrompt#mh:SHA-256:db51ab77fd1592155749c401b495f1090c0bc820458fe34b2412ce040c7e70ef",
       "sema:MetaPrompt#mh:SHA-256:f99473d1cac3cde3e39a0428c73a91c366925a3845747631a8f89a01137b582d",
-      "sema:MetaPrompt#mh:SHA-256:308ceb209aa848e10d8d3693adf4ad8aea7d957d918958034acc1a78524e8fcc"
+      "sema:MetaPrompt#mh:SHA-256:308ceb209aa848e10d8d3693adf4ad8aea7d957d918958034acc1a78524e8fcc",
+      "sema:MetaPrompt#mh:SHA-256:5d117201e4b2fe776f32e4effb8bb9b0d541e361ba37468250283f277026c974"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:MetaPrompt#mh:SHA-256:5d117201e4b2fe776f32e4effb8bb9b0d541e361ba37468250283f277026c974",
-  "sema_ref": "MetaPrompt#5d11",
-  "sema_stub": "5d11",
+  "sema_id": "sema:MetaPrompt#mh:SHA-256:4c9f7d0a4b48639f7afc51499c349e1cbb87177ceec824ffcfd66881c24a964b",
+  "sema_ref": "MetaPrompt#4c9f",
+  "sema_stub": "4c9f",
   "signature": [
     "Meta(Prompt)"
   ],
   "dependencies": {
     "references": {
       "meta": "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079",
-      "prompt": "sema:Prompt#mh:SHA-256:1b04d34a0c55d6d2c6fea4f1df4f517073ede2f20f1f8d1d149419010b440a0e",
-      "prompt_chain": "sema:PromptChain#mh:SHA-256:02b5f2277c89d51e35336a8735f5a8bf26304332db887961bb23790c8c82b2f9",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "prompt": "sema:Prompt#mh:SHA-256:fd80dfed932c9bbfd24348a09c8c2ec80f1c384d446207613544fac5d032c439",
+      "prompt_chain": "sema:PromptChain#mh:SHA-256:093cf05e817fe056abf9174c488913e32231ab24d7143de7c2e813f8ab77c8d8",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Mind",

@@ -21,40 +21,41 @@
       "sema:PURECheck#mh:SHA-256:6874cde1e9c99f3b6152bc4ecb757956732e91f7684857ad25fdc7921b7d5475",
       "sema:PURECheck#mh:SHA-256:e27797e99add1f808b06cc5422fb2fc586af89af2e7fc7c955eaf8d79f563250",
       "sema:PURECheck#mh:SHA-256:24b9be2158c50dac135c35421def2cad9805ab06c91e7439bfe6ea5d870998d0",
-      "sema:PURECheck#mh:SHA-256:574bfe492b148844233507d79302ba73135ad366d24b4b34f3de476ed903094e"
+      "sema:PURECheck#mh:SHA-256:574bfe492b148844233507d79302ba73135ad366d24b4b34f3de476ed903094e",
+      "sema:PURECheck#mh:SHA-256:7149d03ad603bdc29e4bcc3137afdd789074a69441e5ebfffa7d7e82dd81fc30"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:PURECheck#mh:SHA-256:7149d03ad603bdc29e4bcc3137afdd789074a69441e5ebfffa7d7e82dd81fc30",
-  "sema_ref": "PURECheck#7149",
-  "sema_stub": "7149",
+  "sema_id": "sema:PURECheck#mh:SHA-256:077d7e80d27a232c0e3e3e7b14645c059ea554900e2d04fbb6f9c7d1425a0cf3",
+  "sema_ref": "PURECheck#077d",
+  "sema_stub": "077d",
   "dependencies": {
     "accepts": {
-      "expansive_criterion": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "novelty_criterion": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "parsimony_criterion": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "realizable_criterion": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "subject": "sema:Subject#mh:SHA-256:433d8e6354d25b4350f39a8c2b06f29beac943adb62b677efa3bbb9bb5d0802c"
+      "expansive_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "novelty_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "parsimony_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "realizable_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "subject": "sema:Subject#mh:SHA-256:68545f818ef993cabb864d4636cfbfff86239cb0a8b92c4e232eb7cb9eeadc95"
     },
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "expansive": "sema:Expansive#mh:SHA-256:49a7bf9576c5a3c81c4287bf5be190e00f99b3a7bab94608ff441da0dc8018b3",
-      "novelty": "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e",
-      "realizable": "sema:Realizable#mh:SHA-256:2ed7d7f05fe50ff38d46631e5334f2229c4c1f1118e0576d88388b23a586d622"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "expansive": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
+      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
+      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
+      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f"
     },
     "references": {
-      "p_u_r_e": "sema:PURE#mh:SHA-256:b65a673f236a094421e8ae7278ca0cc24a1de7b998caf26aef1e2022be1d0efd"
+      "p_u_r_e": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c"
     },
     "yields": {
-      "aggregate_status": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-      "expansive_status": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-      "novelty_status": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-      "parsimony_status": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-      "realizable_status": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80"
+      "aggregate_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
+      "expansive_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
+      "novelty_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
+      "parsimony_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
+      "realizable_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "Think",
-  "mechanism": "A single cognitive step that transforms input {{context}} into a new {{datum}}. The atomic unit of reasoning\u2014one inference, one connection, one realization. Side-effect free and instantaneous from the perspective of the external world.",
+  "mechanism": "One inference, connection or realization from the input {{context}}, yielding one {{datum}} without external actions.",
   "gloss": "Atomic cognitive step",
   "failure_modes": [
     "Hallucination: Generating a conclusion that does not follow from the {{context}}.",
@@ -21,22 +21,23 @@
     "ring": 0,
     "supersedes": [
       "sema:Think#mh:SHA-256:e1bd11a90f512c09e3befc43359a01e827f20e278d7032ee962c81f883087d81",
-      "sema:Think#mh:SHA-256:daf8d0c7b7ab3e80e062d1981f92edf13092461c865461ea29b2428e81b060f5"
+      "sema:Think#mh:SHA-256:daf8d0c7b7ab3e80e062d1981f92edf13092461c865461ea29b2428e81b060f5",
+      "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025",
-  "sema_ref": "Think#5177",
-  "sema_stub": "5177",
+  "sema_id": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445",
+  "sema_ref": "Think#7b7e",
+  "sema_stub": "7b7e",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
     },
     "yields": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
     }
   },
   "sema_layer": "Mind",

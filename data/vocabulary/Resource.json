@@ -3,15 +3,16 @@
   "mechanism": "A finite, identifiable entity that can be allocated, consumed, or locked. Resources are individuated, may be renewable or exhaustible, and are subject to contention when demand exceeds supply. Forms the basis for {{budget}} allocation and mutex coordination.",
   "gloss": "Finite allocatable entity",
   "invariants": [
-    "Conservation: Resources cannot be created from nothing within a closed system",
-    "Identity: Each resource instance has a unique handle"
+    "Account for any increase under the declared supply or renewal rule. In a closed pool without replenishment, total stock cannot increase.",
+    "Each resource instance or managed pool has a unique handle in its allocation scope."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Resource#mh:SHA-256:9bb2dd733e5900d441d35d2c6e74f69dc4e4afe536c12adbcfc5863f3ada2922",
-      "sema:Resource#mh:SHA-256:f18a2d66448ccb0cc712adcc06c5344a6f3c38ba927fd5d642d5e50dbfdca898"
+      "sema:Resource#mh:SHA-256:f18a2d66448ccb0cc712adcc06c5344a6f3c38ba927fd5d642d5e50dbfdca898",
+      "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b"
     ],
     "path": [
       "Infrastructure",
@@ -22,32 +23,30 @@
     "type": "object",
     "required": [
       "resource_id",
-      "type",
-      "owner_id"
+      "type"
     ],
     "properties": {
       "resource_id": {
         "type": "string",
-        "description": "Unique asset ID"
+        "description": "Unique asset ID",
+        "pattern": "\\S"
       },
       "type": {
         "type": "string",
-        "enum": [
-          "Compute",
-          "Storage",
-          "Bandwidth",
-          "Token"
-        ]
+        "pattern": "\\S",
+        "description": "Kind of resource, such as storage, attention or connection slots."
       },
       "quantity": {
-        "type": "number"
+        "type": "number",
+        "minimum": 0
       },
       "unit": {
         "type": "string"
       },
       "owner_id": {
         "type": "string",
-        "description": "Current holder/owner"
+        "description": "Current holder/owner",
+        "pattern": "\\S"
       },
       "lock_state": {
         "type": "object",
@@ -66,12 +65,12 @@
       }
     }
   },
-  "sema_ref": "Resource#0e5e",
-  "sema_id": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b",
-  "sema_stub": "0e5e",
+  "sema_ref": "Resource#9fe9",
+  "sema_id": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393",
+  "sema_stub": "9fe9",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef"
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc"
     }
   },
   "sema_layer": "Infrastructure",

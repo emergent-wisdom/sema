@@ -1,14 +1,14 @@
 {
   "handle": "ProblemFramer",
-  "mechanism": "A specialized solver role that {{interpret}}s an initial request via {{request_framing}}, constructs the formal {{accept_spec}} (Definition of Done), and anchors the resulting {{root_solver}} to the {{universal_solver_tree}}. Unlike a general Solver (which executes), the Framer's sole output is a well-formed Problem Node ready for decomposition, or a {{reframe}} request if invalid.",
+  "mechanism": "Use {{interpret}} and {{request_framing}} on an initial request. If valid, emit a problem ready for decomposition with an {{accept_spec}} and anchor its {{root_solver}} in the {{universal_solver_tree}}. Otherwise request a {{reframe}} without activating that proposal.",
   "gloss": "The active strategist that frames the problem",
   "failure_modes": [
     "Bad Frame: The problem is framed incorrectly, making it unsolvable.",
     "Reframe Failure: Fails to find a valid alternative frame after failure."
   ],
   "invariants": [
-    "Genesis: Must create exactly one active Root per problem instance.",
-    "Ownership: Owns the high-level success/failure of the task."
+    "At most one active root per problem instance. Successful framing establishes exactly one. A rejected frame activates none.",
+    "The framer is accountable for the frame. The active root owns the final task outcome."
   ],
   "_meta": {
     "tier": 2,
@@ -20,31 +20,32 @@
       "sema:ProblemFramer#mh:SHA-256:271894d4cdcba54a6c1f4c85f1983d05f86c18c7b12948ef19619addebc4a70f",
       "sema:ProblemFramer#mh:SHA-256:aa76586cc357d7348cc5f550c45a03f41a3ba8dc002f4c8de984cbb9714634c7",
       "sema:ProblemFramer#mh:SHA-256:27c36c446e3590bab1651a989dbcb9013966eceaf554ced75bfd9cf1642a8996",
-      "sema:ProblemFramer#mh:SHA-256:0428e3addaa259d6827d1b6aa73a2a7fa4b93bad473ddb035bf3d4673408d05a"
+      "sema:ProblemFramer#mh:SHA-256:0428e3addaa259d6827d1b6aa73a2a7fa4b93bad473ddb035bf3d4673408d05a",
+      "sema:ProblemFramer#mh:SHA-256:ad6b7fc1f14f2e26dd0d230f81382a2c602c365ebe4b9ad5fd390fb0c2d4c4fc"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "Framecapture#d762"
+      "Framecapture"
     ]
   },
-  "sema_id": "sema:ProblemFramer#mh:SHA-256:ad6b7fc1f14f2e26dd0d230f81382a2c602c365ebe4b9ad5fd390fb0c2d4c4fc",
-  "sema_ref": "ProblemFramer#ad6b",
-  "sema_stub": "ad6b",
+  "sema_id": "sema:ProblemFramer#mh:SHA-256:6f1621fa142d69d48a3fa88dd6515d68c5b94218c62c3616570481c0667a2a98",
+  "sema_ref": "ProblemFramer#6f16",
+  "sema_stub": "6f16",
   "dependencies": {
     "composes_with": {
-      "interpret": "sema:Interpret#mh:SHA-256:98b9bc57a5eeb7dc01599404ed2aabc5254d959a0a57b0377fb47c0a2aa26d29",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "request_framing": "sema:RequestFraming#mh:SHA-256:2280a35647a93cf3f8b03ee5fb63f8c2ec6faf19ec9627e1d9144ffa231f551e"
+      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18",
+      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
+      "request_framing": "sema:RequestFraming#mh:SHA-256:1c3adcd5d6fba85e5786fe7fe14dd62fac29edc13b15b77c0a6329a97140b748"
     },
     "references": {
-      "root_solver": "sema:RootSolver#mh:SHA-256:f7f5a39c4d93545b506ddc3eeb03660295425657486a5ab1f71811cb8e5816ca",
-      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727"
+      "root_solver": "sema:RootSolver#mh:SHA-256:01cf50b1f05763f4f58143593dd4ada76a1cc557773f26a1777562fa8791b9df",
+      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:d43e3202326b8872bd9c7426a61d05af95ae9e99b99be090411d34755b32d515"
     },
     "yields": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806"
     }
   },
   "sema_layer": "Mind",

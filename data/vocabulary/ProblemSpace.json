@@ -1,10 +1,10 @@
 {
   "handle": "ProblemSpace",
   "mechanism": "A defined region of the problem landscape, bounded by {{constraint}}s and initial {{state}}. It represents the domain within which a solver must operate to find a valid {{solution}}.",
-  "gloss": "Bounded domain of a problem",
+  "gloss": "Declared domain and initial conditions of a problem",
   "invariants": [
-    "Boundedness: Must have defined constraints.",
-    "Consistency: The space must not contain contradictory definitions."
+    "Specify the constraints defining the admissible region and the initial {{state}} or starting conditions.",
+    "Use internally consistent definitions of variables, constants and constraints. The resulting constraints may have no joint solution."
   ],
   "_meta": {
     "tier": 1,
@@ -12,7 +12,8 @@
     "supersedes": [
       "sema:ProblemSpace#mh:SHA-256:78da7fef93c3a5e6a7728d30afcb0e8e9270493b23b36bd83acf2ee6977271d1",
       "sema:ProblemSpace#mh:SHA-256:3d6d30545da39dcf29a6b27145e2d2ebc46159d4c783489ff8eeaf0d5d48f2b1",
-      "sema:ProblemSpace#mh:SHA-256:927aaa472dd0daacb3668cd4c21b82591f4530428f75f88a7d5386e65b072719"
+      "sema:ProblemSpace#mh:SHA-256:927aaa472dd0daacb3668cd4c21b82591f4530428f75f88a7d5386e65b072719",
+      "sema:ProblemSpace#mh:SHA-256:b4ae92d26c5092dadcbba687e1e591960dfbf7689b04ef9cc5617f21b780ff28"
     ],
     "path": [
       "Infrastructure",
@@ -23,7 +24,8 @@
     "type": "object",
     "required": [
       "boundaries",
-      "variables"
+      "variables",
+      "initial_conditions"
     ],
     "properties": {
       "domain": {
@@ -32,9 +34,11 @@
       "boundaries": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
-        "description": "Hard constraints (e.g. Physics, Law)"
+        "description": "Hard constraints (e.g. Physics, Law)",
+        "minItems": 1
       },
       "variables": {
         "type": "array",
@@ -46,17 +50,27 @@
       "constants": {
         "type": "object",
         "description": "Immutable facts"
+      },
+      "initial_conditions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true,
+        "minItems": 1,
+        "description": "Conditions or references identifying the initial state or set of admissible starts."
       }
     }
   },
-  "sema_ref": "ProblemSpace#b4ae",
-  "sema_id": "sema:ProblemSpace#mh:SHA-256:b4ae92d26c5092dadcbba687e1e591960dfbf7689b04ef9cc5617f21b780ff28",
-  "sema_stub": "b4ae",
+  "sema_ref": "ProblemSpace#c994",
+  "sema_id": "sema:ProblemSpace#mh:SHA-256:c9946a3b0e37a4792c3ba696926e7f765aae212fa5cccddce43683f59fd78403",
+  "sema_stub": "c994",
   "dependencies": {
     "references": {
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Infrastructure",

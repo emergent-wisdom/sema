@@ -19,19 +19,20 @@
     "supersedes": [
       "sema:UniqueHandle#mh:SHA-256:11e7542d2b43ec0879ae24f91eeeaaf6380cb0c9ec067056eb2d1e4932c0468e",
       "sema:UniqueHandle#mh:SHA-256:9a006e6fd1ca395b18fa7f17f95124c432b111f15cba24fcec039142a3ca539b",
-      "sema:UniqueHandle#mh:SHA-256:88da37fb134c04632530db979115adbb3ca558bdc4f60111df03e9282de8cd3a"
+      "sema:UniqueHandle#mh:SHA-256:88da37fb134c04632530db979115adbb3ca558bdc4f60111df03e9282de8cd3a",
+      "sema:UniqueHandle#mh:SHA-256:185337050ca62b46cf88be534139cf31c2313c660f845daa395507c7faebcb1c"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:UniqueHandle#mh:SHA-256:185337050ca62b46cf88be534139cf31c2313c660f845daa395507c7faebcb1c",
-  "sema_ref": "UniqueHandle#1853",
-  "sema_stub": "1853",
+  "sema_id": "sema:UniqueHandle#mh:SHA-256:e25de3fa15a25def4f606acf56cf03392e4e45a3f9373dca1bee4c350281dc43",
+  "sema_ref": "UniqueHandle#e25d",
+  "sema_stub": "e25d",
   "dependencies": {
     "references": {
-      "resource": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b"
+      "resource": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393"
     }
   },
   "sema_layer": "Society",

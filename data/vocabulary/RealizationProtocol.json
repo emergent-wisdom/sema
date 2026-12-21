@@ -30,7 +30,8 @@
       "sema:RealizationProtocol#mh:SHA-256:61aeb4a13ae926423ff59fe2948599ab6eca8deb4713f4952d933b10d5acafc7",
       "sema:RealizationProtocol#mh:SHA-256:02e81a7f17b2ed533765aa8a7e7b8cbe0568fb5e26a516d9a9e6cbd5ecfe5d21",
       "sema:RealizationProtocol#mh:SHA-256:78f170ff700340d41bc9ced304bda7fee7e9c959f3948f965778514e856bb06d",
-      "sema:RealizationProtocol#mh:SHA-256:68fbd05d6135b73ef53db0366e69f4927e5f92f9dd88fa7b79c0a6022e4962ca"
+      "sema:RealizationProtocol#mh:SHA-256:68fbd05d6135b73ef53db0366e69f4927e5f92f9dd88fa7b79c0a6022e4962ca",
+      "sema:RealizationProtocol#mh:SHA-256:c121bb07fab2a211611afe8732867eeba33a1f189e7938518a72bd1fc3bb8f5c"
     ],
     "path": [
       "Society",
@@ -40,27 +41,27 @@
   "signature": [
     "SolverTree(Outcome)"
   ],
-  "sema_id": "sema:RealizationProtocol#mh:SHA-256:c121bb07fab2a211611afe8732867eeba33a1f189e7938518a72bd1fc3bb8f5c",
-  "sema_ref": "RealizationProtocol#c121",
-  "sema_stub": "c121",
+  "sema_id": "sema:RealizationProtocol#mh:SHA-256:85ca50bc33c1e8a7c861dbfb8cf5f32d9218ee12b513d1638f372174dee184bf",
+  "sema_ref": "RealizationProtocol#85ca",
+  "sema_stub": "85ca",
   "dependencies": {
     "composes_with": {
-      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896",
-      "realizable": "sema:Realizable#mh:SHA-256:2ed7d7f05fe50ff38d46631e5334f2229c4c1f1118e0576d88388b23a586d622",
-      "request_framing": "sema:RequestFraming#mh:SHA-256:2280a35647a93cf3f8b03ee5fb63f8c2ec6faf19ec9627e1d9144ffa231f551e",
-      "rollout": "sema:Rollout#mh:SHA-256:ea8c8bdf3303e53d240d6393a776de33ff7c0980a269539d6eb22a8b35e430b4"
+      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
+      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f",
+      "request_framing": "sema:RequestFraming#mh:SHA-256:1c3adcd5d6fba85e5786fe7fe14dd62fac29edc13b15b77c0a6329a97140b748",
+      "rollout": "sema:Rollout#mh:SHA-256:db3c0648393c28dddd7f3634744c525188424eb38dc366054f6f4b0e74f8a120"
     },
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1",
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:3c202cc3416eadb2215857b542e4fc54660d5253fca9c2d42cb999929ad18c42",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10",
-      "solver_tree": "sema:SolverTree#mh:SHA-256:e275a01a2ced22c7412f23780f4bfa84ca171e9184f29d65336c24baddcc4052"
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e",
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:916f40418a0728736d1d7328fc26882e728e0c0c258be7a9519cb2aa5b39efda",
+      "solver_tree": "sema:SolverTree#mh:SHA-256:8388ba2a0fe7206860e403cadb26b6a4f4248bdfaab81c26dd7d4abad1cc0f16"
     },
     "yields": {
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03"
+      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3"
     }
   },
   "sema_layer": "Society",

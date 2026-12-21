@@ -1,11 +1,11 @@
 {
   "handle": "Gradient",
-  "mechanism": "The directional rate of change of a scalar field across a differentiable space. For any sufficiently smooth field f over a differentiable space, the gradient \u2207f at a point is the vector whose direction is the one of steepest ascent of f and whose magnitude is the rate of increase in that direction. Substrate property: gradients exist wherever fields exist, whether or not anyone measures them. Specific cases include {{entropy}} gradients (the direction of maximum disorder increase), attention gradients, credibility gradients, information-density gradients. Higher patterns use gradients for hill-climbing search, attention allocation, credit assignment, and flow routing.",
-  "gloss": "The directional rate of change of a scalar field \u2014 substrate for hill-climbing, attention flow, and credit assignment",
+  "mechanism": "For a differentiable scalar field f, such as a differentiable model of {{entropy}}, the gradient g at a point satisfies \u27e8g, v\u27e9 = Df(v) for every tangent vector v whenever the derivative admits that representation in the specified inner product.",
+  "gloss": "Vector representing the local derivative of a scalar field under an inner product",
   "invariants": [
-    "Existence: every sufficiently smooth field on a differentiable space has a gradient defined at every interior point.",
-    "Direction: \u2207f points in the direction of steepest ascent of f.",
-    "Magnitude: |\u2207f| is the rate of change in the direction of steepest ascent."
+    "Where a gradient exists, the specified inner product determines it uniquely.",
+    "A nonzero gradient points in the direction of greatest directional derivative. At zero every directional derivative is zero.",
+    "In positive dimension the gradient norm equals the maximum directional derivative over unit directions."
   ],
   "_meta": {
     "tier": 1,
@@ -15,15 +15,16 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:Gradient#mh:SHA-256:dcf04816f4c8639244be889bb5030889bcd786600046a64a67b3ad59a679bb96"
+      "sema:Gradient#mh:SHA-256:dcf04816f4c8639244be889bb5030889bcd786600046a64a67b3ad59a679bb96",
+      "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36"
     ]
   },
-  "sema_id": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
-  "sema_ref": "Gradient#ecfc",
-  "sema_stub": "ecfc",
+  "sema_id": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
+  "sema_ref": "Gradient#1140",
+  "sema_stub": "1140",
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae"
+      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a"
     }
   },
   "sema_layer": "Physics",

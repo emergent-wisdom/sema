@@ -40,8 +40,8 @@
       "sema:Option#mh:SHA-256:b099a885b070faa10168a2edff0671cd773d31c0cc5fb0e775521a12444c1135"
     ],
     "related": [
-      "Canonseal#27fc",
-      "Jointscape#8aca"
+      "Canonseal",
+      "Jointscape"
     ]
   },
   "invariants": [

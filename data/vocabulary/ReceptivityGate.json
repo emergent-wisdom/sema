@@ -4,8 +4,8 @@
   "gloss": "Verification gate for signed, clause-specific rejection records",
   "invariants": [
     "Trace-required: no rejection is accepted without a well-formed {{failure_trace}}.",
-    "Clause-verified: the cited AcceptSpec clause must exist.",
-    "Evidence-verified: the cited evidence must be present in the rejected artifact.",
+    "The signed specification reference must match the one applied, and its cited clause must exist.",
+    "The signed artifact reference must match the rejected version, and that artifact must contain the cited evidence.",
     "Content-signature-verified: `trace_signature` must verify under `evaluator_ref` for this exact {{failure_trace}} payload; identity-only proof is insufficient.",
     "Drop-on-fail: invalid traces produce no update to {{pathway_memory}} rather than partial absorption."
   ],
@@ -19,7 +19,7 @@
   "_meta": {
     "tier": 1,
     "ring": 1,
-    "caution": "Required at any Feedback surface exposed to untrusted downstream consumers. Without it, the Solver absorbs fabricated penalties as if they were genuine learning signal.",
+    "caution": "A signed rejection can cite a real clause and real evidence yet draw the wrong conclusion. Check whether the evidence establishes the violation before learning from it.",
     "path": [
       "Society",
       "Protocols"
@@ -27,20 +27,21 @@
     "supersedes": [
       "sema:ReceptivityGate#mh:SHA-256:27099802d49cf3b086d4149bd9697dd2e7ff680de09f3e1395172cf4e45c2096",
       "sema:ReceptivityGate#mh:SHA-256:8e7475b2e900e202bc7c509092b69889445c217a526e2bf692a70629ac2bfcdf",
-      "sema:ReceptivityGate#mh:SHA-256:56672e19478b968dacc6ffdaaf69627f85e5fedf06ee1256993b641a4380b571"
+      "sema:ReceptivityGate#mh:SHA-256:56672e19478b968dacc6ffdaaf69627f85e5fedf06ee1256993b641a4380b571",
+      "sema:ReceptivityGate#mh:SHA-256:0db58374b9595734af888df1f152aa802e6da20fb24e2786e44f1837f2a4f4fa"
     ]
   },
-  "sema_id": "sema:ReceptivityGate#mh:SHA-256:0db58374b9595734af888df1f152aa802e6da20fb24e2786e44f1837f2a4f4fa",
-  "sema_ref": "ReceptivityGate#0db5",
-  "sema_stub": "0db5",
+  "sema_id": "sema:ReceptivityGate#mh:SHA-256:f3c99250a1b2818cf1e3c90d922be60bbc6bbe876a7350d410fc1d3625b1eaa6",
+  "sema_ref": "ReceptivityGate#f3c9",
+  "sema_stub": "f3c9",
   "dependencies": {
     "composes_with": {
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
     },
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "failure_trace": "sema:FailureTrace#mh:SHA-256:8085febc5bf923c52ce1856893c7739e5d9be3bdc021767766ad949f717a974e",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "failure_trace": "sema:FailureTrace#mh:SHA-256:37f16ce7d7156066d0f7c74e5b0eaf3d850db9f097eb2cc3a3c0394bbb4cb72e",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434"
     }
   },
   "sema_layer": "Society",

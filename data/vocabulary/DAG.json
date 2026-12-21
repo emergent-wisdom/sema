@@ -10,7 +10,8 @@
     "properties": {
       "nodes": {
         "type": "array",
-        "description": "List of task nodes"
+        "description": "List of task nodes",
+        "minItems": 1
       },
       "edges": {
         "type": "array",
@@ -18,12 +19,13 @@
       },
       "root_id": {
         "type": "string",
-        "description": "Entry point(s) for execution"
+        "description": "Identifier of the unique node with no predecessor.",
+        "pattern": "\\S"
       }
     }
   },
   "mechanism": "A directed acyclic graph {{topology}} that allows branching ({{parallelize}}) and merging, but forbids cycles. It models complex dependency chains where tasks can run concurrently but must respect precedence.",
-  "gloss": "Directed acyclic dependency graph",
+  "gloss": "Rooted directed acyclic dependency graph",
   "_meta": {
     "ring": 2,
     "tier": 1,
@@ -31,7 +33,8 @@
       "sema:DAG#mh:SHA-256:ed37a1e0310857feba371491e4652f9a142905af341adbc67e6386c5b3c1672f",
       "sema:DAG#mh:SHA-256:ed81568cef305d3f4f39c7ef157bfc4c74ef721c8ad1e9001a2d11793ce936df",
       "sema:DAG#mh:SHA-256:cb54c9360f063d839412e33158dc205c02af684d85132f6a982caba17274f253",
-      "sema:DAG#mh:SHA-256:ed5b6bdbe8d785f1dceb6cc1c7020d9c2340be7b507a3678da2da58211e455aa"
+      "sema:DAG#mh:SHA-256:ed5b6bdbe8d785f1dceb6cc1c7020d9c2340be7b507a3678da2da58211e455aa",
+      "sema:DAG#mh:SHA-256:0c8ae9f4ab979af72ccf01ea840861e6e8473459598901236faf05294d5cb22b"
     ],
     "path": [
       "Infrastructure",
@@ -42,19 +45,19 @@
     "Acyclic: no path leads from a node back to itself.",
     "Edges are directed.",
     "Rooted: exactly one node has no predecessor, named by `root_id`.",
-    "Nodes with no directed path between them may run concurrently."
+    "Nodes without a directed path in either direction have no precedence constraint between them from this graph."
   ],
-  "sema_id": "sema:DAG#mh:SHA-256:0c8ae9f4ab979af72ccf01ea840861e6e8473459598901236faf05294d5cb22b",
-  "sema_ref": "DAG#0c8a",
-  "sema_stub": "0c8a",
+  "sema_id": "sema:DAG#mh:SHA-256:925b56e62fd33c9bd53ef7b6eee5edccb1c58c9b115968b5e3546ba5aaed694e",
+  "sema_ref": "DAG#925b",
+  "sema_stub": "925b",
   "failure_modes": [
     "Cycle on insert: an added edge closes a loop, which the acyclicity invariant forbids and which must be detected at insertion rather than at traversal.",
     "False precedence: an edge asserts a dependency that does not exist, serialising work that could have run concurrently."
   ],
   "dependencies": {
     "references": {
-      "parallelize": "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "parallelize": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
+      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
     }
   },
   "sema_layer": "Infrastructure",

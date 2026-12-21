@@ -4,11 +4,11 @@
   "mechanism": "Name one unresolved prerequisite and state exactly what success there would supply. Substitute that result at its boundary. Attempt the remaining work with the other constraints intact and identify any further obstacle.",
   "invariants": [
     "The substitute supplies only the declared result, with its promised limits.",
-    "Retain the constraints that the missing part would impose on later work. Account for each additional relaxation.",
+    "Retain all other constraints for the intended test. Record any extra relaxation and restrict results from that run to the relaxed case.",
     "Do not count the substituted step as demonstrated."
   ],
   "postconditions": [
-    "Report the part exercised and any remaining obstacle. Limit conclusions to the substituted conditions. Mark an invalid substitution as inconclusive."
+    "Report the part exercised and remaining obstacles. Mark the intended test inconclusive if the substitute is invalid or another constraint was relaxed."
   ],
   "failure_modes": [
     "A stand-in supplies richer data than the planned component could return.",
@@ -22,9 +22,9 @@
     "ring": 2,
     "tier": 2
   },
-  "sema_id": "sema:ConditionalFeasibilityTest#mh:SHA-256:fd9ac3fe73914341d3ab8d266343fe6a49d4d2b37ec2e0613a553b979a22026e",
-  "sema_ref": "ConditionalFeasibilityTest#fd9a",
-  "sema_stub": "fd9a",
+  "sema_id": "sema:ConditionalFeasibilityTest#mh:SHA-256:6b4df96612be9ecf0cb8bb3af053d29ccd984757ef66402e6e8e0343a3ae9325",
+  "sema_ref": "ConditionalFeasibilityTest#6b4d",
+  "sema_stub": "6b4d",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

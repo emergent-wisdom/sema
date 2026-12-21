@@ -1,6 +1,6 @@
 {
   "handle": "OntologyHandshake",
-  "mechanism": "Before exchanging data, agents exchange 'definition hashes' for key terms using {{compatibility_check}}. If hashes mismatch, they enter a negotiation phase to map their internal ontologies to a temporary shared dictionary (a 'pidgin' {{protocol}}). It uses {{spectral_tune}} to rapidly identify semantic divergence before negotiating definitions.",
+  "mechanism": "Before exchanging data, exchange definition identifiers for the relevant terms and use {{compatibility_check}}. On mismatch, negotiate an agreed dictionary under a shared {{protocol}}. Record mapping direction and limitations for each term. Restrict subsequent use to agreed mappings.",
   "gloss": "Negotiating shared definitions",
   "failure_modes": [
     "Failure to converge on a mapping.",
@@ -8,7 +8,7 @@
     "Dictionary mismatch risks semantic errors."
   ],
   "invariants": [
-    "Every mapping states its cardinality: one-to-one, many-to-one, or one-to-many.",
+    "State the direction and cardinality of each mapping, including any many-to-many correspondence.",
     "A term with no faithful mapping is flagged unmappable rather than coerced onto the nearest one."
   ],
   "preconditions": [
@@ -19,30 +19,30 @@
   "postconditions": [
     "Shared terms mapped.",
     "Unmappable terms flagged.",
-    "Communication can proceed with known precision."
+    "Identify which exchanges can proceed under the agreed mappings and which remain unresolved."
   ],
   "_meta": {
     "tier": 2,
     "ring": 1,
     "supersedes": [
       "sema:OntologyHandshake#mh:SHA-256:ead055e44f108319ace229e30005ea5a3aaf8df540ccf1c1cf0f855aed45e613",
-      "sema:OntologyHandshake#mh:SHA-256:fc51f85504eb23c4c11a7cd502fbd97c2a0d9b145a22baeaa8f1cb776f138d6e"
+      "sema:OntologyHandshake#mh:SHA-256:fc51f85504eb23c4c11a7cd502fbd97c2a0d9b145a22baeaa8f1cb776f138d6e",
+      "sema:OntologyHandshake#mh:SHA-256:a43c954f7a78f74aad3c49b507933cec20cc1dea54ffd5463f3a3054cb344235"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:OntologyHandshake#mh:SHA-256:a43c954f7a78f74aad3c49b507933cec20cc1dea54ffd5463f3a3054cb344235",
-  "sema_ref": "OntologyHandshake#a43c",
-  "sema_stub": "a43c",
+  "sema_id": "sema:OntologyHandshake#mh:SHA-256:41f57b86d2deea53dbd3cf215fab523be8e0902dcf16665a6c419a6cafe430e5",
+  "sema_ref": "OntologyHandshake#41f5",
+  "sema_stub": "41f5",
   "dependencies": {
     "composes_with": {
       "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d"
     },
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "spectral_tune": "sema:SpectralTune#mh:SHA-256:c0aab008d2cd2f653e56508356987477f9207b4cf6435f4416105b3f37bd544a"
+      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
     }
   },
   "sema_layer": "Society",

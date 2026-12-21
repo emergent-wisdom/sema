@@ -7,7 +7,7 @@ github: https://github.com/emergent-wisdom/sema
 
 # Install Sema
 
-Sema is a growing vocabulary of cognitive patterns with cryptographic identity. Each pattern has a handle (e.g. `StateLock#c9c2`) that is a hash of its definition — two agents using the same handle are provably talking about the same thing.
+Sema is a growing vocabulary of cognitive patterns with cryptographic identity. Each pattern has a handle (e.g. `StateLock#e585`) that is a hash of its definition — two agents using the same handle are provably talking about the same thing.
 
 Referencing a pattern is not authorization to perform the actions it describes. Patterns are definitions, not permissions.
 
@@ -38,7 +38,7 @@ Ask your agent:
 
 > Search sema for coordination patterns
 
-You should see results like `Consensus#01ac`, `Vote#6ba4`, `StateLock#c9c2`.
+You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
 
 ## Tools available
 
@@ -60,9 +60,9 @@ You should see results like `Consensus#01ac`, `Vote#6ba4`, `StateLock#c9c2`.
 
 Sema handles are thinking tools, not footnotes:
 
-> "This uses `StateLock#c9c2` to prevent concurrent mutation"
+> "This uses `StateLock#e585` to prevent concurrent mutation"
 
-> "Apply `Decompose#6994` first, then `Prioritize#99f0` the subproblems"
+> "Apply `Decompose#4d69` first, then `Prioritize#c32d` the subproblems"
 
 ## Create your own vocabulary
 

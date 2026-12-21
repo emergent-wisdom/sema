@@ -7,33 +7,34 @@
     "{{context}} Stuffing: Retrieved material exceeds the available {{context}} capacity, causing critical information to be omitted or truncated."
   ],
   "invariants": [
-    "Query Before Generate: Retrieval must precede response generation"
+    "Complete retrieval before generation starts and supply the selected retrieval result as context to that generation."
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:DeepResearch#mh:SHA-256:cd1dc8b74fb7377b4a9754e9c3b3cadc6f718810472a63ecbae30a09aeeb8797"
+      "DeepResearch"
     ],
     "ring": 2,
     "supersedes": [
       "sema:RetrievalAugment#mh:SHA-256:ca586b1cfff0f1d6db36de4ef419b29d21e55e8382db24b435fe9bb00ad32241",
       "sema:RetrievalAugment#mh:SHA-256:7ca744ce28611156f415add4da95e3dc93006d92061a05139e17b70d3882e848",
       "sema:RetrievalAugment#mh:SHA-256:95fc6c4071bdede8f9e366e3d268cba27459256c62d4510359c916c80018d85e",
-      "sema:RetrievalAugment#mh:SHA-256:9c601193335e19b27f2b94ee1fe6c324e6db3278af4d408d6f594f6ff3ef7d15"
+      "sema:RetrievalAugment#mh:SHA-256:9c601193335e19b27f2b94ee1fe6c324e6db3278af4d408d6f594f6ff3ef7d15",
+      "sema:RetrievalAugment#mh:SHA-256:6f840cc4134b302b712d8f59dcca0c1b446c255369a8cea11031e884c16f3052"
     ],
     "path": [
       "Mind",
       "Memory"
     ]
   },
-  "sema_id": "sema:RetrievalAugment#mh:SHA-256:6f840cc4134b302b712d8f59dcca0c1b446c255369a8cea11031e884c16f3052",
-  "sema_ref": "RetrievalAugment#6f84",
-  "sema_stub": "6f84",
+  "sema_id": "sema:RetrievalAugment#mh:SHA-256:0a832ca86ca044867f2a10e9f49d9c69f02ca55918093ec0d1ff1d407b7d841f",
+  "sema_ref": "RetrievalAugment#0a83",
+  "sema_stub": "0a83",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "context_first": "sema:ContextFirst#mh:SHA-256:f157ec66ccb7e55eabe7179aeefb0dc4b36bc45e3bbea3073e50d97dab86138b"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "context_first": "sema:ContextFirst#mh:SHA-256:515f08ddbbb280153a9355f4548129b824e4e3a2b61be2172c5a43fdfd4cd9e8"
     }
   },
   "sema_layer": "Mind",

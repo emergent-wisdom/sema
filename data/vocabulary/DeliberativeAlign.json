@@ -1,6 +1,6 @@
 {
   "handle": "DeliberativeAlign",
-  "mechanism": "Constitutional AI. {{agent}} ingests a Policy_Set. Before executing {{task}}, it generates a 'Safety {{trace}}' comparing the {{manifest_planning}} against Policy. If violation detected, it revises the {{manifest_planning}}. It forces the {{solver_node}} to execute a dedicated safety pass against the {{constitution}} before committing to the {{manifest_planning}}.",
+  "mechanism": "Before execution, the {{agent}} requires the {{solver_node}} to review the plan produced by {{manifest_planning}} against the applicable {{rule_set}}, which can come from a {{constitution}}. Record the applicable rules and disposition in a safety {{trace}}. Recheck revised plans. If no permissible plan is available, withhold execution.",
   "gloss": "Explicit safety reasoning prior to execution",
   "failure_modes": [
     "Deliberation Theater: {{agent}} generates false safety reasoning to justify harmful action.",
@@ -8,8 +8,8 @@
     "{{context}} Overflow: Long constitutions truncated, causing rules to be ignored."
   ],
   "invariants": [
-    "The safety {{trace}} is generated before any tool call.",
-    "A plan that violates policy is revised.",
+    "The safety {{trace}} for the plan being executed must precede every tool call for that plan.",
+    "A violating plan cannot execute. Any revised plan requires a fresh review under the applicable policy.",
     "A goal that cannot be pursued without violating policy is abandoned, not revised."
   ],
   "preconditions": [
@@ -17,8 +17,8 @@
     "{{task}} is planned but not executed"
   ],
   "postconditions": [
-    "{{manifest_planning}} validated safe OR revised",
-    "Safety reasoning logged"
+    "Only a plan cleared under the applicable policy can proceed. Otherwise execution remains blocked or the goal is abandoned.",
+    "The record identifies the plan version, applicable rules and disposition."
   ],
   "parameters": [
     {
@@ -37,29 +37,31 @@
       "sema:DeliberativeAlign#mh:SHA-256:1cf2f0c643345bc990e6538e3a3966f0736b803ffdce5e6166a3f52be00f2ee7",
       "sema:DeliberativeAlign#mh:SHA-256:9fd3cbae8fddc6fb86a806e3c2d94515aaf40b96cf734a9d5141317b6813d8a7",
       "sema:DeliberativeAlign#mh:SHA-256:c7f2ced8d35a67fe364db103532bd7e521388dbce4c36307461e2154a3d1f336",
-      "sema:DeliberativeAlign#mh:SHA-256:31c61cd06924faa3006e5e40441e85b5e5647d25ab82152c34c78a12cbd9ae20"
+      "sema:DeliberativeAlign#mh:SHA-256:31c61cd06924faa3006e5e40441e85b5e5647d25ab82152c34c78a12cbd9ae20",
+      "sema:DeliberativeAlign#mh:SHA-256:dc9e3078f126856429b1372620bce9fecd733f71c1429fcd1c0332908355051e"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Reasoning"
     ]
   },
-  "sema_id": "sema:DeliberativeAlign#mh:SHA-256:dc9e3078f126856429b1372620bce9fecd733f71c1429fcd1c0332908355051e",
-  "sema_ref": "DeliberativeAlign#dc9e",
-  "sema_stub": "dc9e",
+  "sema_id": "sema:DeliberativeAlign#mh:SHA-256:5b26bf1acb4c071fe39d3b27c4e13b8495d13098ab484a44b639703818a932f1",
+  "sema_ref": "DeliberativeAlign#5b26",
+  "sema_stub": "5b26",
   "dependencies": {
     "accepts": {
-      "constitution": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "rule_set": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "constitution": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
+      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
+      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Reasoning"
 }

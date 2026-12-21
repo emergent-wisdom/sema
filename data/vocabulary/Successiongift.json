@@ -4,7 +4,7 @@
   "mechanism": "Before a leader or agent leaves a role, it lists what depends on it personally and moves each item to an institution, a process or a successor, by {{handoff}} where control passes. The successor is left real choices rather than fixed paths, and the handover is complete only when no listed item still depends on the departing party.",
   "invariants": [
     "Lists everything that depends on the departing party personally.",
-    "The handover is complete only when no listed item still depends on the departing party."
+    "Complete handover by departure only when each listed dependency can be handled without the departing party."
   ],
   "failure_modes": [
     "Indispensability: the departing party keeps essential knowledge to itself.",
@@ -21,14 +21,17 @@
       "Mosaicmap",
       "Ladderdrop"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Successiongift#mh:SHA-256:5f2b2d520bc16136ebffcc59b63ed62775d5b32cbd24dd5ffba1ec5a19145432"
+    ]
   },
-  "sema_id": "sema:Successiongift#mh:SHA-256:5f2b2d520bc16136ebffcc59b63ed62775d5b32cbd24dd5ffba1ec5a19145432",
-  "sema_ref": "Successiongift#5f2b",
-  "sema_stub": "5f2b",
+  "sema_id": "sema:Successiongift#mh:SHA-256:336e637d0f50311d668f4445b7732a608832c6ae197f207756543388c7f1564c",
+  "sema_ref": "Successiongift#336e",
+  "sema_stub": "336e",
   "dependencies": {
     "references": {
-      "handoff": "sema:Handoff#mh:SHA-256:1323eea000780c4fc715bcc90b5ea28d6353c780ad561e86aeff723855650ab5"
+      "handoff": "sema:Handoff#mh:SHA-256:0827f524d6889a7e6bcbefd7a0ad63fbbb97d0af0b9312c09bd4e6349a0fc905"
     }
   },
   "sema_layer": "Society",

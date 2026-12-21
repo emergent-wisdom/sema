@@ -1,6 +1,6 @@
 {
   "handle": "Judge",
-  "mechanism": "Qualitative Evaluation. Evaluates the structural merit or quality of a {{subject}} on a continuous scale [0.0, 1.0]. Unlike {{check}} (which validates binary truth) or {{validate}} (which checks schema), Judge evaluates {{gradient}}s of quality by applying a {{scoring_function}} that encodes the {{criteria}}, yielding a {{score}}.",
+  "mechanism": "Apply a {{scoring_function}} encoding the {{criteria}} to a {{subject}} and return a {{score}} on [0,1]. A {{check}} reports a three-valued finding and {{validate}} reports binary conformance.",
   "gloss": "Scalar evaluation of merit",
   "failure_modes": [
     "Subjectivity Creep: {{criteria}} drift from objective to subjective without detection",
@@ -24,30 +24,30 @@
     "supersedes": [
       "sema:Judge#mh:SHA-256:d84f449a90c6cdbe8e9bf7a8dcecd7369bb87cdab6880a1faa0dfe949584ae56",
       "sema:Judge#mh:SHA-256:24016b1994d525fa1ff75ec9066fc2044284a90a1fe1b6336898bc79237e7f90",
-      "sema:Judge#mh:SHA-256:74de8ea8c2fb87fe5b8591a08d17bcd5658149b2f29d2133ccd3f47f212ffe13"
+      "sema:Judge#mh:SHA-256:74de8ea8c2fb87fe5b8591a08d17bcd5658149b2f29d2133ccd3f47f212ffe13",
+      "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-  "sema_ref": "Judge#704c",
-  "sema_stub": "704c",
+  "sema_id": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
+  "sema_ref": "Judge#5808",
+  "sema_stub": "5808",
   "dependencies": {
     "accepts": {
-      "scoring_function": "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50",
-      "subject": "sema:Subject#mh:SHA-256:433d8e6354d25b4350f39a8c2b06f29beac943adb62b677efa3bbb9bb5d0802c"
+      "scoring_function": "sema:ScoringFunction#mh:SHA-256:48cd623cf6bed4c93fab4c9a8908e2d214a96c9e0994670f0693a895d0efc4c9",
+      "subject": "sema:Subject#mh:SHA-256:68545f818ef993cabb864d4636cfbfff86239cb0a8b92c4e232eb7cb9eeadc95"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "gradient": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
     },
     "yields": {
-      "score": "sema:Score#mh:SHA-256:bb1228afa932e0908754faf55d782b4f0b14c9c95f124481774ea2ccbe44470c"
+      "score": "sema:Score#mh:SHA-256:1ae0665ef2b3dee12d691dd3956d875c269c16d5983378b201036509dafad576"
     }
   },
   "sema_layer": "Infrastructure",

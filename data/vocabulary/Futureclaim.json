@@ -21,14 +21,17 @@
       "Absentseat",
       "Brakegrow"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Futureclaim#mh:SHA-256:a57c755754001d989e17602c3864fefb2228b6e31632d1aad7819e5c04433d0d"
+    ]
   },
-  "sema_id": "sema:Futureclaim#mh:SHA-256:a57c755754001d989e17602c3864fefb2228b6e31632d1aad7819e5c04433d0d",
-  "sema_ref": "Futureclaim#a57c",
-  "sema_stub": "a57c",
+  "sema_id": "sema:Futureclaim#mh:SHA-256:5ca332add55833845bcbbc129d72c154db321f5ed5e474ec441658a71f06941a",
+  "sema_ref": "Futureclaim#5ca3",
+  "sema_stub": "5ca3",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
     }
   },
   "sema_layer": "Society",

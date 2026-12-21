@@ -21,10 +21,10 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Risk#e7f6",
-      "Prioritize#99f0",
-      "ErrorCostAsymmetry#b542",
-      "ReversibilityCheck#7dfa"
+      "Risk",
+      "Prioritize",
+      "ErrorCostAsymmetry",
+      "ReversibilityCheck"
     ]
   },
   "sema_id": "sema:FixPathTriage#mh:SHA-256:c2071c0751e95db8570f9e5581bf503845b9250c7b85077fddf5077b8e9d2ede",

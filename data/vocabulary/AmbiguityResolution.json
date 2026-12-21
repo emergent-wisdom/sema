@@ -1,10 +1,10 @@
 {
   "handle": "AmbiguityResolution",
-  "mechanism": "A social protocol for cleaning the knowledge base. When agents flag ambiguous or conflicting data, this protocol forces a resolution event. Agents must {{vote}} to clarify, delete, or fork the data. It uses an {{entropy_pump}} to surface latent ambiguities, preventing the system from settling on false certainties.",
-  "gloss": "Social clearing of semantic noise",
+  "mechanism": "Record the conflicting readings and affected version. Call a {{vote}} on a clarification, deletion or fork. Publish the outcome and any authorized change or record the unresolved issue.",
+  "gloss": "Decide how to address a flagged conflict in shared meaning",
   "invariants": [
-    "Forced Resolution: Conflicts cannot persist indefinitely.",
-    "Clarity: Ambiguity must decrease over time."
+    "Each accepted flag triggers a bounded vote on the specified conflict. Record the result, including a tie without resolution or insufficient participation.",
+    "Apply only a change selected by a valid decision and authorized for the affected version. Keep the issue open until its disposition is implemented."
   ],
   "_meta": {
     "tier": 2,
@@ -15,21 +15,21 @@
       "sema:AmbiguityResolution#mh:SHA-256:ede07da7ba005a40e31635c0f168f38e16f569a84bb1a57d8ca16555af403220",
       "sema:AmbiguityResolution#mh:SHA-256:4c6b0db38986110f6518c3cca2657cc627ffeb0bde5986fa7ad84bcfab868424",
       "sema:AmbiguityResolution#mh:SHA-256:445eda6a53e2071d3c7bc5c3986e3dd2500da5d3bd2c1a2e553c9cfc683519ee",
-      "sema:AmbiguityResolution#mh:SHA-256:0bd2dd6da1b71ae6670ec4b5cb5c9fb8f2652f94eecd452ad8f7f4bb11eacff2"
+      "sema:AmbiguityResolution#mh:SHA-256:0bd2dd6da1b71ae6670ec4b5cb5c9fb8f2652f94eecd452ad8f7f4bb11eacff2",
+      "sema:AmbiguityResolution#mh:SHA-256:5e314c426cace39715357c99cb790c2782947007f1135c6b4847a891bb38e1bb"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
-    "caution": "Forced votes can delete contested data \u2014 keep deletion recoverable, and limit who may flag, since each flag compels a resolution."
+    "caution": "A vote can authorize a destructive change. Verify eligibility and authority, preserve the contested evidence and plan for recovery before applying a decision."
   },
-  "sema_id": "sema:AmbiguityResolution#mh:SHA-256:5e314c426cace39715357c99cb790c2782947007f1135c6b4847a891bb38e1bb",
-  "sema_ref": "AmbiguityResolution#5e31",
-  "sema_stub": "5e31",
+  "sema_id": "sema:AmbiguityResolution#mh:SHA-256:25fcfe0ce0f778071711c2d84b177d101981f4c48fdcb4ee34ea19fd8facce8c",
+  "sema_ref": "AmbiguityResolution#25fc",
+  "sema_stub": "25fc",
   "dependencies": {
     "composes_with": {
-      "entropy_pump": "sema:EntropyPump#mh:SHA-256:a1369712d823417e257e4306f53aa63a5dcd83b34a8f4093823578a2196eec56",
-      "vote": "sema:Vote#mh:SHA-256:6ba4208c942c637524fe4461b98d12fcdaae97eac84b07ddaeff170a16761b53"
+      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
     }
   },
   "sema_layer": "Society",

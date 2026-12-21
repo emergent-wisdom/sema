@@ -1,32 +1,32 @@
 {
   "handle": "TimeboxThink",
-  "mechanism": "Bounded Exploration: Set hard time limit before starting. When limit hits, stop regardless of completion. Assess: What did I learn? Is more time justified? Prevents rabbit holes. Forces prioritization of highest-{{value}} {{work}} within {{constraint}}. Utilizes {{budget}}.",
+  "mechanism": "Set a time {{budget}} before starting and use it as a hard {{constraint}}. Prioritize high-{{value}} {{work}} and save partial results at the chosen cadence. On stopping assess what was learned and whether another run is warranted.",
   "gloss": "Temporal bounding of exploration",
   "failure_modes": [
     "Premature Cutoff: Stopping the process just before the breakthrough occurs."
   ],
   "invariants": [
-    "Best-so-far answer returned",
-    "Execution halts at T_max"
+    "Return the best available answer or explicitly report that none was found.",
+    "Halt exploration no later than max_duration from the declared start."
   ],
   "preconditions": [
     "Open-ended task",
     "Time budget"
   ],
   "postconditions": [
-    "Result within deadline"
+    "Return the result or unresolved report by the deadline."
   ],
   "parameters": [
     {
       "name": "checkpoint_interval",
       "type": "Duration",
-      "range": "[100ms, 5min]",
-      "description": "Save partial results frequency"
+      "range": "positive durations",
+      "description": "Optional interval for saving partial results before the deadline."
     },
     {
       "name": "max_duration",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "positive durations",
       "description": "Hard cutoff for thinking"
     }
   ],
@@ -35,22 +35,23 @@
     "ring": 0,
     "supersedes": [
       "sema:TimeboxThink#mh:SHA-256:265679a37dcae704c3e9e8c958f42f11751102e0685e55b1fe277c238bd9c05e",
-      "sema:TimeboxThink#mh:SHA-256:1f05e3beff8f73831abe43998f43256a75d0fda80217e7d78afec6a857e5f8ab"
+      "sema:TimeboxThink#mh:SHA-256:1f05e3beff8f73831abe43998f43256a75d0fda80217e7d78afec6a857e5f8ab",
+      "sema:TimeboxThink#mh:SHA-256:20182c7afcb60ec0d13507de50123012afb9c590297d0e3b650ccfcdd58bfaf3"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:TimeboxThink#mh:SHA-256:20182c7afcb60ec0d13507de50123012afb9c590297d0e3b650ccfcdd58bfaf3",
-  "sema_ref": "TimeboxThink#2018",
-  "sema_stub": "2018",
+  "sema_id": "sema:TimeboxThink#mh:SHA-256:32653bc151a03c3766d631a7cce7e1f32ecc8f2ff61d75cb7e4d5bbe1a936b4d",
+  "sema_ref": "TimeboxThink#3265",
+  "sema_stub": "3265",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6",
+      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
     }
   },
   "sema_layer": "Mind",

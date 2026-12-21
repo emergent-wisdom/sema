@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Interpret#98b9",
+      "Interpret",
       "Lossprint"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Gainmark#mh:SHA-256:844e6e11a2a6352d070d881e7eb48117a05b319d91a570f059671672739ff1f8"
+    ]
   },
-  "sema_id": "sema:Gainmark#mh:SHA-256:844e6e11a2a6352d070d881e7eb48117a05b319d91a570f059671672739ff1f8",
-  "sema_ref": "Gainmark#844e",
-  "sema_stub": "844e",
+  "sema_id": "sema:Gainmark#mh:SHA-256:3c82ddefe1d0199f217eb7a90e4d327899d4d4d432359bb60fdcb56e9c0255f2",
+  "sema_ref": "Gainmark#3c82",
+  "sema_stub": "3c82",
   "dependencies": {
     "references": {
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea"
+      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25"
     }
   },
   "sema_layer": "Mind",

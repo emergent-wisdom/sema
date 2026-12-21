@@ -1,10 +1,10 @@
 {
   "handle": "ExecutionManifest",
-  "mechanism": "A composite artifact that binds a 'Target Design' (What to build) with an 'Operation Sequence' (How to build and rollout it). It acts as the atomic 'Release Candidate' for the execution phase.",
+  "mechanism": "Bind a target design, the ordered operations intended to realize it and their projected resource cost in one execution candidate.",
   "gloss": "Binding of Design and Procedure",
   "invariants": [
-    "Carries both a target design and an operation sequence; neither may be absent.",
-    "States the cost it expects its steps to consume. Judging that against a budget is `Realizable`'s work."
+    "Include a target design and a nonempty sequence of operations.",
+    "State the expected consumption of the operations in declared units."
   ],
   "_meta": {
     "ring": 0,
@@ -16,16 +16,17 @@
     ],
     "supersedes": [
       "sema:ExecutionManifest#mh:SHA-256:a0d9a0d0ec40b83b5b05044e38d37098ebdabf1c63a4e623031458f0896e5538",
-      "sema:ExecutionManifest#mh:SHA-256:4342d3162e552fdbfcde1d594a4156ca6f2e0e42fcb20a9be2bc5ba54a4af0d0"
+      "sema:ExecutionManifest#mh:SHA-256:4342d3162e552fdbfcde1d594a4156ca6f2e0e42fcb20a9be2bc5ba54a4af0d0",
+      "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1",
-  "sema_ref": "ExecutionManifest#fed5",
-  "sema_stub": "fed5",
+  "sema_id": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e",
+  "sema_ref": "ExecutionManifest#486a",
+  "sema_stub": "486a",
   "data_schema": {
     "type": "object",
     "description": "Binds design with operation sequence.",
@@ -36,10 +37,22 @@
     ],
     "properties": {
       "target_design": {
-        "type": "object"
+        "type": "object",
+        "minProperties": 1
       },
       "operation_sequence": {
-        "type": "array"
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "not": {
+            "enum": [
+              null,
+              "",
+              {},
+              []
+            ]
+          }
+        }
       },
       "constraints": {
         "type": "array",
@@ -49,7 +62,8 @@
       },
       "projected_cost": {
         "type": "object",
-        "description": "Expected consumption of the operation sequence, in units the author states."
+        "description": "Expected consumption of the operation sequence, in units the author states.",
+        "minProperties": 1
       }
     }
   },

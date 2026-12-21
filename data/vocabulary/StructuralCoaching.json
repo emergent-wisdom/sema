@@ -1,6 +1,6 @@
 {
   "handle": "StructuralCoaching",
-  "mechanism": "A feedback pattern for {{creative}} iteration. The Critic rejects a proposal not because of its content (surface), but because of its logical form (structure). It explicitly guides the Generator to shift the 'Mechanism Class' (e.g., from Individual to Collective) while ignoring the 'Topic' (e.g., Money vs Time). Utilizes {{invert}}, {{feedback}}.",
+  "mechanism": "In a {{creative}} iteration a critic gives {{feedback}} on a proposal\u2019s logical structure. Suggest a way to change the mechanism, for example to {{invert}} the flow.",
   "gloss": "Guidance on deep structure vs surface features",
   "failure_modes": [
     "Critic becomes too prescriptive, reducing Generator agency."
@@ -10,10 +10,10 @@
     "Directional Guidance: Rejection must propose a structural pivot (e.g., '{{invert}} the flow')"
   ],
   "preconditions": [
-    "Generator is stuck in a local optimum"
+    "A proposal is available for structural review."
   ],
   "postconditions": [
-    "Next proposal uses distinct logic"
+    "The generator receives the structural objection and proposed change."
   ],
   "_meta": {
     "tier": 1,
@@ -21,22 +21,23 @@
     "supersedes": [
       "sema:StructuralCoaching#mh:SHA-256:3da94d81638b577c42981039f4399705519db8a102dd8e16b7b51cbd6695b0b4",
       "sema:StructuralCoaching#mh:SHA-256:63bb74ec91e4203ff5337192785a5c1b0cc27d3be6b39be59a8043a1f97488ff",
-      "sema:StructuralCoaching#mh:SHA-256:4ff96ca1719333260b90e8fe2c451e1e5e707568ae6c1cf6b8f6f10fef2fce67"
+      "sema:StructuralCoaching#mh:SHA-256:4ff96ca1719333260b90e8fe2c451e1e5e707568ae6c1cf6b8f6f10fef2fce67",
+      "sema:StructuralCoaching#mh:SHA-256:4552c90190484bb0ec782a05f03f6259c37610dca851ba165a9ab4074f0ede51"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:StructuralCoaching#mh:SHA-256:4552c90190484bb0ec782a05f03f6259c37610dca851ba165a9ab4074f0ede51",
-  "sema_ref": "StructuralCoaching#4552",
-  "sema_stub": "4552",
+  "sema_id": "sema:StructuralCoaching#mh:SHA-256:39ab7f71868fdc2566f78e6f49f700900c3e334ea4ae6adb395ab51a511dda63",
+  "sema_ref": "StructuralCoaching#39ab",
+  "sema_stub": "39ab",
   "dependencies": {
     "references": {
       "creative": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
-      "critique": "sema:Critique#mh:SHA-256:646b71acb10a6b7f0874f3d5c7977c44d253f29f9c1231c974d85c7fba131980",
-      "feedback": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d",
-      "invert": "sema:Invert#mh:SHA-256:b4be11e1b303c002e83da7be8a0c122e4a894008fd72e71e982b00e9242d73a1"
+      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
+      "feedback": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
+      "invert": "sema:Invert#mh:SHA-256:3b69dad93f17be50f29f53a9a6494594573cfccc2ff6ef3ccce735cbd1b19776"
     }
   },
   "sema_layer": "Society",

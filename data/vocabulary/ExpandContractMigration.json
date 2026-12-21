@@ -22,19 +22,22 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Rollout#ea8c",
-      "Deploy#bc5c",
-      "FeatureFlag#dd17",
-      "TranslationProxy#1db2"
+      "Rollout",
+      "Deploy",
+      "FeatureFlag",
+      "TranslationProxy"
+    ],
+    "supersedes": [
+      "sema:ExpandContractMigration#mh:SHA-256:14c61a53ba4bbc21a5a0f6b43c4510a812ce04b3ada87bf378ded624b9135e7f"
     ]
   },
-  "sema_id": "sema:ExpandContractMigration#mh:SHA-256:14c61a53ba4bbc21a5a0f6b43c4510a812ce04b3ada87bf378ded624b9135e7f",
-  "sema_ref": "ExpandContractMigration#14c6",
-  "sema_stub": "14c6",
+  "sema_id": "sema:ExpandContractMigration#mh:SHA-256:811544051061a678545ff0d7637650959dac66cad62d885491c9b69da5434aa9",
+  "sema_ref": "ExpandContractMigration#8115",
+  "sema_stub": "8115",
   "dependencies": {
     "references": {
       "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d",
-      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:b1e06b26420768c8bb55aa8d13a1f3b8a719111364f28c4c6b2175f4f50f2369"
+      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:c88cacb82947d75c5bdb8e813a46324e9bb462c8a8351289952b786e8d7c60fa"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,32 +1,32 @@
 {
   "handle": "NormativeJudge",
-  "mechanism": "A purely normative {{judge}} module that evaluates static world-states against a weighted {{value}} function. The caller supplies the {{weights}} that shape the value function, so preference structure is visible to the evaluator rather than hidden inside it. To mitigate Goodhart's Law, this pattern should be deployed as an ENSEMBLE (Jury), where multiple judges with slightly perturbed {{value}} constitutions reach {{quorum}} on the {{outcome}}. It aggregates {{value}}s via {{perspective_ensemble}}, optionally escalating to {{human_approve}} for ambiguous edge cases.",
+  "mechanism": "Use a {{perspective_ensemble}} of {{judge}}s with different declared {{value}} constitutions. Evaluate the same state using the supplied {{weights}} and record trade-offs. Establish participation under {{quorum}} and measure agreement on an {{outcome}} separately. Unresolved cases may be escalated through {{human_approve}}.",
   "gloss": "Value-based state evaluation",
   "failure_modes": [
     "Goodhart's Law: the {{weights}} are optimised for rather than the intent behind them.",
     "Collusion between proposer and {{judge}}.",
     "Correlated ensemble: the perturbations are too small, so the {{quorum}} agrees for the same reason a single judge would.",
-    "Unescalated ambiguity: an edge case the ensemble splits on proceeds without {{human_approve}}."
+    "An unresolved assessment is treated as a final verdict."
   ],
   "invariants": [
     "Evaluates the {{state}}, not the action that produced it.",
     "The caller supplies the {{weights}}; the value function holds no hidden preference.",
     "Logs the trade-offs the {{weights}} imply.",
     "Deployed as an ensemble whose members' {{value}} constitutions differ.",
-    "The ensemble reaches `consensus_threshold` on the {{outcome}} before it stands."
+    "Accept a verdict only if the share of the full declared jury agreeing on the same {{outcome}} meets consensus_threshold. Count each member for at most one outcome."
   ],
   "preconditions": [
     "{{state}} S_prime is descriptively complete"
   ],
   "postconditions": [
-    "Normative verdict rendered"
+    "Report the accepted verdict or an unresolved assessment."
   ],
   "parameters": [
     {
       "name": "consensus_threshold",
       "type": "Float",
-      "range": "[0.5, 1.0]",
-      "description": "Required agreement for Jury"
+      "range": "(0.5, 1.0]",
+      "description": "Minimum fraction of all declared jury members required to agree on a verdict."
     }
   ],
   "_meta": {
@@ -37,33 +37,34 @@
       "sema:NormativeJudge#mh:SHA-256:bd4eceb5c9c9bda592351cd95294bf43b6fa46b249594384dc15e5887c04f3e1",
       "sema:NormativeJudge#mh:SHA-256:598646fa29fe22ba89f08763b692861d081c6e76f3531d63a8b644623e4f722e",
       "sema:NormativeJudge#mh:SHA-256:65d8e53838572b8f4e45ff019b7ee5771c799e859840497ca55cbb2ceb98854c",
-      "sema:NormativeJudge#mh:SHA-256:684f219181e9180ffea6b4ff2947dbdb9d37a12ae690c02c088f58881f9e0726"
+      "sema:NormativeJudge#mh:SHA-256:684f219181e9180ffea6b4ff2947dbdb9d37a12ae690c02c088f58881f9e0726",
+      "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_id": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
-  "sema_ref": "NormativeJudge#b843",
-  "sema_stub": "b843",
+  "sema_id": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
+  "sema_ref": "NormativeJudge#4380",
+  "sema_stub": "4380",
   "signature": [
     "Judge(Value)"
   ],
   "dependencies": {
     "accepts": {
-      "weights": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+      "weights": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     },
     "composes_with": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:bf6d57ac23c47fa1ae54be9e4f9e0290c97a7af9f0b86e1c8aa8b8320d9a522c"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272"
     },
     "references": {
-      "human_approve": "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "human_approve": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
+      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
+      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3",
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Mind",

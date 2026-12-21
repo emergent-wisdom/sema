@@ -1,6 +1,6 @@
 {
   "handle": "HumanApprove",
-  "mechanism": "A checkpoint gate where execution pauses and awaits explicit human approval before proceeding. The agent presents its proposed {{task}}, rationale, and risk assessment to a human operator. Only upon receiving affirmative consent does execution continue. Critical for high-stakes actions (financial transactions, deployments, irreversible changes).",
+  "mechanism": "Pause the proposed {{task}}. Present the exact action, rationale and risks to the authorized human operator. Bind the response to this request. The {{system}} may continue only with an affirmative decision on that action.",
   "gloss": "Pause for human approval before critical actions",
   "parameters": [
     {
@@ -12,19 +12,19 @@
     {
       "name": "timeout",
       "type": "Duration",
-      "range": "unspecified",
-      "description": "Longest the gate waits for a human before escalating. Deliberately uncapped."
+      "range": "> 0",
+      "description": "Maximum wait for a reply. On expiry with no answer the gate closes without approval."
     }
   ],
   "failure_modes": [
     "Approval Fatigue: Humans rubber-stamp requests without review due to high volume.",
-    "Blocking: {{system}} halts indefinitely if human is unavailable.",
+    "An unavailable approver prevents progress. A missing timeout event leaves the gate waiting indefinitely.",
     "Missing decision information: Human lacks sufficient information about the proposal, rationale, or risk to make an informed decision."
   ],
   "invariants": [
     "Presents the proposed {{task}}, its rationale and its risk assessment before asking.",
-    "Halts execution until a human answers, or until `timeout`.",
-    "Requires a context-specific challenge code when `challenge_required`.",
+    "Block execution pending the human reply or timeout. Proceed only on timely affirmative consent by the authorized human for the exact proposed action.",
+    "When challenge_required, proceeding also requires a matching challenge bound to this request.",
     "Logs every approval and rejection with a timestamp and a rationale, in the {{audit}} trail.",
     "On timeout the action does not proceed: silence is not consent."
   ],
@@ -35,25 +35,26 @@
     "supersedes": [
       "sema:HumanApprove#mh:SHA-256:e64a6a1fc261b726fbfdcae8b5d3a3da39e3ea2e8f2d168e1a4135985e36d7ea",
       "sema:HumanApprove#mh:SHA-256:a00d536aac2d6660891039ecad29602e85778477b6848395424a5ccaf96afad5",
-      "sema:HumanApprove#mh:SHA-256:5d0d6a006d1f45cbb1708798d609a4d08bca0a9086218c434e83877f2c2993f6"
+      "sema:HumanApprove#mh:SHA-256:5d0d6a006d1f45cbb1708798d609a4d08bca0a9086218c434e83877f2c2993f6",
+      "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d"
     ],
     "path": [
-      "Infrastructure",
-      "Verification"
+      "Society",
+      "Protocols"
     ]
   },
-  "sema_id": "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d",
-  "sema_ref": "HumanApprove#cf56",
-  "sema_stub": "cf56",
+  "sema_id": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
+  "sema_ref": "HumanApprove#3134",
+  "sema_stub": "3134",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77",
+      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },
-  "sema_layer": "Infrastructure",
-  "sema_category": "Verification"
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
 }

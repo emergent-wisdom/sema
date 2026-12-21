@@ -1,7 +1,7 @@
 {
   "handle": "Step",
-  "mechanism": "A unit of action that declares its own boundaries. It specifies: 1. Preconditions (what must be true before), 2. Action (what to do), 3. Postconditions (what will be true after), 4. Rollback (how to undo if needed). It acts as a node in a causal graph.",
-  "gloss": "Atomic action with pre/post conditions",
+  "mechanism": "A node in a causal plan specifying preconditions, an action, postconditions on success, and how to roll back or that rollback is impossible.",
+  "gloss": "Unit of action with preconditions, postconditions and a reversibility declaration",
   "failure_modes": [
     "Precondition violation: executed when preconditions were not met.",
     "Postcondition failure: completes without achieving its postconditions.",
@@ -22,12 +22,13 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Step#mh:SHA-256:aa73ad96f51e2c5fe3a5a42d251855eea9c8a75c93a50539f4d6c6635c8dd7d7"
+      "sema:Step#mh:SHA-256:aa73ad96f51e2c5fe3a5a42d251855eea9c8a75c93a50539f4d6c6635c8dd7d7",
+      "sema:Step#mh:SHA-256:fa207e6f70e14a67e3baa7e4ad4df9ece59ba4d07083fbbcc992332959e1520a"
     ]
   },
-  "sema_id": "sema:Step#mh:SHA-256:fa207e6f70e14a67e3baa7e4ad4df9ece59ba4d07083fbbcc992332959e1520a",
-  "sema_ref": "Step#fa20",
-  "sema_stub": "fa20",
+  "sema_id": "sema:Step#mh:SHA-256:f08d54b62c071c570491bd6d77f4bccac13fb4ba85722881b7ee96e2f1774082",
+  "sema_ref": "Step#f08d",
+  "sema_stub": "f08d",
   "data_schema": {
     "type": "object",
     "required": [
@@ -78,7 +79,8 @@
       },
       "rollback": {
         "type": "object",
-        "description": "How to undo the action, or an explicit statement that it cannot be undone."
+        "description": "How to undo the action, or an explicit statement that it cannot be undone.",
+        "minProperties": 1
       }
     }
   },

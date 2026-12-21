@@ -1,6 +1,6 @@
 {
   "handle": "Constitution",
-  "mechanism": "A structured document defining the fundamental principles, immutable rights, and automated penalty rules for a group of {{agent}}s. It serves as the static input for oath binding.",
+  "mechanism": "A ratified charter stating the principles binding a group of {{agent}}s and any protected rights and automated penalties. It can supply rules for oath binding.",
   "gloss": "Ratified rule set, amendable only out of band",
   "invariants": [
     "Automated penalty rules are machine-verifiable. Principles bind interpretation without being mechanically checkable, and are not held to the same test.",
@@ -13,14 +13,15 @@
     "supersedes": [
       "sema:Constitution#mh:SHA-256:863bf057265f5f954e50385d6fdb5f59d2f0619e7927cb6e45d281603725efe9",
       "sema:Constitution#mh:SHA-256:f7493951346cb89fc465d4fcd93448a63c5fd9ac0d734ec28a5aeff4914f4f1b",
-      "sema:Constitution#mh:SHA-256:bc929fc4bb51ad66d6ceb04ed4ef23ae56e6abd86515f7d171b117c2f41a6aaf"
+      "sema:Constitution#mh:SHA-256:bc929fc4bb51ad66d6ceb04ed4ef23ae56e6abd86515f7d171b117c2f41a6aaf",
+      "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645"
     ],
     "path": [
       "Society",
       "Governance"
     ],
     "related": [
-      "Dissentkeep#dcb9"
+      "Dissentkeep"
     ]
   },
   "data_schema": {
@@ -33,7 +34,8 @@
     ],
     "properties": {
       "constitution_id": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
       "version": {
         "type": "integer"
@@ -41,9 +43,11 @@
       "invariants": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "Immutable safety rules (cannot be voted away)"
+        "description": "Foundational rules fixed during this version.",
+        "minItems": 1
       },
       "rights": {
         "type": "array",
@@ -54,16 +58,36 @@
       },
       "ratified_by": {
         "type": "array",
-        "description": "Identities of the ratifying parties. Named in the intersection and previously absent."
+        "description": "Identifiers of the parties that ratified this version.",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "principles": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "penalty_rules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "description": "Automated penalties and their machine-checkable triggering rules."
       }
     }
   },
-  "sema_id": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645",
-  "sema_ref": "Constitution#3deb",
-  "sema_stub": "3deb",
+  "sema_id": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78",
+  "sema_ref": "Constitution#49c6",
+  "sema_stub": "49c6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
     }
   },
   "sema_layer": "Society",

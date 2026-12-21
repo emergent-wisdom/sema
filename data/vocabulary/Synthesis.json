@@ -1,14 +1,15 @@
 {
   "handle": "Synthesis",
-  "mechanism": "The process of combining separate elements into a unified whole \u2014 the inverse of {{decompose}}. The result asserts something that no single part asserts on its own.",
-  "gloss": "Combining elements",
+  "mechanism": "Combine two or more elements in one artifact that expresses something through their relationship. A {{decompose}} step can supply the parts.",
+  "gloss": "Integrate contributions into one meaningful whole",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:Synthesis#mh:SHA-256:3252f9a67ea7200bf8eea5adadba88dd1716d47c30a37e534cadcbfdc62ac797",
       "sema:Synthesis#mh:SHA-256:46b9ca1ae3a7711fc932ec43d901d25ef27b7c60c8f64f6fef818eec2027f6ea",
-      "sema:Synthesis#mh:SHA-256:e349f2af3d2ff45d12d3469badb4f0ae64c5fbdf49aac2eb73cf578f5b7281b1"
+      "sema:Synthesis#mh:SHA-256:e349f2af3d2ff45d12d3469badb4f0ae64c5fbdf49aac2eb73cf578f5b7281b1",
+      "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
     ],
     "path": [
       "Mind",
@@ -21,14 +22,14 @@
   "invariants": [
     "Names the parts it combined.",
     "Yields one artifact, not a collection of the parts.",
-    "The whole asserts something no single part asserts."
+    "The joint result expresses a relation, effect or assertion absent from each individual part."
   ],
-  "sema_id": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b",
-  "sema_ref": "Synthesis#4f1f",
-  "sema_stub": "4f1f",
+  "sema_id": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3",
+  "sema_ref": "Synthesis#a8ab",
+  "sema_stub": "a8ab",
   "dependencies": {
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b"
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691"
     }
   },
   "sema_layer": "Mind",

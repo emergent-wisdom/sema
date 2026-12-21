@@ -5,6 +5,11 @@ The optional [mapping](bootstrap.jsonl) connects a particular statement to
 one or more exact [Bootstrap definitions](../../data/vocabulary/). The words
 remain usable without Claims.
 
+The first edition contains 815 claims. Of these, 642 express the scoped
+Bootstrap predicates and 173 address additional questions. There are 876
+reviewed links. 179 words have multiple claims and 44 claims are useful
+under more than one word. An independent claim requires no Rattle installation.
+
 From the repository root, try the example and look up both directions.
 
 ```sh

@@ -1,9 +1,9 @@
 {
   "handle": "Silence",
-  "mechanism": "Active Waiting. The agent deliberately withholds {{signal}} output for duration T or until Trigger. Distinguishes 'Processing...' from 'Abstaining'.",
+  "mechanism": "Intentionally withhold a specified {{signal}} until a chosen duration elapses or a trigger occurs. Declare a maximum wait.",
   "gloss": "Active withholding of signal",
   "invariants": [
-    "Timeout: Silence > MaxDuration implies Failure or Default Action."
+    "If the silent interval exceeds the stated maximum, report failure or take the agreed default action."
   ],
   "_meta": {
     "tier": 1,
@@ -13,16 +13,17 @@
       "Strategy"
     ],
     "supersedes": [
-      "sema:Silence#mh:SHA-256:cc90dc097c5c67b0cb24bc8e74c7d0a105b5877c2a075a20454114dac44b4893"
+      "sema:Silence#mh:SHA-256:cc90dc097c5c67b0cb24bc8e74c7d0a105b5877c2a075a20454114dac44b4893",
+      "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f"
     ],
     "related": [
-      "ChannelCheck#3ceb",
-      "Silencevote#b022"
+      "ChannelCheck",
+      "Silencevote"
     ]
   },
-  "sema_id": "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f",
-  "sema_ref": "Silence#1645",
-  "sema_stub": "1645",
+  "sema_id": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d",
+  "sema_ref": "Silence#d7d4",
+  "sema_stub": "d7d4",
   "dependencies": {
     "references": {
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"

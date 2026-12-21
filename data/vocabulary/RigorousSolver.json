@@ -1,10 +1,13 @@
 {
   "handle": "RigorousSolver",
-  "mechanism": "A high-reliability, high-latency implementation of {{polymorphic_solver}} that mandates the full five-surface Solver Contract (Manifest, Execute, Consult, Verify, Feedback) with non-compensatory acceptance gates \u2014 every declared invariant must pass before a Result becomes a Solution; partial success is not permitted to propagate. Uses {{probe}} to verify reality alignment and {{socratic_loop}} to disambiguate intent before action. Incorporates {{feedback}} to improve future reliability. Trades speed for assurance (System 2).",
+  "mechanism": "Implement {{polymorphic_solver}} with all five surfaces. Consult before action. Clarify unresolved intent, for example through a {{socratic_loop}}. Use {{probe}} in verification and supply {{feedback}} on the outcome.",
   "gloss": "High-reliability, high-latency System 2 solver",
   "invariants": [
-    "Lifecycle Completeness: Must complete all 5 stages including Verification.",
-    "Mandatory Verification: Cannot skip Probe step."
+    "Complete Manifest, Consult, Execute, Verify and Feedback for a successful lifecycle.",
+    "Verification includes a probe.",
+    "Promote a result to a solution only after every declared invariant has passed. A missing, failed or unresolved check blocks promotion.",
+    "Accept subtasks through the same interface and report any unavailable surface explicitly.",
+    "Pass the declared pre-action checks before acting. Hold the action while a required clarification remains unresolved."
   ],
   "_meta": {
     "ring": 2,
@@ -16,25 +19,26 @@
       "sema:RigorousSolver#mh:SHA-256:1275832b5bb4e2ad2e682f32326f8a02f105df57d582be23afd1fb1a7cfae921",
       "sema:RigorousSolver#mh:SHA-256:93b824003c5454397626a8c2afe22a03c0b5dae890b8a7bc2158f8139825bd96",
       "sema:RigorousSolver#mh:SHA-256:9034894bb7da496602aa81afd2ea44e893a822002b1888daddb28fad4164135c",
-      "sema:RigorousSolver#mh:SHA-256:2203568438553dc7e6331a7336e2bf488fc99de0a39c601ca3f63ba3e8849038"
+      "sema:RigorousSolver#mh:SHA-256:2203568438553dc7e6331a7336e2bf488fc99de0a39c601ca3f63ba3e8849038",
+      "sema:RigorousSolver#mh:SHA-256:d3e3625a3e5a7fc0da9ec67377e8e60c0dd76d730afd053af02d5833e947ea39"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "extends": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-  "sema_id": "sema:RigorousSolver#mh:SHA-256:d3e3625a3e5a7fc0da9ec67377e8e60c0dd76d730afd053af02d5833e947ea39",
-  "sema_ref": "RigorousSolver#d3e3",
-  "sema_stub": "d3e3",
+  "extends": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
+  "sema_id": "sema:RigorousSolver#mh:SHA-256:037f71ace9b62a3f09f710acbf5a0a04e0d75ccc2d29fab698fb7e84230a0900",
+  "sema_ref": "RigorousSolver#037f",
+  "sema_stub": "037f",
   "dependencies": {
     "composes_with": {
-      "feedback": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d",
-      "probe": "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224"
+      "feedback": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
+      "probe": "sema:Probe#mh:SHA-256:beff9054367afa93e66db71c6ca7eeb4a244b255948add4151c9949f9ef8e962"
     },
     "references": {
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "socratic_loop": "sema:SocraticLoop#mh:SHA-256:ffaac4d5ca573af32ba28028ed642e7aec6b54a3a2e197e50e336cee6c2aaa3c"
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
+      "socratic_loop": "sema:SocraticLoop#mh:SHA-256:d6a1f798c9a993cc37783a27044ee473f84c20bf86f28cbe526d3c97cbb667e0"
     }
   },
   "sema_layer": "Mind",

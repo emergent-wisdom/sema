@@ -1,24 +1,24 @@
 {
   "handle": "WorkerMode",
-  "mechanism": "Execution {{state}} Machine. Upon invoking `solver_claim_task`, the {{agent}} performs an atomic {{identity}} change via {{context_switch}} using the {{solver_manifest}}. The {{agent}} remains in this {{mode}} until the {{task}} is complete (emitting a {{solution}} or error to the {{solver_node}}), ensuring adherence to the assigned persona. A {{lock}} prevents concurrent task claims.",
-  "gloss": "Claim tasks and become the assigned persona",
+  "mechanism": "Acquire a {{lock}} for one {{task}}. Reset the task {{context}} and enter the assigned role in an explicit {{context_switch}} on the task channel. Report the result to the {{solver_node}}, revert and release the claim.",
+  "gloss": "Claim a task and take its assigned role within a dedicated context",
   "failure_modes": [
     "Persona Drift: {{agent}} slowly reverts to default behaviors during long tasks ({{context}} Window exhaustion).",
     "Zombie Worker: {{agent}} claims {{task}}, enters WorkerMode, but crashes/hangs before reporting completion.",
     "{{context}} Leak: Information from previous tasks bleeds into the current WorkerMode session."
   ],
   "invariants": [
-    "{{identity}} {{lock}}: During WorkerMode, system_prompt MUST == {{solver_manifest}}.persona.",
-    "Isolation: Memory {{context}} must be flushed/reset before entering WorkerMode.",
-    "Lifecycle Bound: {{mode}} cannot be exited without emitting a {{solution}} or Error."
+    "While the {{mode}} is active, bind the task role to the assigned manifest persona. Preserve the {{agent}}\u2019s {{identity}}, governing instructions and authority limits.",
+    "Reset or isolate task memory before entry. The worker holds exactly one task claim while active.",
+    "Emit a {{solution}} or an error for this task before a normal exit."
   ],
   "preconditions": [
-    "{{solver_manifest}} defined",
+    "The authorized {{solver_manifest}} version assigned to this task specifies a persona compatible with the governing instructions.",
     "{{task}} available in queue"
   ],
   "postconditions": [
-    "{{agent}} returns to Idle {{state}}",
-    "{{task}} marked Complete/Failed"
+    "On normal exit the worker returns to the idle {{state}} with the claim released.",
+    "The queue records completion or failure for this claim, respecting any existing terminal decision."
   ],
   "_meta": {
     "tier": 1,
@@ -29,32 +29,35 @@
       "sema:WorkerMode#mh:SHA-256:fa5a1d68014ab809187e837cb116ea4bacc4316d1c982dd9fe1b2bc5b2e4998c",
       "sema:WorkerMode#mh:SHA-256:5a39d816a3e43ab57bbda2cef5355bdcb8f62a23bad433199c59b27b1a747bf6",
       "sema:WorkerMode#mh:SHA-256:2eadab94cd1e28057080ce0c79bd7dafc7c44d2e0b586e17321cfa70bc9bf6ff",
-      "sema:WorkerMode#mh:SHA-256:b3d74926a714bcfede71ef049b803b0e7f50b54dc22130b434982eb160afb9b1"
+      "sema:WorkerMode#mh:SHA-256:b3d74926a714bcfede71ef049b803b0e7f50b54dc22130b434982eb160afb9b1",
+      "sema:WorkerMode#mh:SHA-256:ba4708992ae8c4469b3c98e025829fafa8caf6430f1da66ed74b50a8e9255990"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
-    "caution": "Replaces the agent's whole governing prompt with the claimed manifest's persona and blocks exit until done \u2014 claim tasks only from trusted manifests."
+    "caution": "Apply the assigned role only in the task context. Check the authorized manifest version and preserve governing instructions, identity and permission limits."
   },
-  "sema_id": "sema:WorkerMode#mh:SHA-256:ba4708992ae8c4469b3c98e025829fafa8caf6430f1da66ed74b50a8e9255990",
-  "sema_ref": "WorkerMode#ba47",
-  "sema_stub": "ba47",
+  "sema_id": "sema:WorkerMode#mh:SHA-256:39dcbd03937b384cc485db2c7758be1ff368a2bc5ebd6d4e0bdd77148efd2c01",
+  "sema_ref": "WorkerMode#39dc",
+  "sema_stub": "39dc",
   "dependencies": {
     "accepts": {
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920"
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad"
+    },
+    "composes_with": {
+      "context_switch": "sema:ContextSwitch#mh:SHA-256:79af2d10f1a466841da0d284bfeb90042cefca0b1ad681d352871fcf9afe4ac3",
+      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "context_switch": "sema:ContextSwitch#mh:SHA-256:aa928020743949b151e03433b563540eaf1bb56dad262297d2907bd0473931e2",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093",
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0",
+      "mode": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Society",

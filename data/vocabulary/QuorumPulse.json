@@ -1,21 +1,21 @@
 {
   "handle": "QuorumPulse",
-  "mechanism": "{{signal}} Density Trigger: {{state}} transitions trigger only when local signal density exceeds threshold. It syncs state via {{heartbeat}} signals, triggering transitions only when signal density exceeds the quorum threshold.",
-  "gloss": "Fluid, organic synchronization without rigid clock ticks.",
+  "mechanism": "Track distinct {{signal}} events such as {{heartbeat}} pulses over a local window. Trigger a {{state}} transition by density. A separate {{quorum}} requirement can check participant count.",
+  "gloss": "Coordinate a state change when a local count of signals exceeds a threshold",
   "failure_modes": [
     "{{signal}} saturation.",
     "Echo chambers."
   ],
   "invariants": [
-    "{{quorum}}: Action triggers if PulseCount > QuorumThreshold within Window",
-    "Liveness: Pulse frequency > 0",
-    "Pulse acknowledgment required."
+    "The pulse trigger fires exactly when more than pulse_threshold qualifying events occur within one window.",
+    "Use a positive window duration and count each pulse at most once per window.",
+    "When acknowledgment is required, qualify only individually acknowledged pulses."
   ],
   "preconditions": [
-    "Network is asynchronous"
+    "Define the pulse source, qualification rule, local clock and window boundaries."
   ],
   "postconditions": [
-    "Action triggered or suppressed by vote"
+    "Report the pulse trigger as met or unmet for this window."
   ],
   "_meta": {
     "tier": 1,
@@ -23,22 +23,37 @@
     "supersedes": [
       "sema:QuorumPulse#mh:SHA-256:2c18907e5670bc0e5eff0a26fceee4ae5f5faac5fbb1b086ceb2dd17e015b13a",
       "sema:QuorumPulse#mh:SHA-256:2fc270db6e8b532f6983bcabcdd33ace1cc40a026ed8828b5d52cca6a01ffc0e",
-      "sema:QuorumPulse#mh:SHA-256:809c26bb26f1138742b2ea0cd0b41be34af1cc39aedbcd4d6ecb77a602a3b201"
+      "sema:QuorumPulse#mh:SHA-256:809c26bb26f1138742b2ea0cd0b41be34af1cc39aedbcd4d6ecb77a602a3b201",
+      "sema:QuorumPulse#mh:SHA-256:15db29bbca17a27d707e309f281c97cf66f9840bb907cbe9f53f90a40236b34e"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:QuorumPulse#mh:SHA-256:15db29bbca17a27d707e309f281c97cf66f9840bb907cbe9f53f90a40236b34e",
-  "sema_ref": "QuorumPulse#15db",
-  "sema_stub": "15db",
+  "sema_id": "sema:QuorumPulse#mh:SHA-256:c62ae77deb9fac2ca1b98123db95fffc042fbe9b0b8fe6a8a73ff8fc4501e953",
+  "sema_ref": "QuorumPulse#c62a",
+  "sema_stub": "c62a",
+  "parameters": [
+    {
+      "name": "pulse_threshold",
+      "type": "Integer",
+      "range": "[0, \u221e)",
+      "description": "Exclusive event count threshold per window."
+    },
+    {
+      "name": "window_duration",
+      "type": "Duration",
+      "range": "> 0",
+      "description": "Length of one local observation window."
+    }
+  ],
   "dependencies": {
     "references": {
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c5dfefe91d5460716f19e001290b47c3853173b17f0b6914793f6f51a41903ef",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Society",

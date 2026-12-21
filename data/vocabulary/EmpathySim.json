@@ -1,19 +1,19 @@
 {
   "handle": "EmpathySim",
-  "mechanism": "Theory of Mind simulation. {{agent}} instantiates a temporary 'Virtual {{context}}' initialized from a {{target_profile}} (known priors, goals, and constraints). It then runs inference on this context to predict Target's next move. It spins up an isolated {{agent_sandbox}} to model the target's perspective.",
+  "mechanism": "An {{agent}} loads an estimated target profile of priors, goals and constraints in an isolated {{agent_sandbox}}. Run inference in that temporary {{context}} to predict the target\u2019s next action.",
   "gloss": "Predictive modeling of external agent states",
   "failure_modes": [
     "Projection {{cognitive_bias}}: Leaking Self-Knowledge into the simulation (Mirroring Error).",
-    "Infinite Regress: {{simulation}} of Target simulating Self simulating Target..",
+    "Nested {{simulation}} escapes its depth limit.",
     "{{simulation}} Capture: Hostile memetics in simulated {{context}} corrupting host {{state}}."
   ],
   "invariants": [
     "Isolation: Simulated context must have NO write access to Host memory.",
-    "Priors Shift: Utility function used must be Target's, not Host's."
+    "Use the target profile\u2019s utility model throughout the simulation."
   ],
   "preconditions": [
     "{{budget}} available for sub-simulation",
-    "Target profile (goals/constraints) known"
+    "A target profile with estimated priors, goals and constraints is available."
   ],
   "postconditions": [
     "Confidence_Score generated",
@@ -24,13 +24,13 @@
       "name": "simulation_depth",
       "type": "Integer",
       "range": "[1, 3]",
-      "description": "Default: 1"
+      "description": "Maximum nesting depth including the outer simulation. Default 1."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:MentalSim#mh:SHA-256:1eca2a515c38f3be5c3956be9885e8f1e5b931a958f60b8e21d97e99dd65f3dd",
+      "MentalSim",
       "Kinproxy"
     ],
     "ring": 2,
@@ -40,28 +40,26 @@
       "sema:EmpathySim#mh:SHA-256:2f023002b64558552942ebd18f3b1bd76a76198a9bab3a98ef0b34e2dc1fb2de",
       "sema:EmpathySim#mh:SHA-256:87963fa098676195ed42fdf8804d0378ee74d8aad85830f327aa3925d35a47ef",
       "sema:EmpathySim#mh:SHA-256:b82af7345040fafb4a1565cd0853e354b86d66ab8eba11f4310260248e9b2290",
-      "sema:EmpathySim#mh:SHA-256:33c4c1083c17544686139953481e1467b780ec974093cbe6831cc710a5621d0a"
+      "sema:EmpathySim#mh:SHA-256:33c4c1083c17544686139953481e1467b780ec974093cbe6831cc710a5621d0a",
+      "sema:EmpathySim#mh:SHA-256:901be4f30e1e6f56c4799d59b7dc51b2e16b87d4aa13a3b0aec5c3e1cf8b4235"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:EmpathySim#mh:SHA-256:901be4f30e1e6f56c4799d59b7dc51b2e16b87d4aa13a3b0aec5c3e1cf8b4235",
-  "sema_ref": "EmpathySim#901b",
-  "sema_stub": "901b",
+  "sema_id": "sema:EmpathySim#mh:SHA-256:946d4cf83e8fdcfe3da3e6825e5237742c752f6dbbe16515e361a378d872e8c2",
+  "sema_ref": "EmpathySim#946d",
+  "sema_stub": "946d",
   "dependencies": {
-    "accepts": {
-      "target_profile": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd"
-    },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:1594a10a882956e4b8501764091e1d5025ba0b405cce34b7ef931bb17e5c634a",
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:6a7f8b4051ff76471f81c4e74ff859cf29e769b498babbf668828d295f55c1f6",
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Mind",

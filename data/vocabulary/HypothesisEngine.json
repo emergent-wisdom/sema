@@ -1,6 +1,6 @@
 {
   "handle": "HypothesisEngine",
-  "mechanism": "The Scientific Method as a cognitive cycle. 1. {{discover}}({{hypothesis}}): Generate a candidate {{hypothesis}} (Explanation). 2. {{trace}}({{simulation}}): Simulate implications and log the lineage. 3. {{check}}(Consistency): {{validate}} against invariants. 4. {{stigmergy}}(Result): Publish the findings to the shared context. It cycles through {{discover}}, {{trace}}, and {{check}} to formalize the scientific loop, publishing validated models via {{stigmergy}}.",
+  "mechanism": "Use {{discover}} to generate a testable {{hypothesis}}. Derive a prediction through {{simulation}} and {{trace}} the steps. Use {{validate}} for constraints and {{check}} to compare the prediction with observations when available. Publish the outcome through {{stigmergy}} on the designated shared surface, then reconsider the candidate.",
   "gloss": "Automated scientific method",
   "failure_modes": [
     "Confirmation bias: evidence selectively gathered to support preferred hypothesis.",
@@ -13,25 +13,29 @@
       "sema:HypothesisEngine#mh:SHA-256:dc69956150dc53b0ecfa132dc3ab6a50008569ed82c9bd5de16ffecb9ea405d8",
       "sema:HypothesisEngine#mh:SHA-256:dec9b5fd325c2c8649b3447c1e927559b952451b1cea7a7429dd8f4b62366731",
       "sema:HypothesisEngine#mh:SHA-256:2dae2c4a5a5ac90f2616f43a451a8f86b9c7e5f2df3b9c1b3a034c4870e1389d",
-      "sema:HypothesisEngine#mh:SHA-256:8aa62e3a7f8cd0f4837c31e58b828b18b84edbc9f0cac2e22915d26179098c94"
+      "sema:HypothesisEngine#mh:SHA-256:8aa62e3a7f8cd0f4837c31e58b828b18b84edbc9f0cac2e22915d26179098c94",
+      "sema:HypothesisEngine#mh:SHA-256:f9e8f765ed6e5bca5355567747f7ea9acf4c9836a8f287df8831a9e18c179e3e"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:HypothesisEngine#mh:SHA-256:f9e8f765ed6e5bca5355567747f7ea9acf4c9836a8f287df8831a9e18c179e3e",
-  "sema_ref": "HypothesisEngine#f9e8",
-  "sema_stub": "f9e8",
+  "sema_id": "sema:HypothesisEngine#mh:SHA-256:dd63f2d893a95cda7d00c538e34008dcbe241e7824d7151fb536c77b677e77e8",
+  "sema_ref": "HypothesisEngine#dd63",
+  "sema_stub": "dd63",
+  "postconditions": [
+    "Report the consistency result separately from observed support, contradiction or missing evidence."
+  ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "discover": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "stigmergy": "sema:Stigmergy#mh:SHA-256:dd4f5a60a12b6dbe6e4a9a051189088dc0a73ef18b5ef4d9ecc361215e9551cb",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
+      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
+      "stigmergy": "sema:Stigmergy#mh:SHA-256:1e18ff84194972da3f3bafb5b06208ee49ca4bb86d269c1af8f23ab1a14b16b0",
+      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960",
+      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
     }
   },
   "sema_layer": "Mind",

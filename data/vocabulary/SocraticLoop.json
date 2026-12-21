@@ -1,6 +1,6 @@
 {
   "handle": "SocraticLoop",
-  "mechanism": "Ambiguity detection loop. If Confidence({{prompt}}) < Threshold, {{agent}} pauses execution to query the user. {{loop}} continues until intent is disambiguated or max_questions reached. It engages the user in a {{dialectic}} exchange to progressively narrow the ambiguity space.",
+  "mechanism": "An {{agent}} assessing a {{prompt}} below the confidence threshold asks the user targeted questions before execution. Reassess intent after each answer and report the reason for stopping.",
   "gloss": "Clarification before generation",
   "failure_modes": [
     "Premature stop: a vague answer is accepted and the ambiguity treated as resolved.",
@@ -9,27 +9,27 @@
   ],
   "invariants": [
     "Each question names the specific ambiguity it is asked to resolve.",
-    "The {{loop}} halts when confidence exceeds `ambiguity_threshold` or questions reach `max_questions`, and which one ended it is recorded."
+    "Stop the {{loop}} as soon as confidence reaches ambiguity_threshold or the question count reaches max_questions. Record the condition or conditions met."
   ],
   "preconditions": [
-    "Ambiguity detected",
+    "An ambiguity leaves confidence below the stated threshold.",
     "User prompt received"
   ],
   "postconditions": [
-    "Either intent is disambiguated, or the bound was reached and the remaining ambiguities are stated with the best-guess fallback"
+    "Report the resulting interpretation and any remaining ambiguities. If still below threshold at the limit, state the fallback or the need for further clarification."
   ],
   "parameters": [
     {
       "name": "ambiguity_threshold",
       "type": "Float",
-      "range": "[0.0, 1.0]",
+      "range": "(0.0, 1.0]",
       "description": "Confidence below which the agent asks a clarifying question instead of acting"
     },
     {
       "name": "max_questions",
       "type": "Integer",
-      "range": "[1, 3]",
-      "description": "Maximum clarification questions before the agent must proceed"
+      "range": "positive integers",
+      "description": "Maximum number of questions for this clarification cycle."
     }
   ],
   "_meta": {
@@ -40,24 +40,24 @@
       "sema:SocraticLoop#mh:SHA-256:7d528905a96b5774a2e16f7cb7b9fa50845c3bdb03549a2322889d7560d17f8e",
       "sema:SocraticLoop#mh:SHA-256:e96688452f2c5ff80fee6c3326d694f1e32b051acc62176e7f2d1de61565da6e",
       "sema:SocraticLoop#mh:SHA-256:fd221588fb9a754e02033f9d09f86423f60e67aeea1914fa5088cb20d8699e5e",
-      "sema:SocraticLoop#mh:SHA-256:4f17ec8b7e28b3f223931274df090225572d754cd772fe4f738c922f16f93a18"
+      "sema:SocraticLoop#mh:SHA-256:4f17ec8b7e28b3f223931274df090225572d754cd772fe4f738c922f16f93a18",
+      "sema:SocraticLoop#mh:SHA-256:ffaac4d5ca573af32ba28028ed642e7aec6b54a3a2e197e50e336cee6c2aaa3c"
     ],
     "path": [
-      "Mind",
-      "Reasoning"
+      "Society",
+      "Protocols"
     ]
   },
-  "sema_id": "sema:SocraticLoop#mh:SHA-256:ffaac4d5ca573af32ba28028ed642e7aec6b54a3a2e197e50e336cee6c2aaa3c",
-  "sema_ref": "SocraticLoop#ffaa",
-  "sema_stub": "ffaa",
+  "sema_id": "sema:SocraticLoop#mh:SHA-256:d6a1f798c9a993cc37783a27044ee473f84c20bf86f28cbe526d3c97cbb667e0",
+  "sema_ref": "SocraticLoop#d6a1",
+  "sema_stub": "d6a1",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "dialectic": "sema:Dialectic#mh:SHA-256:696105a0b4efefd47c871f06f0d4ef644d9ac7b16c4fda301865d79d52448d56",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "prompt": "sema:Prompt#mh:SHA-256:1b04d34a0c55d6d2c6fea4f1df4f517073ede2f20f1f8d1d149419010b440a0e"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
+      "prompt": "sema:Prompt#mh:SHA-256:fd80dfed932c9bbfd24348a09c8c2ec80f1c384d446207613544fac5d032c439"
     }
   },
-  "sema_layer": "Mind",
-  "sema_category": "Reasoning"
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
 }

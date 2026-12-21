@@ -29,28 +29,29 @@
       "sema:ConceptualDecomposition#mh:SHA-256:cdf87329a5b75a1ccb9a01275f7467abaadaefcd4b77f0576ae954aee3f386be",
       "sema:ConceptualDecomposition#mh:SHA-256:40d9cc8428747ad32e921a0317e560d14031e656cfd10089992ddf161dc0e450",
       "sema:ConceptualDecomposition#mh:SHA-256:9a528d55f1912607b569a1663dbf4f1946e2c1bfb8facf20c4e124ebe65f43bc",
-      "sema:ConceptualDecomposition#mh:SHA-256:d0fc6e67c984608fb949bed69ba7e5e3bc022b45bfe173042eec4846b33a5538"
+      "sema:ConceptualDecomposition#mh:SHA-256:d0fc6e67c984608fb949bed69ba7e5e3bc022b45bfe173042eec4846b33a5538",
+      "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264"
     ],
     "related": [
       "MandatoryAbstraction",
       "SolverDecomposition"
     ]
   },
-  "sema_id": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264",
-  "sema_ref": "ConceptualDecomposition#f1f4",
-  "sema_stub": "f1f4",
+  "sema_id": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
+  "sema_ref": "ConceptualDecomposition#362f",
+  "sema_stub": "362f",
   "dependencies": {
     "composes_with": {
-      "decomposition_gate": "sema:DecompositionGate#mh:SHA-256:1b2d7263900f2721658ea188e416b2c53cb14c4ce13f35b9b82728f68fcfe7c5",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "decomposition_gate": "sema:DecompositionGate#mh:SHA-256:089d6b20a104a94052cd3e5ba39b23bbb4ae8fcfffc5da67811aeee7cc3460fb",
+      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
     },
     "references": {
-      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:27653c08dbb23917a945b15020bbdabae18ccc9256dda0d2249354896d4a4313",
-      "composition_edge": "sema:CompositionEdge#mh:SHA-256:2be81d974795a345a4518b540b6110bed48e2e1fc084363193dc0bb609616bbb",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:661109205c507b2c26d683d091de7f8b782bf2d6c2e9192373b242a9b078ac71",
-      "routing_sanity_check": "sema:RoutingSanityCheck#mh:SHA-256:71bdf79f3d471779f7312d699718cab13efef2db27d45873aeb0e91e35c73a8b",
-      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:4d203b9383c917cc241dc8b4ab9cf6a48eb0113f86b60a0dda5cf3defb8b3017"
+      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:6e9bd3d74c0bdb9e1455593d9c336ea64d4dfc030ce1f00ebabe21ae220d32c5",
+      "composition_edge": "sema:CompositionEdge#mh:SHA-256:6cf231ebdf5277c9fbf847ecd19006caf4c0c9b308e696fd3fd5cd5a47fcde93",
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
+      "routing_sanity_check": "sema:RoutingSanityCheck#mh:SHA-256:a5efd114a5121910a836290798826fc9f27a657b841fc3357ec9398a2fde8478",
+      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:20fac4f6b0027bd7d0b3b9b536e335983d737d315926559e06ceb96ee88c78ea"
     }
   },
   "sema_layer": "Mind",

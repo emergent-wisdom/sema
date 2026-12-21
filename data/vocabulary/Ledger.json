@@ -1,6 +1,6 @@
 {
   "handle": "Ledger",
-  "mechanism": "An immutable record of {{value}} transfers, debts, and obligations between {{agent}}s, serving as the shared memory for economic coordination. Because entries are never edited, a wrong entry is corrected by appending an offsetting entry rather than by revision \u2014 the error and its correction both remain visible, which is the property an audit depends on.",
+  "mechanism": "Maintain an append-only history of {{value}} transfers, debts or obligations between {{agent}}s. Correct mistakes by appending offsetting entries that leave the original records intact.",
   "gloss": "Immutable transactional history",
   "invariants": [
     "Immutability: Past entries cannot be modified.",
@@ -12,16 +12,17 @@
     "supersedes": [
       "sema:Ledger#mh:SHA-256:c363289733cce70a458481259762ae79a0419da4ed5c15ad942c4873181ba910",
       "sema:Ledger#mh:SHA-256:bc308b35d2c0be6d4a9159ebe2b3c4989e559628145ba9fccb970d8ec2264b04",
-      "sema:Ledger#mh:SHA-256:625250939255c79bdf29aa6a7b455f0e339f63fd45dcc4222e765005a1db1c28"
+      "sema:Ledger#mh:SHA-256:625250939255c79bdf29aa6a7b455f0e339f63fd45dcc4222e765005a1db1c28",
+      "sema:Ledger#mh:SHA-256:4ddaf2792fd7283ceea0d6b9b01ddfff9b7274dfb1cea2bf23147c21520774e5"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Ledger#mh:SHA-256:4ddaf2792fd7283ceea0d6b9b01ddfff9b7274dfb1cea2bf23147c21520774e5",
-  "sema_ref": "Ledger#4dda",
-  "sema_stub": "4dda",
+  "sema_id": "sema:Ledger#mh:SHA-256:0194b1d31783d912d2fe100cae83adf10d215e0548c6a22787b005ab02365713",
+  "sema_ref": "Ledger#0194",
+  "sema_stub": "0194",
   "data_schema": {
     "type": "object",
     "required": [
@@ -31,7 +32,8 @@
     "properties": {
       "ledger_id": {
         "type": "string",
-        "description": "Unique identifier"
+        "description": "Unique identifier",
+        "pattern": "\\S"
       },
       "entries": {
         "type": "array",
@@ -39,10 +41,12 @@
           "type": "object",
           "properties": {
             "from_agent": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "to_agent": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "amount": {
               "type": "number"
@@ -50,8 +54,29 @@
             "timestamp": {
               "type": "string",
               "format": "date-time"
+            },
+            "obligation": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The commitment or a reference to its terms."
             }
-          }
+          },
+          "required": [
+            "from_agent",
+            "to_agent"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "amount"
+              ]
+            },
+            {
+              "required": [
+                "obligation"
+              ]
+            }
+          ]
         },
         "description": "Immutable transaction history"
       },
@@ -63,8 +88,8 @@
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Infrastructure",

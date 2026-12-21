@@ -1,20 +1,20 @@
 {
   "handle": "DemographicTransition",
-  "gloss": "Deaths fall first and births follow after a lag, so a population grows fast until both are low",
-  "mechanism": "In a population where births and deaths are both high, better food supply, sanitation and medicine lower deaths, especially of children. Births fall only later, often a generation or more after deaths, as families respond to more children surviving, to children's work becoming less valuable and their schooling more costly, and to changing ideas about family size. During the lag the population grows quickly and becomes younger; when births have fallen too, growth slows and the population ages. Population change driven by migration, and falls in births that do not follow a fall in deaths, are not instances.",
+  "gloss": "A fall in the death rate precedes a fall in the birth rate, temporarily increasing natural growth",
+  "mechanism": "In a population with high birth and death rates the death rate declines first. During the lag the birth rate remains higher and natural increase rises. The birth rate later declines and the gap narrows or reverses. Migration can change the total population independently.",
   "invariants": [
-    "Deaths fall in a population where births and deaths were both high.",
-    "Births fall after deaths, and during the lag births exceed deaths by more than before.",
-    "Growth slows once births have fallen."
+    "The death rate falls from an initial period of high birth and death rates.",
+    "The birth rate falls later. In the intervening period the birth rate exceeds the death rate and their difference is greater than before.",
+    "After the birth rate falls, the rate of natural increase is lower than during the lag."
   ],
   "failure_modes": [
     "Stages read as law: the sequence is assumed to run on a fixed timetable, when the lag's length and the level births settle at vary widely.",
     "Lag read as ignorance: high births during the lag are blamed on irrationality, when they can follow from what children are worth to families and the risks those families still face.",
     "End assumed: births are assumed to settle at replacement, when they can fall well below it."
   ],
-  "sema_id": "sema:DemographicTransition#mh:SHA-256:6e31f50b19556b5b9d064d144b5d38ad11b5035daefc2c7d335a798f6f5e7023",
-  "sema_ref": "DemographicTransition#6e31",
-  "sema_stub": "6e31",
+  "sema_id": "sema:DemographicTransition#mh:SHA-256:f4d1a80ec879b1d06deade171129d1c7a4909f8c7098e908c73ca60659b0020d",
+  "sema_ref": "DemographicTransition#f4d1",
+  "sema_stub": "f4d1",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -27,6 +27,9 @@
     "related": [
       "MalthusianTrap",
       "Ripplelag"
+    ],
+    "supersedes": [
+      "sema:DemographicTransition#mh:SHA-256:6e31f50b19556b5b9d064d144b5d38ad11b5035daefc2c7d335a798f6f5e7023"
     ]
   }
 }

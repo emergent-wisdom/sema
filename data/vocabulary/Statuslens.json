@@ -21,14 +21,17 @@
       "Prestigeloan",
       "Motivejump"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Statuslens#mh:SHA-256:0c70df4b827787a896c15ba16dcc60280c08805dbd719389c75ffe8d043b328c"
+    ]
   },
-  "sema_id": "sema:Statuslens#mh:SHA-256:0c70df4b827787a896c15ba16dcc60280c08805dbd719389c75ffe8d043b328c",
-  "sema_ref": "Statuslens#0c70",
-  "sema_stub": "0c70",
+  "sema_id": "sema:Statuslens#mh:SHA-256:f812860f4bcf6c793bf62e359ba159d83969b01197550247b8808018c1910c21",
+  "sema_ref": "Statuslens#f812",
+  "sema_stub": "f812",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:9d571de25c969ba91b52cd4623fe33348d0b20778e7242209dc553ade2933b5c"
     }
   },
   "sema_layer": "Mind",

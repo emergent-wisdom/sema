@@ -1,11 +1,11 @@
 {
   "handle": "DocumentedOverride",
-  "mechanism": "The override-with-documentation safety valve at hard seams. Accepts a failed {{accept_spec}} evaluation plus a textual rationale and scoped override authority; composes_with {{time_warp_log}} to cryptographically log the override event (forward action + override + rationale + signing identity). Yields a forced {{decision}} that bypasses the failed gate. The override is a first-class, audit-trailed coordination act \u2014 every bypass carries non-repudiable evidence of who overrode what and why. Preserves fail-closed discipline by making the bypass explicit, named, signed, and logged rather than silent.",
-  "gloss": "Supervised bypass of a failed acceptance gate, cryptographically logged",
+  "mechanism": "Where the governing policy permits an exception, bind it to one failed {{accept_spec}} evaluation and its intended action. Verify the signed record and commit it to {{time_warp_log}} before issuing the exceptional {{decision}}. Keep the failed evaluation visible.",
+  "gloss": "Record a scoped, authorized exception to one failed acceptance evaluation",
   "invariants": [
-    "Every override event must be signed by an identity holding scoped override authority.",
-    "Forward action, override, rationale, and signing identity are all logged to {{time_warp_log}} \u2014 no partial records.",
-    "Rationale field must be non-empty: a DocumentedOverride with no documentation is not a DocumentedOverride."
+    "Verify the signature and authority for this action, target version and failed evaluation. An exception covers one use and cannot waive an unrelated restriction.",
+    "Commit the proposed action, failed evaluation, override, reason and signer together in {{time_warp_log}} before issuing the exception. Withhold it on missing or uncertain evidence.",
+    "The rationale contains non-whitespace text."
   ],
   "failure_modes": [
     "Override authority is over-scoped \u2014 any agent can bypass any gate, defeating the fail-closed discipline.",
@@ -15,7 +15,7 @@
   "_meta": {
     "tier": 2,
     "ring": 1,
-    "caution": "Overrides a failed acceptance gate. The cryptographic log is the only post-hoc accountability; ensure override authority is scoped and auditable before composing.",
+    "caution": "An authorized exception leaves the evaluation failed. Check scope, signer, single use and durable recording. Keep independent prohibitions in force.",
     "path": [
       "Society",
       "Governance"
@@ -23,21 +23,22 @@
     "supersedes": [
       "sema:DocumentedOverride#mh:SHA-256:17d333bda6bfc9f98ef85e9d09dd8cf84a8d8f13f13fb4e5de767bc4c8e75a54",
       "sema:DocumentedOverride#mh:SHA-256:40548ac167ea414f493054543303e74dac28a64510aa55ea8d1807ea52a6a5c6",
-      "sema:DocumentedOverride#mh:SHA-256:2b7763b4dab9fefa6b60e2b2ffd3849509a9b5af43a4ab3604973d55916f6dc4"
+      "sema:DocumentedOverride#mh:SHA-256:2b7763b4dab9fefa6b60e2b2ffd3849509a9b5af43a4ab3604973d55916f6dc4",
+      "sema:DocumentedOverride#mh:SHA-256:129bb6b19219e4afc278012f555b298980c4a74000195ae1e6766f2e5d40d940"
     ]
   },
-  "sema_id": "sema:DocumentedOverride#mh:SHA-256:129bb6b19219e4afc278012f555b298980c4a74000195ae1e6766f2e5d40d940",
-  "sema_ref": "DocumentedOverride#129b",
-  "sema_stub": "129b",
+  "sema_id": "sema:DocumentedOverride#mh:SHA-256:434c9dc7a28de846953d8e144c4898d209ae38e13c9bd05d60d2d9b76eac7df1",
+  "sema_ref": "DocumentedOverride#434c",
+  "sema_stub": "434c",
   "dependencies": {
     "accepts": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806"
     },
     "composes_with": {
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4"
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
     }
   },
   "sema_layer": "Society",

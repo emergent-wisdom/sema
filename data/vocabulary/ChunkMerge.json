@@ -1,6 +1,6 @@
 {
   "handle": "ChunkMerge",
-  "mechanism": "Cognitive Compression: Group related items into named chunks. Treat chunk as single unit in working memory. {{hierarchy}} of chunks enables handling complexity beyond raw capacity. Merge when patterns repeat; split when chunk becomes unwieldy. It applies {{aggregate}} to {{compress}} multiple working memory items into a single labeled unit.",
+  "mechanism": "Group related items under a name identifying the criterion. Use the resulting chunk as one unit in a {{hierarchy}} to {{compress}} working context. Split it when needed to preserve access to its parts.",
   "gloss": "Hierarchical context management",
   "failure_modes": [
     "Lossy Compression: Discarding critical low-level details (e.g., specific ID numbers) during the merge process."
@@ -11,7 +11,7 @@
     "The merged chunk fits within `max_chunk_size`."
   ],
   "preconditions": [
-    "Input chunks share semantic topic"
+    "At least two input items meet the chosen grouping criterion."
   ],
   "_meta": {
     "tier": 1,
@@ -20,16 +20,17 @@
       "sema:ChunkMerge#mh:SHA-256:ded6bbc1fcb067eaef0990ace28b3db2e0337744edac4e75c1da2ee1bbe3c351",
       "sema:ChunkMerge#mh:SHA-256:e147d7618ec5f0a810d55c1671aefeda6a5ea31f0f33642660e715dd86404c68",
       "sema:ChunkMerge#mh:SHA-256:2a85510f0a4d2505b0c577817b3e116dc203db4a2ff2755778ec9000c8e3cefc",
-      "sema:ChunkMerge#mh:SHA-256:a7a32d00372fcda30401ab77dbcb3a3b53fd3c4f013a2c9a5346e8b49ed76285"
+      "sema:ChunkMerge#mh:SHA-256:a7a32d00372fcda30401ab77dbcb3a3b53fd3c4f013a2c9a5346e8b49ed76285",
+      "sema:ChunkMerge#mh:SHA-256:1900d55d9de7acd03d18f33d35c4cf80566d85f161c1985a26804bea80dec84c"
     ],
     "path": [
       "Mind",
       "Memory"
     ]
   },
-  "sema_id": "sema:ChunkMerge#mh:SHA-256:1900d55d9de7acd03d18f33d35c4cf80566d85f161c1985a26804bea80dec84c",
-  "sema_ref": "ChunkMerge#1900",
-  "sema_stub": "1900",
+  "sema_id": "sema:ChunkMerge#mh:SHA-256:d72da8ec25366545a02d83bb56a3d383942bbb905e3d528c45e89d10cb69356e",
+  "sema_ref": "ChunkMerge#d72d",
+  "sema_stub": "d72d",
   "parameters": [
     {
       "name": "max_chunk_size",
@@ -40,9 +41,8 @@
   ],
   "dependencies": {
     "references": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21",
-      "compress": "sema:Compress#mh:SHA-256:b585b8c462691d24d55deee575c5ade6d6510d9f99f9c59c38d2ff025ad3721c",
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85"
+      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:77a265ea219520db336627a97ace18d2f8f22edcbff257996f46d00e39dcf026"
     }
   },
   "sema_layer": "Mind",

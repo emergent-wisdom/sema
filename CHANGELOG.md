@@ -12,12 +12,17 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ### Added
 
+The separate [Claims library](libraries/claims/) has 815 typed claims and
+876 reviewed links to 642 Bootstrap words. A word can have multiple claims
+and a claim can apply to several words. The [Claims manual](docs/manuals/claims.md)
+explains when to use a result, when to ask for evidence and how to add a
+claim without changing a word. Run `./sema --library claims demo`.
+
 The native `./sema demo fourth-clamp` shows two agents exchanging signed
 observations. The [claim tools](docs/guides/signed-evidence.md) verify
 individual sources and recompute the inputs to `EffectBarrier`.
 
-Bootstrap now has 642 patterns. The 617 definitions in 0.11.0 keep their
-identities. Three additions cover unaided reading, evaluating an aid and
+Bootstrap now has 642 patterns. Three additions cover unaided reading, evaluating an aid and
 ordering dependent decisions. A further 22 include `TargetBinding` and
 `EffectBarrier`, which the [Rust demo](rust/README.md) uses to catch a
 wrong destination and a missing confirmation.
@@ -41,9 +46,21 @@ code, Rattle rules and first-party documentation. Bootstrap releases
 include the MIT license alongside the archive. Earlier releases retain
 their terms. See [earlier contributions](CONTRIBUTING.md#earlier-contributions).
 
-The additional definitions change the Bootstrap roots. A peer with 642
-cards can still verify a context that uses the previous 620 definitions
-and rules. A strict comparison of the entire catalogs halts on the mismatch.
+The [review of all 642 words](docs/guides/bootstrap-review.md) changed
+468 definitions directly and 86 through their dependencies. Of the 617
+published words in 0.11.0, 549 have new IDs. Check the exact references
+and renegotiate affected contexts. A strict catalog comparison with
+the old edition halts. Earlier Rattle compiler evidence remains bound
+to its original inputs. The [revision table](verification/rattle/definition-revisions.jsonl)
+records each change of binding.
+
+Rust checks the Draft 7 constraints used by the 120 Bootstrap data schemas.
+Python and Rust reject links listing the same dependency as a related
+word even when one uses a full ID or a short reference.
+
+The compact graph bundled with Python now tracks all 642 words and 1,556
+dependency and specialization links. The vocabulary workflow checks it
+against the exports.
 
 ## [0.11.0] - 2026-11-17
 

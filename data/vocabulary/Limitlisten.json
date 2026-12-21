@@ -19,17 +19,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Throttle#dd62",
+      "Throttle",
       "Reachsense"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Limitlisten#mh:SHA-256:bb16937632262c1fd9e6ee5c993172fa531b8aede4d401bec94c498eadab914c"
+    ]
   },
-  "sema_id": "sema:Limitlisten#mh:SHA-256:bb16937632262c1fd9e6ee5c993172fa531b8aede4d401bec94c498eadab914c",
-  "sema_ref": "Limitlisten#bb16",
-  "sema_stub": "bb16",
+  "sema_id": "sema:Limitlisten#mh:SHA-256:f537350d6f75a459b58f247f95878978366e4471feb05e1f59a3032bd5a90808",
+  "sema_ref": "Limitlisten#f537",
+  "sema_stub": "f537",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef"
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc"
     }
   },
   "sema_layer": "Mind",

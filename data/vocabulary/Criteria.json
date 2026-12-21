@@ -33,8 +33,23 @@
       },
       "rule": {
         "type": "string",
-        "description": "The standard being applied, quantified or not \u2014 'under $50', 'must be reversible', 'must cite a source'."
+        "description": "The standard being applied, quantified or not \u2014 'under $50', 'must be reversible', 'must cite a source'.",
+        "minLength": 1
       }
+    },
+    "dependencies": {
+      "metric": [
+        "threshold",
+        "comparator"
+      ],
+      "threshold": [
+        "metric",
+        "comparator"
+      ],
+      "comparator": [
+        "metric",
+        "threshold"
+      ]
     }
   },
   "mechanism": "The specific standards used to judge the success of an {{artifact}}. e.g., 'must be under $50'. Used by the judgment.",
@@ -47,20 +62,21 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Criteria#mh:SHA-256:0400adf0f807511f10b40b026098056dbb7124915c2045cc85fb687fabc7f9ac"
+      "sema:Criteria#mh:SHA-256:0400adf0f807511f10b40b026098056dbb7124915c2045cc85fb687fabc7f9ac",
+      "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb"
     ],
     "related": [
-      "Canonseal#27fc",
-      "Doubleloop#23ac"
+      "Canonseal",
+      "Doubleloop"
     ]
   },
   "invariants": [
     "Decidable: applying the rule to a candidate yields pass or fail without further judgment.",
     "Quantified criteria carry `metric`, `threshold` and `comparator` together; none of the three is meaningful alone."
   ],
-  "sema_id": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-  "sema_ref": "Criteria#92ab",
-  "sema_stub": "92ab",
+  "sema_id": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+  "sema_ref": "Criteria#7019",
+  "sema_stub": "7019",
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"

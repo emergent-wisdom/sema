@@ -1,19 +1,20 @@
 {
   "handle": "WorldTransparent",
-  "mechanism": "A design constraint where the agent assumes all state and actions are publicly visible. This forces the invention of systems that rely on auditability and shame rather than secrecy or access control. It essentially ports 'Open Source' philosophy to system architecture. Utilizes {{explain_beacon}}.",
-  "gloss": "Designing for universal observability",
+  "mechanism": "Model the in-scope {{system}} state and actions as publicly visible. Examine which guarantees would fail and how an independent observer could audit each critical action. An {{explain_beacon}} can help connect intent to an event.",
+  "gloss": "Test a design under an assumption of public observability",
   "failure_modes": [
-    "Privacy leaks if not paired with Zero-Knowledge proofs."
+    "An actual disclosure exposes protected information.",
+    "Visibility is mistaken for prevention or authority to act."
   ],
   "invariants": [
-    "Security Independence: {{system}} remains secure even if all logs are public",
-    "Witness Effect: Bad behavior is disincentivized by visibility, not prevention"
+    "A guarantee claimed to survive visibility cannot depend on hiding an in-scope action or record.",
+    "Describe how an independent observer can inspect the critical actions. The visibility assumption grants no permission to disclose protected information."
   ],
   "preconditions": [
-    "Privacy is not the primary goal (or is handled via Zero Knowledge)"
+    "Identify the scope of the thought experiment, the required guarantees and the information that must remain private."
   ],
   "postconditions": [
-    "Secrets eliminated from critical path"
+    "Record any reliance on secrecy, gaps in observability and unresolved guarantees."
   ],
   "_meta": {
     "tier": 1,
@@ -22,19 +23,20 @@
       "sema:WorldTransparent#mh:SHA-256:021253e5183401b81b48c466232d879b07a94638281edc77b92002482365d977",
       "sema:WorldTransparent#mh:SHA-256:4a70f373c5298ed905d1e3afc59372689b205775e3cb6898c94a6bb076c0f64e",
       "sema:WorldTransparent#mh:SHA-256:8440e780396b6f32b6f0f5157c33379961fce250cca368611ef283706a0c77be",
-      "sema:WorldTransparent#mh:SHA-256:7fd817f51be32a63b17f8c0601cef08d8e342637504cde82c724cbbb33e636ec"
+      "sema:WorldTransparent#mh:SHA-256:7fd817f51be32a63b17f8c0601cef08d8e342637504cde82c724cbbb33e636ec",
+      "sema:WorldTransparent#mh:SHA-256:208a5b4b03663d8fb897e075cf8a2acdf2371a9c9aa121cdb54b6c55d03b06aa"
     ],
     "path": [
       "Society",
       "Governance"
     ]
   },
-  "sema_id": "sema:WorldTransparent#mh:SHA-256:208a5b4b03663d8fb897e075cf8a2acdf2371a9c9aa121cdb54b6c55d03b06aa",
-  "sema_ref": "WorldTransparent#208a",
-  "sema_stub": "208a",
+  "sema_id": "sema:WorldTransparent#mh:SHA-256:65e3d906aa1cbd895013e66c7e501cebc64eecddf62f651d4644e0b35d9ccde0",
+  "sema_ref": "WorldTransparent#65e3",
+  "sema_stub": "65e3",
   "dependencies": {
     "references": {
-      "explain_beacon": "sema:ExplainBeacon#mh:SHA-256:2ae591c2bb79c9a8e037722f368f68b0e6a507503cfc74ab09b9bb1d43fa1856",
+      "explain_beacon": "sema:ExplainBeacon#mh:SHA-256:78b5dba386264f8e42a5d0ce5ef3a14b4040b2975f11d7ca9c51204ec148a76c",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },

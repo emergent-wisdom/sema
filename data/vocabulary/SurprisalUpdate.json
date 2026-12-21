@@ -1,23 +1,23 @@
 {
   "handle": "SurprisalUpdate",
-  "mechanism": "A learning protocol where the agent updates its internal model (weights, embeddings, or context) based on failed predictions, weighted by the magnitude of surprise. Higher surprisal = larger update. 'Learn most from what confused you most.' This implements Surprisal-Weighted Fine-Tuning (SWFT): loss contribution is proportional to -log(P(observed|predicted)). Utilizes {{regime_sense}}, {{epistemic_roi}}.",
+  "mechanism": "Record the probability p assigned to the observed event before observation. Use loss proportional to \u2212log(p) under a fixed log base greater than one and positive weight. Apply the chosen update rule and learning_rate within the stated shift limit. A {{gradient}} method is one option. {{regime_sense}} can prompt review and {{epistemic_roi}} can inform whether to spend on further updates.",
   "gloss": "Learning weighted by prediction failure magnitude",
   "failure_modes": [
     "Outlier Overfitting: Rare high-surprisal events dominating learning.",
     "Catastrophic Forgetting: Aggressive updates erasing previously stable knowledge.",
-    "Compute Cost: High-surprisal events require expensive {{gradient}} updates."
+    "An expensive optimizer can consume the available update budget."
   ],
   "invariants": [
-    "Loss contribution is proportional to surprisal, -log P(observed|predicted).",
+    "Loss contribution equals the declared positive weight times \u2212log(p) in the stated base.",
     "Stability Guard: no single update shifts the model more than `max_update_rate`, whatever the loss.",
-    "Update magnitude follows from the loss through `learning_rate` and the optimiser, not from surprisal directly."
+    "Determine the shift using the declared update rule, loss and learning_rate subject to max_update_rate."
   ],
   "preconditions": [
-    "Actual outcome observed and diverged from prediction",
-    "Prediction was made with computable probability"
+    "An outcome has been observed and matched to its forecast.",
+    "The advance probability of that event is in (0,1]. A shift measure and its scale are declared."
   ],
   "postconditions": [
-    "Loss weighted by surprisal; model shift bounded by `max_update_rate`",
+    "Loss is computed from the forecast probability and model shift stays within max_update_rate.",
     "Update logged for audit trail"
   ],
   "parameters": [
@@ -25,19 +25,19 @@
       "name": "learning_rate",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "How much to update the model based on surprisal"
+      "description": "Rate used by the chosen update rule."
     },
     {
       "name": "max_update_rate",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "Maximum allowed model shift per single update"
+      "description": "Maximum shift in the declared normalized measure for one update."
     }
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:BayesUpdate#mh:SHA-256:a762656f3df6a4b6322a6da1ae14f3093e675cba380bb5e488f397863f3e8b0a"
+      "BayesUpdate"
     ],
     "ring": 2,
     "supersedes": [
@@ -46,21 +46,22 @@
       "sema:SurprisalUpdate#mh:SHA-256:41a9f896757eb4b0d7132604b60e0193eaba43329953359ef5e927f69112f8df",
       "sema:SurprisalUpdate#mh:SHA-256:6169da6dce9141595fc8b7ac8d8743e397cd44a2da04b3499b2ce910e174c2ef",
       "sema:SurprisalUpdate#mh:SHA-256:b2f104df0f114d6ef799bb343897bc4119585cd164821e63bfa6043cb717243f",
-      "sema:SurprisalUpdate#mh:SHA-256:26e53ade88809ac3ba9293b45db768fdbdb384a53cda1217c3a0dfc61d5f8408"
+      "sema:SurprisalUpdate#mh:SHA-256:26e53ade88809ac3ba9293b45db768fdbdb384a53cda1217c3a0dfc61d5f8408",
+      "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_id": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2",
-  "sema_ref": "SurprisalUpdate#5e09",
-  "sema_stub": "5e09",
+  "sema_id": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603",
+  "sema_ref": "SurprisalUpdate#b233",
+  "sema_stub": "b233",
   "dependencies": {
     "references": {
-      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:b0d863d10c0d67edc218444b72c75f05127b899af6ac0295899b6506cba9acc7",
-      "gradient": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
-      "regime_sense": "sema:RegimeSense#mh:SHA-256:8bba125c54467eac428d5257f67617a947a4041c04da0bdcb2ade774056b0e14"
+      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:e4c5a305bc920e1773c89f962fc97c46485bb9ea66e7534d3dc5420db9693e41",
+      "gradient": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
+      "regime_sense": "sema:RegimeSense#mh:SHA-256:94b15a67dba5d4c40c1a8217ffc546a26bedd85cf32257acdff14fd22bcd8328"
     }
   },
   "sema_layer": "Mind",

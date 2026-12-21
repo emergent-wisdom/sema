@@ -16,6 +16,7 @@ from threading import Timer
 
 ROOT = Path(__file__).resolve().parents[2]
 RATTLE = ROOT / "verification/rattle"
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from sema.core.actions import _compute_context_hash
@@ -26,6 +27,7 @@ from sema.core.hashing import (
     generate_sema_hash,
     vocabulary_roots,
 )
+from verification.rattle.definition_history import compiler_catalog
 
 
 @contextmanager
@@ -179,8 +181,9 @@ def compact_json(value):
 
 
 def check_original_bootstrap():
-    # Definitions keep their original order and full IDs through rule revisions.
-    lines = (RATTLE / "variants.jsonl").read_bytes().splitlines()
+    # Check the three historical identity lists against the compiler edition.
+    original = compiler_catalog()
+    lines = original.splitlines()
     refs = [json.loads(line)["variant"]["ref"] for line in lines]
     for size, digest in (
         (617, "0ce5d8ecf9af44da8fc7564cf693ace1a4648ca8d52d016f74c25553c6b14aaf"),
@@ -205,7 +208,8 @@ def check_original_bootstrap():
             "bcdc8a23465edd8497309b24a3a15fb10bbecda622f1baf37d7f64baeba1b37a",
         ),
     ):
-        prefix = (RATTLE / path).read_bytes().splitlines(keepends=True)[:size]
+        data = original if path == "variants.jsonl" else (RATTLE / path).read_bytes()
+        prefix = data.splitlines(keepends=True)[:size]
         assert hashlib.sha256(b"".join(prefix)).hexdigest() == expected, (path, size)
 
 
@@ -216,10 +220,10 @@ def catalog_digest(records):
 
 
 def check_previous_edition(tool, records):
-    # The previous edition remains a usable subset, but no longer names the whole library.
+    # The original 620 handles form a usable subset with their current identities.
     previous = dict(list(records.items())[:620])
     digest = catalog_digest(previous)
-    assert digest == "73c1b23c14b076e89f92f3de2f2ba7e625d3b11ce261c92d56b920782b07a86e"
+    assert digest == "430b6be890483d75e74e3662929dcce15e128244fbd853cc705ad2c1b640e886"
     names = sorted(previous)
     cards = [previous[name]["bootstrap"] for name in names]
     root = _compute_context_hash(cards, names, 64)
@@ -240,6 +244,16 @@ def check_previous_edition(tool, records):
         your_variant=digest,
     )
     assert old["verdict"] == "HALT" and old["variant_checked"] is False
+    stale = tool(
+        "handshake",
+        ref="catalog",
+        mode="strict",
+        your_hash=root,
+        your_scheme=CATALOG_ROOT_SCHEME,
+        your_canonicalization=3,
+        your_variant="73c1b23c14b076e89f92f3de2f2ba7e625d3b11ce261c92d56b920782b07a86e",
+    )
+    assert stale["verdict"] == "HALT" and stale["variant_checked"] is False
 
 
 def check_variants(tool, cards, directory):
@@ -344,7 +358,7 @@ def check_coverage(tool, cards, variants, *, skills=False):
             assert resolved["variant"][key] == row[key]
         expanded = tool("resolve", handle=name)
         assert expanded["coverage"] == {h: summaries[h] for h in expanded["patterns"]}
-    assert edge_count == (111 if skills else 1632)
+    assert edge_count == (111 if skills else 1556)
     probes = (
         ("BehaviorTestSlices", "InProductUpgradePrompt", "LarkMeetingDigest")
         if skills

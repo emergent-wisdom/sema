@@ -19,20 +19,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "FrameError#1d0a",
-      "Uncertain#91b5"
+      "FrameError",
+      "Uncertain"
     ],
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
-      "sema:Edgehold#mh:SHA-256:4035875c98ea481ce52f08cb3fab5d5960d2a815a608d045d5c57b05cd350e6d"
+      "sema:Edgehold#mh:SHA-256:4035875c98ea481ce52f08cb3fab5d5960d2a815a608d045d5c57b05cd350e6d",
+      "sema:Edgehold#mh:SHA-256:7073d657f22f062d35ff78685172c5f22a13f1641d88c6858e93730e88569bee"
     ]
   },
-  "sema_id": "sema:Edgehold#mh:SHA-256:7073d657f22f062d35ff78685172c5f22a13f1641d88c6858e93730e88569bee",
-  "sema_ref": "Edgehold#7073",
-  "sema_stub": "7073",
+  "sema_id": "sema:Edgehold#mh:SHA-256:50e1b9127670bfb0458dfb53536d734577fda7fb30d6cf5967886960d26a5143",
+  "sema_ref": "Edgehold#50e1",
+  "sema_stub": "50e1",
   "dependencies": {
     "references": {
-      "regime_sense": "sema:RegimeSense#mh:SHA-256:8bba125c54467eac428d5257f67617a947a4041c04da0bdcb2ade774056b0e14"
+      "regime_sense": "sema:RegimeSense#mh:SHA-256:94b15a67dba5d4c40c1a8217ffc546a26bedd85cf32257acdff14fd22bcd8328"
     }
   },
   "sema_layer": "Mind",

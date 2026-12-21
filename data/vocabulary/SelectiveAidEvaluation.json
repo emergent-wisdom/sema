@@ -22,12 +22,12 @@
     "ring": 2,
     "tier": 2
   },
-  "sema_id": "sema:SelectiveAidEvaluation#mh:SHA-256:379459aa3da44125328f34e611b713ea8082c3c9f56f0ce2a20563037eb4887a",
-  "sema_ref": "SelectiveAidEvaluation#3794",
-  "sema_stub": "3794",
+  "sema_id": "sema:SelectiveAidEvaluation#mh:SHA-256:0f6c48aafed90a52891ccb3ffd353a530e9e503741d513815fcf451f9f40a138",
+  "sema_ref": "SelectiveAidEvaluation#0f6c",
+  "sema_stub": "0f6c",
   "dependencies": {
     "composes_with": {
-      "experiment": "sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748"
+      "experiment": "sema:Experiment#mh:SHA-256:f979ef083a8bc8a959c0dbb2f339bc058c690a678123cd66d9f935293ac3a2e1"
     }
   },
   "sema_layer": "Mind",

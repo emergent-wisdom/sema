@@ -70,9 +70,10 @@ own configuration and recomputes the count before running that rule.
 
 ### Ask separate questions about one word
 
-[Claims](libraries/claims/README.md) is a separate, read-only library.
-For example, one test can tell you that stopping costs more, another that
-capacity is unchanged. The time to roll back can still be unknown.
+[Claims](libraries/claims/README.md) is a separate, read-only library of
+815 checkable questions. Its 876 links cover all 642 Bootstrap words.
+For example, stopping can cost more even when capacity is unchanged.
+The time to roll back can still be unknown.
 
 ```sh
 ./sema --library claims demo
@@ -83,7 +84,9 @@ capacity is unchanged. The time to roll back can still be unknown.
 The [Claims manual](docs/manuals/claims.md) explains how to replay a
 specific result, see the remaining obligations and add another claim
 without changing a word's ID. The [mapping](libraries/claims/bootstrap.jsonl)
-works in both directions. The original definition still governs meaning.
+works in both directions. The agreed definition still governs meaning.
+Read the [Bootstrap revision guide](docs/guides/bootstrap-review.md)
+before exchanging identifiers with an earlier edition.
 
 ### Explore 184 optional Agent Skills
 
@@ -270,10 +273,10 @@ registry = RegistryManager()
 pattern = registry.get_pattern("StateLock")
 
 # Look up the canonical reference
-print(pattern["sema_ref"])  # StateLock#c9c2
+print(pattern["sema_ref"])  # StateLock#e585
 
 # Verify an inline reference before relying on it
-assert pattern["sema_ref"] == "StateLock#c9c2"
+assert pattern["sema_ref"] == "StateLock#e585"
 ```
 
 ### Try the Protocol (No API Keys Needed)
@@ -295,7 +298,7 @@ word = hash(canonical(definition))
 Take any concept (a coordination protocol, a reasoning pattern, a trust mechanism), express it in canonical form, hash it. That hash IS the word. Change one byte in the definition, get a different word.
 
 ```
-Cooperative: sema_handshake("StateLock#c9c2")
+Cooperative: sema_handshake("StateLock#e585")
              -> PROCEED with assurance="prefix", or HALT
 
 Strict:      sema_handshake("StateLock", "<full 64-char hash>", strict=true)
@@ -326,7 +329,7 @@ When running as an MCP server (`sema mcp`), these tools are available:
 | Tool | Description |
 |------|-------------|
 | `sema_search` | Search patterns by name, description, or meaning |
-| `sema_lookup` | Get a pattern by its reference (e.g., `StateLock#c9c2`) |
+| `sema_lookup` | Get a pattern by its reference (e.g., `StateLock#e585`) |
 | `sema_resolve` | Get a pattern with dependencies expanded |
 | `sema_handshake` | Fail-closed semantic verification between agents |
 | `sema_mint` | Create a new pattern (validate, hash, add to vocabulary) |
@@ -433,7 +436,7 @@ claude mcp add ug   -- npx -y understanding-graph mcp
 
 With both installed, an agent can:
 
-1. Anchor an understanding-graph decision node in a sema pattern hash (e.g. `StateLock#c9c2`) so the meaning of the primitive can never drift.
+1. Anchor an understanding-graph decision node in a sema pattern hash (e.g. `StateLock#e585`) so the meaning of the primitive can never drift.
 2. Use `graph_semantic_search` to find all past graph nodes that reference a given sema pattern — hash-stable history, not keyword matching.
 3. Call `sema_handshake` *before* writing a decision that depends on a shared concept; if it returns `HALT`, the agent writes a `tension` node instead and stops, preventing silent divergence.
 

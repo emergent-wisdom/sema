@@ -21,14 +21,17 @@
       "Mosaicmap",
       "Dissentkeep"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Localhinge#mh:SHA-256:7a04e29d03a29b505561e3275ee3f10c6cdf2afcdf92bb71c14919ac6cbe8fa9"
+    ]
   },
-  "sema_id": "sema:Localhinge#mh:SHA-256:7a04e29d03a29b505561e3275ee3f10c6cdf2afcdf92bb71c14919ac6cbe8fa9",
-  "sema_ref": "Localhinge#7a04",
-  "sema_stub": "7a04",
+  "sema_id": "sema:Localhinge#mh:SHA-256:bdef87db2e5800b2537b7ee0dad17a8a8b1c2a01d97655320e304b4da0f83c74",
+  "sema_ref": "Localhinge#bdef",
+  "sema_stub": "bdef",
   "dependencies": {
     "references": {
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85"
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:77a265ea219520db336627a97ace18d2f8f22edcbff257996f46d00e39dcf026"
     }
   },
   "sema_layer": "Society",

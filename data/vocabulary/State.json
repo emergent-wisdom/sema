@@ -22,11 +22,11 @@
       }
     }
   },
-  "mechanism": "The stored information representing the current {{condition}} of a {{system}}.",
+  "mechanism": "Stored information representing the condition of a {{system}} at a given time.",
   "gloss": "System condition at time T",
   "invariants": [
     "Persistence: State remains constant unless acted upon.",
-    "Uniqueness: At time T, the system has exactly one State."
+    "Uniqueness: for a given system, view and time there is exactly one state."
   ],
   "_meta": {
     "tier": 1,
@@ -34,14 +34,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
     ]
   },
-  "sema_id": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-  "sema_ref": "State#4f25",
-  "sema_stub": "4f25",
+  "sema_id": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+  "sema_ref": "State#0b2c",
+  "sema_stub": "0b2c",
   "dependencies": {
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },

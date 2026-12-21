@@ -21,14 +21,17 @@
       "Meaningpause",
       "Lucence"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:Termdrift#mh:SHA-256:18efdce0460f0047859b5fe8ac23c3da6c03a245cfb3710245c4affc036cc5f0"
+    ]
   },
-  "sema_id": "sema:Termdrift#mh:SHA-256:18efdce0460f0047859b5fe8ac23c3da6c03a245cfb3710245c4affc036cc5f0",
-  "sema_ref": "Termdrift#18ef",
-  "sema_stub": "18ef",
+  "sema_id": "sema:Termdrift#mh:SHA-256:f9ce8cc408e3065772f6949b6b92ea10d172379ad11d8b79879943c7cacf47ea",
+  "sema_ref": "Termdrift#f9ce",
+  "sema_stub": "f9ce",
   "dependencies": {
     "references": {
-      "interpret": "sema:Interpret#mh:SHA-256:98b9bc57a5eeb7dc01599404ed2aabc5254d959a0a57b0377fb47c0a2aa26d29"
+      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18"
     }
   },
   "sema_layer": "Mind",

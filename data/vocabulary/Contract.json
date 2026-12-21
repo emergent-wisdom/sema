@@ -11,25 +11,43 @@
     "properties": {
       "contract_id": {
         "type": "string",
-        "description": "Unique identifier for this contract"
+        "description": "Unique identifier for this contract",
+        "pattern": "\\S"
       },
       "parties": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
-        "description": "Identity IDs of all parties"
+        "uniqueItems": true,
+        "minItems": 2,
+        "description": "Distinct party identifiers."
       },
       "terms": {
         "type": "array",
         "items": {
-          "type": "object"
+          "type": "object",
+          "required": [
+            "predicate"
+          ],
+          "properties": {
+            "predicate": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
         },
-        "description": "Array of Condition objects defining obligations"
+        "description": "Array of Condition objects defining obligations",
+        "minItems": 1
       },
       "signatures": {
         "type": "object",
-        "description": "Map of party ID to cryptographic signature"
+        "description": "Map of party ID to cryptographic signature",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "\\S"
+        }
       },
       "created_at": {
         "type": "string",
@@ -38,7 +56,7 @@
       }
     }
   },
-  "mechanism": "An immutable record of agreement between two or more {{identity}}s, acting as a multi-party {{commitment_device}}. It aggregates a set of {{condition}}s (terms) and obligations which all parties must {{sign}} to accept. Contracts supply the agreed terms for disputes resolved by a {{judge}}.",
+  "mechanism": "An agreement between at least two distinct {{identity}} holders. Specify the parties and terms as {{condition}}s. Each party must {{sign}} the agreement for it to bind. It can act as a {{commitment_device}} and supply terms to a {{judge}}.",
   "gloss": "Binding agreement between parties",
   "failure_modes": [
     "Ambiguity: Terms are open to interpretation.",
@@ -46,8 +64,8 @@
     "Void: Conditions violate higher-law constraints."
   ],
   "invariants": [
-    "Binding only when `signatures` covers every party in `parties`.",
-    "Terms cannot change after signing; an amendment is a new Contract.",
+    "Binding requires a verified signature from each party covering the same contract identity, party list and terms.",
+    "Once signed, the parties and terms are fixed. An amendment creates a new contract.",
     "Terms are verifiable by a third party."
   ],
   "_meta": {
@@ -57,28 +75,29 @@
       "sema:Contract#mh:SHA-256:06241d8925a848e07b8b7afab2c37767b126c3f2363faba11bcc455ebb6a4d04",
       "sema:Contract#mh:SHA-256:9e78730155e2edf5c5a6c8eeec52557d4db784b376957bdfffa1e0fe785b77f6",
       "sema:Contract#mh:SHA-256:bf33d6b0b29a7d4c2daa50ec3ab94c09818c67af367567f2b76976a433e5e00f",
-      "sema:Contract#mh:SHA-256:0a175c6f4a8622b98f611614e42401c4dc4778178a438269bf5dd388006397e0"
+      "sema:Contract#mh:SHA-256:0a175c6f4a8622b98f611614e42401c4dc4778178a438269bf5dd388006397e0",
+      "sema:Contract#mh:SHA-256:98747322ee31ffa265a8dfd6609d726e0dcba9c513e5ec85742c6c04e4afaa26"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Cocapacity#0924"
+      "Cocapacity"
     ]
   },
-  "sema_id": "sema:Contract#mh:SHA-256:98747322ee31ffa265a8dfd6609d726e0dcba9c513e5ec85742c6c04e4afaa26",
-  "sema_ref": "Contract#9874",
-  "sema_stub": "9874",
+  "sema_id": "sema:Contract#mh:SHA-256:0ac9b8d01e3cda83e152b04c86a7431d0b789acebe9ffeb38c2dfc742944a767",
+  "sema_ref": "Contract#0ac9",
+  "sema_stub": "0ac9",
   "dependencies": {
     "accepts": {
       "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
     },
     "references": {
-      "commitment_device": "sema:CommitmentDevice#mh:SHA-256:548b0a08b4956329e458f4e9bd150ea3d40c1867ca99e04b3e4f1bb31c9c6278",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "sign": "sema:Sign#mh:SHA-256:b2020447ec4c2725a139c6117c764cf464643e6e83379e86263267f95e4965ee"
+      "commitment_device": "sema:CommitmentDevice#mh:SHA-256:d66235425ac3c1670856002344cd1cb58f130e0d152382aa5603f80d49959e75",
+      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0",
+      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
+      "sign": "sema:Sign#mh:SHA-256:dfddcc3a42d45c38530091e2828d6d9f688766eae18a7ff4be4b26dd5546c798"
     }
   },
   "sema_layer": "Infrastructure",

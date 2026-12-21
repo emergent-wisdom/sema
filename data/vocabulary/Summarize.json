@@ -1,11 +1,11 @@
 {
   "handle": "Summarize",
-  "mechanism": "The cognitive process of {{compress}}ing a large {{datum}} or {{artifact}} into a smaller {{summary}} while preserving its most high-{{value}} (salient) information. Distinct from {{translate}}, which preserves the full semantic scope. It is a lossy transformation.",
+  "mechanism": "Use {{compress}} to turn a {{datum}} or {{artifact}} into a shorter {{summary}} for a stated purpose. Preserve information of high {{value}} under that criterion. A {{translate}} operation can change representation without shortening.",
   "gloss": "Lossy compression preserving salience",
   "invariants": [
-    "Compression: Output size < Input size",
-    "Salience: Information Density(Output) > Information Density(Input)",
-    "Fidelity: No new information added (No hallucination)"
+    "Return a nonempty summary smaller than the source on the same stated size measure.",
+    "Preserve the salient information and qualifications under the stated criterion.",
+    "Every factual statement in the summary is supported by its source."
   ],
   "_meta": {
     "ring": 1,
@@ -13,31 +13,32 @@
     "supersedes": [
       "sema:Summarize#mh:SHA-256:6a000fd570638ecd8dd239be23317cf6b004e2f5ed784822f41f6658ee669c2c",
       "sema:Summarize#mh:SHA-256:fd404c257777e046e61b8aa689fa0d12f227c0e660e5e92d2b3c1d64f3ee7ff8",
-      "sema:Summarize#mh:SHA-256:34707d252c9e4c88b4e28266709663cbe45533a802b02c0c1941dea7edd68b70"
+      "sema:Summarize#mh:SHA-256:34707d252c9e4c88b4e28266709663cbe45533a802b02c0c1941dea7edd68b70",
+      "sema:Summarize#mh:SHA-256:98dbf6e131bc82331b818b0b8fe816580020629f334d12e7c4c51b3f93c1c2d5"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ],
     "related": [
-      "Lucence#b83d"
+      "Lucence"
     ]
   },
-  "sema_id": "sema:Summarize#mh:SHA-256:98dbf6e131bc82331b818b0b8fe816580020629f334d12e7c4c51b3f93c1c2d5",
-  "sema_ref": "Summarize#98db",
-  "sema_stub": "98db",
+  "sema_id": "sema:Summarize#mh:SHA-256:ce45ef90edfd6ecb5b06212ba787e3435acf3d0d65ab1386733dbc7e77688d79",
+  "sema_ref": "Summarize#ce45",
+  "sema_stub": "ce45",
   "dependencies": {
     "accepts": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
+      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
     },
     "references": {
-      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "compress": "sema:Compress#mh:SHA-256:b585b8c462691d24d55deee575c5ade6d6510d9f99f9c59c38d2ff025ad3721c",
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
+      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     },
     "yields": {
-      "summary": "sema:Summary#mh:SHA-256:105bfe88ac0e033c2e4ca8ecb4e748cec0d9716818329fdf40de9be0a06a0acf"
+      "summary": "sema:Summary#mh:SHA-256:714a0a7fe198ef62f00fcafb4465251d3dbed75a27f160308b75aea2e91d4744"
     }
   },
   "sema_layer": "Mind",

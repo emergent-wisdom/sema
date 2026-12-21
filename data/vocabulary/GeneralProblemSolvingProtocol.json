@@ -27,16 +27,17 @@
     ],
     "minted": "2026-10-06T23:39:36+02:00",
     "supersedes": [
-      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:43518550b3b0381b9ce0b95bcb5caa553cec22a604173677ef358c7f71024b16"
+      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:43518550b3b0381b9ce0b95bcb5caa553cec22a604173677ef358c7f71024b16",
+      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:7ad457a8f3c6dd35e024c94c900ce5b0771fdd3adff7cedd660fbefef8ba87ac"
     ]
   },
-  "sema_id": "sema:GeneralProblemSolvingProtocol#mh:SHA-256:7ad457a8f3c6dd35e024c94c900ce5b0771fdd3adff7cedd660fbefef8ba87ac",
-  "sema_ref": "GeneralProblemSolvingProtocol#7ad4",
-  "sema_stub": "7ad4",
+  "sema_id": "sema:GeneralProblemSolvingProtocol#mh:SHA-256:17c85400d245ab1154057a5305783d4ffdcf2e43eb9cdcfe5e2981d3022ac58e",
+  "sema_ref": "GeneralProblemSolvingProtocol#17c8",
+  "sema_stub": "17c8",
   "dependencies": {
     "references": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264",
-      "root_solver": "sema:RootSolver#mh:SHA-256:f7f5a39c4d93545b506ddc3eeb03660295425657486a5ab1f71811cb8e5816ca"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
+      "root_solver": "sema:RootSolver#mh:SHA-256:01cf50b1f05763f4f58143593dd4ada76a1cc557773f26a1777562fa8791b9df"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "Cache",
-  "mechanism": "A temporary keyed storage layer for keeping frequently accessed {{datum}} or {{state}} alongside the inputs that produced them, so repeat lookups bypass re-computation. Read-through, write-behind, and invalidation discipline are descendant concerns; the foundation is the keyed lookup that returns a stored value if present.",
+  "mechanism": "Store a {{datum}} or {{state}} by key for reuse. Return the stored value on a valid, unexpired hit. Otherwise report a miss or obtain a fresh value.",
   "gloss": "Keyed storage for reusing previously obtained values",
   "failure_modes": [
     "Staleness: Serving outdated data after the source has changed.",
@@ -17,16 +17,17 @@
   "postconditions": [
     "On a cache hit, the stored value for the requested key is returned without requiring recomputation."
   ],
-  "sema_id": "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3",
-  "sema_ref": "Cache#465f",
-  "sema_stub": "465f",
+  "sema_id": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545",
+  "sema_ref": "Cache#3621",
+  "sema_stub": "3621",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:Cache#mh:SHA-256:1ea9ba40ef01b9f6072ae6bb93d37096c11655bb43a5bebe172d50365dde1073",
       "sema:Cache#mh:SHA-256:30c9445ad9acaafbda91309d2ac5da1b52aec6d5e7fee8c097fd666cb11cefa5",
-      "sema:Cache#mh:SHA-256:55e2dfe59df3e261e74c0ecdafa7216cf6fea44e60692125499924c7a8104771"
+      "sema:Cache#mh:SHA-256:55e2dfe59df3e261e74c0ecdafa7216cf6fea44e60692125499924c7a8104771",
+      "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3"
     ],
     "path": [
       "Infrastructure",
@@ -46,7 +47,7 @@
       },
       "hit": {
         "type": "boolean",
-        "description": "Whether the key was found on lookup"
+        "description": "Whether a valid, unexpired entry was returned for the requested key."
       }
     },
     "required": [
@@ -56,8 +57,8 @@
   },
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Infrastructure",

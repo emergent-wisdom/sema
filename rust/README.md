@@ -166,23 +166,43 @@ identifies the definition. The separate digest identifies the agreed rule.
 
 ```sh
 ./sema handshake '{
-  "ref": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
+  "ref": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
   "mode": "strict",
   "your_canonicalization": 3,
-  "your_variant": "b0779516f06d3aa5fc9ef08038e4f4e7d29da86b6be73f2aa4a4dedba1070e44"
+  "your_variant": "25e6b4323fbae8a15dbad23ec0b25b8d04950ee3fc924c081d1c71f7202c3db0"
 }'
 ```
 
 Look for `"verdict":"PROCEED"` and `"variant_checked":true`. Change the
-initial `b` in the rule digest to `0` and repeat. The definition still matches,
+initial `2` in the rule digest to `0` and repeat. The definition still matches,
 but the verdict becomes `CONTRACT_MISMATCH`. In a real session, take both
 values from the incoming proposal. A locally constructed message like this
 one only tests the comparison. Neither digest authenticates the sender.
 
-The 642-card edition preserves all 620 previous Bootstrap definitions
-and rules. Two agents running different editions can still agree on those
-620 cards through `propose_context` and `verify_context`. A strict handshake
-for the entire catalog returns `HALT` because the 22 additions change its root.
+The [Bootstrap review](../docs/guides/bootstrap-review.md) changed 554
+definition IDs. Peers can exchange a subset through `propose_context` and
+`verify_context` only when its required definitions and rules agree.
+A historical ID does not select the current word. Use an earlier checkout
+to replay an earlier exchange.
+
+## Check the shape of an incoming message
+
+```sh
+./sema payload '{"ref":"Criteria","value":{"criteria_id":"c","rule":"Obtain approval"}}'
+./sema payload '{"ref":"Criteria","value":{"criteria_id":"c","rule":"Latency bound","threshold":2}}'
+```
+
+The qualitative rule passes. The second message is missing the metric and
+comparator needed for a threshold. A passing schema check alone cannot tell
+whether approval was obtained or the measurement is reliable.
+
+The agent implements the JSON Schema Draft 7 subset used by Bootstrap.
+It supports property dependencies, boolean subschemas, `oneOf`, `anyOf`,
+`not`, distinct array items and exclusive bounds. The supported pattern is
+`\S` for a nonblank string. A format such as `date-time` is an annotation.
+Unsupported schema keywords and patterns are rejected at validation.
+The [cross-language tests](tests/payloads.py) include a packet for every
+Bootstrap data schema and compare mutations with Python's Draft 7 validator.
 
 ## Check an Agent Skill
 

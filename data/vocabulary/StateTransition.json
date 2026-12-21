@@ -1,16 +1,17 @@
 {
   "handle": "StateTransition",
-  "mechanism": "Finite State Machine. A {{transition}} is defined as T: S x Event -> S. Only valid transitions allowed. Current {{state}} determines available actions.",
+  "mechanism": "A finite-state machine declares a relation between origin {{state}}, event and destination {{state}}. Each permitted move is a {{transition}} in that relation.",
   "gloss": "Explicit finite-state machine governance",
-  "sema_id": "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686",
-  "sema_ref": "StateTransition#bdc0",
-  "sema_stub": "bdc0",
+  "sema_id": "sema:StateTransition#mh:SHA-256:5f9f90222cf168959bcd0eb9fd23c8c3af128b4bc745f06fc80da96fd510b53a",
+  "sema_ref": "StateTransition#5f9f",
+  "sema_stub": "5f9f",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:StateTransition#mh:SHA-256:3737f955afcae13b398c1961722ee8511ea8f737aca133329938de5cfb91bb57",
-      "sema:StateTransition#mh:SHA-256:fa0a59735c22f83a00a12fd79576ebf5cf8609c6cf6206b2b01a15958911c3d2"
+      "sema:StateTransition#mh:SHA-256:fa0a59735c22f83a00a12fd79576ebf5cf8609c6cf6206b2b01a15958911c3d2",
+      "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686"
     ],
     "path": [
       "Infrastructure",
@@ -22,13 +23,13 @@
     "The available actions are a function of the current {{state}} alone."
   ],
   "failure_modes": [
-    "Undeclared event: an event arrives that the machine has no transition for, and a caller treats the refusal as a failure of the event rather than of the model.",
-    "Unreachable state: a state is declared with no transition leading to it."
+    "A legitimate event is missing from the model. The caller treats its refusal as proof that the event was invalid.",
+    "A declared state has no permitted path to it from any initial state."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
     }
   },
   "sema_layer": "Infrastructure",

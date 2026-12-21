@@ -1,6 +1,6 @@
 {
   "handle": "ModestClaim",
-  "mechanism": "Epistemic {{reframe}}. Transforms assertions of '{{equivalence}}' (A == B means same meaning) into assertions of 'Divergence' (Hash(A) != Hash(B) means different meaning). This shifts the burden of proof from verifying universal truth to detecting local mismatch. It applies {{epistemic_calibrate}} to reduce the scope of assertions from 'Universal Truth' to 'Local Observation'.",
+  "mechanism": "Use {{reframe}} to replace a universal claim of shared meaning with a specific comparison. Report the observed difference under a declared test of {{equivalence}} and explain its bearing on coordination.",
   "gloss": "Defensible over ambitious",
   "failure_modes": [
     "Ontological Trap: Claiming the hash solves the Symbol Grounding {{problem}} (it doesn't).",
@@ -11,10 +11,10 @@
     "Pragmatic Grounding: The measure of success is Coordination Utility, not Semantic Truth."
   ],
   "preconditions": [
-    "{{system}} or {{agent}} formulating a capability claim"
+    "An {{agent}} or {{system}} can identify the items and the basis for comparison."
   ],
   "postconditions": [
-    "Claim scope reduced to defensible limits (Epistemic/Utility)"
+    "The claim is limited to the inspected evidence and its coordination implications."
   ],
   "_meta": {
     "tier": 2,
@@ -22,26 +22,26 @@
     "supersedes": [
       "sema:ModestClaim#mh:SHA-256:f6e6d7b2e1f7025ac355d62791d22e9fa71af38e2d4e17e15994da6e4134f6bb",
       "sema:ModestClaim#mh:SHA-256:c00b37f51471b8820b17447d652af2a338ceebb1ca140fcdd216b52cd204cdc6",
-      "sema:ModestClaim#mh:SHA-256:83170b25cf7d22ac3c44226af9fe056368fdafd337735a34132b4c33ef28f100"
+      "sema:ModestClaim#mh:SHA-256:83170b25cf7d22ac3c44226af9fe056368fdafd337735a34132b4c33ef28f100",
+      "sema:ModestClaim#mh:SHA-256:05f3ff05ede05012b3552a1aef48a9102e1abc4b4170c72ce885944cd7f92e8c"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Reasoning"
     ]
   },
-  "sema_id": "sema:ModestClaim#mh:SHA-256:05f3ff05ede05012b3552a1aef48a9102e1abc4b4170c72ce885944cd7f92e8c",
-  "sema_ref": "ModestClaim#05f3",
-  "sema_stub": "05f3",
+  "sema_id": "sema:ModestClaim#mh:SHA-256:1c563d12a697dd2afe1a3821f786172d92b4ea85ab9034f3a586a8c5a53194c3",
+  "sema_ref": "ModestClaim#1c56",
+  "sema_stub": "1c56",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "epistemic_calibrate": "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a",
-      "equivalence": "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Reasoning"
 }

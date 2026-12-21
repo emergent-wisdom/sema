@@ -1,6 +1,6 @@
 {
   "handle": "Crystallize",
-  "mechanism": "Formalize implicit resonance. {{agent}} A proposes crystallization based on history_t. {{agent}} B validates perception. On consensus, implicit behaviors are codified into explicit obligations. It transforms soft {{resonate}} signals into hard {{constitution}} rules, contingent on low entropy conditions maintained by {{dampen}} and {{entropy_pump}}, preventing premature {{decay}}.",
+  "mechanism": "An {{agent}} proposes explicit obligations based on a recorded history of {{resonate}} signals. The other parties compare their experience and must agree before adoption. A {{constitution}} can record the resulting rules. Assess disorder on the agreed normalized scale after any {{dampen}} or {{entropy_pump}} operations. Check for {{decay}} of the observed alignment before committing.",
   "gloss": "Phase transition from implicit resonance to explicit contract",
   "failure_modes": [
     "Illusory resonance: random noise is read as synchronization, or the parties perceived the alignment differently and crystallization is what exposes it.",
@@ -11,7 +11,8 @@
   "invariants": [
     "The {{state}} moves from Fluid to Solid in one {{transition}}; there is no partial crystal.",
     "Forbidden while system entropy exceeds `entropy_threshold`.",
-    "Requires at least `resonance_period` of observed history."
+    "Requires at least `resonance_period` of observed history.",
+    "The affected parties agree to the stated obligations before the contractual transition."
   ],
   "preconditions": [
     "Active implicit resonance channel exists",
@@ -31,7 +32,7 @@
     {
       "name": "resonance_period",
       "type": "Duration",
-      "range": "unspecified",
+      "range": "> 0",
       "description": "Minimum history required"
     }
   ],
@@ -41,28 +42,29 @@
     "supersedes": [
       "sema:Crystallize#mh:SHA-256:af6880166731e858e42937cb02d1b4517272853e6f6a2e1e98301fc4f2f0bede",
       "sema:Crystallize#mh:SHA-256:d187e3c8bb361f0535c474617ef67e5c38f09b5a6e5613b9e327146bb831da98",
-      "sema:Crystallize#mh:SHA-256:ec1cf3687c7f901b33ddb218a70bebe3ebd7a57de0eeb3d516a9938642730d01"
+      "sema:Crystallize#mh:SHA-256:ec1cf3687c7f901b33ddb218a70bebe3ebd7a57de0eeb3d516a9938642730d01",
+      "sema:Crystallize#mh:SHA-256:0642166a22e385c83630c6648dc0ce2487257939856188895c85030eecf5bfb1"
     ],
     "path": [
-      "Mind",
-      "Strategy"
+      "Society",
+      "Coordination"
     ]
   },
-  "sema_id": "sema:Crystallize#mh:SHA-256:0642166a22e385c83630c6648dc0ce2487257939856188895c85030eecf5bfb1",
-  "sema_ref": "Crystallize#0642",
-  "sema_stub": "0642",
+  "sema_id": "sema:Crystallize#mh:SHA-256:871b6bcc2cf24ba06aafb8b1d91797167bdea9f0634abde8950b872d55f4b268",
+  "sema_ref": "Crystallize#871b",
+  "sema_stub": "871b",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "constitution": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645",
-      "dampen": "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831",
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-      "entropy_pump": "sema:EntropyPump#mh:SHA-256:a1369712d823417e257e4306f53aa63a5dcd83b34a8f4093823578a2196eec56",
-      "resonate": "sema:Resonate#mh:SHA-256:786d8bf55b013d0405e49f2cab6a084e45fdc4507f7394fd6cff99354bc87aad",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "constitution": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78",
+      "dampen": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
+      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
+      "entropy_pump": "sema:EntropyPump#mh:SHA-256:d95f67415aa68da920789363f14eadf228aa83a081ba415d8a6b51a5072349b1",
+      "resonate": "sema:Resonate#mh:SHA-256:ad275b25697cd5d01b4ca238d0fd01ee4d563a3fdd47729a63b48cef9af7b72f",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
     }
   },
-  "sema_layer": "Mind",
-  "sema_category": "Strategy"
+  "sema_layer": "Society",
+  "sema_category": "Coordination"
 }

@@ -1,23 +1,24 @@
 {
   "handle": "Audit",
   "mechanism": "A structured record produced by a verification event: the artifact naming what was checked, who checked it, when, the inputs and outputs, and the decision reached. Distinct from the verb 'to audit' \u2014 this Noun is the durable output that downstream callers consume and reference. Used as {{state}}-grounded evidence when disputes over {{system}} behavior arise.",
-  "gloss": "Verification of conformance",
+  "gloss": "Immutable record of a verification event and its findings",
   "invariants": [
     "Immutability: Audit logs cannot be altered once written.",
     "Completeness: All checked items must have a verdict."
   ],
   "preconditions": [
-    "Target {{system}} exists and is accessible"
+    "Evidence of the target {{system}} or its relevant state is available for the checks."
   ],
   "postconditions": [
-    "Audit report generated",
-    "Pass/Fail status assigned"
+    "A record identifies the target, auditor, time and checks performed.",
+    "Each checked item and the overall report have a Pass, Fail or Warn verdict."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
-      "sema:Audit#mh:SHA-256:40447e5c9c68a79109ce76f564ca8c09c2c572f8deabcb92ed3d7db0b845b3c1"
+      "sema:Audit#mh:SHA-256:40447e5c9c68a79109ce76f564ca8c09c2c572f8deabcb92ed3d7db0b845b3c1",
+      "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77"
     ],
     "path": [
       "Infrastructure",
@@ -30,7 +31,8 @@
       "target_id",
       "auditor_id",
       "verdict",
-      "timestamp"
+      "timestamp",
+      "checks"
     ],
     "properties": {
       "target_id": {
@@ -60,15 +62,51 @@
       "timestamp": {
         "type": "string",
         "format": "date-time"
+      },
+      "checks": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "item_id",
+            "input_ref",
+            "output_ref",
+            "verdict"
+          ],
+          "properties": {
+            "item_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "Pass",
+                "Fail",
+                "Warn"
+              ],
+              "description": "Conformance result"
+            }
+          }
+        }
       }
     }
   },
-  "sema_id": "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77",
-  "sema_ref": "Audit#be97",
-  "sema_stub": "be97",
+  "sema_id": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
+  "sema_ref": "Audit#e930",
+  "sema_stub": "e930",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },

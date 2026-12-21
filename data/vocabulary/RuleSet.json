@@ -1,6 +1,6 @@
 {
   "handle": "RuleSet",
-  "mechanism": "A structured collection of {{constraint}}s and invariants that defines a validity boundary. It serves as the immutable input for validation logic, distinct from a mutable policy or social {{constitution}}.",
+  "mechanism": "A collection of {{constraint}}s and invariants defining a validity boundary. Bind a fixed version for validation or enforcement.",
   "gloss": "Immutable collection of constraints",
   "_meta": {
     "ring": 0,
@@ -9,14 +9,15 @@
       "sema:RuleSet#mh:SHA-256:8d85afc9e1f879dc43aaf8c92bd280aa8f1c81ece7dd1bd6f36c6ab47ddc0ecf",
       "sema:RuleSet#mh:SHA-256:e91d3830512ca5aa5a8cf7f50ad7d186de4b82aeced94c8cb106258a8663e482",
       "sema:RuleSet#mh:SHA-256:29462fee548f58cad67908506e4d68676b5a73ab4a60ca36e0cd71cd01412563",
-      "sema:RuleSet#mh:SHA-256:8395e6e9e6a221bbfe200335ad0dd145fc2bdaf7f1815704444ad05e08f9b363"
+      "sema:RuleSet#mh:SHA-256:8395e6e9e6a221bbfe200335ad0dd145fc2bdaf7f1815704444ad05e08f9b363",
+      "sema:RuleSet#mh:SHA-256:7ebf36ad0634307d189aa0545d3424f0d0783bf2a0df04dfafdecf64e0cc9146"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Ruleflip#ba93"
+      "Ruleflip"
     ]
   },
   "data_schema": {
@@ -35,19 +36,18 @@
       },
       "invariants": {
         "type": "array",
-        "description": "Invariants the set asserts, alongside its constraints. Named in the mechanism and previously absent."
+        "description": "Invariants asserted by this version."
       }
     }
   },
   "invariants": [
     "Immutable once bound: a change is a new RuleSet, not an edit to the one already committed to."
   ],
-  "sema_id": "sema:RuleSet#mh:SHA-256:7ebf36ad0634307d189aa0545d3424f0d0783bf2a0df04dfafdecf64e0cc9146",
-  "sema_ref": "RuleSet#7ebf",
-  "sema_stub": "7ebf",
+  "sema_id": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01",
+  "sema_ref": "RuleSet#e54f",
+  "sema_stub": "e54f",
   "dependencies": {
     "references": {
-      "constitution": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645",
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
     }
   },

@@ -1,13 +1,13 @@
 {
   "handle": "PerspectiveEnsemble",
-  "mechanism": "The {{agent}} instantiates N virtual personas to debate the {{problem}} from distinct, pre-defined viewpoints. The {{synthesis}} emerges from their interaction. Unlike a single {{chain}}-of-Thought, this forces the modeling of conflicting priors. It generates diverse viewpoints using {{steelman_check}} on opposing arguments, then resolves the conflict via {{aggregate}} (e.g. Mode).",
+  "mechanism": "An {{agent}} simulates distinct personas debating a {{problem}} from predefined viewpoints. Give each an independent first round. Use {{steelman_check}} on opposing arguments and form a {{synthesis}} from their interaction. For comparable ratings the agent can use {{aggregate}}.",
   "gloss": "Simulating diverse experts",
   "failure_modes": [
     "Strawman Waltz: Personas agree too easily (Fabricated consensus).",
     "Role Drift: Personas lose their specific stance over long {{context}} windows."
   ],
   "invariants": [
-    "Semantic Distance, every round: CosineSimilarity(Persona_A_Output, Persona_B_Output) < 0.6 for each round, not only the first. Checked once, it prevents early collapse; checked continuously, it is also what detects a persona drifting off its stance.",
+    "In every round, cosine similarity between the outputs of each distinct pair of personas is below 0.6 under the declared representation.",
     "Independence: Personas cannot see peer outputs in Round 1"
   ],
   "preconditions": [
@@ -35,28 +35,28 @@
       "sema:PerspectiveEnsemble#mh:SHA-256:3f70fd1a89585e7431fcbcbd84dccf45496f429fabf12aa236a41a5796b831cc",
       "sema:PerspectiveEnsemble#mh:SHA-256:1ac4207e5ceed18ed9b5674c8da3b3cd06c85562b567d3a33b17e877b74e4903",
       "sema:PerspectiveEnsemble#mh:SHA-256:fe96be721ddafdb6b2f52252780b914391b17b1de9c8372f4bd8403682ea526c",
-      "sema:PerspectiveEnsemble#mh:SHA-256:4afd1d6c7abb339c91b3bd94f791e2f57638e9a8c5431757d2c7ae1d6ce8545d"
+      "sema:PerspectiveEnsemble#mh:SHA-256:4afd1d6c7abb339c91b3bd94f791e2f57638e9a8c5431757d2c7ae1d6ce8545d",
+      "sema:PerspectiveEnsemble#mh:SHA-256:bf6d57ac23c47fa1ae54be9e4f9e0290c97a7af9f0b86e1c8aa8b8320d9a522c"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "Crossborn#814f"
+      "Crossborn"
     ]
   },
-  "sema_id": "sema:PerspectiveEnsemble#mh:SHA-256:bf6d57ac23c47fa1ae54be9e4f9e0290c97a7af9f0b86e1c8aa8b8320d9a522c",
-  "sema_ref": "PerspectiveEnsemble#bf6d",
-  "sema_stub": "bf6d",
+  "sema_id": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272",
+  "sema_ref": "PerspectiveEnsemble#0c29",
+  "sema_stub": "0c29",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21",
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571",
+      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
     }
   },
   "sema_layer": "Mind",

@@ -1,18 +1,20 @@
 {
   "handle": "Elect",
-  "mechanism": "Establish leadership role with nomination, powers, term, and succession. Phase 1 NOMINATE: Members send NOMINATE: {nominee, nominator, reason}. Self-nomination allowed if configured. Nominees must satisfy {{accept_spec}} to appear on {{ballot}}\u2014cannot elect unwilling leader. Phase 2 VOTE: Standard VOTE mechanism among accepted nominees. Phase 3 INVEST: Winner receives {{solution}} (Election Result): {elected, powers[] (explicitly granted authorities), term (fixed|task|indefinite|renewable), succession_plan (automatic|re_elect|fallback)}. Leader exercises granted powers until term ends, resignation, or recall. On term end: succession triggers per plan. RECALL mechanism if enabled: member initiates RECALL_MOTION: {reason}, group VOTEs, if threshold met leader removed and succession triggers.",
+  "mechanism": "Nominate eligible members for an office. Check the {{accept_spec}} for eligibility and obtain each nominee\u2019s consent. Count each valid {{ballot}} under the stated voting rules. When those rules yield a winner, invest that member. Record the holder, powers, term and succession plan in the election {{solution}}. At term end, resignation or authorized recall, follow that plan.",
   "gloss": "Leader nomination \u2192 vote \u2192 succession with term and authority bounds",
   "failure_modes": [
-    "No candidates: nobody eligible is willing to stand \u2014 the cost of the {{accept_spec}} consent gate.",
+    "No eligible candidate consents to stand.",
     "Election deadlock (no majority\u2014use runoff or plurality fallback).",
-    "Leader abuse (exceeds granted powers\u2014recall or DISBAND).",
+    "An announcement grants a different term or powers from those voted on.",
     "Succession failure (successor also unavailable\u2014chain or re-elect).",
     "Recall wars (constant removal attempts\u2014raise threshold or cooldown).",
     "Power creep: authorities exercised beyond the powers[] recorded in the Election Result {{solution}}."
   ],
   "invariants": [
-    "An office has exactly one occupant per term. A multi-seat body is this pattern composed once per seat.",
-    "Any member can confirm the announced outcome follows from the {{ballot}}s counted."
+    "Each filled seat has one holder during its term. Elect each seat of a multi-seat body separately.",
+    "Any member can confirm the announced outcome follows from the {{ballot}}s counted.",
+    "Invest only a consenting eligible winner, after meeting the voting rules and any required quorum.",
+    "Authority is limited to the powers and active term recorded for that seat."
   ],
   "preconditions": [
     "A defined set of members eligible for nomination",
@@ -20,7 +22,7 @@
   ],
   "postconditions": [
     "Leader identified",
-    "Term started"
+    "The term and succession plan are recorded."
   ],
   "_meta": {
     "tier": 1,
@@ -32,23 +34,24 @@
       "sema:Elect#mh:SHA-256:4042f6af9faaf5b85a276ec88bddf7accacf63be9c7a917bfb4ff16bbf7e74a3",
       "sema:Elect#mh:SHA-256:187a9d1996e3ad1fcb86b8dfe1207efb6473f2488bbf2741e5d77207b9dcdd38",
       "sema:Elect#mh:SHA-256:45ff98aaa03731e8e490293d799edba62f98b40669828f2d32b436a0ecd4b6ca",
-      "sema:Elect#mh:SHA-256:c84fa9d3f7d3793f050b6ddc6a46efa35ccd433542fe45fc235aba8d8f36bd98"
+      "sema:Elect#mh:SHA-256:c84fa9d3f7d3793f050b6ddc6a46efa35ccd433542fe45fc235aba8d8f36bd98",
+      "sema:Elect#mh:SHA-256:53902a96572579889fc19d4c0100e7876fe566fba4cc846241e6b209b00bf52f"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:Elect#mh:SHA-256:53902a96572579889fc19d4c0100e7876fe566fba4cc846241e6b209b00bf52f",
-  "sema_ref": "Elect#5390",
-  "sema_stub": "5390",
+  "sema_id": "sema:Elect#mh:SHA-256:9de0bfee12bb4de00a666f660fa410b20cbd5b8a1c3a0070459d32ceceebc3d5",
+  "sema_ref": "Elect#9de0",
+  "sema_stub": "9de0",
   "dependencies": {
     "accepts": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "ballot": "sema:Ballot#mh:SHA-256:e0e4a34b48dba4669e09b04c4b8c3202f95c878fc26c29480a298012753b1f3c"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "ballot": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116"
     },
     "yields": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
     }
   },
   "sema_layer": "Society",

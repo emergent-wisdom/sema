@@ -1,16 +1,16 @@
 {
   "handle": "SpectralTune",
-  "mechanism": "Instead of sending a message and hoping it is understood, the sender transmits a 'tuning {{signal}}'\u2014a sequence of hash-based challenges representing the semantic context (ontology, assumptions, version). The receiver must 'resonate' by proving they hold the matching semantic context.",
-  "gloss": "Verifying ontology alignment before data transfer",
+  "mechanism": "The sender issues a {{signal}} with challenges for an ordered representation of the shared context, including its version. The receiver compares the agreed digests with its local context and sends Tune_ACK for this exchange only on a complete match.",
+  "gloss": "Compare declared context before payload processing",
   "failure_modes": [
     "Over-strict halt: a benign version skew or encoding difference produces a hash mismatch and halts a channel whose parties would have understood each other. Hash equality admits no partial match, so any difference is total."
   ],
   "invariants": [
-    "No payload data is processed before Tune_ACK.",
+    "Process payload only after Tune_ACK for the matching challenges of this exchange.",
     "On hash mismatch, halt and escalate rather than retry."
   ],
   "preconditions": [
-    "Both agents possess valid hash function H"
+    "Both parties agree on the context scope, representation, ordering and hash algorithm."
   ],
   "postconditions": [
     "Channel is established with matching context hashes, OR connection terminated and escalated"
@@ -19,8 +19,8 @@
     {
       "name": "context_chunks",
       "type": "PositiveInteger",
-      "range": "unspecified",
-      "description": "Prompts to hash"
+      "range": "positive integers",
+      "description": "Number of context chunks covered by the comparison."
     },
     {
       "name": "hash_algo",
@@ -37,16 +37,17 @@
     ],
     "supersedes": [
       "sema:SpectralTune#mh:SHA-256:6c65e21711b7203fcd84ed58755cd57239cda2e09a1e66ddf81e407edcd5eeb7",
-      "sema:SpectralTune#mh:SHA-256:cb58af48ff79c9623c01cbd6be1998eda0effeb791ca79e98d21022435911f05"
+      "sema:SpectralTune#mh:SHA-256:cb58af48ff79c9623c01cbd6be1998eda0effeb791ca79e98d21022435911f05",
+      "sema:SpectralTune#mh:SHA-256:c0aab008d2cd2f653e56508356987477f9207b4cf6435f4416105b3f37bd544a"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:SpectralTune#mh:SHA-256:c0aab008d2cd2f653e56508356987477f9207b4cf6435f4416105b3f37bd544a",
-  "sema_ref": "SpectralTune#c0aa",
-  "sema_stub": "c0aa",
+  "sema_id": "sema:SpectralTune#mh:SHA-256:5720417fd427c1d319f9cc6ff4a24d1bba090db7d0890823eddb72a7a2f4f3b8",
+  "sema_ref": "SpectralTune#5720",
+  "sema_stub": "5720",
   "dependencies": {
     "accepts": {
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"

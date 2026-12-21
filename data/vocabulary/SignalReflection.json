@@ -1,19 +1,19 @@
 {
   "handle": "SignalReflection",
-  "mechanism": "To prove a {{message}} was received, the receiver must 'reflect' it back with a specific, computationally non-trivial transformation (not just a hash). This proves active processing power was available and the {{agent}} is 'live'. It requires the receiver to echo the {{message}} modulated by {{spectral_tune}} logic to prove active processing.",
-  "gloss": "Proof of receipt via modification",
+  "mechanism": "The sending {{agent}} supplies a fresh challenge with the {{message}}. The recipient returns a verifiable transformation under an agreed work requirement. A {{spectral_tune}} exchange can establish the context separately.",
+  "gloss": "Acknowledge a message through a challenge-bound transformation",
   "failure_modes": [
     "Asymmetry (too expensive for receiver)."
   ],
   "invariants": [
-    "Reflected signal matches origin",
-    "Source authenticated"
+    "For acceptance, verify the agreed transformation on this message and its unused challenge in this exchange. An echo or a bare digest is insufficient.",
+    "Authenticate the origin and the intended responder for this exchange."
   ],
   "preconditions": [
     "Incoming {{message}}"
   ],
   "postconditions": [
-    "Acknowledgement sent"
+    "Report the verified acknowledgment or keep receipt unconfirmed."
   ],
   "_meta": {
     "tier": 1,
@@ -21,21 +21,22 @@
     "supersedes": [
       "sema:SignalReflection#mh:SHA-256:aac2c4b3fbc861b911c232b754116f4a56085e25dfd61c7ff6bb193b359578d0",
       "sema:SignalReflection#mh:SHA-256:af7fc052af761d07c60cd6a9f124af4e4bd7e5e1b66e3eb0eebccd93593523a5",
-      "sema:SignalReflection#mh:SHA-256:bb4fa3a688ce2c0e55d957999c2b8caf57132b588f772578ab5aa1e23bbaf6d7"
+      "sema:SignalReflection#mh:SHA-256:bb4fa3a688ce2c0e55d957999c2b8caf57132b588f772578ab5aa1e23bbaf6d7",
+      "sema:SignalReflection#mh:SHA-256:6a9a636c81581a8a5d0796881752ecbedb25d94070c2282f2ba810a85cd63e09"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:SignalReflection#mh:SHA-256:6a9a636c81581a8a5d0796881752ecbedb25d94070c2282f2ba810a85cd63e09",
-  "sema_ref": "SignalReflection#6a9a",
-  "sema_stub": "6a9a",
+  "sema_id": "sema:SignalReflection#mh:SHA-256:32088b8d2cc8a3d9278eb2f4e78652c3aa825769f35c09a9bbc5f353cc0805bb",
+  "sema_ref": "SignalReflection#3208",
+  "sema_stub": "3208",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
       "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "spectral_tune": "sema:SpectralTune#mh:SHA-256:c0aab008d2cd2f653e56508356987477f9207b4cf6435f4416105b3f37bd544a"
+      "spectral_tune": "sema:SpectralTune#mh:SHA-256:5720417fd427c1d319f9cc6ff4a24d1bba090db7d0890823eddb72a7a2f4f3b8"
     }
   },
   "sema_layer": "Society",

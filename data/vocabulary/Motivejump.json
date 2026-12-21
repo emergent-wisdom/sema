@@ -21,14 +21,17 @@
       "Statuslens",
       "Callshort"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Motivejump#mh:SHA-256:1820067b431c8fb5a0ff6014b7b19182c47fc9e9ed8de61b841b856465cb21f0"
+    ]
   },
-  "sema_id": "sema:Motivejump#mh:SHA-256:1820067b431c8fb5a0ff6014b7b19182c47fc9e9ed8de61b841b856465cb21f0",
-  "sema_ref": "Motivejump#1820",
-  "sema_stub": "1820",
+  "sema_id": "sema:Motivejump#mh:SHA-256:318d455e41a5d5001569a2c3a6353511bf74c974c92cc0731dca81761f426282",
+  "sema_ref": "Motivejump#318d",
+  "sema_stub": "318d",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:9d571de25c969ba91b52cd4623fe33348d0b20778e7242209dc553ade2933b5c"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "LocalizedLearning",
-  "mechanism": "A learning process that performs the {{act}} of routing a {{feedback_signal}} to the {{solver_manifest}} identity that produced the result, and to no other. Attribution happens at the runtime node that failed; the update is keyed to the manifest that node instantiates, so the learning outlives the container. Partitioning updates this way prevents the catastrophic interference common in monolithic models.",
+  "mechanism": "Resolve the {{feedback_signal}} to its producing runtime node from the evaluated solution and task. Route the learning {{act}} only to the {{solver_manifest}} identity instantiated by that node. Withhold an update if attribution is missing or ambiguous.",
   "gloss": "Partitioned feedback router for solver learning",
   "failure_modes": [
     "Echo Chamber: A specialist solver over-optimizes for its narrow metric, ignoring global context.",
@@ -10,7 +10,7 @@
   ],
   "invariants": [
     "Isolation: an update attributed to one solver cannot alter another solver's memory.",
-    "Attribution: every feedback signal identifies the solver that produced the result."
+    "Each applied update has one identified producer for the evaluated result."
   ],
   "_meta": {
     "tier": 2,
@@ -20,26 +20,27 @@
       "sema:LocalizedLearning#mh:SHA-256:14502d62b7a331dbcb80bfdf6ab07f911cfb94b80788933e83119d787ec4fe37",
       "sema:LocalizedLearning#mh:SHA-256:1eec33d8fc081000b2c5927b7cfc2d4e6a8835fc9e0d46e051bb7ee34541cbdf",
       "sema:LocalizedLearning#mh:SHA-256:d85eb389650b50414a74e396d61b86ed0966e9777b85ff05d3c8f3b69208aa17",
-      "sema:LocalizedLearning#mh:SHA-256:868bb747edec043a9ff7b7716e716d4269b635af0945c73dc970c53aa7595b6b"
+      "sema:LocalizedLearning#mh:SHA-256:868bb747edec043a9ff7b7716e716d4269b635af0945c73dc970c53aa7595b6b",
+      "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950"
     ],
     "path": [
       "Mind",
       "Memory"
     ]
   },
-  "sema_id": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-  "sema_ref": "LocalizedLearning#a6db",
-  "sema_stub": "a6db",
+  "sema_id": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
+  "sema_ref": "LocalizedLearning#1e2c",
+  "sema_stub": "1e2c",
   "signature": [
     "Act(FeedbackSignal)"
   ],
   "dependencies": {
     "accepts": {
-      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:69647a84ed114fda3cc3c10c14161dac2adee6010792b293d20b9c36ec1c6a18"
+      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:264b52b9b9d4aad947a37848efacb607401bf24a7a15a3a7dabe8554526618da"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920"
+      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad"
     }
   },
   "sema_layer": "Mind",

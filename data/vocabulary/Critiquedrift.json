@@ -19,16 +19,19 @@
     "tier": 2,
     "related": [
       "Callshort",
-      "Jester#1bec"
+      "Jester"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Critiquedrift#mh:SHA-256:bd7c044fc9f6b5f9b18dcccc3916f6a56d0e876b4b87d8c2ea5cb4447ff6e36c"
+    ]
   },
-  "sema_id": "sema:Critiquedrift#mh:SHA-256:bd7c044fc9f6b5f9b18dcccc3916f6a56d0e876b4b87d8c2ea5cb4447ff6e36c",
-  "sema_ref": "Critiquedrift#bd7c",
-  "sema_stub": "bd7c",
+  "sema_id": "sema:Critiquedrift#mh:SHA-256:c719d74442ce759de8dce465229677fccce739779235f14c6961b05970247de6",
+  "sema_ref": "Critiquedrift#c719",
+  "sema_stub": "c719",
   "dependencies": {
     "references": {
-      "critique": "sema:Critique#mh:SHA-256:646b71acb10a6b7f0874f3d5c7977c44d253f29f9c1231c974d85c7fba131980"
+      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a"
     }
   },
   "sema_layer": "Mind",

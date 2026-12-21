@@ -1,6 +1,6 @@
 {
   "handle": "EntropyPump",
-  "mechanism": "A mechanism that prevents system stagnation by injecting {{entropy}} (randomness/noise) into decision-making processes. It acts as a counterbalance to convergence, ensuring that the system explores the solution space rather than getting stuck in local optima. By adding {{noise}}, it forces re-evaluation of settled states.",
+  "mechanism": "Introduce {{noise}} into a named target under a standing policy that increases opportunities for exploration. Use a declared source of {{entropy}} and limit the share of state perturbed in each injection.",
   "gloss": "Controlled randomization to escape convergence deadlocks",
   "failure_modes": [
     "Over-injection destabilizing productive {{equilibrium}}.",
@@ -11,19 +11,20 @@
     "ring": 1,
     "supersedes": [
       "sema:EntropyPump#mh:SHA-256:b9aefca2154e0e2912d1e64bb50a9db80b188c2aeceb385cf3350e4b4c7cdd63",
-      "sema:EntropyPump#mh:SHA-256:31cfc8a45ee0ea7751661386771342dc841503e4f1af65400f1f6bb95f9cd9b7"
+      "sema:EntropyPump#mh:SHA-256:31cfc8a45ee0ea7751661386771342dc841503e4f1af65400f1f6bb95f9cd9b7",
+      "sema:EntropyPump#mh:SHA-256:a1369712d823417e257e4306f53aa63a5dcd83b34a8f4093823578a2196eec56"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:EntropyPump#mh:SHA-256:a1369712d823417e257e4306f53aa63a5dcd83b34a8f4093823578a2196eec56",
-  "sema_ref": "EntropyPump#a136",
-  "sema_stub": "a136",
+  "sema_id": "sema:EntropyPump#mh:SHA-256:d95f67415aa68da920789363f14eadf228aa83a081ba415d8a6b51a5072349b1",
+  "sema_ref": "EntropyPump#d95f",
+  "sema_stub": "d95f",
   "invariants": [
     "Names the target it injects {{noise}} into.",
-    "Injects at most `max_injection`, so a productive {{equilibrium}} survives the perturbation.",
+    "Each injection perturbs at most max_injection of the target state.",
     "Runs as a standing counterbalance to convergence, not on a detected stall."
   ],
   "parameters": [
@@ -36,9 +37,9 @@
   ],
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae",
-      "equilibrium": "sema:Equilibrium#mh:SHA-256:4f036318bc81500ad159994d9ab7efbec87883eccecb18e64ede15cde3e099d2",
-      "noise": "sema:Noise#mh:SHA-256:fd120b472352611acc251c4c87b08d06ae1187f9f4775d8a69b4ff9b326d2569"
+      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a",
+      "equilibrium": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c",
+      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a"
     }
   },
   "sema_layer": "Infrastructure",

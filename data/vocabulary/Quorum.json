@@ -1,60 +1,61 @@
 {
   "handle": "Quorum",
-  "mechanism": "A threshold-checking primitive. Validates if a count of {{ballot}} signals exceeds a required number (K). It does not negotiate; it simply counts. Used as a gating function for higher-level protocols.",
+  "mechanism": "Compare the number of distinct eligible participants in one round with the required count K. In a vote, count at most one valid {{ballot}} per participant regardless of choice. Report whether the count is at least K.",
   "gloss": "Minimum participation threshold",
   "failure_modes": [
-    "Veto threshold tuning is hard - too low enables cheap blocking, too high makes it useless.",
-    "Strategic abstention to avoid commitment.",
-    "Deadline pressure enables rushing bad proposals through."
+    "An ineligible or duplicate participant inflates the count.",
+    "An approval count is substituted for participation.",
+    "Participation from different rounds is combined."
   ],
   "invariants": [
     "K cannot decrease mid-vote."
   ],
   "preconditions": [
-    "N agents in voting set.",
-    "K threshold defined where K \u2264 N.",
-    "Proposal formulated."
+    "A roster of N eligible participants is defined for this round.",
+    "K is an integer from 1 through N.",
+    "The round and what counts as participation are defined."
   ],
   "postconditions": [
-    "Result selected (approve/reject/timeout)",
-    "Voting tally recorded"
+    "The threshold is met exactly when the eligible participation count is at least K.",
+    "The participation count is recorded."
   ],
   "parameters": [
     {
       "name": "k",
       "type": "Integer",
       "range": "[1, total_members]",
-      "description": "Required count of affirmative {{ballot}}s. A count, matching the invariant and preconditions. Sub-majority values are legitimate \u2014 an any-one-approves gate is a quorum of 1."
+      "description": "Minimum number of distinct eligible participants."
     },
     {
       "name": "total_members",
       "type": "Integer",
-      "range": "[3, 100]",
+      "range": "positive integers",
       "description": "Eligible participants (N)"
     }
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:LazyConsensus#mh:SHA-256:7bd765a60e8b663fb8f3bd3abb5ada96b0be7ceb21b21ea656724138456447b1"
+      "LazyConsensus"
     ],
     "ring": 0,
     "supersedes": [
       "sema:Quorum#mh:SHA-256:29b46f238f70cc3f2126e8bd35ff531aa7ae65e0d3ab1d7d7cc794fa7155127d",
       "sema:Quorum#mh:SHA-256:d634d5cf0f165f708a5f39e54d8ad42716c11e21189459585468a294d2ebc7bc",
-      "sema:Quorum#mh:SHA-256:c6a5b21dbe9b2c1fa46e5e67505041c92048a0a687f5703efa45486b51c56957"
+      "sema:Quorum#mh:SHA-256:c6a5b21dbe9b2c1fa46e5e67505041c92048a0a687f5703efa45486b51c56957",
+      "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-  "sema_ref": "Quorum#2a33",
-  "sema_stub": "2a33",
+  "sema_id": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
+  "sema_ref": "Quorum#9882",
+  "sema_stub": "9882",
   "dependencies": {
     "accepts": {
-      "ballot": "sema:Ballot#mh:SHA-256:e0e4a34b48dba4669e09b04c4b8c3202f95c878fc26c29480a298012753b1f3c"
+      "ballot": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116"
     }
   },
   "sema_layer": "Infrastructure",

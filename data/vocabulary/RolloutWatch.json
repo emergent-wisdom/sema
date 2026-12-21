@@ -1,23 +1,24 @@
 {
   "handle": "RolloutWatch",
   "gloss": "Continuous verification of deployed state against manifest",
-  "mechanism": "The final {{state}} of workflow orchestration. It implements {{monitor}} by using {{observe}} to track the deployed {{solution}}'s performance on the {{system}} against the 'Definition of Done' defined in the {{rollout_manifest}}. If reality deviates from the plan (e.g., error rate spikes), it routes evidence back upstream via a {{monitor_report}}. It closes the feedback {{loop}}.",
+  "mechanism": "Run {{monitor}} on the deployed {{solution}}. Use a {{loop}} to {{observe}} the live {{system}} and compare its {{state}} with the criteria bound to this deployment and its {{rollout_manifest}}. Report deviations and missing observations upstream in a {{monitor_report}}.",
   "signature": [
     "Observe(System, RolloutManifest)"
   ],
   "invariants": [
-    "Fidelity: Metrics must accurately reflect the 'Definition of Done'.",
-    "Actionability: Alerts must be routed to an agent capable of fixing them."
+    "Use metrics corresponding to the declared criteria for this deployment. Identify every unchecked criterion and keep it open.",
+    "Actionability: Alerts must be routed to an agent capable of fixing them.",
+    "Observe repeatedly on the declared schedule, preserving observed values. Route evidence of deviations upstream."
   ],
   "preconditions": [
-    "Rollout complete",
+    "Rollout complete with an identified deployment, its record and declared acceptance criteria.",
     "Telemetry active"
   ],
   "postconditions": [
-    "MonitorReport artifact generated"
+    "Produce a report bound to this manifest, identifying coverage and any deviations."
   ],
   "failure_modes": [
-    "Alert Fatigue: Too many false positives ignore real issues.",
+    "Frequent false alerts lead recipients to ignore genuine deviations.",
     "Lagging Indicators: Detecting failure after damage is done.",
     "Silent Failure: Metrics look good but user experience is broken."
   ],
@@ -32,33 +33,34 @@
     "supersedes": [
       "sema:RolloutWatch#mh:SHA-256:5b2db93248ae390eb136b9a06f21cc6f6c2a87fa676d015a2a8d0fa64c2c4dc1",
       "sema:RolloutWatch#mh:SHA-256:fb6e194752fe142c36efd550427b0aa6e0041bb15a44ca95c94e85c297be15eb",
-      "sema:RolloutWatch#mh:SHA-256:fc5f0e53396d2c563d81bf111215849186491ba12e06c909296c76f7ec9a6772"
+      "sema:RolloutWatch#mh:SHA-256:fc5f0e53396d2c563d81bf111215849186491ba12e06c909296c76f7ec9a6772",
+      "sema:RolloutWatch#mh:SHA-256:e8baa1d88901961450ea3e254e2da79075e8c8eb27d8e1d1de0a8f14f4f8ebfa"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:RolloutWatch#mh:SHA-256:e8baa1d88901961450ea3e254e2da79075e8c8eb27d8e1d1de0a8f14f4f8ebfa",
-  "sema_ref": "RolloutWatch#e8ba",
-  "sema_stub": "e8ba",
-  "extends": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f",
+  "sema_id": "sema:RolloutWatch#mh:SHA-256:2a5ee861529b903383baf708f3a5c2d8aa989aecd86fe483d87fbad92bee34c1",
+  "sema_ref": "RolloutWatch#2a5e",
+  "sema_stub": "2a5e",
+  "extends": "sema:Monitor#mh:SHA-256:639cb5d78e449efaa50a5d343c2b3b362634da266ad33b7d03e1354d240627ee",
   "dependencies": {
     "accepts": {
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10"
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:916f40418a0728736d1d7328fc26882e728e0c0c258be7a9519cb2aa5b39efda"
     },
     "composes_with": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96"
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
+      "observe": "sema:Observe#mh:SHA-256:ba494a109d1be75526c61ae323b12353ec40eb715fb22d8c3c61d8bed68c52a3"
     },
     "references": {
-      "monitor": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
+      "monitor": "sema:Monitor#mh:SHA-256:639cb5d78e449efaa50a5d343c2b3b362634da266ad33b7d03e1354d240627ee",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     },
     "yields": {
-      "monitor_report": "sema:MonitorReport#mh:SHA-256:ef8eb14dc742f1f936915d8d17899e35cb0a400968f7e8c6a150a84fe35422f3"
+      "monitor_report": "sema:MonitorReport#mh:SHA-256:a6ab46c89a5355af76e71299357e1120bf02c5a3eb387c19074f7e51d7e23461"
     }
   },
   "sema_layer": "Society",

@@ -1,6 +1,6 @@
 {
   "handle": "UniversalSolverTree",
-  "mechanism": "The theoretical aggregation of all valid {{solver_tree}}s across all agents in the system. Represents the total epistemological state of {{problem}}-solving knowledge \u2014 the collective wisdom. Any specific problem-solving effort is a traversal or instantiation of a sub-graph within the Universal {{tree}}. The name records decomposition's rooted origin, not the final topology: one {{solver_node}} strategy may serve several parents, so fan-in, deduplication and multi-parent reuse make the aggregate a rooted, acyclic directed graph. Only bounded execution protocols inside it may cycle, as when a generating and a verifying solver iterate until a gate clears; the persistent topology stays acyclic. Enables cross-agent learning: identifying redundant efforts, reusing proven {{solver_node}} strategies, and sharing {{solution}}s. The ground truth against which {{localized_learning}} updates integrate.",
+  "mechanism": "A logical aggregation of {{solver_tree}} instances for {{problem}} solving across agents. Each decomposition starts as a {{tree}}. Reusing a {{solver_node}} across parents yields a rooted acyclic graph. Agents can share a {{solution}}, detect redundant work and integrate {{localized_learning}} under common identifiers.",
   "gloss": "Collective knowledge graph of all problem-solving",
   "failure_modes": [
     "Fragmentation: Parts of the universal tree become inaccessible across agent boundaries.",
@@ -22,7 +22,8 @@
       "sema:UniversalSolverTree#mh:SHA-256:7361e8ea2303b8cd0970fe167548cbf9c86f7f418f175424906f563db22729ae",
       "sema:UniversalSolverTree#mh:SHA-256:a6cba3ba713ffd1c7f97e090ec45e5f1389f55a280847a1b62c56dbe7707106a",
       "sema:UniversalSolverTree#mh:SHA-256:32f92696f93c53120145b8dc786a24571f0114d90ffe472f6484998451553258",
-      "sema:UniversalSolverTree#mh:SHA-256:655a49fa239b7212e4868051ef01f7cfebd032be8ff2226c0beec106086a9fc7"
+      "sema:UniversalSolverTree#mh:SHA-256:655a49fa239b7212e4868051ef01f7cfebd032be8ff2226c0beec106086a9fc7",
+      "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727"
     ],
     "path": [
       "Society",
@@ -38,9 +39,12 @@
       "trees": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
-        "description": "All SolverTree refs"
+        "description": "All SolverTree refs",
+        "uniqueItems": true,
+        "minItems": 1
       },
       "global_solutions": {
         "type": "array",
@@ -51,17 +55,17 @@
       }
     }
   },
-  "sema_id": "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727",
-  "sema_ref": "UniversalSolverTree#f9fb",
-  "sema_stub": "f9fb",
+  "sema_id": "sema:UniversalSolverTree#mh:SHA-256:d43e3202326b8872bd9c7426a61d05af95ae9e99b99be090411d34755b32d515",
+  "sema_ref": "UniversalSolverTree#d43e",
+  "sema_stub": "d43e",
   "dependencies": {
     "references": {
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-      "solver_tree": "sema:SolverTree#mh:SHA-256:e275a01a2ced22c7412f23780f4bfa84ca171e9184f29d65336c24baddcc4052",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
+      "solver_tree": "sema:SolverTree#mh:SHA-256:8388ba2a0fe7206860e403cadb26b6a4f4248bdfaab81c26dd7d4abad1cc0f16",
+      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
     }
   },
   "sema_layer": "Society",

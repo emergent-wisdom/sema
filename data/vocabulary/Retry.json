@@ -1,6 +1,6 @@
 {
   "handle": "Retry",
-  "mechanism": "Intelligent re-attempt of failed coordination with failure-informed strategy. After BREAK + COMPENSATE, agent evaluates: (1) CLASSIFY failure\u2014transient (timeout, rate-limit, network blip) vs persistent (capability gap, protocol mismatch, explicit rejection). (2) CHECK retry_hint from BREAK (partner may say 'don't retry' or 'wait 30s'). (3) CONSULT failure_history\u2014same error repeating? {{circuit_breaker}} threshold reached? (4) COMPUTE {{backoff}}\u2014adaptive based on failure type: transient uses {{exponential_backoff}}, persistent uses longer fixed delay or triggers abort. (5) VERIFY changed_conditions\u2014has something changed that makes retry worthwhile? (6) EXECUTE retry if within budget and conditions favor success, else ABORT with retry_exhausted status. Retry CARRIES FORWARD: failure context, partner state observations, environmental data. Retry RESETS: coordination state (fresh start, don't resume mid-stream). It handles transient failures by re-queuing the task, distinguishing them from terminal failures that trigger {{break}} and {{compensate}}.",
+  "mechanism": "Classify each failure and consult prior outcomes, any partner retry hint and any {{circuit_breaker}}. End interrupted coordination with {{break}} and {{compensate}} where needed. Reconcile uncertain effects before risking a duplicate. Select {{backoff}} by failure type, for example {{exponential_backoff}} for transient faults. Reassess changed conditions. On refusal, terminal failure, exhausted budget or unsafe retry, stop and report the reason. Otherwise start fresh coordination with the failure history, partner observations and environmental context preserved.",
   "gloss": "Classified re-attempt with backoff conditioned on failure type",
   "failure_modes": [
     "Misclassifying persistent failure as transient (wastes retry budget).",
@@ -25,8 +25,7 @@
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "Plateauturn#240d"
+      "Plateauturn"
     ],
     "ring": 1,
     "supersedes": [
@@ -34,7 +33,8 @@
       "sema:Retry#mh:SHA-256:07b7eedd84065dbf822183e0ae1512edb92caa0867bf7c9225b85371721d0091",
       "sema:Retry#mh:SHA-256:79b69773b2fdd6fc81b1205d1088e9df841db683a982e079fc2dca97f4818804",
       "sema:Retry#mh:SHA-256:9e178c29dd1aa774432d8eb6e87fb2e93ab5b1a6db9582f737ad60e9ddf56053",
-      "sema:Retry#mh:SHA-256:5e7921bf0dc8d896f922c3e163156be786471af8cfdfbfc8ec22dd5e0e68ab2a"
+      "sema:Retry#mh:SHA-256:5e7921bf0dc8d896f922c3e163156be786471af8cfdfbfc8ec22dd5e0e68ab2a",
+      "sema:Retry#mh:SHA-256:4f9fdfc5b1dafd31221e9426d62c02af80c6356ef5b446eddd3f50da961d1aa2"
     ],
     "path": [
       "Mind",
@@ -45,22 +45,22 @@
     {
       "name": "max_attempts",
       "type": "Integer",
-      "range": "[1, 10]",
-      "description": "Attempts before giving up. Referenced by the third invariant, which previously named a Max_Retries nothing defined."
+      "range": "positive integers",
+      "description": "Total attempts including the initial attempt."
     }
   ],
-  "sema_id": "sema:Retry#mh:SHA-256:4f9fdfc5b1dafd31221e9426d62c02af80c6356ef5b446eddd3f50da961d1aa2",
-  "sema_ref": "Retry#4f9f",
-  "sema_stub": "4f9f",
+  "sema_id": "sema:Retry#mh:SHA-256:2dd6765165fe5933b52b9cdf3a89d1f678bb037eb4134cc640dbe47fd9bd7da9",
+  "sema_ref": "Retry#2dd6",
+  "sema_stub": "2dd6",
   "dependencies": {
     "composes_with": {
-      "exponential_backoff": "sema:ExponentialBackoff#mh:SHA-256:f5e5ff69408a272184da86cf5698f6675e9dfe2aa47917616a695e117602b828"
+      "exponential_backoff": "sema:ExponentialBackoff#mh:SHA-256:b9bfc02fc86ba10b7e5b56470480464a46b19604cd1d979c78af5778ae56ec35"
     },
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "break": "sema:Break#mh:SHA-256:5003e128ac02e7835d2094d72dc929ce4c96819b56ef167c2ca8da9f16aa402a",
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76",
-      "compensate": "sema:Compensate#mh:SHA-256:4b87623f38564fcc95b87d2cbf5df2f5ff41ef27e617ccafd76c7b7896b144e7"
+      "break": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
+      "compensate": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08"
     }
   },
   "sema_layer": "Mind",

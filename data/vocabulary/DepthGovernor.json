@@ -1,9 +1,9 @@
 {
   "handle": "DepthGovernor",
-  "mechanism": "Entropy-Bounded Recursion: Decomposition depth is not fixed but governed by informational entropy. {{agent}} measures uncertainty of current {{plan}}. If entropy exceeds `entropy_threshold`, {{decompose}} further; below it, execute. Stop thinking when uncertainty drops below action cost. Depth is a function of ambiguity, bounded by `max_depth` only as a backstop. It acts as the termination {{condition}} for {{recursion_dive}}, halting descent when informational entropy drops below the threshold.",
+  "mechanism": "The {{agent}} measures normalized uncertainty for the current {{plan}}. For each step of {{recursion_dive}}, use this {{condition}} to {{decompose}} further only when uncertainty exceeds entropy_threshold and the current depth is below max_depth. Stop descent otherwise.",
   "gloss": "Entropy-based stopping condition for recursion",
   "failure_modes": [
-    "Ambiguity {{loop}}: entropy never drops because the {{problem}} is inherently subjective, so descent runs to `max_depth` and acts on an unresolved plan.",
+    "An ambiguous {{problem}} keeps uncertainty high and runs the {{loop}} to the cap with an unresolved plan.",
     "Miscalculated entropy leads to premature action.",
     "Estimation overhead: measuring entropy costs more than the decomposition it avoids."
   ],
@@ -17,13 +17,13 @@
       "name": "entropy_threshold",
       "type": "Float",
       "range": "[0.1, 0.5]",
-      "description": "Stop when uncertainty below this"
+      "description": "Normalized uncertainty at or below which descent stops."
     },
     {
       "name": "max_depth",
       "type": "Integer",
       "range": "[3, 20]",
-      "description": "Hard limit on recursion"
+      "description": "Greatest reachable depth, counting the root as zero."
     }
   ],
   "_meta": {
@@ -35,25 +35,26 @@
       "sema:DepthGovernor#mh:SHA-256:a3e937d651c99333315d333034b3a3be136376bfc1a5139cc758f218640cfc87",
       "sema:DepthGovernor#mh:SHA-256:96cf874e588e4260c67abf3b8cdca5a0234d9b6a637e1c7981b7f77025668c93",
       "sema:DepthGovernor#mh:SHA-256:8ffa2c512f4ac7e6b51a53adf4e8208e6dff587c4d954294b0f4cc35ab8f9e89",
-      "sema:DepthGovernor#mh:SHA-256:c4ad7271dc734ab16e034e854231c12d64be68f37860b1f8f2d9e11324ab1b8e"
+      "sema:DepthGovernor#mh:SHA-256:c4ad7271dc734ab16e034e854231c12d64be68f37860b1f8f2d9e11324ab1b8e",
+      "sema:DepthGovernor#mh:SHA-256:5b24d810ede53e7e6716e3e20e7c28cf578f171845af2358344c25f0c56b7b75"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:DepthGovernor#mh:SHA-256:5b24d810ede53e7e6716e3e20e7c28cf578f171845af2358344c25f0c56b7b75",
-  "sema_ref": "DepthGovernor#5b24",
-  "sema_stub": "5b24",
+  "sema_id": "sema:DepthGovernor#mh:SHA-256:2bbb39fbdf9750faf2ea68a2b33242f6972916b603bbb2a5516583d514aca8f7",
+  "sema_ref": "DepthGovernor#2bbb",
+  "sema_stub": "2bbb",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
       "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:a86f17bad949a7a5405f04b4bc43a3e6be28c5c31e8328ccf178fa292719d754"
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:ff1f1d8a79433a5c1724e04ff766f70e277d2a7ba51ec3993c5c9489577dc525"
     }
   },
   "sema_layer": "Mind",

@@ -7,7 +7,7 @@
     "Spec Drift: The spec does not accurately reflect the true goal."
   ],
   "invariants": [
-    "Non-Compensatory: Score(A) = 0 if any(Criterion) == Fail",
+    "Non-compensatory: every criterion must pass for acceptance. Any failure forces the acceptance score to zero.",
     "Typed Output: Result must match schema, not free text"
   ],
   "parameters": [
@@ -30,7 +30,8 @@
     "supersedes": [
       "sema:AcceptSpec#mh:SHA-256:70ddc45d00abda5ec5b7475b080d252f01c3db589490498563621665444293f1",
       "sema:AcceptSpec#mh:SHA-256:c1565bf022e5596a447f7c9d9687ac3cbf1e6960f871be16f386eec02b5df2c4",
-      "sema:AcceptSpec#mh:SHA-256:a72492b72aac16bd5598ec5bfb9e0dffd7a53039c3217105996fa5cf062568f5"
+      "sema:AcceptSpec#mh:SHA-256:a72492b72aac16bd5598ec5bfb9e0dffd7a53039c3217105996fa5cf062568f5",
+      "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc"
     ],
     "path": [
       "Infrastructure",
@@ -47,37 +48,73 @@
         "type": "array",
         "items": {
           "type": "object",
+          "required": [
+            "name",
+            "rule",
+            "reframing_hint"
+          ],
           "properties": {
             "name": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reframing_hint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
             },
             "threshold": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Minimum acceptable score for this criterion"
+              "description": "Comparison value or set in the metric domain"
             },
             "comparator": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "<",
+                "<=",
+                "=",
+                ">=",
+                ">",
+                "in",
+                "not_in"
+              ],
+              "description": "How to compare against threshold"
             }
+          },
+          "dependencies": {
+            "metric": [
+              "threshold",
+              "comparator"
+            ],
+            "threshold": [
+              "metric",
+              "comparator"
+            ],
+            "comparator": [
+              "metric",
+              "threshold"
+            ]
           }
         },
-        "description": "Non-compensatory acceptance criteria"
-      },
-      "timeout": {
-        "type": "string",
-        "description": "Max validation wait time"
+        "description": "Non-compensatory acceptance criteria",
+        "minItems": 1
       }
     }
   },
-  "sema_id": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-  "sema_ref": "AcceptSpec#37fa",
-  "sema_stub": "37fa",
+  "sema_id": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+  "sema_ref": "AcceptSpec#2702",
+  "sema_stub": "2702",
   "dependencies": {
     "references": {
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
     }
   },
   "sema_layer": "Infrastructure",

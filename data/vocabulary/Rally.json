@@ -1,16 +1,16 @@
 {
   "handle": "Rally",
-  "mechanism": "Ad-hoc group-formation {{protocol}}. An initiator broadcasts RALLY with group requirements encoded as an {{accept_spec}}, participant {{selection_criteria}}, `deadline`, `min_participants`, and `max_participants`. Responders submit tentative ENLIST messages. Before `deadline`, the initiator closes ENLIST intake, executes {{select}} over the responders using the participant criteria with `limit = max_participants`, sends MUSTER to those selected, and collects confirmations. Confirmation closes when every selected responder has replied or at `deadline`; only selected responders who confirm by then count toward `min_participants`. Rally then yields one {{outcome}} whose `outcome_id` identifies this Rally run. If fewer than `min_participants` confirmed, `outcome.value` records `{status: dissolved, confirmed_participants}` and no `context_id`. Otherwise the initiator mints a fresh `context_id`; `outcome.value` records `{status: formed, confirmed_participants, context_id}`, and every confirmed participant receives that same `context_id`.",
+  "mechanism": "An initiator broadcasts a group formation {{protocol}} with an {{accept_spec}}, {{selection_criteria}}, deadline and participant bounds. Collect tentative ENLIST replies. Before the deadline close intake, apply {{select}} to distinct responders in the declared order with limit max_participants, and send MUSTER to those selected. Close confirmation after processing the last selected reply or on reaching the deadline, whichever comes first. Include replies received at the deadline. Deliver a single {{outcome}} with status, confirmed_participants and, only on formation, context_id in its value.",
   "gloss": "Enable ad-hoc multi-party coordination",
   "failure_modes": [
-    "Flaking: Responders ENLIST tentatively but selected responders fail to confirm at MUSTER before `deadline`.",
-    "Under-quorum: Fewer than `min_participants` selected responders confirm before MUSTER confirmation closes, so no group forms."
+    "Flaking occurs when selected responders who enlisted fail to confirm by close.",
+    "The group dissolves when confirmed membership falls below min_participants at close."
   ],
   "invariants": [
     "`2 <= min_participants <= max_participants <= 10000`.",
     "Exactly one {{outcome}} is yielded per Rally run, and its `outcome_id` identifies that run.",
-    "`outcome.value.confirmed_participants` contains exactly the responders selected under {{selection_criteria}} who confirmed before MUSTER confirmation closed.",
-    "`outcome.value.status` is `formed` if and only if at least `min_participants` selected responders confirmed before confirmation closed.",
+    "outcome.value.confirmed_participants lists exactly once each selected responder who confirmed in this run by confirmation close.",
+    "outcome.value.status is formed if and only if at least min_participants distinct selected responders confirmed by close. Otherwise it is dissolved.",
     "A formed {{outcome}} carries exactly one `context_id`, fresh to that Rally run and shared with every confirmed participant; a dissolved outcome carries none."
   ],
   "preconditions": [
@@ -50,29 +50,30 @@
       "sema:Rally#mh:SHA-256:c284735a8954e84a3b4ce89a685b304490cac103dc3abaf14f9d7a035a3e2dc5",
       "sema:Rally#mh:SHA-256:48a037eb8da9aa05db6d44c4827ed1a243eb07ff0be810b8b8792b05e0419430",
       "sema:Rally#mh:SHA-256:f2d67002a3d5ca0f6e0e61343ba41b800d3211249f3ab513984af2699df7d8d5",
-      "sema:Rally#mh:SHA-256:9ee797cd797df62b9883ead618c35eb8d8a5e86c171630cdc8f8ecc6066d6a89"
+      "sema:Rally#mh:SHA-256:9ee797cd797df62b9883ead618c35eb8d8a5e86c171630cdc8f8ecc6066d6a89",
+      "sema:Rally#mh:SHA-256:3ef1a658874f6a5333a43d3362227b9ae446ee11e78868a33678cdf064b8fb35"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:Rally#mh:SHA-256:3ef1a658874f6a5333a43d3362227b9ae446ee11e78868a33678cdf064b8fb35",
-  "sema_ref": "Rally#3ef1",
-  "sema_stub": "3ef1",
+  "sema_id": "sema:Rally#mh:SHA-256:8f568029b71a674832631d0af3317bd961cd54987c8429315b9ec9671b192583",
+  "sema_ref": "Rally#8f56",
+  "sema_stub": "8f56",
   "dependencies": {
     "accepts": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "selection_criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "selection_criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4"
     },
     "composes_with": {
-      "select": "sema:Select#mh:SHA-256:decf9c05490dc5e6b372c5dbb7d89d2285fdd832714fc992b10fdbd6b7c2c2e3"
+      "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba"
     },
     "references": {
       "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
     },
     "yields": {
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03"
+      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3"
     }
   },
   "sema_layer": "Society",

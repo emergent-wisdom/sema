@@ -3,7 +3,7 @@
   "gloss": "Keep the reasons behind a shared decision readable by everyone it binds",
   "mechanism": "Each shared {{decision}} is recorded with its reasons, the alternatives rejected and why, and who decided, in a place everyone the decision binds can read. People who were not in the room can then follow, question or revisit it.",
   "invariants": [
-    "Each shared decision records its reasons, the rejected alternatives and who decided.",
+    "Record who decided, the reasons for the shared decision, and each rejected alternative with its reason for rejection.",
     "The record is readable by everyone the decision binds."
   ],
   "failure_modes": [
@@ -21,14 +21,17 @@
       "Reasonfade",
       "Costeer"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Reasoncommons#mh:SHA-256:0f525b57f046ea35d5343b68ccf33191b41ede5422f33c4d5da8c40f2ab5d1b6"
+    ]
   },
-  "sema_id": "sema:Reasoncommons#mh:SHA-256:0f525b57f046ea35d5343b68ccf33191b41ede5422f33c4d5da8c40f2ab5d1b6",
-  "sema_ref": "Reasoncommons#0f52",
-  "sema_stub": "0f52",
+  "sema_id": "sema:Reasoncommons#mh:SHA-256:50f642b63b8bec75d62c1e74f84ea74de4c2d3802f78a676d387a0d5f07605b3",
+  "sema_ref": "Reasoncommons#50f6",
+  "sema_stub": "50f6",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
     }
   },
   "sema_layer": "Society",

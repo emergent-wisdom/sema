@@ -1,20 +1,20 @@
 {
   "handle": "PatternSketch",
-  "mechanism": "A usage pattern where an {{agent}} references a canonical concept with explicit uncertainty and modifications. Instead of claiming strict conformance, the {{agent}} says 'It is APPROXIMATELY Pattern X, with DELTA Y'. This allows reusable vocabulary to be used in 'messy' reality without breaking rigor. It provides a {{skeleton_of_thought}} version of a pattern, allowing usage before the full rigorous definition is complete.",
+  "mechanism": "An {{agent}} cites an exact base, marks uncertainty about the fit and states the differences. Identify what would settle the open points.",
   "gloss": "Progressive formalization of meaning",
   "failure_modes": [
     "Drift.",
-    "If Sketches never harden into Canonical patterns, the vocabulary degrades."
+    "An approximation is silently promoted to full conformance."
   ],
   "invariants": [
-    "Confidence Awareness: If Confidence < 1.0, Tests are treated as advisory",
+    "Treat uncertain tests of fit as advisory for that approximation. Keep unaffected requirements and independent gates in force.",
     "Explicit Delta: Must list exactly what differs from the canonical base"
   ],
   "preconditions": [
     "Canonical pattern exists"
   ],
   "postconditions": [
-    "Meaning communicated with error bars"
+    "Communicate the proposed meaning, deviations, uncertainty and path to resolution."
   ],
   "_meta": {
     "tier": 1,
@@ -22,20 +22,20 @@
     "supersedes": [
       "sema:PatternSketch#mh:SHA-256:f8fd94a51759adfbabbf38b704d132e010071b3aceb6b3e2378be9a0823336d2",
       "sema:PatternSketch#mh:SHA-256:645a57786fb81774821f2236af08b0ef9b28de93a044d2a3ea48915c43be9f21",
-      "sema:PatternSketch#mh:SHA-256:99d424d292ce9761fe55113ebe07e37a036916c73c3c95238f8116947acd033d"
+      "sema:PatternSketch#mh:SHA-256:99d424d292ce9761fe55113ebe07e37a036916c73c3c95238f8116947acd033d",
+      "sema:PatternSketch#mh:SHA-256:c5dac0cdf7943f08c9107ed5382d5776a9a4fe3a3bd836fad74065a25274d9c5"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:PatternSketch#mh:SHA-256:c5dac0cdf7943f08c9107ed5382d5776a9a4fe3a3bd836fad74065a25274d9c5",
-  "sema_ref": "PatternSketch#c5da",
-  "sema_stub": "c5da",
+  "sema_id": "sema:PatternSketch#mh:SHA-256:e2cb7fdc3691eaf790d3e3272ba6d0718d31d7dafb76d207aeee0dc1282d550f",
+  "sema_ref": "PatternSketch#e2cb",
+  "sema_stub": "e2cb",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "skeleton_of_thought": "sema:SkeletonOfThought#mh:SHA-256:546fddc8b06269b0fbc3c38475df6e688242ac0f6d586bd597bf20655413f874"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
     }
   },
   "sema_layer": "Society",

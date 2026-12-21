@@ -9,11 +9,13 @@
     "properties": {
       "role_id": {
         "type": "string",
-        "description": "Unique role identifier"
+        "description": "Unique role identifier",
+        "pattern": "\\S"
       },
       "function": {
         "type": "string",
-        "description": "Expected contribution of an occupant in context"
+        "description": "Expected contribution of an occupant in context",
+        "pattern": "\\S"
       },
       "permissions": {
         "type": "array",
@@ -42,22 +44,23 @@
       "sema:Role#mh:SHA-256:456d385ea60f9f4df82bdefec9bfc215acedb1ae7acff5bdf6d79730bc15d12a",
       "sema:Role#mh:SHA-256:6877fadfd0ca68b67a16eb3378ff7bf9bdb92ecb7ef1ec0c99cafaac407f46fb",
       "sema:Role#mh:SHA-256:80dff5a7dd9afaf02aeedfe83bf88eef0062d47b630f21b49c79ecac232363a4",
-      "sema:Role#mh:SHA-256:14013c8943992b44dc09aae9e21e975ac0c182e099ca5832ed133e9af14ccbae"
+      "sema:Role#mh:SHA-256:14013c8943992b44dc09aae9e21e975ac0c182e099ca5832ed133e9af14ccbae",
+      "sema:Role#mh:SHA-256:262ab6d2c03de5beab24c98cb3168948a3bb043a6a81b68237ab53919d153999"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Absentseat#d6ab"
+      "Absentseat"
     ]
   },
-  "sema_id": "sema:Role#mh:SHA-256:262ab6d2c03de5beab24c98cb3168948a3bb043a6a81b68237ab53919d153999",
-  "sema_ref": "Role#262a",
-  "sema_stub": "262a",
+  "sema_id": "sema:Role#mh:SHA-256:92b173c8294206284e807031f73a3ab5c65dff37b6620543b49864963c83af7c",
+  "sema_ref": "Role#92b1",
+  "sema_stub": "92b1",
   "dependencies": {
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
     }
   },
   "sema_layer": "Infrastructure",

@@ -20,16 +20,19 @@
     "tier": 2,
     "related": [
       "Lucence",
-      "LeastToMost#942d"
+      "LeastToMost"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Farsimple#mh:SHA-256:220993e41362dea99d41146c35b81e70e707f84c509b2271ae5e797f15bd0046"
+    ]
   },
-  "sema_id": "sema:Farsimple#mh:SHA-256:220993e41362dea99d41146c35b81e70e707f84c509b2271ae5e797f15bd0046",
-  "sema_ref": "Farsimple#2209",
-  "sema_stub": "2209",
+  "sema_id": "sema:Farsimple#mh:SHA-256:366beee0b49c9e4b7d5b2b12613d783a58e2a7f582878c2646d7a04b157b2952",
+  "sema_ref": "Farsimple#366b",
+  "sema_stub": "366b",
   "dependencies": {
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b"
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691"
     }
   },
   "sema_layer": "Mind",

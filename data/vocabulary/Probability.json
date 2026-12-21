@@ -1,6 +1,6 @@
 {
   "handle": "Probability",
-  "mechanism": "A measure of likelihood on [0,1] expressing the degree of belief or frequency with which an {{event}} is expected to occur. Forms the basis for risk assessment, decision-making under uncertainty, and Bayesian updating.",
+  "mechanism": "A likelihood in [0,1] assigned to a set of possible outcomes, such as the occurrence of an {{event}}. It can express degree of belief or frequency.",
   "gloss": "Likelihood measure for uncertain events",
   "invariants": [
     "Bounded: 0 \u2264 P \u2264 1",
@@ -15,7 +15,8 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Probability#mh:SHA-256:850f439bbe870068f2129226975bb980e6714af43e55295a5b9dff7fed40f133"
+      "sema:Probability#mh:SHA-256:850f439bbe870068f2129226975bb980e6714af43e55295a5b9dff7fed40f133",
+      "sema:Probability#mh:SHA-256:d16533629fc1edf3af11e947ff110077d224eae3176315e57732652ea8072102"
     ]
   },
   "data_schema": {
@@ -24,12 +25,12 @@
     "maximum": 1,
     "description": "Probability value between 0 and 1"
   },
-  "sema_ref": "Probability#d165",
-  "sema_id": "sema:Probability#mh:SHA-256:d16533629fc1edf3af11e947ff110077d224eae3176315e57732652ea8072102",
-  "sema_stub": "d165",
+  "sema_ref": "Probability#fea1",
+  "sema_id": "sema:Probability#mh:SHA-256:fea1ef248029032c8f538d9f4723e88365297327575fb3432ef0d6f40d452650",
+  "sema_stub": "fea1",
   "dependencies": {
     "references": {
-      "event": "sema:Event#mh:SHA-256:36757bd8344e1fd7161bd2f23d6588180fbaaf9cff5ef8be8a205effbf4438b6"
+      "event": "sema:Event#mh:SHA-256:4dcc0d65075ff6b97fd79324401deb7e70176110bb0ff72f144bd66050f71975"
     }
   },
   "sema_layer": "Infrastructure",

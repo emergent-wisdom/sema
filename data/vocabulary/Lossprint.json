@@ -20,17 +20,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Translate#31ed",
-      "Summarize#98db"
+      "Translate",
+      "Summarize"
     ],
-    "minted": "2026-10-05T20:03:20+02:00"
+    "minted": "2026-10-05T20:03:20+02:00",
+    "supersedes": [
+      "sema:Lossprint#mh:SHA-256:34c2067a057619d6d146ce794a720cb028da6b172ca93dc21efd19998729149b"
+    ]
   },
-  "sema_id": "sema:Lossprint#mh:SHA-256:34c2067a057619d6d146ce794a720cb028da6b172ca93dc21efd19998729149b",
-  "sema_ref": "Lossprint#34c2",
-  "sema_stub": "34c2",
+  "sema_id": "sema:Lossprint#mh:SHA-256:661579e95370f7e68063448b3e3fb815e0a95c0955b553d5bdda109743a9e23a",
+  "sema_ref": "Lossprint#6615",
+  "sema_stub": "6615",
   "dependencies": {
     "references": {
-      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e"
+      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:0f43df56763a6d335ac134ccf937ebf9c0fba1841f883a60871844c2ef016d8e"
     }
   },
   "sema_layer": "Mind",

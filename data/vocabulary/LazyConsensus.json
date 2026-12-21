@@ -9,7 +9,7 @@
   "invariants": [
     "Conflict resolution is pure: the same inputs always pick the same winner.",
     "Reverting a transaction cannot corrupt unrelated state.",
-    "Applies only to reversible or low-stakes actions.",
+    "Apply only to reversible operations with no irreversible external effects.",
     "Conflicts are actively detected, not merely handled if noticed."
   ],
   "preconditions": [
@@ -28,20 +28,21 @@
       "sema:LazyConsensus#mh:SHA-256:81a36b7edd2128ea672990d4487c64770b4da347d359cd217564514017fa9032",
       "sema:LazyConsensus#mh:SHA-256:1c07589188212ac8d7519eb64501c0e6c21d9028fc6a4026adf572b5b2db77ab",
       "sema:LazyConsensus#mh:SHA-256:cb1be5ea25df833482f581771c52a12c2f24b1865b13306e18f6423a99fa94f0",
-      "sema:LazyConsensus#mh:SHA-256:efa93926a2943a952c01702ccf4aae37ca7246d83767ccd17a05a55011892c92"
+      "sema:LazyConsensus#mh:SHA-256:efa93926a2943a952c01702ccf4aae37ca7246d83767ccd17a05a55011892c92",
+      "sema:LazyConsensus#mh:SHA-256:76f5f9d3c8e5301625d4732cc79aaacf4174d411ff1fd81c0fe67f8f78382789"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_ref": "LazyConsensus#76f5",
-  "sema_id": "sema:LazyConsensus#mh:SHA-256:76f5f9d3c8e5301625d4732cc79aaacf4174d411ff1fd81c0fe67f8f78382789",
-  "sema_stub": "76f5",
+  "sema_ref": "LazyConsensus#cf48",
+  "sema_id": "sema:LazyConsensus#mh:SHA-256:cf4845a91f393491a4c05420bcb8a8524e0ade216ec0a3cce44e3099fbfc157e",
+  "sema_stub": "cf48",
   "dependencies": {
     "references": {
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4"
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380"
     }
   },
   "sema_layer": "Society",

@@ -1,10 +1,10 @@
 {
   "handle": "Canonseal",
-  "gloss": "Score an established option by the same criteria and evidence as its alternatives",
+  "gloss": "Compare incumbents and challengers under common criteria and evidence standards",
   "mechanism": "When an established {{option}} is compared with alternatives, it is scored by the same {{criteria}} and the same standard of evidence as they are. Its reputation, age or adoption is recorded separately; it may break a tie, but it is not counted as a criterion.",
   "invariants": [
-    "The established option and the alternatives are scored on the same criteria.",
-    "Reputation, age and adoption are recorded separately from the criteria."
+    "Score every option using the same criteria and standard of evidence.",
+    "Keep reputation, age and adoption separate from scoring. Use them, if at all, only to break a tie."
   ],
   "failure_modes": [
     "Incumbent pass: the established option is excused from evidence the alternatives must provide.",
@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Decision#b140",
+      "Decision",
       "Sunsetkind"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Canonseal#mh:SHA-256:27fcab38faefc506d3498d94e968d283d2a0a8bb70110996fca8d4a41a1c81ba"
+    ]
   },
-  "sema_id": "sema:Canonseal#mh:SHA-256:27fcab38faefc506d3498d94e968d283d2a0a8bb70110996fca8d4a41a1c81ba",
-  "sema_ref": "Canonseal#27fc",
-  "sema_stub": "27fc",
+  "sema_id": "sema:Canonseal#mh:SHA-256:6c6277b99e046130f5fcf56ac268c59c281a78794d0677a391ffa7f22272e06b",
+  "sema_ref": "Canonseal#6c62",
+  "sema_stub": "6c62",
   "dependencies": {
     "references": {
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
       "option": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0"
     }
   },

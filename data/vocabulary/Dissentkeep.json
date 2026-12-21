@@ -22,14 +22,17 @@
       "Silencevote",
       "Correctionwelcome"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Dissentkeep#mh:SHA-256:dcb99482ad7169118ca6b854b08ef332b773f1bd508ee656ff6ba1e8a2bba062"
+    ]
   },
-  "sema_id": "sema:Dissentkeep#mh:SHA-256:dcb99482ad7169118ca6b854b08ef332b773f1bd508ee656ff6ba1e8a2bba062",
-  "sema_ref": "Dissentkeep#dcb9",
-  "sema_stub": "dcb9",
+  "sema_id": "sema:Dissentkeep#mh:SHA-256:9e0bec17eead08d2ad943aa0e999e62c9feca05e584280f41a9d5ca1ed1427c5",
+  "sema_ref": "Dissentkeep#9e0b",
+  "sema_stub": "9e0b",
   "dependencies": {
     "references": {
-      "constitution": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645"
+      "constitution": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78"
     }
   },
   "sema_layer": "Society",

@@ -9,35 +9,35 @@
   "_meta": {
     "tier": 2,
     "related": [
-      "ProgramOfThought",
       "ReAct"
     ],
     "ring": 2,
     "supersedes": [
       "sema:ChainOfThought#mh:SHA-256:620185e6502cb8b2ac69fcdd94243e5ccfa2f54d3d34524dcf26a1c81662294c",
       "sema:ChainOfThought#mh:SHA-256:c425d5121316279e8b39aa00c72c90413811d17b31b6af23706292a0867e8f06",
-      "sema:ChainOfThought#mh:SHA-256:5fb21bf5ca8f6193bcc920b7e045bc816fe7f56ea2ed66fe7e26460094dcfac2"
+      "sema:ChainOfThought#mh:SHA-256:5fb21bf5ca8f6193bcc920b7e045bc816fe7f56ea2ed66fe7e26460094dcfac2",
+      "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95",
-  "sema_ref": "ChainOfThought#27ad",
-  "sema_stub": "27ad",
+  "sema_id": "sema:ChainOfThought#mh:SHA-256:d2a428fe624370880228d83d0dd1cdf10e3515a6d80ab9ae02e09e7a086c2f4a",
+  "sema_ref": "ChainOfThought#d2a4",
+  "sema_stub": "d2a4",
   "signature": [
     "Think(Chain)"
   ],
   "dependencies": {
     "composes_with": {
-      "reflexion": "sema:Reflexion#mh:SHA-256:81eb9140703ea95f53556741df731af84c1cada66cc1e0f3a1d88e4de5fe54d8",
-      "step_back": "sema:StepBack#mh:SHA-256:f3457758c4422538953f065b630718b766104ce13d0979c573fe55e5d1ad27b1"
+      "reflexion": "sema:Reflexion#mh:SHA-256:9df83c27bc56edaaf4018369f76bd9b94e5122c880de9b5d19872ac7506762e7",
+      "step_back": "sema:StepBack#mh:SHA-256:46a7071b70a39d0c891a627d79bab0698b47d5fa4a268882bc90f6cf89ed72f4"
     },
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "chain": "sema:Chain#mh:SHA-256:75abc33a3705f98cb7e5df74498255befd6c19d687edfe99ae65b25ea04b9244",
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445",
+      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
     }
   },
   "sema_layer": "Mind",

@@ -1,11 +1,11 @@
 {
   "handle": "Reason",
-  "mechanism": "Orchestrated cognition that chains multiple {{think}} steps using a specific {{topology}} (e.g., {{chain}} of Thought, {{tree}} of Thoughts). Transforms {{context}} into conclusions, plans, or decisions while respecting {{compute_budget}}. The bridge between atomic thinking and structured problem-solving.",
+  "mechanism": "Combine multiple {{think}} steps over a {{context}} under a chosen {{topology}} and {{compute_budget}}. Linear and branching reasoning may be represented by a {{chain}} or {{tree}}.",
   "gloss": "Execute a cognitive topology",
   "failure_modes": [
     "Analysis Paralysis: too much compute on a decision with diminishing returns.",
     "Circular Reasoning: the thought process loops back to the premise.",
-    "Context Window Overflow: the reasoning trace exceeds memory capacity.",
+    "Available memory cannot hold the relevant context and intermediate results.",
     "Reasoning past the evidence: the {{context}} did not support a conclusion and one was produced."
   ],
   "invariants": [
@@ -18,8 +18,8 @@
     "{{compute_budget}} is available"
   ],
   "postconditions": [
-    "A conclusion, plan, or decision is generated",
-    "The reasoning trace is recorded"
+    "Produce a conclusion, plan, decision or explicit finding that the evidence is insufficient.",
+    "Record the result and its basis for review."
   ],
   "_meta": {
     "tier": 1,
@@ -30,29 +30,30 @@
     ],
     "supersedes": [
       "sema:Reason#mh:SHA-256:3f246e05b685e54ff927fc1f0ccba1be64078d8aab649145440940a25ceed846",
-      "sema:Reason#mh:SHA-256:c2f279f6def8869e4a54ce61f4cd8b646eaeb6dbaea89c7d9dfd05c6c2bb78ed"
+      "sema:Reason#mh:SHA-256:c2f279f6def8869e4a54ce61f4cd8b646eaeb6dbaea89c7d9dfd05c6c2bb78ed",
+      "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321",
-  "sema_ref": "Reason#81ec",
-  "sema_stub": "81ec",
+  "sema_id": "sema:Reason#mh:SHA-256:46167a07e25221e753a0582209ee13ffc818e81218b6c3055b83c83f94238135",
+  "sema_ref": "Reason#4616",
+  "sema_stub": "4616",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
     },
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
     },
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
+      "chain": "sema:Chain#mh:SHA-256:75abc33a3705f98cb7e5df74498255befd6c19d687edfe99ae65b25ea04b9244",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
+      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a",
+      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
     }
   },
   "sema_layer": "Mind",

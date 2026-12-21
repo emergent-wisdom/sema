@@ -33,6 +33,11 @@ class Step(NamedTuple):
 
 GENERATED_STEPS = (
     Step(
+        "packaged Bootstrap graph",
+        (sys.executable, "scripts/export/export_graph.py"),
+        (REPO_ROOT / "data" / "graph.json",),
+    ),
+    Step(
         "design manual",
         (sys.executable, "scripts/generate_design_manual.py"),
         (

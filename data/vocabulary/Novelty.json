@@ -1,6 +1,6 @@
 {
   "handle": "Novelty",
-  "mechanism": "A {{judge}} of structural distinctness: does this artifact introduce a genuinely new mechanism relative to a reference knowledge base, or is it a rename or incremental variation of something already there? Applies wherever originality needs to be separated from surface variety \u2014 scientific contribution, design proposals, creative work, trademark/patent review, pattern minting. The essential move is a structural comparison against the incumbent set rather than a similarity score on surface tokens. Specific rating semantics (binary, traffic-light, continuous distance) belong on descendants or on the composing protocol. The signature Judge({{value}}) places the result on a {{value}}-scale (how novel is this, on a measurable axis) rather than returning a binary yes/no.",
+  "mechanism": "Use {{judge}} to compare the candidate\u2019s structure against a named reference base. Distinguish renaming and incremental variation from a new mechanism. Express novelty as a graded {{value}} on a declared scale.",
   "invariants": [
     "Compares structure against the incumbent set, not surface tokens.",
     "Names the reference knowledge base it judged against.",
@@ -17,16 +17,17 @@
     "supersedes": [
       "sema:Novelty#mh:SHA-256:51b5deec33d8a3e22d0e45e6890a6371984831112746dad9ba5f2c56c92c9f1e",
       "sema:Novelty#mh:SHA-256:262f2a36b4fb3ef6b2589307d7eb751cfec6e32548a444535c6e5db2d5c6c1a0",
-      "sema:Novelty#mh:SHA-256:cdbde463b0044cb2937386c83a10e9c87630c9dbb3e8bfd29af41030de5ca36f"
+      "sema:Novelty#mh:SHA-256:cdbde463b0044cb2937386c83a10e9c87630c9dbb3e8bfd29af41030de5ca36f",
+      "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a",
-  "sema_ref": "Novelty#954f",
-  "sema_stub": "954f",
+  "sema_id": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
+  "sema_ref": "Novelty#5c6b",
+  "sema_stub": "5c6b",
   "failure_modes": [
     "Surface novelty: renamed components read as new because their tokens differ.",
     "Coverage gap: the reference base omits the prior art, so a known mechanism scores as novel.",
@@ -34,8 +35,8 @@
   ],
   "dependencies": {
     "references": {
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Mind",

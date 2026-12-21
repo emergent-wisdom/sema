@@ -20,7 +20,7 @@
     "Shared signal medium (Environment)"
   ],
   "postconditions": [
-    "Local alignment cluster formed OR dispersed"
+    "Report the observed alignment pattern, including when formation or dispersal is still uncertain."
   ],
   "parameters": [
     {
@@ -41,22 +41,23 @@
     "ring": 1,
     "supersedes": [
       "sema:Resonate#mh:SHA-256:99d9c2629e862fb9f647bb98e30eba4a47b9204bea6e61f79709b65f8fac55b4",
-      "sema:Resonate#mh:SHA-256:70c7680619d6b0158d3bddfaf9fb17e4e4bfb135995d9425fd7b1e6eb410c3d3"
+      "sema:Resonate#mh:SHA-256:70c7680619d6b0158d3bddfaf9fb17e4e4bfb135995d9425fd7b1e6eb410c3d3",
+      "sema:Resonate#mh:SHA-256:786d8bf55b013d0405e49f2cab6a084e45fdc4507f7394fd6cff99354bc87aad"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:Resonate#mh:SHA-256:786d8bf55b013d0405e49f2cab6a084e45fdc4507f7394fd6cff99354bc87aad",
-  "sema_ref": "Resonate#786d",
-  "sema_stub": "786d",
+  "sema_id": "sema:Resonate#mh:SHA-256:ad275b25697cd5d01b4ca238d0fd01ee4d563a3fdd47729a63b48cef9af7b72f",
+  "sema_ref": "Resonate#ad27",
+  "sema_stub": "ad27",
   "dependencies": {
     "references": {
-      "dampen": "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831",
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "noise": "sema:Noise#mh:SHA-256:fd120b472352611acc251c4c87b08d06ae1187f9f4775d8a69b4ff9b326d2569",
+      "dampen": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
+      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
+      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
     }
   },

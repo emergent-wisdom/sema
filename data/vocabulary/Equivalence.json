@@ -1,11 +1,11 @@
 {
   "handle": "Equivalence",
   "gloss": "Sameness decided by canonical content rather than by label",
-  "mechanism": "Two artifacts are the same thing when their canonical content is identical, regardless of the name each party uses for them. Equivalence is therefore always stated relative to a canonicalization: the normalization that decides which differences are incidental (whitespace, key order, encoding) and which are semantic. Distinct from equality of reference (the same object) and from similarity (near, on some metric): Equivalence is exact, and it is exact about content. This is what lets two parties who never coordinated determine whether they hold the same definition or merely the same word, and it is what makes a name mismatch recoverable while a content mismatch is not.",
+  "mechanism": "Fix a deterministic canonicalization and its domain. Two artifacts in that domain are equivalent exactly when their canonical content is identical under that canonicalization. Apply the same rules to every comparison in a chain.",
   "invariants": [
-    "Reflexivity: every artifact is equivalent to itself under any canonicalization.",
+    "Every artifact in the canonicalization\u2019s domain is equivalent to itself.",
     "Symmetry: if A is equivalent to B then B is equivalent to A.",
-    "Transitivity: if A is equivalent to B and B to C, then A is equivalent to C.",
+    "Under one canonicalization, if A is equivalent to B and B to C, then A is equivalent to C.",
     "Canonicalization-relative: an equivalence claim holds only under a stated canonical form; the same pair may be equivalent under one and distinct under another."
   ],
   "failure_modes": [
@@ -23,11 +23,14 @@
       "Identity",
       "CompatibilityCheck",
       "ThreeLevelCollision"
+    ],
+    "supersedes": [
+      "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c"
     ]
   },
-  "sema_id": "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c",
-  "sema_ref": "Equivalence#23f0",
-  "sema_stub": "23f0",
+  "sema_id": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
+  "sema_ref": "Equivalence#b27c",
+  "sema_stub": "b27c",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

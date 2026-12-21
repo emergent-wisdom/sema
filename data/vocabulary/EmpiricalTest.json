@@ -1,13 +1,13 @@
 {
   "handle": "EmpiricalTest",
-  "mechanism": "Identifies testable predictions from a conclusion and executes experiments (or lookups) to verify them. Increases epistemic confidence via {{falsification}} attempts. (Formerly confused with {{validate}}).",
-  "gloss": "Verifying conclusions via testable predictions",
+  "mechanism": "Derive testable predictions from the conclusion. Attempt {{falsification}} by experiment or lookup. Compare observations with predictions and reassess the conclusion.",
+  "gloss": "Probe a conclusion through observable predictions",
   "preconditions": [
     "Conclusion to test",
     "Test mechanism available"
   ],
   "postconditions": [
-    "Confidence updated based on test results"
+    "Report the comparison and its effect on confidence, including an inconclusive outcome when appropriate."
   ],
   "_meta": {
     "tier": 1,
@@ -15,20 +15,20 @@
     "supersedes": [
       "sema:EmpiricalTest#mh:SHA-256:8f92bb36b1520f702ecd4b4e9313c31dbaa7e3933a4a6c9b4690e3de25e32e28",
       "sema:EmpiricalTest#mh:SHA-256:0938d0bea620c354c20f62a261e31f786fb919369a9c307d1a2ab1f0aaa125e2",
-      "sema:EmpiricalTest#mh:SHA-256:14c78d893eac34f4031b231a52c44e4129d1620e7f60e6195256c510a06d6dc6"
+      "sema:EmpiricalTest#mh:SHA-256:14c78d893eac34f4031b231a52c44e4129d1620e7f60e6195256c510a06d6dc6",
+      "sema:EmpiricalTest#mh:SHA-256:75ae9b3629a0075fc40a64b8615e553fc25e5866c8c276e682790e2069fefd39"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:EmpiricalTest#mh:SHA-256:75ae9b3629a0075fc40a64b8615e553fc25e5866c8c276e682790e2069fefd39",
-  "sema_ref": "EmpiricalTest#75ae",
-  "sema_stub": "75ae",
+  "sema_id": "sema:EmpiricalTest#mh:SHA-256:5b76b0ed17c66f5041701506c6c07119cbbd68d760863589e80ec034863f4863",
+  "sema_ref": "EmpiricalTest#5b76",
+  "sema_stub": "5b76",
   "dependencies": {
     "references": {
-      "falsification": "sema:Falsification#mh:SHA-256:354338d40b319138cd6dc0f9ab5a8a5610ec832afe762f007463bb9d08363b51",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "falsification": "sema:Falsification#mh:SHA-256:65122c644d6cabbc3d5fd958f77c006705e18823615aa43c48ff5e9ac322bfca"
     }
   },
   "sema_layer": "Mind",

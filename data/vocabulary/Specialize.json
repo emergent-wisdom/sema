@@ -1,20 +1,20 @@
 {
   "handle": "Specialize",
-  "mechanism": "Concrete Instantiation: Given abstract principle, substitute specific values for variables. {{check}} all constraints still hold after substitution. Generate multiple specializations to understand the principle's range. Edge cases reveal hidden assumptions. The canonical form of {{deduction}} in sema's reasoning taxonomy \u2014 necessary conclusions from general premises. Inverse of {{generalize}}.",
+  "mechanism": "Apply an abstract principle by substituting specific values. Use {{check}} to evaluate its constraints after substitution. This is {{deduction}} toward a case. {{generalize}} moves from cases toward a broader rule.",
   "gloss": "Deductive application of principles",
   "failure_modes": [
     "Domain mismatch: Applying a valid principle to a domain where its preconditions do not hold."
   ],
   "invariants": [
-    "Constraint Inheritance: Must satisfy all constraints of the general principle",
-    "Type Narrowing: Input parameters are a subset of the general domain"
+    "An accepted instance satisfies all inherited constraints.",
+    "The domain of an accepted instance is a subset of the general domain."
   ],
   "preconditions": [
-    "Domain constraints",
-    "General purpose agent"
+    "A general principle and its domain constraints are available.",
+    "The proposed substitutions are specified."
   ],
   "postconditions": [
-    "Expert agent instantiated"
+    "Return the specialized case with inherited constraints satisfied, or report a violation or unresolved condition without accepting the case."
   ],
   "_meta": {
     "tier": 1,
@@ -23,21 +23,22 @@
       "sema:Specialize#mh:SHA-256:0a0947c52834daad3a8c929cdafa2343ad43b044750fd6e27e233ff823005891",
       "sema:Specialize#mh:SHA-256:c20731c405d9dad4d59f090c900f44c4d44ef8b6f3f432ac8876f9aeee826877",
       "sema:Specialize#mh:SHA-256:403a505880280df1f92d86310c2a9f9b4be1b0fa2fb13e3f8457c46d301a3485",
-      "sema:Specialize#mh:SHA-256:916a25154459e500447146456a53cf4bc39641c120f8323554b53561be571d77"
+      "sema:Specialize#mh:SHA-256:916a25154459e500447146456a53cf4bc39641c120f8323554b53561be571d77",
+      "sema:Specialize#mh:SHA-256:799d587f9e409c7f9fbf13f5dc83a2437068df8a0738f9bcfb910ee00c0c20a1"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:Specialize#mh:SHA-256:799d587f9e409c7f9fbf13f5dc83a2437068df8a0738f9bcfb910ee00c0c20a1",
-  "sema_ref": "Specialize#799d",
-  "sema_stub": "799d",
+  "sema_id": "sema:Specialize#mh:SHA-256:7a26713fc3a3e0af8bc29f403f1f14973f6ab112059656a86aa3a3781ead9d83",
+  "sema_ref": "Specialize#7a26",
+  "sema_stub": "7a26",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "deduction": "sema:Deduction#mh:SHA-256:b9a034741d2b404c84277fed48ce23edb262b9a9f3166ae27fdb431d006dd6ec",
-      "generalize": "sema:Generalize#mh:SHA-256:29f133fe83dfe2cd7d2b432390f59e3a64a84866b964a2ca6199f8134ba64e7e"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
+      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808"
     }
   },
   "sema_layer": "Mind",

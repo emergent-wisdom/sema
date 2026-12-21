@@ -1,20 +1,20 @@
 {
   "handle": "Decompose",
-  "mechanism": "{{strategy}}: The cognitive act of splitting a {{task}} into independent subordinate parts. Criterion: solving each constituent {{problem}} in isolation must yield {{solution}} to the whole. If subproblems interact, the split is wrong\u2014try a different decomposition axis. Recurse until subproblems are trivial.",
+  "mechanism": "Choose a {{strategy}} to split a {{task}} into at least two subproblems. State how independently solving them under the declared criterion permits assembly of a {{solution}} to the original {{problem}}. For recursive splits, specify when to stop.",
   "gloss": "Dividing complexity into manageable units",
   "failure_modes": [
-    "Coupling Leakage: Subproblems are not truly independent; solving one breaks another."
+    "An unaccounted dependency lets a solution to one part invalidate another."
   ],
   "invariants": [
     "States the independence criterion it claims, and the split satisfies the criterion it declared."
   ],
   "preconditions": [
-    "{{problem}} too large to solve directly.",
+    "A {{problem}} has been identified for decomposition.",
     "Decomposition axis identifiable."
   ],
   "postconditions": [
     "Set of subproblems, each satisfying the declared independence criterion.",
-    "Combined {{solution}} equals original."
+    "The split specifies how to combine valid part results to satisfy the original task."
   ],
   "_meta": {
     "tier": 1,
@@ -22,27 +22,28 @@
     "supersedes": [
       "sema:Decompose#mh:SHA-256:ac569dd49b1b2d91a5f03640f30b0c0fd658b3c6a46788d46fd734760c5281a4",
       "sema:Decompose#mh:SHA-256:63f31488a348d1176b6b16e770c69f196c2e03f507a240103e8297487dc4f652",
-      "sema:Decompose#mh:SHA-256:db21cdd0d7ccb82af40a5f2e19aa6e8c3b34c39ff2c3909c36ddd4e2868e3926"
+      "sema:Decompose#mh:SHA-256:db21cdd0d7ccb82af40a5f2e19aa6e8c3b34c39ff2c3909c36ddd4e2868e3926",
+      "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ],
     "related": [
-      "Farsimple#2209"
+      "Farsimple"
     ]
   },
-  "sema_id": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-  "sema_ref": "Decompose#6994",
-  "sema_stub": "6994",
+  "sema_id": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+  "sema_ref": "Decompose#4d69",
+  "sema_stub": "4d69",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "references": {
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef"
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53"
     }
   },
   "sema_layer": "Mind",

@@ -46,11 +46,11 @@ LAYER_ORDER = ["Physics", "Infrastructure", "Mind", "Society"]
 GOVERNING_PRINCIPLES = """\
 ## Governing principles
 
-These are the rules a new pattern must pass before it enters the default library.
-They are stated here forward-looking — as requirements for future mints — rather
-than as history. All four are enforced or validated at mint time through
-`sema apply` checks and the pattern-authoring review workflow, with the design
-manual itself (this document) as the primary review surface.
+Use these principles to review a proposed pattern before adding it to
+the default library. `sema apply` checks structure and references. Reviewers
+use this manual to judge whether the definition works in the situations
+it claims to cover. See the [Bootstrap review](../guides/bootstrap-review.md)
+for examples and the limits of the available evidence.
 
 ### A card is payload, not documentation
 
@@ -355,6 +355,14 @@ broad-use intersection is a hypothesis to test against the canonical
 definition, and its critique identifies questions and risks for reviewers. A
 listed diagnostic does not imply that a matching invariant or failure mode
 belongs in the parent hash.
+
+An extension shape suggests a possible specialization. Check that the
+named card exists and read its exact `extends` field before claiming
+inheritance. A family comparison can describe a use or analogy without
+introducing a dependency. The dependency table records the actual bindings.
+Where a broad-use intersection is absent, use the existing tensions and
+tradeoffs and identify the gap. A proposed repair cannot serve as its own
+evidence.
 
 Useful commentary names the likely placement of a concern: parent identity,
 parameter, descendant strategy, caller policy, or reviewer diagnostic. Counts

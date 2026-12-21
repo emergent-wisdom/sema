@@ -1,7 +1,7 @@
 {
   "handle": "Optimize",
-  "mechanism": "The iterative process of adjusting parameters or structure to maximize (or minimize) a specific Objective Function defined by a {{metric}}. It generates candidate {{solution}}s, applies the definition to obtain comparable {{metric_reading}} values, and retains the best candidate. It can be Local ({{gradient}} Descent) or {{global}} (Evolutionary).",
-  "gloss": "Maximize utility against a metric",
+  "mechanism": "Generate candidate {{solution}}s and compare {{metric_reading}}s using the same {{metric}} and optimization direction. Retain the best observed candidate starting with the baseline. Methods can include {{gradient}} descent or evolutionary search.",
+  "gloss": "Retain the best observed candidate under a stated objective",
   "failure_modes": [
     "Overfitting: {{solution}} works perfectly on test data but fails in reality.",
     "Goodhart's Law: Optimizing for a proxy {{metric}} destroys the actual value.",
@@ -18,7 +18,7 @@
     "Baseline {{metric_reading}} is known"
   ],
   "postconditions": [
-    "Best Candidate {{solution}} found",
+    "Return the best observed {{solution}} including the baseline among the candidates.",
     "Best observed {{metric_reading}} is at least as good as the Baseline reading"
   ],
   "_meta": {
@@ -32,23 +32,23 @@
     "supersedes": [
       "sema:Optimize#mh:SHA-256:30759374ede0314268d795a5a9878ac68876d0695c4ce0847e615da2b9fedf32",
       "sema:Optimize#mh:SHA-256:94e09b6b86c58500e9716efa1c955fc115e5179b95e48bd45c980af77d7c4c17",
-      "sema:Optimize#mh:SHA-256:8a1d872b1e5019a0f4ef856d5f6c6809b87271838a50e55ef2ec21835839b7eb"
+      "sema:Optimize#mh:SHA-256:8a1d872b1e5019a0f4ef856d5f6c6809b87271838a50e55ef2ec21835839b7eb",
+      "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674",
-  "sema_ref": "Optimize#3877",
-  "sema_stub": "3877",
+  "sema_id": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
+  "sema_ref": "Optimize#1606",
+  "sema_stub": "1606",
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
     },
     "references": {
-      "global": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d",
-      "gradient": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
+      "gradient": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
       "metric_reading": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26"
     }

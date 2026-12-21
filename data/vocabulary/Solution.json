@@ -4,7 +4,7 @@
   "gloss": "The fractal unit of completed work",
   "failure_modes": [
     "Orphaned {{artifact}}: Solution does not reference a valid {{task}} ID.",
-    "Broken Lineage: a composite Solution references a sub-solution whose verification fails ({{chain}} of custody broken).",
+    "Broken Lineage: a composite Solution references a sub-solution whose verification fails.",
     "Schema Violation: {{artifact}} data does not match acceptance criteria type."
   ],
   "invariants": [
@@ -25,7 +25,8 @@
     "supersedes": [
       "sema:Solution#mh:SHA-256:7186aebe86145a01476542042ab77b7eda5c54033e6dccf62a97e8fa6b94e806",
       "sema:Solution#mh:SHA-256:48442c3e14ce25ef325cbff085d095ecf4c7735b006f162eb76e23d4315f8fa2",
-      "sema:Solution#mh:SHA-256:6bd046a617cb877ba6d0cd898bd1a87287d902621693230a291d80db16314fae"
+      "sema:Solution#mh:SHA-256:6bd046a617cb877ba6d0cd898bd1a87287d902621693230a291d80db16314fae",
+      "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
     ],
     "path": [
       "Infrastructure",
@@ -85,18 +86,17 @@
       }
     }
   },
-  "sema_id": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-  "sema_ref": "Solution#8d55",
-  "sema_stub": "8d55",
+  "sema_id": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+  "sema_ref": "Solution#60dd",
+  "sema_stub": "60dd",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c",
+      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
     }
   },
   "sema_layer": "Infrastructure",

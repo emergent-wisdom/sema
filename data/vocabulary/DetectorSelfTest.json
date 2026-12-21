@@ -24,14 +24,17 @@
       "AbsenceEvidence"
     ],
     "minted": "2026-10-05T22:01:01+02:00",
-    "caution": "Injected or replayed faults can fire the real responses their detectors drive \u2014 keep test faults tagged and isolated from live state."
+    "caution": "Injected or replayed faults can fire the real responses their detectors drive \u2014 keep test faults tagged and isolated from live state.",
+    "supersedes": [
+      "sema:DetectorSelfTest#mh:SHA-256:8d48b9e7f6dbfc6ea93f0de86259339a64d1ad994089f2ff5d8642b1d2cc842a"
+    ]
   },
-  "sema_id": "sema:DetectorSelfTest#mh:SHA-256:8d48b9e7f6dbfc6ea93f0de86259339a64d1ad994089f2ff5d8642b1d2cc842a",
-  "sema_ref": "DetectorSelfTest#8d48",
-  "sema_stub": "8d48",
+  "sema_id": "sema:DetectorSelfTest#mh:SHA-256:97ec779fa4f4b162d37ff2f164902d073ff00c623a2df7e9f8f2a59509edc10a",
+  "sema_ref": "DetectorSelfTest#97ec",
+  "sema_stub": "97ec",
   "dependencies": {
     "references": {
-      "monitor": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f"
+      "monitor": "sema:Monitor#mh:SHA-256:639cb5d78e449efaa50a5d343c2b3b362634da266ad33b7d03e1354d240627ee"
     }
   },
   "sema_layer": "Infrastructure",

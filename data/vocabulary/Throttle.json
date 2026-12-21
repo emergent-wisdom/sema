@@ -1,6 +1,6 @@
 {
   "handle": "Throttle",
-  "mechanism": "Rate Limiting: Maximum N {{task}}s per time window W. Excess requests rejected, queued, or delayed. Window can be sliding or fixed. Separate limits per action type or global. Utilizes {{backoff}}.",
+  "mechanism": "Admit at most the configured number of {{task}}s per fixed or sliding window within a stated scope. Handle excess by rejection, queueing or delay. A retry may use {{backoff}}.",
   "gloss": "Rate-limiting to prevent resource exhaustion",
   "failure_modes": [
     "Unbounded queue: `excess_policy` is queue or delay and arrivals stay above the limit, so latency grows without anything being dropped or refused."
@@ -10,32 +10,32 @@
     "Excess is handled by the declared `excess_policy` \u2014 rejected, queued, or delayed. Only rejection drops."
   ],
   "preconditions": [
-    "Token bucket or Leaky bucket state initialized"
+    "The counting scope, window boundaries and admission state are defined."
   ],
   "parameters": [
     {
       "name": "rate_limit",
       "type": "Integer",
-      "range": "[1, 10000]",
+      "range": "positive integers",
       "description": "Max requests per window"
     },
     {
       "name": "window",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "positive durations",
       "description": "Time window for rate calculation"
     },
     {
       "name": "burst_size",
       "type": "Integer",
-      "range": "[1, 100]",
-      "description": "Temporary overflow allowance"
+      "range": "positive integers",
+      "description": "Maximum admitted together within the remaining window capacity."
     },
     {
       "name": "excess_policy",
       "type": "Enum",
       "range": "{reject, queue, delay}",
-      "description": "What happens above the limit. Named in the intersection and previously expressible nowhere."
+      "description": "Treatment of requests that exceed the cap."
     }
   ],
   "_meta": {
@@ -44,19 +44,20 @@
     "supersedes": [
       "sema:Throttle#mh:SHA-256:3b435aa8eded864eadf7d8eec80d395fd7f4e6c2749d33880cbf8c4593f926af",
       "sema:Throttle#mh:SHA-256:24860a38fb19f46f0cd620ada5ec2abadef4377dc6c0459f14180e4ce7aed7c8",
-      "sema:Throttle#mh:SHA-256:dc1439d0fbf64ac81ebea3d7570e55d7b94802d028061470a2e5681bc3c1d5f6"
+      "sema:Throttle#mh:SHA-256:dc1439d0fbf64ac81ebea3d7570e55d7b94802d028061470a2e5681bc3c1d5f6",
+      "sema:Throttle#mh:SHA-256:dd626ad2479e5377339f44e77b61a0264591ed21a906556f020fccb98450fe55"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Throttle#mh:SHA-256:dd626ad2479e5377339f44e77b61a0264591ed21a906556f020fccb98450fe55",
-  "sema_ref": "Throttle#dd62",
-  "sema_stub": "dd62",
+  "sema_id": "sema:Throttle#mh:SHA-256:37e118dd6aec3dff66c464b41b4bc88c1370d021c85624bad7f6ec5a554c365d",
+  "sema_ref": "Throttle#37e1",
+  "sema_stub": "37e1",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "composes_with": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72"

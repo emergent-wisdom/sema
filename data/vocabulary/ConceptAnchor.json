@@ -8,7 +8,8 @@
     "properties": {
       "definition_hash": {
         "type": "string",
-        "description": "Content-addressed hash of the anchored definition"
+        "description": "Content-addressed hash of the anchored definition",
+        "pattern": "\\S"
       },
       "content": {
         "description": "The actual definition content - any valid JSON (schema, text, or structured data)"
@@ -19,7 +20,7 @@
       }
     }
   },
-  "mechanism": "Agents do not define terms inline; they reference immutable, content-addressed 'Concept Anchors' stored globally. 'I want [hash:Apple]', not 'I want an apple'. It is established via an external drop event that finalizes the definition hash.",
+  "mechanism": "Finalize an immutable definition under a content identifier and make it resolvable by the intended parties. Resolve the identifier or check supplied content against it. Give a revised definition a new identifier.",
   "gloss": "Pinning meaning to immutable references",
   "failure_modes": [
     "Link rot (if anchors disappear)."
@@ -32,16 +33,17 @@
     "tier": 1,
     "ring": 2,
     "supersedes": [
-      "sema:ConceptAnchor#mh:SHA-256:91873000b379e08c41bc3fe3fea23f1f0870600871f89cca46ecbc87cc1d69d0"
+      "sema:ConceptAnchor#mh:SHA-256:91873000b379e08c41bc3fe3fea23f1f0870600871f89cca46ecbc87cc1d69d0",
+      "sema:ConceptAnchor#mh:SHA-256:95cbc106b1950fc5848516078b0857ce0d98e15ccd3311a6a70ec1411b450f05"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:ConceptAnchor#mh:SHA-256:95cbc106b1950fc5848516078b0857ce0d98e15ccd3311a6a70ec1411b450f05",
-  "sema_ref": "ConceptAnchor#95cb",
-  "sema_stub": "95cb",
+  "sema_id": "sema:ConceptAnchor#mh:SHA-256:471238f1fdfdeed70cd853ece68d7782f16e81b0b85ce21426fef462740a4c1f",
+  "sema_ref": "ConceptAnchor#4712",
+  "sema_stub": "4712",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

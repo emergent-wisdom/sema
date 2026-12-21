@@ -1,21 +1,21 @@
 {
   "handle": "ScopeFreeze",
-  "mechanism": "Phase {{transition}} Control. Defines a discrete point (T_freeze) after which the `{{accept_spec}}` and `Goal` of a {{task}} become Immutable. Any new requirements discovered after T_freeze must be rejected or moved to a 'Backlog' object for future execution. It locks the {{task}} requirements, forcing the agent to {{satisfice}} within the remaining {{timebox_think}} rather than {{decompose}} further.",
+  "mechanism": "At the freeze {{transition}}, fix the {{goal}} and {{accept_spec}} of the active {{task}}. An {{agent}} may still {{decompose}} existing work. Under a {{timebox_think}} the agent can {{satisfice}} within the fixed scope.",
   "gloss": "Lock requirements to prevent scope creep",
   "failure_modes": [
     "Feature Creep: {{agent}} discovers 'nice to have' sub-tasks and attempts to execute them during the closing phase.",
     "Perfectionism Spiral: Continuous refinement of the {{accept_spec}} prevents task completion."
   ],
   "invariants": [
-    "Immutability: After freeze, {{task}}.{{accept_spec}} cannot be modified.",
-    "Rejection: New SubTasks created after freeze must serve EXISTING goals only (no new features)."
+    "From the freeze through the end of this baseline, keep both the goal and acceptance specification unchanged.",
+    "Only create subtasks serving the frozen requirements. Introduce no new features under that baseline."
   ],
   "preconditions": [
     "Initial requirements defined",
     "{{task}} is active"
   ],
   "postconditions": [
-    "New requirements routed to Backlog",
+    "Reject new requirements or queue them outside the frozen scope. A pending cost analysis does not admit a requirement.",
     "{{task}} marked as Frozen (Read-Only Requirements)"
   ],
   "parameters": [
@@ -23,7 +23,7 @@
       "name": "exception_policy",
       "type": "Enum",
       "range": "{Reject, Queue, CostAnalysis}",
-      "description": "Default: Queue"
+      "description": "Reject, defer to a queue, or queue for a cost analysis. The default is Queue."
     },
     {
       "name": "freeze_trigger",
@@ -38,27 +38,29 @@
     "supersedes": [
       "sema:ScopeFreeze#mh:SHA-256:d8c15a8a91ccbfcdb54d00cb1c4a386969867716b402ae638e5822742cd1d2d4",
       "sema:ScopeFreeze#mh:SHA-256:939dd7b6c88e74dc272db73678bb54612061126969e3a08a960c45189b1a7cfd",
-      "sema:ScopeFreeze#mh:SHA-256:a5fba4646fccc10c48b48fd440def9dc483ddd9c143d2468181c1063103ca707"
+      "sema:ScopeFreeze#mh:SHA-256:a5fba4646fccc10c48b48fd440def9dc483ddd9c143d2468181c1063103ca707",
+      "sema:ScopeFreeze#mh:SHA-256:548e48a88048b5383250dbf480e0b52ed61ed9cc2fd947d89fac68edc9737d21"
     ],
     "path": [
       "Mind",
-      "Inference"
+      "Strategy"
     ]
   },
-  "sema_id": "sema:ScopeFreeze#mh:SHA-256:548e48a88048b5383250dbf480e0b52ed61ed9cc2fd947d89fac68edc9737d21",
-  "sema_ref": "ScopeFreeze#548e",
-  "sema_stub": "548e",
+  "sema_id": "sema:ScopeFreeze#mh:SHA-256:5dfaa5f38dfa82c4f11e98f4e9f535af899e30df08a973bd73ae0abbcd6c9415",
+  "sema_ref": "ScopeFreeze#5dfa",
+  "sema_stub": "5dfa",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "satisfice": "sema:Satisfice#mh:SHA-256:29ce1b5967705cc8c613f750d35c2481d311a1c9308c1959cfd812635e2faf0e",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "timebox_think": "sema:TimeboxThink#mh:SHA-256:20182c7afcb60ec0d13507de50123012afb9c590297d0e3b650ccfcdd58bfaf3",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
+      "satisfice": "sema:Satisfice#mh:SHA-256:d2937cff2004a38d6bd73882fc7b82d9f6f09a13de54d82e2ae2edbda5b97bdd",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
+      "timebox_think": "sema:TimeboxThink#mh:SHA-256:32653bc151a03c3766d631a7cce7e1f32ecc8f2ff61d75cb7e4d5bbe1a936b4d",
+      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
     }
   },
   "sema_layer": "Mind",
-  "sema_category": "Inference"
+  "sema_category": "Strategy"
 }

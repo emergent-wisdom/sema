@@ -3,8 +3,7 @@
   "data_schema": {
     "type": "object",
     "required": [
-      "payload",
-      "source_id"
+      "payload"
     ],
     "properties": {
       "payload": {
@@ -20,19 +19,22 @@
       }
     }
   },
-  "mechanism": "A single unit of raw, unprocessed fact. Unlike information, it has no attached meaning yet, just existence. Singular of Data.",
-  "gloss": "Raw unit of fact",
+  "mechanism": "A single value taken as input before interpretation at the current stage. Its origin and any conclusion drawn from it are distinct from the value itself.",
+  "gloss": "One raw input value",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
     ]
   },
-  "sema_id": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937",
-  "sema_ref": "Datum#f904",
-  "sema_stub": "f904",
+  "sema_id": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
+  "sema_ref": "Datum#f2c1",
+  "sema_stub": "f2c1",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

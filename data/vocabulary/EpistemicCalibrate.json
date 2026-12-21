@@ -1,13 +1,13 @@
 {
   "handle": "EpistemicCalibrate",
-  "mechanism": "Enforces a {{decay}} function on confidence as the prediction horizon increases. Unlike human intuition which maintains high confidence to signal status, this pattern forces the agent's reported certainty to degrade as the horizon (T) lengthens, down to a declared floor and absent a reset event.",
+  "mechanism": "Apply {{decay}} to reported confidence as the prediction horizon increases. Stop at floor unless a declared reset event changes the starting confidence. Preserve the probability reserve throughout.",
   "gloss": "Structural confidence degradation",
   "failure_modes": [
     "Paralysis: confidence reaches `floor` so early that no horizon supports action.",
     "Reset abuse: frequent reset events restore confidence faster than the horizon erodes it, which defeats the decay."
   ],
   "invariants": [
-    "Confidence at T+1 is below confidence at T, absent a reset event.",
+    "Absent a reset, confidence strictly decreases above floor and stays at floor once reached.",
     "Confidence never falls below `floor`.",
     "Reserves `unmodeled_mass` of the probability for events the model does not represent."
   ],
@@ -15,26 +15,27 @@
     "Base prediction available"
   ],
   "postconditions": [
-    "Confidence score adjusted downward"
+    "Report the adjusted confidence and identify any reset event."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:ConfidenceCalibrate#mh:SHA-256:5cf79b805014b4108d7d00bdf0fb6cd7ea9f3da94535d4dbe33c8c278c5cb7b5"
+      "ConfidenceCalibrate"
     ],
     "ring": 2,
     "supersedes": [
       "sema:EpistemicCalibrate#mh:SHA-256:606941a7d67ed0f304f44966e00550480d1ff04f64c8196cf6fe15185a9ef437",
-      "sema:EpistemicCalibrate#mh:SHA-256:a9024e32f3f2d5b1ff0e5bf7361b951acacdc7a359afc8c4ad5823b59738cf65"
+      "sema:EpistemicCalibrate#mh:SHA-256:a9024e32f3f2d5b1ff0e5bf7361b951acacdc7a359afc8c4ad5823b59738cf65",
+      "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a",
-  "sema_ref": "EpistemicCalibrate#4d4c",
-  "sema_stub": "4d4c",
+  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:67c6109459d41793f05d0ef1b297fd9db772e17ae523e2563216b5e3d2671093",
+  "sema_ref": "EpistemicCalibrate#67c6",
+  "sema_stub": "67c6",
   "parameters": [
     {
       "name": "floor",
@@ -51,7 +52,7 @@
   ],
   "dependencies": {
     "references": {
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
+      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8"
     }
   },
   "sema_layer": "Mind",

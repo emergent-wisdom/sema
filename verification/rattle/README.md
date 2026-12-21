@@ -8,15 +8,24 @@ full card ID to a function, an AnTT specification and a statement of scope.
 | [Bootstrap](variants.jsonl) | 642 | [1,284](fixtures/predicates.jsonl) |
 | [Agent Skills](skills/variants.jsonl) | 184 | [368](skills/fixtures/predicates.jsonl) |
 
-The [rule revision guide](review.md) describes the candidate. It revises
+The [rule revision guide](review.md) covers the compiler edition. It revised
 190 Bootstrap and 19 skill rules, with 125 and 19 input schema changes
 respectively. The process tests also run [668 Bootstrap](fixtures/regressions.jsonl)
 and [250 skill](skills/fixtures/regressions.jsonl) regression cases.
-All 642 definition IDs are preserved. The first 617 definitions retain their
-IDs from Sema revision `3c81b538d00181b7a7bf648930a2c319067fa92d`. Eleven
-rows record readings of ambiguous wording in `corrected_rule`. The next
-three definitions brought Bootstrap to 620. The last 22
-follow in alphabetical order. The [design manual](../../docs/manuals/vocabulary-design.md)
+
+The subsequent [word review](../../docs/guides/bootstrap-review.md)
+changed 554 Bootstrap definition IDs. The [binding history](definition-revisions.jsonl)
+names the earlier and current definition and variant for each affected word.
+The Rattle source and specifications are identical. The scope text in a
+variant describes the original calculation. Use the current clause review
+to see which conditions it covers in the revised word. The
+[Claims manual](../../docs/manuals/claims.md) explains how several more
+specific questions can be linked independently.
+
+The first 617 names come from Sema revision
+`3c81b538d00181b7a7bf648930a2c319067fa92d`. The next three brought
+Bootstrap to 620. The last 22 follow in alphabetical order. The
+[design manual](../../docs/manuals/vocabulary-design.md)
 records the rationale and alternatives for each pattern. The
 [companion](../../docs/manuals/agent-skills.md#what-entered-bootstrap)
 links 16 of the 25 additions to related workflows. The skill definitions keep their
@@ -62,8 +71,10 @@ The [pilot](pilot/src/lib.rt) has 12 functions with separate
 [specifications and lemmas](pilot/specs/). These cover binary voting, quorum,
 a two-slot queue, a two-party write lock, citation checks and the handshake.
 For example, the vote model uses a fixed positive integer threshold, counts
-participation inclusively and rejects ties. Converting Vote's fractional
-parameter to that integer requires an external policy. The handshake assumes
+participation inclusively and rejects ties. The current Vote card rounds
+the product of eligible roster size and quorum fraction up to an integer.
+Check that conversion separately before passing the threshold to the rule.
+The handshake assumes
 the caller supplies correct lookup and equality results. Its experimental
 negotiation step also requires agreement on the executable profile.
 The [smoke program](pilot/smoke/src/main.rt) calls all 12 functions and
@@ -71,7 +82,7 @@ requires exit code zero.
 
 ### How to read a passing check
 
-Consider [Think](../../docs/manuals/vocabulary-design.md#think5177). Its
+Consider [Think](../../docs/manuals/vocabulary-design.md#think7b7e). Its
 definition requires the conclusion to follow from the context. Read the
 definition and rule together, then try the check.
 
@@ -91,9 +102,9 @@ Use `variant.kind` and `variant.scope` on the resolved record. A plain
 Read these even on `PASS`. Leave a required claim unresolved if it falls
 outside the rule and you have no other evidence for it.
 
-The [Quorum card](../../docs/manuals/vocabulary-design.md#quorum2a33)
-describes a minimum in its gloss and uses “exceeds” in its mechanism.
-The [pilot](pilot/src/lib.rt) implements both readings. With three
+The [Quorum card](../../docs/manuals/vocabulary-design.md#quorum9882)
+now explicitly accepts equality. An earlier edition used “exceeds” in
+its mechanism. The [pilot](pilot/src/lib.rt) implements both readings. With three
 participants and a threshold of three, `quorum` returns true and
 `exceeds` returns false. Each satisfies its own specification. The
 Bootstrap rule counts eligible participants and accepts equality. Agents
@@ -113,7 +124,7 @@ Here are three examples where a reviewer still has work to do.
 | Pattern | What passing means | What still needs review |
 | --- | --- | --- |
 | [FreshReaderTest](../../docs/manuals/vocabulary-design.md#freshreadertest4262) | Every required question earned credit before a hint, with the same version, advance criteria and no recorded prior exposure. | Choose a suitable reader and judge each answer against the text. Assign distinct local integer labels to distinct versions. Never truncate a digest to create a label. |
-| [SelectiveAidEvaluation](../../docs/manuals/vocabulary-design.md#selectiveaidevaluation3794) | The report covers paired outcomes and both held-out groups, with plausible counts of misses and unwanted activations. | Validate case selection and labels. Even an ineffective aid can have an accurate report. |
+| [SelectiveAidEvaluation](../../docs/manuals/vocabulary-design.md#selectiveaidevaluation0f6c) | The report covers paired outcomes and both held-out groups, with plausible counts of misses and unwanted activations. | Validate case selection and labels. Even an ineffective aid can have an accurate report. |
 | [DependencyOrderedInterview](../../docs/manuals/vocabulary-design.md#dependencyorderedinterview6920) | One nonempty round respects recorded prerequisites, accounts for replies and sets aside affected answers. | Find missing dependencies and judge whether the revised decisions reflect the replies. |
 
 Each rule has a passing and a failing example. The replay script generates
@@ -180,11 +191,11 @@ the stated assumptions. A flag supplied by an observer is only as good as
 that observer. Input names identify the relevant observations. They do
 not define an independently executable test for the clause.
 
-The 4,377 entries preserve source positions. They cover one mechanism per
+The 4,436 entries preserve source positions. They cover one mechanism per
 card, each precondition, invariant, postcondition, failure mode, parameter
 and signature entry, and each data schema as one value. A compound entry
-is partial if a material part remains open. The 717 checked, 2,207 partial
-and 1,453 unchecked entries differ in importance. These counts cannot
+is partial if a material part remains open. The 456 checked, 2,512 partial
+and 1,468 unchecked entries differ in importance. These counts cannot
 measure the probability that a task succeeded. The separate payload
 validator handles schemas. The [skills manual](../../docs/manuals/agent-skills.md) shows what the
 rule covers for each of the 552 workflow, completion and failure clauses.
@@ -195,11 +206,11 @@ unchecked. The 111 direct skill links are independent of the Bootstrap graph.
 
 At depth zero, a record lists all direct links with relation, alias, full
 target ID, rule digest and `status: "separate"`. Depth one adds each linked
-record once. Larger depths follow further links. The 1,632 links include
+record once. Larger depths follow further links. The 1,556 links include
 `accepts`, `yields`, `references`, `composes_with` and `extends`. Inspect the
 links at the depth limit too. Following a link never executes its rule.
 
-[Reason](../../docs/manuals/vocabulary-design.md#reason81ec) references
+[Reason](../../docs/manuals/vocabulary-design.md#reason4616) references
 the definition of Think. Compare the bindings in these two proposals.
 
 ```sh
@@ -242,8 +253,8 @@ A stronger check for the same definition changes the rule digest and
 requires fresh compiler evidence. Existing card IDs stay stable. To see
 how many IDs would change if the definition itself changed, run
 `python3 scripts/audit/fan_in.py cascade Think` in the source checkout.
-The 642-card edition has 254 direct or indirect dependents, so the total
-including Think is 255. This count follows ordinary dependencies only.
+In this edition Think has 230 direct or indirect dependents, so the total
+including Think is 231. This count follows ordinary dependencies only.
 
 ## Check the recorded inputs offline
 
@@ -259,8 +270,12 @@ manifest, expected mutation names and the exact sources reconstructed from
 `rattle` and `specification` in row order. Each group of up to 24 functions
 forms a library with a shared proof tactic. [verified.json](verified.json)
 records SHA-256 values derived from the previous Linux run. The offline check
-detects drift against that record. It does not execute examples, rerun the
-compiler or authenticate the record itself.
+detects drift against that record. It checks the current bindings first.
+[The history reader](definition_history.py) then replaces only the changed
+definition references and recomputes their variant digests. The resulting
+bytes must reproduce the catalog recorded by the compiler. This step gives
+no proof that a revised word means the same thing as its predecessor.
+It does not execute examples, rerun the compiler or authenticate the record.
 
 For each package, the verifier sorts workspace-relative paths and hashes the
 concatenation of lines of the form `<file SHA-256>  <path>\n` using lowercase

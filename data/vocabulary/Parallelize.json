@@ -1,7 +1,7 @@
 {
   "handle": "Parallelize",
-  "mechanism": "Runs multiple LLM calls simultaneously and aggregates results. Two modes: Sectioning (split {{task}} into independent subtasks, run in {{parallel}}, merge) and Voting (run same {{task}} multiple times, {{aggregate}} via majority {{mode}} or selection). Trades compute cost for speed and/or confidence. It spawns concurrent execution threads and employs {{aggregate}} to unify the results into a final {{result}}.",
-  "gloss": "Run subtasks simultaneously and aggregate",
+  "mechanism": "Split a {{task}} into independent subtasks or replicate it for multiple attempts. Specify the merge rule and expected outputs before running the branches in {{parallel}}. Combine the outcomes into a {{result}}. For numeric summaries one option is {{aggregate}}.",
+  "gloss": "Run work concurrently and combine the outcomes",
   "failure_modes": [
     "Merge Conflicts: {{parallel}} outputs are incompatible and can't be combined.",
     "Unanimous Wrong: All parallel paths make the same error.",
@@ -12,8 +12,8 @@
     "Aggregation is chosen before fan-out, and subtasks are shaped to produce outputs it accepts."
   ],
   "preconditions": [
-    "Batch of tasks",
-    "Multiple workers"
+    "A task can be split or replicated into at least two attempts.",
+    "The executor supports concurrent attempts."
   ],
   "postconditions": [
     "All results aggregated, or the unaggregatable ones reported as such"
@@ -25,33 +25,32 @@
       "sema:Parallelize#mh:SHA-256:d6b4208180c697dc25cab65f9b3ed028aeb1beb6f871adf615266d9b5eaf5391",
       "sema:Parallelize#mh:SHA-256:f2bb19914f4cd3913989e6ca37275db8c50b7af50b4733184cf07fabca4a66bf",
       "sema:Parallelize#mh:SHA-256:5b4bc9d0ea71c6b181cb02a81dd64c7767e5ccbd0769277ce5a841fe5c2c9b0d",
-      "sema:Parallelize#mh:SHA-256:c1c795defd6f4f9cab2823cf832ae91f5f0651bef082108bb494047d91be04a1"
+      "sema:Parallelize#mh:SHA-256:c1c795defd6f4f9cab2823cf832ae91f5f0651bef082108bb494047d91be04a1",
+      "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd",
-  "sema_ref": "Parallelize#53a5",
-  "sema_stub": "53a5",
+  "sema_id": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
+  "sema_ref": "Parallelize#6eb9",
+  "sema_stub": "6eb9",
   "signature": [
-    "Parallel(Task)",
-    "Aggregate(Result)"
+    "Parallel(Task)"
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "composes_with": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21"
+      "parallel": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963"
     },
     "references": {
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-      "parallel": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef"
+      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
+      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53"
     }
   },
   "sema_layer": "Mind",

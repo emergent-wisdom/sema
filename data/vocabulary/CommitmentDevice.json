@@ -1,7 +1,7 @@
 {
   "handle": "CommitmentDevice",
-  "mechanism": "Anticipate that future self will face temptation or weakness. Remove future options by present action. Examples: delete the app, announce publicly, create penalty for deviation. Cost of breaking commitment must exceed temptation value. It constructs an {{oath_bind}} contract that penalizes future deviation from the chosen path.",
-  "gloss": "Pre-commitment against hyperbolic discounting",
+  "mechanism": "Anticipate a future incentive to deviate. Constrain the future choice now by agreeing to a penalty that another party can enforce. An {{oath_bind}} can automate this commitment.",
+  "gloss": "Pre-commitment against a future incentive to deviate",
   "failure_modes": [
     "Over-commitment: Binding too early locks out legitimate pivots when new information arrives.",
     "Silent lapse: the penalty was sufficient at binding time and is no longer \u2014 temptation grew, the penalty's value decayed, or the enforcing party stopped enforcing. Nothing in the device detects this, so a lapsed commitment continues to read as binding."
@@ -11,7 +11,7 @@
     "Irrevocability: {{agent}} cannot unilaterally remove the constraint."
   ],
   "preconditions": [
-    "{{agent}} expects future preference reversal (hyperbolic discounting)"
+    "The {{agent}} anticipates a future incentive to deviate."
   ],
   "postconditions": [
     "Future action set constrained"
@@ -24,16 +24,17 @@
       "sema:CommitmentDevice#mh:SHA-256:074b03c077f07b24dd1eb5427579069b4caaf6353759aa1c7affcdab79258ced",
       "sema:CommitmentDevice#mh:SHA-256:b706eb4f41562594083392b3100c37ba37fa19524ac0fb409b289be8e483774b",
       "sema:CommitmentDevice#mh:SHA-256:dbdbd8b26ed1104714cdfb072d548747682e428e086e9ea0b9c963b79f9877d4",
-      "sema:CommitmentDevice#mh:SHA-256:20c61d9f8e5d3bf08dd0a6e31a240db9e9652fde2aca997e86d8062f1002e9b0"
+      "sema:CommitmentDevice#mh:SHA-256:20c61d9f8e5d3bf08dd0a6e31a240db9e9652fde2aca997e86d8062f1002e9b0",
+      "sema:CommitmentDevice#mh:SHA-256:548b0a08b4956329e458f4e9bd150ea3d40c1867ca99e04b3e4f1bb31c9c6278"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:CommitmentDevice#mh:SHA-256:548b0a08b4956329e458f4e9bd150ea3d40c1867ca99e04b3e4f1bb31c9c6278",
-  "sema_ref": "CommitmentDevice#548b",
-  "sema_stub": "548b",
+  "sema_id": "sema:CommitmentDevice#mh:SHA-256:d66235425ac3c1670856002344cd1cb58f130e0d152382aa5603f80d49959e75",
+  "sema_ref": "CommitmentDevice#d662",
+  "sema_stub": "d662",
   "data_schema": {
     "type": "object",
     "required": [
@@ -43,22 +44,25 @@
     "properties": {
       "commitment": {
         "type": "string",
-        "description": "The action being committed to"
+        "description": "The action being committed to",
+        "pattern": "\\S"
       },
       "penalty": {
         "type": "object",
-        "description": "Cost incurred if commitment broken"
+        "description": "Cost incurred if commitment broken",
+        "minProperties": 1
       },
       "irrevocable": {
         "type": "boolean",
-        "description": "Whether commitment can be undone"
+        "const": true,
+        "description": "The committer cannot unilaterally revoke the constraint."
       }
     }
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "oath_bind": "sema:OathBind#mh:SHA-256:a573c2d71a61bdce661f5df9bcc53f862866d98448682d87f69a687e1a496f5d"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "oath_bind": "sema:OathBind#mh:SHA-256:50ff7584d42217d0ebfc6ad3b2110eaeb9ccdd478c37894df86e00a8e83163c9"
     }
   },
   "sema_layer": "Mind",

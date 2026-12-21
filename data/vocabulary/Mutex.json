@@ -12,7 +12,7 @@
     "Exclusivity: at most one {{actor}} owns the mutex at a time.",
     "Acquire-before-access: an {{actor}} enters the protected section only after successful acquisition.",
     "Owner-only release: only the current owner may perform an ordinary release.",
-    "Release-after-use: the owner releases the mutex after leaving the protected section."
+    "End the ownership grant after the owner leaves the last protected section for that grant."
   ],
   "preconditions": [
     "A shared {{resource}} and protected section exist.",
@@ -31,24 +31,25 @@
       "sema:Mutex#mh:SHA-256:0586e1f0cdc4324c2c846715464a128e9d07dd27312d56828739153ec826a8c7",
       "sema:Mutex#mh:SHA-256:58bad5fd876ab54e26c1bb6882ca10aadc55681be7b443a0fb89239b184a6866",
       "sema:Mutex#mh:SHA-256:8dd85c0416d43c4ab968b319b446b7c5d4ff388f01e672d2557658009540772c",
-      "sema:Mutex#mh:SHA-256:d9da0ec55a6d14140ae31a4e65652489310350cc52caca6a61258e42abc6b204"
+      "sema:Mutex#mh:SHA-256:d9da0ec55a6d14140ae31a4e65652489310350cc52caca6a61258e42abc6b204",
+      "sema:Mutex#mh:SHA-256:b031c2dc75f23526ac765e042cd1ff77f66f0a7a23d57e480b30da0a8343e18e"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Mutex#mh:SHA-256:b031c2dc75f23526ac765e042cd1ff77f66f0a7a23d57e480b30da0a8343e18e",
-  "sema_ref": "Mutex#b031",
-  "sema_stub": "b031",
-  "extends": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
+  "sema_id": "sema:Mutex#mh:SHA-256:812cc22c9e5cb5dc4878112befa23369a4f8358fdd231891e1c42d9630f983aa",
+  "sema_ref": "Mutex#812c",
+  "sema_stub": "812c",
+  "extends": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
   "dependencies": {
     "accepts": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8"
+      "actor": "sema:Actor#mh:SHA-256:64280464035d28c07705e768357aad70d5ed1b15dddc834aa3c04f2780bc1aa9"
     },
     "references": {
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "resource": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b"
+      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
+      "resource": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393"
     }
   },
   "sema_layer": "Infrastructure",

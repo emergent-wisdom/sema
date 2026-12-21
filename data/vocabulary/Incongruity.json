@@ -10,22 +10,23 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:Incongruity#mh:SHA-256:a00d6f98c7b324325a2a35728e5d7daea982e408c5b00c4d95444e1b1dc5ba99"
+      "sema:Incongruity#mh:SHA-256:a00d6f98c7b324325a2a35728e5d7daea982e408c5b00c4d95444e1b1dc5ba99",
+      "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc"
     ],
     "related": [
-      "Callshort#9525"
+      "Callshort"
     ]
   },
   "invariants": [
-    "Names both the prediction and the observation; without both there is no mismatch to report."
+    "Identify the predicted and observed {{state}} for the same subject and frame, and the respect in which they differ."
   ],
-  "sema_id": "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc",
-  "sema_ref": "Incongruity#479e",
-  "sema_stub": "479e",
+  "sema_id": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab",
+  "sema_ref": "Incongruity#59ca",
+  "sema_stub": "59ca",
   "dependencies": {
     "references": {
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,19 +1,19 @@
 {
   "handle": "AntifragileInversion",
-  "mechanism": "A design pattern that inverts the relationship with a stressor. If {{variable}} X causes harm, the {{agent}} redesigns the {{system}} such that {{variable}} X is the input fuel. It mathematically reverses the sign of the exposure {{vector}}. It systematically applies {{reframe}} to the {{system}}'s causal graph, identifying edges where the sign of the relationship between stress and utility can be flipped.",
-  "gloss": "Converting volatility into fuel",
+  "mechanism": "An {{agent}} applies {{reframe}} to the causal path from a stressor {{variable}} to a {{system}} outcome. Redesign the path to use that stressor as an input. Compare its net effect in the original and revised designs under a stated exposure and utility measure.",
+  "gloss": "Redesign a system to benefit from a previously harmful stressor",
   "failure_modes": [
     "Fragility to stability ({{system}} starves without shocks)."
   ],
   "invariants": [
-    "Causal Inversion: The stressor is a required input, not a tolerated noise",
-    "Convexity: Gain(Shock) > Loss(Shock)"
+    "The stressor is an input to the new benefit-producing mechanism.",
+    "For the claimed exposure, gains from the stressor exceed its costs on the same utility basis."
   ],
   "preconditions": [
-    "Stressor is unavoidable"
+    "The specified exposure has a negative net effect in the original design."
   ],
   "postconditions": [
-    "{{system}} utility correlates positively with Stressor"
+    "Report the demonstrated reversal and its conditions or record that the proposed redesign has yet to demonstrate it."
   ],
   "_meta": {
     "tier": 1,
@@ -21,23 +21,23 @@
     "supersedes": [
       "sema:AntifragileInversion#mh:SHA-256:6b0e65ef31a30941d43dd6af0708868326615ff610b5425aed564b306aae304c",
       "sema:AntifragileInversion#mh:SHA-256:4d9e5201408d8057a26ec058a417233254d2e2873628c19a86bb97fe5de62fcc",
-      "sema:AntifragileInversion#mh:SHA-256:fad1f667d578d2590f3705a4160c300d9ba4f894e46771b3c587a217345c4f4b"
+      "sema:AntifragileInversion#mh:SHA-256:fad1f667d578d2590f3705a4160c300d9ba4f894e46771b3c587a217345c4f4b",
+      "sema:AntifragileInversion#mh:SHA-256:a56be34ec0d2ab0462c3513a97c2849fe48f819b5d739510500dbf17eaeaaa7a"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:AntifragileInversion#mh:SHA-256:a56be34ec0d2ab0462c3513a97c2849fe48f819b5d739510500dbf17eaeaaa7a",
-  "sema_ref": "AntifragileInversion#a56b",
-  "sema_stub": "a56b",
+  "sema_id": "sema:AntifragileInversion#mh:SHA-256:58d020942266a566fc7d5f36de974601fa7af49a014da27e3725258beb972441",
+  "sema_ref": "AntifragileInversion#58d0",
+  "sema_stub": "58d0",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "variable": "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7",
-      "vector": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+      "variable": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4"
     }
   },
   "sema_layer": "Mind",

@@ -1,26 +1,26 @@
 {
   "handle": "Cooldown",
-  "mechanism": "Minimum Interval Enforcement: After action A, enforce minimum delay D before A can repeat. Attempts during cooldown rejected or queued. Cooldown timer starts on action completion. Different actions can have different cooldowns. It acts as the enforcement mechanism for {{throttle}} policies, rejecting requests until the timer expires.",
+  "mechanism": "Start the timer when an action completes with the configured reset outcome. Reject or queue repeats of that action until the interval expires. A {{throttle}} can impose a separate rate cap.",
   "gloss": "Mandatory delay between repeated actions",
   "failure_modes": [
     "Deadlock: Critical action needed during cooldown period, system stuck waiting."
   ],
   "invariants": [
-    "Action blocked until T_last + Duration",
+    "Block repetition until the last qualifying completion time plus duration.",
     "Timer is monotonic"
   ],
   "preconditions": [
-    "Action executed",
-    "Rate limit policy"
+    "A qualifying completion has occurred.",
+    "The action scope, duration and reset trigger are defined."
   ],
   "postconditions": [
-    "Ready state restored after delay"
+    "At expiry this timer permits repetition, subject to any other applicable controls."
   ],
   "parameters": [
     {
       "name": "duration",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "positive durations",
       "description": "Mandatory wait period"
     },
     {
@@ -36,19 +36,20 @@
     "supersedes": [
       "sema:Cooldown#mh:SHA-256:0cde8197149b258f1e6126f179b30468c12cb5e35352fcd0a8ae0bce0823c8ac",
       "sema:Cooldown#mh:SHA-256:6f56ea214e52eab81c0592d4b17ed3da9dc6cbcf3a496a512088c9bc63006f3b",
-      "sema:Cooldown#mh:SHA-256:878c03997b0670f8f217d6f26b6d2a583d15bf11e702346b4e317827dc7cb687"
+      "sema:Cooldown#mh:SHA-256:878c03997b0670f8f217d6f26b6d2a583d15bf11e702346b4e317827dc7cb687",
+      "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df",
-  "sema_ref": "Cooldown#c288",
-  "sema_stub": "c288",
+  "sema_id": "sema:Cooldown#mh:SHA-256:adaf74498ea7ed0d0d1e3e0651f5cf035088f536383377c0e00fe04649e81bb5",
+  "sema_ref": "Cooldown#adaf",
+  "sema_stub": "adaf",
   "dependencies": {
     "references": {
-      "throttle": "sema:Throttle#mh:SHA-256:dd626ad2479e5377339f44e77b61a0264591ed21a906556f020fccb98450fe55"
+      "throttle": "sema:Throttle#mh:SHA-256:37e118dd6aec3dff66c464b41b4bc88c1370d021c85624bad7f6ec5a554c365d"
     }
   },
   "sema_layer": "Infrastructure",

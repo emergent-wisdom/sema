@@ -10,7 +10,8 @@
     "properties": {
       "mode_id": {
         "type": "string",
-        "description": "Unique identifier for this mode configuration"
+        "description": "Unique identifier for this mode configuration",
+        "pattern": "\\S"
       },
       "constraints": {
         "type": "array",
@@ -29,11 +30,16 @@
       },
       "conflicts_with": {
         "type": "array",
-        "description": "Modes that cannot be held alongside this one. A hybrid stance is a Mode declaring no conflict with its partners, not an exception to exclusivity."
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true,
+        "description": "Identifiers of modes excluded while this mode is active."
       }
     }
   },
-  "mechanism": "A primitive representing a distinct 'Stance' or 'Configuration of Agency'. Unlike {{state}} (which changes frequently), a Mode is a stable set of constraints and priors that governs how an agent processes information (e.g., Exploration Mode vs. Exploitation Mode).",
+  "mechanism": "A stable configuration of constraints and priors within an agent\u2019s {{state}} that governs how it processes information.",
   "gloss": "A discrete configuration of agency",
   "failure_modes": [
     "Mode Persistence Failure: {{agent}} fails to maintain the mode constraints over time.",
@@ -41,7 +47,7 @@
   ],
   "invariants": [
     "Stability: a Mode persists until an explicit {{transition}} event.",
-    "Declares which Modes it conflicts with; an {{agent}} may hold any set of mutually non-conflicting Modes."
+    "An {{agent}} may hold several modes only if no active mode declares a conflict with another active mode."
   ],
   "_meta": {
     "tier": 1,
@@ -53,21 +59,22 @@
     "supersedes": [
       "sema:Mode#mh:SHA-256:53e0b9650e76b57a1217da26c91dac514674d87b0f92c1c13b770e7ae2b6c826",
       "sema:Mode#mh:SHA-256:081fc72c357b65d52cc697735a860ca98ce2b0ac13892dd94699ef8b08a04a2b",
-      "sema:Mode#mh:SHA-256:9b1aa32d63748d22e394698cfd207f41b0a054583c73dcffca92b42615ac2678"
+      "sema:Mode#mh:SHA-256:9b1aa32d63748d22e394698cfd207f41b0a054583c73dcffca92b42615ac2678",
+      "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-  "sema_ref": "Mode#29d3",
-  "sema_stub": "29d3",
+  "sema_id": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6",
+  "sema_ref": "Mode#57fe",
+  "sema_stub": "57fe",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
     }
   },
   "sema_layer": "Infrastructure",

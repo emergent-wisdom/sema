@@ -1,6 +1,6 @@
 {
   "handle": "Conservation",
-  "mechanism": "An invariant quantity preserved under the transformations of a closed system \u2014 no process within the system creates or destroys the conserved quantity; transformations only redistribute it. Substrate law: energy is conserved in closed physical systems; probability mass is conserved in stochastic systems; in coordination contexts, a token supply or attention budget that is conserved cannot be counterfeited mid-process. The boundary matters: conservation is defined relative to a closure; crossing the boundary violates the invariant within the enclosed system. Conservation is distinct from an authored budget constraint: budgets are engineered ceilings on consumption, while conservation is the substrate property that the sum-over-the-closed-system is invariant under the system's own dynamics.",
+  "mechanism": "A quantity whose total is preserved under transformations within a specified closed system. Internal processes can redistribute it. Transfers across the boundary fall outside that claim. Examples include energy in an isolated system, probability mass under a stochastic transition and a fixed token supply.",
   "gloss": "An invariant quantity preserved under a closed system's transformations \u2014 a substrate law",
   "invariants": [
     "Invariance: the conserved quantity's total value is unchanged by any transformation confined to the system.",
@@ -13,11 +13,14 @@
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "supersedes": [
+      "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2"
     ]
   },
-  "sema_id": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-  "sema_ref": "Conservation#0b32",
-  "sema_stub": "0b32",
+  "sema_id": "sema:Conservation#mh:SHA-256:af6e348fc5001093c521941a213f1d2bbb07f1f64eaf9af4331a14ce2be252c1",
+  "sema_ref": "Conservation#af6e",
+  "sema_stub": "af6e",
   "sema_layer": "Physics",
   "sema_category": "Primitives"
 }

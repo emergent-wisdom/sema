@@ -1,11 +1,11 @@
 {
   "handle": "Futurestretch",
   "gloss": "Practise on tasks just beyond what can be done alone, with support that is withdrawn as skill grows",
-  "mechanism": "Practice uses a {{task}} the learner completes with support but not yet alone. Success is recorded both with support and without it, and when unsupported success passes a stated threshold, the support is withdrawn and harder tasks are chosen.",
+  "mechanism": "Choose a {{task}} initially achievable with support but beyond independent performance. Compare supported and unsupported attempts. Advance when independent performance exceeds the declared threshold.",
   "invariants": [
-    "Each practice task is one the learner completes with support but not yet alone.",
-    "Success is recorded both with support and without it.",
-    "When unsupported success passes the threshold, support is withdrawn and the task is made harder."
+    "At selection the learner completes the task with support and cannot yet complete it alone.",
+    "Record the outcomes of both supported and unsupported attempts, including failures.",
+    "When independent performance strictly exceeds the threshold, withdraw that support and select a harder task."
   ],
   "failure_modes": [
     "Comfort practice: tasks stay within what is already mastered.",
@@ -22,14 +22,25 @@
       "Ladderdrop",
       "Leapsettle"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Futurestretch#mh:SHA-256:afacd75f641bb0046a1cabadfa1a78ced0e1a8766824f094edb5586a625372a7"
+    ]
   },
-  "sema_id": "sema:Futurestretch#mh:SHA-256:afacd75f641bb0046a1cabadfa1a78ced0e1a8766824f094edb5586a625372a7",
-  "sema_ref": "Futurestretch#afac",
-  "sema_stub": "afac",
+  "sema_id": "sema:Futurestretch#mh:SHA-256:b91c7ea36ab73d534d4ec5463153e5083203b2df18951311b802c2107bd858a2",
+  "sema_ref": "Futurestretch#b91c",
+  "sema_stub": "b91c",
+  "parameters": [
+    {
+      "name": "threshold",
+      "type": "Number",
+      "range": "on the stated performance scale",
+      "description": "Exclusive advancement threshold for comparable unaided results, with higher scores better."
+    }
+  ],
   "dependencies": {
     "references": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Mind",

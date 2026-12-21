@@ -1,15 +1,15 @@
 {
   "handle": "Ballot",
-  "mechanism": "The immutable record of one agent's cast choice in a decision. Carries which proposal, which voter, and which option was chosen. The question, the options and the decision rule belong to the `Vote` that called for it; a Ballot is the response, and `Quorum` counts these. Immutable once cast \u2014 a revision is a new Ballot carrying a fresh {{monotonic_counter}} sequence, so revocation and amendment surface as distinct later decisions rather than retroactive edits.",
+  "mechanism": "An immutable record of one voter\u2019s choice for a proposal. If revisions are allowed, issue a new ballot ID with the prior ballot ID and a strictly later {{monotonic_counter}} sequence. A vote counts at most one effective ballot per voter and proposal.",
   "gloss": "Immutable record of one agent's cast choice",
   "failure_modes": [
-    "Spoiled ballot: ambiguous or invalid {{select}} format.",
-    "Double voting: a single agent submits multiple ballots for one proposal (Sybil risk)."
+    "Spoiled ballot: the choice cannot be matched to a permitted response.",
+    "Double counting: multiple ballots for the same voter and proposal contribute as independent votes."
   ],
   "invariants": [
     "Immutable once cast: a revision is a new Ballot, not an edit.",
     "Names one voter and one choice drawn from the options of the decision it answers.",
-    "Choice is expressed as a {{select}} over those options, not free text."
+    "The choice must identify a permitted response under the proposal\u2019s decision rule."
   ],
   "_meta": {
     "tier": 1,
@@ -17,7 +17,8 @@
     "supersedes": [
       "sema:Ballot#mh:SHA-256:f1d7f5635ea8bc53d0e1718d1ea372bd93b829500ac69602e648e507404f7beb",
       "sema:Ballot#mh:SHA-256:84c3ea1db9fa8ab818d4fd156a8ef0a43d15b50419ca42236869bd9119f35497",
-      "sema:Ballot#mh:SHA-256:43ebc85e8e87e132698c59536402d1ba715b0dbad9e6c116f97a056c60da4577"
+      "sema:Ballot#mh:SHA-256:43ebc85e8e87e132698c59536402d1ba715b0dbad9e6c116f97a056c60da4577",
+      "sema:Ballot#mh:SHA-256:e0e4a34b48dba4669e09b04c4b8c3202f95c878fc26c29480a298012753b1f3c"
     ],
     "path": [
       "Infrastructure",
@@ -44,7 +45,8 @@
       },
       "choice": {
         "type": "string",
-        "description": "The selected option"
+        "description": "Identifier of a response allowed by the proposal.",
+        "minLength": 1
       },
       "weight": {
         "type": "number",
@@ -57,16 +59,30 @@
       "timestamp": {
         "type": "string",
         "format": "date-time"
+      },
+      "sequence": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Sequence for this voter and proposal. An initial ballot may omit it and has sequence zero."
+      },
+      "revises": {
+        "type": "string",
+        "minLength": 1,
+        "description": "ID of the prior ballot when making a revision."
       }
+    },
+    "dependencies": {
+      "revises": [
+        "sequence"
+      ]
     }
   },
-  "sema_ref": "Ballot#e0e4",
-  "sema_id": "sema:Ballot#mh:SHA-256:e0e4a34b48dba4669e09b04c4b8c3202f95c878fc26c29480a298012753b1f3c",
-  "sema_stub": "e0e4",
+  "sema_ref": "Ballot#f60f",
+  "sema_id": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116",
+  "sema_stub": "f60f",
   "dependencies": {
     "references": {
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:d0d3ce256be4bc080a29eab7fda36381a4352a280d9a12d59179c60e71cf9bd0",
-      "select": "sema:Select#mh:SHA-256:decf9c05490dc5e6b372c5dbb7d89d2285fdd832714fc992b10fdbd6b7c2c2e3"
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:2bf2d541178b0e81642f74bd9f3872e98161d3fa7ca3c6a7abf0816a85134d2e"
     }
   },
   "sema_layer": "Infrastructure",

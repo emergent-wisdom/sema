@@ -494,6 +494,17 @@ about what the field is for, because `design.critique` already is the log — th
 whole sweep was relocation. Any field the review adds for its own convenience will
 do this; give it a stated contract or do not add it.
 
+**An executable check changes the question.** A passing `Brakefade` result
+can be a warning. A fixed-threshold `Quorum` check can reject a rise even
+when the word only prohibits a decrease. A five-probe `FractalIntelligence`
+test can exclude a solver that implements both mandatory operations. Record
+a failing example for a plausible narrower use and a passing example that
+leaves a material question open. A narrower check can still be exactly
+what a deployment requires. Keep that requirement in the agreement and
+review the [binding](../manuals/claims.md#read-the-mapping) independently.
+If the exact operation is itself the meaning of a specialized word, test it
+as written.
+
 ## 4. Negative results
 
 Read this before building a tool. Each entry cost time that need not be spent
@@ -761,6 +772,17 @@ tension is resolved, reword the retained half — `Compare`'s now says explicitl
 that Arrow and Condorcet concern *aggregated* preference, so scoping the pairwise
 claim to exact equality does not answer them, a distinction that was invisible
 while the tension named only "transitivity".
+
+### Counting passes cannot measure coverage of a word
+
+The [review of 642 words](bootstrap-review.md) left every full definition
+incomplete under its recorded check. Counting words with an executable
+rule would have reported 642 out of 642. Dividing checked clauses by total
+clauses also fails. That fraction can change when a reviewer splits one
+sentence in two. More importantly, a single open clause can block the action.
+`Think` can have one output and no external writes while the proposed
+conclusion still fails to follow from the input. Preserve the open question,
+the evidence required for it and the next action that depends on it.
 
 ## 5. Maintaining this document
 

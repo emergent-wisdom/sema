@@ -1,25 +1,26 @@
 {
   "handle": "Disband",
-  "mechanism": "Graceful group dissolution with state disposition and clean termination. {{agent}} sends 'DISBAND' signal. For scope='member': notify remaining members, adjust shared state, check {{quorum}}. For scope='group': broadcast 'DISSOLVING', execute state disposition, release shared resources, and record dissolution with a group {{snapshot}} for potential re-formation. All members must ACK dissolution. It safely terminates the group, optionally triggering {{ejection_seat}} for any members refusing to release shared resources.",
+  "mechanism": "An {{agent}} announces a member departure or a group dissolution. For a departure notify the remaining members, adjust shared {{state}} and check the remaining {{quorum}}. For dissolution broadcast to the group, carry out the agreed state disposition and make a {{snapshot}} when required. An authorized {{ejection_seat}} stop is independent of graceful completion.",
   "gloss": "Graceful group dissolution with state disposition and resource release",
   "failure_modes": [
-    "Member doesn't ACK (dissolution blocked\u2014timeout or proceed anyway?).",
+    "An absent acknowledgment blocks completed group dissolution.",
     "{{state}} disposition fails (can't archive, transfer target unavailable).",
     "Contested dissolution (some members want to continue\u2014may need VOTE).",
     "Premature dissolution (task not actually complete).",
     "Zombie group (DISBAND sent but not all resources actually released).",
-    "Partial dissolution cascades unexpectedly (one departure triggers full dissolution via quorum loss)."
+    "Quorum loss from a departure is incorrectly treated as authorization to dissolve the entire group."
   ],
   "invariants": [
-    "All shared resources released",
-    "No lingering commitments"
+    "Release resources of the departing scope. A member departure leaves other members\u2019 resources intact.",
+    "Settle or explicitly transfer every commitment in the departing scope before marking completion.",
+    "Complete group dissolution only after state disposition, release of all shared resources and acknowledgment from every member of the dissolution roster."
   ],
   "preconditions": [
     "Active group/swarm",
-    "Mission complete or aborted"
+    "For group dissolution the mission has ended or been aborted. A member can leave a continuing group."
   ],
   "postconditions": [
-    "Agents return to free pool"
+    "Report the scope ended or the cleanup still outstanding."
   ],
   "_meta": {
     "tier": 1,
@@ -29,25 +30,26 @@
       "sema:Disband#mh:SHA-256:86c6e1f3030c9994f2942c01d5161dee619fdc32c442ce3649d0f94204b0db48",
       "sema:Disband#mh:SHA-256:d5f882cd8f4a4bcbe6eaa6ba11a0eeeca57472343564378f2e2e84f5eab3f647",
       "sema:Disband#mh:SHA-256:995359e7d1ffda3dc97ae352e53a740e68d64f79656a18659093745461871df2",
-      "sema:Disband#mh:SHA-256:3fa1c16aaa12707482447e0c7437b243937e4c4c5652f8f51e18228b53fbb346"
+      "sema:Disband#mh:SHA-256:3fa1c16aaa12707482447e0c7437b243937e4c4c5652f8f51e18228b53fbb346",
+      "sema:Disband#mh:SHA-256:f11c01b825e33615ddb25261966af65da93ffc6a8fb72456692804040130e32a"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:Disband#mh:SHA-256:f11c01b825e33615ddb25261966af65da93ffc6a8fb72456692804040130e32a",
-  "sema_ref": "Disband#f11c",
-  "sema_stub": "f11c",
+  "sema_id": "sema:Disband#mh:SHA-256:73d8c7bc5ace5280b39c23a18ba61ba4b435ee877db39547de75246a0739acd2",
+  "sema_ref": "Disband#73d8",
+  "sema_stub": "73d8",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:a9d5ef5e3e70e5e4732543c2732e312f1efbd881a991b1521594e3b66257a8cb",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:e175774ca1bada225518f03b5367e17f5b0c80972c904c896cd2a3ea556b508c",
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     },
     "yields": {
-      "snapshot": "sema:Snapshot#mh:SHA-256:390d2ec2934136d534f969b4039e6b899d2ed3956ddd8aa0ca4754068ed8d133"
+      "snapshot": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18"
     }
   },
   "sema_layer": "Society",

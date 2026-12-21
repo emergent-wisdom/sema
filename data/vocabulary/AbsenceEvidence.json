@@ -24,14 +24,17 @@
       "NegativeProof",
       "ConfirmationBlock"
     ],
-    "minted": "2026-10-06T21:57:08+02:00"
+    "minted": "2026-10-06T21:57:08+02:00",
+    "supersedes": [
+      "sema:AbsenceEvidence#mh:SHA-256:10a326360c0d446055ab9a061e45c822d43cf11ce8d6247cd63b6148844b378c"
+    ]
   },
-  "sema_id": "sema:AbsenceEvidence#mh:SHA-256:10a326360c0d446055ab9a061e45c822d43cf11ce8d6247cd63b6148844b378c",
-  "sema_ref": "AbsenceEvidence#10a3",
-  "sema_stub": "10a3",
+  "sema_id": "sema:AbsenceEvidence#mh:SHA-256:22d81cd45d9357059165688f02d7941eaaffd541691a642a72fc0fd8fc81fe31",
+  "sema_ref": "AbsenceEvidence#22d8",
+  "sema_stub": "22d8",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8"
     }
   },
   "sema_layer": "Mind",

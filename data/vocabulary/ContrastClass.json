@@ -1,7 +1,7 @@
 {
   "handle": "ContrastClass",
   "gloss": "A why-question asks why an outcome happened rather than an alternative, and the alternative decides which explanation answers it",
-  "mechanism": "An explanatory question asks why something happened rather than an alternative, its foil, whether the foil is stated or only implied. An answer explains the contrast by citing a difference between the causal histories of the outcome and the foil; a cause present in both does not explain why one happened rather than the other, however important it is. Changing the foil changes the answer: why a build fails on Windows rather than Linux points to what differs between the platforms, while why it fails today rather than yesterday points to what changed. Two parties can give conflicting answers to what sounds like one question when each holds a different foil, and both can be right.",
+  "mechanism": "An explanatory question asks why something happened rather than an alternative, its foil, whether the foil is stated or only implied. An answer explains the contrast by citing a difference between the causal histories of the outcome and the foil; a cause present in both does not explain why one happened rather than the other, however important it is. Changing the foil can change the answer. For example, why a build fails on Windows rather than Linux points to what differs between the platforms, while why it fails today rather than yesterday points to what changed. Two parties can give conflicting answers to what sounds like one question when each holds a different foil, and both can be right.",
   "invariants": [
     "An explanatory question has a foil, stated or implied: the alternative its outcome is contrasted with.",
     "An answer explains the contrast only by citing a difference between the causal histories of the outcome and the foil."
@@ -24,11 +24,14 @@
       "Premisebridge",
       "QuestionSubstitution"
     ],
-    "minted": "2026-10-06T21:57:08+02:00"
+    "minted": "2026-10-06T21:57:08+02:00",
+    "supersedes": [
+      "sema:ContrastClass#mh:SHA-256:7398dcd341662f9a871586de9037c08c6a825113c47694f18d764e353ba55a77"
+    ]
   },
-  "sema_id": "sema:ContrastClass#mh:SHA-256:7398dcd341662f9a871586de9037c08c6a825113c47694f18d764e353ba55a77",
-  "sema_ref": "ContrastClass#7398",
-  "sema_stub": "7398",
+  "sema_id": "sema:ContrastClass#mh:SHA-256:b3fe0a6a2b913a6c4e479ddf3584ffd3e03fa8409e5bd1f9eea07c7361c57e9b",
+  "sema_ref": "ContrastClass#b3fe",
+  "sema_stub": "b3fe",
   "sema_layer": "Mind",
   "sema_category": "Reasoning"
 }

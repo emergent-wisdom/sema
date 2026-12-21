@@ -1,24 +1,25 @@
 {
   "handle": "Entropy",
-  "mechanism": "A quantitative measure of disorder, uncertainty, or information content in a {{system}} or {{message}}.",
-  "gloss": "Measure of disorder",
+  "mechanism": "A quantitative measure of disorder or uncertainty under a stated model of a {{system}}, such as a distribution over possible {{message}}s.",
+  "gloss": "Measure of disorder or uncertainty under a specified model",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "related": [
-      "sema:EntropyPump#mh:SHA-256:4009135f0c832faa6a21bada63f9513d84219f3e36357f5a53c184323a41fcf4"
+      "EntropyPump"
     ],
     "path": [
       "Physics",
       "Primitives"
     ],
     "supersedes": [
-      "sema:Entropy#mh:SHA-256:323fd687b530ceedeeb7b7399fc4227f8181da3193c85afab0d66e26914a3749"
+      "sema:Entropy#mh:SHA-256:323fd687b530ceedeeb7b7399fc4227f8181da3193c85afab0d66e26914a3749",
+      "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae"
     ]
   },
-  "sema_id": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae",
-  "sema_ref": "Entropy#d5f7",
-  "sema_stub": "d5f7",
+  "sema_id": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a",
+  "sema_ref": "Entropy#ce8d",
+  "sema_stub": "ce8d",
   "dependencies": {
     "references": {
       "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",

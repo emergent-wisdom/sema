@@ -1,7 +1,7 @@
 {
   "handle": "Nestmap",
   "gloss": "Name the larger situations a moment sits inside, and what each one constrains",
-  "mechanism": "For a moment that matters, such as a conversation, a request or a decision, the enclosing situations are named from nearest to widest: this talk, inside this disagreement, inside this working relationship. Each layer is treated as a {{context}} whose constraints the inner ones inherit, and the constraint each layer places on the moment is stated.",
+  "mechanism": "Name the situations enclosing a moment from nearest to widest. State what each one constrains and which limits carry into the inner situations. An execution {{context}} can carry inherited constraints in agent work.",
   "invariants": [
     "The enclosing situations are named from nearest to widest.",
     "Each named layer states the constraint it places on the moment."
@@ -21,14 +21,17 @@
       "Situfit",
       "Framecapture"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Nestmap#mh:SHA-256:8b8f409b40e98c43817e4ee50d81d4c93ac62a614cb89ddb34087ddb0aef6437"
+    ]
   },
-  "sema_id": "sema:Nestmap#mh:SHA-256:8b8f409b40e98c43817e4ee50d81d4c93ac62a614cb89ddb34087ddb0aef6437",
-  "sema_ref": "Nestmap#8b8f",
-  "sema_stub": "8b8f",
+  "sema_id": "sema:Nestmap#mh:SHA-256:f18a43ebcdd9caa32cd875448b22f2fe2eb6f719288f58134c00a020a1295866",
+  "sema_ref": "Nestmap#f18a",
+  "sema_stub": "f18a",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
     }
   },
   "sema_layer": "Mind",

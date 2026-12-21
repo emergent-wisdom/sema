@@ -1,9 +1,9 @@
 {
   "handle": "Belongbend",
   "gloss": "Record private judgments before discussion, so shifts that may protect group membership can be reviewed",
-  "mechanism": "Before a group discusses a judgment, each member records a private judgment, frozen like a {{counterfactual_anchor}}. Public statements are then compared with the private records, and each shift toward the group's apparent view is recorded with the reason the member gives for it.",
+  "mechanism": "Before discussion, each member records a private judgment, frozen like a {{counterfactual_anchor}}. Compare each public judgment with its private baseline. Record each shift with the stated reason and review moves toward the apparent group view.",
   "invariants": [
-    "Private judgments are recorded before discussion begins and are not changed afterwards.",
+    "Keep each member\u2019s baseline private, fixed and recorded before discussion begins.",
     "A member's public shift from its private judgment is recorded with a stated reason."
   ],
   "failure_modes": [
@@ -23,15 +23,16 @@
     ],
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
-      "sema:Belongbend#mh:SHA-256:31f206755fd53787a1669629c924af28e7f46353b02225f624e3580d33ff1047"
+      "sema:Belongbend#mh:SHA-256:31f206755fd53787a1669629c924af28e7f46353b02225f624e3580d33ff1047",
+      "sema:Belongbend#mh:SHA-256:48696838f225f9215782dc459bc5b50a1749c7454b8675c5e3b92c13fa16f3e9"
     ]
   },
-  "sema_id": "sema:Belongbend#mh:SHA-256:48696838f225f9215782dc459bc5b50a1749c7454b8675c5e3b92c13fa16f3e9",
-  "sema_ref": "Belongbend#4869",
-  "sema_stub": "4869",
+  "sema_id": "sema:Belongbend#mh:SHA-256:8cfeef618ff49ae9894f97984ca048a21b02b19fbb6ea2dbb4cd0ee7b69a3ce0",
+  "sema_ref": "Belongbend#8cfe",
+  "sema_stub": "8cfe",
   "dependencies": {
     "references": {
-      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:435c0c8fc20e0886da772bb89e16e81ed7e2c231eae38025f0aed2d3e0a2eebc"
+      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:1247cc2e29127f4793526bd8ef34882dcc44ff0caab087ddc156e2500628df2e"
     }
   },
   "sema_layer": "Society",

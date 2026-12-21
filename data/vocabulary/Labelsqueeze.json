@@ -18,18 +18,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Category#d2db",
-      "OntologyAdapt#a541"
+      "Category",
+      "OntologyAdapt"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Labelsqueeze#mh:SHA-256:5363fd96234c9745a73f11e01c75c07f119428b593daffaf617233a817607ac0"
+    ]
   },
-  "sema_id": "sema:Labelsqueeze#mh:SHA-256:5363fd96234c9745a73f11e01c75c07f119428b593daffaf617233a817607ac0",
-  "sema_ref": "Labelsqueeze#5363",
-  "sema_stub": "5363",
+  "sema_id": "sema:Labelsqueeze#mh:SHA-256:a6a0272cb8317d3bde06d030ab3b6262e5730a64edeada029178166ad6ba0dba",
+  "sema_ref": "Labelsqueeze#a6a0",
+  "sema_stub": "a6a0",
   "dependencies": {
     "references": {
-      "mece": "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78",
-      "route": "sema:Route#mh:SHA-256:186c9df2396591a9a71b80e50f3c323e5e0df6ddf64b6552435a0d555b6dbc85"
+      "mece": "sema:MECE#mh:SHA-256:197b8bdeeb8281c6d175136c20368a347768135717d2c0e828c035d1085afb61",
+      "route": "sema:Route#mh:SHA-256:d8fa17784a71d34da5ac782114d07298718afbab2cf47a283574d1038925150f"
     }
   },
   "sema_layer": "Mind",

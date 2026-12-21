@@ -22,18 +22,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Deploy#bc5c",
-      "Canary#d38c",
-      "RolloutWatch#e8ba",
-      "Trace#b68d"
+      "Deploy",
+      "Canary",
+      "RolloutWatch",
+      "Trace"
+    ],
+    "supersedes": [
+      "sema:ReleaseArtifactVerification#mh:SHA-256:c4668a479ba21c1d2a8bc1f4475bcb1084eebf9125ea220110a3015f3fcf5d75"
     ]
   },
-  "sema_id": "sema:ReleaseArtifactVerification#mh:SHA-256:c4668a479ba21c1d2a8bc1f4475bcb1084eebf9125ea220110a3015f3fcf5d75",
-  "sema_ref": "ReleaseArtifactVerification#c466",
-  "sema_stub": "c466",
+  "sema_id": "sema:ReleaseArtifactVerification#mh:SHA-256:875303ed53f4f57e1dfda501bd990c46cbd38d87e729a7fcf1db5d4b1e230232",
+  "sema_ref": "ReleaseArtifactVerification#8753",
+  "sema_stub": "8753",
   "dependencies": {
     "references": {
-      "verification": "sema:Verification#mh:SHA-256:c8de453752e750eb54e0494e7a222377cea99a739b049087ab426cd968b38778"
+      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
     }
   },
   "sema_layer": "Infrastructure",

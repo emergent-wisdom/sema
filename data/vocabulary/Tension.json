@@ -1,10 +1,10 @@
 {
   "handle": "Tension",
-  "mechanism": "A data structure representing a detected conflict between two or more valid but mutually exclusive signals, constraints, or values. It serves as the input for resolution protocols like {{dialectic}} or {{yield}}.",
+  "mechanism": "Record two or more individually valid demands, signals or values that cannot all be met together under the same conditions. A {{dialectic}} or {{yield}} procedure can use the record.",
   "gloss": "Reified conflict state",
   "invariants": [
-    "Mutually Exclusive: The bound elements cannot both be fully satisfied simultaneously.",
-    "Persistence: Must persist until explicitly resolved."
+    "Under the stated conditions the full set of demands cannot all be satisfied at once.",
+    "Retain the record until explicitly resolved, including while ignored."
   ],
   "_meta": {
     "ring": 1,
@@ -14,16 +14,17 @@
       "sema:Tension#mh:SHA-256:547a74e52a7d1be70c14efcd8565adc2fae6a2c98d9bb7915a9b9164d578cfee",
       "sema:Tension#mh:SHA-256:c7008633a28095a54d70d9a4a208562a8263848f126732a7a2db4ca1b0cd6074",
       "sema:Tension#mh:SHA-256:57321a5553f0c0dd43019cd5bb2b47ec3c96242657c9069d643d064175d83f0b",
-      "sema:Tension#mh:SHA-256:40e5946b8186e342a8bcbcf3e1ec0339c1c457d1d5a2bdd83689ad700ab1820a"
+      "sema:Tension#mh:SHA-256:40e5946b8186e342a8bcbcf3e1ec0339c1c457d1d5a2bdd83689ad700ab1820a",
+      "sema:Tension#mh:SHA-256:66f5bedc62819d945081d5107391fe98a2073d1f427d78186824ab1095ee0653"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Tension#mh:SHA-256:66f5bedc62819d945081d5107391fe98a2073d1f427d78186824ab1095ee0653",
-  "sema_ref": "Tension#66f5",
-  "sema_stub": "66f5",
+  "sema_id": "sema:Tension#mh:SHA-256:1b438da62ce3f0acdece2a6085d6d50a27af81a1c8deceeab480e5875504458b",
+  "sema_ref": "Tension#1b43",
+  "sema_stub": "1b43",
   "data_schema": {
     "type": "object",
     "required": [
@@ -34,15 +35,18 @@
     ],
     "properties": {
       "tension_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "polarity_a": {
         "type": "object",
-        "description": "The first conflicting force/idea/constraint"
+        "description": "The first conflicting force/idea/constraint",
+        "minProperties": 1
       },
       "polarity_b": {
         "type": "object",
-        "description": "The opposing force/idea/constraint"
+        "description": "The opposing force/idea/constraint",
+        "minProperties": 1
       },
       "status": {
         "type": "string",
@@ -56,13 +60,21 @@
       "resolution_strategy": {
         "type": "string",
         "description": "How the tension is being handled"
+      },
+      "additional_polarities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "description": "Other demands participating in this same conflict."
       }
     }
   },
   "dependencies": {
     "references": {
-      "dialectic": "sema:Dialectic#mh:SHA-256:696105a0b4efefd47c871f06f0d4ef644d9ac7b16c4fda301865d79d52448d56",
-      "yield": "sema:Yield#mh:SHA-256:336aa68eb26e16b71fc62a16207a842730c80ffa7b8826259d423d86f825fd50"
+      "dialectic": "sema:Dialectic#mh:SHA-256:84853526fad54386cd14efd87c50fff65241a3ce7e9984c689dbf0c92c6e2ce5",
+      "yield": "sema:Yield#mh:SHA-256:f0477c050eed373fe83eaab0268a29766f8f632bdf2475c2b24695fb92628302"
     }
   },
   "sema_layer": "Infrastructure",

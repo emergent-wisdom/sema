@@ -1,19 +1,20 @@
 {
   "handle": "AnchorDrop",
-  "mechanism": "When network turbulence or disagreement exceeds a threshold, agents trigger an 'Anchor Drop'. They stop accepting new transactions and aggressively seek {{quorum}} on the last valid state (the Anchor). Progress resumes only after the Anchor is solidified. It invokes first principles to re-derive the valid state from the bedrock axioms when the consensus chain is corrupted.",
+  "mechanism": "Pause new transactions. Establish the eligible roster for this recovery round. Seek {{consensus}} on the last state valid under the agreed selection rule. Check {{quorum}} for participation and verify the required signatures on that exact anchor before restarting.",
   "gloss": "Emergency state checkpointing",
   "failure_modes": [
-    "{{system}} stalls completely."
+    "Recovery cannot finish when too few eligible participants can agree and sign."
   ],
   "invariants": [
-    "{{consensus}} Threshold: >2/3 agents must sign Anchor",
-    "Immutability: Anchor state cannot be modified once finalized"
+    "For finalization, strictly more than two thirds of the fixed eligible roster must sign the same valid anchor for this round. Count each signer once. A participant signs at most one anchor per round.",
+    "Immutability: Anchor state cannot be modified once finalized",
+    "Accept no new transactions from the pause until restart from the finalized anchor. Stay paused if finalization cannot be established."
   ],
   "preconditions": [
-    "Network partition detected"
+    "A declared trigger for network disruption or disagreement has fired."
   ],
   "postconditions": [
-    "{{system}} restarts from Anchor state"
+    "On successful recovery the {{system}} restarts from the finalized anchor."
   ],
   "_meta": {
     "tier": 1,
@@ -26,21 +27,22 @@
       "sema:AnchorDrop#mh:SHA-256:38786515e46deaaa0422906995589f847824b69ded3929b343939f8a8300554b",
       "sema:AnchorDrop#mh:SHA-256:695ed5829808e8da3d42e7a5110adf1ec1656bba6b9798566f037c8367b9a16a",
       "sema:AnchorDrop#mh:SHA-256:669f22a5ac2926cd9cd17dce91c6023c1eed1ba644cfc43be6442724fc7acb66",
-      "sema:AnchorDrop#mh:SHA-256:63a776fe9a90b5b17802569fcbe5e01c59773b0176ee42641c0af5b3b6a6c26c"
+      "sema:AnchorDrop#mh:SHA-256:63a776fe9a90b5b17802569fcbe5e01c59773b0176ee42641c0af5b3b6a6c26c",
+      "sema:AnchorDrop#mh:SHA-256:27ad525b1d03603f07e53c6cd7a3f7d3ded18f6321bc4c03cc31031d36161768"
     ],
     "path": [
       "Society",
       "Governance"
     ],
-    "caution": "Finalized anchors are irreversible \u2014 restarting from one can discard later transactions, and a two-thirds bloc chooses it; verify the trigger and loss before signing."
+    "caution": "Restarting at a finalized anchor can discard later transactions. Review the trigger, signer eligibility, exact anchor and potential loss before signing. Exactly two thirds is insufficient."
   },
-  "sema_id": "sema:AnchorDrop#mh:SHA-256:27ad525b1d03603f07e53c6cd7a3f7d3ded18f6321bc4c03cc31031d36161768",
-  "sema_ref": "AnchorDrop#27ad",
-  "sema_stub": "27ad",
+  "sema_id": "sema:AnchorDrop#mh:SHA-256:1c6cd85dc68774a17448a0c58998ff20a2623b61bfb078d4222cf5b0e5da7969",
+  "sema_ref": "AnchorDrop#1c6c",
+  "sema_stub": "1c6c",
   "dependencies": {
     "references": {
-      "consensus": "sema:Consensus#mh:SHA-256:01ac4767cb432556d48461ff65dc553651ec559f28b7e438d55a292ea0c6106e",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
+      "consensus": "sema:Consensus#mh:SHA-256:e6196848c19df7e09103436d94c2d306a3d85477a0519466aedee0f001660f90",
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },

@@ -10,8 +10,9 @@
   ],
   "invariants": [
     "Artifact Mediation: All phase transitions MUST pass through typed artifacts.",
-    "Non-Compensatory Gates: Each AcceptSpec is binary pass/fail.",
-    "Bounded Iteration: Within one run, the loop MUST NOT re-enter an earlier phase more than `iteration_limit` times; the next failed gate escalates."
+    "Advance only if every required criterion in the applicable {{accept_spec}} passes on this version of the typed artifact.",
+    "Bounded Iteration: Within one run, the loop MUST NOT re-enter an earlier phase more than `iteration_limit` times; the next failed gate escalates.",
+    "Check external rejection through the {{receptivity_gate}} before absorbing it. Respect every outstanding stop and cleanup obligation on re-entry."
   ],
   "parameters": [
     {
@@ -32,32 +33,33 @@
       "sema:OrchestrationLoop#mh:SHA-256:f6f4621352b2120682c035e18bf79704abfaea356a6a3e70221dbefde01adb2e",
       "sema:OrchestrationLoop#mh:SHA-256:2d637ac17bf4488368e941ca8e754442b7c08e6118a8f29e546ff9d2a1d6e374",
       "sema:OrchestrationLoop#mh:SHA-256:119060a70a92ceca5b05c02983b7711ca7f3079df78b22d60ecde319bf7600cc",
-      "sema:OrchestrationLoop#mh:SHA-256:56675014ff21d45be3f8f0343756a79a8051dbedffdeb4e749942105d548f70a"
+      "sema:OrchestrationLoop#mh:SHA-256:56675014ff21d45be3f8f0343756a79a8051dbedffdeb4e749942105d548f70a",
+      "sema:OrchestrationLoop#mh:SHA-256:e8ba5873bab7bc8a60c971462d4c5a19d86ecf67c4526a516242e20aa388762e"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:OrchestrationLoop#mh:SHA-256:e8ba5873bab7bc8a60c971462d4c5a19d86ecf67c4526a516242e20aa388762e",
-  "sema_ref": "OrchestrationLoop#e8ba",
-  "sema_stub": "e8ba",
+  "sema_id": "sema:OrchestrationLoop#mh:SHA-256:4b6f435c247cb0471d377de64e61f87d0594f3a2aaae2be99101250c238ac906",
+  "sema_ref": "OrchestrationLoop#4b6f",
+  "sema_stub": "4b6f",
   "signature": [
     "Workflow(Rollout)"
   ],
   "dependencies": {
     "composes_with": {
-      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896",
-      "request_framing": "sema:RequestFraming#mh:SHA-256:2280a35647a93cf3f8b03ee5fb63f8c2ec6faf19ec9627e1d9144ffa231f551e",
-      "rollout": "sema:Rollout#mh:SHA-256:ea8c8bdf3303e53d240d6393a776de33ff7c0980a269539d6eb22a8b35e430b4"
+      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
+      "request_framing": "sema:RequestFraming#mh:SHA-256:1c3adcd5d6fba85e5786fe7fe14dd62fac29edc13b15b77c0a6329a97140b748",
+      "rollout": "sema:Rollout#mh:SHA-256:db3c0648393c28dddd7f3634744c525188424eb38dc366054f6f4b0e74f8a120"
     },
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1",
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:3c202cc3416eadb2215857b542e4fc54660d5253fca9c2d42cb999929ad18c42",
-      "receptivity_gate": "sema:ReceptivityGate#mh:SHA-256:0db58374b9595734af888df1f152aa802e6da20fb24e2786e44f1837f2a4f4fa",
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10",
-      "workflow": "sema:Workflow#mh:SHA-256:808de72d3285e4ac086b85bfe4ba028ad2904b4088f7a22b60259ff8d8ffe057"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e",
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da",
+      "receptivity_gate": "sema:ReceptivityGate#mh:SHA-256:f3c99250a1b2818cf1e3c90d922be60bbc6bbe876a7350d410fc1d3625b1eaa6",
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:916f40418a0728736d1d7328fc26882e728e0c0c258be7a9519cb2aa5b39efda",
+      "workflow": "sema:Workflow#mh:SHA-256:c62b11158123e6b8dd7f6a4f9bcf2d2054e18d60d87d8b8a59416d55366241c0"
     }
   },
   "sema_layer": "Society",

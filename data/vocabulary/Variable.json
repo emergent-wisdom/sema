@@ -10,18 +10,32 @@
     "properties": {
       "name": {
         "type": "string",
-        "description": "Variable identifier"
+        "description": "Variable identifier",
+        "pattern": "\\S"
       },
       "value": {
         "description": "Current state"
       },
       "type": {
         "type": "string",
-        "description": "Data type definition"
+        "description": "Data type definition",
+        "pattern": "\\S"
       },
       "history": {
         "type": "array",
         "description": "Previous values (optional)"
+      },
+      "read_at": {
+        "description": "Read time in the declared clock when reporting the value.",
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          {
+            "type": "number"
+          }
+        ]
       }
     }
   },
@@ -35,12 +49,13 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Variable#mh:SHA-256:f488e278141238c50584777b751863d84b094229e4568205e9ba54a9121c3aa5"
+      "sema:Variable#mh:SHA-256:f488e278141238c50584777b751863d84b094229e4568205e9ba54a9121c3aa5",
+      "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7"
     ]
   },
-  "sema_id": "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7",
-  "sema_ref": "Variable#5333",
-  "sema_stub": "5333",
+  "sema_id": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4",
+  "sema_ref": "Variable#804e",
+  "sema_stub": "804e",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures",
   "invariants": [

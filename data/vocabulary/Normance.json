@@ -1,11 +1,11 @@
 {
   "handle": "Normance",
   "gloss": "Record how far a judgment rests on social default rather than on reasons its holder can state and check",
-  "mechanism": "For a {{belief}}, the holder lists the reasons it can state and check without appeal to what others hold. Whatever support remains is recorded as social default: what is usual, what others believe, what a respected source said. The belief is then marked examined, mixed or default.",
+  "mechanism": "For one {{belief}}, separate reasons the holder can check independently from reliance on prevailing views or testimony. Name each social default. Record uncertain or otherwise unclassified support separately.",
   "invariants": [
     "Every listed reason can be stated and checked without appeal to what others hold.",
     "The social defaults the belief leans on are named.",
-    "The belief is marked examined, mixed or default."
+    "Mark classified support examined for independent reasons alone, default for social reliance alone and mixed for both. If neither source can be identified, report unresolved. Preserve any gaps with the result."
   ],
   "failure_modes": [
     "Default disguised as reason: 'everyone knows' is listed as a reason.",
@@ -20,16 +20,19 @@
     "tier": 2,
     "related": [
       "Belongbend",
-      "GenealogicalTrace#8c7f"
+      "GenealogicalTrace"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Normance#mh:SHA-256:6844deac889c8b9a75173e065de56b6833a2f8a6db372108b467c23e76b0c496"
+    ]
   },
-  "sema_id": "sema:Normance#mh:SHA-256:6844deac889c8b9a75173e065de56b6833a2f8a6db372108b467c23e76b0c496",
-  "sema_ref": "Normance#6844",
-  "sema_stub": "6844",
+  "sema_id": "sema:Normance#mh:SHA-256:793204ec9844abd527acdf466924390d317754dc641e2a657666910b9bf95691",
+  "sema_ref": "Normance#7932",
+  "sema_stub": "7932",
   "dependencies": {
     "references": {
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1"
+      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c"
     }
   },
   "sema_layer": "Mind",

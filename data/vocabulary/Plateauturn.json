@@ -4,7 +4,7 @@
   "mechanism": "Improvement under a method is tracked per attempt. When it stalls for a stated number of attempts, the plateau is recorded with the method that hit it, and the next attempt uses a changed method. Unlike a {{retry}}, which repeats the attempt, the response to a plateau is a different way of trying.",
   "invariants": [
     "Improvement is recorded per attempt.",
-    "After the stated number of stalled attempts, the next attempt uses a changed method.",
+    "After stall_limit consecutive stalled attempts with one method, change method for the next attempt if there is one.",
     "Each plateau is recorded with the method that hit it."
   ],
   "failure_modes": [
@@ -22,14 +22,25 @@
       "Doubleloop",
       "StalledDirectionReview"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Plateauturn#mh:SHA-256:240d63af51fb73df4360beefb5e632a4bbbf1f29fdecdc5deae14793ba55c87e"
+    ]
   },
-  "sema_id": "sema:Plateauturn#mh:SHA-256:240d63af51fb73df4360beefb5e632a4bbbf1f29fdecdc5deae14793ba55c87e",
-  "sema_ref": "Plateauturn#240d",
-  "sema_stub": "240d",
+  "sema_id": "sema:Plateauturn#mh:SHA-256:9a8663b4426dbf755fb124241cb0a327b922b7e439e2664fa556f3591caeef2c",
+  "sema_ref": "Plateauturn#9a86",
+  "sema_stub": "9a86",
+  "parameters": [
+    {
+      "name": "stall_limit",
+      "type": "PositiveInteger",
+      "range": "unspecified",
+      "description": "Number of consecutive attempts without improvement under one method that triggers a change."
+    }
+  ],
   "dependencies": {
     "references": {
-      "retry": "sema:Retry#mh:SHA-256:4f9fdfc5b1dafd31221e9426d62c02af80c6356ef5b446eddd3f50da961d1aa2"
+      "retry": "sema:Retry#mh:SHA-256:2dd6765165fe5933b52b9cdf3a89d1f678bb037eb4134cc640dbe47fd9bd7da9"
     }
   },
   "sema_layer": "Mind",

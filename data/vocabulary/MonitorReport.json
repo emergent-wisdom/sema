@@ -13,24 +13,28 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:MonitorReport#mh:SHA-256:e239e925f7a7aea755f1f1ee2c2b97245ef628ca9647726fc8995ee6e96afa0b"
+      "sema:MonitorReport#mh:SHA-256:e239e925f7a7aea755f1f1ee2c2b97245ef628ca9647726fc8995ee6e96afa0b",
+      "sema:MonitorReport#mh:SHA-256:ef8eb14dc742f1f936915d8d17899e35cb0a400968f7e8c6a150a84fe35422f3"
     ]
   },
-  "sema_id": "sema:MonitorReport#mh:SHA-256:ef8eb14dc742f1f936915d8d17899e35cb0a400968f7e8c6a150a84fe35422f3",
-  "sema_ref": "MonitorReport#ef8e",
-  "sema_stub": "ef8e",
+  "sema_id": "sema:MonitorReport#mh:SHA-256:a6ab46c89a5355af76e71299357e1120bf02c5a3eb387c19074f7e51d7e23461",
+  "sema_ref": "MonitorReport#a6ab",
+  "sema_stub": "a6ab",
   "data_schema": {
     "type": "object",
     "required": [
       "manifest_ref",
       "metrics",
       "definition_of_done",
-      "deviation"
+      "deviation",
+      "checked_criteria",
+      "unchecked_criteria"
     ],
     "properties": {
       "manifest_ref": {
         "type": "string",
-        "description": "Reference to RolloutManifest"
+        "description": "Reference to RolloutManifest",
+        "pattern": "\\S"
       },
       "metrics": {
         "type": "object",
@@ -38,18 +42,35 @@
       },
       "definition_of_done": {
         "type": "object",
-        "description": "Expected success criteria"
+        "description": "Expected success criteria",
+        "minProperties": 1
       },
       "deviation": {
         "type": "object",
         "description": "Difference from expected state"
+      },
+      "checked_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true
+      },
+      "unchecked_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true
       }
     }
   },
   "invariants": [
     "Names the {{rollout_manifest}} whose deployment it reports on.",
-    "Carries the definition of done it compared against; a report with no criterion compares nothing.",
-    "States the deviation from expected state, empty if there is none."
+    "Identify the criteria used for comparison and record which were checked and which remain unchecked.",
+    "State observed deviations. An empty deviation record supports full agreement only when every required criterion was checked."
   ],
   "failure_modes": [
     "Criterion drift: the definition of done is rewritten after the metrics arrive, so the comparison always passes.",
@@ -57,7 +78,7 @@
   ],
   "dependencies": {
     "references": {
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10"
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:916f40418a0728736d1d7328fc26882e728e0c0c258be7a9519cb2aa5b39efda"
     }
   },
   "sema_layer": "Infrastructure",

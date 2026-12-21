@@ -65,6 +65,36 @@ The [executable examples](../../libraries/claims/tests/aspects.rs) also
 show how a correct ledger can record a forbidden overdraft, and how
 finishing every test can reveal that one requirement failed.
 
+## What did the operator release?
+
+An agent stops a rollout at event 30. It starts compensating for work already
+sent. At event 35 the operator pauses that cleanup. Three entries still
+need results. A signed release for run 11 arrives at event 42.
+
+The stop still applies. Resume the remaining cleanup at event 43, record
+each outcome and freeze the log. Starting new forward work would violate
+`Rollout` even if the operator released the pause. The word leaves the
+choice of authorized operator and communication channel to the deployment.
+
+```sh
+./sema claims Rollout
+./sema --library claims check '{"claim":"CleanupOnlyAfterRelease","inputs":{"stop":30,"pause":35,"release":42,"resume":43,"freeze":60,"approved_run":11,"resumed_run":11,"during_pause":0,"forward_after_stop":0,"remaining":3,"distinct_results":3}}'
+./sema --library claims check '{"claim":"CleanupComplete","inputs":{"required_inverses":3,"successful_inverses":2,"outstanding_failures":1,"required_scopes":1,"confirmed_scopes":0}}'
+```
+
+The first claim is `supported`. Changing `forward_after_stop` to 1
+contradicts it. The second is `contradicted`. There can be three recorded
+outcomes and only two successful reversals. Report the failed one and hold
+any action that requires restoration. Validate the operator, event order,
+run and original log independently. An emergency halt has different
+obligations and can prevent a final log entry altogether.
+
+The same distinction matters for `FailClosed`. A guard may halt on an
+inconclusive result and prevent a new action. `NoProceedOnUnknown` tests
+that decision. A previous attempt can still have left a side effect.
+`FailClosedProfile` requires zero reported residual effects on rejection.
+Inspect the effects and required recovery before declaring cleanup complete.
+
 ## Keep the original question visible
 
 An agent asks, “May I change the target?” Its peer answers, “The risk

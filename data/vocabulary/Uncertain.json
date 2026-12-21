@@ -1,21 +1,21 @@
 {
   "handle": "Uncertain",
-  "mechanism": "Epistemic Status Flag. Explicitly marks a Claim, {{variable}}, or Edge as 'Unknown'. Unlike 'Speculation' (which posits a direction), 'Uncertain' asserts a void of evidence. This prevents the system from treating absence of evidence as evidence of absence. Tagged nodes become high-priority targets for information retrieval. Tracked via {{uncertainty_map}}.",
-  "gloss": "Epistemic status: genuinely don't know",
+  "mechanism": "Mark a claim, {{variable}} or relation unknown where the available evidence is insufficient to settle it. An {{uncertainty_map}} can track the gap and its relevance.",
+  "gloss": "Mark an unresolved evidence gap within a specific scope",
   "failure_modes": [
     "False Certainty: {{agent}} feels pressure to answer and fabricates a 'likely' answer instead of using this flag.",
     "Lazy Agnosticism: {{agent}} uses 'Uncertain' to avoid the work of reasoning (Tier 2 failure)."
   ],
   "invariants": [
-    "Actionable Void: A node marked 'Uncertain' is a high-priority target for Information Retrieval.",
+    "Distinguish insufficient evidence from a finding that the proposition is false or the item absent.",
     "Specificity: Must target a specific scope (e.g., 'Uncertain about X', not just 'Uncertain')."
   ],
   "preconditions": [
     "Knowledge gap identified"
   ],
   "postconditions": [
-    "Confidence score set to 0.0",
-    "Target marked as requiring investigation"
+    "Record the unresolved scope without assigning zero probability solely from missing evidence.",
+    "Make the gap identifiable for possible investigation."
   ],
   "_meta": {
     "tier": 2,
@@ -25,24 +25,25 @@
       "sema:Uncertain#mh:SHA-256:d530cb44023db8c31fcf38084d2880df7e6a9d0c51f3785cb7a42d75bd504bf8",
       "sema:Uncertain#mh:SHA-256:a1a2b3d5eecedee633489c6494795af592bf5b995f591a0b7b7b7d29909603ba",
       "sema:Uncertain#mh:SHA-256:cada8020f2a01658580acca056a60a28e11a52f182565c25e7369fb82b17e1bc",
-      "sema:Uncertain#mh:SHA-256:8e7410a4c3ad67d8ff7bfe5626fbf8dba2e5bb8df048a163b4ebb8e8af059760"
+      "sema:Uncertain#mh:SHA-256:8e7410a4c3ad67d8ff7bfe5626fbf8dba2e5bb8df048a163b4ebb8e8af059760",
+      "sema:Uncertain#mh:SHA-256:91b56e39fe4ccec7c6c80c865e8f679178293e85ec208eaceb9c814a9ca4bd53"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ],
     "related": [
-      "Doubtshelter#62d8"
+      "Doubtshelter"
     ]
   },
-  "sema_id": "sema:Uncertain#mh:SHA-256:91b56e39fe4ccec7c6c80c865e8f679178293e85ec208eaceb9c814a9ca4bd53",
-  "sema_ref": "Uncertain#91b5",
-  "sema_stub": "91b5",
+  "sema_id": "sema:Uncertain#mh:SHA-256:5bcbc47101fc0a0845adf3c8d3ed4c8eef14de7392e169ceb4af1b9be0adeac1",
+  "sema_ref": "Uncertain#5bcb",
+  "sema_stub": "5bcb",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "uncertainty_map": "sema:UncertaintyMap#mh:SHA-256:c412e49c71a44e86aba623c9487e9d4d589d863ff0c76391c45f8f7d26e08a9e",
-      "variable": "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "uncertainty_map": "sema:UncertaintyMap#mh:SHA-256:b5258132031ee24bb2c697e867ae5b1afdf0ee98dbb37007680dbb0991521d8f",
+      "variable": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4"
     }
   },
   "sema_layer": "Mind",

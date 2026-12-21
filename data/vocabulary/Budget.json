@@ -20,45 +20,42 @@
       },
       "unit": {
         "type": "string",
-        "enum": [
-          "Tokens",
-          "USD",
-          "Ms"
-        ],
-        "description": "The unit of measurement"
+        "minLength": 1,
+        "description": "Unit common to the allocation, balance and transactions"
       }
     }
   },
   "invariants": [
-    "{{conservation}} of account: every change to Remaining corresponds to a recorded consumption or refund."
+    "{{conservation}} of account: each change in remaining balance equals the net recorded consumption, refund and transfer effects in the same unit."
   ],
   "preconditions": [
     "Total budget defined"
   ],
   "postconditions": [
-    "Budget decremented by cost"
+    "Remaining equals the previous balance plus recorded inflows minus recorded outflows."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Budget#mh:SHA-256:a7637c4387d834ae190f6c42a2a96914c65294a9f618c4c96adf4ee1d26450e0",
-      "sema:Budget#mh:SHA-256:f2f58874eaeb0600039600ba5b26064164c225fd44482b269ae94e37a9df15b4"
+      "sema:Budget#mh:SHA-256:f2f58874eaeb0600039600ba5b26064164c225fd44482b269ae94e37a9df15b4",
+      "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "Limitlisten#bb16"
+      "Limitlisten"
     ]
   },
-  "sema_id": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-  "sema_ref": "Budget#4e3e",
-  "sema_stub": "4e3e",
+  "sema_id": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
+  "sema_ref": "Budget#6f1b",
+  "sema_stub": "6f1b",
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2"
+      "conservation": "sema:Conservation#mh:SHA-256:af6e348fc5001093c521941a213f1d2bbb07f1f64eaf9af4331a14ce2be252c1"
     }
   },
   "sema_layer": "Infrastructure",

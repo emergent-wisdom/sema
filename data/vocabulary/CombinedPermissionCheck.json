@@ -1,11 +1,11 @@
 {
   "handle": "CombinedPermissionCheck",
   "gloss": "Check what a new grant would enable together with existing access",
-  "mechanism": "For a proposed grant, collect the rights the recipient could exercise together within the declared scope. Include delegated and inherited rights under the same policy. Evaluate the resulting set against the forbidden combinations before issuing the grant.",
+  "mechanism": "Evaluate the rights a recipient could exercise together after a proposed grant. Include the grant itself, existing rights and delegated and inherited access in scope. Check this combined set against the current forbidden combinations.",
   "invariants": [
     "Treat a forbidden set as present even when additional rights are available.",
     "Use the rights that can actually coexist, accounting for scope, expiry and enforced exclusions.",
-    "Bind the decision to the evaluated state. Recheck if the state changes before issuance."
+    "Issue only against the same grant, recipient, policy and effective rights state evaluated. Recheck on changes through issuance."
   ],
   "postconditions": [
     "Withhold the grant on a forbidden combination or an incomplete inventory. Otherwise record which policy and state permitted it."
@@ -22,9 +22,9 @@
     "ring": 2,
     "tier": 2
   },
-  "sema_id": "sema:CombinedPermissionCheck#mh:SHA-256:b1a86a1663ee4161c4edbe6e6e9f2321722eed076261691ff001729c08d6dcd5",
-  "sema_ref": "CombinedPermissionCheck#b1a8",
-  "sema_stub": "b1a8",
+  "sema_id": "sema:CombinedPermissionCheck#mh:SHA-256:9478530a243a5744ce0d6680c938300fd2bcdf68a3f227821e73f8fc0da03212",
+  "sema_ref": "CombinedPermissionCheck#9478",
+  "sema_stub": "9478",
   "sema_layer": "Infrastructure",
   "sema_category": "Verification"
 }

@@ -4,7 +4,7 @@
   "mechanism": "Before a {{plan}} is made, the actions reachable from the current position are listed: the tools available, their preconditions, and which preconditions are met now. The plan is built from reachable actions, or it includes the steps that extend reach.",
   "invariants": [
     "The reachable actions are listed, with their preconditions, before planning.",
-    "Every planned step is reachable now or follows a step that makes it reachable."
+    "For each planned step, show how its preconditions hold at its position on each applicable path, accounting for the effects of earlier steps."
   ],
   "failure_modes": [
     "Wishful plan: steps assume tools or access that are not there.",
@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "ToolDiscovery#b165",
+      "ToolDiscovery",
       "Limitlisten"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Reachsense#mh:SHA-256:f71cb6c4378b9d00403fde6aa3ebef85212a37c7437108cd7b1fe911a473ef29"
+    ]
   },
-  "sema_id": "sema:Reachsense#mh:SHA-256:f71cb6c4378b9d00403fde6aa3ebef85212a37c7437108cd7b1fe911a473ef29",
-  "sema_ref": "Reachsense#f71c",
-  "sema_stub": "f71c",
+  "sema_id": "sema:Reachsense#mh:SHA-256:83d9a388bcf9db40793065f65f6389b24bc662ba28bffb0e0e64614631461468",
+  "sema_ref": "Reachsense#83d9",
+  "sema_stub": "83d9",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
     }
   },
   "sema_layer": "Mind",

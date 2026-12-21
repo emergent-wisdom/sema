@@ -7,7 +7,8 @@
     "ring": 1,
     "supersedes": [
       "sema:Problem#mh:SHA-256:5baa4b94e48686c15413bc92447c72917fb2f77109436b4a57aae6ee982fd311",
-      "sema:Problem#mh:SHA-256:9d2c77f7ce7fd7d2e35fe45495d6124d43d35ce41b1766c6b428cfcba44486de"
+      "sema:Problem#mh:SHA-256:9d2c77f7ce7fd7d2e35fe45495d6124d43d35ce41b1766c6b428cfcba44486de",
+      "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08"
     ],
     "path": [
       "Infrastructure",
@@ -48,20 +49,21 @@
       },
       "cost_of_inaction": {
         "type": "string",
-        "description": "What leaving the gap open costs. Non-zero is what makes the gap a Problem rather than a difference."
+        "description": "Describe the positive loss caused by leaving the gap open.",
+        "minLength": 1
       }
     }
   },
-  "sema_id": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-  "sema_ref": "Problem#2580",
-  "sema_stub": "2580",
+  "sema_id": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+  "sema_ref": "Problem#db32",
+  "sema_stub": "db32",
   "invariants": [
-    "Cost of inaction is non-zero: a gap that costs nothing to leave open is a difference, not a Problem."
+    "Inaction entails a positive loss from leaving the gap open."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Infrastructure",

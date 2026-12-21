@@ -1,14 +1,14 @@
 {
   "handle": "BreadthGovernor",
-  "mechanism": "{{parsimony}}-Bounded Expansion. Limits the maximum number of parallel branches (fan-out) at any single node. Prioritizes branches by 'Distinctness' and 'Expected {{value}}'. If Candidates > Max_Breadth, applies Truncation (Top-K) or Clustering (merge similar branches). It enforces limits defined by {{budget}} during the {{decompose}} phase; candidate generation is upstream.",
+  "mechanism": "Apply {{parsimony}} to candidates for one expansion, including those from {{decompose}}. Set max_breadth under the {{budget}}. Prioritize expected {{value}}. Select the top distinct candidates or cluster similar ones and rank the groups. Enforce the cap and distinctness before dispatch.",
   "gloss": "Structural limit on parallel execution (Fan-out)",
   "failure_modes": [
     "Fork Bomb: Unchecked decomposition creates exponential agent explosion.",
     "Choice Overload: Too many weak hypotheses dilute the quality of the best ones.",
-    "{{context}} Fragmentation: Parent agent cannot integrate results from N > 7 children."
+    "Fragmentation: even within the cap, child results can exceed the parent\u2019s available {{context}}."
   ],
   "invariants": [
-    "{{parallel}} branches are pairwise distinct under the declared distinctness metric.",
+    "Kept candidates are pairwise distinct under the declared metric and threshold, including when dispatched in {{parallel}}.",
     "Fan-out at a single node never exceeds `max_breadth`."
   ],
   "preconditions": [
@@ -16,13 +16,13 @@
     "Decomposition request received"
   ],
   "postconditions": [
-    "Candidate list truncated to <= max_breadth"
+    "Keep at most max_breadth results and no more than the candidate count."
   ],
   "parameters": [
     {
       "name": "max_breadth",
       "type": "Integer",
-      "range": "[3, 10]",
+      "range": "positive integers",
       "description": "Default: 5"
     },
     {
@@ -39,24 +39,25 @@
       "sema:BreadthGovernor#mh:SHA-256:d22009d16f04fac6c9adfeb2ccfe15290aeb9def95ddd4328b21344555c21169",
       "sema:BreadthGovernor#mh:SHA-256:e924663e0589e01869b6403b59fc721b69a0250190a6019fa6130a225360080e",
       "sema:BreadthGovernor#mh:SHA-256:c7ea1965d69acf5735eb3e6bc1cb21a2d8308b8b115d115c443dfc4bb949e719",
-      "sema:BreadthGovernor#mh:SHA-256:7a9d3fdfda8f6c7f8336404d879c3699d517eda06ac1897ce542b4814d3d23e6"
+      "sema:BreadthGovernor#mh:SHA-256:7a9d3fdfda8f6c7f8336404d879c3699d517eda06ac1897ce542b4814d3d23e6",
+      "sema:BreadthGovernor#mh:SHA-256:be54a4887d50ae1a49139c6c97d29a349c581d1af8f25f8554b13119700dd4d2"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_id": "sema:BreadthGovernor#mh:SHA-256:be54a4887d50ae1a49139c6c97d29a349c581d1af8f25f8554b13119700dd4d2",
-  "sema_ref": "BreadthGovernor#be54",
-  "sema_stub": "be54",
+  "sema_id": "sema:BreadthGovernor#mh:SHA-256:068bcc735e8058ce03f621b28d2d5d907ab6830e9ada3627e03fa86a89b781dc",
+  "sema_ref": "BreadthGovernor#068b",
+  "sema_stub": "068b",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "parallel": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "parallel": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963",
+      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Mind",

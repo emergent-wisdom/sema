@@ -1,18 +1,19 @@
 {
   "handle": "TaskLifecycle",
-  "mechanism": "Explicit {{state_transition}} machine governing {{task}} progression through five states: PENDING (created, awaiting assignment), ASSIGNED (claimed by an {{agent}}), RUNNING (actively executing, emitting {{heartbeat}}), COMPLETED (successfully finished, {{result}} attached), FAILED (terminated with {{exception}}, retry decision required). Each transition requires a typed {{event}}: assign, start, complete, fail, cancel. Invalid transitions are rejected. RUNNING state requires periodic {{heartbeat}}; timeout triggers automatic FAILED transition. The attached {{risk}} profile informs retry and escalation policy on failure.",
+  "mechanism": "Track one execution attempt of a {{task}}. Apply {{state_transition}} to a typed {{event}}. Assign takes PENDING to ASSIGNED, start takes ASSIGNED to RUNNING and complete takes RUNNING to COMPLETED with a {{result}}. Fail and cancel take any nonterminal state to FAILED and CANCELLED respectively. The {{risk}} profile informs retry and escalation after failure.",
   "gloss": "Formal state machine governing task progression",
   "invariants": [
-    "Forward-Only: Tasks must not regress (no COMPLETED to RUNNING via {{state_transition}})",
+    "Permit only the declared transitions. COMPLETED, FAILED and CANCELLED are terminal for this attempt.",
     "Single Owner: Exactly one {{agent}} owns a {{task}} in ASSIGNED or RUNNING state",
     "FAILED tasks must include an {{exception}} describing the failure",
-    "RUNNING tasks must emit {{heartbeat}} within configured interval"
+    "A RUNNING attempt must emit periodic {{heartbeat}} signals. When elapsed seconds since start or the last valid heartbeat exceed heartbeat_interval_seconds, automatically transition to FAILED with a timeout exception.",
+    "Completion requires a result for this attempt. A retry starts a new attempt."
   ],
   "preconditions": [
     "{{task}} exists in PENDING state"
   ],
   "postconditions": [
-    "{{task}} in terminal state (COMPLETED, FAILED, or CANCELLED)"
+    "When the attempt ends it is COMPLETED, FAILED or CANCELLED. Record the terminal event and any required attachments."
   ],
   "failure_modes": [
     "Heartbeat timeout (agent dies silently \u2014 task stuck in RUNNING without timeout enforcement).",
@@ -39,30 +40,31 @@
       "sema:TaskLifecycle#mh:SHA-256:3a3ece262c27914b8ff68afdf259cff4f046bf495558a190a43e32d6ee7dd5b8",
       "sema:TaskLifecycle#mh:SHA-256:d935155779f500df5554666848f4360d5eba80b106a40b7a4580ce848f420d33",
       "sema:TaskLifecycle#mh:SHA-256:6fdd40efd45e106daf0135bb05976d13856a62e681099cfe9b465bf13bd1260d",
-      "sema:TaskLifecycle#mh:SHA-256:efdc92e2f37217c2a4e04fc94850993dfb6dc3b68458abedd2be1d0c68897cd6"
+      "sema:TaskLifecycle#mh:SHA-256:efdc92e2f37217c2a4e04fc94850993dfb6dc3b68458abedd2be1d0c68897cd6",
+      "sema:TaskLifecycle#mh:SHA-256:559124d595219af971fe018e4709077bbe77f3ce7e1769a058cbeffd4a11c38b"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_ref": "TaskLifecycle#5591",
-  "sema_id": "sema:TaskLifecycle#mh:SHA-256:559124d595219af971fe018e4709077bbe77f3ce7e1769a058cbeffd4a11c38b",
-  "sema_stub": "5591",
+  "sema_ref": "TaskLifecycle#31cb",
+  "sema_id": "sema:TaskLifecycle#mh:SHA-256:31cb1927d9180455e295a226feeba3224931638aeb52a59c267ca2f466dd83e9",
+  "sema_stub": "31cb",
   "dependencies": {
     "composes_with": {
-      "state_transition": "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686"
+      "state_transition": "sema:StateTransition#mh:SHA-256:5f9f90222cf168959bcd0eb9fd23c8c3af128b4bc745f06fc80da96fd510b53a"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "event": "sema:Event#mh:SHA-256:36757bd8344e1fd7161bd2f23d6588180fbaaf9cff5ef8be8a205effbf4438b6",
-      "exception": "sema:Exception#mh:SHA-256:ae9485039008abed9587e74c05a8c31c37d9a8f70347a11c0630fe87673fb7bb",
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c5dfefe91d5460716f19e001290b47c3853173b17f0b6914793f6f51a41903ef",
-      "risk": "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "event": "sema:Event#mh:SHA-256:4dcc0d65075ff6b97fd79324401deb7e70176110bb0ff72f144bd66050f71975",
+      "exception": "sema:Exception#mh:SHA-256:abd8454b3acadb52c28c47af266ffd2db1af6d27497f1c752687835c1d6a29f9",
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
+      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "yields": {
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6"
+      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c"
     }
   },
   "sema_layer": "Infrastructure",

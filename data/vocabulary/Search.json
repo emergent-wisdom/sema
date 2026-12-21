@@ -1,30 +1,31 @@
 {
   "handle": "Search",
-  "mechanism": "Active scanning of a domain (memory, environment, data) to locate entities that match a {{criteria}}. It iterates through the domain, applying {{check}} to filter candidates.",
+  "mechanism": "Search a declared domain under {{criteria}}. Apply {{check}} to candidate items, returning matches and disclosing any coverage gaps or unresolved evaluations.",
   "gloss": "Active retrieval of matching entities",
   "invariants": [
-    "Determinism: Same domain + same criteria = same results.",
-    "Completeness: Must not silently skip accessible items."
+    "For the same domain snapshot, criteria and search conditions, return the same set of matches. Preserve order when it is part of the stated result.",
+    "Account for accessible items examined or excluded. Disclose incomplete coverage and unresolved evaluations. Claim completeness only if no possible matches remain unexamined."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Search#mh:SHA-256:d6083dea6898b63d14ccb2542fcfa05561a1f6326000c8d9c190599afd99b123",
-      "sema:Search#mh:SHA-256:f41f1d3dadc786c5fba7f290a9fc10ae87a39c07d6bb66a8f4deb0b9e393fc85"
+      "sema:Search#mh:SHA-256:f41f1d3dadc786c5fba7f290a9fc10ae87a39c07d6bb66a8f4deb0b9e393fc85",
+      "sema:Search#mh:SHA-256:1da96800031333016d0be31b6721f15867df62aa9cd93d2a10102efb7d4841a7"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_ref": "Search#1da9",
-  "sema_id": "sema:Search#mh:SHA-256:1da96800031333016d0be31b6721f15867df62aa9cd93d2a10102efb7d4841a7",
-  "sema_stub": "1da9",
+  "sema_ref": "Search#af98",
+  "sema_id": "sema:Search#mh:SHA-256:af98eb0f4255a0a4ff75128e1eaa6c6a263614ec78a3917b3e1f4dc1a23dde58",
+  "sema_stub": "af98",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4"
     }
   },
   "sema_layer": "Infrastructure",

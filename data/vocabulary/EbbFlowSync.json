@@ -1,38 +1,45 @@
 {
   "handle": "EbbFlowSync",
-  "mechanism": "{{system}} oscillates between High Tide (synchronous, high-bandwidth, global lock) and Low Tide (asynchronous, disconnected, local-only). Agents strictly enforce this rhythm, allowing for massive scaling during Low Tide and reconciliation during High Tide. It employs {{hysteresis}} to dampen the transition between connected (Flow) and disconnected (Ebb) states.",
+  "mechanism": "The {{system}} alternates between Ebb (High Tide, connected reconciliation) and Flow (Low Tide, asynchronous local work). Use {{hysteresis}} on one agreed measure of reconciliation demand normalized to [0,1] and averaged over measurement_window. A {{lock}} can protect updates to shared {{state}} in Ebb.",
   "gloss": "Cyclical connectivity modes",
   "failure_modes": [
     "Clock drift causes agents to miss the High Tide window."
   ],
   "invariants": [
-    "Phase {{lock}}: All agents must be in same phase (Ebb or Flow) at time T",
-    "Tide {{transition}}: Flow cannot start until Ebb reconciliation is complete"
+    "All participating agents share the same phase at each declared coordination boundary.",
+    "A {{transition}} from Flow to Ebb requires demand above high_watermark. Return to Flow only after reconciliation completes and demand falls below low_watermark. Otherwise retain the current phase.",
+    "Use the same measurement and thresholds across participants. The high watermark strictly exceeds the low watermark."
   ],
   "preconditions": [
-    "{{global}} clock synchronization < Delta"
+    "For the {{global}} participant roster, clock skew is strictly below the agreed positive delta."
   ],
   "postconditions": [
-    "{{state}} is consistent up to last High Tide"
+    "At entry to Flow, shared {{state}} reflects the last completed reconciliation."
   ],
   "parameters": [
     {
       "name": "high_watermark",
       "type": "Float",
       "range": "[0.5, 0.95]",
-      "description": "Threshold to trigger ebb"
+      "description": "Upper threshold for entering Ebb to reconcile."
     },
     {
       "name": "low_watermark",
       "type": "Float",
       "range": "[0.1, 0.5]",
-      "description": "Threshold to allow flow"
+      "description": "Lower threshold for resuming local Flow after reconciliation."
     },
     {
       "name": "measurement_window",
       "type": "Duration",
-      "range": "[1s, 1min]",
-      "description": "Averaging period"
+      "range": "positive durations",
+      "description": "Common window for measuring normalized reconciliation demand."
+    },
+    {
+      "name": "delta",
+      "type": "Duration",
+      "range": "positive durations",
+      "description": "Exclusive upper bound on clock skew across participants."
     }
   ],
   "_meta": {
@@ -40,24 +47,25 @@
     "ring": 2,
     "supersedes": [
       "sema:EbbFlowSync#mh:SHA-256:b4a07e620d27785381b12c3853380f0cef04bc9832acc1bd0b73f72a97b21de6",
-      "sema:EbbFlowSync#mh:SHA-256:7c073d208eeb2c9cf8f7b69f56e0adc042c1400e6ef9f75e71cdc3dea67f9687"
+      "sema:EbbFlowSync#mh:SHA-256:7c073d208eeb2c9cf8f7b69f56e0adc042c1400e6ef9f75e71cdc3dea67f9687",
+      "sema:EbbFlowSync#mh:SHA-256:c68ee6aee66d266b40bf18152658a65d26e210aac458011629d39b131f3461f7"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:EbbFlowSync#mh:SHA-256:c68ee6aee66d266b40bf18152658a65d26e210aac458011629d39b131f3461f7",
-  "sema_ref": "EbbFlowSync#c68e",
-  "sema_stub": "c68e",
+  "sema_id": "sema:EbbFlowSync#mh:SHA-256:efd792748ca0f8564f8ab5ba854ec72c14684af16ba844f4f458b60780385332",
+  "sema_ref": "EbbFlowSync#efd7",
+  "sema_stub": "efd7",
   "dependencies": {
     "references": {
       "global": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d",
-      "hysteresis": "sema:Hysteresis#mh:SHA-256:c2d174f3fa513ed81bcd5b731aa651a3e4662a671748e514d758582657a5bf9a",
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
+      "hysteresis": "sema:Hysteresis#mh:SHA-256:e657b276f83f5bd331ad5e5634b66f99a3f2e2cf63800b2b71fdc45d5245096c",
+      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
     }
   },
   "sema_layer": "Society",

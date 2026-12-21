@@ -1,16 +1,16 @@
 {
   "handle": "BeamSearch",
-  "mechanism": "A heuristic search algorithm that explores a graph by expanding the most promising {{solver_node}}s in a limited set (the beam). It manages a {{queue}} of fixed size 'k'. At each step, it generates all successors of all nodes in the beam, {{rank}}s them, and {{select}}s the top 'k' for the next iteration.",
+  "mechanism": "Maintain a frontier of at most beam_width candidates. Expand its active nodes, {{rank}} all eligible successors and {{select}} the leading candidates for the next step. A priority {{queue}} can hold the frontier. Search states can include {{solver_node}} instances.",
   "gloss": "Width-limited heuristic search",
   "invariants": [
-    "Breadth Constraint: Active nodes never exceed Beam Width.",
-    "Optimality: The K nodes selected are the highest ranked."
+    "Never retain more than beam_width active candidates.",
+    "At each selection keep the first min(beam_width, eligible successor count) candidates in rank order under the declared tie rule."
   ],
   "parameters": [
     {
       "name": "beam_width",
       "type": "Integer",
-      "range": "[1, 100]",
+      "range": "positive integers",
       "description": "Number of parallel paths to keep"
     }
   ],
@@ -23,22 +23,23 @@
       "sema:BeamSearch#mh:SHA-256:70d31a67347fab104678e9d6038acfd4b42b5c46967c71d6090b443b0a27fd14",
       "sema:BeamSearch#mh:SHA-256:fc0a0d78a67aeda031b4316da9d81b9918064f81e06ceeb198ebfd30976e9b0b",
       "sema:BeamSearch#mh:SHA-256:899fde8c1b5bd77173ee54438460d1281eeb34cf54f3033308e8f4a709828815",
-      "sema:BeamSearch#mh:SHA-256:d80bc09f086873a86e84d200f78ccc9bcb3bd111a7901f20719b050e546bb7fc"
+      "sema:BeamSearch#mh:SHA-256:d80bc09f086873a86e84d200f78ccc9bcb3bd111a7901f20719b050e546bb7fc",
+      "sema:BeamSearch#mh:SHA-256:345791c047f0e97dbef89d2d16e6cd67634768cebe523cef44e54a6eacec622b"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:BeamSearch#mh:SHA-256:345791c047f0e97dbef89d2d16e6cd67634768cebe523cef44e54a6eacec622b",
-  "sema_ref": "BeamSearch#3457",
-  "sema_stub": "3457",
+  "sema_id": "sema:BeamSearch#mh:SHA-256:fed2bfd27f564a0d717200f6f9861c3a72329fbde7a7442bcec687b1562a303a",
+  "sema_ref": "BeamSearch#fed2",
+  "sema_stub": "fed2",
   "dependencies": {
     "references": {
-      "queue": "sema:Queue#mh:SHA-256:5689d2db87dd8752019da54910f7be96929ff84baf09cdadd2c6826b01ea5420",
-      "rank": "sema:Rank#mh:SHA-256:67c6fb568c5fdcfbd0de64b8a5413e943378d421dee9d5614c827e3c539bde3f",
-      "select": "sema:Select#mh:SHA-256:decf9c05490dc5e6b372c5dbb7d89d2285fdd832714fc992b10fdbd6b7c2c2e3",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116"
+      "queue": "sema:Queue#mh:SHA-256:246d65694ecf89494fd88a27c0ff018ba520a04d4527d307527f6c0e58a4ceb6",
+      "rank": "sema:Rank#mh:SHA-256:3601765a5667175dcd23f4ed2e6a3208d9c19b9942483dfb14f0cca27e1f9721",
+      "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba",
+      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515"
     }
   },
   "sema_layer": "Mind",

@@ -15,7 +15,8 @@
       "sema:MechanisticDesignProposal#mh:SHA-256:8cf72275c6678ea0c57d497fff459f6f9c5259330524fe8f9bb3af63b7df9c06",
       "sema:MechanisticDesignProposal#mh:SHA-256:4c393bee5b1d67791b93e4e3612ead726dac3874739f83625333244ab3d5ac6b",
       "sema:MechanisticDesignProposal#mh:SHA-256:2f7a45b9f347ab3b11faf3ebf6351f61fcd23ce667951683247b0c0f6a700355",
-      "sema:MechanisticDesignProposal#mh:SHA-256:e36fcadd8c29f9e55375e8bf3085dbc9b4feecd2f0f3bd96918b3663af109cc6"
+      "sema:MechanisticDesignProposal#mh:SHA-256:e36fcadd8c29f9e55375e8bf3085dbc9b4feecd2f0f3bd96918b3663af109cc6",
+      "sema:MechanisticDesignProposal#mh:SHA-256:930aebe1a8b00fcfcf7c585e7c49b53f84c39988069e6d8c1721d568afe1a292"
     ],
     "path": [
       "Infrastructure",
@@ -38,45 +39,54 @@
     "properties": {
       "label": {
         "type": "string",
-        "description": "A concise, evocative name for the solution (e.g., 'Parametric Storm-Trigger Retirement')"
+        "description": "A concise, evocative name for the solution (e.g., 'Parametric Storm-Trigger Retirement')",
+        "pattern": "\\S"
       },
       "design_principles": {
         "type": "string",
-        "description": "The guiding philosophy behind the design. What mental model or heuristic drives this solution?"
+        "description": "The guiding philosophy behind the design. What mental model or heuristic drives this solution?",
+        "pattern": "\\S"
       },
       "core_mechanism": {
         "type": "string",
-        "description": "The specific leverage point and causal chain. What is the ONE thing that makes this work?"
+        "description": "The specific leverage point and causal chain. What is the ONE thing that makes this work?",
+        "pattern": "\\S"
       },
       "how_it_works": {
         "type": "string",
-        "description": "Concrete operational description. Step-by-step: what happens when this is deployed?"
+        "description": "Concrete operational description. Step-by-step: what happens when this is deployed?",
+        "pattern": "\\S"
       },
       "what_is_new": {
         "type": "string",
-        "description": "The novel contribution, stated against named existing solutions or practice. What does this do that they cannot? Why hasn't this been done before?"
+        "description": "The novel contribution, stated against named existing solutions or practice. What does this do that they cannot? Why hasn't this been done before?",
+        "pattern": "\\S"
       },
       "why_it_works": {
         "type": "string",
-        "description": "The dialectic defense. Steel-man argument for why this mechanism will succeed."
+        "description": "The dialectic defense. Steel-man argument for why this mechanism will succeed.",
+        "pattern": "\\S"
       },
       "why_it_fails": {
         "type": "string",
-        "description": "The dialectic attack. Pre-mortem: what are the failure modes, risks, and unintended consequences?"
+        "description": "The dialectic attack. Pre-mortem: what are the failure modes, risks, and unintended consequences?",
+        "pattern": "\\S"
       },
       "medium_term": {
         "type": "string",
-        "description": "Implementation trajectory for 1-3 years. What does adoption look like? What ecosystem changes occur?"
+        "description": "Expected implementation and adoption over the stated intermediate horizon.",
+        "pattern": "\\S"
       },
       "long_term_vision": {
         "type": "string",
-        "description": "The end-state aspiration. If this succeeds fully, what does the world look like in 10+ years?"
+        "description": "Projected longer-term consequences over the stated horizon.",
+        "pattern": "\\S"
       }
     }
   },
-  "sema_ref": "MechanisticDesignProposal#930a",
-  "sema_id": "sema:MechanisticDesignProposal#mh:SHA-256:930aebe1a8b00fcfcf7c585e7c49b53f84c39988069e6d8c1721d568afe1a292",
-  "sema_stub": "930a",
+  "sema_ref": "MechanisticDesignProposal#0f07",
+  "sema_id": "sema:MechanisticDesignProposal#mh:SHA-256:0f07902774366749ba12f58145e05670453b149f1789c603c68042d72e44da5a",
+  "sema_stub": "0f07",
   "failure_modes": [
     "Pro-forma dialectic: `why_it_fails` is filled with a token caveat, so the attack side is nominal.",
     "Correlation as mechanism: `core_mechanism` names a co-movement rather than a causal chain, which makes the leverage point unactionable.",
@@ -85,14 +95,12 @@
   ],
   "dependencies": {
     "accepts": {
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     },
     "references": {
-      "risk": "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91"
-    },
-    "yields": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
     }
   },
   "sema_layer": "Infrastructure",

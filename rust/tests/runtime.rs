@@ -695,6 +695,31 @@ fn context_and_lookup_use_the_same_reference_parser() {
 }
 
 #[test]
+fn a_soft_link_cannot_duplicate_a_dependency_in_another_spelling() {
+    let mut s = Sema::open(None).unwrap();
+    let gate = call(&mut s, "sema_lookup", json!({"ref":"Gate"}));
+    let mut card = json!({
+        "handle":"OverlapProbe",
+        "mechanism":"Consult {{gate}}.",
+        "dependencies":{"references":{"gate":gate["sema_id"]}},
+        "_meta":{"path":["Mind","Memory"],"ring":0,"tier":0,"related":["Task"]}
+    });
+    assert_eq!(
+        call(&mut s, "sema_validate", json!({"card":card}))["valid"],
+        true
+    );
+    for related in [
+        json!("Gate"),
+        json!("Gate#1234"),
+        json!("sema:Gate"),
+        gate["sema_id"].clone(),
+    ] {
+        card["_meta"]["related"] = json!([related]);
+        rejects(&mut s, "sema_validate", json!({"card":card}));
+    }
+}
+
+#[test]
 fn new_mints_reject_legacy_parents_and_canonically_blank_text() {
     let mut s = Sema::open(None).unwrap();
     let mut card = json!({"handle":"DraftProbe","mechanism":"Record the request.",

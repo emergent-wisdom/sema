@@ -20,7 +20,8 @@
     "properties": {
       "label": {
         "type": "string",
-        "description": "Name of the category"
+        "description": "Name of the category",
+        "pattern": "\\S"
       },
       "parent": {
         "type": "string",
@@ -36,10 +37,12 @@
       "survives": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
         "minItems": 1,
-        "description": "Transformations under which members keep their identity"
+        "description": "Transformations under which members keep their identity",
+        "uniqueItems": true
       }
     }
   },
@@ -51,14 +54,17 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Equivalence#23f0",
+      "Equivalence",
       "Sunsetkind"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Morphproof#mh:SHA-256:f5bbc6c7c8ae65bf21aa537fb5979279cbdd03c4be713d2a16f8b602d99c72ff"
+    ]
   },
-  "sema_id": "sema:Morphproof#mh:SHA-256:f5bbc6c7c8ae65bf21aa537fb5979279cbdd03c4be713d2a16f8b602d99c72ff",
-  "sema_ref": "Morphproof#f5bb",
-  "sema_stub": "f5bb",
+  "sema_id": "sema:Morphproof#mh:SHA-256:bbb2006c6c68771701627271a5b9b0ad91fbcae5d6e1f08124e0bc0b03c7c316",
+  "sema_ref": "Morphproof#bbb2",
+  "sema_stub": "bbb2",
   "dependencies": {
     "references": {
       "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"

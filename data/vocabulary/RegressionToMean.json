@@ -1,15 +1,15 @@
 {
   "handle": "RegressionToMean",
-  "gloss": "A result picked out because it was extreme is usually followed by one closer to typical, because part of what made it extreme was chance",
-  "mechanism": "A measurement that varies partly by chance comes out extreme: a spike in errors, a record quarter, an unusually bad score. Because part of the extremity was chance, a later measurement of the same thing is usually closer to typical, and the expected return grows with the share of chance in the measure. Extremes are often what prompt a response, so the return tends to arrive just after it, and any real effect of the response adds to the return or offsets it rather than replacing it. Estimating what the response did therefore needs a comparison that shares the regression, such as similar extremes left alone, or the return expected from how noisy the measure is. A measure with no chance component does not regress.",
+  "gloss": "The expected repeat after selection for an extreme is closer to the reference mean under partial repeatability",
+  "mechanism": "An extreme reading attracts attention. When the part that made it extreme is only partly repeatable, a comparable repeat can have an expectation closer to the reference mean even without intervention. To assess a response, compare with similarly selected cases or estimate the expected repeat under an explicit model.",
   "invariants": [
     "A measurement with a chance component was picked out or noticed because it was extreme.",
-    "Later measurements of the same thing are expected to lie closer to typical, by an amount that grows with the share of chance in the measure."
+    "Under the stated baseline model, the conditional mean of a comparable repeat lies closer to the reference mean than the selected extreme."
   ],
   "failure_modes": [
     "Return read as effect: the move back toward typical after an extreme is credited wholly to the response.",
     "Decline read as harm: praise or reward after an unusually good result is blamed for the ordinary result that follows.",
-    "Effect dismissed as regression: a real effect of a response is written off, although regression accounts only for the part of the change that the measure's noise predicts."
+    "An observed change is attributed entirely to regression without testing for a separate effect."
   ],
   "_meta": {
     "path": [
@@ -24,11 +24,14 @@
       "CounterfactualAnchor",
       "Causation"
     ],
-    "minted": "2026-10-06T23:39:36+02:00"
+    "minted": "2026-10-06T23:39:36+02:00",
+    "supersedes": [
+      "sema:RegressionToMean#mh:SHA-256:9c60ab4a93ea1e771797690b3681151076830c5b270c410b64f693025f217999"
+    ]
   },
-  "sema_id": "sema:RegressionToMean#mh:SHA-256:9c60ab4a93ea1e771797690b3681151076830c5b270c410b64f693025f217999",
-  "sema_ref": "RegressionToMean#9c60",
-  "sema_stub": "9c60",
+  "sema_id": "sema:RegressionToMean#mh:SHA-256:ab2e746386fd3963aea9ed52e0f440da98ee33e9be31aedee56c10a8e0e50421",
+  "sema_ref": "RegressionToMean#ab2e",
+  "sema_stub": "ab2e",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

@@ -1,22 +1,22 @@
 {
   "handle": "DataMinimization",
-  "mechanism": "Information Hygiene {{protocol}}. Before ingesting a {{context}} or Dataset, the {{agent}} MUST execute a filtering pass to remove all fields/tokens not strictly necessary for the immediate `{{task}}.Goal`. This enforces the Principle of Least Privilege for data access. It invokes {{input_guard}} to filter raw ingress, employing {{select}} to fetch only required fields and {{context_compress}} to drop transient processing data.",
+  "mechanism": "Before admitting data to the {{agent}}\u2019s {{context}}, identify what the {{task}} needs for the declared purpose. Use {{select}} or {{input_guard}} to admit only those items. A supplied {{accept_spec}} can identify requirements. After filtering, {{context_compress}} can reduce the retained representation.",
   "gloss": "Ingest only what is strictly necessary",
   "failure_modes": [
     "{{context}} Hoarding: {{agent}} retains sensitive data 'just in case' it is needed later.",
     "{{correlation}} Attack: Seemingly innocent minimized data points combined to reveal PII."
   ],
   "invariants": [
-    "Ephemeral Processing: Sensitive data used for intermediate steps must be dropped from {{context}} immediately after use.",
-    "Necessity: Every data field ingested must map to a specific requirement in `{{task}}.{{accept_spec}}`."
+    "Remove sensitive intermediate data from working {{context}} immediately after its required use.",
+    "Before ingestion, map each admitted item to a specific {{task}} requirement and exclude unnecessary content."
   ],
   "preconditions": [
     "Raw data source available",
     "{{task}} goal defined"
   ],
   "postconditions": [
-    "Clean context created",
-    "Raw source discarded or closed"
+    "Retained working data is limited to the declared need.",
+    "Close access to the raw input or discard the temporary raw copy under the agent\u2019s control."
   ],
   "_meta": {
     "tier": 2,
@@ -26,29 +26,29 @@
       "sema:DataMinimization#mh:SHA-256:0b54a9716e554f7198c94df50c7d6294fd772b8a939e5ac49f82d5c70eedb8fc",
       "sema:DataMinimization#mh:SHA-256:4acfb59bfe56143484d061281b8f3669d1dc7cb79ba78fabde6134268ff1ef2b",
       "sema:DataMinimization#mh:SHA-256:402b69918ea04f9625ad93eb4c142be88bf561f04fdc04ed03880f48d1cf9c6f",
-      "sema:DataMinimization#mh:SHA-256:6ffafda36651f71ad0f2c424cc1489229164120564b1ecb56eacd3e299cdad9c"
+      "sema:DataMinimization#mh:SHA-256:6ffafda36651f71ad0f2c424cc1489229164120564b1ecb56eacd3e299cdad9c",
+      "sema:DataMinimization#mh:SHA-256:e8c8cd89b8e187d501000746c5216fef9ea41558a20fde07372881a2948994eb"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Strategy"
     ]
   },
-  "sema_id": "sema:DataMinimization#mh:SHA-256:e8c8cd89b8e187d501000746c5216fef9ea41558a20fde07372881a2948994eb",
-  "sema_ref": "DataMinimization#e8c8",
-  "sema_stub": "e8c8",
+  "sema_id": "sema:DataMinimization#mh:SHA-256:b08ed3161a0fe5c55eed984695170ae09546c944f977362e93076961fbd4e0b9",
+  "sema_ref": "DataMinimization#b08e",
+  "sema_stub": "b08e",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "context_compress": "sema:ContextCompress#mh:SHA-256:0bf5ce89d0ad9cac74bb69f253f06331989714d3c34bb0b385f9674439ce30b0",
-      "correlation": "sema:Correlation#mh:SHA-256:3bd8ecb518efc816c4c986e434afb9b2c3d3801b8099e008c15b70e305bd3043",
-      "input_guard": "sema:InputGuard#mh:SHA-256:0ba715e91627fa1f6759a739da0d4159cac6404c8b45b6e97910d98ef0e8a079",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "select": "sema:Select#mh:SHA-256:decf9c05490dc5e6b372c5dbb7d89d2285fdd832714fc992b10fdbd6b7c2c2e3",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "context_compress": "sema:ContextCompress#mh:SHA-256:63b7f495c2975baaa0b39020f1795c81b8a37d883cc9724dd6b66d2ed9b74a90",
+      "correlation": "sema:Correlation#mh:SHA-256:6b9970a5933f60fc92074d3e89caae926b2a11cf9c444259b55ebb83e15bbf02",
+      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
+      "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
 }

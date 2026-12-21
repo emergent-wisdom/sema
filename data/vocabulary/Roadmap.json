@@ -1,6 +1,6 @@
 {
   "handle": "Roadmap",
-  "mechanism": "A strategic {{plan}} defined over a temporal dimension. Unlike a linear {{plan}} which details a single execution path, a Roadmap outlines key {{goal}}s (milestones) and direction over time, often allowing for flexibility in the specific steps between milestones.",
+  "mechanism": "Place strategic {{goal}}s as milestones on a time horizon using dates or relative order. A detailed {{plan}} can specify steps between them.",
   "gloss": "Strategic plan over time",
   "_meta": {
     "ring": 2,
@@ -8,23 +8,24 @@
     "supersedes": [
       "sema:Roadmap#mh:SHA-256:0018ef2b157d795566b45e40f8a760ec90ac0d0b00d4ffd272556df824880b7c",
       "sema:Roadmap#mh:SHA-256:0b5462ac9b1e19485b00034979890684ce7782ea71af6dc97f3db0bdf23f468e",
-      "sema:Roadmap#mh:SHA-256:062bd20d601f75cacd94049e8cc370b592fc937579bc200382801f2849cf6fd4"
+      "sema:Roadmap#mh:SHA-256:062bd20d601f75cacd94049e8cc370b592fc937579bc200382801f2849cf6fd4",
+      "sema:Roadmap#mh:SHA-256:959d72fa090e38c0600aa4fc3db975a0a957b94913638a70da91351a18e733ae"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "HorizonReview#9fd6"
+      "HorizonReview"
     ]
   },
-  "sema_id": "sema:Roadmap#mh:SHA-256:959d72fa090e38c0600aa4fc3db975a0a957b94913638a70da91351a18e733ae",
-  "sema_ref": "Roadmap#959d",
-  "sema_stub": "959d",
+  "sema_id": "sema:Roadmap#mh:SHA-256:1f23485c85d921322e29f5b58c1d314a1b7f9d40d70e53bfde274f92158daa5a",
+  "sema_ref": "Roadmap#1f23",
+  "sema_stub": "1f23",
   "dependencies": {
     "references": {
-      "goal": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
     }
   },
   "sema_layer": "Mind",

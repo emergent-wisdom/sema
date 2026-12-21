@@ -1,10 +1,10 @@
 {
   "handle": "Trialhaven",
   "gloss": "Run a bounded departure from standing rules with safeguards, review points and an exit back",
-  "mechanism": "An experiment that departs from standing rules runs inside declared bounds of scope, duration and affected parties, with safeguards, scheduled review points and an exit route whose {{reversibility}} has been checked. Crossing a declared bound ends the trial.",
+  "mechanism": "Run an authorized departure from standing rules within declared bounds, with safeguards, scheduled reviews and an exit plan. Assess {{reversibility}} for the declared scope of restoration. Identify any lasting effects.",
   "invariants": [
     "The trial declares its scope, duration and affected parties.",
-    "It has scheduled review points and an exit route that restores the prior state.",
+    "Before starting, establish scheduled review points, active safeguards and a viable exit restoring the specified state within the declared tolerance.",
     "Crossing a declared bound ends the trial."
   ],
   "failure_modes": [
@@ -19,18 +19,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "SacrificialProbe#e901",
-      "AgentSandbox#1594"
+      "SacrificialProbe",
+      "AgentSandbox"
     ],
     "minted": "2026-10-05T21:54:54+02:00",
-    "caution": "Departs from standing rules by design \u2014 scope and audit who may declare a trial, or 'trial' becomes a label for bypassing them."
+    "caution": "Departs from standing rules by design \u2014 scope and audit who may declare a trial, or 'trial' becomes a label for bypassing them.",
+    "supersedes": [
+      "sema:Trialhaven#mh:SHA-256:da45a57852e01967d396450d08b024feec43296a65197767d27ffca3aa8cfc3a"
+    ]
   },
-  "sema_id": "sema:Trialhaven#mh:SHA-256:da45a57852e01967d396450d08b024feec43296a65197767d27ffca3aa8cfc3a",
-  "sema_ref": "Trialhaven#da45",
-  "sema_stub": "da45",
+  "sema_id": "sema:Trialhaven#mh:SHA-256:6126f46af24ab0fa2e11b4b67a49a0568b3442047ba9e474adce100ecdfec47f",
+  "sema_ref": "Trialhaven#6126",
+  "sema_stub": "6126",
   "dependencies": {
     "references": {
-      "reversibility": "sema:Reversibility#mh:SHA-256:cb359b693e6f3e674083df81b207143179d19330d5c3ce6e1832674901074b37"
+      "reversibility": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124"
     }
   },
   "sema_layer": "Society",

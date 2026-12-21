@@ -1,25 +1,26 @@
 {
   "handle": "Dampen",
-  "mechanism": "The reduction of {{signal}} intensity or {{value}} magnitude in response to resistance or {{noise}}. It acts as a negative feedback loop to prevent oscillation or runaway amplification.",
+  "mechanism": "Attenuate a {{signal}}, force or measured {{value}} in response to resistance or {{noise}}. This can moderate a feedback loop.",
   "gloss": "Passive attenuation of signal or force",
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Dampen#mh:SHA-256:ff89ddbb26a7021d281d787f24c4fc91f28b438591e0133a0439675f7eab4204",
-      "sema:Dampen#mh:SHA-256:5edd829087aefc086843183dd2361355777d5c2237456e2de72f315e45ffc3a4"
+      "sema:Dampen#mh:SHA-256:5edd829087aefc086843183dd2361355777d5c2237456e2de72f315e45ffc3a4",
+      "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831"
     ],
     "path": [
       "Physics",
       "Primitives"
     ]
   },
-  "sema_ref": "Dampen#c07e",
-  "sema_id": "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831",
-  "sema_stub": "c07e",
+  "sema_ref": "Dampen#aee6",
+  "sema_id": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
+  "sema_stub": "aee6",
   "invariants": [
-    "Attenuation does not decrease as the resistance or {{noise}} that triggered it increases.",
-    "A Dampen never increases the {{signal}} it is applied to."
+    "For the same input magnitude and operating conditions, attenuation does not decrease with increasing resistance or triggering {{noise}}.",
+    "The output magnitude never exceeds the input magnitude."
   ],
   "failure_modes": [
     "Signal lost with the noise: the trigger is {{noise}} and the response is on magnitude, so an undiscriminating Dampen attenuates the {{value}} too.",
@@ -27,9 +28,9 @@
   ],
   "dependencies": {
     "references": {
-      "noise": "sema:Noise#mh:SHA-256:fd120b472352611acc251c4c87b08d06ae1187f9f4775d8a69b4ff9b326d2569",
+      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Physics",

@@ -1,11 +1,11 @@
 {
   "handle": "SolverNode",
-  "mechanism": "An active runtime container that wraps a static {{solver_manifest}} with dynamic state. It handles a specific {{problem_space}}, tracks {{budget}} expenditure, and maintains communication with its parent node. The node is the unit of Blame\u2014when it fails, {{responsibility}} is attributed here for {{localized_learning}}. It holds the current partial {{solution}}, accumulated cost, and status.",
+  "mechanism": "A runtime instance of a {{solver_manifest}} tracks its {{problem_space}}, status, {{budget}} and any partial {{solution}}. Exchange results with linked nodes where present. Identify the instance for {{localized_learning}}. Determine {{responsibility}} separately.",
   "gloss": "Stateful container for a running solver instance",
   "invariants": [
     "Holds a status: Pending, Active, Solved or Failed.",
-    "Carries `parent` and `children` links, either of which may be empty.",
-    "Identified by `node_id`, so a failure here is distinguishable from one in a sibling sharing its manifest.",
+    "Represent the allocating parent and delegated children where applicable. A standalone node can have neither.",
+    "Distinguish each instance by node_id even when several share a manifest.",
     "Tracks `budget_spent` against `budget_allocated`, which every node declares."
   ],
   "_meta": {
@@ -17,11 +17,12 @@
       "sema:SolverNode#mh:SHA-256:45292efbd4e607174b8e0b82535d8bede20eb408a9d341b86742e1db2982ea1a",
       "sema:SolverNode#mh:SHA-256:fd50fc5063ba52d2670169e4a8388e475cdc69084de648606236716f9ccc13b4",
       "sema:SolverNode#mh:SHA-256:0d0e8e90495ae82daaea5339b20451ce6f9e736e4be3d1806762614a317e3e77",
-      "sema:SolverNode#mh:SHA-256:eaa0ead0573a5bfa30c66cd440b29ddb041ff2d4be3c50ab847ae92fc375fc5c"
+      "sema:SolverNode#mh:SHA-256:eaa0ead0573a5bfa30c66cd440b29ddb041ff2d4be3c50ab847ae92fc375fc5c",
+      "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Data Structures"
     ]
   },
   "data_schema": {
@@ -37,7 +38,8 @@
     "properties": {
       "manifest_id": {
         "type": "string",
-        "description": "Reference to the SolverManifest defining capabilities"
+        "description": "Reference to the SolverManifest defining capabilities",
+        "pattern": "\\S"
       },
       "status": {
         "type": "string",
@@ -51,19 +53,22 @@
       },
       "budget_spent": {
         "type": "number",
-        "description": "Resources consumed so far"
+        "description": "Resources consumed so far",
+        "minimum": 0
       },
       "budget_allocated": {
         "type": "number",
-        "description": "Resources allocated by parent"
+        "description": "Resources allocated to this instance.",
+        "minimum": 0
       },
       "node_id": {
         "type": "string",
-        "description": "Identity of this node, distinct from its manifest."
+        "description": "Identity of this node, distinct from its manifest.",
+        "pattern": "\\S"
       },
       "parent": {
         "type": "string",
-        "description": "Node that allocated this node's budget. Absent at the root."
+        "description": "Allocating parent, when applicable. Other callers may share a delegated result."
       },
       "children": {
         "type": "array",
@@ -71,19 +76,19 @@
       }
     }
   },
-  "sema_ref": "SolverNode#f895",
-  "sema_id": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-  "sema_stub": "f895",
+  "sema_ref": "SolverNode#1ae0",
+  "sema_id": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
+  "sema_stub": "1ae0",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-      "problem_space": "sema:ProblemSpace#mh:SHA-256:b4ae92d26c5092dadcbba687e1e591960dfbf7689b04ef9cc5617f21b780ff28",
-      "responsibility": "sema:Responsibility#mh:SHA-256:d8ccf6225585313bd3efd0198c588063cb62add74447c15fe5128c0ebfdc1d19",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920"
+      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
+      "problem_space": "sema:ProblemSpace#mh:SHA-256:c9946a3b0e37a4792c3ba696926e7f765aae212fa5cccddce43683f59fd78403",
+      "responsibility": "sema:Responsibility#mh:SHA-256:938344f2d9b47be2c538a101e69b79b232c599b3659c7fcde6280662e45b9a28",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Data Structures"
 }

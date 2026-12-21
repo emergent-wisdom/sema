@@ -1,11 +1,11 @@
 {
   "handle": "PhaseTransition",
-  "mechanism": "A sudden, qualitative reorganization of a system's {{state}} when a control parameter crosses a threshold. Below the threshold the system occupies one regime (behaviors, structures, or equilibria); above it, a structurally distinct regime. The transition is non-continuous: small changes in the control parameter near the threshold produce disproportionately large changes in system behavior. Substrate phenomenon: appears in thermodynamics (ice-water-vapor), percolation networks (connectivity thresholds), opinion dynamics (cascade onset), coordination systems (consensus formation), neural dynamics (critical states). Not to be confused with authored state transitions in a finite-state machine \u2014 PhaseTransition names the substrate pattern of threshold-triggered structural change in dynamical systems.",
+  "mechanism": "A qualitative reorganization of a system\u2019s {{state}} as a control parameter crosses a critical value. Macroscopic behavior changes non-smoothly between structurally distinct regimes.",
   "gloss": "Sudden, qualitative reorganization of a system when a control parameter crosses a threshold",
   "invariants": [
     "Threshold: the transition is associated with a critical value of a control parameter.",
     "Qualitative change: the regimes above and below the threshold are structurally distinct, not merely quantitatively different.",
-    "Non-continuity: the system's macroscopic behavior is not a smooth function of the control parameter at the threshold."
+    "Macroscopic behavior as a function of the control parameter is not smooth at the threshold."
   ],
   "_meta": {
     "tier": 1,
@@ -13,14 +13,17 @@
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "supersedes": [
+      "sema:PhaseTransition#mh:SHA-256:b7752342dcc7b20033400fc4ec1befd4bc3a31532493d6acdce763293e81c1d7"
     ]
   },
-  "sema_id": "sema:PhaseTransition#mh:SHA-256:b7752342dcc7b20033400fc4ec1befd4bc3a31532493d6acdce763293e81c1d7",
-  "sema_ref": "PhaseTransition#b775",
-  "sema_stub": "b775",
+  "sema_id": "sema:PhaseTransition#mh:SHA-256:03e805de2eda06471da2beeb4de51c5eae8050c116b650d85049ab44c60a3c4b",
+  "sema_ref": "PhaseTransition#03e8",
+  "sema_stub": "03e8",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Physics",

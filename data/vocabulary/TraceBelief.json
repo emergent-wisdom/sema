@@ -1,6 +1,6 @@
 {
   "handle": "TraceBelief",
-  "mechanism": "A chronological reasoning pattern that tracks the history of a belief. Prevents 'Silent Updating' by forcing the agent to cite the specific past belief node it is revising. Instantiates the {{trace}} primitive on a {{belief}} object. Utilizes {{trace}}, {{surprisal_update}}, {{belief}}, {{time_warp_log}}.",
+  "mechanism": "Apply {{trace}} to successive versions of a {{belief}}. Record each revision with a new version identifier and cite the version being revised. A {{surprisal_update}} can motivate a change and a {{time_warp_log}} can supply recorded history.",
   "gloss": "Belief Provenance (Macro for Trace(Belief))",
   "_meta": {
     "tier": 2,
@@ -12,25 +12,29 @@
       "sema:TraceBelief#mh:SHA-256:bdfa33f15f8f71e3fa221c802b6366c6922de402326dd447841d3258b97bf053",
       "sema:TraceBelief#mh:SHA-256:c4dbe34abd29de43ef700846dff9cc1e02aa9d255320c2029ae4640444207346",
       "sema:TraceBelief#mh:SHA-256:7cccb4842ddb57f7925e00d89af759c7f8ab7e97d49b589dbdf1ddf677cc099d",
-      "sema:TraceBelief#mh:SHA-256:7b8a67006e9e0f510dd1937e9b420fb8cea880ca1fd0d3d1e86ef5bffffa021a"
+      "sema:TraceBelief#mh:SHA-256:7b8a67006e9e0f510dd1937e9b420fb8cea880ca1fd0d3d1e86ef5bffffa021a",
+      "sema:TraceBelief#mh:SHA-256:5da570bbaa2e2534f643111811fa02ed09cb688ac59aef72c5b53b5c61ff8df2"
     ],
     "path": [
       "Mind",
       "Memory"
     ]
   },
-  "sema_id": "sema:TraceBelief#mh:SHA-256:5da570bbaa2e2534f643111811fa02ed09cb688ac59aef72c5b53b5c61ff8df2",
-  "sema_ref": "TraceBelief#5da5",
-  "sema_stub": "5da5",
+  "sema_id": "sema:TraceBelief#mh:SHA-256:b3cb43310bbfe76c4ec1c78f3bbcce2b12f4ff8f3975486767db6163e29bc9d5",
+  "sema_ref": "TraceBelief#b3cb",
+  "sema_stub": "b3cb",
   "signature": [
     "Trace(Belief)"
   ],
+  "invariants": [
+    "Each recorded revision identifies its actual predecessor and has a fresh identifier in this history."
+  ],
   "dependencies": {
     "references": {
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380",
+      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
     }
   },
   "sema_layer": "Mind",

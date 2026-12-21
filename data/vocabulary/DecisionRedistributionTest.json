@@ -1,9 +1,9 @@
 {
   "handle": "DecisionRedistributionTest",
   "gloss": "Find out where decisions move when a shared service is removed",
-  "mechanism": "Choose a service and a representative outcome. Trace the decisions each participant currently has to make to obtain it. Remove or bypass the service in a proposed alternative, reconstruct the same outcome, and trace the decisions again.",
+  "mechanism": "Choose a service and a representative target outcome. Trace each participant\u2019s decisions. Propose an alternative that removes or bypasses the service. Attempt to reconstruct the same outcome and trace the required decisions again.",
   "invariants": [
-    "Keep the outcome and relevant constraints fixed across the alternatives.",
+    "Keep the target outcome and relevant constraints fixed across the alternatives.",
     "Account for decisions absorbed by another party, repeated by individual users, eliminated or left without an owner.",
     "If the second design cannot meet the standard, identify the gap before comparing burdens."
   ],
@@ -22,9 +22,9 @@
     "ring": 2,
     "tier": 2
   },
-  "sema_id": "sema:DecisionRedistributionTest#mh:SHA-256:6124dd1c09186901932bf293969dfe2285563270308e9c71fa5bef7ea00bf299",
-  "sema_ref": "DecisionRedistributionTest#6124",
-  "sema_stub": "6124",
+  "sema_id": "sema:DecisionRedistributionTest#mh:SHA-256:037f257dd683448d1d5dc49647bc5d7ee0e6e69484b18dbdf7a1101893974a2d",
+  "sema_ref": "DecisionRedistributionTest#037f",
+  "sema_stub": "037f",
   "sema_layer": "Mind",
   "sema_category": "Reasoning"
 }

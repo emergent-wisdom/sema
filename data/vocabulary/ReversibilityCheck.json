@@ -1,7 +1,7 @@
 {
   "handle": "ReversibilityCheck",
-  "mechanism": "A convenience wrapper for a {{check}} configured with the {{reversibility}} condition. Halts execution if the action is deemed irreversible (Type 1 decision) without proper authorization. It applies the {{check}} primitive to the {{reversibility}} condition, ensuring the {{world_reversible}} invariant holds, mandating {{human_approve}} if the action is irreversible.",
-  "gloss": "Reversibility Audit (Alias for Check(Reversibility))",
+  "mechanism": "Apply {{check}} to {{reversibility}} for the exact proposed action under the stated scope, cost and tolerance. Check {{world_reversible}} separately where lossless undo is required.",
+  "gloss": "Check reversibility before execution and require human approval for an irreversible action",
   "failure_modes": [
     "False confidence: check reports reversible but undo path fails under load or changed state."
   ],
@@ -12,25 +12,30 @@
       "sema:ReversibilityCheck#mh:SHA-256:9cd69a4237e0e505309795a879387b04d42a0e21d43a4177d8552ec844ef6157",
       "sema:ReversibilityCheck#mh:SHA-256:574b1afaee6cd675d04e2b9e3484ddfba1490b19121c881832865d3d31a8a2ee",
       "sema:ReversibilityCheck#mh:SHA-256:b8b78fe5b2d7869094d2cd61f2178cfaed3b9482a36ae3f346c7b02cdd892117",
-      "sema:ReversibilityCheck#mh:SHA-256:dc25e5a2d9883ce70e187ea25e91efeac3453f850b925d97d3baaef2dd5d9ddf"
+      "sema:ReversibilityCheck#mh:SHA-256:dc25e5a2d9883ce70e187ea25e91efeac3453f850b925d97d3baaef2dd5d9ddf",
+      "sema:ReversibilityCheck#mh:SHA-256:7dfa94c373732b9074abd29eb733e3ccc8c07b691795b526cf83811106c15358"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:ReversibilityCheck#mh:SHA-256:7dfa94c373732b9074abd29eb733e3ccc8c07b691795b526cf83811106c15358",
-  "sema_ref": "ReversibilityCheck#7dfa",
-  "sema_stub": "7dfa",
+  "sema_id": "sema:ReversibilityCheck#mh:SHA-256:cd019487a35b02ff05a90a3302b07249e198ccb2d78a07ecaf44655ec0e3ff53",
+  "sema_ref": "ReversibilityCheck#cd01",
+  "sema_stub": "cd01",
   "signature": [
     "Check(Reversibility)"
   ],
+  "invariants": [
+    "Keep execution blocked while the assessment is unresolved.",
+    "For an irreversible action, require a successful {{human_approve}} for this action before execution. Preserve any stricter prohibition."
+  ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "human_approve": "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d",
-      "reversibility": "sema:Reversibility#mh:SHA-256:cb359b693e6f3e674083df81b207143179d19330d5c3ce6e1832674901074b37",
-      "world_reversible": "sema:WorldReversible#mh:SHA-256:462e0937acf2ebdd37d4da4048487b92495b86cb663ec5badb91c747c3373566"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "human_approve": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
+      "reversibility": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124",
+      "world_reversible": "sema:WorldReversible#mh:SHA-256:64dfb1be953c4d84200ef734ef500a7f92a0862cc8181351ffbe9c96f3b8a84c"
     }
   },
   "sema_layer": "Society",

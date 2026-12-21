@@ -42,7 +42,7 @@ class SemaPattern:
 
 class SpectralTune(SemaPattern):
     """
-    Handle: SpectralTune#c0aa
+    Handle: SpectralTune#5720
     Invariant: Receiver.context_hash == Sender.context_hash
     """
 
@@ -67,7 +67,7 @@ class SpectralTune(SemaPattern):
 
 class StateLock(SemaPattern):
     """
-    Handle: StateLock#c9c2
+    Handle: StateLock#e585
     Invariant: State S cannot be modified without Sign(A) + Sign(B)
     """
 

@@ -1,6 +1,6 @@
 {
   "handle": "Nucleate",
-  "mechanism": "Agents coordinate indirectly via {{trace}} (stigmergy). {{system}} tracks trace-density per location. When density crosses threshold, site becomes supersaturated. Any agent at supersaturated site may invoke 'NUCLEATE', broadcasting crystal purpose. Agents at site receive signal and may 'BOND' to join direct channel. It monitors {{trace}} density, triggering {{rally}} to gather agents and {{crystallize}} to form a stable group.",
+  "mechanism": "The {{system}} measures site activity density from the local {{trace}} under a declared metric and window. Above seed_threshold a present agent may broadcast a proposed group purpose. Agents at that site may join a direct channel. A {{rally}} can organize recruitment. Parties may later {{crystallize}} shared commitments.",
   "gloss": "Emergent working groups from activity density",
   "failure_modes": [
     "Threshold miscalibration: too low = constant nucleation overhead; too high = never crystallizes.",
@@ -8,15 +8,15 @@
     "Crystal fragmentation: participants leave in waves, causing repeated dissolve/reform cycles."
   ],
   "invariants": [
-    "{{conservation}} of Mass: Nucleation cannot create agents; it only aggregates existing {{trace}} density.",
-    "Critical Mass: Process starts only when N > SeedThreshold",
-    "Nucleation ONLY at supersaturated sites."
+    "Apply {{conservation}} to the population in scope. Count only distinct existing agents in the group.",
+    "At initiation the measured site density must strictly exceed seed_threshold in the same units.",
+    "The initiator and every joining agent are present at that site. Count only affirmative joins."
   ],
   "preconditions": [
-    "Field of agents/particles is present"
+    "Identify the participating population, sites and density measure."
   ],
   "postconditions": [
-    "{{phase_transition}} complete (Liquid \u2192 Solid)"
+    "Report actual membership or failure to form a group. Record a {{phase_transition}} only if a qualitative change in coordination occurred."
   ],
   "_meta": {
     "tier": 1,
@@ -26,24 +26,33 @@
       "sema:Nucleate#mh:SHA-256:32c03e8bf26291ab9297e0fad910d8ffdd470c4d40d90e2482abd4c0372435a7",
       "sema:Nucleate#mh:SHA-256:457ad2d5b65ad6400dfe7b8708047890890aaf9d1428bede19029858af0b7155",
       "sema:Nucleate#mh:SHA-256:914ad0126d24043c0c3b5f4a579b2faddce1c289d78a4b3ec3aa811efced4cd3",
-      "sema:Nucleate#mh:SHA-256:3e4bd57346a1c76316d3a58b729ff6a667a58c48c4c6f47f94017a3954d61783"
+      "sema:Nucleate#mh:SHA-256:3e4bd57346a1c76316d3a58b729ff6a667a58c48c4c6f47f94017a3954d61783",
+      "sema:Nucleate#mh:SHA-256:1126b2b438c6b60289ef38fb2527bcc947b0fcb07ebc8e407d0c1484e6e85ef2"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:Nucleate#mh:SHA-256:1126b2b438c6b60289ef38fb2527bcc947b0fcb07ebc8e407d0c1484e6e85ef2",
-  "sema_ref": "Nucleate#1126",
-  "sema_stub": "1126",
+  "sema_id": "sema:Nucleate#mh:SHA-256:38ff3f4dc223a45d5b66dfdb72133d19f1e3cfd2ae8ebf01ac09d2109bfc3baf",
+  "sema_ref": "Nucleate#38ff",
+  "sema_stub": "38ff",
+  "parameters": [
+    {
+      "name": "seed_threshold",
+      "type": "Number",
+      "range": "[0, \u221e)",
+      "description": "Exclusive trigger on measured activity density at the site."
+    }
+  ],
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-      "crystallize": "sema:Crystallize#mh:SHA-256:0642166a22e385c83630c6648dc0ce2487257939856188895c85030eecf5bfb1",
-      "phase_transition": "sema:PhaseTransition#mh:SHA-256:b7752342dcc7b20033400fc4ec1befd4bc3a31532493d6acdce763293e81c1d7",
-      "rally": "sema:Rally#mh:SHA-256:3ef1a658874f6a5333a43d3362227b9ae446ee11e78868a33678cdf064b8fb35",
+      "conservation": "sema:Conservation#mh:SHA-256:af6e348fc5001093c521941a213f1d2bbb07f1f64eaf9af4331a14ce2be252c1",
+      "crystallize": "sema:Crystallize#mh:SHA-256:871b6bcc2cf24ba06aafb8b1d91797167bdea9f0634abde8950b872d55f4b268",
+      "phase_transition": "sema:PhaseTransition#mh:SHA-256:03e805de2eda06471da2beeb4de51c5eae8050c116b650d85049ab44c60a3c4b",
+      "rally": "sema:Rally#mh:SHA-256:8f568029b71a674832631d0af3317bd961cd54987c8429315b9ec9671b192583",
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
     }
   },
   "sema_layer": "Society",

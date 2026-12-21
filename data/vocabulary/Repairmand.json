@@ -1,7 +1,7 @@
 {
   "handle": "Repairmand",
   "gloss": "Pair the authority to repair harm with involving those harmed in defining the repair",
-  "mechanism": "When harm is acknowledged, the party holding {{responsibility}} for repair involves those harmed in defining what repair means, records their definition, and reports what was done against it.",
+  "mechanism": "After harm is acknowledged, the party charged with repair involves those harmed in defining the remedy. Record their definition and report the work against it. Where an ongoing duty applies, identify the relevant {{responsibility}}.",
   "invariants": [
     "Those harmed take part in defining the repair.",
     "What was done is reported against the defined repair."
@@ -21,14 +21,17 @@
       "Coursecandor",
       "Revisance"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Repairmand#mh:SHA-256:d89ae56278196ef968e2007153c430e953eeb742765aabe8f3e331a37de51eaa"
+    ]
   },
-  "sema_id": "sema:Repairmand#mh:SHA-256:d89ae56278196ef968e2007153c430e953eeb742765aabe8f3e331a37de51eaa",
-  "sema_ref": "Repairmand#d89a",
-  "sema_stub": "d89a",
+  "sema_id": "sema:Repairmand#mh:SHA-256:9b943d6b63d6c3c6f5774f0122107460d104614294adf8adeb8c687cf8d5c0bd",
+  "sema_ref": "Repairmand#9b94",
+  "sema_stub": "9b94",
   "dependencies": {
     "references": {
-      "responsibility": "sema:Responsibility#mh:SHA-256:d8ccf6225585313bd3efd0198c588063cb62add74447c15fe5128c0ebfdc1d19"
+      "responsibility": "sema:Responsibility#mh:SHA-256:938344f2d9b47be2c538a101e69b79b232c599b3659c7fcde6280662e45b9a28"
     }
   },
   "sema_layer": "Society",

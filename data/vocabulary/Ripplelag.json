@@ -22,14 +22,17 @@
       "EffectDelayCheck",
       "Scaleasynchrony"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Ripplelag#mh:SHA-256:8edf154dc90d80958fc11ce693d79234ac36fafb88d83934b7e61cf3ed45af00"
+    ]
   },
-  "sema_id": "sema:Ripplelag#mh:SHA-256:8edf154dc90d80958fc11ce693d79234ac36fafb88d83934b7e61cf3ed45af00",
-  "sema_ref": "Ripplelag#8edf",
-  "sema_stub": "8edf",
+  "sema_id": "sema:Ripplelag#mh:SHA-256:fdda6fb0f9d826a8373cdc1c7c6c2c3d699e7991ef0696c66d6318bb60f765d5",
+  "sema_ref": "Ripplelag#fdda",
+  "sema_stub": "fdda",
   "dependencies": {
     "references": {
-      "causation": "sema:Causation#mh:SHA-256:ed6cdeb5f2972a180d13c58e1b51957e7309cd78052a029a56e34dad9a8a6850"
+      "causation": "sema:Causation#mh:SHA-256:a49a20eef43422e7957171f0bdae7c1c69f737d5782f4bc6c4857084dc3bf753"
     }
   },
   "sema_layer": "Physics",

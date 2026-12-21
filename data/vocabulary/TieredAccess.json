@@ -1,14 +1,14 @@
 {
   "handle": "TieredAccess",
-  "mechanism": "Central 'massive' agents (high authority) create a gravity well. The cost to interact with an agent increases the closer you get to the center. This naturally filters low-value queries to the periphery and reserves core attention for high-value interactions. Utilizes {{bearer_token}}.",
+  "mechanism": "Define tiers by distance from a central agent under an agreed metric. Set interaction costs higher in more central tiers. A {{bearer_token}} can carry an access grant.",
   "gloss": "Cost-distance indexing",
   "failure_modes": [
     "Metric Divergence: Agents disagree on distance calculation, causing payment rejection.",
     "Center becomes economically inaccessible to low-resource agents."
   ],
   "invariants": [
-    "Cost Monotonicity: Cost(Distance D-1) > Cost(Distance D) - closer to center means higher cost",
-    "Metric Definition: Distance must be computed via agreed metric (hops, latency, trust score)"
+    "For equivalent requests, moving closer cannot lower the price. Crossing into a more central tier strictly raises it.",
+    "Use the agreed distance metric, orientation and tier boundaries."
   ],
   "preconditions": [
     "{{agent}} has valid {{identity}}"
@@ -37,23 +37,22 @@
       "sema:TieredAccess#mh:SHA-256:2a28f25bd2e1e991a4c9250d85a478f2b16bf57a9191dbb61c944a29b14559ff",
       "sema:TieredAccess#mh:SHA-256:f3f651c9ef144f5a78f1ba4539ff8af7d1b70c625ef9cc119cf31e8f7e5340dd",
       "sema:TieredAccess#mh:SHA-256:805cff9b1016fb2e59af973679a456842d0d764359ffa1c0bc708e7633218334",
-      "sema:TieredAccess#mh:SHA-256:c826df24049123ff8ab6e64130fd19b23bc56afb1efd386abe61eb28ba094606"
+      "sema:TieredAccess#mh:SHA-256:c826df24049123ff8ab6e64130fd19b23bc56afb1efd386abe61eb28ba094606",
+      "sema:TieredAccess#mh:SHA-256:48871e4baf0a2f4a54892bf6c25765ca648696f391f569b02afaefb8b4af9a5b"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:TieredAccess#mh:SHA-256:48871e4baf0a2f4a54892bf6c25765ca648696f391f569b02afaefb8b4af9a5b",
-  "sema_ref": "TieredAccess#4887",
-  "sema_stub": "4887",
+  "sema_id": "sema:TieredAccess#mh:SHA-256:e6d7b0d602125da85ef4fd21ccfa22292be4599029f47cd3696bbdb3168c9772",
+  "sema_ref": "TieredAccess#e6d7",
+  "sema_stub": "e6d7",
   "dependencies": {
-    "composes_with": {
-      "bearer_token": "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112"
-    },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "bearer_token": "sema:BearerToken#mh:SHA-256:d4c709e246e73da3135bcc1309a146c9e9d67717fcfbc6c7fce04fce38ca632f",
+      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
     }
   },
   "sema_layer": "Society",

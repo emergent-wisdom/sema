@@ -9,11 +9,13 @@
     "properties": {
       "error_code": {
         "type": "string",
-        "description": "Standardized failure ID"
+        "description": "Standardized failure ID",
+        "pattern": "\\S"
       },
       "message": {
         "type": "string",
-        "description": "Human-readable description"
+        "description": "Human-readable description",
+        "pattern": "\\S"
       },
       "stack_trace": {
         "type": "array",
@@ -29,7 +31,7 @@
       }
     }
   },
-  "mechanism": "A signal indicating that the standard execution flow has encountered a critical anomaly or invalid {{state}}. Must be handled explicitly by a {{circuit_breaker}} or {{fail_closed}} policy to prevent system corruption.",
+  "mechanism": "Signal an anomaly interrupting normal execution. Identify the failure and route it to an explicit handler. Use {{circuit_breaker}} or {{fail_closed}} for critical invalid {{state}}.",
   "gloss": "Runtime anomaly signal",
   "_meta": {
     "ring": 0,
@@ -39,19 +41,20 @@
       "sema:Exception#mh:SHA-256:39fb7ba646e5c1dc91699ae4b3dc0887f4ec476fe6bf29970b83aaaca025f686",
       "sema:Exception#mh:SHA-256:054ce28455dfd0a13bce0b5a23e048429a58a1b7e6c9082252bc3f815fe6be21",
       "sema:Exception#mh:SHA-256:61e41a9f4e26dad1ab09516b35640c6204e99e7d1df29ce0899bcbb24a126e1d",
-      "sema:Exception#mh:SHA-256:7c68ca1c9f4cae08d081d6fd31a667fa16a67d2de79eae1a96b196ad69bb9869"
+      "sema:Exception#mh:SHA-256:7c68ca1c9f4cae08d081d6fd31a667fa16a67d2de79eae1a96b196ad69bb9869",
+      "sema:Exception#mh:SHA-256:ae9485039008abed9587e74c05a8c31c37d9a8f70347a11c0630fe87673fb7bb"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Exception#mh:SHA-256:ae9485039008abed9587e74c05a8c31c37d9a8f70347a11c0630fe87673fb7bb",
-  "sema_ref": "Exception#ae94",
-  "sema_stub": "ae94",
+  "sema_id": "sema:Exception#mh:SHA-256:abd8454b3acadb52c28c47af266ffd2db1af6d27497f1c752687835c1d6a29f9",
+  "sema_ref": "Exception#abd8",
+  "sema_stub": "abd8",
   "invariants": [
     "Classifies the anomaly by `error_code`.",
-    "Must be handled by {{circuit_breaker}} or {{fail_closed}}, never merely observed."
+    "Handle the anomaly explicitly or propagate it to a handler. Contain critical invalid {{state}} with {{circuit_breaker}} or {{fail_closed}} before resuming."
   ],
   "failure_modes": [
     "Swallowed: the signal is caught and discarded, so the invalid {{state}} continues unhandled.",
@@ -59,9 +62,9 @@
   ],
   "dependencies": {
     "references": {
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76",
-      "fail_closed": "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
+      "fail_closed": "sema:FailClosed#mh:SHA-256:1774cec9b5ed8fe1ac30cd5e38dd74ce9c49736073e1d0a556ad5347a5e0a9b0",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Infrastructure",

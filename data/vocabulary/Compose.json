@@ -1,6 +1,6 @@
 {
   "handle": "Compose",
-  "mechanism": "Recursive Assembly: Given solved subproblems, {{combine}} solutions respecting interfaces. {{check}}: does combined solution satisfy original problem constraints? If interaction effects emerge, add coordination layer or revise decomposition. It often employs {{prompt_chain}} to sequentially feed sub-solutions into the integration step.",
+  "mechanism": "Assemble solved parts through compatible interfaces in dependency order. Use {{combine}} for a suitable same-type operation or a {{prompt_chain}} for sequential prompts. Use {{check}} against the original requirements and revise the integration or split if the whole fails.",
   "gloss": "Building complex behavior from simple primitives",
   "failure_modes": [
     "Interface Mismatch: component outputs do not match the expected inputs of downstream components.",
@@ -19,7 +19,7 @@
   "postconditions": [
     "Combined solution satisfies original problem.",
     "No interface violations.",
-    "Emergent interactions handled."
+    "Resolve any interaction that prevents satisfaction of the original requirements before reporting success."
   ],
   "_meta": {
     "tier": 2,
@@ -30,24 +30,22 @@
       "sema:Compose#mh:SHA-256:4fa274d804d83c00006408b8f436aa8c3a6cd60f23c0b3c56ca0ba4a50ff3c23",
       "sema:Compose#mh:SHA-256:57a9ff741d662d36173ef6bf5c5ecf2db16972e5ee9b7bae9559ce1fa24775fa",
       "sema:Compose#mh:SHA-256:70edc4a274d8de877d96b273051c029d9fd706789d785914895132488d5a41fd",
-      "sema:Compose#mh:SHA-256:8c858e91a65a3e1cae80abff8fb909394d69e29dec9e2d9b0c13f6e62903e810"
+      "sema:Compose#mh:SHA-256:8c858e91a65a3e1cae80abff8fb909394d69e29dec9e2d9b0c13f6e62903e810",
+      "sema:Compose#mh:SHA-256:196091975a98531824eec411da641b3e07a8b11d7c807e5f666d45eda717f5f7"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "signature": [
-    "Combine(PromptChain)"
-  ],
-  "sema_id": "sema:Compose#mh:SHA-256:196091975a98531824eec411da641b3e07a8b11d7c807e5f666d45eda717f5f7",
-  "sema_ref": "Compose#1960",
-  "sema_stub": "1960",
+  "sema_id": "sema:Compose#mh:SHA-256:865cd4adf5ce35372bcceb709823b329b5e607a3d7a89d07fb2bad69792ebf13",
+  "sema_ref": "Compose#865c",
+  "sema_stub": "865c",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "combine": "sema:Combine#mh:SHA-256:5f8bc7d0ef143d4edeeea1ed81c4864a9cde7ded3b3eec2be25db3e9c3f51dc6",
-      "prompt_chain": "sema:PromptChain#mh:SHA-256:02b5f2277c89d51e35336a8735f5a8bf26304332db887961bb23790c8c82b2f9"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "combine": "sema:Combine#mh:SHA-256:cb238cca924e3a7b45eac320df959e9a53a27564ba634b79fa044c89e47a735d",
+      "prompt_chain": "sema:PromptChain#mh:SHA-256:093cf05e817fe056abf9174c488913e32231ab24d7143de7c2e813f8ab77c8d8"
     }
   },
   "sema_layer": "Mind",

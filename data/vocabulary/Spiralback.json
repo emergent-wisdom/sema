@@ -1,7 +1,7 @@
 {
   "handle": "Spiralback",
   "gloss": "Return to an earlier idea naming what is new since the last visit, or record the return as a repetition",
-  "mechanism": "When an earlier idea is revisited, the return names the tool, knowledge or question that is new since the previous visit and what it changes in the reading. A return that names nothing new is recorded as a repetition, the counterpart for ideas of a {{loop}} iteration that leaves its state unchanged.",
+  "mechanism": "When revisiting an idea, name the tool, knowledge or question that is new since the previous visit and explain its effect on the reading. Record a return with no new input as repetition. A {{loop}} can schedule the visits.",
   "invariants": [
     "Each return names what is new since the previous visit, or states that nothing is new.",
     "A return that names nothing new is recorded as a repetition."
@@ -21,14 +21,17 @@
       "Revisance",
       "Askwiden"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Spiralback#mh:SHA-256:f9b7d63ffeecdc7a9ba56ae26022bab1b40cffc08b7bb2be2e03b31423eb1e10"
+    ]
   },
-  "sema_id": "sema:Spiralback#mh:SHA-256:f9b7d63ffeecdc7a9ba56ae26022bab1b40cffc08b7bb2be2e03b31423eb1e10",
-  "sema_ref": "Spiralback#f9b7",
-  "sema_stub": "f9b7",
+  "sema_id": "sema:Spiralback#mh:SHA-256:7ad3478b43630641e837cda65ba34f59fc93929b8acb2a5878a2d79c6c962b58",
+  "sema_ref": "Spiralback#7ad3",
+  "sema_stub": "7ad3",
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603"
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1"
     }
   },
   "sema_layer": "Mind",

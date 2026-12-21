@@ -6,8 +6,9 @@
     "Think(ExecutionManifest)"
   ],
   "invariants": [
-    "Causality: Step B cannot precede Step A dependencies.",
-    "Resource Bound: Total cost must be within FrameSpec budget."
+    "Each step follows all of its prerequisites. Independent steps may run concurrently.",
+    "The planned cost fits the stated resource budget for this {{frame_spec}}.",
+    "State observable criteria for completion of the planned work."
   ],
   "failure_modes": [
     "Hallucinated Resources: Planning to use tools that do not exist.",
@@ -19,29 +20,33 @@
     "supersedes": [
       "sema:ManifestPlanning#mh:SHA-256:8f617b10de4644e96e729f2da39560243e42755808fee6369f9330a5f9c7f66d",
       "sema:ManifestPlanning#mh:SHA-256:b7f211fc4e9af89158c6d7f76bc2dc1b33b78246975ab6d5fc3ee238b9f5c852",
-      "sema:ManifestPlanning#mh:SHA-256:534f0732181541a00cc070bdf48758b0c052138380fb0e6979e551f95518604e"
+      "sema:ManifestPlanning#mh:SHA-256:534f0732181541a00cc070bdf48758b0c052138380fb0e6979e551f95518604e",
+      "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896",
-  "sema_ref": "ManifestPlanning#8bd4",
-  "sema_stub": "8bd4",
+  "sema_id": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
+  "sema_ref": "ManifestPlanning#c484",
+  "sema_stub": "c484",
+  "preconditions": [
+    "The frame or its accompanying inputs specify a resource budget for the plan."
+  ],
   "dependencies": {
     "accepts": {
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:3c202cc3416eadb2215857b542e4fc54660d5253fca9c2d42cb999929ad18c42"
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da"
     },
     "composes_with": {
-      "optimize": "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
     },
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
     },
     "yields": {
-      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1"
+      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e"
     }
   },
   "sema_layer": "Mind",

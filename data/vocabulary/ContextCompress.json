@@ -1,16 +1,17 @@
 {
   "handle": "ContextCompress",
-  "mechanism": "A memory management primitive that uses {{compress}} to reduce the token footprint of a {{context}} while preserving critical {{state}}. It explicitly retains active {{constraint}}s and unresolved goals.",
+  "mechanism": "Use {{compress}} to reduce a {{context}} while preserving critical {{state}}, including active {{constraint}}s and unresolved goals. If no adequate reduction is found, report that and keep the original available.",
   "gloss": "Semantic compression for long-running contexts",
-  "sema_id": "sema:ContextCompress#mh:SHA-256:0bf5ce89d0ad9cac74bb69f253f06331989714d3c34bb0b385f9674439ce30b0",
-  "sema_ref": "ContextCompress#0bf5",
-  "sema_stub": "0bf5",
+  "sema_id": "sema:ContextCompress#mh:SHA-256:63b7f495c2975baaa0b39020f1795c81b8a37d883cc9724dd6b66d2ed9b74a90",
+  "sema_ref": "ContextCompress#63b7",
+  "sema_stub": "63b7",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:ContextCompress#mh:SHA-256:6dbdad39d305207e19f80a38fbb7622505d35259338335493053eb49cfe4d817",
-      "sema:ContextCompress#mh:SHA-256:81bff304fb7fe57e71c152ac04faa987e06787468369ea65ab3cd2339c8739cb"
+      "sema:ContextCompress#mh:SHA-256:81bff304fb7fe57e71c152ac04faa987e06787468369ea65ab3cd2339c8739cb",
+      "sema:ContextCompress#mh:SHA-256:0bf5ce89d0ad9cac74bb69f253f06331989714d3c34bb0b385f9674439ce30b0"
     ],
     "path": [
       "Mind",
@@ -18,7 +19,7 @@
     ]
   },
   "invariants": [
-    "Reduces the {{context}}'s token footprint by at least `min_reduction`.",
+    "A successful pass reduces the {{context}} token count by at least min_reduction as a fraction of the original, using the same counting method.",
     "Retains every active {{constraint}} and every unresolved goal.",
     "Re-evaluates which constraints are active and which goals unresolved on each pass."
   ],
@@ -36,10 +37,10 @@
   ],
   "dependencies": {
     "references": {
-      "compress": "sema:Compress#mh:SHA-256:b585b8c462691d24d55deee575c5ade6d6510d9f99f9c59c38d2ff025ad3721c",
+      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Mind",

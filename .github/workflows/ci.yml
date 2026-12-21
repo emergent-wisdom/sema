@@ -50,9 +50,10 @@ jobs:
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema
           python3 -B rust/tests/repaired_rules.py rust/target/release/sema
-      - name: Verify independent sensor readings over the CLI and MCP
+      - name: Compare instance schemas and verify independent sensor readings
         run: |
-          python3 -m pip install 'cryptography>=40'
+          python3 -m pip install 'cryptography>=40' 'jsonschema>=4.0'
+          python3 -B rust/tests/payloads.py rust/target/release/sema
           python3 -B rust/tests/evidence.py rust/target/release/sema
 
   formal-verification:
@@ -178,6 +179,7 @@ jobs:
         run: >-
           ruff check
           src/
+          scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
           scripts/rebuild_vocabulary.py
@@ -191,6 +193,7 @@ jobs:
         run: >-
           ruff format --check
           src/
+          scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
           scripts/rebuild_vocabulary.py

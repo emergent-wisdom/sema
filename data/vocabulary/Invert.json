@@ -1,6 +1,6 @@
 {
   "handle": "Invert",
-  "mechanism": "Opposition Solve: Instead of asking \"how do I achieve X?\", ask \"how would I guarantee failure at X?\" or \"how would I achieve NOT-X?\". List answers. Invert each answer to get candidate {{solution}}s for original {{problem}}. Often reveals blind spots. It applies {{reframe}} by negating the goal {{state}}, solving for failure to identify necessary conditions for success.",
+  "mechanism": "Use {{reframe}} to express the negation of the desired {{state}} for the {{problem}}. Enumerate paths to failure. For each, consider a way to block it as a candidate {{solution}}.",
   "gloss": "Solution discovery via negation",
   "failure_modes": [
     "False dichotomy: the opposite of failure is taken for success, when it may only be mediocrity.",
@@ -9,7 +9,7 @@
   "invariants": [
     "Inversion is logical negation, not merely the opposite.",
     "Every enumerated failure path is inverted, not just the first.",
-    "Double negation returns the original: Invert(Invert(X)) implies X."
+    "For a two-valued goal, negating the goal statement twice restores its original truth conditions."
   ],
   "_meta": {
     "tier": 2,
@@ -17,24 +17,25 @@
     "supersedes": [
       "sema:Invert#mh:SHA-256:d1b9169d5b598e4f7f3d4d58bc2feea0f45c7830b32445fa6ab2666db271fa42",
       "sema:Invert#mh:SHA-256:5a62fd17178c18fa3a2d3b9aa070f8776f1ad47418b4830dcc685e435eba02d8",
-      "sema:Invert#mh:SHA-256:f60f8f97375b6fe9a0f9dd2aab5cd5775b156f44135ab398f0ebd08a6009ff72"
+      "sema:Invert#mh:SHA-256:f60f8f97375b6fe9a0f9dd2aab5cd5775b156f44135ab398f0ebd08a6009ff72",
+      "sema:Invert#mh:SHA-256:b4be11e1b303c002e83da7be8a0c122e4a894008fd72e71e982b00e9242d73a1"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:Invert#mh:SHA-256:b4be11e1b303c002e83da7be8a0c122e4a894008fd72e71e982b00e9242d73a1",
-  "sema_ref": "Invert#b4be",
-  "sema_stub": "b4be",
+  "sema_id": "sema:Invert#mh:SHA-256:3b69dad93f17be50f29f53a9a6494594573cfccc2ff6ef3ccce735cbd1b19776",
+  "sema_ref": "Invert#3b69",
+  "sema_stub": "3b69",
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b"
     },
     "references": {
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Mind",

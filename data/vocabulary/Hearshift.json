@@ -21,14 +21,17 @@
       "Reasoncommons",
       "Costeer"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Hearshift#mh:SHA-256:4fcf1ab4c0d840838ab70d67051acd818b02472f15afcd78f27157f10c09161a"
+    ]
   },
-  "sema_id": "sema:Hearshift#mh:SHA-256:4fcf1ab4c0d840838ab70d67051acd818b02472f15afcd78f27157f10c09161a",
-  "sema_ref": "Hearshift#4fcf",
-  "sema_stub": "4fcf",
+  "sema_id": "sema:Hearshift#mh:SHA-256:c3cc4d1f7d490f2da5d7444dd0acc49a9e127a6a0a4bc590e744cbb69f1023ca",
+  "sema_ref": "Hearshift#c3cc",
+  "sema_stub": "c3cc",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
     }
   },
   "sema_layer": "Society",

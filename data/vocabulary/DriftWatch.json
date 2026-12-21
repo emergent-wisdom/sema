@@ -1,7 +1,7 @@
 {
   "handle": "DriftWatch",
-  "mechanism": "Reputation via micro-deviation detection. 1. Baseline: establish behavioral frequency over `window_size` samples. 2. Sample: continuous high-resolution observation. 3. Detect: alert when {{distance}}(Current, Baseline) exceeds `threshold`. 4. Witness: aggregated peer reports. Tracks behavioral consistency against a baseline {{aggregate}} of historical actions.",
-  "gloss": "Reputation scoring via behavioral deviation from baseline (2-sigma alert)",
+  "mechanism": "Establish a baseline for a subject\u2019s behavior using an {{aggregate}} of window_size samples. Monitor the {{agent}} over time. Compare {{distance}} from the baseline with threshold. Rebuild according to recompute_interval. Peer observations can supplement the evidence.",
+  "gloss": "Alert on behavioral deviation from a declared baseline",
   "failure_modes": [
     "Baseline walked: the subject changes more slowly than the baseline recomputes, so no alert fires.",
     "Witness collusion: coordinated false drift reports.",
@@ -45,21 +45,22 @@
       "sema:DriftWatch#mh:SHA-256:a20dcee6f5453e3b61973fcf01aebd6a5ed4cfb97d1402a4ed970d8629a55a69",
       "sema:DriftWatch#mh:SHA-256:49b6f6d68dbda93034116865bb93a7bd08eff23de49a2eef87af80a40fe4a9f5",
       "sema:DriftWatch#mh:SHA-256:37cf935687877e2a31c4cd75287e2bc7c814b49a3569203021854988f39abe9e",
-      "sema:DriftWatch#mh:SHA-256:b696959258eb3c48ce11055634b107451d5a500bc8ba19693db4c30b5f5033bf"
+      "sema:DriftWatch#mh:SHA-256:b696959258eb3c48ce11055634b107451d5a500bc8ba19693db4c30b5f5033bf",
+      "sema:DriftWatch#mh:SHA-256:29131d6f9346a5c367020dd9251cbf8a1401c46b0118c2e58c20f152fbb72f95"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:DriftWatch#mh:SHA-256:29131d6f9346a5c367020dd9251cbf8a1401c46b0118c2e58c20f152fbb72f95",
-  "sema_ref": "DriftWatch#2913",
-  "sema_stub": "2913",
+  "sema_id": "sema:DriftWatch#mh:SHA-256:f490aac83d1b2915a7df755b6e48fd5c667510d9feb2151838695dec255971fc",
+  "sema_ref": "DriftWatch#f490",
+  "sema_stub": "f490",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21",
-      "distance": "sema:Distance#mh:SHA-256:dfdfe0610f91741e27f87042fc396eab765c4e48aa20fdfc0dfa7152d1333893"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
+      "distance": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390"
     }
   },
   "sema_layer": "Society",

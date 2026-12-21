@@ -1,7 +1,12 @@
 # Rule revisions and migration
 
-This candidate keeps all 826 definition IDs and the definition roots of
-both libraries. The table compares it with the original rule catalogs.
+Two revisions answer different questions. This table compares the
+compiler edition with the original rules. At that step the definitions
+and their roots stayed fixed. The later [Bootstrap review](../../docs/guides/bootstrap-review.md)
+changed the definitions behind 554 bindings. Use
+[definition-revisions.jsonl](definition-revisions.jsonl) to follow those
+pairs back to the compiler edition. The rule revision rows below retain
+their historical IDs.
 
 | Library | Definitions | New rule digests | Of those, new input schemas | Additional cases |
 | --- | ---: | ---: | ---: | ---: |
@@ -64,15 +69,15 @@ only when the declared units, representation and assumptions fit the case.
 
 ### Three limits worth testing
 
-* **FractalIntelligence** interprets self-similarity as a shared Solver
-  contract. A language model and a deterministic search can both expose
-  Manifest, Execute, Consult, Verify and Feedback. Two scripts with the
-  same label can fail those probes. Check the probe records for each node,
-  the marginal value decision before each expansion and the context the
-  child received. The predicate checks counts. It cannot inspect a child's
-  memory or prove that the decomposition was useful. A stricter reading
-  might also require identical algorithms. Four clauses are partial and
-  one is unchecked.
+* **FractalIntelligence** requires the same Solver contract at each node.
+  Manifest and Execute are mandatory. The solver declares whether it
+  supports Consult, Verify and Feedback and must honor that declaration.
+  The expanded-run rule asks for five successful probes per node. A solver
+  with two required operations can satisfy its declared interface and fail
+  this test. Conversely, correct probe counts alone cannot show that the
+  child received the parent's constraints. Inspect each node, expansion
+  decision and inherited context. Four clauses are partial and one is
+  unchecked.
 * **Brakefade** returns a warning when a control action costs more or
   loses capacity at the same objective while the activity continues.
   A cost increase can trigger it even if capacity also increased. Holding
@@ -107,8 +112,9 @@ answer different questions.
   **SurprisalUpdate** uses thousandths for probabilities and rates.
   Compare two losses to check order, then recalculate the logarithm to
   test the stronger claim.
-* **Quorum** accepts equality at the threshold for a declared group of
-  3 through 100. **PropheticQuorum** counts agreement on an outcome before
+* The **Quorum** rule accepts equality for a declared group of 3 through
+  100. The word also admits other positive roster sizes. **PropheticQuorum**
+  counts agreement on an outcome before
   a separate value judgment. **Jointscape** reads joint participation as
   requiring the entire named group. **ConceptBlend** accepts equality
   with the minimum distance and requires two distinct starting concepts.
@@ -148,18 +154,17 @@ evidence for each link separately.
    this candidate in a fresh session or an empty private workspace.
 2. Exchange the full definition ID, canonicalization version and rule
    digest. Use strict agreement and require `variant_checked: true`.
-   The same definition with a previous rule digest gives
-   `CONTRACT_MISMATCH`. A definition-only comparison can still succeed.
+   An obsolete full definition ID yields `HALT`. A matching definition
+   with a previous rule digest gives `CONTRACT_MISMATCH`.
 3. On a mismatch, compare the pinned variants and obtain new observations
    under the intended profile. Never repurpose old flags as amounts or
    infer missing values. If an observation cannot be established, leave
    the decision open.
 4. Include every rule the decision relies on in the proposed context.
-   The coverage index updates 386 direct Bootstrap links across 246 source cards.
-   Links identify independent checks. They do not execute them or change
-   a dependent definition's identity.
-5. Keep review status separate from execution. Of 4,377 clause entries,
-   717 are checked under the stated assumptions, 2,207 partial and 1,453
+   The current coverage index names 1,556 direct Bootstrap links.
+   Links identify independent checks. Reading a link never executes one.
+5. Keep review status separate from execution. Of 4,436 clause entries,
+   456 are checked under the stated assumptions, 2,512 partial and 1,468
    unchecked. These are editorial judgments. A new review can change the
    counts without changing the executable rule or its definition.
 

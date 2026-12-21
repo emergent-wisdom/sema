@@ -1,16 +1,17 @@
 {
   "handle": "Queue",
-  "mechanism": "A linear container holding {{task}}s or {{message}}s under an explicit ordering discipline (FIFO, LIFO, or Priority). Consumers dequeue one element at a time; producers enqueue at the discipline-dictated position. Distinct from a {{stream}} (continuous, unbounded, with no single consumer) and from a plain list (no consumer semantics).",
+  "mechanism": "Buffer items such as {{task}}s or {{message}}s under one declared policy. Enqueue adds an item. A successful dequeue removes one item, the oldest under FIFO, the newest under LIFO or a highest-priority item under Priority. A {{stream}} can feed the buffer.",
   "gloss": "Ordered container with FIFO/LIFO/priority discipline and explicit dequeue semantics",
-  "sema_id": "sema:Queue#mh:SHA-256:5689d2db87dd8752019da54910f7be96929ff84baf09cdadd2c6826b01ea5420",
-  "sema_ref": "Queue#5689",
-  "sema_stub": "5689",
+  "sema_id": "sema:Queue#mh:SHA-256:246d65694ecf89494fd88a27c0ff018ba520a04d4527d307527f6c0e58a4ceb6",
+  "sema_ref": "Queue#246d",
+  "sema_stub": "246d",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:Queue#mh:SHA-256:2ec3531a8c5711e281ab2913646d9f46dad05140fea7ceb6966bfa62d745bc9b",
-      "sema:Queue#mh:SHA-256:52224702509927c0b69df5580e0554e4ca381f93d291a08d7b2e8d4eaf04cdb2"
+      "sema:Queue#mh:SHA-256:52224702509927c0b69df5580e0554e4ca381f93d291a08d7b2e8d4eaf04cdb2",
+      "sema:Queue#mh:SHA-256:5689d2db87dd8752019da54910f7be96929ff84baf09cdadd2c6826b01ea5420"
     ],
     "path": [
       "Infrastructure",
@@ -26,13 +27,13 @@
     ],
     "properties": {
       "queue_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "items": {
         "type": "array",
         "items": {
-          "type": "object",
-          "description": "Enqueued Task or Message objects"
+          "description": "One queued item."
         }
       },
       "policy": {
@@ -45,16 +46,19 @@
         "default": "FIFO"
       },
       "capacity": {
-        "type": "integer"
+        "type": "integer",
+        "minimum": 0
       },
       "metrics": {
         "type": "object",
         "properties": {
           "depth": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0
           },
           "average_wait_time": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           }
         }
       }
@@ -63,8 +67,8 @@
   "dependencies": {
     "references": {
       "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "stream": "sema:Stream#mh:SHA-256:ffa6e636cc2ca9f13c23f5862e60aceb0885a35686fb60f12da157316b159b53",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "stream": "sema:Stream#mh:SHA-256:0f8a55888ad96482cd46defbe2070f9dfd5fc4aed3d1e0c336c8c437e3a12e21",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Infrastructure",

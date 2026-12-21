@@ -20,20 +20,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "TraceBelief#7b8a",
-      "Dialectic#26be"
+      "TraceBelief",
+      "Dialectic"
     ],
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
-      "sema:Revisance#mh:SHA-256:73f113382fbaced95b63a99861b8ea1d5fae76ff2920857fdb6e187e4cb6aebc"
+      "sema:Revisance#mh:SHA-256:73f113382fbaced95b63a99861b8ea1d5fae76ff2920857fdb6e187e4cb6aebc",
+      "sema:Revisance#mh:SHA-256:4fd542de3042702fa5835443a662bcc8f374b1dd6344f219a9f90405dc19f7be"
     ]
   },
-  "sema_id": "sema:Revisance#mh:SHA-256:4fd542de3042702fa5835443a662bcc8f374b1dd6344f219a9f90405dc19f7be",
-  "sema_ref": "Revisance#4fd5",
-  "sema_stub": "4fd5",
+  "sema_id": "sema:Revisance#mh:SHA-256:7d84922d61c6a7acab607d353441fa6e7175960fb105f9d0c1f298c089699a90",
+  "sema_ref": "Revisance#7d84",
+  "sema_stub": "7d84",
   "dependencies": {
     "references": {
-      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:e97803a5bd4ce346fc9a3e36fa427dae2cbdf7a4212cab843e8b09ec2184a8fe"
+      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:827b917f736bd05557016a5557833bd2288f0ecf1eefad0ec52ed334e753f0fd"
     }
   },
   "sema_layer": "Mind",

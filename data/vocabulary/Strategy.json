@@ -1,18 +1,19 @@
 {
   "handle": "Strategy",
-  "mechanism": "A high-level plan to achieve one or more goals under conditions of uncertainty. Unlike a fixed {{plan}}, a Strategy is adaptive and focuses on 'How to win' rather than just 'What steps to take'.",
+  "mechanism": "Choose an adaptive approach to one or more goals under uncertainty. A {{plan}} can specify steps to execute it.",
   "gloss": "Adaptive high-level planning",
   "_meta": {
     "tier": 1,
     "related": [
       "OODA",
-      "Promisehinge#680a"
+      "Promisehinge"
     ],
     "ring": 1,
     "supersedes": [
       "sema:Strategy#mh:SHA-256:47a4c030647570c7e911543e9d0feaa3d8f0917b6e20371e93c37fb5e85fb7d4",
       "sema:Strategy#mh:SHA-256:0f2fcc85aff835c79ab80064df1655f8707bc5c80bbde7c3e1a2ba672a9cd49c",
-      "sema:Strategy#mh:SHA-256:e3579dd6c91b02a1e00837926422e6fd724e692544d2447540759ac637fd38c6"
+      "sema:Strategy#mh:SHA-256:e3579dd6c91b02a1e00837926422e6fd724e692544d2447540759ac637fd38c6",
+      "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef"
     ],
     "path": [
       "Mind",
@@ -21,14 +22,14 @@
   },
   "invariants": [
     "States what it optimises for, and what would count as having won.",
-    "States the observation that would cause it to be revised. A course with no revision trigger is a {{plan}}."
+    "Identify an observation that would trigger reconsideration of the approach."
   ],
-  "sema_id": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef",
-  "sema_ref": "Strategy#3dc5",
-  "sema_stub": "3dc5",
+  "sema_id": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
+  "sema_ref": "Strategy#c995",
+  "sema_stub": "c995",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
     }
   },
   "sema_layer": "Mind",

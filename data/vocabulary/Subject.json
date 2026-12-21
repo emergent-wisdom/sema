@@ -28,19 +28,20 @@
     "tier": 1,
     "supersedes": [
       "sema:Subject#mh:SHA-256:788f7cb48e982144f15691fa0259a8b4f620e6eaf4447129c95f23d8e3008d1e",
-      "sema:Subject#mh:SHA-256:7aaa0d310dda5a0ab3ba4c5fa3ed122af604aafe3e7666a808071760b1292587"
+      "sema:Subject#mh:SHA-256:7aaa0d310dda5a0ab3ba4c5fa3ed122af604aafe3e7666a808071760b1292587",
+      "sema:Subject#mh:SHA-256:433d8e6354d25b4350f39a8c2b06f29beac943adb62b677efa3bbb9bb5d0802c"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_ref": "Subject#433d",
-  "sema_id": "sema:Subject#mh:SHA-256:433d8e6354d25b4350f39a8c2b06f29beac943adb62b677efa3bbb9bb5d0802c",
-  "sema_stub": "433d",
+  "sema_ref": "Subject#6854",
+  "sema_id": "sema:Subject#mh:SHA-256:68545f818ef993cabb864d4636cfbfff86239cb0a8b92c4e232eb7cb9eeadc95",
+  "sema_stub": "6854",
   "dependencies": {
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455"
+      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827"
     }
   },
   "sema_layer": "Infrastructure",

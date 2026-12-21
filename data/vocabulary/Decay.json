@@ -1,9 +1,9 @@
 {
   "handle": "Decay",
-  "mechanism": "Gradual attenuation: without reinforcement, {{value}} V decreases over time. `half_life` determines the rate. Reinforcement resets or boosts V. V descends to `floor_value` and stops there; reaching the floor triggers a {{state}} change, and removal only where the floor is zero.",
-  "gloss": "Automatic expiration of stale state",
+  "mechanism": "Without reinforcement a nonnegative quantity V, such as a priority {{value}}, decreases under the stated time law down to floor_value. Apply half_life for a halving schedule. Reinforcement can slow, reset or increase the value. Declare any rounding and any {{state}} change, including removal, triggered by reaching the floor.",
+  "gloss": "Time-based attenuation of an unreinforced quantity",
   "failure_modes": [
-    "Unreachable removal: `floor_value` is above zero, so V never reaches zero and a removal trigger set at zero never fires."
+    "Exact decay may never reach a removal threshold, including a positive exponential approaching zero."
   ],
   "invariants": [
     "Monotone absent reinforcement: V does not increase unless reinforced.",
@@ -13,14 +13,14 @@
     {
       "name": "floor_value",
       "type": "Float",
-      "range": "[0.0, 0.5]",
-      "description": "Minimum value, never decays below"
+      "range": ">= 0",
+      "description": "Minimum in the units of the decaying quantity."
     },
     {
       "name": "half_life",
       "type": "Duration",
-      "range": "[1min, 30d]",
-      "description": "Time for value to halve"
+      "range": "> 0 when applicable",
+      "description": "Time to halve the quantity under a halving schedule before applying the floor."
     }
   ],
   "_meta": {
@@ -31,20 +31,21 @@
     "ring": 0,
     "supersedes": [
       "sema:Decay#mh:SHA-256:a1d4b9d5a517a5a8e942a9bedaafdd004b3d7d5bf2e02bd4018af16350bb64f0",
-      "sema:Decay#mh:SHA-256:ed25c7d3a502881dbdd455802f3c1d3581c2514f263d5339bc4e56221416b552"
+      "sema:Decay#mh:SHA-256:ed25c7d3a502881dbdd455802f3c1d3581c2514f263d5339bc4e56221416b552",
+      "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
     ],
     "path": [
       "Physics",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-  "sema_ref": "Decay#482b",
-  "sema_stub": "482b",
+  "sema_id": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
+  "sema_ref": "Decay#f30c",
+  "sema_stub": "f30c",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Physics",

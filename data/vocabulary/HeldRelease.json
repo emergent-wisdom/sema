@@ -1,6 +1,6 @@
 {
   "handle": "HeldRelease",
-  "mechanism": "{{value}} ({{unique_handle}}) held until condition met, released or returned on timeout. DEPOSIT: Party A sends value + condition_hash + timeout to escrow address. CLAIM: Party B submits condition_preimage; if hash(preimage) matches condition_hash, value releases to B. TIMEOUT: If timeout expires without valid claim, value returns to A. {{state}} transitions: EMPTY --deposit--> HELD --claim(valid)--> RELEASED_TO_B | --timeout--> RETURNED_TO_A. Primitives: hash {{commitment_device}} (SHA256 pre-commitment locks the claim surface before the preimage exists), timelock (block height), 2-of-2 multisig or smart contract.",
+  "mechanism": "Deposit a {{value}} under the custody of a {{unique_handle}}. Name the sender, recipient and release {{condition}} fixed by a hash commitment. The {{state}} moves from Empty to Held. A matching preimage accepted before the deadline releases the value to the named recipient. Otherwise return it to the sender on timeout.",
   "gloss": "Escrow primitive: value held until condition preimage revealed or timeout",
   "failure_modes": [
     "Preimage loss: If Party B loses the preimage, value returns to A on timeout (safe but B loses).",
@@ -10,15 +10,15 @@
   ],
   "invariants": [
     "Exactly one of Empty, Held, Released or Returned; no partial {{state}}.",
-    "Releases only on a preimage whose hash matches the committed {{condition}}.",
-    "Returns to the sender if the condition is unmet by `hold_duration`."
+    "From Held, release only to the named recipient on a matching preimage accepted strictly before expiry.",
+    "At expiry after hold_duration without a timely accepted claim, return the value to the sender. Released and Returned are terminal and mutually exclusive."
   ],
   "parameters": [
     {
       "name": "hold_duration",
       "type": "Duration",
-      "range": "[1s, 24h]",
-      "description": "Longest the value stays held before it returns to the sender."
+      "range": "Finite duration greater than zero",
+      "description": "Maximum wait from deposit until timeout. Agree on the clock and expiry at deposit."
     }
   ],
   "_meta": {
@@ -28,25 +28,25 @@
       "sema:HeldRelease#mh:SHA-256:49566d2180cf09f70f2d9972dddd190dfb23c4cda4ff69ccab97b76930a34585",
       "sema:HeldRelease#mh:SHA-256:3ed68df815a35cd4f70e51c3504036ced51f92529b82c4ac9bb4fa2e1d5c5436",
       "sema:HeldRelease#mh:SHA-256:533b77d8341545dd80bd5a940492f028059ee8105cf523b26e4c16736ced46a5",
-      "sema:HeldRelease#mh:SHA-256:08506ccf6d4e8e46131ed3766b8d6f70feb878ffdfa9284e01b367418f06fa95"
+      "sema:HeldRelease#mh:SHA-256:08506ccf6d4e8e46131ed3766b8d6f70feb878ffdfa9284e01b367418f06fa95",
+      "sema:HeldRelease#mh:SHA-256:ce65cfd49c0f96fa291163b563d1a0ad78e09059fdd4889f571cba8d101b721f"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:HeldRelease#mh:SHA-256:ce65cfd49c0f96fa291163b563d1a0ad78e09059fdd4889f571cba8d101b721f",
-  "sema_ref": "HeldRelease#ce65",
-  "sema_stub": "ce65",
+  "sema_id": "sema:HeldRelease#mh:SHA-256:836492dc86db82f83dec383b8cc3da68a2083b01abcef90a344437aef6bf9e29",
+  "sema_ref": "HeldRelease#8364",
+  "sema_stub": "8364",
   "dependencies": {
     "accepts": {
-      "unique_handle": "sema:UniqueHandle#mh:SHA-256:185337050ca62b46cf88be534139cf31c2313c660f845daa395507c7faebcb1c"
+      "unique_handle": "sema:UniqueHandle#mh:SHA-256:e25de3fa15a25def4f606acf56cf03392e4e45a3f9373dca1bee4c350281dc43"
     },
     "references": {
-      "commitment_device": "sema:CommitmentDevice#mh:SHA-256:548b0a08b4956329e458f4e9bd150ea3d40c1867ca99e04b3e4f1bb31c9c6278",
       "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Society",

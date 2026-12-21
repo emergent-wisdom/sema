@@ -1,14 +1,15 @@
 {
   "handle": "CausalBarrier",
-  "mechanism": "A middleware layer that buffers incoming messages and releases them to the agent ONLY when all their causal dependencies are met. Guarantees the agent never sees an 'impossible' state. It maintains a {{state_lock}} on the event processing queue, releasing it only when all causal predecessors have been observed.",
-  "gloss": "Enforcing strict event ordering",
+  "mechanism": "Buffer each incoming event for the {{agent}} until all its causal predecessors have been processed. Allow unrelated events and missing predecessors to proceed when ready. Apply the declared timeout policy to a blocked event.",
+  "gloss": "Release events only after their causal predecessors",
   "failure_modes": [
-    "Buffer overflow if dependencies never arrive."
+    "Buffer overflow if dependencies never arrive.",
+    "An omitted predecessor permits premature release. A cyclic dependency can block progress."
   ],
   "invariants": [
     "Causal Ordering: Event E cannot be processed until all Dependencies(E) are processed",
-    "Events before barrier cannot affect events after.",
-    "No Impossible States: {{agent}} state never violates causal consistency"
+    "Timeout, drop and escalation never count as processing a missing predecessor.",
+    "Release respects every causal edge in the supplied dependency graph."
   ],
   "parameters": [
     {
@@ -20,13 +21,13 @@
     {
       "name": "party_count",
       "type": "Integer",
-      "range": "[2, 100]",
+      "range": "positive integers",
       "description": "Participants tracked"
     },
     {
       "name": "timeout",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "> 0",
       "description": "How long a message waits before on_undeliverable applies"
     }
   ],
@@ -38,22 +39,22 @@
       "sema:CausalBarrier#mh:SHA-256:d1b20d964f273174495ad103b4c7b31ae747e4ad56de14d9e935ca1705088c5d",
       "sema:CausalBarrier#mh:SHA-256:9e178f07d754eefadad17a92a84f76badce58bd00571dca64b37e83176a57e94",
       "sema:CausalBarrier#mh:SHA-256:39b3168c5b9bad18505b7af584fbb24b80ba7c5bf90e6ff0611fc2cd405f0178",
-      "sema:CausalBarrier#mh:SHA-256:a6d8167a05ffab8cf5fda4da7a81e2c196de8a182f0673b9a8a5cbf189222dfc"
+      "sema:CausalBarrier#mh:SHA-256:a6d8167a05ffab8cf5fda4da7a81e2c196de8a182f0673b9a8a5cbf189222dfc",
+      "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809"
     ],
     "path": [
-      "Physics",
-      "Time"
+      "Infrastructure",
+      "Primitives"
     ]
   },
-  "sema_id": "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809",
-  "sema_ref": "CausalBarrier#cf54",
-  "sema_stub": "cf54",
+  "sema_id": "sema:CausalBarrier#mh:SHA-256:9ee0384ab7499283f5a8a428cd42c5e7bf5c2af96a868dc8a058b0b542edb0ea",
+  "sema_ref": "CausalBarrier#9ee0",
+  "sema_stub": "9ee0",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "state_lock": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
     }
   },
-  "sema_layer": "Physics",
-  "sema_category": "Time"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

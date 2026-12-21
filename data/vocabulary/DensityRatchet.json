@@ -1,8 +1,8 @@
 {
   "handle": "DensityRatchet",
-  "gloss": "A practice that lets a territory feed more people becomes impossible to abandon once the population has grown to depend on it",
+  "gloss": "Growth beyond prior food capacity makes abandoning a sustaining practice harder",
   "extends": "sema:Brakefade#mh:SHA-256:764a4addf9c36ad86e2039e19ebe9a0146b560938b7fbc13bad2def47b79b188",
-  "mechanism": "A new practice, such as farming, irrigation or synthetic fertilizer, raises the number of people a territory can feed. While the practice continues, the population grows toward the new capacity, and the larger it grows, the fewer of its people the earlier practice could feed: abandoning the practice would mean losing the people it alone supports. So the practice persists and spreads even where it brings longer work, poorer health or greater risk per person than the one it replaced. A change that can be reversed without a loss of population, and continued use that rests only on preference, are not instances.",
+  "mechanism": "A new practice raises the number of people a territory can feed. While it continues, population grows beyond the previous capacity. Returning to the earlier practice would leave an increasing shortfall unless another source covers the gap. This dependence can sustain a practice even when its costs per person rise. Persistence by preference alone is insufficient.",
   "invariants": [
     "The practice raises the number of people a territory can feed above what the earlier practice could.",
     "The population grows beyond the earlier practice's capacity while the practice continues.",
@@ -13,9 +13,9 @@
     "Choice imputed: the population is said to have chosen the exchange, when each step was small and no one could compare the end states.",
     "Ratchet assumed universal: populations that shrank and abandoned the practice are overlooked."
   ],
-  "sema_id": "sema:DensityRatchet#mh:SHA-256:2ace122db86434e8c46cc763c9cd5a6cc1842eec9205ac988f789cc5fefd99fc",
-  "sema_ref": "DensityRatchet#2ace",
-  "sema_stub": "2ace",
+  "sema_id": "sema:DensityRatchet#mh:SHA-256:1dab91a276b63ababd7817cb8c249673a4db8ccb21d5f933336171f2f83fecbc",
+  "sema_ref": "DensityRatchet#1dab",
+  "sema_stub": "1dab",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -29,6 +29,9 @@
       "MalthusianTrap",
       "SurplusBound",
       "Sunbound"
+    ],
+    "supersedes": [
+      "sema:DensityRatchet#mh:SHA-256:2ace122db86434e8c46cc763c9cd5a6cc1842eec9205ac988f789cc5fefd99fc"
     ]
   }
 }

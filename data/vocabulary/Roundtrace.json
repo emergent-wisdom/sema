@@ -1,10 +1,10 @@
 {
   "handle": "Roundtrace",
-  "gloss": "Render a source into another representation and back, and trace each difference to a hidden assumption",
-  "mechanism": "A source is rendered into another representation and then back into its own, and the result is compared with the original. Each difference is traced to an assumption, something the original left implicit that the round trip had to decide, or marked as rendering noise. Unlike a one-way {{representation_swap}}, the comparison is made in the source's own representation.",
+  "gloss": "Compare a round trip with its source and investigate the cause of each difference",
+  "mechanism": "Render the source into a different representation, for example by {{representation_swap}}, then back into the original form. Compare with the actual original and trace the differences.",
   "invariants": [
     "The round trip ends in the source's own representation.",
-    "Each difference is traced to the assumption that produced it or marked as rendering noise."
+    "For each difference name the assumption, representational loss or rendering noise that accounts for it, or explicitly record an unresolved cause."
   ],
   "failure_modes": [
     "Noise as assumption: a difference caused by careless rendering is read as a hidden assumption.",
@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Assumption#d99b",
+      "Assumption",
       "Gainmark"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Roundtrace#mh:SHA-256:8fd71d7efde6a9cc18ed41a33ba0685689449abfb797ead210571c5961cd4062"
+    ]
   },
-  "sema_id": "sema:Roundtrace#mh:SHA-256:8fd71d7efde6a9cc18ed41a33ba0685689449abfb797ead210571c5961cd4062",
-  "sema_ref": "Roundtrace#8fd7",
-  "sema_stub": "8fd7",
+  "sema_id": "sema:Roundtrace#mh:SHA-256:c3dbe160d5e1f5b669b3c700842483274c87ac647e395063c357b7aad5efd735",
+  "sema_ref": "Roundtrace#c3db",
+  "sema_stub": "c3db",
   "dependencies": {
     "references": {
-      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e"
+      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:0f43df56763a6d335ac134ccf937ebf9c0fba1841f883a60871844c2ef016d8e"
     }
   },
   "sema_layer": "Mind",

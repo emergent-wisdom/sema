@@ -7,9 +7,9 @@
     "Validation brittleness: an overly narrow {{accept_spec}} rejects a valid intermediate output."
   ],
   "invariants": [
-    "No failed-forwarding: the {{chain}} never passes a failed step's output to the next step.",
-    "Schema Continuity: Output(N) must satisfy InputSchema(N+1).",
-    "Bounded recovery: a failed step is re-attempted no more than `max_retries_per_step`; exhaustion halts the {{chain}} before the next step executes."
+    "Never forward a failed output to the next step.",
+    "Each forwarded output satisfies the input schema of its successor.",
+    "Allow at most max_retries_per_step additional attempts at each step. On exhaustion after failure, halt before any successor executes."
   ],
   "parameters": [
     {
@@ -28,31 +28,31 @@
       "sema:PromptChain#mh:SHA-256:50975454f45cce4e45ae4590cd99cee4401596df424ffac720c699609dcc01a6",
       "sema:PromptChain#mh:SHA-256:2543cc5972f02b5a21d776643ba485beda876462c57a10c8949d0072e54bd620",
       "sema:PromptChain#mh:SHA-256:5df25fb4edb7f8f3575a0b45a7c203f7f5ef1b66a5f83d9ec1049b5548cdf975",
-      "sema:PromptChain#mh:SHA-256:61c81f623e0aadd0d6cde03bf3c5dbbc5ea3e0b527647552ca0e063c261e85e1"
+      "sema:PromptChain#mh:SHA-256:61c81f623e0aadd0d6cde03bf3c5dbbc5ea3e0b527647552ca0e063c261e85e1",
+      "sema:PromptChain#mh:SHA-256:02b5f2277c89d51e35336a8735f5a8bf26304332db887961bb23790c8c82b2f9"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Primitives"
     ]
   },
-  "sema_id": "sema:PromptChain#mh:SHA-256:02b5f2277c89d51e35336a8735f5a8bf26304332db887961bb23790c8c82b2f9",
-  "sema_ref": "PromptChain#02b5",
-  "sema_stub": "02b5",
+  "sema_id": "sema:PromptChain#mh:SHA-256:093cf05e817fe056abf9174c488913e32231ab24d7143de7c2e813f8ab77c8d8",
+  "sema_ref": "PromptChain#093c",
+  "sema_stub": "093c",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "composes_with": {
-      "input_guard": "sema:InputGuard#mh:SHA-256:0ba715e91627fa1f6759a739da0d4159cac6404c8b45b6e97910d98ef0e8a079",
-      "re_attempt": "sema:ReAttempt#mh:SHA-256:18128dc39f9e9174059b4058d4e1419eb6c4ba921dbad355fabc329bc3902c48",
-      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:1096039316801cc8ef6e2855a6300574bb8596bb8e57c2764fd3bee741fa217e"
+      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
+      "re_attempt": "sema:ReAttempt#mh:SHA-256:d191dfcfcfbb8a3f5352d5d4a008e878b36796d8d9679a7d8de3b38ef0ef8e9a",
+      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:6c217495c9210097a85b08339e3bf9b61e6183b4a62e50c52e33949824e03d61"
     },
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
       "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

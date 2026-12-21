@@ -317,10 +317,13 @@ fn bindings(
                         ));
                     }
                 }
-                // Follow Sema's bare-handle check for soft related metadata.
+                // Compare handles even when the soft link uses a stub or a full ID.
                 if let Some(Value::List(related)) = meta.get("related") {
                     for item in related {
-                        if item.text() == Some(dep) {
+                        if item
+                            .text()
+                            .is_some_and(|s| crate::protocol::split(s).0.trim() == dep)
+                        {
                             return Err(format!("{} is both related and a dependency", dep));
                         }
                     }

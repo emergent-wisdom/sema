@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from . import verify
+from . import definition_history, verify
 from .clause_coverage import check_clause, check_row, read_cards, verify_coverage
 
 ROOT = Path(__file__).resolve().parent
@@ -41,9 +41,38 @@ class CoverageTest(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, error):
                     verify.assemble()
 
+    def test_definition_migration_is_exact_and_rejects_missing_or_duplicate_rows(self):
+        target = verify.RECORD["bootstrap"]["variants_sha256"]
+        self.assertEqual(verify.sha(definition_history.compiler_catalog()), target)
+        current = (ROOT / "variants.jsonl").read_bytes()
+        changes = (ROOT / "definition-revisions.jsonl").read_bytes()
+        first, rest = changes.split(b"\n", 1)
+        for wrong in (rest, first + b"\n" + changes, changes + b" "):
+            with self.assertRaises(ValueError):
+                definition_history.restore(current, wrong, target)
+        broken = json.loads(first)
+        broken["compiled_variant_sha256"] = "0" * 64
+        altered = definition_history.compact(broken) + b"\n" + rest
+        with self.assertRaisesRegex(ValueError, "beyond a definition"):
+            definition_history.restore(current, altered, target)
+
+    def test_reference_migration_cannot_hide_a_changed_rule(self):
+        history = (ROOT / "definition-revisions.jsonl").read_bytes()
+        target = verify.RECORD["bootstrap"]["variants_sha256"]
+        rows = deepcopy(self.rules)
+        row = rows[0]
+        row["variant"]["predicate"] = "true"
+        row["variant_sha256"] = verify.sha(definition_history.compact(row["variant"]))
+        wrong = b"".join(definition_history.compact(r) + b"\n" for r in rows)
+        with self.assertRaises(ValueError):
+            definition_history.restore(wrong, history, target)
+        with patch.object(verify, "compiler_catalog", return_value=wrong):
+            with self.assertRaisesRegex(SystemExit, "Changed verification inputs for bootstrap"):
+                verify.reconstruct()
+
     def test_complete_bootstrap(self):
         self.assertEqual(len(self.rows), 642)
-        self.assertEqual(verify_coverage(self.data, self.cards, self.rules), (4377, 1632))
+        self.assertEqual(verify_coverage(self.data, self.cards, self.rules), (4436, 1556))
 
     def test_offline_cli_rejects_omissions_and_unreviewed_promotions(self):
         examples = (

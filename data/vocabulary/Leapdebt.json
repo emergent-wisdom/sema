@@ -22,14 +22,17 @@
       "Reasonfade",
       "Trialhaven"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:Leapdebt#mh:SHA-256:0bcd291af621e572c82c2f0084987c35e5be1f0cde1385cbdbb079df340453ee"
+    ]
   },
-  "sema_id": "sema:Leapdebt#mh:SHA-256:0bcd291af621e572c82c2f0084987c35e5be1f0cde1385cbdbb079df340453ee",
-  "sema_ref": "Leapdebt#0bcd",
-  "sema_stub": "0bcd",
+  "sema_id": "sema:Leapdebt#mh:SHA-256:bf3d10d1ba4086e5b2add0992702c45d1f284f59603417e819161fef9f7331d6",
+  "sema_ref": "Leapdebt#bf3d",
+  "sema_stub": "bf3d",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:d99bf34ffd59aa1c8ca25f5477b1df297b8a2f9cf992c242de73d13aef88a097"
+      "assumption": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541"
     }
   },
   "sema_layer": "Mind",

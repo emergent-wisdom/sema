@@ -1,6 +1,6 @@
 {
   "handle": "Heartbeat",
-  "mechanism": "Periodic Liveness {{signal}}: An entity emits {{signal}} (Heartbeat) every interval I. Missing K consecutive heartbeats triggers failure detection. Heartbeat may include health metrics. Receiver tracks last-seen timestamp. It feeds into the {{quorum}} detector, allowing the collective to identify and prune dead nodes.",
+  "mechanism": "Emit a periodic {{signal}} with optional health data. A receiving {{monitor}} tracks the latest valid beat and consecutive missed intervals. A round can use timely beats as evidence of participation for {{quorum}}.",
   "gloss": "Liveness detection via periodic signals",
   "failure_modes": [
     "False failure detection: the node is alive and its heartbeat was delayed, so absence of signal was read as absence of the emitter.",
@@ -11,24 +11,24 @@
     "Emission interval stays within `interval`."
   ],
   "preconditions": [
-    "Active component",
-    "{{monitor}}"
+    "A sender and receiver have agreed on the interval and miss threshold.",
+    "The receiving {{monitor}} is active."
   ],
   "postconditions": [
-    "Liveness confirmed"
+    "The receiver has an updated last-seen record or miss count and a suspicion status."
   ],
   "parameters": [
     {
       "name": "interval",
       "type": "Duration",
-      "range": "[100ms, 60s]",
+      "range": "> 0",
       "description": "Time between heartbeats"
     },
     {
       "name": "timeout_multiplier",
       "type": "Integer",
-      "range": "[2, 5]",
-      "description": "Missed beats before failure"
+      "range": "positive integers",
+      "description": "Consecutive missed intervals that trigger suspicion."
     }
   ],
   "_meta": {
@@ -37,25 +37,26 @@
     "supersedes": [
       "sema:Heartbeat#mh:SHA-256:7f881d347e8ead278efa6ee9abb5ce8c50f1ea70d38f485cb2c4e911457702b2",
       "sema:Heartbeat#mh:SHA-256:d0e6ffd899704efd75b87f0365bbe48fec4a1179b81e08923779ed84be7c83c2",
-      "sema:Heartbeat#mh:SHA-256:c36fe65a4b171559a33cb36f37ec448dce8ad7092c665426bfabee3dbeb6d1c1"
+      "sema:Heartbeat#mh:SHA-256:c36fe65a4b171559a33cb36f37ec448dce8ad7092c665426bfabee3dbeb6d1c1",
+      "sema:Heartbeat#mh:SHA-256:c5dfefe91d5460716f19e001290b47c3853173b17f0b6914793f6f51a41903ef"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Heartbeat#mh:SHA-256:c5dfefe91d5460716f19e001290b47c3853173b17f0b6914793f6f51a41903ef",
-  "sema_ref": "Heartbeat#c5df",
-  "sema_stub": "c5df",
+  "sema_id": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
+  "sema_ref": "Heartbeat#c980",
+  "sema_stub": "c980",
   "dependencies": {
     "accepts": {
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
     },
     "composes_with": {
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744"
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1"
     },
     "references": {
-      "monitor": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f"
+      "monitor": "sema:Monitor#mh:SHA-256:639cb5d78e449efaa50a5d343c2b3b362634da266ad33b7d03e1354d240627ee"
     }
   },
   "sema_layer": "Infrastructure",

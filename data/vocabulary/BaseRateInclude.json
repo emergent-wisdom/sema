@@ -16,7 +16,7 @@
     "Specific case evidence"
   ],
   "postconditions": [
-    "Probability estimate adjusted towards mean"
+    "The estimate reflects the stated base rate and case evidence, with any reclassification recorded."
   ],
   "_meta": {
     "tier": 1,
@@ -29,12 +29,13 @@
       "Inference"
     ],
     "supersedes": [
-      "sema:BaseRateInclude#mh:SHA-256:8636331d386b5d9b9f7b6177fa3d3486699c5cc486e823cafb7065ae7554b5a5"
+      "sema:BaseRateInclude#mh:SHA-256:8636331d386b5d9b9f7b6177fa3d3486699c5cc486e823cafb7065ae7554b5a5",
+      "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569"
     ]
   },
-  "sema_id": "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569",
-  "sema_ref": "BaseRateInclude#1e63",
-  "sema_stub": "1e63",
+  "sema_id": "sema:BaseRateInclude#mh:SHA-256:8cb587aa3c3df649fdb44c83097706e216d0c9c337b19183156f5c876546d2c5",
+  "sema_ref": "BaseRateInclude#8cb5",
+  "sema_stub": "8cb5",
   "sema_layer": "Mind",
   "sema_category": "Inference"
 }

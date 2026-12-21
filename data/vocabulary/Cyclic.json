@@ -1,13 +1,14 @@
 {
   "handle": "Cyclic",
-  "mechanism": "A {{topology}} that permits feedback {{loop}}s, allowing a process to revisit previous states or refine outputs iteratively. Essential for self-correcting systems and recursive optimization.",
-  "gloss": "Recursive or iterative topology",
+  "mechanism": "A {{topology}} containing a directed path of at least one edge back to its starting node. Traversal can support a feedback {{loop}}.",
+  "gloss": "Topology containing a closed path of positive length",
   "_meta": {
     "ring": 2,
     "tier": 1,
     "supersedes": [
       "sema:Cyclic#mh:SHA-256:ac1335676817eaedd894da4a2d11671dec5a20dba76a8f5d55d1a6eed20e2051",
-      "sema:Cyclic#mh:SHA-256:6d5fe05bc8d72bd3758ea9c644e8108ac47aa144dc60b6c3e0de3b0d85d941a0"
+      "sema:Cyclic#mh:SHA-256:6d5fe05bc8d72bd3758ea9c644e8108ac47aa144dc60b6c3e0de3b0d85d941a0",
+      "sema:Cyclic#mh:SHA-256:a8f6c907685f7a420ccdc584e4b9066b476aa82171a6d280eb1441fc2769b423"
     ],
     "path": [
       "Infrastructure",
@@ -15,30 +16,46 @@
     ]
   },
   "invariants": [
-    "Recurrence: At least one path exists from a node to itself.",
-    "Termination Condition: Must have a defined exit state to prevent infinite loops."
+    "Successive listed nodes are connected by directed edges, including the last back to the first. A supplied period equals the edge count of one listed traversal.",
+    "When executed repeatedly, specify an exit condition or declare persistent operation."
   ],
-  "sema_ref": "Cyclic#a8f6",
-  "sema_id": "sema:Cyclic#mh:SHA-256:a8f6c907685f7a420ccdc584e4b9066b476aa82171a6d280eb1441fc2769b423",
-  "sema_stub": "a8f6",
+  "sema_ref": "Cyclic#e43a",
+  "sema_id": "sema:Cyclic#mh:SHA-256:e43ae8f0cc036c93d105b2892046b46fad795d02270b7ac632da9a518fe75885",
+  "sema_stub": "e43a",
   "data_schema": {
     "type": "object",
     "description": "A cyclic topology \u2014 nodes connected in a closed loop where traversal returns to origin.",
     "properties": {
       "nodes": {
         "type": "array",
-        "description": "Ordered node identifiers traversed in the cycle"
+        "description": "Nodes of one cycle in traversal order. The closing edge to the first node is implicit.",
+        "minItems": 1,
+        "items": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          ]
+        }
       },
       "period": {
         "type": "integer",
-        "description": "Cycle length"
+        "description": "Cycle length",
+        "minimum": 1
       }
-    }
+    },
+    "required": [
+      "nodes"
+    ]
   },
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
+      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
     }
   },
   "sema_layer": "Infrastructure",

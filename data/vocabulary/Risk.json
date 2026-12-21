@@ -1,10 +1,10 @@
 {
   "handle": "Risk",
-  "mechanism": "A structured representation of potential negative outcomes. It combines: 1. {{probability}} (likelihood of occurrence), 2. Severity (impact {{metric}} if it occurs), 3. Mitigation (actions to reduce probability or severity), 4. Trigger (conditions that indicate the risk is materializing). Risks are attached to steps, aggregated at the manifest level, and may violate constraints if they materialize.",
+  "mechanism": "A potential adverse outcome with an estimated {{probability}}, severity on an impact {{metric}}, a mitigation or explicit acceptance, and an observable trigger. A plan may attach it to a step.",
   "gloss": "Quantified potential for negative outcome",
   "failure_modes": [
     "Risk Blindness: Failing to identify a material risk.",
-    "Risk Theater: Documenting risks without meaningful mitigation.",
+    "Risk Theater: the recorded disposition names no effective mitigation and no deliberate acceptance.",
     "Probability Miscalibration: Systematically under/over-estimating likelihood.",
     "Cascade Blindness: Missing that one risk triggers others."
   ],
@@ -18,14 +18,15 @@
     "ring": 0,
     "supersedes": [
       "sema:Risk#mh:SHA-256:37748bbbeb3ee23c5a258a49faee4d04a16064136fdfd8721a365d3764c73fb8",
-      "sema:Risk#mh:SHA-256:329330b9f212869f983266b693b3b90a816506d6905501d682676af2dd281a30"
+      "sema:Risk#mh:SHA-256:329330b9f212869f983266b693b3b90a816506d6905501d682676af2dd281a30",
+      "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Brakegrow#2b56"
+      "Brakegrow"
     ]
   },
   "data_schema": {
@@ -50,28 +51,31 @@
       },
       "severity": {
         "type": "number",
-        "description": "Impact metric if materialized"
+        "description": "Estimated impact on the declared severity scale."
       },
       "mitigation": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "Actions reducing probability or severity, or an explicit acceptance of the risk as it stands."
+        "description": "Actions reducing probability or severity, or an explicit acceptance of the risk as it stands.",
+        "minItems": 1
       },
       "trigger": {
         "type": "string",
-        "description": "Observable condition indicating materialization"
+        "description": "Observable condition indicating materialization",
+        "minLength": 1
       }
     }
   },
-  "sema_id": "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91",
-  "sema_ref": "Risk#e7f6",
-  "sema_stub": "e7f6",
+  "sema_id": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
+  "sema_ref": "Risk#053a",
+  "sema_stub": "053a",
   "dependencies": {
     "references": {
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "probability": "sema:Probability#mh:SHA-256:d16533629fc1edf3af11e947ff110077d224eae3176315e57732652ea8072102"
+      "probability": "sema:Probability#mh:SHA-256:fea1ef248029032c8f538d9f4723e88365297327575fb3432ef0d6f40d452650"
     }
   },
   "sema_layer": "Infrastructure",

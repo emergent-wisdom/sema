@@ -1,35 +1,36 @@
 {
   "handle": "Discover",
-  "mechanism": "A distributed coordination protocol where an agent broadcasts a query to locate external entities matching a {{criteria}}. Uses {{check}} to filter responses. Unlike {{search}}, which scans internal memory, Discover requires another party to answer.",
+  "mechanism": "Query external parties for entities matching {{criteria}}. Unlike a direct {{search}} of a domain, each candidate answer comes from another party. Apply {{check}} to its response.",
   "gloss": "Distributed query for external resources",
   "_meta": {
     "tier": 1,
     "ring": 2,
     "supersedes": [
       "sema:Discover#mh:SHA-256:afa14d67f5837d32ee70ae99c0b625d39864254bafd2b11b0ef690cc8fda5dbc",
-      "sema:Discover#mh:SHA-256:8895070d390ce7493b0534f56d22d9dec6eb341d0865e4214f8f0141dc6f5104"
+      "sema:Discover#mh:SHA-256:8895070d390ce7493b0534f56d22d9dec6eb341d0865e4214f8f0141dc6f5104",
+      "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-  "sema_ref": "Discover#f6e0",
-  "sema_stub": "f6e0",
+  "sema_id": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
+  "sema_ref": "Discover#bdae",
+  "sema_stub": "bdae",
   "invariants": [
-    "A Discover states when it stops waiting; responses arrive as asynchronous {{signal}}s with no completion of their own.",
+    "State when to stop waiting and which response {{signal}}s fall inside the window.",
     "Responses pass {{check}} against the {{criteria}} before counting as matches."
   ],
   "failure_modes": [
-    "Silence read as absence: the window closed with no match, which licenses only that nothing answered.",
+    "Inferring that no entity exists when no qualifying response arrived within the window.",
     "Response flood: a broad {{criteria}} returns more than the caller can filter; the stop condition bounds time, not volume."
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "search": "sema:Search#mh:SHA-256:1da96800031333016d0be31b6721f15867df62aa9cd93d2a10102efb7d4841a7",
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
+      "search": "sema:Search#mh:SHA-256:af98eb0f4255a0a4ff75128e1eaa6c6a263614ec78a3917b3e1f4dc1a23dde58",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
     }
   },

@@ -1,22 +1,22 @@
 {
   "handle": "LeastToMost",
-  "mechanism": "A prompting strategy that breaks a complex {{task}} into a series of simpler subproblems, then solves them in sequence. Each subproblem's solution becomes context for the next. Unlike standard decomposition, the subproblems are ordered from easiest to hardest, and solutions explicitly build on each other. It employs {{decompose}} to sort sub-tasks by complexity, solving them sequentially.",
-  "gloss": "Solve subproblems from easiest to hardest sequentially",
+  "mechanism": "Split a {{task}} into linked subproblems and record prerequisites. Among the remaining subproblems whose prerequisites are solved, choose a least difficult one, allowing ties. Carry its result forward. Report a blockage if none is ready.",
+  "gloss": "Solve the easiest ready subproblem and carry its result into later work",
   "failure_modes": [
     "Subproblem Coupling: Later subproblems depend on earlier errors.",
     "Ordering Misjudgment: Wrong difficulty ordering leads to missing prerequisites.",
     "Overhead: Simple problems don't benefit from decomposition."
   ],
   "invariants": [
-    "{{solution}} to P(i) enables P(i+1)",
-    "Subproblems solved in order of dependency"
+    "Pass each completed {{solution}} into the context of the next step when one remains.",
+    "Solve prerequisites first. Apply the declared difficulty order among ready subproblems."
   ],
   "preconditions": [
     "Complex problem",
     "Decomposition strategy"
   ],
   "postconditions": [
-    "Full solution built from simple parts"
+    "Combine the completed parts into a solution or report the remaining blockage."
   ],
   "_meta": {
     "tier": 1,
@@ -27,23 +27,23 @@
     "supersedes": [
       "sema:LeastToMost#mh:SHA-256:bd389eddb2f1b893221ab2a7479cb0293f1808057a52ef702b3ff6228509db26",
       "sema:LeastToMost#mh:SHA-256:e36229927e2982850f762d59fad1f992fb982fdd387415003aa562f9ca3d4b2d",
-      "sema:LeastToMost#mh:SHA-256:3d71cf61a60f4dcbd1d56abb5a563f70281f451fc6c76596697eb1e0a4510701"
+      "sema:LeastToMost#mh:SHA-256:3d71cf61a60f4dcbd1d56abb5a563f70281f451fc6c76596697eb1e0a4510701",
+      "sema:LeastToMost#mh:SHA-256:942de8e9b154190e8a85a88d74c46350b5b9c936d4d463d33e697297f02ba0e3"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:LeastToMost#mh:SHA-256:942de8e9b154190e8a85a88d74c46350b5b9c936d4d463d33e697297f02ba0e3",
-  "sema_ref": "LeastToMost#942d",
-  "sema_stub": "942d",
+  "sema_id": "sema:LeastToMost#mh:SHA-256:50d498a39273a7a1a7d141e21eb3f5b0a02758ca2130c9d9c2017f7599c19827",
+  "sema_ref": "LeastToMost#50d4",
+  "sema_stub": "50d4",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
     }
   },
   "sema_layer": "Mind",

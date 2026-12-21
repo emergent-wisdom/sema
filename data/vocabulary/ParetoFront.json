@@ -13,8 +13,8 @@
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:OpportunityCost#mh:SHA-256:f0a3f074464fb30b60adac59167d2d34aeadf8fdd47de6c433f278c0036223fb",
-      "sema:Satisfice#mh:SHA-256:fa75c44d4d400749a16f521c8c2793207877c783154cc00a93390beae85d2e0d"
+      "OpportunityCost",
+      "Satisfice"
     ],
     "ring": 2,
     "supersedes": [

@@ -17,15 +17,16 @@
     "supersedes": [
       "sema:Goal#mh:SHA-256:456a8a283dc469d46b3307147a853e4be7d07f0d6c4477d789b8ab14aa33b02a",
       "sema:Goal#mh:SHA-256:10766784445e66efafa393ed841ebfc1b68b763269f1a144fe7457478fcdb422",
-      "sema:Goal#mh:SHA-256:b011159e6135b97ac191b4a06846af58c55af37a977aaf58c1e3556457538808"
+      "sema:Goal#mh:SHA-256:b011159e6135b97ac191b4a06846af58c55af37a977aaf58c1e3556457538808",
+      "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Goalweave#5000",
-      "PurposeLinkReview#6f85"
+      "Goalweave",
+      "PurposeLinkReview"
     ]
   },
   "data_schema": {
@@ -42,14 +43,17 @@
       "success_criteria": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "Binary conditions that define completion"
+        "description": "Binary conditions that define completion",
+        "minItems": 1
       },
       "priority": {
         "type": "integer",
         "minimum": 0,
-        "maximum": 100
+        "maximum": 100,
+        "description": "Higher values take precedence when comparing priorities on this scale."
       },
       "metric_target": {
         "type": "object",
@@ -74,13 +78,13 @@
       }
     }
   },
-  "sema_id": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70",
-  "sema_ref": "Goal#986b",
-  "sema_stub": "986b",
+  "sema_id": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
+  "sema_ref": "Goal#0208",
+  "sema_stub": "0208",
   "dependencies": {
     "references": {
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
+      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
     }
   },
   "sema_layer": "Infrastructure",

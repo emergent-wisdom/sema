@@ -1,6 +1,6 @@
 {
   "handle": "StateLock",
-  "mechanism": "A coordination pattern where two {{actor}}s temporarily 'fuse' a subset of their writable {{state}}. During the {{lock}}, changes require a cryptographic signature from both. Contention triggers {{backoff}} and {{cooldown}}.",
+  "mechanism": "Two {{actor}}s jointly acquire one {{lock}} over a writable {{state}} subset. The pair is the sole holder. It releases the grant on completion or declared timeout. Contention triggers {{backoff}} and {{cooldown}}.",
   "gloss": "Atomic coordination via temporary state fusion",
   "failure_modes": [
     "Deadlock: both parties wait for each other indefinitely.",
@@ -15,7 +15,8 @@
       "sema:StateLock#mh:SHA-256:774b674f80993c49b0a348c384397f80027af319faa3440813d9d53b3eaa6a14",
       "sema:StateLock#mh:SHA-256:b91b68adbca94d80103e153ae63a987cbd7fb3a29463a5c8e6d88132b85cfa9a",
       "sema:StateLock#mh:SHA-256:7cd86a9de68522b752366ef04de32f743b57ef16232866522ccdafb1f35c6da9",
-      "sema:StateLock#mh:SHA-256:8bde7c49752578e5c76e46d33b995497728f486d69d99ff618b9dbeaa7586c78"
+      "sema:StateLock#mh:SHA-256:8bde7c49752578e5c76e46d33b995497728f486d69d99ff618b9dbeaa7586c78",
+      "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
     ],
     "path": [
       "Society",
@@ -25,23 +26,23 @@
   "signature": [
     "Lock(State)"
   ],
-  "sema_ref": "StateLock#c9c2",
-  "sema_id": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8",
-  "sema_stub": "c9c2",
+  "sema_ref": "StateLock#e585",
+  "sema_id": "sema:StateLock#mh:SHA-256:e585a3291f8dbbb5e4232385b1e9d6f7f9378500eeb212881854c033575f8900",
+  "sema_stub": "e585",
   "invariants": [
-    "Both {{actor}}s sign every write to the fused {{state}} subset.",
-    "Exclusive over that subset: no third party writes it while the {{lock}} holds.",
-    "Temporary: the fusion ends on completion or timeout, never implicitly."
+    "Both distinct {{actor}}s sign the same write to the fused {{state}} subset before it takes effect.",
+    "Only the pair may write the subset, and only while its {{lock}} is held.",
+    "Release on completion or declared timeout ends all access under this grant."
   ],
   "dependencies": {
     "composes_with": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "cooldown": "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df"
+      "cooldown": "sema:Cooldown#mh:SHA-256:adaf74498ea7ed0d0d1e3e0651f5cf035088f536383377c0e00fe04649e81bb5"
     },
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8",
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "actor": "sema:Actor#mh:SHA-256:64280464035d28c07705e768357aad70d5ed1b15dddc834aa3c04f2780bc1aa9",
+      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Society",

@@ -1,23 +1,23 @@
 {
   "handle": "StrategicReading",
-  "mechanism": "Non-linear Information Retrieval Heuristic. {{agent}} treats documents as random-access databases rather than linear streams. It builds a structural map first ({{tree}}), identifies high-entropy sections (Abstract/Conclusion), and selectively loads only the relevant chunks. Utilizes {{compute_budget}}.",
-  "gloss": "Navigate like a researcher, not linearly",
+  "mechanism": "An {{agent}} maps the structure, for example as a {{tree}}, then selects sections relevant to the question. Apply any {{compute_budget}} separately from the volume limit.",
+  "gloss": "Map the material before reading selectively under a budget",
   "failure_modes": [
     "{{context}} Overflow: Loading entire documents saturates memory, displacing instructions.",
     "Linear {{cognitive_bias}}: Reading irrelevant introductions while missing key results buried in appendices.",
     "Fragmented {{context}}: Jumping too aggressively leads to missing critical connective logic."
   ],
   "invariants": [
-    "Budget Awareness: Read volume must be < 10% of total document size unless DeepRead approved.",
-    "Structure First: Must execute `doc_get_tree` or `outline` before reading body content."
+    "Before reading a fraction at or above read_threshold, obtain approval for a deeper read. Count unique body units and measure the total on the same basis.",
+    "Consult or build a structural map before the first targeted body read."
   ],
   "preconditions": [
     "Large document identified",
     "Specific information goal defined"
   ],
   "postconditions": [
-    "Relevant sections extracted",
-    "Remainder of document remains unloaded"
+    "Report the relevant passages found or that the search found none.",
+    "Identify the scope actually read and any portion left unexamined."
   ],
   "parameters": [
     {
@@ -31,6 +31,12 @@
       "type": "Enum",
       "range": "{Survey, DeepDive, Needle}",
       "description": "Default: Survey"
+    },
+    {
+      "name": "read_threshold",
+      "type": "Probability",
+      "range": "(0, 1]",
+      "description": "Fraction of the body at which deeper reading requires approval. Default 0.1."
     }
   ],
   "_meta": {
@@ -39,23 +45,24 @@
     "supersedes": [
       "sema:StrategicReading#mh:SHA-256:ef9282eb9e5d243105ed2f8016102f7653d1a9f3abc2215f08642695fa2a33bf",
       "sema:StrategicReading#mh:SHA-256:b6bf1e7c8713db8a84b5f3947aa28a3511d5bccfe29004c891e958c3f1345e98",
-      "sema:StrategicReading#mh:SHA-256:1790c7c097b39837089025ff6056a9ca3ffb0ad53473b82faee983a071761d47"
+      "sema:StrategicReading#mh:SHA-256:1790c7c097b39837089025ff6056a9ca3ffb0ad53473b82faee983a071761d47",
+      "sema:StrategicReading#mh:SHA-256:b5d55501ddb51aa919170851ca51a337ae3b7bb29fd941190db809487e2b028c"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_ref": "StrategicReading#b5d5",
-  "sema_id": "sema:StrategicReading#mh:SHA-256:b5d55501ddb51aa919170851ca51a337ae3b7bb29fd941190db809487e2b028c",
-  "sema_stub": "b5d5",
+  "sema_ref": "StrategicReading#b35c",
+  "sema_id": "sema:StrategicReading#mh:SHA-256:b35c2d3513be6c71acd844b3ebb775558f09e980f50c68b2a0f0a843207923dc",
+  "sema_stub": "b35c",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
     }
   },
   "sema_layer": "Mind",

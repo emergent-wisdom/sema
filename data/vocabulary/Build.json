@@ -1,6 +1,6 @@
 {
   "handle": "Build",
-  "mechanism": "Performs the {{act}} of constructing a low-cost {{artifact}} (prototype) to verify critical assumptions in the {{spec}} before full commitment. Recursion into further prototyping is stopped by {{marginal_value_rule}}.",
+  "mechanism": "Perform the {{act}} of building a low-cost {{artifact}} to test an assumption in the {{spec}} before full commitment. Use {{marginal_value_rule}} to decide on further prototyping.",
   "gloss": "Low-cost prototype generation",
   "failure_modes": [
     "Over-engineering: Building the full product instead of a prototype.",
@@ -9,13 +9,13 @@
   ],
   "invariants": [
     "Costs at most `cost_fraction` of the full commitment it de-risks.",
-    "The {{prototype}} addresses risks named in the {{plan}}."
+    "The {{prototype}} targets at least one stated risk in the {{plan}}."
   ],
   "preconditions": [
-    "PlanBundle with high uncertainty/risk"
+    "A {{plan}} identifies a risk to test and a positive cost estimate for the full commitment in the same unit."
   ],
   "postconditions": [
-    "ProtoPack artifact (Evidence of feasibility)"
+    "Return the {{prototype}} artifact and the test result, including a negative or inconclusive outcome."
   ],
   "_meta": {
     "tier": 1,
@@ -30,7 +30,8 @@
       "sema:Build#mh:SHA-256:24b99d995cd2d544f447f9f71a3e33cc19667b89ba33591e32c70d2ab2e0f9b0",
       "sema:Build#mh:SHA-256:779891ac7847940250f7a8a7cb1610f190862df7af2e5b2fd680b0d89dc42bf2",
       "sema:Build#mh:SHA-256:8c12768e582bf408aedc62adf2f68ebc0caba12e53191af37a35fc61befc1704",
-      "sema:Build#mh:SHA-256:ddb234abcbbeab92a4b09829d2dbf22adc706c6183d529144c078170c73c65a4"
+      "sema:Build#mh:SHA-256:ddb234abcbbeab92a4b09829d2dbf22adc706c6183d529144c078170c73c65a4",
+      "sema:Build#mh:SHA-256:e2c44670a03fffee712f69a847aae0b6959ba58f9c7a14513cd8759d3921d5e3"
     ],
     "path": [
       "Mind",
@@ -48,18 +49,18 @@
       "description": "Share of the full commitment's cost this prototype may consume."
     }
   ],
-  "sema_id": "sema:Build#mh:SHA-256:e2c44670a03fffee712f69a847aae0b6959ba58f9c7a14513cd8759d3921d5e3",
-  "sema_ref": "Build#e2c4",
-  "sema_stub": "e2c4",
+  "sema_id": "sema:Build#mh:SHA-256:b91e2fcbc0bba1dafe611effad363e34ecb070daaf0b4d8c5f8d64b45fb475e0",
+  "sema_ref": "Build#b91e",
+  "sema_stub": "b91e",
   "dependencies": {
     "accepts": {
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:661109205c507b2c26d683d091de7f8b782bf2d6c2e9192373b242a9b078ac71",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32",
-      "prototype": "sema:Prototype#mh:SHA-256:1c44945a19114ab1c2a5d380f3b7cdc9d4def36732496309e44c070214517d6b"
+      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
+      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
+      "prototype": "sema:Prototype#mh:SHA-256:a2d25cad5c5e653ced45e049f6f669007ede9cc57813ff410673b45db7cf7552"
     },
     "yields": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"

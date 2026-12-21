@@ -21,14 +21,17 @@
       "Crossborn",
       "Twinread"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Lensweave#mh:SHA-256:7d5b7cff1c51e2325c31479dd267505f15d28528562791e3794ad4164d7e69ef"
+    ]
   },
-  "sema_id": "sema:Lensweave#mh:SHA-256:7d5b7cff1c51e2325c31479dd267505f15d28528562791e3794ad4164d7e69ef",
-  "sema_ref": "Lensweave#7d5b",
-  "sema_stub": "7d5b",
+  "sema_id": "sema:Lensweave#mh:SHA-256:21654853d4a6495e5b74ec98b4a09b7d85c856732daee8d7a047a59f095f221a",
+  "sema_ref": "Lensweave#2165",
+  "sema_stub": "2165",
   "dependencies": {
     "references": {
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a"
+      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2"
     }
   },
   "sema_layer": "Mind",

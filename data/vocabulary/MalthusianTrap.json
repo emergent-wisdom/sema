@@ -13,9 +13,9 @@
     "Applied past the transition: the trap is applied to a population whose births fall as income rises.",
     "Living standard read from numbers: output per person is inferred from population size, missing long periods when it stayed high after a population loss."
   ],
-  "sema_id": "sema:MalthusianTrap#mh:SHA-256:0f6b99da46aa40c7bc427c5af4545b269837f66722ccfbc34994ab50e2e951da",
-  "sema_ref": "MalthusianTrap#0f6b",
-  "sema_stub": "0f6b",
+  "sema_id": "sema:MalthusianTrap#mh:SHA-256:71f0701083b33390703cccb8d16ff01d2cd627b791e12447ddc7d80158f102f3",
+  "sema_ref": "MalthusianTrap#71f0",
+  "sema_stub": "71f0",
   "_meta": {
     "path": [
       "Society",
@@ -30,11 +30,14 @@
       "StructuralDemographicCycle",
       "Sunbound"
     ],
-    "caution": "It has been used to justify withholding famine relief; most famines followed failures of policy and of access to food, not of aggregate supply."
+    "caution": "This model alone cannot explain a famine or justify withholding relief. Examine access, distribution, institutions and policy in the particular case.",
+    "supersedes": [
+      "sema:MalthusianTrap#mh:SHA-256:0f6b99da46aa40c7bc427c5af4545b269837f66722ccfbc34994ab50e2e951da"
+    ]
   },
   "dependencies": {
     "references": {
-      "equilibrium": "sema:Equilibrium#mh:SHA-256:4f036318bc81500ad159994d9ab7efbec87883eccecb18e64ede15cde3e099d2"
+      "equilibrium": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c"
     }
   },
   "sema_layer": "Society",

@@ -1,11 +1,12 @@
 {
   "handle": "PathwayMemory",
-  "mechanism": "A {{cache}} of routing outcomes, recording (problem_class, route_chosen, outcome_quality) tuples. Enables a dispatching Solver to learn which routes produce better results for which problem types. The RootSolver's PathwayMemory is the architecture's most consequential site of compounding \u2014 it sees how every problem enters the system, and its accumulated routing decisions determine which reasoning highways densify over time. Every dispatching node has its own PathwayMemory; they are not shared, but can be aggregated for cross-node learning.",
+  "mechanism": "For one dispatching node, record problem class, route chosen and outcome quality. Use this history to guide later routing. A {{cache}} can accelerate lookup. Keep separate owners identifiable when combining observations.",
   "gloss": "Learned routing memory: problem_class \u2192 route \u2192 outcome_quality",
   "data_schema": {
     "type": "object",
     "required": [
-      "entries"
+      "entries",
+      "owner_ref"
     ],
     "properties": {
       "entries": {
@@ -30,6 +31,11 @@
             }
           }
         }
+      },
+      "owner_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The dispatching node that owns this history."
       }
     }
   },
@@ -45,25 +51,26 @@
   "_meta": {
     "tier": 1,
     "ring": 1,
-    "caution": "Silent contamination vector \u2014 poisoned entries bias all downstream routing decisions without triggering failure modes. Integrity of writers must be enforced.",
+    "caution": "Unreliable outcome records can distort later choices. Check the writers, provenance and continuing relevance of the examples used.",
     "path": [
       "Mind",
       "Memory"
     ],
     "supersedes": [
       "sema:PathwayMemory#mh:SHA-256:b6a0e82ce9362d546f5ac2da3610ced5e67a516f67fa0756aa90051a74180b82",
-      "sema:PathwayMemory#mh:SHA-256:b15f1dd794db8b776de7646d2431466934bb901c3d443e0c92e85b58ad3c3ca5"
+      "sema:PathwayMemory#mh:SHA-256:b15f1dd794db8b776de7646d2431466934bb901c3d443e0c92e85b58ad3c3ca5",
+      "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722"
     ],
     "related": [
       "ArchiveServingFrontier"
     ]
   },
-  "sema_id": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722",
-  "sema_ref": "PathwayMemory#ce2e",
-  "sema_stub": "ce2e",
+  "sema_id": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
+  "sema_ref": "PathwayMemory#835b",
+  "sema_stub": "835b",
   "dependencies": {
     "references": {
-      "cache": "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3"
+      "cache": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545"
     }
   },
   "sema_layer": "Mind",

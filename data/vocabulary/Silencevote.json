@@ -1,9 +1,9 @@
 {
   "handle": "Silencevote",
   "gloss": "Count only explicit assent as acceptance; record silence as silence",
-  "mechanism": "A proposal counts as accepted only by explicit assent. A party's {{silence}} is recorded as silence, separately from assent and from objection, with its reason asked for where possible, and it is never counted as agreement.",
+  "mechanism": "Record each missing response separately. Deliberate {{silence}} is one possible explanation. Ask for the reason where possible. Use explicit assent under the applicable decision rule.",
   "invariants": [
-    "Acceptance is recorded only from explicit assent.",
+    "Accept only when explicit assents meet the applicable acceptance rule. Require at least one such assent.",
     "Silence is recorded separately from assent and from objection."
   ],
   "failure_modes": [
@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Consensus#b9a5",
+      "Consensus",
       "Belongbend"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Silencevote#mh:SHA-256:b022a4ad1e752e8da60651c129a2fac0db03ec8643c9a386fcd25698f4157c0c"
+    ]
   },
-  "sema_id": "sema:Silencevote#mh:SHA-256:b022a4ad1e752e8da60651c129a2fac0db03ec8643c9a386fcd25698f4157c0c",
-  "sema_ref": "Silencevote#b022",
-  "sema_stub": "b022",
+  "sema_id": "sema:Silencevote#mh:SHA-256:08eac5ffccc2aae6b2a429bbc853f2d898ab5b31c2f7c38dee0f74b0abfe8289",
+  "sema_ref": "Silencevote#08ea",
+  "sema_stub": "08ea",
   "dependencies": {
     "references": {
-      "silence": "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f"
+      "silence": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d"
     }
   },
   "sema_layer": "Society",

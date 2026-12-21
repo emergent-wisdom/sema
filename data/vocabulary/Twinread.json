@@ -20,20 +20,21 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "TensionHold#b220",
+      "TensionHold",
       "Twoledger"
     ],
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
-      "sema:Twinread#mh:SHA-256:c4a5556a1ac0ef14fc2eadcff00c93689f1e28a873c837cfcdaede91f59407bc"
+      "sema:Twinread#mh:SHA-256:c4a5556a1ac0ef14fc2eadcff00c93689f1e28a873c837cfcdaede91f59407bc",
+      "sema:Twinread#mh:SHA-256:81b4b0a4ea1c8394bda2f58ef5283c516925edaecb874559111576192b32f5b8"
     ]
   },
-  "sema_id": "sema:Twinread#mh:SHA-256:81b4b0a4ea1c8394bda2f58ef5283c516925edaecb874559111576192b32f5b8",
-  "sema_ref": "Twinread#81b4",
-  "sema_stub": "81b4",
+  "sema_id": "sema:Twinread#mh:SHA-256:6b1c3063b436d6d60eb469bfab3424e77f2805d219dc9b1b34365293949fb007",
+  "sema_ref": "Twinread#6b1c",
+  "sema_stub": "6b1c",
   "dependencies": {
     "references": {
-      "dialectic": "sema:Dialectic#mh:SHA-256:696105a0b4efefd47c871f06f0d4ef644d9ac7b16c4fda301865d79d52448d56"
+      "dialectic": "sema:Dialectic#mh:SHA-256:84853526fad54386cd14efd87c50fff65241a3ce7e9984c689dbf0c92c6e2ce5"
     }
   },
   "sema_layer": "Mind",

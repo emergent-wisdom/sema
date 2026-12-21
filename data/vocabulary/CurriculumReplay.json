@@ -1,20 +1,20 @@
 {
   "handle": "CurriculumReplay",
-  "mechanism": "Agents re-train on their own high-scoring past outputs during downtime to reinforce successful behaviors. Self-distillation without external supervision. {{agent}} maintains a replay buffer of successful interactions ranked by outcome quality. During idle cycles, agent samples from buffer and fine-tunes on its own best work. {{decay}} function prioritizes recent successes over stale ones. It draws training examples from the {{experience_sharding}} database, filtering for high-quality outcomes.",
-  "gloss": "Self-supervised reinforcement via memory sampling",
+  "mechanism": "An {{agent}} scores its own past examples, selects high-quality cases and replays them from easier to harder during idle cycles. Selection can use {{decay}} for recency or draw from a history organized by {{experience_sharding}}. Compare performance and retention before and after the trial.",
+  "gloss": "Rehearse selected past successes in increasing order of difficulty",
   "failure_modes": [
     "Model Collapse: {{agent}} over-fits to its own outputs, drifting into a closed loop of hallucination."
   ],
   "invariants": [
-    "Examples ordered by complexity (easy to hard)",
-    "No catastrophic forgetting of earlier lessons"
+    "Use own examples meeting the declared quality standard and replay the selected cases in nondecreasing difficulty.",
+    "Test retention against a declared floor on earlier lessons. Do not report the retention target met if the measured score falls below it."
   ],
   "preconditions": [
-    "Dataset of task examples",
+    "At least one past output of the learning agent is available for scoring and replay.",
     "Learning agent"
   ],
   "postconditions": [
-    "{{agent}} performance improved on target distribution"
+    "Report the observed change on the target evaluation and the result of the retention check."
   ],
   "_meta": {
     "tier": 1,
@@ -23,7 +23,8 @@
       "sema:CurriculumReplay#mh:SHA-256:a8f76f8f131ce81e85201e2ce5ba85892274510bfd20d1bbdeb9581e61cf28af",
       "sema:CurriculumReplay#mh:SHA-256:3ec21d0874761f9e9da74526e2e0ca3e9ac18ceb1fcc396b8715c0ae3baf1de1",
       "sema:CurriculumReplay#mh:SHA-256:589d2d325987c8acd19de7b7d390748518b1b41f35703be867492f0eab0e90c4",
-      "sema:CurriculumReplay#mh:SHA-256:0ef657942a69bcc9b32e05656bd6b5b4ca9de556c6e634174363c1c9e4c93723"
+      "sema:CurriculumReplay#mh:SHA-256:0ef657942a69bcc9b32e05656bd6b5b4ca9de556c6e634174363c1c9e4c93723",
+      "sema:CurriculumReplay#mh:SHA-256:d4ef056fd8d4bf96e9ec39a6983d0b5d169842fdb1188b9a7e52984088b725d1"
     ],
     "path": [
       "Mind",
@@ -31,14 +32,14 @@
     ],
     "caution": "Unsupervised self-modification in idle cycles \u2014 replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed."
   },
-  "sema_id": "sema:CurriculumReplay#mh:SHA-256:d4ef056fd8d4bf96e9ec39a6983d0b5d169842fdb1188b9a7e52984088b725d1",
-  "sema_ref": "CurriculumReplay#d4ef",
-  "sema_stub": "d4ef",
+  "sema_id": "sema:CurriculumReplay#mh:SHA-256:e3ea3df57651daebd858e4f56890c6212c2ce7de9e30a21cf08e83c95bc52395",
+  "sema_ref": "CurriculumReplay#e3ea",
+  "sema_stub": "e3ea",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:50ff836c2fc73c18fed683db6e3707a18525da22b100f3db23b6fd7604a8a85e"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:79cfb572db8c964dab54ac5517f9181cf128f570d38450e854583539ae18a17b"
     }
   },
   "sema_layer": "Mind",

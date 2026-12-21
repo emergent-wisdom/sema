@@ -1,6 +1,6 @@
 {
   "handle": "Handoff",
-  "mechanism": "Transfers control from one {{agent}} to another along with relevant {{context}}. The sending {{agent}} explicitly yields authority, passing conversation {{state}}, {{task}} {{context}}, and any agent-specific instructions. Used in swarm architectures where specialized {{agent}}s handle different aspects of a {{task}}. It extends {{delegate}} by transferring full {{responsibility}} and authority to the receiving {{agent}}.",
+  "mechanism": "Transfer authority for an ongoing {{task}} from one {{agent}} to another. Agree on the required {{context}}, including relevant {{state}} and instructions. On acceptance, the sender yields authority and the receiver assumes {{responsibility}} at one logical point. A {{delegate}} exchange can arrange acceptance.",
   "gloss": "Transfer control and context between agents",
   "failure_modes": [
     "{{context}} Loss: Critical information not passed in handoff.",
@@ -8,16 +8,16 @@
     "Handoff Loops: {{agent}}s keep passing {{task}} back and forth."
   ],
   "invariants": [
-    "{{context}} fully transferred",
-    "{{responsibility}} atomicity (neither or both hold it briefly, never none)"
+    "Transfer all required {{context}} intact to the accepting receiver.",
+    "Exactly one owner holds authority and {{responsibility}} throughout. The sender retains both until the accepted transfer commits."
   ],
   "preconditions": [
-    "{{agent}} A active",
-    "{{agent}} B ready"
+    "The sending {{agent}} owns the task and can transfer it.",
+    "A distinct receiving {{agent}} is ready to consider the transfer."
   ],
   "postconditions": [
-    "{{agent}} A released",
-    "{{agent}} B in charge"
+    "On commitment the sending {{agent}} has yielded authority.",
+    "On commitment the receiving {{agent}} has sole charge. Otherwise the sender remains in charge."
   ],
   "_meta": {
     "tier": 1,
@@ -26,32 +26,33 @@
       "sema:Handoff#mh:SHA-256:38775e2344d8b78c6ff7385c47b247e0f94767c5dfb08aa6b9b7ef8ec1072d20",
       "sema:Handoff#mh:SHA-256:648a58c900cb37b9321e4f35a6d06fd1e38d65ee9661f288d23aa567293d476e",
       "sema:Handoff#mh:SHA-256:4e0fac0fb6328d9aa18ea61e3dc4c7eb01d3ac1b8a6a4705c3e897811f5bd52a",
-      "sema:Handoff#mh:SHA-256:9b60bd153be76279a960e7e17283ba86c9ee41ffb031033aaf800c66a2e336e0"
+      "sema:Handoff#mh:SHA-256:9b60bd153be76279a960e7e17283ba86c9ee41ffb031033aaf800c66a2e336e0",
+      "sema:Handoff#mh:SHA-256:1323eea000780c4fc715bcc90b5ea28d6353c780ad561e86aeff723855650ab5"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
     "related": [
-      "Endsettle#d716",
-      "Successiongift#5f2b"
+      "Endsettle",
+      "Successiongift"
     ]
   },
-  "sema_id": "sema:Handoff#mh:SHA-256:1323eea000780c4fc715bcc90b5ea28d6353c780ad561e86aeff723855650ab5",
-  "sema_ref": "Handoff#1323",
-  "sema_stub": "1323",
+  "sema_id": "sema:Handoff#mh:SHA-256:0827f524d6889a7e6bcbefd7a0ad63fbbb97d0af0b9312c09bd4e6349a0fc905",
+  "sema_ref": "Handoff#0827",
+  "sema_stub": "0827",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "responsibility": "sema:Responsibility#mh:SHA-256:d8ccf6225585313bd3efd0198c588063cb62add74447c15fe5128c0ebfdc1d19",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "responsibility": "sema:Responsibility#mh:SHA-256:938344f2d9b47be2c538a101e69b79b232c599b3659c7fcde6280662e45b9a28",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     },
     "composes_with": {
-      "delegate": "sema:Delegate#mh:SHA-256:00fabbb5e33ec9b95dce20eb8c03e6dd3578e59b041dcf0d6a28b8908763ca45"
+      "delegate": "sema:Delegate#mh:SHA-256:c82e46d21d2894ea07ebf8b32bd928e17127bdf356f64305f257b60620ce723c"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Society",

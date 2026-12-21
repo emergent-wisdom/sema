@@ -23,17 +23,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "DistinguishingTest#0439",
-      "RecursiveRootCause#f132"
+      "DistinguishingTest",
+      "RecursiveRootCause"
+    ],
+    "supersedes": [
+      "sema:FailurePreservingReduction#mh:SHA-256:51d4b787f4351dc74899a24a880f2cae1509c591fc77bad1f8cffbdeb3302e76"
     ]
   },
-  "sema_id": "sema:FailurePreservingReduction#mh:SHA-256:51d4b787f4351dc74899a24a880f2cae1509c591fc77bad1f8cffbdeb3302e76",
-  "sema_ref": "FailurePreservingReduction#51d4",
-  "sema_stub": "51d4",
+  "sema_id": "sema:FailurePreservingReduction#mh:SHA-256:47b3975708c286d3db9a2fe0401f9d77e51337c57c4089326e15b788fe2b8457",
+  "sema_ref": "FailurePreservingReduction#47b3",
+  "sema_stub": "47b3",
   "dependencies": {
     "references": {
-      "bisect": "sema:Bisect#mh:SHA-256:88a2cebffb3f547904dcaceac95dd302480fe8d45db8b6788eb3e4f04958a8ca",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e"
+      "bisect": "sema:Bisect#mh:SHA-256:422b504a0df93b2774fb4655f0ac697783d843537f473d980fa1a009094c3ae1",
+      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e"
     }
   },
   "sema_layer": "Infrastructure",

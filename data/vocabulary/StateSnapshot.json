@@ -1,17 +1,17 @@
 {
   "handle": "StateSnapshot",
-  "mechanism": "Periodic serialization of internal volatile {{state}} to durable storage to enable crash recovery. Unlike distributed checkpoints (which requires consensus), {{snapshot}} is a local or unilateral durability guarantee. It enables 'Resume' functionality. Utilizes {{trace}}, {{idempotent_write}}.",
+  "mechanism": "On request or on a schedule, serialize volatile {{state}} to durable storage as a local {{snapshot}} for recovery. A {{trace}} can identify the captured operation and {{idempotent_write}} can protect repeated publication.",
   "gloss": "Durable persistence of volatile state",
   "invariants": [
     "Atomicity: {{snapshot}} is either fully written or discarded (no partial corruption)",
-    "Roundtrip Integrity: Deserialize(Serialize(S)) must equal S"
+    "For a published checkpoint, reconstructing the captured state with its required base and decoder reproduces the original state."
   ],
   "preconditions": [
     "Serializable {{state}}",
     "Write access to durable storage"
   ],
   "postconditions": [
-    "Resume point established"
+    "Establish a new resume point on successful publication. Report a discarded attempt without advertising a new resume point."
   ],
   "_meta": {
     "tier": 1,
@@ -22,7 +22,8 @@
       "sema:StateSnapshot#mh:SHA-256:5791e43fad7e1f42cb7451eec53c6bfa9fef567b30a14d05be269116203e5848",
       "sema:StateSnapshot#mh:SHA-256:53b2f1c57a571f308d8ce1686edf0fbbbc178bf35d96b2a445bcebeda01208aa",
       "sema:StateSnapshot#mh:SHA-256:56fe3bd8ddf82906d7a28b5e978207b6224227f51a6a2c6dfcdc14fafdd5f05b",
-      "sema:StateSnapshot#mh:SHA-256:0a0fee933e452552f3128e0f5491a74cdb132c8417dfc3cf2e6f1e2141e0b21b"
+      "sema:StateSnapshot#mh:SHA-256:0a0fee933e452552f3128e0f5491a74cdb132c8417dfc3cf2e6f1e2141e0b21b",
+      "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636"
     ],
     "path": [
       "Infrastructure",
@@ -30,17 +31,19 @@
     ]
   },
   "signature": [
-    "State(Snapshot)"
+    "Snapshot(State)"
   ],
-  "sema_id": "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636",
-  "sema_ref": "StateSnapshot#d757",
-  "sema_stub": "d757",
+  "sema_id": "sema:StateSnapshot#mh:SHA-256:d3886a204d95f684f4a5dd5fc49f73f728cf4877a053dddea835864f64f0ac19",
+  "sema_ref": "StateSnapshot#d388",
+  "sema_stub": "d388",
   "dependencies": {
     "references": {
-      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:7226e14f5caed42394b33c28989972451a03b43ba531e8cb6a9975a0fee4ab2c",
-      "snapshot": "sema:Snapshot#mh:SHA-256:390d2ec2934136d534f969b4039e6b899d2ed3956ddd8aa0ca4754068ed8d133",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:91fe88268767c84609ef0497e90d8048be842de99dd4543d75de96ba5a550c82",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+    },
+    "yields": {
+      "snapshot": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18"
     }
   },
   "sema_layer": "Infrastructure",

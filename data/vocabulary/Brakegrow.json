@@ -19,17 +19,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "MarginalValueRule#3499",
-      "OptimalStop#975a"
+      "MarginalValueRule",
+      "OptimalStop"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Brakegrow#mh:SHA-256:2b56da17a8f8cc38a9a2f80c45c71acd6a38ea9f35745c1a1e14fedc37c4e876"
+    ]
   },
-  "sema_id": "sema:Brakegrow#mh:SHA-256:2b56da17a8f8cc38a9a2f80c45c71acd6a38ea9f35745c1a1e14fedc37c4e876",
-  "sema_ref": "Brakegrow#2b56",
-  "sema_stub": "2b56",
+  "sema_id": "sema:Brakegrow#mh:SHA-256:139d634edf7808847ede599fefef089f84c8087f70fb20846cc4634131cdec10",
+  "sema_ref": "Brakegrow#139d",
+  "sema_stub": "139d",
   "dependencies": {
     "references": {
-      "risk": "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91"
+      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0"
     }
   },
   "sema_layer": "Mind",

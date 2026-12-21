@@ -21,19 +21,22 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "DetectorSelfTest#8d48",
+      "DetectorSelfTest",
       "ClosureConservationCheck",
-      "Morphproof#f5bb",
-      "Falsification#3543"
+      "Morphproof",
+      "Falsification"
+    ],
+    "supersedes": [
+      "sema:MetamorphicTesting#mh:SHA-256:7129619c60f2d3773b9a985ae4365bf2dbdba782131b9c804e079142656dae9c"
     ]
   },
-  "sema_id": "sema:MetamorphicTesting#mh:SHA-256:7129619c60f2d3773b9a985ae4365bf2dbdba782131b9c804e079142656dae9c",
-  "sema_ref": "MetamorphicTesting#7129",
-  "sema_stub": "7129",
+  "sema_id": "sema:MetamorphicTesting#mh:SHA-256:a63a3cda3a7c5a468b3efcd3ae20989122547509dd98a9d61d172de10664e7a5",
+  "sema_ref": "MetamorphicTesting#a63a",
+  "sema_stub": "a63a",
   "dependencies": {
     "references": {
-      "empirical_test": "sema:EmpiricalTest#mh:SHA-256:75ae9b3629a0075fc40a64b8615e553fc25e5866c8c276e682790e2069fefd39",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "empirical_test": "sema:EmpiricalTest#mh:SHA-256:5b76b0ed17c66f5041701506c6c07119cbbd68d760863589e80ec034863f4863",
+      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
     }
   },
   "sema_layer": "Infrastructure",

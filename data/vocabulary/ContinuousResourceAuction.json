@@ -1,6 +1,6 @@
 {
   "handle": "ContinuousResourceAuction",
-  "mechanism": "A market {{protocol}} for allocating rivalrous resources (e.g., compute, bandwidth, state slots) where the pricing function is continuous and algorithmic. It actively invokes {{state_lock}} to serialize bidding attempts and accepts {{value}} metrics to determine allocation. Unlike static auctions, it supports configurable pricing models via parameters, allowing agents to implement congestion pricing (e.g., EIP-1559), Dutch auctions, or linear decay.",
+  "mechanism": "Run an ongoing market {{protocol}} for a rival resource. Accept bids expressed in comparable {{value}} units. Resolve competing bids under the declared pricing model, allocate or reset each cycle and charge for continued holding.",
   "gloss": "Algorithmic pricing for rivalrous resources",
   "signature": [
     "Protocol(Value)"
@@ -24,14 +24,14 @@
     {
       "name": "cycle_time",
       "type": "Duration",
-      "range": "[100ms, 1h]",
+      "range": "> 0",
       "description": "Duration of each auction cycle"
     },
     {
       "name": "holding_cost_rate",
       "type": "Float",
-      "range": "(0.0, 1.0]",
-      "description": "Cost per cycle of continuing to hold the resource. Cannot be zero."
+      "range": "> 0",
+      "description": "Positive cost in the declared price unit per cycle of continued holding."
     }
   ],
   "data_schema": {
@@ -66,22 +66,20 @@
       "sema:ContinuousResourceAuction#mh:SHA-256:babf1b41f451b6df2220129e0c0a05483abfc8f8aa8b4bfd3f7fd543ac9e009f",
       "sema:ContinuousResourceAuction#mh:SHA-256:46f6f567beca632d55d7b03ad3572d292d56b887f45d18eaec50a0c073a1cf08",
       "sema:ContinuousResourceAuction#mh:SHA-256:8fe283f5ae6bd9adcf164ba848bcc731863b0f232f2dbc4fa8c389f70eb8184c",
-      "sema:ContinuousResourceAuction#mh:SHA-256:15530861d00609a281c40ecd368dda8f2a8e15181bef54b2532752f50348e290"
+      "sema:ContinuousResourceAuction#mh:SHA-256:15530861d00609a281c40ecd368dda8f2a8e15181bef54b2532752f50348e290",
+      "sema:ContinuousResourceAuction#mh:SHA-256:c725833053eec6c59a6e1cc307abb8176a0efe407e512bf718cf0f1e60a66815"
     ],
     "path": [
       "Society",
       "Economics"
     ]
   },
-  "sema_ref": "ContinuousResourceAuction#c725",
-  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:c725833053eec6c59a6e1cc307abb8176a0efe407e512bf718cf0f1e60a66815",
-  "sema_stub": "c725",
+  "sema_ref": "ContinuousResourceAuction#de0b",
+  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:de0b38afae48e0f5205abae8eba0af93c6b0afcac7e76dd4cd404c7b586f5dca",
+  "sema_stub": "de0b",
   "dependencies": {
     "accepts": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
-    },
-    "composes_with": {
-      "state_lock": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     },
     "references": {
       "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"

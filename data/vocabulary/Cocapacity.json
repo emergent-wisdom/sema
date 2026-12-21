@@ -21,14 +21,17 @@
       "Coflourish",
       "Jointscape"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Cocapacity#mh:SHA-256:0924cffc9a46023862f0a81ad3c96c35111fd246c6de483789a120f1b4774fdc"
+    ]
   },
-  "sema_id": "sema:Cocapacity#mh:SHA-256:0924cffc9a46023862f0a81ad3c96c35111fd246c6de483789a120f1b4774fdc",
-  "sema_ref": "Cocapacity#0924",
-  "sema_stub": "0924",
+  "sema_id": "sema:Cocapacity#mh:SHA-256:15a7576eb86300d29c3d6c43621a0c565f54e63f8be513dac09b619ef5fec5f5",
+  "sema_ref": "Cocapacity#15a7",
+  "sema_stub": "15a7",
   "dependencies": {
     "references": {
-      "contract": "sema:Contract#mh:SHA-256:98747322ee31ffa265a8dfd6609d726e0dcba9c513e5ec85742c6c04e4afaa26"
+      "contract": "sema:Contract#mh:SHA-256:0ac9b8d01e3cda83e152b04c86a7431d0b789acebe9ffeb38c2dfc742944a767"
     }
   },
   "sema_layer": "Society",

@@ -298,7 +298,7 @@ handle with a stub (`Handle#stub`).
 
 ```bash
 sema resolve <Handle>
-sema resolve 'Stigmergy#dd4f'
+sema resolve 'Stigmergy#1e18'
 ```
 
 ### show - Print Pattern Definition
@@ -309,7 +309,7 @@ read-path for "give me the definition behind this inline ref."
 
 ```bash
 sema show <Handle>
-sema show 'StateLock#c9c2'
+sema show 'StateLock#e585'
 ```
 
 ### skeleton - Graph Overview

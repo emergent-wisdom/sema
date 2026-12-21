@@ -1,6 +1,6 @@
 {
   "handle": "BeliefTracking",
-  "mechanism": "Epistemic Version Control. Enforces a 'Commit Log' for internal knowledge. Before processing new information, the {{agent}} must query and pin its current Priors. If the posterior belief shifts significantly, the {{agent}} creates a new Node connected to the old one via a `supersedes` edge, explicitly noting the 'Surprisal' that caused the shift. It calculates the divergence magnitude via {{surprisal_update}} to determine whether a new node is justified or if the evidence fits the existing model.",
+  "mechanism": "Before processing evidence the {{agent}} pins its current {{belief}}. Record the evidence, its surprisal and the absolute change from prior to candidate confidence. If the change is nonzero and reaches update_threshold, link a new version to the retained prior through supersedes. Otherwise record the observation without replacing the prior. A {{surprisal_update}} can separately weight learning.",
   "gloss": "Note what you believed before and after",
   "failure_modes": [
     "Hindsight {{cognitive_bias}}: {{agent}} overwrites prior beliefs with new data, destroying the record of learning.",
@@ -17,7 +17,7 @@
     "Incoming information stream"
   ],
   "postconditions": [
-    "{{belief}} graph updated with version history",
+    "The belief history preserves the prior and links any accepted revision to it.",
     "Learning delta recorded"
   ],
   "parameters": [
@@ -25,14 +25,14 @@
       "name": "update_threshold",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "Minimum delta to trigger belief revision"
+      "description": "Minimum absolute change in confidence on the 0 to 1 scale for a nonzero change to trigger revision."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:BayesUpdate#mh:SHA-256:a762656f3df6a4b6322a6da1ae14f3093e675cba380bb5e488f397863f3e8b0a",
-      "Revisance#73f1"
+      "BayesUpdate",
+      "Revisance"
     ],
     "ring": 2,
     "supersedes": [
@@ -42,22 +42,23 @@
       "sema:BeliefTracking#mh:SHA-256:6142b1c96257501505d4af3e9985e1845d80257b9db3d60e7892765373cca398",
       "sema:BeliefTracking#mh:SHA-256:1ae45fb5af911a83c09d9acc4a007b9147dd46c979ae0febc0bee6754f8a224e",
       "sema:BeliefTracking#mh:SHA-256:890a705eecf03acd88de6614e0225f4f910eaf6c5bf19f8852aa0b238d1ab513",
-      "sema:BeliefTracking#mh:SHA-256:c78d68a1f4fe92e2f284e489f6987bc42183245181c6710b9d0c9e582b054e13"
+      "sema:BeliefTracking#mh:SHA-256:c78d68a1f4fe92e2f284e489f6987bc42183245181c6710b9d0c9e582b054e13",
+      "sema:BeliefTracking#mh:SHA-256:e97803a5bd4ce346fc9a3e36fa427dae2cbdf7a4212cab843e8b09ec2184a8fe"
     ],
     "path": [
       "Mind",
       "Memory"
     ]
   },
-  "sema_id": "sema:BeliefTracking#mh:SHA-256:e97803a5bd4ce346fc9a3e36fa427dae2cbdf7a4212cab843e8b09ec2184a8fe",
-  "sema_ref": "BeliefTracking#e978",
-  "sema_stub": "e978",
+  "sema_id": "sema:BeliefTracking#mh:SHA-256:827b917f736bd05557016a5557833bd2288f0ecf1eefad0ec52ed334e753f0fd",
+  "sema_ref": "BeliefTracking#827b",
+  "sema_stub": "827b",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2"
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603"
     }
   },
   "sema_layer": "Mind",

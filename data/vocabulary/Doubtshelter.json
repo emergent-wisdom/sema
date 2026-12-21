@@ -20,17 +20,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "DissentSeek#cbe1",
+      "DissentSeek",
       "Silencevote"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Doubtshelter#mh:SHA-256:62d8aa0f38d4f248e11950ce3a715fb659c9bd24cbe4b434e9776d85a5667b41"
+    ]
   },
-  "sema_id": "sema:Doubtshelter#mh:SHA-256:62d8aa0f38d4f248e11950ce3a715fb659c9bd24cbe4b434e9776d85a5667b41",
-  "sema_ref": "Doubtshelter#62d8",
-  "sema_stub": "62d8",
+  "sema_id": "sema:Doubtshelter#mh:SHA-256:a268bbdc7f12de0bd36800b0105f774ee29b6f126747d9a5debca07d4a290754",
+  "sema_ref": "Doubtshelter#a268",
+  "sema_stub": "a268",
   "dependencies": {
     "references": {
-      "uncertain": "sema:Uncertain#mh:SHA-256:91b56e39fe4ccec7c6c80c865e8f679178293e85ec208eaceb9c814a9ca4bd53"
+      "uncertain": "sema:Uncertain#mh:SHA-256:5bcbc47101fc0a0845adf3c8d3ed4c8eef14de7392e169ceb4af1b9be0adeac1"
     }
   },
   "sema_layer": "Society",

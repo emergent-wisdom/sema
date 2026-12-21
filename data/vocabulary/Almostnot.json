@@ -1,9 +1,9 @@
 {
   "handle": "Almostnot",
   "gloss": "Learn a pattern from near misses: excluded cases that differ from members by one stated feature",
-  "mechanism": "To learn or teach a pattern, collect near misses, cases that resemble members but are deliberately excluded, and for each state the feature that excludes it. The pattern's definition, formed as in {{generalize}}, names the features the near misses lack as well as what members share.",
+  "mechanism": "Compare examples of a pattern with near misses. Isolate a relevant difference for each miss. As in {{generalize}}, state what members share and include the distinguishing conditions in the definition.",
   "invariants": [
-    "Each near miss states the feature that excludes it.",
+    "Provide at least one near miss. For each, identify a positive comparison and the one relevant difference that excludes the miss.",
     "The definition names the features learned from the near misses."
   ],
   "failure_modes": [
@@ -18,17 +18,20 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Specialize#799d",
-      "PatternDiscovery#742a"
+      "Specialize",
+      "PatternDiscovery"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Almostnot#mh:SHA-256:4d077fbd29b813e8cada6cc2c1c8bdbb34b81766a9f3fef3351aa7ad24a0f11f"
+    ]
   },
-  "sema_id": "sema:Almostnot#mh:SHA-256:4d077fbd29b813e8cada6cc2c1c8bdbb34b81766a9f3fef3351aa7ad24a0f11f",
-  "sema_ref": "Almostnot#4d07",
-  "sema_stub": "4d07",
+  "sema_id": "sema:Almostnot#mh:SHA-256:7bd057831641d8ad7b8cf235596660e101ec3b1fbcf8703293e99b846a6bfe36",
+  "sema_ref": "Almostnot#7bd0",
+  "sema_stub": "7bd0",
   "dependencies": {
     "references": {
-      "generalize": "sema:Generalize#mh:SHA-256:29f133fe83dfe2cd7d2b432390f59e3a64a84866b964a2ca6199f8134ba64e7e"
+      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808"
     }
   },
   "sema_layer": "Mind",

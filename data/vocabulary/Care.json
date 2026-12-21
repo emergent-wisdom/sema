@@ -1,6 +1,6 @@
 {
   "handle": "Care",
-  "mechanism": "The application of {{work}} to reduce a target's {{entropy}} without an explicit {{value}} extraction. It creates a buffer against volatility.",
+  "mechanism": "Apply {{work}} to reduce a target\u2019s {{entropy}} without extracting {{value}} from the target in return.",
   "gloss": "Non-transactional maintenance energy",
   "invariants": [
     "Reduces the target's {{entropy}}.",
@@ -12,25 +12,26 @@
     "ring": 0,
     "supersedes": [
       "sema:Care#mh:SHA-256:cdfae572389ee7b84aa847b9320c072053f25827a7b06891cb08cd8d18aef40b",
-      "sema:Care#mh:SHA-256:413702da5928490b73e9aad2760480d231f2c40cf4c30a7d298ab118581ff20c"
+      "sema:Care#mh:SHA-256:413702da5928490b73e9aad2760480d231f2c40cf4c30a7d298ab118581ff20c",
+      "sema:Care#mh:SHA-256:8b8f5e78e6b66790e450d7ff0ed3a757248423b4f63d00879d1b26c7ff333661"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Care#mh:SHA-256:8b8f5e78e6b66790e450d7ff0ed3a757248423b4f63d00879d1b26c7ff333661",
-  "sema_ref": "Care#8b8f",
-  "sema_stub": "8b8f",
+  "sema_id": "sema:Care#mh:SHA-256:c2827cc195e4f5eccb01537b38b77265772a1c3c887d2d8261d741240b3b6cff",
+  "sema_ref": "Care#c282",
+  "sema_stub": "c282",
   "failure_modes": [
     "Transactional drift: the carer begins expecting return, which makes it an exchange rather than care.",
     "Unsustainable upkeep: entropy is reduced at a Work cost the carer cannot maintain."
   ],
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6",
+      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,9 +1,9 @@
 {
   "handle": "Coflourish",
   "gloss": "An exchange in which every party leaves holding something new, and no party's only gain is another's concession",
-  "mechanism": "At the end of an exchange, each party names in its own words something it now holds that it did not hold before: an understanding, an option, a question or a capability. The exchange is a coflourish when every party names such a gain and no party's only gain is a concession by another. Unlike {{compromise}}, which settles by each side giving something up, it records what each side gained.",
+  "mechanism": "After an exchange each party describes in its own words what it gained, such as a new understanding, option, question or capability. A {{compromise}} can accompany these gains. No party may count a concession alone.",
   "invariants": [
-    "Each party names its own gain; no party's gain is named for it by another.",
+    "Every party names its own gain from the exchange and identifies what is new to it.",
     "A concession received does not count as a party's only gain.",
     "The record states the gain each party named."
   ],
@@ -20,16 +20,19 @@
     "tier": 2,
     "related": [
       "Disputelift",
-      "TradeOff#7ed6"
+      "TradeOff"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Coflourish#mh:SHA-256:915ef65a742932d7f56db80544fbc5667fd4cdfc26550aa92770c3cbe420f835"
+    ]
   },
-  "sema_id": "sema:Coflourish#mh:SHA-256:915ef65a742932d7f56db80544fbc5667fd4cdfc26550aa92770c3cbe420f835",
-  "sema_ref": "Coflourish#915e",
-  "sema_stub": "915e",
+  "sema_id": "sema:Coflourish#mh:SHA-256:f971c39b9f61b8c50a78d116737e6e33abfc037abe35be157b72b19dc9ee213a",
+  "sema_ref": "Coflourish#f971",
+  "sema_stub": "f971",
   "dependencies": {
     "references": {
-      "compromise": "sema:Compromise#mh:SHA-256:f25faa26653b11458535137532cbad87182ed5e5415ec590bc174877d51f985c"
+      "compromise": "sema:Compromise#mh:SHA-256:3a1cb52cfbd8a696b382a0c25a3b3d0399088352d70b7cc18b9613913d2f0638"
     }
   },
   "sema_layer": "Society",

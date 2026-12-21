@@ -21,6 +21,7 @@ from sema.core.hashing import (
     DEFAULT_CANONICALIZATION,
     EXPLICIT_BINDINGS_KEY,
     canonicalize_dependency_bindings,
+    catalog_root,
     explicit_pairings,
     extract_handle_from_ref,
     generate_sema_hash,
@@ -53,9 +54,9 @@ class TestV2PlaceholderBindingGap:
         swapped = _swap(card, "composes_with", "judge", "check")
 
         # The swap is a real change of meaning: the mechanism now invokes Check
-        # to score the counter-argument and Judge to test robustness.
+        # to score the counter-argument and Judge to assess robustness.
         assert "{{judge}} to score" in card["mechanism"]
-        assert "{{check}} to test" in card["mechanism"]
+        assert "{{check}} to assess {{robustness}}" in card["mechanism"]
         assert swapped["dependencies"] != card["dependencies"]
 
         original = generate_sema_hash(card, canonicalization=CANONICALIZATION_V2)
@@ -131,21 +132,58 @@ class TestTheLibraryUnderV3:
         for handle, card in library.items():
             assert generate_sema_hash(card, stored.get)["full_id"] == card["sema_id"], handle
 
-    def test_v2_still_yields_each_card_s_previous_identity(self, library, v2_digests):
-        """Regeneration changed the canonicalization only, never a card's content.
+    def test_both_published_catalogs_remain_in_history(self, library, v2_digests):
+        """Only 0.10 → 0.11 was a pure canonicalization change.
 
-        Under v2 a card that kept its identity recomputes to it, and a card whose
-        identity changed recomputes to the one it supersedes.
+        A later definition edit makes a v2 projection of today's text a new
+        hypothetical ID. Check the actual release roots against the recorded
+        lineage and still recompute v2 for every unchanged definition.
         """
-        for handle, card in library.items():
-            stored = pattern_hash_from_sema_id(card["sema_id"], expected_handle=handle)
-            if v2_digests[handle] == stored:
-                continue
-            previous = (card.get("_meta") or {}).get("supersedes", [])[-1:]
-            assert previous, handle
-            assert v2_digests[handle] == pattern_hash_from_sema_id(
-                previous[0], expected_handle=handle
-            ), handle
+        # These 55 identities changed between the two 617-word releases.
+        moved = set(
+            """
+            Aggregate AmbiguityResolution AnchorDrop BeliefTracking Belongbend
+            ChunkMerge Consensus ConsensusFinder CounterfactualAnchor Crossborn
+            CurriculumReplay DAG Dialectic DriftWatch Edgehold EmpathySim EpistemicCascade
+            ExperienceSharding FabricSharding FractalIntelligence GenealogicalTrace
+            GraphOfThought HolographicShard InvariantFilter Mosaicmap NormCheck
+            NormativeJudge Nucleate OptimisticSolver OsmoticFilter PUREBrainstorming
+            PURECheck PUREOptimization Parallelize PerspectiveEnsemble PhasedRefinement
+            PolymorphicSolver PropheticQuorum Rally RealizationProtocol Refine RegimeSense
+            Revisance RigorousSolver SelfConsistency SocraticLoop StyleSpec SurprisalUpdate
+            Tension TensionHold TraceBelief Twinread Twoledger Vote Wonderdwell
+        """.split()
+        )
+        archive = REPO_ROOT / "verification" / "rattle"
+        changes = {
+            entry["handle"]: entry["compiled_ref"]
+            for entry in map(
+                json.loads, (archive / "definition-revisions.jsonl").read_bytes().splitlines()
+            )
+        }
+        v2, v3 = {}, {}
+        # The first 617 records preserve the published order and binding.
+        with (archive / "variants.jsonl").open(encoding="utf-8") as file:
+            for row in itertools.islice(map(json.loads, file), 617):
+                handle = row["handle"]
+                card = library[handle]
+                history = [*card["_meta"].get("supersedes", []), card["sema_id"]]
+                released = changes.get(handle, row["variant"]["ref"])
+                index = history.index(released)
+                if handle in moved:
+                    assert index > 0, handle
+                    index -= 1
+                v2[handle] = pattern_hash_from_sema_id(history[index], expected_handle=handle)
+                v3[handle] = pattern_hash_from_sema_id(released, expected_handle=handle)
+                if card["sema_id"] == released:
+                    assert v2_digests[handle] == v2[handle], handle
+        assert len(v2) == len(v3) == 617
+        assert catalog_root(v2.items()) == (
+            "40c2100ab60726f8ce39a993645efc80e2c9c3cdd6bdf89e0abc35e146418913"
+        )
+        assert catalog_root(v3.items()) == (
+            "bd1e476a176f94e0b6c2fad2eb058782e3f0798ba1aedec8822383b187bbd99b"
+        )
 
 
 class TestV3OnTheLibrary:

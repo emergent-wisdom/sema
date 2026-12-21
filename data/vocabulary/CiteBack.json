@@ -1,13 +1,13 @@
 {
   "handle": "CiteBack",
-  "mechanism": "The agent is forbidden from stating a fact unless it can simultaneously generate a pointer (quote or ID) to the specific chunk of context that supports it. No hallucination allowed; only citation. It forces a verification step where every assertion must be supported by a {{retrieval_augment}} lookup returning the source ID.",
+  "mechanism": "For each factual assertion provide a pointer to a supporting passage in the available context. Resolve the pointer and check support before stating the assertion. A {{retrieval_augment}} lookup can supply the passage. Withhold an unsupported assertion.",
   "gloss": "Grounding claims in source",
   "failure_modes": [
     "Inability to answer implicit or common-sense questions, which have no citable source.",
     "Citation laundering: the cited source exists but does not support the claim attached to it."
   ],
   "invariants": [
-    "Every assertion links to a source ID.",
+    "Every factual assertion identifies its supporting source and passage.",
     "The source exists in context history.",
     "The cited passage supports the assertion attached to it."
   ],
@@ -16,7 +16,7 @@
     "Source material available"
   ],
   "postconditions": [
-    "Claim decorated with citation"
+    "Each emitted factual assertion carries its citation."
   ],
   "_meta": {
     "tier": 1,
@@ -25,19 +25,20 @@
       "sema:CiteBack#mh:SHA-256:d09cb134d37aa235b88fbbcfa7667e3689b342d6a846bb58fad79fe2bef8e0e3",
       "sema:CiteBack#mh:SHA-256:77855c554890913b6c7c61f5a947a502b47171f04f333ab4bcfc72e136bfd30b",
       "sema:CiteBack#mh:SHA-256:1efb70d67a59234fe9d375bc29308c73b945a743554a0af9a334f86827af6f74",
-      "sema:CiteBack#mh:SHA-256:8be76800c2df7055947d33ae0cb8fed8fd8b8ea52c50d03c5da2bdbe816efcad"
+      "sema:CiteBack#mh:SHA-256:8be76800c2df7055947d33ae0cb8fed8fd8b8ea52c50d03c5da2bdbe816efcad",
+      "sema:CiteBack#mh:SHA-256:b84030c6635efa4b951843dd03918883cf1379fddb4cce9e3d098c19dfd6a604"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:CiteBack#mh:SHA-256:b84030c6635efa4b951843dd03918883cf1379fddb4cce9e3d098c19dfd6a604",
-  "sema_ref": "CiteBack#b840",
-  "sema_stub": "b840",
+  "sema_id": "sema:CiteBack#mh:SHA-256:3885a900e20ed625c025ba3f4a5cab3b4ca20213c5fd65682de2dd8f7d244b0b",
+  "sema_ref": "CiteBack#3885",
+  "sema_stub": "3885",
   "dependencies": {
     "references": {
-      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:6f840cc4134b302b712d8f59dcca0c1b446c255369a8cea11031e884c16f3052"
+      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:0a832ca86ca044867f2a10e9f49d9c69f02ca55918093ec0d1ff1d407b7d841f"
     }
   },
   "sema_layer": "Mind",

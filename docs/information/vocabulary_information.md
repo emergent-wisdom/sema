@@ -2,13 +2,13 @@
 
 ## System Status
 
-- **Semantic-set Root**: `104b6891226063b0ff39301e5ac07dd53e73aa1286f182ada75ceba6c9fa02be`
+- **Semantic-set Root**: `efef6b018277948076055bdab45b3f81dcea7b861a2b7845a5b8d78135811bd4`
 - **Semantic-set Scheme**: `sema-semantic-set-v1`
-- **Catalog Root**: `8cf80833e759f443af85231907b9ee63c065296a25b26bbea04d28b29f38cf81`
+- **Catalog Root**: `4f22a77720c0a8f6d0f5b3f879e2a11a5b038967f36f39291e59b9ae294db2c2`
 - **Catalog Scheme**: `sema-catalog-v1`
 - **Pattern Count**: 642
 - **Unique Definition Count**: 642
-- **Verified Against Semantic Root**: `104b6891226063b0…`
+- **Verified Against Semantic Root**: `efef6b0182779480…`
 
 ## Usage
 
@@ -24,7 +24,7 @@ rules](../specification/schema.md) for how v3 also preserves placeholder binding
 import json
 
 # Agent A shares semantic-set root + scheme
-semantic_root_A = "104b6891226063b0ff39301e5ac07dd53e73aa1286f182ada75ceba6c9fa02be"
+semantic_root_A = "efef6b018277948076055bdab45b3f81dcea7b861a2b7845a5b8d78135811bd4"
 scheme_A = "sema-semantic-set-v1"
 
 # Agent B independently reads its local versioned roots
@@ -42,40 +42,39 @@ else:
 
 Breakdown of patterns by Civilization Layer and Functional Category.
 
-### Physics (22)
+### Physics (19)
 
 | Category | Count |
 | :--- | :---: |
-| Primitives | 15 |
+| Primitives | 13 |
 | Dynamics | 6 |
-| Time | 1 |
 
-### Mind (275)
+### Mind (277)
 
 | Category | Count |
 | :--- | :---: |
-| Strategy | 112 |
-| Reasoning | 103 |
-| Inference | 28 |
-| Memory | 18 |
+| Strategy | 109 |
+| Reasoning | 104 |
+| Inference | 33 |
+| Memory | 17 |
 | Dynamics | 14 |
 
-### Society (162)
+### Society (148)
 
 | Category | Count |
 | :--- | :---: |
-| Protocols | 97 |
+| Protocols | 82 |
 | Governance | 24 |
-| Dynamics | 20 |
-| Coordination | 12 |
+| Dynamics | 19 |
+| Coordination | 14 |
 | Economics | 9 |
 
-### Infrastructure (183)
+### Infrastructure (198)
 
 | Category | Count |
 | :--- | :---: |
-| Data Structures | 101 |
-| Primitives | 54 |
+| Data Structures | 102 |
+| Primitives | 67 |
 | Verification | 24 |
-| Dynamics | 3 |
+| Dynamics | 4 |
 | Safety | 1 |

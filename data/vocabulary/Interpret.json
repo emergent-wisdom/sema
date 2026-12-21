@@ -1,10 +1,7 @@
 {
   "handle": "Interpret",
   "gloss": "Deriving semantic meaning from raw signal",
-  "mechanism": "The cognitive {{think}} act of applying a semantic context to a raw {{datum}} or {{signal}} to extract {{value}}. Unlike `Translate`, which changes form, Interpret changes the abstraction level.",
-  "signature": [
-    "Think(Value)"
-  ],
+  "mechanism": "Apply {{think}} to a raw {{datum}} or {{signal}} under a stated semantic context to derive its meaning. A reading can also assess {{value}} when the question concerns worth or priority.",
   "invariants": [
     "An interpretation names the semantic context it was made under.",
     "Non-Destructive: the original signal is preserved."
@@ -15,33 +12,34 @@
     "supersedes": [
       "sema:Interpret#mh:SHA-256:c9ee95cb7bd89112c0976c66c31f75cabf366786a388ff3c2b35145890a05c3f",
       "sema:Interpret#mh:SHA-256:ff6daf0b5967deb7da11c1a2ea74ce7e6ab9baf6362a53045bff656b0c5671dc",
-      "sema:Interpret#mh:SHA-256:1d56fa332b01b617007c63b1dc7a717dde3455b0c1659bd4ab036ed82c1b17fa"
+      "sema:Interpret#mh:SHA-256:1d56fa332b01b617007c63b1dc7a717dde3455b0c1659bd4ab036ed82c1b17fa",
+      "sema:Interpret#mh:SHA-256:98b9bc57a5eeb7dc01599404ed2aabc5254d959a0a57b0377fb47c0a2aa26d29"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ],
     "related": [
-      "Meaningpause#421c",
-      "Termdrift#18ef"
+      "Meaningpause",
+      "Termdrift"
     ]
   },
   "failure_modes": [
-    "Context drift: a stored interpretation stays fixed while the semantic context it was made under changes, so a stale {{value}} reads as current."
+    "Context drift makes a stored interpretation appear current after its assumptions change."
   ],
-  "sema_id": "sema:Interpret#mh:SHA-256:98b9bc57a5eeb7dc01599404ed2aabc5254d959a0a57b0377fb47c0a2aa26d29",
-  "sema_ref": "Interpret#98b9",
-  "sema_stub": "98b9",
+  "sema_id": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18",
+  "sema_ref": "Interpret#a166",
+  "sema_stub": "a166",
   "dependencies": {
     "accepts": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937",
+      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
     },
-    "yields": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+    "references": {
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Mind",

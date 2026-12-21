@@ -1,6 +1,6 @@
 {
   "handle": "SolverManifest",
-  "mechanism": "A typed declaration of a {{solver}}'s identity and capabilities. It contains: 1. Name/ID (unique identifier), 2. Competencies (what problem types it handles), 3. Tool Access (what actions it can perform), 4. Cost Model (expected resource usage), 5. {{constraint}}s (what it must never do). Manifests enable runtime solver selection and composition. It serves as the boot-loader for worker mode.",
+  "mechanism": "Declare the {{solver}} identity, version, capabilities, tool access, expected costs and {{constraint}}s for runtime selection. A manifest can include a persona for a worker using one.",
   "gloss": "Typed solver identity and capability declaration",
   "failure_modes": [
     "Capability Inflation: Manifest claims more than solver can deliver.",
@@ -8,10 +8,9 @@
     "Missing Constraint: Manifest omits a critical limitation."
   ],
   "invariants": [
-    "Claims, not proofs: listed capabilities are assertions the solver has not demonstrated.",
+    "A capability declaration alone does not demonstrate that capability.",
     "Lists the tools available to the solver, and its cost model.",
-    "Versioned: a change of capabilities is a new version, not an edit.",
-    "Specifies a distinct persona or system prompt."
+    "Versioned: a change of capabilities is a new version, not an edit."
   ],
   "_meta": {
     "tier": 1,
@@ -21,16 +20,17 @@
       "sema:SolverManifest#mh:SHA-256:47aef05958dec89d4a0ccb6d8965d2bbd812dd8a3c10ef265f3150cfebee0384",
       "sema:SolverManifest#mh:SHA-256:47d424b51aac06ae90c6ab67ecd415876cf3feef3e2a18897fa8cc94b75399ff",
       "sema:SolverManifest#mh:SHA-256:15bc956376ad5741a0838b7a2a7e825df1f30849a484900dd42f0873b9059a92",
-      "sema:SolverManifest#mh:SHA-256:da6d0d4755028b576f0c8c53affe23afc54ac32221142e5cc79dedfab753b2f9"
+      "sema:SolverManifest#mh:SHA-256:da6d0d4755028b576f0c8c53affe23afc54ac32221142e5cc79dedfab753b2f9",
+      "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920",
-  "sema_ref": "SolverManifest#4ba8",
-  "sema_stub": "4ba8",
+  "sema_id": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad",
+  "sema_ref": "SolverManifest#d412",
+  "sema_stub": "d412",
   "data_schema": {
     "type": "object",
     "description": "Typed solver identity + capabilities.",
@@ -38,11 +38,14 @@
       "solver_id",
       "capabilities",
       "tools",
-      "cost_model"
+      "cost_model",
+      "version",
+      "constraints"
     ],
     "properties": {
       "solver_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "capabilities": {
         "type": "array",
@@ -68,14 +71,40 @@
       },
       "cost_model": {
         "type": "object",
-        "description": "What invoking it costs."
+        "description": "What invoking it costs.",
+        "minProperties": 1
+      },
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true
+      },
+      "version": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          }
+        ]
+      },
+      "persona": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Task-scoped role instructions for a worker adopting a persona."
       }
     }
   },
   "dependencies": {
     "references": {
       "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "solver": "sema:Solver#mh:SHA-256:a4478611882cced1b069f8dc551d401c74b35cefe02ed67d37d1aa135e19825b"
+      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b"
     }
   },
   "sema_layer": "Infrastructure",

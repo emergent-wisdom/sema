@@ -184,12 +184,20 @@ class TestRegistryLoadsDependenciesFromEdges(unittest.TestCase):
         self.assertIsNotNone(trigate)
         self.assertIn("dependencies", trigate)
 
-        # TriGate references Judge, Condition, Gate
-        refs = trigate["dependencies"].get("references", {})
-        ref_handles = [v.split("#")[0] for v in refs.values()]
-        self.assertIn("Judge", ref_handles)
-        self.assertIn("Condition", ref_handles)
-        self.assertIn("Gate", ref_handles)
+        # Check aliases and roles as well as target handles. The score and
+        # debt ledger participate in the gate. Its output is a Decision.
+        bindings = {
+            role: {alias: extract_handle_from_ref(ref) for alias, ref in edges.items()}
+            for role, edges in trigate["dependencies"].items()
+        }
+        self.assertEqual(
+            bindings,
+            {
+                "references": {"condition": "Condition", "gate": "Gate"},
+                "composes_with": {"judge": "Judge", "ledger": "Ledger"},
+                "yields": {"decision": "Decision"},
+            },
+        )
 
 
 class TestApplyCommand(unittest.TestCase):

@@ -1,6 +1,6 @@
 {
   "handle": "Status",
-  "mechanism": "The graded verification outcome type: Verified (the check passed), Falsified (the check failed), or Unknown (the check could not reach a definitive answer). Carries an optional reason field explaining the outcome. Distinct from Boolean (strict two-valued, no Unknown) and from Decision (three-valued with proceed/halt/debt operational semantics).",
+  "mechanism": "A check returns Verified when it passes, Falsified when it fails, or Unknown when it cannot decide. A reason may accompany the outcome. This result carries no routing instruction.",
   "gloss": "Graded verification outcome: Verified, Falsified, or Unknown",
   "data_schema": {
     "type": "object",
@@ -25,7 +25,7 @@
   },
   "invariants": [
     "Tri-valued: exactly one of {Verified, Falsified, Unknown}.",
-    "Unknown is not a failure: it is an honest absence of evidence, distinct from Falsified."
+    "Unknown records an inconclusive check and is distinct from Falsified."
   ],
   "_meta": {
     "tier": 0,
@@ -33,11 +33,14 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80"
     ]
   },
-  "sema_id": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-  "sema_ref": "Status#8e6f",
-  "sema_stub": "8e6f",
+  "sema_id": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
+  "sema_ref": "Status#7ad4",
+  "sema_stub": "7ad4",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

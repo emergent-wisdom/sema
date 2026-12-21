@@ -13,7 +13,7 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
-from interop import RATTLE, compact_json, peer
+from interop import RATTLE, compact_json, compiler_catalog, peer
 
 MAX = (1 << 32) - 1
 # Hashes from the parent and the earlier private review candidate. Rebuild
@@ -41,7 +41,46 @@ LIBRARIES = {
 }
 
 
+def check_rebindings(tool, rules, passing):
+    """Check all former Bootstrap definitions and rule IDs at the live protocol."""
+    compiled = {r["handle"]: r for r in map(json.loads, compiler_catalog().splitlines())}
+    assert compiled.keys() == rules.keys()
+    moved = 0
+    for name, row in rules.items():
+        historical = compiled[name]
+        ref = row["variant"]["ref"]
+        prior = historical["variant"]["ref"]
+        if prior == ref:
+            assert row == historical
+            continue
+        moved += 1
+        old_id = historical["variant_sha256"]
+        assert row["variant"] == {**historical["variant"], "ref": ref}
+        strict = dict(mode="strict", your_canonicalization=3, your_variant=old_id)
+        stale = tool("handshake", ref=prior, **strict)
+        assert stale["verdict"] == "HALT", name
+        mixed = tool("handshake", ref=ref, **strict)
+        assert mixed["verdict"] == "CONTRACT_MISMATCH" and not mixed["variant_checked"], name
+        tool("check", ref=ref, inputs=passing[name], your_variant=old_id, error=True)
+        tool("check", ref=prior, inputs=passing[name], your_variant=old_id, error=True)
+    assert moved == 554
+    root = tool("root")
+    former = tool(
+        "handshake",
+        ref="catalog",
+        mode="strict",
+        your_hash=root["catalog_root"],
+        your_scheme=root["catalog_root_scheme"],
+        your_canonicalization=3,
+        your_variant="482cc561795ac13aaedc0972e654e1ef17f0d8cdc4d1d538fd2a714694ac4047",
+    )
+    assert former["verdict"] == "CONTRACT_MISMATCH" and not former["variant_checked"]
+    print(f"Rejected {moved} obsolete Bootstrap definitions and stale rule bindings.")
+    return compiled
+
+
 def check_migration(tool, library, rules, passing, changes):
+    compiled = check_rebindings(tool, rules, passing) if library == "bootstrap" else rules
     revised = {c["handle"]: c for c in changes}
     assert len(changes) == len(revised)
     roots = tool("root")
@@ -52,17 +91,20 @@ def check_migration(tool, library, rules, passing, changes):
         for h, row in rules.items():
             ref = row["variant"]["ref"]
             new = row["variant_sha256"]
+            checkpoint = compiled[h]
+            original = checkpoint["variant_sha256"]
+            compiled_ref = checkpoint["variant"]["ref"]
             delta = revised.get(h)
             if delta:
-                assert delta["ref"] == ref and delta["review"].strip()
+                assert delta["ref"] == compiled_ref and delta["review"].strip()
                 assert row["variant"]["inputs"] == delta["inputs"]
-                assert new == delta["variant_sha256"] != delta["previous_variant_sha256"]
+                assert original == delta["variant_sha256"] != delta["previous_variant_sha256"]
                 old = delta.get(f"{edition}_variant_sha256", delta["previous_variant_sha256"])
                 old_inputs = delta.get(f"{edition}_inputs", delta["previous_inputs"])
             else:
-                old = new
-            prior.append([ref, old])
-            if old == new:
+                old = original
+            prior.append([compiled_ref, old])
+            if old == original:
                 continue
             refused.add(h)
             strict = dict(ref=ref, mode="strict", your_canonicalization=3)

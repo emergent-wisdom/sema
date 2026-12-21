@@ -1,10 +1,10 @@
 {
   "handle": "Kairos",
-  "mechanism": "Aggregates environmental signals (receptivity, system load, friction) to calculate a 'Readiness Potential'. Returns TRUE if the potential exceeds the sensitivity threshold.",
+  "mechanism": "Aggregate current signals such as receptivity, load and friction over window into readiness in [0,1]. Return true when sensitivity is zero or readiness strictly exceeds sensitivity.",
   "gloss": "Sensing the opportune moment",
   "invariants": [
     "Ephemerality: A True result at t=0 implies nothing about t+1.",
-    "Non-Compensatory: If the moment is wrong, more effort cannot fix it."
+    "Effort alone cannot change the verdict for a given observation and threshold. Reassess when conditions change."
   ],
   "parameters": [
     {
@@ -16,7 +16,7 @@
     {
       "name": "window",
       "type": "Duration",
-      "range": "unspecified",
+      "range": "positive durations",
       "description": "Observation window for aggregating readiness signals"
     }
   ],
@@ -26,11 +26,14 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "supersedes": [
+      "sema:Kairos#mh:SHA-256:c2974af7b4373bf066234b570699ff073e652f6e9eb72b43e9e544b9045fab05"
     ]
   },
-  "sema_id": "sema:Kairos#mh:SHA-256:c2974af7b4373bf066234b570699ff073e652f6e9eb72b43e9e544b9045fab05",
-  "sema_ref": "Kairos#c297",
-  "sema_stub": "c297",
+  "sema_id": "sema:Kairos#mh:SHA-256:bfdf068f4327204f279009c879cee838d90e6b117801d9748bab447933adb773",
+  "sema_ref": "Kairos#bfdf",
+  "sema_stub": "bfdf",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

@@ -1,13 +1,13 @@
 {
   "handle": "PUREOptimization",
   "gloss": "Deeply optimizing a solution across PURE dimensions",
-  "mechanism": "The PURE optimization specialization of the {{p_u_r_e}} framework: a multi-agent {{optimize}} strategy. It accepts a candidate {{solution}} that has already passed the {{pure_check}}. It {{decompose}}s the solution into four parallel streams, assigning a specialized {{polymorphic_solver}} to maximize each PURE metric: {{parsimony}} (Efficiency), {{novelty}} (Uniqueness), {{realizable}} (Feasibility), and {{expansive}} (Impact). The results are re-integrated via {{synthesis}} to find the {{pareto_front}} among competing improvements.",
+  "mechanism": "Start from a {{solution}} verified by {{pure_check}}. Use {{decompose}} to assign four independent streams to {{polymorphic_solver}} specialists. Apply {{optimize}} to {{parsimony}}, {{novelty}}, {{realizable}} and {{expansive}}. Combine proposals by {{synthesis}}, reassess each whole under {{p_u_r_e}} and keep the {{pareto_front}} of admissible results including the original among the candidates. Select one member under a stated rule.",
   "signature": [
     "Optimize(Solution)"
   ],
   "invariants": [
-    "Monotonic Improvement: The output score must be >= input score on all axes.",
-    "Non-Destructive: Optimization of one axis (e.g., Parsimony) must not break another (e.g., Realizable)."
+    "Each selected result scores at least as well as the original on every axis under the same criteria and scales.",
+    "Retain only candidates meeting every original viability criterion after integration."
   ],
   "failure_modes": [
     "Optimization Conflict: Making it more Novel makes it less Realizable (Requires trade-off negotiation).",
@@ -27,34 +27,38 @@
       "sema:PUREOptimization#mh:SHA-256:418000f8d7278a1d1b0aceacb02df522417a2591e3f54da9ff8f8b85d9857fa3",
       "sema:PUREOptimization#mh:SHA-256:ba53c7c867fde23274506fb80eb0e1913404bc902054cb2b46d0817ebe6a5a0d",
       "sema:PUREOptimization#mh:SHA-256:1bed0310eb0f63317d78d111be11f7f3dd78f5ec91bb442eaf7148287d411bb6",
-      "sema:PUREOptimization#mh:SHA-256:205b2c752f68fe87dde75b65cb848bdad8527dc5713180460e6441eac3b86be6"
+      "sema:PUREOptimization#mh:SHA-256:205b2c752f68fe87dde75b65cb848bdad8527dc5713180460e6441eac3b86be6",
+      "sema:PUREOptimization#mh:SHA-256:227215f5271a280c7d22f7bf0a3127433076a3acd418c5cd009a798638f4b878"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:PUREOptimization#mh:SHA-256:227215f5271a280c7d22f7bf0a3127433076a3acd418c5cd009a798638f4b878",
-  "sema_ref": "PUREOptimization#2272",
-  "sema_stub": "2272",
+  "sema_id": "sema:PUREOptimization#mh:SHA-256:20ca5d498626214a66feeb2443bb24784bc68151142e7dff84cf9dc206215ff9",
+  "sema_ref": "PUREOptimization#20ca",
+  "sema_stub": "20ca",
+  "postconditions": [
+    "Return one qualifying solution, retaining the incumbent when no improvement qualifies."
+  ],
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
     },
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "optimize": "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674",
+      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
+      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
       "pareto_front": "sema:ParetoFront#mh:SHA-256:e6f5d6269118c342b52699a99154c79dc1e7b39e04c12bafc2f605805c0dfd02",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
+      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
     },
     "references": {
-      "expansive": "sema:Expansive#mh:SHA-256:49a7bf9576c5a3c81c4287bf5be190e00f99b3a7bab94608ff441da0dc8018b3",
-      "novelty": "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a",
-      "p_u_r_e": "sema:PURE#mh:SHA-256:b65a673f236a094421e8ae7278ca0cc24a1de7b998caf26aef1e2022be1d0efd",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e",
-      "pure_check": "sema:PURECheck#mh:SHA-256:7149d03ad603bdc29e4bcc3137afdd789074a69441e5ebfffa7d7e82dd81fc30",
-      "realizable": "sema:Realizable#mh:SHA-256:2ed7d7f05fe50ff38d46631e5334f2229c4c1f1118e0576d88388b23a586d622"
+      "expansive": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
+      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
+      "p_u_r_e": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c",
+      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
+      "pure_check": "sema:PURECheck#mh:SHA-256:077d7e80d27a232c0e3e3e7b14645c059ea554900e2d04fbb6f9c7d1425a0cf3",
+      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f"
     }
   },
   "sema_layer": "Mind",

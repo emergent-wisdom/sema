@@ -4,7 +4,7 @@
   "mechanism": "Each planning cycle reviews at least one item on the {{roadmap}} beyond the current horizon. If a plan has held only near-horizon items for a stated number of cycles, the contraction is recorded and the horizon is reconsidered.",
   "invariants": [
     "Each planning cycle reviews at least one item beyond the current horizon.",
-    "A plan that has held only near-horizon items for the stated number of cycles is flagged."
+    "Flag the plan when it has contained only near-horizon items for at least near_only_limit consecutive cycles."
   ],
   "failure_modes": [
     "Horizon collapse: urgent work crowds out everything distant.",
@@ -22,14 +22,25 @@
       "Brakegrow",
       "Futurefold"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:HorizonReview#mh:SHA-256:9fd6a9d3ff0fbc2b0f1548965dd5de72d54a2533e70213027d6c7b608f6ef30a"
+    ]
   },
-  "sema_id": "sema:HorizonReview#mh:SHA-256:9fd6a9d3ff0fbc2b0f1548965dd5de72d54a2533e70213027d6c7b608f6ef30a",
-  "sema_ref": "HorizonReview#9fd6",
-  "sema_stub": "9fd6",
+  "sema_id": "sema:HorizonReview#mh:SHA-256:1e35eb189c839761a90ed02b0500ddd55b4ffd4a0acd9a18a627aff288513b61",
+  "sema_ref": "HorizonReview#1e35",
+  "sema_stub": "1e35",
+  "parameters": [
+    {
+      "name": "near_only_limit",
+      "type": "Integer",
+      "range": "[1, \u221e)",
+      "description": "Number of consecutive near-only planning cycles that triggers the flag."
+    }
+  ],
   "dependencies": {
     "references": {
-      "roadmap": "sema:Roadmap#mh:SHA-256:959d72fa090e38c0600aa4fc3db975a0a957b94913638a70da91351a18e733ae"
+      "roadmap": "sema:Roadmap#mh:SHA-256:1f23485c85d921322e29f5b58c1d314a1b7f9d40d70e53bfde274f92158daa5a"
     }
   },
   "sema_layer": "Mind",

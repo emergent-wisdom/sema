@@ -1,21 +1,21 @@
 {
   "handle": "Defer",
-  "mechanism": "Strategic postponement. When facing a decision under high uncertainty, run the {{epistemic_roi}} test on waiting: what would I learn, and would it change the decision? If yes, defer with a deadline; if no, decide now. Relies on {{prioritize}} to re-insert the task once the waiting condition is met.",
+  "mechanism": "Before postponing a {{decision}}, apply {{epistemic_roi}} to waiting. When postponement is justified, save the {{task}} and its context. Requeue it for reconsideration when the wake condition holds or the deadline arrives, whichever comes first. Use {{prioritize}} to rank the ready work.",
   "gloss": "Postponing decisions until more information available",
   "failure_modes": [
     "{{decision}} debt: deferred choices accumulate until the deadline forces rushed decisions.",
-    "Deferred into forgotten: the WakeUpCondition never fires and no deadline was set."
+    "An unmonitored condition or missed deadline can leave the task waiting indefinitely."
   ],
   "invariants": [
-    "Waiting passes the {{epistemic_roi}} test: some outcome of waiting changes the decision.",
+    "Defer only if some plausible outcome changes the action and the expected value of the information exceeds the cost of waiting.",
     "{{state}} preservation: {{context}} is saved for resumption.",
-    "Both a WakeUpCondition and a deadline are explicit. A condition may never fire; a deadline always does."
+    "Specify both a monitored wake condition and a deadline for resuming the decision."
   ],
   "preconditions": [
     "{{task}} is not urgent"
   ],
   "postconditions": [
-    "{{task}} queued"
+    "The deferred {{task}} is queued with saved context and both resumption triggers."
   ],
   "_meta": {
     "tier": 1,
@@ -23,24 +23,25 @@
     "supersedes": [
       "sema:Defer#mh:SHA-256:6460dcc0c5f0fd94cc3bcb7ff9bb4fe5eee0b5e1d3ea588b73f762bd4843a6b3",
       "sema:Defer#mh:SHA-256:2c34df90bea83ca4d3e6e530f852e034cf89c123732ff7835a2f883cce6c53aa",
-      "sema:Defer#mh:SHA-256:c09fcb90c93ac496f6f5daf9732163b3abe1c3ec3b3923705052c2188253cec8"
+      "sema:Defer#mh:SHA-256:c09fcb90c93ac496f6f5daf9732163b3abe1c3ec3b3923705052c2188253cec8",
+      "sema:Defer#mh:SHA-256:7c32a314cc801adf391bbf775b29c5d15e3e230aa80c38290231f1ca897bf0f7"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:Defer#mh:SHA-256:7c32a314cc801adf391bbf775b29c5d15e3e230aa80c38290231f1ca897bf0f7",
-  "sema_ref": "Defer#7c32",
-  "sema_stub": "7c32",
+  "sema_id": "sema:Defer#mh:SHA-256:a76632d18a665925e473805a4d0cca7c4b184acde7b397e1676e2e6611c62e36",
+  "sema_ref": "Defer#a766",
+  "sema_stub": "a766",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
-      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:b0d863d10c0d67edc218444b72c75f05127b899af6ac0295899b6506cba9acc7",
-      "prioritize": "sema:Prioritize#mh:SHA-256:99f0603f8984f4c94d02384248966603cf86d9ccf95ea62a7c481c3eccb694fd",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
+      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:e4c5a305bc920e1773c89f962fc97c46485bb9ea66e7534d3dc5420db9693e41",
+      "prioritize": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
     }
   },
   "sema_layer": "Mind",

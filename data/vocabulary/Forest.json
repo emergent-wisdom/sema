@@ -1,9 +1,9 @@
 {
   "handle": "Forest",
-  "mechanism": "A topology consisting of two or more independently-rooted {{tree}}s with no shared apex. Each constituent tree can be traversed standalone; the Forest is the named collection. Distinct from a single tree with many branches: a Forest has *no shared root*, so removing any one tree does not affect the others. Found in random-forest ensembles (ML), disjoint-set forests (union-find CS), process forests (OS sessions), multi-repo organizations (git), federated solver trees across organizations, and biological forests (where cross-tree links exist but do not create a shared apex). Variation across descendants concerns whether the trees are strictly disjoint or share substrate (mycorrhizal biology, content-addressed commons) and whether merge/split operations are supported (union-find).",
+  "mechanism": "A collection of independently rooted {{tree}}s without a common apex. Ancestry can be traversed within each tree independently. Optional cross_links may refer across trees without creating ancestry.",
   "gloss": "Topology of N independently-rooted trees with no shared apex",
   "invariants": [
-    "Multiplicity: a Forest contains at least two {{tree}}s; a single tree is not a forest.",
+    "Include at least two distinct {{tree}}s, each with a distinct root.",
     "Apex-disjoint: no node is an ancestor of any node in a different constituent tree.",
     "Tree-wellformedness: each constituent is itself a valid Tree (rooted, acyclic)."
   ],
@@ -16,9 +16,12 @@
       "trees": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "Refs to the constituent Tree instances"
+        "description": "Refs to the constituent Tree instances",
+        "minItems": 2,
+        "uniqueItems": true
       },
       "cross_links": {
         "type": "array",
@@ -34,15 +37,16 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Forest#mh:SHA-256:f19016a949d3a4a756dbe9a2a1001bb4eee77c6eabb3678fca9d594c27967bbe"
+      "sema:Forest#mh:SHA-256:f19016a949d3a4a756dbe9a2a1001bb4eee77c6eabb3678fca9d594c27967bbe",
+      "sema:Forest#mh:SHA-256:8432cd0407a2c1a964493f3864d6fd2a8fcb075c70bb46823edfd112489fcdc7"
     ]
   },
-  "sema_id": "sema:Forest#mh:SHA-256:8432cd0407a2c1a964493f3864d6fd2a8fcb075c70bb46823edfd112489fcdc7",
-  "sema_ref": "Forest#8432",
-  "sema_stub": "8432",
+  "sema_id": "sema:Forest#mh:SHA-256:9d4256456524ca0fb1d94160f7f6646e6531397ecf3d3db977cc07594bbb458b",
+  "sema_ref": "Forest#9d42",
+  "sema_stub": "9d42",
   "dependencies": {
     "references": {
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
     }
   },
   "sema_layer": "Infrastructure",

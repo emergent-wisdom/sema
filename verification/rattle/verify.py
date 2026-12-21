@@ -20,6 +20,7 @@ if sys.version_info < (3, 10):  # noqa: UP036 - direct use bypasses the package'
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1]))
 from verification.rattle.clause_coverage import read_cards, verify_coverage
+from verification.rattle.definition_history import CURRENT_SHA256, compiler_catalog
 
 COVERAGE = ROOT / "coverage.jsonl"
 SKILL_COVERAGE = ROOT / "skills/coverage.jsonl"
@@ -210,6 +211,15 @@ def assemble():
 
 def reconstruct():
     packages, mutants, names, pins = assemble()
+    # The current bindings must match the reviewed cards. The original bindings
+    # must reproduce the catalog recorded by the compiler. No program, input,
+    # fixture, generated file, output or mutation digest is translated.
+    require(pins["bootstrap"]["variants_sha256"] == CURRENT_SHA256, "Changed current catalog")
+    try:
+        recorded_catalog = compiler_catalog()
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Invalid Bootstrap migration: {error}") from error
+    pins["bootstrap"]["variants_sha256"] = sha(recorded_catalog)
     for key, value in pins.items():
         require(value == RECORD[key], f"Changed verification inputs for {key}")
     paths, _ = output_paths(packages)
@@ -226,6 +236,7 @@ def reconstruct():
         "Changed set of rejected functions",
     )
     print(f"Offline match for {len(names)} rules, both catalogs, examples, pilot and mutations.")
+    print("Current definition bindings reproduce the compiler catalog. No compiler ran here.")
     return packages, mutants, names
 
 

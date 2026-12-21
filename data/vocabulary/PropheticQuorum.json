@@ -1,37 +1,36 @@
 {
   "handle": "PropheticQuorum",
-  "mechanism": "A two-stage consensus protocol. Phase 1 (reality {{check}}): Agents receive a proposed action. Each runs a local {{simulation_trace}} to predict the outcome {{state}}. They vote to confirm they share the SAME prediction. If predictions diverge, the protocol halts for model alignment. Phase 2 ({{value}} judgment): Only after predictions match do agents vote on whether the predicted {{state}} is desirable. This ensures consensus is based on shared reality, not just shared language. It splits consensus into two phases: reality {{check}} (via regime sensing) and {{value}} judgment (via {{normative_judge}}).",
+  "mechanism": "Each participant forecasts the {{state}} after the same proposed action, for instance by {{simulation}} or a {{simulation_trace}}. Run a {{vote}} to {{check}} agreement on an outcome. Halt for model alignment on failure. Only after agreement vote on the {{value}} of that outcome. A {{normative_judge}} may inform the second phase.",
   "gloss": "Aligning predictions before aligning votes",
   "failure_modes": [
     "Model divergence (agents cannot agree on what will happen, so they never get to vote on the plan).",
     "High compute cost (N agents running N simulations)."
   ],
   "invariants": [
-    "Prediction Precedence: {{vote}} (reality) must pass before {{vote}} (desirability)",
-    "Shared Vision: Action cannot proceed if >X% of agents predict different outcomes"
+    "A valid prediction vote meeting prediction_threshold must precede the desirability vote on the same proposal and predicted outcome. Proceed only if both votes pass.",
+    "The fraction of distinct prediction participants reporting the chosen outcome must reach prediction_threshold. Confidence weights cannot replace this headcount."
   ],
   "preconditions": [
-    "Determinism level of {{simulation}} engine is high"
+    "At least two participants share the proposal, forecast horizon and a declared test for matching outcomes."
   ],
   "parameters": [
     {
       "name": "confidence_weighting",
       "type": "Boolean",
       "range": "{true, false}",
-      "description": "Weight votes by stated confidence"
+      "description": "Apply stated confidence in vote tallies under a declared rule, retaining the separate prediction headcount."
     },
     {
       "name": "prediction_threshold",
       "type": "Probability",
       "range": "[0.6, 0.95]",
-      "description": "Agreement level for valid prediction"
+      "description": "Minimum fraction of prediction participants matching the same outcome, inclusive."
     }
   ],
   "_meta": {
     "tier": 1,
     "related": [
       "Quorum",
-      "sema:SimulationTrace#mh:SHA-256:e778ab4f3e22ce60d3f822aeb249ae83007ad8cc505e476b01b4356f984aebd3",
       "RegimeSense"
     ],
     "ring": 1,
@@ -41,25 +40,26 @@
       "sema:PropheticQuorum#mh:SHA-256:1091d4dbc1638dc67cda263e645f50bda77352363ce4ea5dbf24c281781401ba",
       "sema:PropheticQuorum#mh:SHA-256:83cc35fdf3dbd331b9c44c9c7d34a0db335d339ecd75d62ad5923fb83e9b7503",
       "sema:PropheticQuorum#mh:SHA-256:fb6b841338e2ec6f9e0ad6afab1eb7b37128a778ce618fb95aebdbefdb791b57",
-      "sema:PropheticQuorum#mh:SHA-256:f7fff3a87881c7f923e067c30eee122443ae6ab47c2831edac0eccc1f1e01230"
+      "sema:PropheticQuorum#mh:SHA-256:f7fff3a87881c7f923e067c30eee122443ae6ab47c2831edac0eccc1f1e01230",
+      "sema:PropheticQuorum#mh:SHA-256:48dff35f7dffc84527caaa9f8a14dbeb6cae073db881d6863594ef75a57c2aff"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:PropheticQuorum#mh:SHA-256:48dff35f7dffc84527caaa9f8a14dbeb6cae073db881d6863594ef75a57c2aff",
-  "sema_ref": "PropheticQuorum#48df",
-  "sema_stub": "48df",
+  "sema_id": "sema:PropheticQuorum#mh:SHA-256:9dd09fa11bfe77cb48f5bd2da1238332e7c29fa57e612aac584ef1cafca248a4",
+  "sema_ref": "PropheticQuorum#9dd0",
+  "sema_stub": "9dd0",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:e18789d2ae0413d7f4a4429598f9a12c6f2b9fe4b515eef176d855dcadc0d987",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "vote": "sema:Vote#mh:SHA-256:6ba4208c942c637524fe4461b98d12fcdaae97eac84b07ddaeff170a16761b53"
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
+      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
+      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:4b08ffb293eb45100d86c64856927b25619830948a5ec0e198d435c1e215c66d",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6",
+      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
     }
   },
   "sema_layer": "Society",

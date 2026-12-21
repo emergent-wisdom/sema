@@ -1,38 +1,36 @@
 {
   "handle": "LatentWander",
-  "mechanism": "Offline processing mode where the agent explores its own {{latent_attachment}} embedding space, connecting distant concepts (Daydreaming). Used for memory consolidation and generating novel {{analogy_bridge}}s. It uses {{concept_blend}} during offline states to traverse the embedding space and discover non-obvious connections.",
+  "mechanism": "Explore a common embedding space offline, using compatible vectors such as those supplied by {{latent_attachment}}. Use {{concept_blend}} to seek distant connections and retain candidate {{analogy_bridge}}s internally for later evaluation.",
   "gloss": "Offline exploration of embedding space",
   "invariants": [
     "Drift: Exploration temperature > standard inference temperature",
-    "{{silence}}: No external output allowed during Wandering"
+    "Keep {{silence}} for external output throughout the declared wandering interval. End the mode at its time limit or on a stop signal."
   ],
   "_meta": {
     "tier": 3,
-    "related": [
-      "sema:ChaosDrift#mh:SHA-256:37fb483903b835dd8b676c0116087291bb055934f9a681e28a54268d2dea328c"
-    ],
     "ring": 2,
     "supersedes": [
       "sema:LatentWander#mh:SHA-256:7495cf0cb91d6ab477df1c7a2e207ff79b63fda9f173e8473f3f8c2d3a2a2cdc",
       "sema:LatentWander#mh:SHA-256:6e05bb981a6714f25dc0d5b2fca34054afdf721bec2e202c569cd96fb40a1a47",
-      "sema:LatentWander#mh:SHA-256:56dead268c6d318f7d711de29fe9f57bf52a7cb86650037f78017156e38c7906"
+      "sema:LatentWander#mh:SHA-256:56dead268c6d318f7d711de29fe9f57bf52a7cb86650037f78017156e38c7906",
+      "sema:LatentWander#mh:SHA-256:74c7ccbd21cf403b737b653da04a5c45fdc8b2825c7748630b5c6f9c2912f0d0"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_id": "sema:LatentWander#mh:SHA-256:74c7ccbd21cf403b737b653da04a5c45fdc8b2825c7748630b5c6f9c2912f0d0",
-  "sema_ref": "LatentWander#74c7",
-  "sema_stub": "74c7",
+  "sema_id": "sema:LatentWander#mh:SHA-256:ba0babba731258bed38971929f634f78d16698560b863e931c800d91f27bac43",
+  "sema_ref": "LatentWander#ba0b",
+  "sema_stub": "ba0b",
   "dependencies": {
     "references": {
-      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4e1a8d331a266c5ff283faba9b1c0d65c943dfa3b0f96f4b7deb5a76f9a171c6",
-      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:992d55f53109cbc5050a8ed96afe91121a85a664c6178ad136358e792ecbfa20",
-      "silence": "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f"
+      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4de4ce3f31ed90a835140f89966da144dc318f24514b02911a825396766b8e90",
+      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:e78a5da982482b83b6a6f23fedf5765adf65f1ae0210c0442789a1af3ee4bf4e",
+      "silence": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d"
     },
     "yields": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:cf62f5ead4f1aaa93a26feb06a9546035a93d1103cca1fccb1d4de5f08babc4a"
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:fffce2c157c803346132cf46a364e861cfad1b45c03f6b8c661b3aadfed2db9d"
     }
   },
   "sema_layer": "Mind",

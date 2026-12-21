@@ -37,13 +37,13 @@
       }
     }
   },
-  "mechanism": "{{protocol}} for announcing coordination failure. Failing {{agent}} broadcasts BREAK: {severity, reason, recoverable}. Partners must ACK. Coordination across the {{system}} terminates or pauses based on severity. Unacknowledged BREAK escalates to FAILED. It coordinates with retry logic to distinguish transient from permanent failures, optionally triggering ejection seat in catastrophic scenarios.",
+  "mechanism": "A failing {{agent}} announces a coordination interruption under a {{protocol}}. Send severity, reason and recoverability to each affected partner. Pause recoverable work or terminate it across the {{system}}. Escalate a missing acknowledgement to FAILED at the deadline.",
   "gloss": "Failure-announcement signal {severity, reason, recoverable}, ACK-required",
   "failure_modes": [
     "BREAK {{message}} itself fails to deliver ({{meta}}-failure).",
     "Partners disagree on recovery action.",
     "Cascading BREAKs overwhelm system.",
-    "Inaccurate completed_state leads to wrong compensation.",
+    "An inaccurate resumption record causes incorrect recovery.",
     "Timeout too short/long for ACK collection."
   ],
   "invariants": [
@@ -55,27 +55,27 @@
     "Running process"
   ],
   "postconditions": [
-    "Process halted",
-    "Resumption point saved"
+    "The announcing process is paused or terminated.",
+    "A recoverable pause records its resumption point."
   ],
   "parameters": [
     {
       "name": "break_signal",
       "type": "Enum",
-      "range": "{Silent, Loud, Cascade}",
-      "description": "How break propagates"
+      "range": "{Direct, Cascade}",
+      "description": "Notify affected partners directly or propagate through the declared coordination chain."
     },
     {
       "name": "failure_threshold",
       "type": "Integer",
-      "range": "[3, 10]",
-      "description": "Consecutive failures before breaking"
+      "range": "positive integers",
+      "description": "Consecutive failures required to trigger an announcement when a count policy applies."
     },
     {
       "name": "recovery_timeout",
       "type": "Duration",
-      "range": "[10s, 5min]",
-      "description": "Cool-off before reconnection attempt"
+      "range": "positive durations",
+      "description": "Deadline interval for partner acknowledgements measured from the announcement."
     }
   ],
   "_meta": {
@@ -88,19 +88,20 @@
     "supersedes": [
       "sema:Break#mh:SHA-256:1a63164e5ff06e60927f3e585fc003abab80eeb4002ccf075e3b53747318fa95",
       "sema:Break#mh:SHA-256:3c370fec3d297e00ea2321826e420a429f65fc5f5da5ac61b844c821aef41018",
-      "sema:Break#mh:SHA-256:c4d3f005992445b2307564e2fc00d684500c2b4239a9f06d4a17e302c8b039ff"
+      "sema:Break#mh:SHA-256:c4d3f005992445b2307564e2fc00d684500c2b4239a9f06d4a17e302c8b039ff",
+      "sema:Break#mh:SHA-256:5003e128ac02e7835d2094d72dc929ce4c96819b56ef167c2ca8da9f16aa402a"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Break#mh:SHA-256:5003e128ac02e7835d2094d72dc929ce4c96819b56ef167c2ca8da9f16aa402a",
-  "sema_ref": "Break#5003",
-  "sema_stub": "5003",
+  "sema_id": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
+  "sema_ref": "Break#99d6",
+  "sema_stub": "99d6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
       "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
       "meta": "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079",
       "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",

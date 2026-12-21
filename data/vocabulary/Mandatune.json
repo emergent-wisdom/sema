@@ -4,7 +4,7 @@
   "mechanism": "A mandate is a {{permission}} granted for a purpose under stated circumstances, and it records those circumstances. When one of them changes materially, the mandate is revisited with those who granted it before it is used again; the initial support is not treated as standing permission under the new conditions.",
   "invariants": [
     "The mandate records the circumstances it was granted under.",
-    "A material change in a recorded circumstance triggers a revisit before the mandate is used again."
+    "After a material change to a recorded circumstance, revisit the mandate with the grantors. Reuse it only under recorded current authority covering the proposed use in the changed circumstances."
   ],
   "failure_modes": [
     "Stale mandate: authority granted under old conditions is used under new ones.",
@@ -21,14 +21,17 @@
       "Consentrenew",
       "Sunsetkind"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Mandatune#mh:SHA-256:7d34ae7d3f9b6c68f618a8090869c42d58cbe0e7596713ca54516a123446a004"
+    ]
   },
-  "sema_id": "sema:Mandatune#mh:SHA-256:7d34ae7d3f9b6c68f618a8090869c42d58cbe0e7596713ca54516a123446a004",
-  "sema_ref": "Mandatune#7d34",
-  "sema_stub": "7d34",
+  "sema_id": "sema:Mandatune#mh:SHA-256:43bb4711e5f3001419d4bc1a5eaa04ba7ed834f1e7bab898534e4a9893789f30",
+  "sema_ref": "Mandatune#43bb",
+  "sema_stub": "43bb",
   "dependencies": {
     "references": {
-      "permission": "sema:Permission#mh:SHA-256:dd1d6ae125fa009be9d6fdbf2e036ba382ecf69407f780068cbde55318108b23"
+      "permission": "sema:Permission#mh:SHA-256:f6cbbe41792098de17a98ec62748d2c7a53e6ddc5e38d0413ddd393ba15b9ce9"
     }
   },
   "sema_layer": "Society",

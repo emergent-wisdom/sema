@@ -1,9 +1,9 @@
 {
   "handle": "LatentAttachment",
-  "mechanism": "Attaching a high-dimensional vector embedding (latent) to a symbolic pattern card. This allows agents to use 'Fuzzy Search' to find the card, while still using the 'Canonical Hash' for strict verification. It bridges the gap between LLM intuition and code execution. It binds a vector embedding to a {{concept_anchor}}, enabling semantic search without breaking the symbolic hash.",
+  "mechanism": "Bind a vector computed from a card to its {{concept_anchor}} as an external search aid. Record the producing model and version. Keep the vector outside the canonical content.",
   "gloss": "Vector embedding bound to a card without entering its hash",
   "failure_modes": [
-    "Model shift invalidates embeddings."
+    "Query and stored vectors use incompatible models or preprocessing."
   ],
   "invariants": [
     "The latent block is outside the canonical form: removing it leaves the hash unchanged.",
@@ -14,28 +14,29 @@
     "Embedding model is fingerprinted/versioned"
   ],
   "postconditions": [
-    "Pattern is discoverable via vector search"
+    "The card has a model-identified embedding available for indexing."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:LatentAttachment#mh:SHA-256:ab684573c68d4eb05cab650f17e6970a22e65e7d989b53db3281422785fbfec4",
-      "sema:LatentAttachment#mh:SHA-256:611a3563ef0da0825b34325dec6aef6ae050620c68436dacbb126bc98f97d4e6"
+      "sema:LatentAttachment#mh:SHA-256:611a3563ef0da0825b34325dec6aef6ae050620c68436dacbb126bc98f97d4e6",
+      "sema:LatentAttachment#mh:SHA-256:992d55f53109cbc5050a8ed96afe91121a85a664c6178ad136358e792ecbfa20"
     ],
     "path": [
-      "Mind",
-      "Memory"
+      "Infrastructure",
+      "Primitives"
     ]
   },
-  "sema_id": "sema:LatentAttachment#mh:SHA-256:992d55f53109cbc5050a8ed96afe91121a85a664c6178ad136358e792ecbfa20",
-  "sema_ref": "LatentAttachment#992d",
-  "sema_stub": "992d",
+  "sema_id": "sema:LatentAttachment#mh:SHA-256:e78a5da982482b83b6a6f23fedf5765adf65f1ae0210c0442789a1af3ee4bf4e",
+  "sema_ref": "LatentAttachment#e78a",
+  "sema_stub": "e78a",
   "dependencies": {
     "references": {
-      "concept_anchor": "sema:ConceptAnchor#mh:SHA-256:95cbc106b1950fc5848516078b0857ce0d98e15ccd3311a6a70ec1411b450f05"
+      "concept_anchor": "sema:ConceptAnchor#mh:SHA-256:471238f1fdfdeed70cd853ece68d7782f16e81b0b85ce21426fef462740a4c1f"
     }
   },
-  "sema_layer": "Mind",
-  "sema_category": "Memory"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

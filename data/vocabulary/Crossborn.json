@@ -1,10 +1,10 @@
 {
   "handle": "Crossborn",
   "gloss": "A distinction that appears only when several perspectives interact, credited to the interaction",
-  "mechanism": "When several perspectives work on the same question, as in a {{perspective_ensemble}}, each distinction that appears in the combined work is checked against each perspective taken alone. A distinction none of them contains alone is recorded as crossborn and credited to the interaction, together with the perspectives whose contact produced it.",
+  "mechanism": "Compare a distinction in joint work, such as a {{perspective_ensemble}}, with each contributing perspective\u2019s separate work on the same question. Look for prior equivalents under different labels. Record where the interaction introduced the distinction or leave its origin open.",
   "invariants": [
-    "A distinction is recorded as crossborn only if it is absent from every contributing perspective taken alone.",
-    "The perspectives whose interaction produced it are named."
+    "Credit the interaction only for a distinction present in the joint work, absent in each examined solo contribution, with all contributing perspectives checked.",
+    "Name the contributing perspectives and identify the interaction supporting the attribution."
   ],
   "failure_modes": [
     "Hidden origin: the distinction was present in one perspective and is credited to the interaction.",
@@ -23,15 +23,16 @@
     ],
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
-      "sema:Crossborn#mh:SHA-256:814f8269f79aa796377517db26fbbba3c8be6ea694581b2e07549bd5704f671b"
+      "sema:Crossborn#mh:SHA-256:814f8269f79aa796377517db26fbbba3c8be6ea694581b2e07549bd5704f671b",
+      "sema:Crossborn#mh:SHA-256:8304b2ce74fe2c07cacc140bd927ae04113a50afe520572540a71d733e65308c"
     ]
   },
-  "sema_id": "sema:Crossborn#mh:SHA-256:8304b2ce74fe2c07cacc140bd927ae04113a50afe520572540a71d733e65308c",
-  "sema_ref": "Crossborn#8304",
-  "sema_stub": "8304",
+  "sema_id": "sema:Crossborn#mh:SHA-256:61a343b3c7bf6bce9248e43f6119d82465eb8b51a118f51febd66850b4317d67",
+  "sema_ref": "Crossborn#61a3",
+  "sema_stub": "61a3",
   "dependencies": {
     "references": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:bf6d57ac23c47fa1ae54be9e4f9e0290c97a7af9f0b86e1c8aa8b8320d9a522c"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272"
     }
   },
   "sema_layer": "Mind",

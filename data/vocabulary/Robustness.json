@@ -15,8 +15,8 @@
     "tier": 1,
     "ring": 1,
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
     ],
     "supersedes": [
       "sema:Robustness#mh:SHA-256:1fa393f9475d2418957334a1802dd65a159d3e680673a0d10874a97e915da7bf"
@@ -30,6 +30,6 @@
       "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

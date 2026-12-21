@@ -1,10 +1,10 @@
 {
   "handle": "ChannelCheck",
   "gloss": "Do not read a quiet channel as agreement; check whether the parties are still connected",
-  "mechanism": "When a channel between parties goes quiet beyond a stated interval, the quiet is not taken as agreement or as health. An explicit check-in asks whether the parties are still connected and whether they agree, and the answer is recorded as agreement, disagreement, disconnection or no answer, just as {{silence}} is recorded as what it is.",
+  "mechanism": "After a channel stays quiet beyond a stated interval, ask about connectivity and agreement. Record the evidence for each. The observed quiet could reflect intentional {{silence}}, interruption or an unavailable party.",
   "invariants": [
     "A channel quiet beyond the stated interval gets an explicit check-in.",
-    "The check-in's result is recorded as agreement, disagreement, disconnection or no answer."
+    "Record agreement or disagreement only from an answer addressing the question. Record disconnection only with evidence of a lost connection. Otherwise record no answer on unresolved questions."
   ],
   "failure_modes": [
     "Comfortable silence: a lost connection is mistaken for harmony.",
@@ -22,14 +22,17 @@
       "Mosaicmap",
       "Quietsever"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:ChannelCheck#mh:SHA-256:3cebec10bded1ac4d90449f6f204dceec6f6ba3070a67ba0647c8bfe36adef64"
+    ]
   },
-  "sema_id": "sema:ChannelCheck#mh:SHA-256:3cebec10bded1ac4d90449f6f204dceec6f6ba3070a67ba0647c8bfe36adef64",
-  "sema_ref": "ChannelCheck#3ceb",
-  "sema_stub": "3ceb",
+  "sema_id": "sema:ChannelCheck#mh:SHA-256:d3196623b53adb008cb8d8e70ccbe39cf14697cf1af8b124d754f27697320848",
+  "sema_ref": "ChannelCheck#d319",
+  "sema_stub": "d319",
   "dependencies": {
     "references": {
-      "silence": "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f"
+      "silence": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d"
     }
   },
   "sema_layer": "Society",

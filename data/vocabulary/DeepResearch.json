@@ -1,6 +1,6 @@
 {
   "handle": "DeepResearch",
-  "mechanism": "An autonomous research pipeline with four stages: (1) Planning - decompose query into research questions, (2) Multi-Round Search - iteratively search, identify gaps, refine queries, (3) {{synthesis}} - integrate findings across sources, resolve contradictions, (4) Report - generate an analytical report with citations. Loops between search and synthesis until a round surfaces nothing new or the round bound is reached. Chains {{discover}} for breadth and {{retrieval_augment}} for depth, orchestrated by {{deep}}.",
+  "mechanism": "Plan subquestions. Search in rounds, identify gaps and refine the queries. Use {{discover}} for external leads, {{deep}} to investigate the same question more closely or {{retrieval_augment}} to supply material for a report. Apply {{synthesis}} across sources and record remaining disagreements. Deliver findings and limitations with citations.",
   "gloss": "Plan-search-synthesize-report research pipeline",
   "failure_modes": [
     "Source {{cognitive_bias}}: Over-relying on first sources found.",
@@ -8,17 +8,17 @@
     "Premature Closure: Stopping search before finding contradicting evidence."
   ],
   "invariants": [
-    "Findings are synthesized across sources that do not derive from one another.",
-    "More than one search round; the value is in the gap-detection between them.",
-    "Every claim in the report names the sources it rests on.",
-    "The loop ends on a dry round or the round bound, and which one is recorded."
+    "Base any multi-source conclusion on independent source lineages. Identify gaps and conflicts that remain unresolved.",
+    "Conduct at least two rounds and review gaps between rounds.",
+    "Tie every substantive claim to supporting sources or identify the evidence and reasoning for an inference.",
+    "After the first two rounds, stop at the first round with no new source or finding, or at the round cap, whichever occurs first. Record the stopping reason."
   ],
   "preconditions": [
-    "Access to external knowledge base",
+    "Access to sources relevant to the question.",
     "A question that one source cannot settle"
   ],
   "postconditions": [
-    "A report in which each claim names its sources",
+    "Deliver a report of findings and their supporting material or an explicit report of no findings.",
     "The reason the loop stopped is recorded"
   ],
   "_meta": {
@@ -28,26 +28,35 @@
       "sema:DeepResearch#mh:SHA-256:cbe339d17080d67469ea0b220f5142dc63862ea423da4a2253a89011696e1f8d",
       "sema:DeepResearch#mh:SHA-256:a0583250bce8e627c58247bd2dba4de9d9fb9ffabf0a36c66eceb7ddebee4577",
       "sema:DeepResearch#mh:SHA-256:52e2fdc1ac8c86d03f7ef1fb0c85eb3903d8c5f3769af094a61e6f028055ce0b",
-      "sema:DeepResearch#mh:SHA-256:c1f1dad991731eb1bbdef71a9fe0d7f81f96fec9acd4bee43419f800a67d4f92"
+      "sema:DeepResearch#mh:SHA-256:c1f1dad991731eb1bbdef71a9fe0d7f81f96fec9acd4bee43419f800a67d4f92",
+      "sema:DeepResearch#mh:SHA-256:2e2ba9173185caffc282ebbbaad3c5717a3720f8b6e3625dc1b13f166e481879"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:DeepResearch#mh:SHA-256:2e2ba9173185caffc282ebbbaad3c5717a3720f8b6e3625dc1b13f166e481879",
-  "sema_ref": "DeepResearch#2e2b",
-  "sema_stub": "2e2b",
+  "sema_id": "sema:DeepResearch#mh:SHA-256:cc45b10e518a8ecaaba5bf83ec7d1edc3bfa5578cdea3106f2ed4426b2d6f9e7",
+  "sema_ref": "DeepResearch#cc45",
+  "sema_stub": "cc45",
   "signature": [
     "Deep(Discover)"
   ],
+  "parameters": [
+    {
+      "name": "round_cap",
+      "type": "Integer",
+      "range": "integers at least 2",
+      "description": "Maximum number of search rounds, fixed before searching."
+    }
+  ],
   "dependencies": {
     "references": {
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "deep": "sema:Deep#mh:SHA-256:16b0cb8d6aa42a890215fb7a44e480c27360165de2249d205ee6c1b2d01896bb",
-      "discover": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:6f840cc4134b302b712d8f59dcca0c1b446c255369a8cea11031e884c16f3052",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "deep": "sema:Deep#mh:SHA-256:e539834e5fe8afd8a0983d8cf4d0623b441585a3b5dd68bc317736d212a6273d",
+      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
+      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:0a832ca86ca044867f2a10e9f49d9c69f02ca55918093ec0d1ff1d407b7d841f",
+      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
     }
   },
   "sema_layer": "Mind",

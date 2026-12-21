@@ -1,10 +1,10 @@
 {
   "handle": "FabricSharding",
-  "mechanism": "Applies {{shard}} across orthogonal dimensions (e.g., Spatial, Temporal, Semantic). Agents subscribe only to dimensions relevant to their function ('Slices'). It enables massive {{parallelize}} by decoupling {{state}} into orthogonal dimensions.",
+  "mechanism": "Use {{shard}} to partition {{state}} along two or more orthogonal dimensions. Agents subscribe to relevant slices so work can {{parallelize}} across independent partitions.",
   "gloss": "Interlocking state threads",
   "failure_modes": [
     "Cross-thread coordination latency grows with the number of dimensions a read spans.",
-    "False orthogonality: two dimensions correlate, so partitioning by both buys no parallelism."
+    "One dimension determines another and the second partition adds no useful separation."
   ],
   "invariants": [
     "The dimensions sharded across are orthogonal: a key in one does not determine a key in another.",
@@ -38,21 +38,22 @@
       "sema:FabricSharding#mh:SHA-256:7399195af56d8e2d611c2e3b004b990de8c838788156755bfeba1397080b125b",
       "sema:FabricSharding#mh:SHA-256:25d27106d786155e3fda6f31260d2a56bd2e936df771d7e5d755a65676f12248",
       "sema:FabricSharding#mh:SHA-256:c05779de54bf98bf74d926045c5bf864af5002a00aea3012b15553e345c5e9b3",
-      "sema:FabricSharding#mh:SHA-256:96e1a90c65365b0297a3090f67f2fc88422596a6efb4ecb2ad980c3d365d4216"
+      "sema:FabricSharding#mh:SHA-256:96e1a90c65365b0297a3090f67f2fc88422596a6efb4ecb2ad980c3d365d4216",
+      "sema:FabricSharding#mh:SHA-256:6c36fac832745c3067e93b49cf864db89a6c79927f2e15858526ac6d6966267b"
     ],
     "path": [
       "Society",
       "Protocols"
     ]
   },
-  "sema_id": "sema:FabricSharding#mh:SHA-256:6c36fac832745c3067e93b49cf864db89a6c79927f2e15858526ac6d6966267b",
-  "sema_ref": "FabricSharding#6c36",
-  "sema_stub": "6c36",
+  "sema_id": "sema:FabricSharding#mh:SHA-256:83434f31dfc7bbe954eb41d0381047cdcc0bf02b6a2535ce35211b5c38d61f81",
+  "sema_ref": "FabricSharding#8343",
+  "sema_stub": "8343",
   "dependencies": {
     "references": {
-      "parallelize": "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd",
-      "shard": "sema:Shard#mh:SHA-256:4d41232416e3d414c714e0892e8559c2180899b4c21c25af29984372220f8704",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "parallelize": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
+      "shard": "sema:Shard#mh:SHA-256:074f4c75e30f43753c3296d51b4fa899d7dbd9155d23ca23817c5d3c691e3757",
+      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
     }
   },
   "sema_layer": "Society",

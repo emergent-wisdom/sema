@@ -1,8 +1,8 @@
 {
   "handle": "Parsimony",
-  "mechanism": "A {{judge}} of structural necessity (Occam's Razor): does the minimum-complexity form of the artifact still perform its function? Applies wherever a definition, model, design, or decomposition needs to be tested for excess parts. The essential move is ablation \u2014 remove a component and see if the whole collapses \u2014 which works on theories, codebases, system designs, and cognitive schemas alike. Specific rating semantics (binary pass/fail, traffic-light ranges, ordinal ablation scores) belong on descendants or on the composing protocol; Parsimony itself names only the question and the ablation discipline. The signature Judge({{topology}}) reflects that the question operates over structural shape rather than quantitative score; an ablation is itself a topology operation, removing nodes and seeing whether the remaining shape still performs.",
+  "mechanism": "Use {{judge}} to assess the {{topology}} of a candidate against a stated function. Establish that the baseline performs it. Remove a component and reassess that same function under comparable conditions.",
   "invariants": [
-    "A component is necessary when removing it stops the whole performing its function."
+    "Claim individual necessity only when the baseline performs the stated function and removing that component alone prevents it."
   ],
   "signature": [
     "Judge(Topology)"
@@ -13,25 +13,26 @@
     "supersedes": [
       "sema:Parsimony#mh:SHA-256:1dd3e7108871db29b025e6266ad9f1ad39ba1d005a2d25a010be18e57f0f879c",
       "sema:Parsimony#mh:SHA-256:bbc62c0fd9b1d71a06a781b4e40cf2988b6e2b61a113bf62d7ebd3ad0f149351",
-      "sema:Parsimony#mh:SHA-256:6f4d4c0144ddc4f86a73c0acaaa293e26a5e60f57ec5a292bb7b6735eaf4c8f3"
+      "sema:Parsimony#mh:SHA-256:6f4d4c0144ddc4f86a73c0acaaa293e26a5e60f57ec5a292bb7b6735eaf4c8f3",
+      "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ]
   },
-  "sema_id": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e",
-  "sema_ref": "Parsimony#4df8",
-  "sema_stub": "4df8",
-  "gloss": "Complexity justification via Occams Razor",
+  "sema_id": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
+  "sema_ref": "Parsimony#42ac",
+  "sema_stub": "42ac",
+  "gloss": "Assess structural necessity by removing components",
   "failure_modes": [
     "Joint necessity missed: a set individually redundant and jointly required passes component-wise ablation.",
     "Ablation without a stated function: the test reports on whatever the observer exercised."
   ],
   "dependencies": {
     "references": {
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
+      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
     }
   },
   "sema_layer": "Mind",

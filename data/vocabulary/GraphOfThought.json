@@ -5,7 +5,7 @@
   "invariants": [
     "Acyclicity inherited from {{d_a_g}}: no reasoning step is its own ancestor.",
     "Fan-in permitted: a node may have multiple parent inferences, modeling evidence convergence.",
-    "Each node applies {{think}} once; repeated re-evaluation is a caller concern, not a topology property."
+    "In each pass evaluate every node once with {{think}}, after all its predecessors have supplied their results."
   ],
   "_meta": {
     "tier": 2,
@@ -17,19 +17,20 @@
     "supersedes": [
       "sema:GraphOfThought#mh:SHA-256:ccee7b6c5ea42d243d5921a7dfbf074ef9aba5212cff0714e4ce9019077c907d",
       "sema:GraphOfThought#mh:SHA-256:d1d584dba2c12ecbe922171f0519cc97d54fd4b04ffe8d2810122480e64c38b9",
-      "sema:GraphOfThought#mh:SHA-256:aff044b7909bc26511c42ece0cf090bd4d1f82431a5728e94fedcd2ad9733160"
+      "sema:GraphOfThought#mh:SHA-256:aff044b7909bc26511c42ece0cf090bd4d1f82431a5728e94fedcd2ad9733160",
+      "sema:GraphOfThought#mh:SHA-256:220a276fa1e3f9d6da5e5605b234003ed952eba67f83788962dd567fd56efdaa"
     ]
   },
   "signature": [
     "Think(DAG)"
   ],
-  "sema_id": "sema:GraphOfThought#mh:SHA-256:220a276fa1e3f9d6da5e5605b234003ed952eba67f83788962dd567fd56efdaa",
-  "sema_ref": "GraphOfThought#220a",
-  "sema_stub": "220a",
+  "sema_id": "sema:GraphOfThought#mh:SHA-256:0ef11ccd11c87ff003fa578485d510a48f25958e17460716198cc8f12e1b3065",
+  "sema_ref": "GraphOfThought#0ef1",
+  "sema_stub": "0ef1",
   "dependencies": {
     "composes_with": {
-      "d_a_g": "sema:DAG#mh:SHA-256:0c8ae9f4ab979af72ccf01ea840861e6e8473459598901236faf05294d5cb22b",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "d_a_g": "sema:DAG#mh:SHA-256:925b56e62fd33c9bd53ef7b6eee5edccb1c58c9b115968b5e3546ba5aaed694e",
+      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
     }
   },
   "sema_layer": "Mind",

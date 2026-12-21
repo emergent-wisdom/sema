@@ -22,14 +22,17 @@
       "Futureclaim",
       "Burdenlight"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Absentseat#mh:SHA-256:d6ab5c37a7f855568d7bd85dc78b01952df51a6f3abed10ae7fe67760cf61706"
+    ]
   },
-  "sema_id": "sema:Absentseat#mh:SHA-256:d6ab5c37a7f855568d7bd85dc78b01952df51a6f3abed10ae7fe67760cf61706",
-  "sema_ref": "Absentseat#d6ab",
-  "sema_stub": "d6ab",
+  "sema_id": "sema:Absentseat#mh:SHA-256:dee9b4f50a03f052f3a5d27025e7d2ec45c0259f941ee4aaad4a6df5ba9f3984",
+  "sema_ref": "Absentseat#dee9",
+  "sema_stub": "dee9",
   "dependencies": {
     "references": {
-      "role": "sema:Role#mh:SHA-256:262ab6d2c03de5beab24c98cb3168948a3bb043a6a81b68237ab53919d153999"
+      "role": "sema:Role#mh:SHA-256:92b173c8294206284e807031f73a3ab5c65dff37b6620543b49864963c83af7c"
     }
   },
   "sema_layer": "Society",

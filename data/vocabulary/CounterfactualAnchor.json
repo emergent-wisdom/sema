@@ -1,6 +1,6 @@
 {
   "handle": "CounterfactualAnchor",
-  "mechanism": "Freezes a prediction BEFORE observation. 1. Instantiate immutable Anchor (Expectation). 2. {{observe}} Reality. 3. Learning {{signal}} = Delta(Anchor, Reality). Prevents Hindsight {{cognitive_bias}} by forcing updates based on genuine surprise. It creates the static reference point against which {{surprisal_update}} measures the magnitude of the learning delta.",
+  "mechanism": "The {{agent}} fixes an expectation and comparison rule before using {{observe}} on the outcome. Compare the frozen expectation with the observation. The resulting {{signal}} can feed {{surprisal_update}} and expose hindsight {{cognitive_bias}}.",
   "gloss": "Freezing expectation to measure true surprise",
   "failure_modes": [
     "Hindsight Leakage: {{agent}} unconsciously adjusts the Anchor as data comes in.",
@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Anchor Immutability: The Anchor cannot be modified once the Observation phase begins",
-    "Delta Causality: Learning {{signal}} L = f(Anchor, Observation). No other inputs permitted during update",
+    "Compute the comparison {{signal}} from the pinned expectation and the observation alone under the predeclared rule.",
     "Temporal Ordering: Creation(Anchor) < Time(Observation)"
   ],
   "preconditions": [
@@ -17,8 +17,8 @@
     "Incoming observable event stream"
   ],
   "postconditions": [
-    "A quantified 'Surprisal' delta is recorded",
-    "Internal model weights/beliefs updated based on delta"
+    "A quantified prediction discrepancy is recorded.",
+    "The record identifies the expectation and observation used."
   ],
   "parameters": [
     {
@@ -43,29 +43,30 @@
       "sema:CounterfactualAnchor#mh:SHA-256:0d2b80d411934b06aeaca853ac89163d71f795c26aeff8e88766f18a829766b2",
       "sema:CounterfactualAnchor#mh:SHA-256:e7accd6c44e6cfb43cb51af464c4b2edaef05e7405ec8dd5d417fe62a00ef28d",
       "sema:CounterfactualAnchor#mh:SHA-256:47beed0df44f67298c1280151c25ed6f396e18dea5665ad650c5493501d8f548",
-      "sema:CounterfactualAnchor#mh:SHA-256:b8c3c5aca4a8adba07c19d0f6103387c6f7cf9b67ade40b412fa39e41fdb3adf"
+      "sema:CounterfactualAnchor#mh:SHA-256:b8c3c5aca4a8adba07c19d0f6103387c6f7cf9b67ade40b412fa39e41fdb3adf",
+      "sema:CounterfactualAnchor#mh:SHA-256:435c0c8fc20e0886da772bb89e16e81ed7e2c231eae38025f0aed2d3e0a2eebc"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
     ],
     "related": [
-      "Belongbend#31f2",
-      "Wonderdwell#d966"
+      "Belongbend",
+      "Wonderdwell"
     ]
   },
-  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:435c0c8fc20e0886da772bb89e16e81ed7e2c231eae38025f0aed2d3e0a2eebc",
-  "sema_ref": "CounterfactualAnchor#435c",
-  "sema_stub": "435c",
+  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:1247cc2e29127f4793526bd8ef34882dcc44ff0caab087ddc156e2500628df2e",
+  "sema_ref": "CounterfactualAnchor#1247",
+  "sema_stub": "1247",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96",
+      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
+      "observe": "sema:Observe#mh:SHA-256:ba494a109d1be75526c61ae323b12353ec40eb715fb22d8c3c61d8bed68c52a3",
       "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2"
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

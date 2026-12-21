@@ -26,7 +26,19 @@
             "type": "number"
           }
         },
-        "description": "Valid output range"
+        "description": "Declare at least one numeric endpoint. A missing endpoint is unbounded on that side.",
+        "anyOf": [
+          {
+            "required": [
+              "min"
+            ]
+          },
+          {
+            "required": [
+              "max"
+            ]
+          }
+        ]
       },
       "logic": {
         "type": "string",
@@ -38,17 +50,18 @@
   "gloss": "Deterministic valuation logic",
   "invariants": [
     "Determinism: same input always yields the same score.",
-    "Output falls within the declared `output_range`."
+    "Output satisfies every declared inclusive bound in output_range. If both are present the minimum is at most the maximum."
   ],
-  "sema_id": "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50",
-  "sema_ref": "ScoringFunction#c604",
-  "sema_stub": "c604",
+  "sema_id": "sema:ScoringFunction#mh:SHA-256:48cd623cf6bed4c93fab4c9a8908e2d214a96c9e0994670f0693a895d0efc4c9",
+  "sema_ref": "ScoringFunction#48cd",
+  "sema_stub": "48cd",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:ScoringFunction#mh:SHA-256:3de5b5abe572e4e8cd6c0d4ecc55889fd157f66fdab01b399c0eae0cbca0a99d",
-      "sema:ScoringFunction#mh:SHA-256:932eb89612c9b1e99ca1d6d66adf15bd8544505bc46059da946cb71aa52e23ec"
+      "sema:ScoringFunction#mh:SHA-256:932eb89612c9b1e99ca1d6d66adf15bd8544505bc46059da946cb71aa52e23ec",
+      "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50"
     ],
     "path": [
       "Infrastructure",
@@ -57,7 +70,7 @@
   },
   "dependencies": {
     "references": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Infrastructure",

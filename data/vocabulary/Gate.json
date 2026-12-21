@@ -1,12 +1,12 @@
 {
   "handle": "Gate",
   "mechanism": "Evaluates the truth-value of the target {{condition}} and yields a {{decision}}: proceed if the condition holds, halt if not, or debt (proceed with obligation recorded) when configured. Unlike a silent filter, a Gate produces a first-class Decision artifact that downstream systems can route on. Whether a halt stops only the item or the enclosing flow is a descendant's choice.",
-  "gloss": "Filter payload if the target condition is not met",
+  "gloss": "Issue a routing decision for a condition under a failure policy",
   "failure_modes": [
     "Silent Loss: Important data dropped without alerting the operator."
   ],
   "invariants": [
-    "Idempotent: Re-evaluating the gate with the same context yields the same result (within validity window).",
+    "Repeatability: the same inputs, context and policy within their validity window yield the same routing choice.",
     "Every evaluation yields a first-class {{decision}}, including a false one."
   ],
   "parameters": [
@@ -22,22 +22,23 @@
     "ring": 0,
     "supersedes": [
       "sema:Gate#mh:SHA-256:206dc9be76b20fcc7c96b06c6c9eb8ce243565d02ce064b4206caaa46871a96d",
-      "sema:Gate#mh:SHA-256:bc636a863f99226e579fa58c6016053d5940510270fe7b4f3314a418408728e8"
+      "sema:Gate#mh:SHA-256:bc636a863f99226e579fa58c6016053d5940510270fe7b4f3314a418408728e8",
+      "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ]
   },
-  "sema_id": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-  "sema_ref": "Gate#664d",
-  "sema_stub": "664d",
+  "sema_id": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434",
+  "sema_ref": "Gate#9523",
+  "sema_stub": "9523",
   "dependencies": {
     "references": {
       "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
     }
   },
   "sema_layer": "Infrastructure",

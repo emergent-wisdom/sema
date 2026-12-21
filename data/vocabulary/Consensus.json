@@ -1,59 +1,54 @@
 {
   "handle": "Consensus",
-  "mechanism": "A distributed protocol allowing a set of agents to agree on a single data value or state transition. It orchestrates {{vote}} exchange and uses {{quorum}} to validate the result. It ensures safety and liveness in an adversarial network, accepting a {{proposal}} and yielding a {{value}}.",
+  "mechanism": "A defined group seeks a single decision on a {{proposal}}. Declare the fault model, communication assumptions and progress conditions. A {{vote}} with a {{quorum}} can contribute to the protocol. A participation count alone does not establish agreement.",
   "gloss": "Distributed agreement process",
   "failure_modes": [
-    "Split Brain: Network partition causes two subgroups to reach different {{value}}s.",
+    "A partition lets different groups commit conflicting decisions.",
     "Liveness Failure: The system stalls and never reaches agreement on the {{proposal}}.",
     "Sybil Attack: One malicious actor creates multiple identities to sway the {{vote}}.",
     "Byzantine Failure: Agents lying or acting maliciously to prevent consensus."
   ],
   "invariants": [
-    "Agreement: All correct agents who decide must decide the same {{value}}.",
-    "Validity: If all agents propose V, then the {{value}} must be V.",
-    "Termination: Eventually, every correct agent decides on a {{value}}."
+    "Under the declared safety assumptions, all correct participants who decide agree on one result.",
+    "If every participant proposed the same result, any decision must equal it.",
+    "Under the declared progress and fault assumptions every correct participant eventually decides."
   ],
   "preconditions": [
-    "Group of agents is defined (Membership List)",
+    "At least two participants and the criteria for correct participation are defined.",
     "Communication channel is available",
     "{{proposal}} received"
   ],
   "postconditions": [
-    "A single {{value}} is committed to the shared state",
-    "All agents are notified of the {{value}}"
+    "A completed round commits one decision to shared state.",
+    "The decision is made available to the participants."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
-    "related": [
-      "Sync"
-    ],
     "caution": "Governance decisions susceptible to coordinated voting blocs.",
     "supersedes": [
       "sema:Consensus#mh:SHA-256:7216e0e528262020ff05fa26124a8db9fcb14613fde05ddd0b2eb393958c4211",
       "sema:Consensus#mh:SHA-256:b862129bd2b8e4a8aa030b4a62a57343385ee7e3863a0639a3563c9800da75f7",
       "sema:Consensus#mh:SHA-256:45f490890803e907aa12e85c4751fed8e7f7273f4530fa35f5bd1713a46e3630",
       "sema:Consensus#mh:SHA-256:ec3034a2309a89ac077741967abce0cc1301ec49028d96203c9b6403348f1540",
-      "sema:Consensus#mh:SHA-256:b9a51a8b58edf41b9990f962ee403dbc03c6dd380d6bf178cf5403666ec77d32"
+      "sema:Consensus#mh:SHA-256:b9a51a8b58edf41b9990f962ee403dbc03c6dd380d6bf178cf5403666ec77d32",
+      "sema:Consensus#mh:SHA-256:01ac4767cb432556d48461ff65dc553651ec559f28b7e438d55a292ea0c6106e"
     ],
     "path": [
       "Society",
       "Coordination"
     ]
   },
-  "sema_id": "sema:Consensus#mh:SHA-256:01ac4767cb432556d48461ff65dc553651ec559f28b7e438d55a292ea0c6106e",
-  "sema_ref": "Consensus#01ac",
-  "sema_stub": "01ac",
+  "sema_id": "sema:Consensus#mh:SHA-256:e6196848c19df7e09103436d94c2d306a3d85477a0519466aedee0f001660f90",
+  "sema_ref": "Consensus#e619",
+  "sema_stub": "e619",
   "dependencies": {
     "accepts": {
-      "proposal": "sema:Proposal#mh:SHA-256:5d0a98055eef6c963d4c9ec0403cac243720ce8927398032c19b4f5d8cc94506"
+      "proposal": "sema:Proposal#mh:SHA-256:daa28163aeec00af97782e6ce512b7cb4a0822b41e2516907c2253f7b3e8850d"
     },
     "composes_with": {
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "vote": "sema:Vote#mh:SHA-256:6ba4208c942c637524fe4461b98d12fcdaae97eac84b07ddaeff170a16761b53"
-    },
-    "yields": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
+      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
     }
   },
   "sema_layer": "Society",

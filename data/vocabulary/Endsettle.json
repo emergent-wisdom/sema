@@ -20,16 +20,19 @@
     "tier": 2,
     "related": [
       "Successiongift",
-      "TaskLifecycle#5591"
+      "TaskLifecycle"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:Endsettle#mh:SHA-256:d7165f9f862f7001866103ac29399bc7dc4e16c2ee5089b43c049dfd22ee473b"
+    ]
   },
-  "sema_id": "sema:Endsettle#mh:SHA-256:d7165f9f862f7001866103ac29399bc7dc4e16c2ee5089b43c049dfd22ee473b",
-  "sema_ref": "Endsettle#d716",
-  "sema_stub": "d716",
+  "sema_id": "sema:Endsettle#mh:SHA-256:a499f29883214212b4f8f09680cfb13590691960c25fae259c6b4ca2a9f39eb8",
+  "sema_ref": "Endsettle#a499",
+  "sema_stub": "a499",
   "dependencies": {
     "references": {
-      "handoff": "sema:Handoff#mh:SHA-256:1323eea000780c4fc715bcc90b5ea28d6353c780ad561e86aeff723855650ab5"
+      "handoff": "sema:Handoff#mh:SHA-256:0827f524d6889a7e6bcbefd7a0ad63fbbb97d0af0b9312c09bd4e6349a0fc905"
     }
   },
   "sema_layer": "Mind",

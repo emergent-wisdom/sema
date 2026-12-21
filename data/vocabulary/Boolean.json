@@ -1,6 +1,6 @@
 {
   "handle": "Boolean",
-  "mechanism": "The primitive true/false type. A Boolean value is one of exactly two mutually exclusive members: true or false. Used as the output type of schema-validation and as the evaluation return of conditional traits. Distinct from the three-state Decision (proceed/halt/debt) and from the graded Status (verified/falsified/unknown): Boolean admits no middle value.",
+  "mechanism": "Exactly one of true and false. Schema validation yields this type. An inconclusive status and a choice of action are separate outcomes.",
   "gloss": "Binary truth value \u2014 true or false",
   "data_schema": {
     "type": "object",
@@ -24,11 +24,14 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Boolean#mh:SHA-256:981efb73fe1629d491f83db8c4b9bbc05284d7ddb76e71222d83be8d2176d9be"
     ]
   },
-  "sema_id": "sema:Boolean#mh:SHA-256:981efb73fe1629d491f83db8c4b9bbc05284d7ddb76e71222d83be8d2176d9be",
-  "sema_ref": "Boolean#981e",
-  "sema_stub": "981e",
+  "sema_id": "sema:Boolean#mh:SHA-256:c6c06a0c39aa25693da5632cdccba62051fad67009b89bd210d4a56ba0d82a26",
+  "sema_ref": "Boolean#c6c0",
+  "sema_stub": "c6c0",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

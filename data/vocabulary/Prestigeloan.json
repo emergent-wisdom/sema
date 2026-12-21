@@ -19,16 +19,19 @@
     "tier": 2,
     "related": [
       "Statuslens",
-      "GenealogicalTrace#8c7f"
+      "GenealogicalTrace"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Prestigeloan#mh:SHA-256:7f65c759c376cb6e2b949825b32d87dc0c4f6b010c1e250893fd769c0c6ca863"
+    ]
   },
-  "sema_id": "sema:Prestigeloan#mh:SHA-256:7f65c759c376cb6e2b949825b32d87dc0c4f6b010c1e250893fd769c0c6ca863",
-  "sema_ref": "Prestigeloan#7f65",
-  "sema_stub": "7f65",
+  "sema_id": "sema:Prestigeloan#mh:SHA-256:ed7aa481aecfb4e99045b376e87f62ac1e708fe5a89091c765d391e2ea6764af",
+  "sema_ref": "Prestigeloan#ed7a",
+  "sema_stub": "ed7a",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:9d571de25c969ba91b52cd4623fe33348d0b20778e7242209dc553ade2933b5c"
     }
   },
   "sema_layer": "Mind",

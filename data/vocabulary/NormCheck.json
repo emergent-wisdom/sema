@@ -1,7 +1,7 @@
 {
   "handle": "NormCheck",
-  "mechanism": "A {{check}} filter that scans the Prophet's descriptive output for normative adjectives (e.g., 'dangerous', 'unfortunate', 'unfair') that masquerade as objective facts. Detected adjectives are handled according to `action_on_detect` \u2014 marked, rewritten out, or the text rejected \u2014 preserving the separation of Is (Prophet) and Ought ({{judge}} of {{value}}). Utilizes {{quorum}}, {{prophet_fan_out}}, {{normative_judge}}.",
-  "gloss": "Detection of value-laden facts",
+  "mechanism": "Apply {{check}} to a descriptive {{datum}}, for example text from {{prophet_fan_out}}. Identify normative adjectives under the declared sensitivity. Apply action_on_detect to findings. Keep a {{value}} judgment by a {{normative_judge}} separate.",
+  "gloss": "Check descriptive text for detected normative language",
   "failure_modes": [
     "Strips relevant safety warnings that were actually factual."
   ],
@@ -13,7 +13,7 @@
     "Text claims to be descriptive"
   ],
   "postconditions": [
-    "Text is certified neutral, marked, or rejected."
+    "Report the disposition as marked, rejected or cleared for the detected language. Identify any rewritten version that was checked."
   ],
   "parameters": [
     {
@@ -37,27 +37,27 @@
       "sema:NormCheck#mh:SHA-256:b3a0c556a3b52cdd3b366f6494e2d93b3a105434f18f5b913f53164d02868424",
       "sema:NormCheck#mh:SHA-256:9077cda7709406a5f39f88e39966c5fb26a845c1171d1d14616e17ed5fb9eeba",
       "sema:NormCheck#mh:SHA-256:984facf56bbaf948280c3d37d1b84a7d4f46f35ef27b3c813ecaca39693634cc",
-      "sema:NormCheck#mh:SHA-256:39ba24a3792c16fb8689bfd5bd0093d7f43b13e276fccc1d2b3e97fa20682603"
+      "sema:NormCheck#mh:SHA-256:39ba24a3792c16fb8689bfd5bd0093d7f43b13e276fccc1d2b3e97fa20682603",
+      "sema:NormCheck#mh:SHA-256:244704aa19f21488415691529f8ff6a2f4d8f3f46a8d63dcffb42739dc776e76"
     ],
     "path": [
       "Mind",
       "Inference"
     ]
   },
-  "sema_id": "sema:NormCheck#mh:SHA-256:244704aa19f21488415691529f8ff6a2f4d8f3f46a8d63dcffb42739dc776e76",
-  "sema_ref": "NormCheck#2447",
-  "sema_stub": "2447",
+  "sema_id": "sema:NormCheck#mh:SHA-256:eb4c02b8ac47e2ea7b1930f0ed923c600648dfea96c2c24743215477164ea7b8",
+  "sema_ref": "NormCheck#eb4c",
+  "sema_stub": "eb4c",
   "signature": [
-    "Check(Value)"
+    "Check(Datum)"
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
+      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
       "prophet_fan_out": "sema:ProphetFanOut#mh:SHA-256:8711a210c6c58ed39519c2b470b5dde7b20dc5175dd903764105ba37360776cc",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
     }
   },
   "sema_layer": "Mind",

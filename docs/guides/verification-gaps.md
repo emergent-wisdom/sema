@@ -91,6 +91,11 @@ all 642 Bootstrap words and all 184 skills. Each has at least one open clause.
 A local mint can have no review or executable check at all. Older clients may
 omit the label. Absence of a label cannot establish completeness.
 
+For several questions about the same word, use the [Claims manual](../manuals/claims.md).
+For example, `./sema claims Rollout` separates obeying a stop from
+successfully undoing every prior effect. A complete log of failures can
+establish the first and contradict the second.
+
 ## Two agents, one dependency
 
 1. An agent sends a passing `Reason` result. The receiver finds `Think` in
@@ -346,13 +351,13 @@ The operator still owns the decision.
 
 ### 21. Quorum · Predicate passed
 
-[Different readings of the same wording](../../verification/rattle/fixtures/interpretations.jsonl#L21)
+[Participation confused with approval](../../verification/rattle/fixtures/interpretations.jsonl#L21)
 
 **Sender** “Three people participated. The proposal is approved.”
 
-**What can go wrong** — The count meets the inclusive threshold. Neither an affirmative vote count nor a majority follows. A peer may also interpret exceeds strictly.
+**What can go wrong** — Three eligible participants meet the threshold of three. All three could have voted against the proposal. The earlier wording about exceeding the threshold was ambiguous.
 
-**Receiver** — Agree on participation versus approval and the threshold comparison. Inspect actual ballots and the Vote result.
+**Receiver** — Use the inclusive threshold. Inspect the ballots and the Vote decision rule before inferring approval.
 
 ### 22. Oracle · Predicate passed
 

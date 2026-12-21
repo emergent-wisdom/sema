@@ -1,6 +1,6 @@
 {
   "handle": "Jester",
-  "mechanism": "A communication strategy that wraps a high-entropy {{critique}} inside a semantic {{incongruity}}. It is used to deliver negative feedback or reveal contradictions without triggering the recipient's defensive filtering or causing a coordination {{break}}. It prioritizes relationship maintenance over tone consistency.",
+  "mechanism": "Convey a recognizable {{critique}} through {{incongruity}} between an expectation and what occurred. Keep the issue and its target clear while aiming to preserve the relationship.",
   "gloss": "Delivering critique via incongruity to minimize social friction",
   "_meta": {
     "tier": 2,
@@ -8,7 +8,8 @@
     "supersedes": [
       "sema:Jester#mh:SHA-256:bc5045fce9b9265838e8e9e8df40d00bab11be85752235307be0dc403ee5abae",
       "sema:Jester#mh:SHA-256:0c49122270f0f4e06d731097b2fdb8a60832060cb71f41399604c2df5e6d4c49",
-      "sema:Jester#mh:SHA-256:f522237dc5b40326d18da8462f9f82c07547500d7e37cf2a6b11806e2bb8763d"
+      "sema:Jester#mh:SHA-256:f522237dc5b40326d18da8462f9f82c07547500d7e37cf2a6b11806e2bb8763d",
+      "sema:Jester#mh:SHA-256:1becc880f882693433654cc3572a4bf812d375000f0ae21640e5775a86b74005"
     ],
     "path": [
       "Mind",
@@ -16,14 +17,13 @@
     ],
     "caution": "Built to get critique past the recipient's defensive filtering \u2014 keep it to honest feedback, never to slip content past consent or a safety filter."
   },
-  "sema_id": "sema:Jester#mh:SHA-256:1becc880f882693433654cc3572a4bf812d375000f0ae21640e5775a86b74005",
-  "sema_ref": "Jester#1bec",
-  "sema_stub": "1bec",
+  "sema_id": "sema:Jester#mh:SHA-256:b17c700ddda4fd5dfc4d2c7d22ee0a6245f8aeb9fe6ce6ff76e3e5cf83bf4f65",
+  "sema_ref": "Jester#b17c",
+  "sema_stub": "b17c",
   "dependencies": {
     "references": {
-      "break": "sema:Break#mh:SHA-256:5003e128ac02e7835d2094d72dc929ce4c96819b56ef167c2ca8da9f16aa402a",
-      "critique": "sema:Critique#mh:SHA-256:646b71acb10a6b7f0874f3d5c7977c44d253f29f9c1231c974d85c7fba131980",
-      "incongruity": "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc"
+      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
+      "incongruity": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab"
     }
   },
   "sema_layer": "Mind",

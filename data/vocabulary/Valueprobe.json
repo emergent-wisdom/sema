@@ -22,14 +22,17 @@
       "Edgehold",
       "Doubleloop"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Valueprobe#mh:SHA-256:7aa285f32033490cfd7b44a769d799505fb082dd30d2c90cd6685b651c5e84bf"
+    ]
   },
-  "sema_id": "sema:Valueprobe#mh:SHA-256:7aa285f32033490cfd7b44a769d799505fb082dd30d2c90cd6685b651c5e84bf",
-  "sema_ref": "Valueprobe#7aa2",
-  "sema_stub": "7aa2",
+  "sema_id": "sema:Valueprobe#mh:SHA-256:f992ee0b0a5cec447947f1f8c059e0d7df12e3f76355449268a15669256c2326",
+  "sema_ref": "Valueprobe#f992",
+  "sema_stub": "f992",
   "dependencies": {
     "references": {
-      "explore_exploit": "sema:ExploreExploit#mh:SHA-256:218caa1bcd426b768ebb675c78bc12e55581367814b2b2397383bb3e3e4dcdbc"
+      "explore_exploit": "sema:ExploreExploit#mh:SHA-256:9e14463c59ba911c65adaef65e8ff0c20c4cd9d00619415b68dbbea78c94a09a"
     }
   },
   "sema_layer": "Mind",

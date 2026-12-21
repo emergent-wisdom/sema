@@ -1,6 +1,6 @@
 {
   "handle": "Aesthetics",
-  "mechanism": "A scalar {{metric}} representing the fit between an {{artifact}} and the subjective preference priors of a human observer (e.g., harmony, {{parsimony}}, style). Used to optimize solutions for social acceptance when functional utility is equal.",
+  "mechanism": "Rate an {{artifact}} against the stated preferences of a human observer or audience using a scalar {{metric}} for an axis such as harmony, {{parsimony}} or style.",
   "gloss": "Optimization for human subjective preference",
   "_meta": {
     "tier": 1,
@@ -8,23 +8,25 @@
     "supersedes": [
       "sema:Aesthetics#mh:SHA-256:0be2872e5fb0b634fca2f99bbba9349d658f95bdae5c2e1106f67a0f2a1e918c",
       "sema:Aesthetics#mh:SHA-256:dec7fd021c6ea415d7c2faea038305f9455908626f07349582e24a8c6a6d51b8",
-      "sema:Aesthetics#mh:SHA-256:a65e795b90ed206a92837c2b7fda0cd7c544754185fd85240fc8eb1193ceb425"
+      "sema:Aesthetics#mh:SHA-256:a65e795b90ed206a92837c2b7fda0cd7c544754185fd85240fc8eb1193ceb425",
+      "sema:Aesthetics#mh:SHA-256:6f6de47c2320dbffb7fb264ddeddbedaed8017e8601a6ffd50826e10e5d24a67"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ]
   },
-  "sema_id": "sema:Aesthetics#mh:SHA-256:6f6de47c2320dbffb7fb264ddeddbedaed8017e8601a6ffd50826e10e5d24a67",
-  "sema_ref": "Aesthetics#6f6d",
-  "sema_stub": "6f6d",
+  "sema_id": "sema:Aesthetics#mh:SHA-256:f7107cc65201658b633a73c0fd81c70da8d201296c6a80bb41cc7c8c3bbf33f0",
+  "sema_ref": "Aesthetics#f710",
+  "sema_stub": "f710",
   "data_schema": {
     "type": "object",
-    "description": "An aesthetic assessment \u2014 a metric-shaped artifact capturing perceived beauty/quality on a defined scale.",
+    "description": "A subjective preference rating for a particular artifact, audience and axis.",
     "properties": {
       "axis": {
         "type": "string",
-        "description": "Which aesthetic dimension is being rated"
+        "description": "Which aesthetic dimension is being rated",
+        "pattern": "\\S"
       },
       "score": {
         "type": "number",
@@ -39,18 +41,34 @@
           "max": {
             "type": "number"
           }
-        }
+        },
+        "required": [
+          "min",
+          "max"
+        ]
+      },
+      "artifact_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The version being rated."
+      },
+      "preference_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The preferences or audience for this rating."
       }
     },
     "required": [
       "axis",
       "score",
-      "normalized_range"
+      "normalized_range",
+      "artifact_ref",
+      "preference_ref"
     ]
   },
   "invariants": [
     "Names the `axis` it scores.",
-    "Carries the `normalized_range` the score is expressed in.",
+    "State the inclusive normalized_range with min below max. The score lies in that interval.",
     "Measures observer preference, not {{artifact}} quality."
   ],
   "failure_modes": [
@@ -61,7 +79,7 @@
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e"
+      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,10 +1,10 @@
 {
   "handle": "DesignArchitect",
-  "mechanism": "The strategic agent responsible for formulating a {{mechanistic_design_proposal}}. It uses the adversarial method to robustify the design: defending it via {{steelman_check}} and attacking it via {{pre_mortem}}. It integrates with {{strategy}} to project future impact and uses {{translate}} and {{summarize}} to refine the final output for clarity.",
+  "mechanism": "Draft a {{mechanistic_design_proposal}}. State its strongest supporting case and project its consequences using {{strategy}}. Use {{pre_mortem}} to identify failure scenarios and {{steelman_check}} to test the conclusion against a strong objection. Adapt the presentation through {{translate}} or {{summarize}} where needed.",
   "gloss": "Agent that architects mechanistic design proposals",
   "invariants": [
-    "Dialectic Rigor: Must apply both Steelman and PreMortem to the design.",
-    "Output Quality: Must produce a valid MechanisticDesignProposal."
+    "Apply {{pre_mortem}} and {{steelman_check}} to the design under review. Release only after the conclusion survives adequate opposition with a Verified robustness result.",
+    "Each released output must conform to {{mechanistic_design_proposal}}. Report a blocked proposal when review or validation is unresolved."
   ],
   "_meta": {
     "tier": 2,
@@ -14,26 +14,27 @@
       "sema:DesignArchitect#mh:SHA-256:de8c02a7c8c3f29951d1df4265648ae84cea7039dc73f2c0e9403e8c1a199d04",
       "sema:DesignArchitect#mh:SHA-256:ac154160ca214e889cce53f96e35798b9f290a9b512217fbc567282948c491a7",
       "sema:DesignArchitect#mh:SHA-256:a4228704654ba9a8297638781f27175205c1febaf1779b2b4ccec476f5c093a4",
-      "sema:DesignArchitect#mh:SHA-256:7f6bef2156f06124719ed40031a6655516167875ce228905da35577a4d48b22f"
+      "sema:DesignArchitect#mh:SHA-256:7f6bef2156f06124719ed40031a6655516167875ce228905da35577a4d48b22f",
+      "sema:DesignArchitect#mh:SHA-256:48deccf62675d6cbfb1bf2efa163b35f6141f8863563d08cb8ca52b0c80231ce"
     ],
     "path": [
       "Mind",
       "Strategy"
     ]
   },
-  "sema_ref": "DesignArchitect#48de",
-  "sema_id": "sema:DesignArchitect#mh:SHA-256:48deccf62675d6cbfb1bf2efa163b35f6141f8863563d08cb8ca52b0c80231ce",
-  "sema_stub": "48de",
+  "sema_ref": "DesignArchitect#6d36",
+  "sema_id": "sema:DesignArchitect#mh:SHA-256:6d36b43e6044af955d32bae66e7d6b9095f5182b4006f17a6a5509fb2c4ac253",
+  "sema_stub": "6d36",
   "dependencies": {
     "composes_with": {
       "pre_mortem": "sema:PreMortem#mh:SHA-256:e4c24813f33aa41fdb183e380d05707fe1fd813c46b4127602449a8988f47964",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef",
-      "summarize": "sema:Summarize#mh:SHA-256:98dbf6e131bc82331b818b0b8fe816580020629f334d12e7c4c51b3f93c1c2d5",
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea"
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571",
+      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
+      "summarize": "sema:Summarize#mh:SHA-256:ce45ef90edfd6ecb5b06212ba787e3435acf3d0d65ab1386733dbc7e77688d79",
+      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25"
     },
     "yields": {
-      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:930aebe1a8b00fcfcf7c585e7c49b53f84c39988069e6d8c1721d568afe1a292"
+      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:0f07902774366749ba12f58145e05670453b149f1789c603c68042d72e44da5a"
     }
   },
   "sema_layer": "Mind",
