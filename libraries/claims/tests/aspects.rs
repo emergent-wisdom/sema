@@ -675,3 +675,136 @@ fn confidence_equal_to_threshold_can_end_clarification() {
         "supported"
     );
 }
+#[test]
+fn higher_density_can_hide_a_missing_dissent() {
+    let lib = Library::bundled().unwrap();
+    let small = json!({"n_input_size":250,"n_output_size":100,"n_input_density":12,"n_output_density":17,"n_unsupported_additions":0});
+    let witness = json!({"required":4,"matched_distinct":3,"changed_qualifications":0,"missing":1});
+    assert_eq!(
+        replay(&lib, "Summarize", "SummarizeProfile", small),
+        "supported"
+    );
+    for word in ["Summary", "Summarize"] {
+        assert_eq!(
+            replay(&lib, word, "EssentialItemsRetained", witness.clone()),
+            "contradicted"
+        );
+    }
+}
+
+#[test]
+fn correct_loss_order_does_not_establish_logarithmic_weighting() {
+    let lib = Library::bundled().unwrap();
+    let ordered = json!({"n_probability_low_thousandths":125,"n_probability_high_thousandths":500,"n_loss_low_probability":2,"n_loss_high_probability":1,"n_shift_thousandths":15,"n_max_update_rate_thousandths":50,"update_logged":true});
+    assert_eq!(
+        replay(&lib, "SurprisalUpdate", "SurprisalUpdateProfile", ordered),
+        "supported"
+    );
+    for k in 0..=10 {
+        for loss in 0..=11 {
+            let v = json!({"denominator":1<<k,"weight":1,"loss":loss});
+            assert_eq!(
+                replay(&lib, "SurprisalUpdate", "BinaryLogLoss", v),
+                if loss == k {
+                    "supported"
+                } else {
+                    "contradicted"
+                }
+            );
+        }
+    }
+}
+
+#[test]
+fn participation_rounds_up_even_when_the_ayes_win() {
+    let lib = Library::bundled().unwrap();
+    let approval = json!({"n_members":5,"n_k":2,"n_ayes":2,"n_nays":0});
+    assert_eq!(replay(&lib, "Vote", "VoteProfile", approval), "supported");
+    let v = |members: u64, basis_points: u64, k: u64, participants: u64| json!({"members":members,"basis_points":basis_points,"k":k,"distinct_eligible":participants});
+    for w in ["Vote", "Quorum"] {
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(5, 5000, 2, 2)),
+            "contradicted"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(5, 5000, 3, 2)),
+            "contradicted"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(5, 5000, 3, 3)),
+            "supported"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(6, 5000, 3, 3)),
+            "supported"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(6, 5000, 4, 4)),
+            "contradicted"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(6, 0, 0, 0)),
+            "contradicted"
+        );
+        assert_eq!(
+            replay(&lib, w, "FractionalQuorum", v(6, 10000, 6, 7)),
+            "contradicted"
+        );
+        assert_eq!(
+            replay(
+                &lib,
+                w,
+                "FractionalQuorum",
+                v(4294967295, 10000, 4294967295, 4294967295)
+            ),
+            "supported"
+        );
+    }
+}
+
+#[test]
+fn a_status_copied_exactly_can_describe_the_wrong_measurement() {
+    let lib = Library::bundled().unwrap();
+    let copied = json!({"n_claim_created":1,"n_check_started":2,"spec_named":true,"observation_named":false,"n_check_status":0,"n_report_status":0});
+    assert_eq!(
+        replay(&lib, "Verification", "VerificationProfile", copied),
+        "supported"
+    );
+    let wrong = json!({"requested_target":4,"checked_target":3,"requested_version":5,"checked_version":5,"requested_test":9,"used_test":9});
+    assert_eq!(
+        replay(&lib, "Verification", "CheckTargetMatches", wrong),
+        "contradicted"
+    );
+    let mut slot = json!({"required_slot":4,"reported_slot":4,"positive_readings":0,"negative_readings":0,"marked_unknown":true,"marked_absent":false});
+    for word in ["Check", "Uncertain"] {
+        assert_eq!(
+            replay(&lib, word, "UnobservedSlotUnknown", slot.clone()),
+            "supported"
+        );
+    }
+    slot["marked_absent"] = json!(true);
+    assert_eq!(
+        replay(&lib, "Uncertain", "UnobservedSlotUnknown", slot),
+        "contradicted"
+    );
+}
+
+#[test]
+fn recording_a_remedy_after_release_is_too_late() {
+    let lib = Library::bundled().unwrap();
+    let audit = json!({"n_color":1,"n_decision":2,"obligation_logged":true,"remedy_added":true,"n_debt_ledger":3,"n_target_ledger":3,"remedy_linked_to_debt":true});
+    assert_eq!(
+        replay(&lib, "TriGate", "TriGateProfile", audit),
+        "supported"
+    );
+    let mut evidence = json!({"yellow_seq":1,"debt_seq":3,"link_seq":5,"release_seq":4,"debt":63,"remedy_debt":63,"target_ledger":3,"ledger":3});
+    assert_eq!(
+        replay(&lib, "TriGate", "RemedyBeforeRelease", evidence.clone()),
+        "contradicted"
+    );
+    evidence["release_seq"] = json!(6);
+    assert_eq!(
+        replay(&lib, "TriGate", "RemedyBeforeRelease", evidence),
+        "supported"
+    );
+}
