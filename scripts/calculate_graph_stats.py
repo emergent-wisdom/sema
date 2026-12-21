@@ -420,7 +420,10 @@ def calculate_stats():
                     raise RuntimeError("Embedding similarity bins do not cover every pair")
 
                 def pct(n: int) -> str:
-                    return f"{n * 100 / total_pairs:.2f}\\%"
+                    share = n * 100 / total_pairs
+                    # Preserve a nonzero tail when only a few pairs qualify.
+                    precision = 4 if 0 < share < 0.01 else 2
+                    return f"{share:.{precision}f}\\%"
 
                 f.write(f"\\newcommand{{\\semaEmbPairs}}{{{total_pairs:,}}}\n")
                 f.write(f"\\newcommand{{\\semaEmbMean}}{{{mean_sim:.2f}}}\n")

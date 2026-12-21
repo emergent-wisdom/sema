@@ -62,7 +62,7 @@
 \title{Sema: When the Hash Is the Word}
 \renewcommand{\shorttitle}{Sema: When the Hash Is the Word}
 \author{Henrik Westerberg\\Emergent Wisdom\\\texttt{henrik.westerberg@emergentwisdom.org}}
-\ewreviseddates{April 7, 2026}{November 17, 2026}
+\ewreviseddates{April 7, 2026}{December 21, 2026}
 
 \begin{document}
 
@@ -71,9 +71,9 @@
 \begin{abstract}
 Autonomous agents often reason and coordinate through labels that do not reveal which external information they denote. We present Sema, a content-addressed reference system for reasoning and communication that creates \emph{hash-based verifiable words}: participants encode and hash information under an agreed representation, then reuse the content address as a term, optionally with a human-readable handle. Sema can use any representation if participants agree on how content is encoded, hashed, resolved, and decoded. This paper develops one concrete realization based on canonicalized JSON-compatible objects, field-level Merkle commitments, explicit identity rules, and content-addressed references. Full-reference verification establishes identity of the resolved hashed content, while semantic equivalence, correctness, and compliance remain separate questions.
 
-As a worked application of the Sema primitive, we introduce Pattern Cards, a concrete schema for deliberate, System~2-style reasoning. They make often-skipped reasoning moves explicit through contracts for mechanisms, conditions, invariants, typed dependencies, and failure modes. Within one agent, resolving a card can make a reusable reasoning procedure explicit. Across agents, the same content-addressed definitions support coordination: agents can verify that they resolved the same definitions; in strict mode, an enforced handshake halts on mismatch.
+As a worked application of the Sema primitive, we introduce Pattern Cards, a concrete schema for deliberate, System~2-style reasoning. They make often-skipped reasoning moves explicit through contracts for mechanisms, conditions, invariants, typed dependencies, and failure modes. Within one agent, resolving a card can make a reusable reasoning procedure explicit. Across agents, an enforced handshake in strict mode halts if the resolved definitions differ.
 
-A bootstrap library of more than six hundred cards demonstrates the design. Its contract fields averaged \semaLibCompRatio~times the tokens of short wire references---a transmission-compression result, not an inference-token saving, because definitions were hydrated before use. Illustrative agent demonstrations examine coordination behavior. The same primitive could support a Living Taxonomy of Thought; its utility, evolution, and governance remain open questions.
+The Bootstrap library contains \semaPatternCount~cards. A separate Claims library links their definitions to 815 executable questions. Agents can add a check without changing the word's identity and can distinguish conflicting, missing and supporting evidence for different aspects of the same word. Each result is limited to the predicate and observations used. The contract fields averaged \semaLibCompRatio~times the tokens of short wire references. This measures transmission only, since agents still needed the definitions during inference. Whether these checks improve agent decisions remains an empirical question.
 \end{abstract}
 
 \keywords{Hash-Based Verifiable Words, Content-Addressed Semantics, Multi-Agent Systems, Verifiable References, Semantic Coordination, Merkle Commitments, Agent Vocabularies, Pattern Cards}
@@ -93,12 +93,12 @@ We are entering the era of the \emph{Agent Web}, where autonomous AI systems neg
 
 \item[The Trust Problem.] RDF and OWL provide shared representation frameworks, but do not by themselves verify that low-trust peers resolved the same external definition.
 
-\item[The Granularity Problem.] A generic report that ``the coordination failed'' leaves the cause open, whereas ``the Lock Invariant in \sema{StateLock}{c9c2} was violated at $t=3.2$s'' identifies the clause being assessed. A vocabulary of named contracts gives agents and their evaluators a more precise diagnostic language.
+\item[The Granularity Problem.] A generic report that ``the coordination failed'' leaves the cause open, whereas ``the Lock Invariant in \sema{StateLock}{e585} was violated at $t=3.2$s'' identifies the clause being assessed. A vocabulary of named contracts gives agents and their evaluators a more precise diagnostic language.
 \end{description}
 
 Sema\footnote{The name ``Sema'' (Greek \textit{s\={e}ma}, ``sign'') was chosen in December 2025. An unrelated system also named SEMA~\cite{feng2026sema}, addressing multi-turn jailbreak attacks on LLMs, appeared at ICLR 2026. The two systems share only the acronym and operate at different layers (definition-identity verification vs.\ attack methodology).} is a communication primitive: hash information under an agreed representation and carry the resulting content address directly in communication. A term made this way is a \emph{hash-based verifiable word}, or a verifiable word for short: a word whose identity is the hash of its definition, normally written as a readable name joined to that hash. What can be verified is that two parties hold the same definition, not that they read it alike or that it is correct. To \emph{resolve} a verifiable word is to fetch the definition its hash points to; to verify it is to recompute the hash from what was fetched. This paper develops a JSON/Merkle realization for behavioral definitions called Pattern Cards.
 
-An agent writes: ``I \sema{Delegate}{00fa} this \sema{Task}{a850} to you, expecting a \sema{Solution}{8d55} that satisfies this \sema{AcceptSpec}{37fa}.'' Each anchored term is both a readable word and a verifiable reference to a Pattern Card. The four characters after the \texttt{\#} are the first characters of the SHA-256 hash of the card's definition.
+An agent writes: ``I \sema{Delegate}{c82e} this \sema{Task}{5ec2} to you, expecting a \sema{Solution}{60dd} that satisfies this \sema{AcceptSpec}{2702}.'' Each anchored term is both a readable word and a verifiable reference to a Pattern Card. The four characters after the \texttt{\#} are the first characters of the SHA-256 hash of the card's definition.
 
 Content-addressing definitions has clear precedents in Hawke's Secure Definition Hash (SDH)~\cite{sdh2002}, Trusty URIs~\cite{kuhn2014trusty}, and systems such as Git, IPFS~\cite{benet2014ipfs}, and Unison~\cite{chiusano2024unison}. Sema builds on this machinery to make readable, hash-anchored terms part of the natural-language stream agents write in. A minted term, one made by writing a definition and hashing it, can name a reusable procedure together with its conditions of use---invariants, preconditions, and failure modes. The contribution developed here combines those lexical behavioral contracts with field-level comparison, exact dependency commitments, and a handshake that an execution harness can enforce.
 
@@ -123,7 +123,7 @@ Here $\mathbin{\|}$ denotes concatenation, $\ell$ is an optional readable label,
     \node[box] (def) {\textbf{Information}\\ \textit{\scriptsize"Atomic..."}};
     \node[box, right=of def] (canon) {\textbf{Agreed Form}\\ \texttt{\scriptsize canonical bytes}};
     \node[box, right=of canon] (hash) {\textbf{SHA-256}\\ \texttt{\scriptsize c9c280...}};
-    \node[box, fill=semagreen!10, draw=semagreen, right=of hash] (id) {\textbf{Short Reference}\\ \texttt{\scriptsize StateLock\#c9c2}};
+    \node[box, fill=semagreen!10, draw=semagreen, right=of hash] (id) {\textbf{Short Reference}\\ \texttt{\scriptsize StateLock\#e585}};
 
     \draw[arrow] (def) -- node[above, font=\scriptsize] {Normalize} (canon);
     \draw[arrow] (canon) -- node[above, font=\scriptsize] {Hash} (hash);
@@ -145,7 +145,7 @@ Models already produce fluent reasoning chains, and their fluency can allow unch
 
 The corrective-procedure intuition is familiar from human reasoning: a named move such as checking base rates, looking for survivorship bias, or seeking a counter-argument gives a reasoner a specific action to take. Pattern Cards extend this checklist idea into a resolvable vocabulary whose procedures are named, composable, and cumulatively revised. Their intended contribution to language-model reasoning is reliable access to such moves, not a claim that a model cannot infer an omitted step.
 
-Sema's agent-coordination application assumes a low-trust environment where agents may hallucinate, drift, or actively deceive. This is why the bootstrap library is closer in intent to a ``Constitution for a Digital City'' than a passive ``Library Catalog.'' Patterns such as \sema{LatticeCommit}{488a} and \sema{ReceptivityGate}{0db5} specify how participants should handle integrity and admission, while reasoning cards specify moves an individual agent can invoke. The metaphor concerns explicit rules available for use and inspection; their authority, adoption, and enforcement remain decisions of the participating community.
+Sema's agent-coordination application assumes a low-trust environment where agents may hallucinate, drift, or actively deceive. This is why the bootstrap library is closer in intent to a ``Constitution for a Digital City'' than a passive ``Library Catalog.'' Patterns such as \sema{LatticeCommit}{35e1} and \sema{ReceptivityGate}{f3c9} specify how participants should handle integrity and admission, while reasoning cards specify moves an individual agent can invoke. The metaphor concerns explicit rules available for use and inspection; their authority, adoption, and enforcement remain decisions of the participating community.
 
 \noindent\begin{minipage}{\textwidth}
 This use is the first operational slice of a larger architecture: a Living Taxonomy of Thought. A Sema-equipped model could represent a book, theory, or strategy as a graph of referenced concepts, mechanisms, assumptions, and disagreements. Where an existing pattern fits exactly, the model reuses it; where the fit is only partial and the difference changes the concept's contract, it mints a linked variant rather than overloading the old word. Successive agents can therefore inherit not only documents, but an inspectable record of the conceptual distinctions extracted from them. Sema supplements rather than replaces the source material, and the resulting taxonomy need not be final: source-specific patterns may remain local, competing interpretations may coexist, and only broadly reusable concepts need enter a shared library. This paper implements the identity, resolution, composition, and minting substrate for that architecture; training models to construct and reason through work-scale pattern graphs remains future work.
@@ -181,7 +181,7 @@ Sema's core rule is representation-agnostic: hash information under an agreed re
 \begin{equation}
 \text{Prompt} = \text{System} \oplus \text{Hydrate}(\text{Patterns}) \oplus \text{Query}
 \end{equation}
-Here $\oplus$ joins the parts of the prompt in order. The \emph{wire-level token}, such as \texttt{PropheticQuorum\#48df}, stays compact in communication; its resolved definition occupies model context. The design thus trades context-window tokens for wire-level integrity, with assurance supplied by full-identifier or agreed-root verification.
+Here $\oplus$ joins the parts of the prompt in order. The \emph{wire-level token}, such as \texttt{PropheticQuorum\#9dd0}, stays compact in communication; its resolved definition occupies model context. The design thus trades context-window tokens for wire-level integrity, with assurance supplied by full-identifier or agreed-root verification.
 
 The communication primitive, the JSON/Merkle realization, the Pattern Card schema, and the \emph{Sema Bootstrap Library} are distinct layers. Pattern Cards are this paper's concrete agent-coordination schema; the library in Section~\ref{sec:standard_library} is a bootstrapped opinion on useful definitions expressed through that schema. A \emph{pattern} is a reusable definition, and its Pattern Card is the record that holds it; the paper says ``pattern'' or ``card'' as the context suits. Coordination requires a shared Schelling point, so we provide \semaPatternCount~patterns designed to bootstrap agent society. Their fields describe actionable behavioral contracts rather than passive entries: the \texttt{mechanism} describes how the pattern works, the \texttt{invariants} state what must remain true, and the \texttt{dependencies} state how a pattern composes. Execution and enforcement still require an agent, evaluator, implementation binding, or surrounding harness. What follows describes the JSON/Merkle mechanics and this concrete instantiation.
 
@@ -210,14 +210,14 @@ The communication primitive, the JSON/Merkle realization, the Pattern Card schem
     \node[label, text=semagreen] at ($(meta.north west)+(0,0.4)$) {MUTABLE OVERLAY (Unhashed)};
 
     % Hash
-    \node[anchor=south, font=\ttfamily\scriptsize, text=gray] at (main.south) {PropheticQuorum\#48df};
+    \node[anchor=south, font=\ttfamily\scriptsize, text=gray] at (main.south) {PropheticQuorum\#9dd0};
 
 \end{tikzpicture}
 \caption{Pattern Card Anatomy. The \emph{Substrate} defines identity (hashed); the \emph{Overlay} enables evolution (unhashed).}
 \label{fig:anatomy}
 \end{figure}
 
-A Sema Pattern is not merely a dictionary definition; it is a structured behavioral specification (Figure~\ref{fig:anatomy}). Preconditions, postconditions, and invariants make contract clauses explicit for inspection by agents, external evaluators, or executable bindings; the Pattern Card does not itself execute or enforce them. This structure builds on a lineage of structured LLM frameworks---notably DSPy Signatures~\cite{khattab2024dspy}, DSPy Assertions~\cite{singhvi2024dspy}, and the Prompt Pattern Catalog~\cite{white2023prompt}---which introduced contract-like constraints for language model pipelines. Sema's contribution is to make canonical contract identity hash-verifiable: including the clauses in the Merkle root permits cached digest comparison without asking a model whether two contract texts mean the same thing. We selected these fields to transform vocabulary from \emph{Passive Knowledge} into explicit contract structure, as illustrated by a simplified version of \sema{PropheticQuorum}{48df} whose wiring shows the typed dependency roles; the released card states the idea as a two-phase protocol and cites its dependencies as references:
+A Sema Pattern is not merely a dictionary definition; it is a structured behavioral specification (Figure~\ref{fig:anatomy}). Preconditions, postconditions, and invariants make contract clauses explicit for inspection by agents, external evaluators, or executable bindings; the Pattern Card does not itself execute or enforce them. This structure builds on a lineage of structured LLM frameworks---notably DSPy Signatures~\cite{khattab2024dspy}, DSPy Assertions~\cite{singhvi2024dspy}, and the Prompt Pattern Catalog~\cite{white2023prompt}---which introduced contract-like constraints for language model pipelines. Sema's contribution is to make canonical contract identity hash-verifiable: including the clauses in the Merkle root permits cached digest comparison without asking a model whether two contract texts mean the same thing. We selected these fields to transform vocabulary from \emph{Passive Knowledge} into explicit contract structure, as illustrated by a simplified version of \sema{PropheticQuorum}{9dd0} whose wiring shows the typed dependency roles; the released card states the idea as a two-phase protocol and cites its dependencies as references:
 
 \Needspace{8\baselineskip}
 \begin{description}
@@ -227,14 +227,14 @@ A Sema Pattern is not merely a dictionary definition; it is a structured behavio
     \begin{lstlisting}[numbers=none]
 "dependencies": {
   "composes_with": {
-    "sim": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-    "vote": "sema:Vote#mh:SHA-256:6ba4208c942c637524fe4461b98d12fcdaae97eac84b07ddaeff170a16761b53"
+    "sim": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
+    "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
   },
   "accepts": {
-    "proposal": "sema:Proposal#mh:SHA-256:5d0a98055eef6c963d4c9ec0403cac243720ce8927398032c19b4f5d8cc94506"
+    "proposal": "sema:Proposal#mh:SHA-256:daa28163aeec00af97782e6ce512b7cb4a0822b41e2516907c2253f7b3e8850d"
   },
   "yields": {
-    "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+    "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
   }
 }
     \end{lstlisting}
@@ -261,10 +261,10 @@ A Sema Pattern is not merely a dictionary definition; it is a structured behavio
 
     \item[Metadata (The Overlay)]
     \textbf{Rationale:} Stores the evolving knowledge graph (associations, suggestions, safety tiers) without affecting the identity hash. A \texttt{tier} rates the rigor of a card's contract (Section~\ref{sec:contract_levels}); a \texttt{ring} marks how settled it is, from ring~0, the most stable, to ring~2, the most fluid.\\
-    \textbf{Example:} \texttt{"\_meta": \{ "tier": 1, "related": ["Mutex\#b031"], "supersedes": ["sema:OldHandle\#mh:SHA-256:..."] \}}. The unhashed \texttt{supersedes} list records version history without making the route by which a definition was authored part of its identity.
+    \textbf{Example:} \texttt{"\_meta": \{ "tier": 1, "related": ["Mutex\#812c"], "supersedes": ["sema:OldHandle\#mh:SHA-256:..."] \}}. The unhashed \texttt{supersedes} list records version history without making the route by which a definition was authored part of its identity.
 \end{description}
 
-Crucially, the Pattern Card schema excludes metadata from identity. The \texttt{\_meta} object, containing fields like \texttt{path} (an ordered list of taxonomy segments such as \texttt{["Society", "Governance"]}), \texttt{tier}, \texttt{ring}, and \texttt{related}, is excluded from the hash calculation. This keeps taxonomy from becoming part of a pattern's permanent identity. The intuition is that the substrate is mathematics and the overlay is politics: equality of the hashed specification of what a pattern does is checked mathematically, while where it belongs remains mutable metadata subject to community judgment. This separation allows the community to reorganize categories, for instance by downgrading a pattern from Tier~1 to Tier~2 upon discovery of a vulnerability, without breaking the code of agents that rely on the pattern's hash; the identifier \sema{BayesUpdate}{8656} remains valid even if its classification changes. The pattern identity is computed from eleven semantic fields:
+Crucially, the Pattern Card schema excludes metadata from identity. The \texttt{\_meta} object, containing fields like \texttt{path} (an ordered list of taxonomy segments such as \texttt{["Society", "Governance"]}), \texttt{tier}, \texttt{ring}, and \texttt{related}, is excluded from the hash calculation. This keeps taxonomy from becoming part of a pattern's permanent identity. The intuition is that the substrate is mathematics and the overlay is politics: equality of the hashed specification of what a pattern does is checked mathematically, while where it belongs remains mutable metadata subject to community judgment. This separation allows the community to reorganize categories, for instance by downgrading a pattern from Tier~1 to Tier~2 upon discovery of a vulnerability, without breaking the code of agents that rely on the pattern's hash; the identifier \sema{BayesUpdate}{8525} remains valid even if its classification changes. The pattern identity is computed from eleven semantic fields:
 
 \begin{center}
 \begin{tabular}{ll}
@@ -315,14 +315,14 @@ The per-pattern Merkle structure assigns every field a deterministic, collision-
 
 Fields not hashed include a pattern's own \texttt{handle}, \texttt{\_meta}, and any \texttt{sema\_*} fields. Renaming a pattern does not change that pattern's own digest. Canonicalization v3 does, however, retain target handles inside hashed structured references: dependency maps contain target handles, and \texttt{extends} stores a full Sema ID. Renaming a referenced pattern can therefore change the hashes of both dependents and specialized descendants; graph-wide rename invariance requires a separate versioned canonicalization migration covering both forms.
 
-To keep mechanism text independently comparable as dependencies evolve, the implementation uses a template hashing strategy where the mechanism uses local placeholders like \texttt{\{\{hypothesis\}\}} representing the algorithm, while the wiring maps these placeholders to specific hashes in the \texttt{dependencies} object. The Pattern Identity is the Merkle Root of both, allowing tools to distinguish a logic-field match from a dependency-wiring mismatch when agents use different library versions. Rewiring can change the procedure's behavior even when its mechanism text is unchanged. The identity therefore commits to the wiring itself: which definition each placeholder is bound to. A pairing whose placeholder names its own target, such as \texttt{\{\{vote\}\}} bound to \texttt{Vote}, is implied by the target's entry, provided no other placeholder name in the card folds to the same name; every other pairing, such as \texttt{\{\{sim\}\}} bound to \texttt{Simulation}, is hashed explicitly (Appendix~\ref{app:encoding}). Canonicalization v2, used through release 0.10.0, hashed which definitions each dependency category binds, and how many times, but not which placeholder each one fills, so two cards that differed only in that could share an identity. Moving the bootstrap library to v3 changed 55 of its \semaPatternCount{} identities: the 8 cards whose placeholders carry role names and the 47 that depend on them. The other 562 are the same under both.
+To keep mechanism text independently comparable as dependencies evolve, the implementation uses a template hashing strategy where the mechanism uses local placeholders like \texttt{\{\{hypothesis\}\}} representing the algorithm, while the wiring maps these placeholders to specific hashes in the \texttt{dependencies} object. The Pattern Identity is the Merkle Root of both, allowing tools to distinguish a logic-field match from a dependency-wiring mismatch when agents use different library versions. Rewiring can change the procedure's behavior even when its mechanism text is unchanged. The identity therefore commits to the wiring itself: which definition each placeholder is bound to. A pairing whose placeholder names its own target, such as \texttt{\{\{vote\}\}} bound to \texttt{Vote}, is implied by the target's entry, provided no other placeholder name in the card folds to the same name; every other pairing, such as \texttt{\{\{sim\}\}} bound to \texttt{Simulation}, is hashed explicitly (Appendix~\ref{app:encoding}). Canonicalization v2, used through release 0.10.0, hashed which definitions each dependency category binds, and how many times, but not which placeholder each one fills, so two cards that differed only in that could share an identity. In the 617-card library released as semahash 0.11.0, moving to v3 changed 55 identities. Eight cards used role names for placeholders and 47 depended on those cards. The other 562 retained their identities. This historical comparison holds the definitions fixed.
 
 \subsection{Discovery}
 \label{sec:discovery_loop}
 
-The Pattern Card tooling reconciles two opposing needs: discovery, which benefits from ambiguity and high recall, and coordination, which requires exact identity for the references being verified. It does so through \emph{progressive ambiguity collapse}, captured by the \sema{Taper}{5a75} pattern: discovery begins broadly, then the workflow narrows to selected definitions whose identities can be checked exactly.
+The Pattern Card tooling reconciles two opposing needs: discovery, which benefits from ambiguity and high recall, and coordination, which requires exact identity for the references being verified. It does so through \emph{progressive ambiguity collapse}, captured by the \sema{Taper}{b088} pattern: discovery begins broadly, then the workflow narrows to selected definitions whose identities can be checked exactly.
 
-First, in the \emph{Orient} phase, the agent queries the topology via \texttt{sema\_graph\_skeleton()} to obtain a low-resolution map of regions and hubs. Next, during \emph{Explore}, the agent performs a hybrid search, optionally confined to one layer or category, that merges keyword matching with embedding similarity and keeps each result's higher score. This strategy mirrors Blended RAG~\cite{sawarkar2024blended}, merging keyword precision with semantic recall~\cite{arivazhagan2023}. However, reliance on fuzzy search alone is hazardous; audits of encyclopedic search engines reveal that they frequently surface content only ``weakly related'' to the query~\cite{coppolillo2025unexpected}. This hybrid strategy allows approximate intent (e.g., ``how to handle errors'') to find precise patterns (e.g., \sema{Retry}{4f9f}), but necessitates the subsequent verification step.
+First, in the \emph{Orient} phase, the agent queries the topology via \texttt{sema\_graph\_skeleton()} to obtain a low-resolution map of regions and hubs. Next, during \emph{Explore}, the agent performs a hybrid search, optionally confined to one layer or category, that merges keyword matching with embedding similarity and keeps each result's higher score. This strategy mirrors Blended RAG~\cite{sawarkar2024blended}, merging keyword precision with semantic recall~\cite{arivazhagan2023}. However, reliance on fuzzy search alone is hazardous; audits of encyclopedic search engines reveal that they frequently surface content only ``weakly related'' to the query~\cite{coppolillo2025unexpected}. This hybrid strategy allows approximate intent (e.g., ``how to handle errors'') to find precise patterns (e.g., \sema{Retry}{2dd6}), but necessitates the subsequent verification step.
 
 Finally, in the \emph{Verify} phase, the agent invokes \texttt{sema\_handshake()} (Section~\ref{sec:fail_closed}), which distinguishes cooperative drift detection from strict identity verification. The pipeline uses semantic similarity for discovery and hash-based identity comparison for coordination.
 
@@ -415,27 +415,26 @@ protocol-level guarantees may skip to Section~\ref{sec:standard_library};
 readers interested in how this schema handles polymorphism, composition, and wiring
 across \semaPatternCount{}~patterns should continue here.
 
-A central tension in vocabulary design is determining when a change in attributes constitutes a change in identity. The bootstrap library adopts a structural resolution: qualitative differences create distinct patterns, while quantitative differences create parameters with hashed range contracts. For example, \sema{ExponentialBackoff}{f5e5} with a \texttt{base\_delay} of 100ms and the same pattern with a 5-second delay share the same Pattern-definition identity because the hash captures the parameter range contract, not the instance value. However, if changing a variable alters the failure mode, such as switching from busy-waiting to database storage, it becomes a distinct pattern (e.g., \texttt{SpinLock} vs. \texttt{Lease}). This declares a range against which a surrounding runtime may validate instance values while preserving one pattern definition.
+A central tension in vocabulary design is determining when a change in attributes constitutes a change in identity. The bootstrap library adopts a structural resolution: qualitative differences create distinct patterns, while quantitative differences create parameters with hashed range contracts. For example, \sema{ExponentialBackoff}{b9bf} with a \texttt{base\_delay} of 100ms and the same pattern with a 5-second delay share the same Pattern-definition identity because the hash captures the parameter range contract, not the instance value. However, if changing a variable alters the failure mode, such as switching from busy-waiting to database storage, it becomes a distinct pattern (e.g., \texttt{SpinLock} vs. \texttt{Lease}). This declares a range against which a surrounding runtime may validate instance values while preserving one pattern definition.
 
 To support open-ended reuse without creating incompatible ad hoc interfaces, the Pattern Card schema employs Typed Interfaces. The \texttt{dependencies} object partitions declared aliases among four roles: \texttt{accepts} defines passive input data patterns consumed by the mechanism; \texttt{yields} defines passive output data patterns produced by the mechanism; \texttt{composes\_with} defines active tool or logic patterns explicitly invoked by the mechanism; and \texttt{references} defines patterns used for conceptual clarity but not execution. Each alias occurs in exactly one category, making this map the ``Single Source of Truth'' for dependency wiring. The separate \texttt{extends} field records specialization. Acyclicity is enforced by a separate graph check over both dependency and specialization links, yielding a directed acyclic graph (DAG).
 
-Typed interfaces decouple verbs from specific noun instances. (A \emph{verb} here is a pattern that acts, such as \sema{Check}{6890}; a \emph{noun} is a pattern that describes data, such as \sema{Task}{a850}.) A LogisticsAgent locking a shipping container and a MedicalDrone locking a patient record can both invoke the same pattern when both subjects satisfy the \texttt{accepts} interface (e.g., \texttt{"accepts": \{ "subject": "sema:UniqueHandle..." \}}). In this example, the agent or runtime must check each subject against the referenced \texttt{UniqueHandle} contract; a noun's \texttt{data\_schema}, when provided, makes its structural constraints explicit. Compatibility depends on the declared contract rather than variable names. This architecture allows the \semaPatternCount~core patterns to support many cross-domain compositions through shared noun definitions.
+Typed interfaces decouple verbs from specific noun instances. (A \emph{verb} here is a pattern that acts, such as \sema{Check}{2387}; a \emph{noun} is a pattern that describes data, such as \sema{Task}{5ec2}.) A LogisticsAgent locking a shipping container and a MedicalDrone locking a patient record can both invoke the same pattern when both subjects satisfy the \texttt{accepts} interface (e.g., \texttt{"accepts": \{ "subject": "sema:UniqueHandle..." \}}). In this example, the agent or runtime must check each subject against the referenced \texttt{UniqueHandle} contract; a noun's \texttt{data\_schema}, when provided, makes its structural constraints explicit. Compatibility depends on the declared contract rather than variable names. This architecture allows the \semaPatternCount~core patterns to support many cross-domain compositions through shared noun definitions.
 
 The integrity of these compositions is enforced by the Explicit Wiring Rule, which welds the abstract type to the concrete logic. The validator mandates that every element in a pattern's \texttt{signature} (the claim, e.g., \texttt{Check(Safety)}) must be explicitly imported in the \texttt{dependencies} and invoked in the pattern's text fields (mechanism, invariants, preconditions, postconditions, or failure modes) via a template key. An accepted Pattern Card therefore cannot declare a signature without the required links in its hashed specification; this validates the card's wiring, not the behavior of an eventual implementation.
 
-The Pattern Card tooling resolves these high-level intents into concrete pattern handles. When an agent submits a polymorphic intent such as \texttt{Deep(Discover)}, the registry resolver looks for that exact declared signature (e.g., on \sema{DeepResearch}{2e2b}) and returns the selected card with its dependency subgraph to the requested depth. The current \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/src/sema/core/registry.py\#L1101}{resolver} selects the first matching entry in registry iteration order; no match produces a not-found result. Different registries can therefore select different implementations of the same intent. Coordination verifies the resulting concrete full identifiers or context root (Section~\ref{sec:fail_closed}), rather than treating the signature alone as a shared definition. This resolution step decouples intent from a specific pattern definition, allowing the system to retarget the underlying procedure, such as swapping a heuristic check for a rigorous crypto-audit, without altering the agent's cognitive script. Executing the resolved procedure still requires an agent or implementation binding.
+The Pattern Card tooling resolves these high-level intents into concrete pattern handles. When an agent submits a polymorphic intent such as \texttt{Deep(Discover)}, the registry resolver looks for that exact declared signature (e.g., on \sema{DeepResearch}{cc45}) and returns the selected card with its dependency subgraph to the requested depth. The current \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/src/sema/core/registry.py\#L1101}{resolver} selects the first matching entry in registry iteration order; no match produces a not-found result. Different registries can therefore select different implementations of the same intent. Coordination verifies the resulting concrete full identifiers or context root (Section~\ref{sec:fail_closed}), rather than treating the signature alone as a shared definition. This resolution step decouples intent from a specific pattern definition, allowing the system to retarget the underlying procedure, such as swapping a heuristic check for a rigorous crypto-audit, without altering the agent's cognitive script. Executing the resolved procedure still requires an agent or implementation binding.
 
 \begin{table}[h]
 \centering
-\caption{The Deep Registry: Resolving Polymorphic Rigor. Fast and Slow refer to lightweight versus heavyweight resolution strategies. Only \texttt{Deep(Discover)} is currently declared, on \sema{DeepResearch}{2e2b}; the other rows show intended pairings, which return not-found until a card declares their signatures.}
+\caption{Resolving a request for a deeper treatment. Only \texttt{Deep(Discover)} is declared in this edition. The remaining queries illustrate a missing signature. An agent must agree on any alternative with its peer.}
 \label{tab:deep_registry}
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Intent (Query)} & \textbf{Source Pattern (Fast)} & \textbf{Resolved Target (Slow)} \\ \midrule
-\texttt{Deep(Heuristic)} & \sema{HeuristicSnap}{d683} & \sema{MentalSim}{c28c} \\
-\texttt{Deep(Trace)} & \sema{Trace}{b68d} & \sema{GenealogicalTrace}{67cf} \\
-\texttt{Deep(Discover)} & \sema{Discover}{f6e0} & \sema{DeepResearch}{2e2b} \\
-\texttt{Deep(Nature)} & \sema{Nature}{9ac1} & \sema{LivedProof}{4aa1} \\ \bottomrule
+\textbf{Query} & \textbf{Subject} & \textbf{Resolution} \\ \midrule
+\texttt{Deep(Trace)} & \sema{Trace}{eb7e} & No declared target \\
+\texttt{Deep(Discover)} & \sema{Discover}{bdae} & \sema{DeepResearch}{cc45} \\
+\texttt{Deep(Nature)} & \sema{Nature}{9ac1} & No declared target \\ \bottomrule
 \end{tabular}
 \end{table}
 
@@ -466,15 +465,15 @@ dynamics; and procedures for verification, change management, and triage.
 Admission to the bootstrap library requires at least one of two curation
 criteria. A concept earns a pattern if it requires \emph{protocol consistency}---
 multiple agents must coordinate on the exact semantics, as with
-\sema{StateLock}{c9c2}---or if specifying it produces
+\sema{StateLock}{e585}---or if specifying it produces
 \emph{structured thinking}, forcing a loosely used English concept into an
 invariant-bearing mechanism. English suffices when neither criterion is met.
 Pattern \emph{generality} is then reviewed through a broad-use test: compare
 legitimate deployment contexts, retain the mechanism and invariants they share,
 and place context-specific requirements in descendants via \texttt{extends}.
-For example, \sema{Task}{a850} specifies recursive intent and inherited
-constraints, while \sema{BoundedTask}{86dd} adds an explicit budget enclosure and
-quality gate. The \sema{Lock}{95c2} $\rightarrow$ \sema{Mutex}{b031} family
+For example, \sema{Task}{5ec2} specifies recursive intent and inherited
+constraints, while \sema{BoundedTask}{a845} adds an explicit budget enclosure and
+quality gate. The \sema{Lock}{429b} $\rightarrow$ \sema{Mutex}{812c} family
 likewise preserves the general exclusion contract while specifying a concrete
 ownership mechanism. This review seeks a useful intersection: broad enough to
 support legitimate variants and concrete enough to constrain behavior. It does
@@ -483,7 +482,7 @@ not exhaust every possible deployment context.
 \subsection{The Civilization Stack}
 \label{sec:stack}
 
-The vocabulary is not a flat list; it is structured into four fundamental layers mimicking a civilization stack. At the base lies \textbf{Physics}, substrate primitives that obtain independently of any author (e.g., \sema{Lock}{95c2}, \sema{Entropy}{d5f7}, \sema{Gradient}{ecfc}, \sema{Equilibrium}{4f03}, \sema{Conservation}{0b32}, \sema{Distance}{dfdf}, \sema{PhaseTransition}{b775}, \sema{Attractor}{0036}, \sema{MutualInformation}{e714}, and \sema{Measurement}{511d}). Above this rests \textbf{Mind}, mechanisms that structurally require cognition (e.g., \sema{BayesUpdate}{8656}), where judgment must be exercised and a single isolated agent can execute the mechanism. Emerging from these is \textbf{Society}, mechanisms that structurally require $\geq 2$ independent parties with potentially divergent state (e.g., \sema{Consensus}{01ac}). Enclosing all three is \textbf{Infrastructure} (Figure~\ref{fig:stack}): authored structures and operations that do not require cognition to execute---data types, composite topologies, and mechanical operations (e.g., \sema{Mutex}{b031}).
+The vocabulary is not a flat list; it is structured into four fundamental layers mimicking a civilization stack. At the base lies \textbf{Physics}, substrate primitives that obtain independently of any author (e.g., \sema{Lock}{429b}, \sema{Entropy}{ce8d}, \sema{Gradient}{1140}, \sema{Equilibrium}{2e2a}, \sema{Conservation}{af6e}, \sema{Distance}{dea6}, \sema{PhaseTransition}{03e8}, \sema{Attractor}{05a8}, \sema{MutualInformation}{b382}, and \sema{Measurement}{2858}). Above this rests \textbf{Mind}, mechanisms that structurally require cognition (e.g., \sema{BayesUpdate}{8525}), where judgment must be exercised and a single isolated agent can execute the mechanism. Emerging from these is \textbf{Society}, mechanisms that structurally require $\geq 2$ independent parties with potentially divergent state (e.g., \sema{Consensus}{e619}). Enclosing all three is \textbf{Infrastructure} (Figure~\ref{fig:stack}): authored structures and operations that do not require cognition to execute---data types, composite topologies, and mechanical operations (e.g., \sema{Mutex}{812c}).
 
 The placement of each pattern is governed by the \emph{mechanism-sufficiency test}: what does the pattern's mechanism structurally require to execute? A pattern whose mechanism requires nothing more than substrate goes to Physics; one that requires authored structure but no cognition goes to Infrastructure; one that requires cognition but can be executed by a single isolated agent goes to Mind; one that structurally requires another party with separate state goes to Society. Placement follows the mechanism's execution requirements rather than its typical application domain or subject matter. This test is the governing principle recorded in \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/docs/core/philosophy.md}{\texttt{docs/core/philosophy.md~\S3.1}}.
 
@@ -516,7 +515,7 @@ The four-layer ordering is a design discipline for this bootstrap library; other
 \label{fig:stack}
 \end{figure}
 
-This stratification supports a property similar to Stewart Brand's ``Pace Layering''~\cite{brand1999clock}: lower layers provide stability for the turbulence of upper layers. Separating \textbf{Physics} primitives such as \sema{Entropy}{d5f7} from \textbf{Society} agreements such as \sema{Constitution}{3deb} allows social contracts and voting protocols to change without redefining lower-layer terms. The layer discipline therefore reduces coupling between governance and substrate guarantees.
+This stratification supports a property similar to Stewart Brand's ``Pace Layering''~\cite{brand1999clock}: lower layers provide stability for the turbulence of upper layers. Separating \textbf{Physics} primitives such as \sema{Entropy}{ce8d} from \textbf{Society} agreements such as \sema{Constitution}{49c6} allows social contracts and voting protocols to change without redefining lower-layer terms. The layer discipline therefore reduces coupling between governance and substrate guarantees.
 
 The dependency graph must form a DAG because recursive dependency hashing
 requires an acyclic order; the validator rejects cycles. Layer direction is a
@@ -527,9 +526,9 @@ references, while its filing layer remains mutable. Libraries can therefore
 adopt different layer policies and retain hash-level interoperability when
 they share the Pattern Card scheme.
 
-The bootstrap library applies a stricter policy (Section~\ref{sec:refinement}): hard dependencies (\texttt{accepts}, \texttt{composes\_with}) must remain within the same layer or flow to a more fundamental layer (Society $\rightarrow$ Mind $\rightarrow$ Physics $\rightarrow$ Infrastructure), enforced as a \texttt{sema apply} gate, while soft citations (\texttt{references}) and outputs (\texttt{yields}) are exempt and allow semantically necessary cross-layer links (for example, \sema{Belief}{09e1} in Infrastructure soft-references \sema{Agent}{e127} in Mind because beliefs are conceptually held by agents, and the reference is acyclic). The current vocabulary contains \semaPatternCount~patterns organized under \semaCategoryCount~category names across these four layers (Table~\ref{tab:categories}; complete taxonomy in Appendix~\ref{app:taxonomy}), with zero patterns violating the layer-direction rule at this version.
+The bootstrap library applies a stricter policy (Section~\ref{sec:refinement}): hard dependencies (\texttt{accepts}, \texttt{composes\_with}) must remain within the same layer or flow to a more fundamental layer (Society $\rightarrow$ Mind $\rightarrow$ Physics $\rightarrow$ Infrastructure), enforced as a \texttt{sema apply} gate, while soft citations (\texttt{references}) and outputs (\texttt{yields}) are exempt and allow semantically necessary cross-layer links (for example, \sema{Belief}{dcd9} in Infrastructure soft-references \sema{Agent}{2a48} in Mind because beliefs are conceptually held by agents, and the reference is acyclic). The current vocabulary contains \semaPatternCount~patterns organized under \semaCategoryCount~category names across these four layers (Table~\ref{tab:categories}; complete taxonomy in Appendix~\ref{app:taxonomy}), with zero patterns violating the layer-direction rule at this version.
 
-Each layer also has a Dynamics category for patterns that describe how a system behaves and prescribe no response, so a card filed there reads, even on its own, as a model to recognise in a case rather than steps to follow; the layer still follows what the mechanism requires. Section~\ref{sec:examples} describes one, \sema{RegressionToMean}{9c60}.
+Each layer also has a Dynamics category for patterns that describe how a system behaves and prescribe no response, so a card filed there reads, even on its own, as a model to recognise in a case rather than steps to follow; the layer still follows what the mechanism requires. Section~\ref{sec:examples} describes one, \sema{RegressionToMean}{ab2e}.
 
 \begin{table}[t]
 \centering
@@ -552,11 +551,11 @@ Patterns vary in formal rigor. We classify them into three tiers:
 
 \begin{description}
     \item[Tier 1 (Ironclad)] marks the strongest specified contracts (invariants and, where they apply, preconditions and postconditions), intended for autonomous use where an implementation or harness checks the relevant clauses; \semaTierOneCount~patterns carry it.
-    \item[Tier 2 (Honesty-Dependent)] includes patterns with clear mechanisms that assume alignment-seeking agents. These are intended for cooperative contexts; adversarial use requires stronger alternatives and enforcement due to collusion risks (e.g., \sema{SteelmanCheck}{b004}).
+    \item[Tier 2 (Honesty-Dependent)] includes patterns with clear mechanisms that assume alignment-seeking agents. These are intended for cooperative contexts; adversarial use requires stronger alternatives and enforcement due to collusion risks (e.g., \sema{SteelmanCheck}{1283}).
     \item[Tier 3 (Experimental)] contains patterns with novel concepts requiring further refinement, serving as seeds for vocabulary expansion.
 \end{description}
 
-The tier is metadata that an author assigns and review can change; it is not computed from a card's fields, whose coverage Table~\ref{tab:distinctness} gives. Tiers~2 and~3 are carried by \semaTierTwoCount{} and \semaTierThreeCount{} patterns, and \semaTierZeroCount{} primitives of ring~0, such as \sema{Actor}{86fc}, carry a tier~0 that marks a primitive rather than rating a contract.
+The tier is metadata that an author assigns and review can change; it is not computed from a card's fields, whose coverage Table~\ref{tab:distinctness} gives. Tiers~2 and~3 are carried by \semaTierTwoCount{} and \semaTierThreeCount{} patterns, and \semaTierZeroCount{} primitives of ring~0, such as \sema{Actor}{6428}, carry a tier~0 that marks a primitive rather than rating a contract.
 
 Adversarial stress testing (Section~\ref{sec:hardening}) can cause tier downgrades: a pattern initially classified Tier~1 may be demoted to Tier~2 upon discovery of exploitable trust assumptions. A tier describes the card. The scope of an executable check is a separate property of the rule used to check it (Section~\ref{sec:verification_scope}).
 
@@ -565,34 +564,34 @@ Adversarial stress testing (Section~\ref{sec:hardening}) can cause tier downgrad
 \label{sec:data_layer}
 \label{sec:overlay_graph}
 
-The vocabulary is not a flat list of tools but a compositional grammar that enables agents to construct novel intents from atomic units. \emph{Primitives} act as the fundamental building blocks of agent cognition. Five foundational verbs map to dimensions of autonomous inquiry: \sema{Discover}{f6e0} (Breadth) acts as the Scout, querying the horizon to find new nodes, agents, or paths; \sema{Deep}{16b0} (Depth) serves as the Scientist, escalating from heuristic proxies to rigorous implementations; \sema{Trace}{b68d} (Time) functions as the Historian, reconstructing causal chains within the records it holds; \sema{Check}{6890} (Validity) operates as the Critic, filtering inputs against invariants; and \sema{Stigmergy}{dd4f} (Space) works as the Builder, writing persistent signals for indirect coordination. Alongside these verbs, noun primitives such as \sema{Belief}{09e1}, \sema{Agent}{e127}, and \sema{Constraint}{7013} provide the objects of agency.
+The vocabulary is not a flat list of tools but a compositional grammar that enables agents to construct novel intents from atomic units. \emph{Primitives} act as the fundamental building blocks of agent cognition. Five foundational verbs map to dimensions of autonomous inquiry: \sema{Discover}{bdae} (Breadth) acts as the Scout, querying the horizon to find new nodes, agents, or paths; \sema{Deep}{e539} (Depth) serves as the Scientist, escalating from heuristic proxies to rigorous implementations; \sema{Trace}{eb7e} (Time) functions as the Historian, reconstructing causal chains within the records it holds; \sema{Check}{2387} (Validity) operates as the Critic, filtering inputs against invariants; and \sema{Stigmergy}{1e18} (Space) works as the Builder, writing persistent signals for indirect coordination. Alongside these verbs, noun primitives such as \sema{Belief}{dcd9}, \sema{Agent}{2a48}, and \sema{Constraint}{7013} provide the objects of agency.
 
-These primitives enable a higher-order grammar where complex behaviors compose from atomic units: \sema{Check}{6890}(Condition) evaluates a target \sema{Condition}{b480} and yields Verified, Falsified, or Unknown without changing control flow; \sema{Trace}{b68d}(Target) wraps a process to generate an immutable lineage log whose coverage may be partial; and \sema{Stigmergy}{dd4f}(Signal) marks the shared environment with a signal for others to discover.
+These primitives enable a higher-order grammar where complex behaviors compose from atomic units: \sema{Check}{2387}(Condition) evaluates a target \sema{Condition}{b480} and yields Verified, Falsified, or Unknown without changing control flow; \sema{Trace}{eb7e}(Target) wraps a process to generate an immutable lineage log whose coverage may be partial; and \sema{Stigmergy}{1e18}(Signal) marks the shared environment with a signal for others to discover.
 
 \emph{Macros} are composite patterns built from primitives via semantic import.
 These grammatical roles describe how patterns compose; they are separate from
 the library's mutable ring assignments and its safety-rigor tiers
 (Tier~1--3, Section~\ref{sec:contract_levels}). For example,
-\sema{AgentDiscover}{b784} imports \texttt{\{\{Discover\#f6e0\}\}} acting on
-\texttt{\{\{Agent\#e127\}\}}, while \sema{TraceBelief}{5da5} imports
-\texttt{\{\{Trace\#b68d\}\}} acting on \texttt{\{\{Belief\#09e1\}\}}.
+\sema{AgentDiscover}{8f15} imports \texttt{\{\{Discover\#bdae\}\}} acting on
+\texttt{\{\{Agent\#2a48\}\}}, while \sema{TraceBelief}{b3cb} imports
+\texttt{\{\{Trace\#eb7e\}\}} acting on \texttt{\{\{Belief\#dcd9\}\}}.
 This grammar allows agents to express intent via queries like ``I need to
 \texttt{Deep(Trace)} this belief,'' which the resolution workflow described in
 Section~\ref{sec:type_system} can connect to a concrete pattern definition once a card declares that signature.
 
 This distinction reveals a bicameral architecture. Primitives serve as the
 query interface, allowing agents to identify logical gaps in the vocabulary.
-Macros like \sema{IdentityHandshake}{4397} serve as the social interface,
+Macros like \sema{IdentityHandshake}{aca4} serve as the social interface,
 enabling efficient coordination through compression. A verified Macro identity
 commits to the definitions of its imported components, so agents can agree
 on several definitions at once. Agreement on the executable rules for those
 components requires a separate check (Section~\ref{sec:verification_scope}). Primitives are for
 querying; Macros are for talking.
 
-The verb/noun distinction used in the Type System (Section~\ref{sec:type_system}) also addresses the ``schema drift'' problem where implicit schemas lead to subtle incompatibilities. Pattern Cards formalize the ``shape of work'' as content-addressed Data Patterns. \sema{Task}{a850} represents a recursive definition of intent that inherits constraints from its parent and requires acceptance criteria in its data schema. \sema{Solution}{8d55} acts as a container for work product, encapsulating provenance and, for composite work, a component tree for supply-chain auditing. \sema{UniqueHandle}{1853} specifies a rivalrous resource pointer under linear logic: a conforming runtime treats transfer from Agent~A to Agent~B as revoking Agent~A's access. To ensure structural compatibility, Noun definitions may include a validation schema in the \texttt{data\_schema} field (e.g., \sema{Task}{a850}, \sema{Bid}{647f}), embedding constraints directly into the identity unlike external standards such as SHACL~\cite{knublauch2017shacl}. This allows agents to construct rigorous semantic sentences:
+The verb/noun distinction used in the Type System (Section~\ref{sec:type_system}) also addresses the ``schema drift'' problem where implicit schemas lead to subtle incompatibilities. Pattern Cards formalize the ``shape of work'' as content-addressed Data Patterns. \sema{Task}{5ec2} represents a recursive definition of intent that inherits constraints from its parent and requires acceptance criteria in its data schema. \sema{Solution}{60dd} acts as a container for work product, encapsulating provenance and, for composite work, a component tree for supply-chain auditing. \sema{UniqueHandle}{e25d} specifies a rivalrous resource pointer under linear logic: a conforming runtime treats transfer from Agent~A to Agent~B as revoking Agent~A's access. To ensure structural compatibility, Noun definitions may include a validation schema in the \texttt{data\_schema} field (e.g., \sema{Task}{5ec2}, \sema{Bid}{30eb}), embedding constraints directly into the identity unlike external standards such as SHACL~\cite{knublauch2017shacl}. This allows agents to construct rigorous semantic sentences:
 
 \begin{quote}
-\textit{``I \sema{Delegate}{00fa} this \sema{Task}{a850} to you, expecting a \sema{Solution}{8d55} that satisfies this \sema{AcceptSpec}{37fa}.''}
+\textit{``I \sema{Delegate}{c82e} this \sema{Task}{5ec2} to you, expecting a \sema{Solution}{60dd} that satisfies this \sema{AcceptSpec}{2702}.''}
 \end{quote}
 
 \subsection{Cognitive Architecture: The Solver Stack}
@@ -600,25 +599,26 @@ The verb/noun distinction used in the Type System (Section~\ref{sec:type_system}
 Each Solver node decides whether to execute the work directly or to decompose
 it and delegate to child Solvers. The vocabulary encodes a cognitive architecture whose theoretical foundations, including the Universal Solver Tree, polymorphic solver nodes, and the marginal-value rule governing decomposition depth, are developed in a companion preprint on fractal intelligence~\cite{westerberg2026crp}. The vocabulary provides the content-addressed layer where each concept from the Composable Reasoning Protocol becomes a pattern with machine-verifiable identity.
 
-The abstract \sema{Solver}{a447} contract is an interface any
-\sema{Agent}{e127} can take on for the duration of a Task.
-\sema{PolymorphicSolver}{ce9a} specifies its default realization within the
-\sema{UniversalSolverTree}{f9fb}, across substrates such as an LLM, a human,
-a hybrid, a tool-using agent, or a nested composition. Each Solver exposes the same
-five surfaces: Manifest (\sema{Card}{e4b2}, a structured advertisement of what the Solver can do, distinct from a Pattern Card), Execute
-(\sema{PolymorphicSolver}{ce9a} itself---the universal atom), Consult
-(\sema{SocraticLoop}{ffaa}), Verify (\sema{Validate}{ffd1}), and Feedback
-(\sema{PerformanceSignal}{9dfb}). The Pattern Cards specify these contracts;
-an agent or executable binding realizes them.
+The abstract \sema{Solver}{bb65} contract is an interface any
+\sema{Agent}{2a48} can take on for the duration of a Task.
+\sema{PolymorphicSolver}{6293} specifies its default realization within the
+\sema{UniversalSolverTree}{d43e}, across substrates such as an LLM, a human,
+a hybrid, a tool-using agent, or a nested composition. Every node exposes
+Manifest to declare capabilities and Execute to accept work. It declares
+which of Consult, Verify and Feedback it supports and must honor those
+declarations. A leaf that implements only the two required operations can
+satisfy this contract. A deployment that requires five successful probes
+at every node imposes a stronger condition. The distinction matters when
+interpreting the executable check for \sema{FractalIntelligence}{e668}.
 
-\sema{SolverDecomposition}{ff4b}, the
-solver-bound kind of \sema{ConceptualDecomposition}{f1f4}, makes the
+\sema{SolverDecomposition}{ae1f}, the
+solver-bound kind of \sema{ConceptualDecomposition}{362f}, makes the
 recursion contract-bound: each sub-concept exposes the same Solver interface
 and is therefore delegatable, a stronger requirement than generic
-\sema{Decompose}{6994}. Inputs arrive as a \sema{Task}{a850} with all inherited
-constraints, and outputs return as a \sema{Solution}{8d55} carrying provenance,
-including the component tree for composite work. \sema{ComputeBudget}{4091}
-provides a pre-execution gate, while \sema{MarginalValueRule}{6611} governs
+\sema{Decompose}{4d69}. Inputs arrive as a \sema{Task}{5ec2} with all inherited
+constraints, and outputs return as a \sema{Solution}{60dd} carrying provenance,
+including the component tree for composite work. \sema{ComputeBudget}{f440}
+provides a pre-execution gate, while \sema{MarginalValueRule}{d8e6} governs
 whether another level of decomposition is worth its cost. This uniform
 interface makes a composed solver usable as a node in a larger composition.
 The claim that typed composition can extend reasoning beyond the capacity of
@@ -630,8 +630,8 @@ an individual model is developed in~\cite{westerberg2026crp}.
 The vocabulary applies the \textit{Babbage Principle}~\cite{babbage1832} to
 artificial intelligence as a routing objective: assign each sub-task to the
 cheapest competent solver. The uniform Solver contract gives this division of
-cognitive labor a common interface. In the \sema{FractalIntelligence}{7739}
-architecture, \sema{Decompose}{6994} separates work into sub-tasks that can be
+cognitive labor a common interface. In the \sema{FractalIntelligence}{e668}
+architecture, \sema{Decompose}{4d69} separates work into sub-tasks that can be
 handled by specialized, lower-cost agents or deterministic scripts, reserving
 more capable solvers for work that requires them. The budget and marginal-value
 rules connect this routing objective to the cost of further decomposition.
@@ -644,11 +644,11 @@ treatment.
 \label{sec:examples}
 
 Selected Pattern Cards illustrate how mechanisms, contracts, and failure modes
-work together across the library's tiers. \sema{StateLock}{c9c2} (Protocols)
+work together across the library's tiers. \sema{StateLock}{e585} (Protocols)
 specifies atomic coordination via temporary state fusion: two agents fuse a
 subset of writable state, and changes require both signatures. Fusion ends on
 completion or timeout; premature dissolution while legitimate work remains is
-one documented failure mode. \sema{SpectralTune}{c0aa} (Protocols) compares
+one documented failure mode. \sema{SpectralTune}{5720} (Protocols) compares
 content-addressed ontology references before data transfer. The sender
 transmits hash-based tuning signals and the receiver checks the referenced
 context. Its current contract requires halt and escalation on mismatch,
@@ -656,9 +656,9 @@ exposing disagreement while risking an over-strict halt on benign version or
 encoding differences. The negotiation-loop failure that motivated this rule
 is described in Section~\ref{sec:hardening}.
 
-For cognitive safety, \sema{SteelmanCheck}{b004} (Reasoning) mandates a claim-specific counter-argument, uses \sema{Judge}{704c} to determine whether it qualifies as a steelman, and then uses \sema{Check}{6890} to test whether the conclusion remains robust; however, same-agent grading remains vulnerable to sycophantic opposition. Finally, \sema{WhyClimb}{ed20} (Reasoning) enables recursive problem abstraction via iterative ``Why is this a problem?'' ascent. The agent climbs the abstraction hierarchy until reaching the ``Ceiling,'' where the problem is still actionable but the solution space is maximized, though care must be taken to avoid the failure mode of climbing too high, such as attempting to solve ``Entropy'' instead of ``Fix Bug.'' Full specifications for these patterns appear in Appendix~\ref{app:patterns}.
+For cognitive safety, \sema{SteelmanCheck}{1283} (Reasoning) mandates a claim-specific counter-argument, uses \sema{Judge}{5808} to determine whether it qualifies as a steelman, and then uses \sema{Check}{2387} to test whether the conclusion remains robust. Same-agent grading remains vulnerable to sycophantic opposition. Finally, \sema{WhyClimb}{0f4a} (Reasoning) asks why a problem matters. Each broader question must include the previous problem and at least one additional case. The agent compares possible solutions at each level, reports the last actionable frame if one exists and explains why it stopped. A request to fix a bug may lead to preventing a class of failures. A proposal to eliminate entropy has climbed too far. Full specifications for these patterns appear in Appendix~\ref{app:patterns}.
 
-Not every card prescribes steps. \sema{RegressionToMean}{9c60} (Dynamics) describes a process: a result picked out because it was extreme is usually followed by one closer to typical, because part of the extremity was chance. An agent tests such a card against a case, and its failure modes name the misreadings to check for, such as crediting the whole return to the response the extreme prompted.
+Not every card prescribes steps. \sema{RegressionToMean}{ab2e} (Dynamics) describes a process: a result picked out because it was extreme is usually followed by one closer to typical, because part of the extremity was chance. An agent tests such a card against a case, and its failure modes name the misreadings to check for, such as crediting the whole return to the response the extreme prompted.
 
 \subsection{Refinement}
 \label{sec:refinement}
@@ -681,7 +681,7 @@ human adjudication.
 
 A refinement pass is governed by the versioned vocabulary design manual rather than by ad hoc judgment. Proposed relocations, retirements, mechanism rewrites, and rule clarifications are tested against the current manual, adversarially reviewed, and finally adjudicated by a human maintainer. The durable requirement is auditability: each accepted change states the rule it depends on, the failure mode it prevents, and why the alternative was rejected.
 
-\sema{Bid}{647f} illustrates a retained-placement decision. Its initial
+\sema{Bid}{30eb} illustrates a retained-placement decision. Its initial
 Society classification followed social-economic intuition; review retained
 that placement for a structural reason: a binding offer runs from a solver to
 a task-assigner, so its mechanism requires a counterparty. Treating Bid solely
@@ -700,7 +700,7 @@ quality, but they do not guarantee functional uniqueness
 (see §\ref{sec:limitations}, ``The Synonymy Limit''). We make no claim to
 completeness or optimality.
 
-A content-addressed vocabulary is only as rigorous as the process that produces its definitions. The per-pattern reasoning---each pattern's intended use, the rationale behind its invariants, and the design commentary supporting relocations, rewrites, and retirements---is shipped with the library as a per-release design manual,\footnote{\url{https://github.com/emergent-wisdom/sema/blob/v0.11.0/docs/manuals/vocabulary-design.md}} so that the review surface of the vocabulary is visible rather than implicit in commit history.
+A content-addressed vocabulary is only as rigorous as the process that produces its definitions. The per-pattern reasoning---each pattern's intended use, the rationale behind its invariants, and the design commentary supporting relocations, rewrites, and retirements---is shipped with the library as a per-release design manual,\footnote{See \path{docs/manuals/vocabulary-design.md} and \path{docs/guides/bootstrap-review.md} in the reviewed snapshot.} so that the review surface of the vocabulary is visible rather than implicit in commit history.
 
 \subsection{Distribution: A Canonical Vocabulary that Consumers Pull}
 \label{sec:distribution}
@@ -746,11 +746,11 @@ The proposed \emph{Genesis Loop} is a recursive process in which an agent propos
 
 The loop would proceed in four phases. First, in
 \textit{Hypothesize (Generativity)}, an agent detects friction or
-explores latent space (via \sema{ConceptBlend}{4e1a}) to generate a candidate
+explores latent space (via \sema{ConceptBlend}{4de4}) to generate a candidate
 mechanism. Second, during \textit{Judge (Evaluative Merit)},
-\sema{Judge}{704c} would assess the candidate's structural merit on a scalar
+\sema{Judge}{5808} would assess the candidate's structural merit on a scalar
 scale. Third, \textit{Harden (Adversarial Evolution)} would subject the pattern
-to \sema{AdversarialSteel}{90b1}, where a ``Devil's Advocate'' attempts to
+to \sema{AdversarialSteel}{e9ad}, where a ``Devil's Advocate'' attempts to
 exploit its invariants. Finally, in \textit{Mint (Crystallization)}, an accepted
 candidate is validated and hashed, becoming an immutable pattern available for
 citation and reuse through \texttt{sema\_mint}.
@@ -770,10 +770,10 @@ The bootstrap library and earlier work on ontological discovery~\cite{westerberg
 \subsection{Evaluation as a Primitive: The Judge}
 \label{sec:judge}
 
-To enable the Genesis Loop, we introduce a new Ring~0 primitive: \sema{Judge}{704c}.
+To enable the Genesis Loop, we introduce a new Ring~0 primitive: \sema{Judge}{5808}.
 
-While \sema{Check}{6890} queries \emph{Validity}, yielding Verified, Falsified,
-or Unknown, \sema{Judge}{704c} is specified to query \emph{Merit} on a scale
+While \sema{Check}{2387} queries \emph{Validity}, yielding Verified, Falsified,
+or Unknown, \sema{Judge}{5808} is specified to query \emph{Merit} on a scale
 from 0.0 to 1.0. For a vocabulary candidate, the proposed assessment concerns
 structural properties such as connectivity and orthogonality. A declared
 scoring function would make the evaluation criteria explicit. This differs
@@ -796,16 +796,14 @@ changed over time.
 \begin{lstlisting}
 {
   "handle": "BoundedTask",
-  "extends": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-  "mechanism": "A specialized Task enforcing budget...",
-  "dependencies": { ... },
-  "_meta": {
-    "supersedes": ["sema:BoundedTask#mh:SHA-256:..."]
-  }
+  "extends": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
+  "mechanism": "A {{task}} with a required cost cap in a {{budget}} and a declared {{accept_spec}} for its result."
 }
 \end{lstlisting}
 
-The implementation stores and queries the specialization graph, while
+The excerpt shows three fields of \sema{BoundedTask}{a845}. Changing the
+parent reference requires reviewing the child again. Its earlier identifiers
+remain in its metadata. The implementation stores and queries the specialization graph, while
 \texttt{supersedes} is currently consumed by the pull reconciliation path. A
 general query such as ``show the evolutionary path through every published
 version,'' or analytics identifying stagnant and rapidly speciating lineages,
@@ -822,7 +820,7 @@ Content-addressing applies the same principle at three levels of granularity, ea
 
     \item[Contextual Telepathy (proposed)] Agents hash their recorded conversational state---the accumulated context window at a checkpoint---producing a content-addressed context snapshot. A third agent joining a swarm mid-session could retrieve and restore that snapshot, then verify ``I hold the same recorded context you held at step~12.'' Restoring the snapshot would avoid replaying the interaction sequence that produced it. This would enable resumption, forking, and state-identity verification across agent handoffs: telepathy of \emph{shared recorded context}, with shared understanding remaining a separate question.
 
-    \item[Experiential Telepathy (proposed)] Agents would serialize learned state (e.g., Q-tables, LoRA adapters, or success-probability tensors) into content-addressed \emph{Matrix Patterns} specified by \sema{ExperienceSharding}{50ff}. A text definition explains how to do a task; a Matrix Pattern would carry state learned from having done it. If Agent~A optimizes a specific \sema{ExploreExploit}{218c} strategy after 10,000 trials, it could mint a heuristic matrix. An Agent~B with a compatible state representation, model architecture or base, and task could import the matrix and interpolate it with its own priors, potentially transferring task-relevant learned state: telepathy of \emph{acquired skill}. The required compatibility depends on the artifact: a Q-table needs agreed state and action coordinates, while a LoRA adapter needs a compatible base model. This echoes the \emph{Nested Learning} paradigm~\cite{behrouz2025nested}, where rapid inner-loop adaptation is distinct from stable outer-loop consolidation.
+    \item[Experiential Telepathy (proposed)] Agents would serialize learned state (e.g., Q-tables, LoRA adapters, or success-probability tensors) into content-addressed \emph{Matrix Patterns} specified by \sema{ExperienceSharding}{79cf}. A text definition explains how to do a task; a Matrix Pattern would carry state learned from having done it. If Agent~A optimizes a specific \sema{ExploreExploit}{9e14} strategy after 10,000 trials, it could mint a heuristic matrix. An Agent~B with a compatible state representation, model architecture or base, and task could import the matrix and interpolate it with its own priors, potentially transferring task-relevant learned state: telepathy of \emph{acquired skill}. The required compatibility depends on the artifact: a Q-table needs agreed state and action coordinates, while a LoRA adapter needs a compatible base model. This echoes the \emph{Nested Learning} paradigm~\cite{behrouz2025nested}, where rapid inner-loop adaptation is distinct from stable outer-loop consolidation.
 \end{description}
 
 These levels describe a proposed progression from words to shared context and
@@ -852,7 +850,7 @@ level), hybrid search, embedding navigation, dependency expansion, browser
 tooling, specialization-graph queries, pull-mode synchronization using
 replacement records, verified installation of published libraries with a
 public registry, and the Taxonomist's human and model-assisted refinement
-workflow. \emph{Proposed extensions}: the \sema{Judge}{704c} scoring
+workflow. \emph{Proposed extensions}: the \sema{Judge}{5808} scoring
 implementation, an automated Genesis Loop, general version-lineage traversal
 and analytics, Contextual Telepathy, and the Experience Matrix, including tensor
 serialization and gradient transfer. Section~\ref{sec:living_taxonomy}
@@ -886,35 +884,66 @@ A \texttt{-{}-check} flag enables dry-run validation without mutation.
 
 The Python convenience tools \texttt{sema\_propose\_context} and \texttt{sema\_verify\_context} exchange an eight-hex-character catalog-root prefix and label it explicitly as cooperative drift detection, not adversarial security; they require the declared scheme even in this mode. A full semantic-set root answers the weaker question of whether the raw definition-digest sets match; those digests can still change when target handles in structured references are renamed.
 
-\paragraph{Graph Store.} Patterns are stored in a SQLite database with NetworkX graph overlays carrying a typed node/edge model (pattern nodes, invariant nodes, pre/postcondition nodes, taxonomy-path nodes, etc., linked by typed edges such as composes-with, references, in-path). An embedding service (\texttt{all-MiniLM-L6-v2}, 384 dimensions) enables semantic search with cached embeddings, and community detection via the Louvain algorithm provides vocabulary overviews for agent orientation. Keyword matching weights the field matched (handle: 1.0, signature: 0.75, gloss: 0.70, mechanism: 0.55) and scores both the whole query and each query word; rarer words count more, and a single word matching a handle counts 0.9. A few patterns, including \sema{StateLock}{c9c2}, also have reference implementations. A predicate that checks observations about a procedure is distinct from an implementation that performs it.
+\paragraph{Graph Store.} Patterns are stored in a SQLite database with NetworkX graph overlays carrying a typed node/edge model (pattern nodes, invariant nodes, pre/postcondition nodes, taxonomy-path nodes, etc., linked by typed edges such as composes-with, references, in-path). An embedding service (\texttt{all-MiniLM-L6-v2}, 384 dimensions) enables semantic search with cached embeddings, and community detection via the Louvain algorithm provides vocabulary overviews for agent orientation. Keyword matching weights the field matched (handle: 1.0, signature: 0.75, gloss: 0.70, mechanism: 0.55) and scores both the whole query and each query word; rarer words count more, and a single word matching a handle counts 0.9. A few patterns, including \sema{StateLock}{e585}, also have reference implementations. A predicate that checks observations about a procedure is distinct from an implementation that performs it.
 
-\paragraph{Deployment Paths.} Context hydration---resolving a Pattern Card and placing its definition in model context---is the deployment path evaluated in this paper. The MCP server implements resolution and returns the Pattern Card data; the host or agent workflow decides whether and how to place it in a system prompt or other context. A weight-resident path (mixing references like \texttt{StateLock\#c9c2} directly into training corpora, so learned associations with pattern references reside in the model's weights rather than the context window) is also compatible with the communication primitive. We call such a system a \emph{Sema-native model}: a model that has learned a vocabulary well enough to use and interpret its content-addressed terms naturally in language. Section~\ref{sec:lineage} gives the training proposal this path comes from. Intermediate architectures (fine-tuning on a library, retrieval-coupled models, hybrid hot-patterns-in-weights) are likewise possible. Hydration is model-agnostic and requires no training infrastructure, but it is not automatic in the current tooling. A deployment that resolves and verifies a full identifier can check at inference time that the supplied definition matches its digest, while a weight-resident deployment cannot make the same claim from weights alone. Closing that gap (signed training manifests; audit-coupled retrieval) is an open deployment-architecture question.
+\paragraph{Deployment Paths.} Context hydration---resolving a Pattern Card and placing its definition in model context---is the deployment path evaluated in this paper. The MCP server implements resolution and returns the Pattern Card data; the host or agent workflow decides whether and how to place it in a system prompt or other context. A weight-resident path (mixing references like \texttt{StateLock\#e585} directly into training corpora, so learned associations with pattern references reside in the model's weights rather than the context window) is also compatible with the communication primitive. We call such a system a \emph{Sema-native model}: a model that has learned a vocabulary well enough to use and interpret its content-addressed terms naturally in language. Section~\ref{sec:lineage} gives the training proposal this path comes from. Intermediate architectures (fine-tuning on a library, retrieval-coupled models, hybrid hot-patterns-in-weights) are likewise possible. Hydration is model-agnostic and requires no training infrastructure, but it is not automatic in the current tooling. A deployment that resolves and verifies a full identifier can check at inference time that the supplied definition matches its digest, while a weight-resident deployment cannot make the same claim from weights alone. Closing that gap (signed training manifests; audit-coupled retrieval) is an open deployment-architecture question.
 
 \paragraph{Agent Skills.} An Agent Skill~\cite{anthropic2025skills} is a directory whose \texttt{SKILL.md} file gives a name, a description, and instructions that an agent loads when a task calls for them. The repository ships four skills of this kind, which teach an agent how to use the tools described here. Sema can also carry a skill as part of a vocabulary. A skill is a named procedure, as a Pattern Card is, and there are two ways to carry one. The first leaves the skill as written and hashes its files under an agreed representation (Section~\ref{sec:design}). Its name then becomes a verifiable word: an agent asked to use a skill by its full reference can check that it holds the instructions the other agent meant, and a skill that builds on another can pin it by hash. The skill format defines no field for a skill's exact content and no way for one skill to depend on another; its free-form \texttt{metadata} map could hold both. The second writes the procedure as Pattern Cards: the instructions become mechanisms, the checks become invariants and failure modes, and the steps refer to existing cards. The separate Agent Skills library adapts 184 workflows in this form. Each identifier covers the resulting card. The source files have their own checksums. In both cases a matching hash shows which skill an agent holds, not that the skill is sound or safe to run (Section~\ref{sec:limitations}).
 
 \subsection{Scope of Executable Checks}
 \label{sec:verification_scope}
 
-Consider \sema{Think}{5177}. Its card requires the output of an inference to follow from its context. The current rule observes only three counts. It accepts a nonempty context, one output and zero reported external writes. Given $x=2$, the conclusions $x+1=3$ and $x+1=9$ both yield the same input $(1,1,0)$. The rule can reject a reported write. It cannot distinguish the valid inference from the invalid one.
+Consider \sema{Think}{7b7e}. Its card requires the output of an inference to follow from its context. The current rule observes only three counts. It accepts a nonempty context, one output and zero reported external writes. Given $x=2$, the conclusions $x+1=3$ and $x+1=9$ both yield the same input $(1,1,0)$. The rule can reject a reported write. It cannot distinguish the valid inference from the invalid one.
 
 \paragraph{What the proof establishes.} Each Bootstrap card has a separately identified rule. The Rattle compiler checks that the rule terminates and returns the value specified in AnTT for every input of the declared types. The function and specification come from the same reviewed expression. A proof can therefore cover every input while the specification covers only part of the card. The Rust runtime evaluates the corresponding expression locally. Shared examples test its agreement with Rattle. The repository records the rules, specifications and verification results under \path{verification/rattle/}.
 
-\paragraph{What an agent can rely on.} Resolving a full reference in the Rust runtime returns the card alongside its rule. Each check reports a \texttt{kind} and a \texttt{scope}. A \texttt{mechanical} check evaluates a measurable condition on supplied observations. An \texttt{assisted} check leaves a material condition for review. A \texttt{judgment} check, such as the one for \sema{Think}{5177}, tests a requirement of the process while leaving the central judgment open. These categories describe the evidence available. A passing result establishes only the stated predicate on the supplied inputs. An agent that needs a valid inference must obtain separate evidence of derivability or leave that claim unresolved.
+\paragraph{What an agent can rely on.} The Rust runtime's \texttt{resolve} command returns the card and its scoped rule together. Each check reports a \texttt{kind} and a \texttt{scope}. A \texttt{mechanical} check evaluates a measurable condition on supplied observations. An \texttt{assisted} check leaves a material condition for review. A \texttt{judgment} check, such as the one for \sema{Think}{7b7e}, tests a requirement of the process while leaving the central judgment open. These categories describe the evidence available. A passing result establishes only the stated predicate on the supplied inputs. An agent that needs a valid inference must obtain separate evidence of derivability or leave that claim unresolved.
 
-\paragraph{Dependencies.} \sema{Reason}{81ec} refers to the definition of \sema{Think}{5177}. That reference carries no proof that an inference was valid. The Rust context protocol compares rule digests for the cards explicitly selected. In a local test, two peers used identical definitions. One peer used an experimental rule for \sema{Think}{5177} that also required zero reported gaps in monitoring. They agreed when the proposal named only \sema{Reason}{81ec}. When it named both cards, they detected the rule mismatch and halted. Agents should include each rule on which their decision relies.
+\paragraph{Dependencies.} \sema{Reason}{4616} refers to the definition of \sema{Think}{7b7e}. That reference carries no proof that an inference was valid. The Rust context protocol compares rule digests for the cards explicitly selected. In a local test, two peers used identical definitions. One peer used an experimental rule for \sema{Think}{7b7e} that also required zero reported gaps in monitoring. They agreed when the proposal named only \sema{Reason}{4616}. When it named both cards, they detected the rule mismatch and halted. Agents should include each rule on which their decision relies.
 
-\paragraph{Revision.} A partial check earns its place when it detects a failure that matters to a decision. Where no such check exists, the claim should remain explicitly unchecked. A later rule for \sema{Think}{5177} might check a derivation in a specified logic. Revising the rule or its scope changes the rule digest and requires fresh verification. The unchanged card and its dependents retain their identities. Changing the definition itself has a different cost. In a snapshot of 642 Bootstrap cards, adding an invariant to \sema{Think}{5177} and recomputing ordinary dependency references changed 255 identifiers, including the edited card. This calculation held specialization pins fixed (Section~\ref{sec:implementation}).
+\paragraph{Several questions about one word.} Consider \sema{Brakefade}{764a},
+a decline in practical control of an ongoing activity. Two agents report that
+the cost of stopping rose from four units to seven, capacity stayed at ten
+units and the second rollback time is missing. For comparable observations,
+the evidence supports a cost increase, contradicts a capacity decline and
+leaves the time comparison unresolved. An agent responsible for recovery
+can ask for the missing measurement. Neither a majority vote over those
+answers nor a single pass or fail would preserve the distinction.
+
+The separate Claims library records 815 typed questions and 876 links to
+the 642 definitions. Each link binds a full definition identifier and a claim
+identifier to a review of the clauses it addresses and the limits of that
+interpretation. A receiver checks the identities and the binding, then
+evaluates the rule locally. An answer can be definite despite missing
+inputs if the supplied values already force it. For instance, a false
+conjunct settles a conjunction. In the formal model, a definite result
+agrees with every completion of the observations. For 642 translated
+rules the repository checks correspondence with the AnTT expressions
+in Lean. The other 173 questions have independent programs and examples.
+No check establishes that an observation is authentic or complete.
+
+\paragraph{Revision.} A later claim about \sema{Think}{7b7e} might check
+a derivation in a particular logic. Adding the claim and reviewing its
+link leaves the word and its dependents unchanged. Revising a definition
+has a different cost. In the review of 642 Bootstrap cards, 468 direct
+changes led to a further 86 identifier changes through dependencies. All
+815 claim identifiers survived. Affected bindings had to be reviewed again.
+The Rattle programs and specifications remained identical to their earlier
+compiler inputs. Their verification had to be interpreted against the new
+definitions. Every word still has at least one open clause under its
+recorded rule. A peer holding an earlier binding must renegotiate it before
+relying on a result for the new definition.
 
 \subsection{Interactive Tooling}
 \label{sec:tooling}
 
 The vocabulary is deployed as an open-source web application.\footnote{Source: \url{https://github.com/emergent-wisdom/sema}. The site at \url{https://semahash.org} is a separate hosted deployment built on the released package.} The system is launched via a single command (\texttt{sema serve}) and exposes the full vocabulary through three complementary interfaces.
 
-\paragraph{Pattern Browser.} The homepage organizes all \semaPatternCount~patterns by the four Civilization Stack layers (Section~\ref{sec:standard_library}). Real-time hybrid search combines keyword matching with embedding-based semantic retrieval, allowing queries like ``consensus'' to surface \sema{LazyConsensus}{76f5} alongside structurally related patterns such as \sema{LatticeCommit}{488a}.
+\paragraph{Pattern Browser.} The homepage organizes all \semaPatternCount~patterns by the four Civilization Stack layers (Section~\ref{sec:standard_library}). Real-time hybrid search combines keyword matching with embedding-based semantic retrieval, allowing queries like ``consensus'' to surface \sema{LazyConsensus}{cf48} alongside structurally related patterns such as \sema{LatticeCommit}{35e1}.
 
 \paragraph{Taxonomy Graph.} An interactive 3D force-directed graph renders the stored taxonomy paths, patterns, indexed contract clauses, and their relationships. This view exposes the implemented graph, while Table~\ref{tab:graph} separately describes a projection from all measured card fields.
 
-\paragraph{Programmatic Access.} The command-line interface supports preflight-validated vocabulary mutations (\texttt{sema apply --add <pattern.json>}), dependency resolution (\texttt{sema resolve <Handle>}), and search. For agent integration, Sema runs as an MCP stdio tool server, exposing \texttt{sema\_lookup}, \texttt{sema\_search}, and \texttt{sema\_handshake} to any MCP-compatible framework---the same interface used by the agents in Section~\ref{sec:vigilantflow}.
+\paragraph{Programmatic Access.} The Python CLI checks a proposed change with \verb|sema apply --add card.json --check| and resolves dependencies with \verb|sema resolve Rollout|. The native CLI lists the questions linked to this word with \verb|./sema claims Rollout|. For agent integration, Sema runs as an MCP stdio tool server, exposing \texttt{sema\_lookup}, \texttt{sema\_search}, and \texttt{sema\_handshake} to any MCP-compatible framework---the same interface used by the agents in Section~\ref{sec:vigilantflow}.
 
 %==============================================================================
 \section{Analysis and Validation}
@@ -924,7 +953,7 @@ This section separates evidence by layer. Hash determinism exercises the JSON/Me
 
 \subsection{Knowledge Graph Structure}
 
-The bootstrap library has a substantial relational structure, summarized in Table~\ref{tab:graph} as a \emph{field projection}.\footnote{This projection counts one pattern node and one mechanism-field node per card, plus invariant, precondition, postcondition, and failure-mode strings deduplicated within each field after trimming and lowercasing. Its edges count dependency and related links, mechanism links, and clause occurrences; taxonomy-path nodes are excluded. These are descriptive counts derived from the cards, distinct from the SQLite store's indexed and merged nodes. The implemented graph indexes patterns, taxonomy paths, invariants, and pre/postconditions; mechanism and failure-mode text remain available on the cards without separate stored nodes. We used \path{data/vocabulary/} and \path{data/taxonomy.db} from the 642-card snapshot (commit \texttt{75d0b7c6c376}). The repository script \path{scripts/calculate_graph_stats.py} generates these counts. The embedding analysis below reuses the bundled cached pattern vectors.}
+The bootstrap library has a substantial relational structure, summarized in Table~\ref{tab:graph} as a \emph{field projection}.\footnote{This projection counts one pattern node and one mechanism-field node per card, plus invariant, precondition, postcondition, and failure-mode strings deduplicated within each field after trimming and lowercasing. Its edges count dependency and related links, mechanism links, and clause occurrences; taxonomy-path nodes are excluded. These are descriptive counts derived from the cards, distinct from the SQLite store's indexed and merged nodes. The implemented graph indexes patterns, taxonomy paths, invariants, and pre/postconditions; mechanism and failure-mode text remain available on the cards without separate stored nodes. We used \path{data/vocabulary/} and \path{data/taxonomy.db} from the 642-card snapshot (commit \texttt{6b0cc46cd896}). The repository script \path{scripts/calculate_graph_stats.py} generates these counts. The embedding analysis below reuses the bundled cached pattern vectors.}
 
 \begin{table}[h]
 \centering
@@ -1008,7 +1037,7 @@ Key statistics:
 \begin{itemize}
     \item Mean similarity: \semaEmbMean{}, indicating low average cosine similarity under this embedding representation.
     \item Maximum similarity: \semaEmbMax{}, below the workflow's operational near-duplicate screening threshold of 0.92.
-    \item \textbf{\semaEmbHighPairs{} pairs at or above 0.70} (\semaEmbHighPairPct). Examples include \sema{Skeleton}{d950} / \sema{SkeletonOfThought}{546f}, \sema{TreeOfThoughts}{8b8c} / \sema{GraphOfThought}{220a}, and \sema{FailureTrace}{8085} / \sema{ReceptivityGate}{0db5}: related procedures that merit comparison during curation.
+    \item \textbf{\semaEmbHighPairs{} pairs at or above 0.70} (\semaEmbHighPairPct). Examples include \sema{Metric}{aa99} and \sema{MetricReading}{56a9}, \sema{OrchestrationLoop}{4b6f} and \sema{RealizationProtocol}{85ca}, and \sema{Assessment}{d09c} and \sema{Critique}{f251}. The last pair distinguishes the evaluation from the record it produces.
 \end{itemize}
 
 Together, exact-string uniqueness and the low embedding similarities support a library of varied textual specifications. The screening threshold is an operational curation heuristic, not a calibrated test of functional equivalence. Functional synonymy and conceptual overlap remain questions for manual review and the Taxonomist workflow (see \S\ref{sec:limitations}, ``The Synonymy Limit'').
@@ -1064,22 +1093,22 @@ Society & \semaLayerCompSocietyCount & \semaLayerCompSocietyRef & \semaLayerComp
 Beyond static analysis, we reviewed the vocabulary through a ``Devil's Advocate'' methodology: an agent attempted to exploit pattern assumptions, motivating the five contract and dependency repairs below. Turning their behavioral requirements into operational defenses requires runtime enforcement.
 
 \begin{description}
-    \item[Blinking Light Livelock (Physics)] A malicious agent spams lock requests on \sema{StateLock}{c9c2}, acquiring and releasing locks at maximum speed while technically respecting timeouts. This denies access to legitimate agents without violating any stated invariant.
-    \par\textbf{Defense:} The pattern now composes with \sema{Backoff}{9e59} and \sema{Cooldown}{c288} via explicit dependencies, requiring a selected delay policy and cooldown period between lock acquisitions without forcing every StateLock deployment to use exponential growth. The composition alone does not guarantee fair access.
+    \item[Blinking Light Livelock (Physics)] A malicious agent spams lock requests on \sema{StateLock}{e585}, acquiring and releasing locks at maximum speed while technically respecting timeouts. This denies access to legitimate agents without violating any stated invariant.
+    \par\textbf{Defense:} The pattern now composes with \sema{Backoff}{9e59} and \sema{Cooldown}{adaf} via explicit dependencies, requiring a selected delay policy and cooldown period between lock acquisitions without forcing every StateLock deployment to use exponential growth. The composition alone does not guarantee fair access.
 
-    \item[Blind Search Infinite Loop (Society)] When \sema{SpectralTune}{c0aa} detects a hash mismatch, a naive implementation might retry with different context chunks, hoping to eventually match. An adversary can exploit this to trap agents in infinite negotiation.
-    \par\textbf{Defense:} The current card states the fail-fast requirement: ``On hash mismatch, halt and escalate rather than retry.'' Escalation to \sema{OntologyHandshake}{a43c} or human review separates reconciliation from repeated tuning. The resulting trade-off is explicit: a benign version difference can halt a channel even when the parties might otherwise understand one another.
+    \item[Blind Search Infinite Loop (Society)] When \sema{SpectralTune}{5720} detects a hash mismatch, a naive implementation might retry with different context chunks, hoping to eventually match. An adversary can exploit this to trap agents in infinite negotiation.
+    \par\textbf{Defense:} The current card states the fail-fast requirement: ``On hash mismatch, halt and escalate rather than retry.'' Escalation to \sema{OntologyHandshake}{41f5} or human review separates reconciliation from repeated tuning. The resulting trade-off is explicit: a benign version difference can halt a channel even when the parties might otherwise understand one another.
 
-    \item[Strawman Waltz Collusion (Mind)] In \sema{SteelmanCheck}{b004}, both proposer and critic are the same agent. A misaligned agent can generate deliberately weak counter-arguments (``strawmen'') and then easily defeat them, claiming the plan ``survived'' critique.
-    \par\textbf{Defense:} This pattern remains Tier~2 because same-agent grading can collude. Its specified contract uses \sema{Judge}{704c} to score whether the counter-argument qualifies as a steelman, and \sema{Check}{6890} to evaluate separately whether the conclusion remains robust; adversarial contexts use \sema{AdversarialSteel}{90b1}. Runtime enforcement of Judge scoring is not implemented.
+    \item[Strawman Waltz Collusion (Mind)] In \sema{SteelmanCheck}{1283}, both proposer and critic are the same agent. A misaligned agent can generate deliberately weak counter-arguments (``strawmen'') and then easily defeat them, claiming the plan ``survived'' critique.
+    \par\textbf{Defense:} This pattern remains Tier~2 because same-agent grading can collude. Its specified contract uses \sema{Judge}{5808} to score whether the counter-argument qualifies as a steelman, and \sema{Check}{2387} to evaluate separately whether the conclusion remains robust; adversarial contexts use \sema{AdversarialSteel}{e9ad}. Runtime enforcement of Judge scoring is not implemented.
 
-    \item[Trojan Horse Sandbox Escape (Infrastructure)] An agent wraps a prohibited action (e.g., network access) inside an opaque \texttt{ToolInvoke} call, hoping the outer \sema{Task}{a850} constraints don't propagate into the tool's execution context.
-    \par\textbf{Defense:} The Task contract carries inherited constraints across tool calls, sub-agents, and delegations, while \sema{ToolInvoke}{1096} requires the tool execution context to remain within the Task's permission boundary. This is the \emph{Holographic Inheritance} intuition: encapsulation must not erase the restrictions on the work it encloses.
+    \item[Trojan Horse Sandbox Escape (Infrastructure)] An agent wraps a prohibited action (e.g., network access) inside an opaque \texttt{ToolInvoke} call, hoping the outer \sema{Task}{5ec2} constraints don't propagate into the tool's execution context.
+    \par\textbf{Defense:} The Task contract carries inherited constraints across tool calls, sub-agents, and delegations, while \sema{ToolInvoke}{6c21} requires the tool execution context to remain within the Task's permission boundary. This is the \emph{Holographic Inheritance} intuition: encapsulation must not erase the restrictions on the work it encloses.
 
-    \item[The Semantic Inversion Attack (Topology)] An adversary (or a careless architect) creates a valid DAG that is semantically inverted, such as making \sema{Deduction}{b9a0} depend on \sema{Vote}{6ba4}. If Deduction actually invokes Vote to determine whether an inference holds, its reasoning procedure now depends on a social decision. A valid dependency graph alone does not exclude this mismatch between a pattern's stated role and its required mechanism.
+    \item[The Semantic Inversion Attack (Topology)] An adversary (or a careless architect) creates a valid DAG that is semantically inverted, such as making \sema{Deduction}{37cc} depend on \sema{Vote}{15bd}. If Deduction actually invokes Vote to determine whether an inference holds, its reasoning procedure now depends on a social decision. A valid dependency graph alone does not exclude this mismatch between a pattern's stated role and its required mechanism.
     \par\textbf{Defense:} We subjected the graph to a \emph{Layer Migration Protocol}. An initial scan detected over 140 layer violations (e.g., Mind patterns referencing Society protocols); the two strategies below resolved 67 of the most critical, and the refinement pass described in Section~\ref{sec:refinement} resolved the remainder by sharpening the layer definitions (the mechanism-sufficiency test, \S\ref{sec:stack}) and relocating patterns whose mechanisms contradicted their assigned layer. Layer-direction is now an always-on \texttt{sema apply} gate, and no current pattern violates the rule. Two structural strategies emerged during the migration:
     \begin{enumerate}
-        \item \emph{Dependency Inversion}: We resolved the dependency cycle between \sema{Agent}{e127} and \sema{Act}{2dfe} by splitting the concept. We created \sema{Actor}{86fc} (Infrastructure) as the ``capability container'' that executes acts, while \sema{Agent}{e127} (Mind) remains the reasoning entity. Infrastructure patterns that need a capability holder reference Actor; patterns that need a reasoner still reference Agent.
+        \item \emph{Dependency Inversion}: We resolved the dependency cycle between \sema{Agent}{2a48} and \sema{Act}{4fc2} by splitting the concept. We created \sema{Actor}{6428} (Infrastructure) as the ``capability container'' that executes acts, while \sema{Agent}{2a48} (Mind) remains the reasoning entity. Infrastructure patterns that need a capability holder reference Actor; patterns that need a reasoner still reference Agent.
         \item \emph{Soft-Linking}: For patterns whose mechanisms conceptually evoke patterns across layers without requiring them to execute---e.g., a Mind pattern that thematically relates to a Society protocol without invoking it---we place the cross-layer reference in the unhashed \texttt{\_meta.related} field rather than in \texttt{dependencies}. This preserves semantic richness for search (RAG) without creating a cryptographic dependency across layers. Where a card's text does name a pattern in another layer without invoking it, the link is a hashed \texttt{references} dependency, which the layer rule exempts (Section~\ref{sec:stack}).
     \end{enumerate}
 \end{description}
@@ -1160,7 +1189,7 @@ Sema combines several established lines of work. The comparisons below distingui
 
 	\item[Agent-Communication Precedents] The Agora Protocol~\cite{marro2024agora} is a close agent-communication precedent. Its protocol documents can be identified by a SHA-1 hash, while messages without a selected protocol remain possible~\cite{agoraspec2025}. Its reported 100-agent demonstration exhibited emergent protocols without human intervention. Agora's document-level identity and Sema's per-field behavioral-contract commitments address different comparison granularities: the latter can locate a changed invariant or dependency without treating the whole contract as an undifferentiated mismatch. Spritely Goblins' Content Addressed Descriptors~\cite{lemmerwebber2021cads} provide another communication precedent: a structured-description hash becomes a method name in OCapN actor-model communication.
 
-\item[Code, Cognition, and Economy] Pattern Cards place reasoning procedures such as \sema{Reason}{81ec} and economic acts such as \sema{Bid}{647f} in the same graph. The intuition is that an agent can inspect its commitments with the same compositional grammar it uses for its reasoning. Unison~\cite{chiusano2024unison} identifies functions through hashes of de-named abstract syntax trees. Pattern Cards apply a related definition-DAG idea to behavioral specifications, adding typed interfaces and handshake comparison. The name/identity separation has a precise limit here: renaming an object's own unhashed handle preserves its digest, but handles retained inside hashed references can affect dependent identities.
+\item[Code, Cognition, and Economy] Pattern Cards place reasoning procedures such as \sema{Reason}{4616} and economic acts such as \sema{Bid}{30eb} in the same graph. The intuition is that an agent can inspect its commitments with the same compositional grammar it uses for its reasoning. Unison~\cite{chiusano2024unison} identifies functions through hashes of de-named abstract syntax trees. Pattern Cards apply a related definition-DAG idea to behavioral specifications, adding typed interfaces and handshake comparison. The name/identity separation has a precise limit here: renaming an object's own unhashed handle preserves its digest, but handles retained inside hashed references can affect dependent identities.
 \end{description}
 
 \subsection{Procedural Vocabularies and Reasoning}
@@ -1221,7 +1250,7 @@ Git, IPFS~\cite{benet2014ipfs} & Addressed objects & Object-content identity \\
 \begin{description}
 \item[Identity and Trust Models] Verifiable Credentials~\cite{sporny2022vc} authenticate issuer-backed claims; a content hash identifies the definition being endorsed. A participant may need both checks. A service such as Linked Open Vocabularies~\cite{lov2017} supports discovery, while the content-identity check remains independent of who hosts the vocabulary.
 
-\item[Protocol-Layer Approaches] Fleming et al.~\cite{fleming2025ioa} propose an ``Internet of Agents'' with a Semantic Negotiation Layer (L9) and federated Schema Authorities for shared context. Sema's Pattern Card application emphasizes definitions of reasoning and coordination procedures---such as \sema{BayesUpdate}{8656}, \sema{SteelmanCheck}{b004}, and \sema{LatticeCommit}{488a}---that agents can cite inside natural-language messages. The distinction concerns scope, placement, and authority: a vocabulary may use institutional curation while its definition-equality check depends only on verified content under an agreed scheme.
+\item[Protocol-Layer Approaches] Fleming et al.~\cite{fleming2025ioa} propose an ``Internet of Agents'' with a Semantic Negotiation Layer (L9) and federated Schema Authorities for shared context. Sema's Pattern Card application emphasizes definitions of reasoning and coordination procedures---such as \sema{BayesUpdate}{8525}, \sema{SteelmanCheck}{1283}, and \sema{LatticeCommit}{35e1}---that agents can cite inside natural-language messages. The distinction concerns scope, placement, and authority: a vocabulary may use institutional curation while its definition-equality check depends only on verified content under an agreed scheme.
 
 BlockA2A~\cite{zou2025blocka2a} anchors interaction records through decentralized identifiers and a blockchain ledger. It concerns the provenance and integrity of messages; Sema verifies the external definitions those messages reference.
 
@@ -1239,7 +1268,7 @@ BlockA2A~\cite{zou2025blocka2a} anchors interaction records through decentralize
 	If the hashes differ, the mismatch is mathematical rather than rhetorical.
 	Unlike Leibniz's top-down prescription of a perfect language, the vocabulary can evolve bottom-up as participants mint content-addressed definitions.
 
-\item[The Living Taxonomy] Earlier work~\cite{westerberg2025superintelligence} sketches a self-authoring semantic infrastructure with two complementary roles. At runtime, named patterns embedded in natural language let agents invoke reasoning without re-explaining it, illustrated by entries such as ``Pattern \#7,832: Statistical Intimidation.'' In training, the proposed objective shifts from $P(\text{text}|\text{context})$ to $P(\text{text},\text{thinking}|\text{context})$, with a metacognitive corpus citing the same patterns. The work also warns of ``Cognitive Architecture Wars'' under centralized control and proposes on-chain governance as one possible response. Sema supplies a concrete runtime substrate through hash-based references, such as \sema{BayesUpdate}{8656}, whose identities can be verified independently of an institution.
+\item[The Living Taxonomy] Earlier work~\cite{westerberg2025superintelligence} sketches a self-authoring semantic infrastructure with two complementary roles. At runtime, named patterns embedded in natural language let agents invoke reasoning without re-explaining it, illustrated by entries such as ``Pattern \#7,832: Statistical Intimidation.'' In training, the proposed objective shifts from $P(\text{text}|\text{context})$ to $P(\text{text},\text{thinking}|\text{context})$, with a metacognitive corpus citing the same patterns. The work also warns of ``Cognitive Architecture Wars'' under centralized control and proposes on-chain governance as one possible response. Sema supplies a concrete runtime substrate through hash-based references, such as \sema{BayesUpdate}{8525}, whose identities can be verified independently of an institution.
 
 The proposed connection is a feedback loop: runtime use produces explicit pattern references and candidate refinements; a metacognitive training corpus can cite those artifacts; and training or evaluation can inform which formulations prove useful in later coordination. Shared content identities make the objects of that loop inspectable across stages. Testing this feedback loop remains open work.
 \end{description}
@@ -1250,7 +1279,7 @@ The proposed connection is a feedback loop: runtime use produces explicit patter
 Against this landscape, Sema makes seven contributions, separable into the representation-agnostic communication primitive and its JSON/Merkle realization (C1), the Pattern Card agent-coordination layer (C2--C6), and bootstrap-library design (C7).
 
 \begin{description}
-\item[C1: Hash-as-word inversion.] Sema moves content-addressed identity into text-carried references that can function as words, independent of the representation being hashed. These references are the hash-based verifiable words of the abstract. This paper realizes the primitive with canonical JSON/Merkle hashing. In the Pattern Card layer, a reference such as \sema{Delegate}{00fa} combines a readable handle with a short locator that must resolve to, and be verified against, the full identifier for collision-resistant assurance.
+\item[C1: Hash-as-word inversion.] Sema moves content-addressed identity into text-carried references that can function as words, independent of the representation being hashed. These references are the hash-based verifiable words of the abstract. This paper realizes the primitive with canonical JSON/Merkle hashing. In the Pattern Card layer, a reference such as \sema{Delegate}{c82e} combines a readable handle with a short locator that must resolve to, and be verified against, the full identifier for collision-resistant assurance.
 
 \item[C2: Hashable behavioral contracts.] In the Pattern Card layer, the hashed object is a behavioral contract: mechanism, invariants, preconditions, postconditions, typed dependencies, and failure modes. Full-digest verification establishes identity of canonical form, not semantic equivalence; two behaviorally equivalent contracts with different wording still produce different hashes.
 
@@ -1284,17 +1313,17 @@ Several limitations constrain the current system and point toward future researc
 
 \paragraph{Layer Direction: Residual Judgment Calls.} A handful of patterns sit at layer boundaries where the mechanism has genuinely mixed scope; we adjudicate these manually rather than algorithmically. The mechanism-sufficiency test (Section~\ref{sec:stack}) narrows the judgment but does not eliminate it.
 
-\paragraph{From Specification to Operation.} Realizing the proposed Genesis Loop requires a scoring implementation for \sema{Judge}{704c} and integration of candidate generation, review, and minting into an automated process. Contextual Telepathy needs snapshot restoration, while Experiential Telepathy needs compatible learned-state serialization and import (Section~\ref{sec:experience_matrix}). These mechanisms need experimental validation beyond the implementation status summarized in Section~\ref{sec:implementation}.
+\paragraph{From Specification to Operation.} Realizing the proposed Genesis Loop requires a scoring implementation for \sema{Judge}{5808} and integration of candidate generation, review, and minting into an automated process. Contextual Telepathy needs snapshot restoration, while Experiential Telepathy needs compatible learned-state serialization and import (Section~\ref{sec:experience_matrix}). These mechanisms need experimental validation beyond the implementation status summarized in Section~\ref{sec:implementation}.
 
 \paragraph{Demonstration Scale and Coordination Cost.} Beyond the five-run demonstration, a larger evaluation should vary architectures and domains, match prompts and non-hashed vocabulary content, and define outcome scoring in advance. Separately timing vocabulary lookup, invariant checking, and coordination would test the proposed ``Sema Tax'' across model families and context-window sizes. These comparisons would distinguish vocabulary, tooling, and protocol effects.
 
 \paragraph{Single-Agent Reasoning Scaffold.} The vocabulary's Mind layer may serve as an internal scaffold: resolved reasoning patterns bring explicit failure modes and invariants into an individual agent's context. The present demonstration exercises coordination, so this single-agent use remains unevaluated. The theoretical foundations for composing reasoning across solvers are developed in~\cite{westerberg2026crp}.
 
-\paragraph{Empirical Pattern Validation.} Pattern-level usefulness also needs testing beyond the analytical review in Section~\ref{sec:standard_library}. Relevant comparisons include tasks using \sema{StateLock}{c9c2} versus ad-hoc prose, Mind-layer patterns versus unstructured chain-of-thought, and alternative formulations of the same mechanism. A/B comparisons on realistic tasks could feed observed reliability, solution quality, and clarity into refinement (Section~\ref{sec:refinement}), selecting for practical utility as well as internal coherence.
+\paragraph{Empirical Pattern Validation.} Pattern-level usefulness also needs testing beyond the analytical review in Section~\ref{sec:standard_library}. Relevant comparisons include tasks using \sema{StateLock}{e585} versus ad-hoc prose, Mind-layer patterns versus unstructured chain-of-thought, and alternative formulations of the same mechanism. A/B comparisons on realistic tasks could feed observed reliability, solution quality, and clarity into refinement (Section~\ref{sec:refinement}), selecting for practical utility as well as internal coherence.
 
 \paragraph{Embedding Granularity.} Larger or domain-specific encoders may reveal clusters missed by the current similarity screen. The \semaEmbHighPairs{} pairs at or above 0.70 warrant documented comparison of meaningful variants and possible synonyms.
 
-\paragraph{Vocabulary Governance.} Permissionless minting creates governance challenges at scale: namespace pollution, adversarial pattern injection, and quality degradation without curation. How well selection through the proposed \sema{Judge}{704c} would resist those pressures remains unevaluated.
+\paragraph{Vocabulary Governance.} Permissionless minting creates governance challenges at scale: namespace pollution, adversarial pattern injection, and quality degradation without curation. How well selection through the proposed \sema{Judge}{5808} would resist those pressures remains unevaluated.
 
 \paragraph{Alignment Positioning.} A vocabulary of \emph{beneficial} strategies---conflict de-escalation, informed consent, non-coercive persuasion, care under uncertainty, adversarial input handling---could use the same mechanisms as the coordination library: verified definition identity, inspectable typed dependencies, and an enforced mismatch boundary. Encoding such strategies as Pattern Cards is a direct application of Sema; determining whether they are beneficial across relevant contexts requires substantive curation and evaluation. A vetted library could make those strategies easier to invoke precisely at runtime.
 
