@@ -1515,3 +1515,129 @@ fn a_common_forecast_must_still_be_the_subject_of_the_second_vote() {
         "contradicted"
     );
 }
+#[test]
+fn no_rejection_does_not_establish_that_a_review_happened() {
+    let lib = Library::bundled().unwrap();
+    let earlier = json!({"n_checked_version":5,"n_current_version":5,"n_presented_consequences":1,"n_unresolved_surprises":0,"holder_rejected":false,"separate_conformance_record":true});
+    assert_eq!(
+        replay(&lib, "SpecIntentCheck", "SpecIntentCheckProfile", earlier),
+        "supported"
+    );
+    let mut record = json!({"holder":7,"judge":7,"version":5,"judged":5,"presentation":1,"judgment":2,"validation":3,"presented_set":9,"judged_set":9});
+    assert_eq!(
+        replay(
+            &lib,
+            "SpecIntentCheck",
+            "HolderAcceptedConsequences",
+            record.clone()
+        ),
+        "unresolved"
+    );
+    record["accepted"] = json!(true);
+    assert_eq!(
+        replay(
+            &lib,
+            "SpecIntentCheck",
+            "HolderAcceptedConsequences",
+            record.clone()
+        ),
+        "supported"
+    );
+    record["judged_set"] = json!(8);
+    assert_eq!(
+        replay(
+            &lib,
+            "SpecIntentCheck",
+            "HolderAcceptedConsequences",
+            record
+        ),
+        "contradicted"
+    );
+}
+
+#[test]
+fn one_assent_is_not_a_two_person_threshold() {
+    let lib = Library::bundled().unwrap();
+    let recorded = json!({"n_recorded_assents":1,"n_explicit_assents":1,"n_silent_as_assent":0,"n_silent_as_objection":0,"accepted":true,"n_silent_participants":2,"n_silent_recorded_separately":2,"n_explicit_assenters_recorded":1});
+    let required = json!({"eligible":3,"explicit":1,"silent":2,"opposed":0,"required":2});
+    assert_eq!(
+        replay(&lib, "Silencevote", "SilencevoteProfile", recorded),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "Silencevote", "ExplicitAssentThreshold", required),
+        "contradicted"
+    );
+}
+
+#[test]
+fn the_most_frequent_answer_can_fall_short_of_a_majority() {
+    let lib = Library::bundled().unwrap();
+    let plurality = json!({"n_samples":10,"n_query_variants":1,"n_cross_sample_reads":0,"n_winner_count":4,"n_runner_up_count":3});
+    let mut tally = json!({"samples":10,"chosen":4,"second":3,"third":3});
+    assert_eq!(
+        replay(&lib, "SelfConsistency", "SelfConsistencyProfile", plurality),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "SelfConsistency", "ThreeWayPlurality", tally.clone()),
+        "supported"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "SelfConsistency",
+            "StrictMajority",
+            json!({"cast":10,"support":4})
+        ),
+        "contradicted"
+    );
+    tally["third"] = json!(4);
+    tally["second"] = json!(2);
+    assert_eq!(
+        replay(&lib, "SelfConsistency", "ThreeWayPlurality", tally),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "SelfConsistency",
+            "StrictMajority",
+            json!({"cast":10,"support":5})
+        ),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "SelfConsistency",
+            "StrictMajority",
+            json!({"cast":10,"support":6})
+        ),
+        "supported"
+    );
+}
+#[test]
+fn an_irreversible_action_needs_its_own_approval() {
+    let lib = Library::bundled().unwrap();
+    let timing = json!({"assessment_complete":true,"reversible":false,"human_approval_verified":true,"n_approval_time":3,"n_execution_time":4});
+    let stale = json!({"request":1,"reply_to":1,"authorized_operator":5,"respondent":5,"presented":42,"approved":42,"executed":43,"affirmative":true});
+    assert_eq!(
+        replay(
+            &lib,
+            "ReversibilityCheck",
+            "ReversibilityCheckProfile",
+            timing
+        ),
+        "supported"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "ReversibilityCheck",
+            "ApprovalCoversThisAction",
+            stale
+        ),
+        "contradicted"
+    );
+}
