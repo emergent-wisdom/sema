@@ -25,29 +25,15 @@ cd "$PROJECT_ROOT"
 echo "  ✓ Frontend built"
 echo ""
 
-# 2. Regenerate paper
-echo "Regenerating paper assets..."
-python3 scripts/generate_paper_tables.py
-python3 scripts/generate_pattern_cards.py
-python3 scripts/update_paper_hashes.py
-python3 scripts/calculate_graph_stats.py
-echo "  ✓ Paper assets regenerated"
-echo ""
-
-# 3. Compile paper
-echo "Compiling PDF..."
-cd paper
-pdflatex -interaction=nonstopmode sema.tex > /dev/null 2>&1 || true
-bibtex sema > /dev/null 2>&1 || true
-pdflatex -interaction=nonstopmode sema.tex > /dev/null 2>&1 || true
-pdflatex -interaction=nonstopmode sema.tex > /dev/null 2>&1 || true
-cd "$PROJECT_ROOT"
+# 2. Regenerate and verify the paper with the same workflow as the repository.
+"$SCRIPT_DIR/compile_paper.sh"
 echo "  ✓ PDF compiled"
 echo ""
 
-# 4. Build Python package
+# 3. Build and verify the Python package
 echo "Building Python package..."
 python3 -m build
+python3 scripts/verify_release_artifacts.py
 echo "  ✓ Package built"
 echo ""
 
@@ -58,5 +44,4 @@ echo "  Frontend:  src/sema/server/static/"
 echo "  Paper:     paper/sema.pdf"
 echo "  Package:   dist/"
 echo ""
-echo "To publish to PyPI:"
-echo "  twine upload dist/*"
+echo "For the release procedure, see CONTRIBUTING.md."

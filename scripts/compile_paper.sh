@@ -1,5 +1,5 @@
 #!/bin/bash
-set +e  # Don't exit on error — pdflatex/bibtex return non-zero on warnings
+set -e
 
 # Get the script's directory
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
@@ -16,12 +16,10 @@ if [ -x "$PROJECT_ROOT/.venv/bin/python" ]; then
 fi
 
 run_python_step() {
-    "$PYTHON" "$@"
-    local status=$?
-    if [ "$status" -ne 0 ]; then
-        echo "ERROR: Python step failed: $*"
-        exit "$status"
-    fi
+    "$PYTHON" "$@" || {
+        echo "ERROR: Python step failed: $*" >&2
+        exit 1
+    }
 }
 
 # 1. Generate Tables (outputs .tex files for \input)
@@ -36,7 +34,7 @@ run_python_step scripts/generate_pattern_cards.py
 echo "Updating paper hashes..."
 run_python_step scripts/update_paper_hashes.py
 
-# 4. Calculate Stats (Optional)
+# 4. Calculate Stats
 echo "Calculating stats..."
 run_python_step scripts/calculate_graph_stats.py
 
@@ -44,19 +42,28 @@ run_python_step scripts/calculate_graph_stats.py
 # Clean stale aux to force fresh resolution after hash updates
 echo "Compiling PDF..."
 cd paper
-rm -f sema.aux sema.bbl sema.blg sema.log 2>/dev/null
-pdflatex -interaction=nonstopmode sema.tex > /dev/null
+rm -f sema.aux sema.bbl sema.blg sema.log
+compile_pass() {
+    pdflatex -interaction=nonstopmode -halt-on-error sema.tex > /dev/null || {
+        echo "ERROR: PDF compilation failed. See paper/sema.log." >&2
+        exit 1
+    }
+}
+compile_pass
 bibtex sema
-pdflatex -interaction=nonstopmode sema.tex > /dev/null
-pdflatex -interaction=nonstopmode sema.tex > /dev/null
-pdflatex -interaction=nonstopmode sema.tex > /dev/null
+compile_pass
+compile_pass
+compile_pass
 
-# Verify
-UNDEFINED=$(grep -c "LaTeX Warning.*undefined" sema.log 2>/dev/null || true)
-if [ "$UNDEFINED" -gt 0 ] 2>/dev/null; then
-    echo "WARNING: $UNDEFINED undefined references remain"
-    grep "LaTeX Warning.*undefined" sema.log | head -5
-else
-    PAGES=$(grep 'Output written' sema.log | tail -1 | grep -o '[0-9]* pages')
-    echo "Done. PDF is at paper/sema.pdf ($PAGES, 0 undefined)"
+# An earlier tracked PDF can still exist even if no new output was written.
+if [ ! -s sema.pdf ] || ! grep -q '^Output written on sema.pdf' sema.log; then
+    echo "ERROR: No successful PDF output recorded in paper/sema.log." >&2
+    exit 1
 fi
+if grep -q "LaTeX Warning.*undefined" sema.log; then
+    echo "ERROR: Undefined references remain in paper/sema.log." >&2
+    grep "LaTeX Warning.*undefined" sema.log | head -5 >&2
+    exit 1
+fi
+PAGES=$(grep 'Output written' sema.log | tail -1 | grep -o '[0-9]* pages')
+echo "Done. PDF is at paper/sema.pdf ($PAGES, 0 undefined)"
