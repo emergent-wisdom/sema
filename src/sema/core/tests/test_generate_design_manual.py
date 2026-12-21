@@ -115,10 +115,15 @@ def test_manual_distinguishes_a_scoped_rule_from_a_staged_change():
     for handle, pattern in patterns.items():
         rendered = manual.render_pattern_entry(pattern, {}, reviews[handle])
         _, scope, note = reviews[handle]
-        assert f"**Rattle check**  {scope}" in rendered
-        assert ("**Interpretation**  " + note in rendered) == (note != scope)
+        current = f"**Current review of the Rattle check**  {note}"
+        recorded = f"**Recorded Rattle scope**  {scope}"
+        assert current in rendered
+        assert (recorded in rendered) == (note != scope)
+        if note != scope:
+            assert rendered.index(current) < rendered.index(recorded)
         assert "Verification of the full definition is incomplete" not in rendered
         assert f"./sema coverage {handle}" in rendered
+        assert f"./sema claims {handle}" in rendered
     altered = dict(patterns["Budget"], mechanism="A different meaning with a stale ID.")
     assert not manual.reviewed_bootstrap({"Budget": altered})
     draft = dict(patterns["Budget"], _manual_source_path="../../data/staging/Budget.json")

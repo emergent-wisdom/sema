@@ -336,8 +336,11 @@ Apply the broad-use test to a proposed rule before relying on it.
    of dependents that will adopt it. Preserve the earlier bindings for replay.
 
 **Verification of the full definition is incomplete for every word in this
-edition.** Each entry names the claim its current rule checks. Use the clause
-review to see which conditions remain open after a pass. A fresh mint or an
+edition.** Each entry with a matching rule starts its verification notes
+with the current interpretation. When the rule's original scope differs,
+it follows under *Recorded Rattle scope*. That wording travels with the
+rule. It can describe an older definition or a narrower use. Read the
+current card and clause review before using the result. A fresh mint or an
 edited draft may have no matching review. A missing label gives no assurance.
 
 A narrower check can still settle a useful question. If the task requires
@@ -658,11 +661,12 @@ def render_pattern_entry(
         number, scope, note = review
         lines.extend(
             [
-                f"**Rattle check**  {scope}",
+                f"**Current review of the Rattle check**  {note}",
                 "",
-                *([f"**Interpretation**  {note}", ""] if note != scope else []),
+                *([f"**Recorded Rattle scope**  {scope}", ""] if note != scope else []),
                 f"[Clause review](../../verification/rattle/coverage.jsonl#L{number}) · "
-                f"`./sema coverage {pattern['handle']}`",
+                f"`./sema coverage {pattern['handle']}` · "
+                f"`./sema claims {pattern['handle']}`",
                 "",
             ]
         )

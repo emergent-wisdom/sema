@@ -311,8 +311,11 @@ Apply the broad-use test to a proposed rule before relying on it.
    of dependents that will adopt it. Preserve the earlier bindings for replay.
 
 **Verification of the full definition is incomplete for every word in this
-edition.** Each entry names the claim its current rule checks. Use the clause
-review to see which conditions remain open after a pass. A fresh mint or an
+edition.** Each entry with a matching rule starts its verification notes
+with the current interpretation. When the rule's original scope differs,
+it follows under *Recorded Rattle scope*. That wording travels with the
+rule. It can describe an older definition or a narrower use. Read the
+current card and clause review before using the result. A fresh mint or an
 edited draft may have no matching review. A missing label gives no assurance.
 
 A narrower check can still settle a useful question. If the task requires
@@ -396,11 +399,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Regulapse loses detection and correction, Reversibility asks whether one action can be undone, StopDrill exercises a stop, and Brakefade is the loss of practical control over an ongoing activity.
 
-**Rattle check**  Detect costlier or weaker control for a fixed action and objective, leaving comparability of conditions and cause open.
+**Current review of the Rattle check**  Read a pass as a warning on one control action only. Test slowing, stopping and reversing separately under the same objective. A cost increase alongside a capacity gain requires judgment. A quiet stop test leaves rollback entirely open.
 
-**Interpretation**  Read a pass as a warning on one control action only. Test slowing, stopping and reversing separately under the same objective. A cost increase alongside a capacity gain requires judgment. A quiet stop test leaves rollback entirely open.
+**Recorded Rattle scope**  Detect costlier or weaker control for a fixed action and objective, leaving comparability of conditions and cause open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L54) · `./sema coverage Brakefade`
+[Clause review](../../verification/rattle/coverage.jsonl#L54) · `./sema coverage Brakefade` · `./sema claims Brakefade`
 
 ---
 
@@ -464,9 +467,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Causation relates cause and effect, EffectDelayCheck waits out stated delays, and Ripplelag is the delay itself.
 
-**Rattle check**  Require a recorded downstream effect to occur after its initiating change, leaving causal attribution unresolved.
+**Current review of the Rattle check**  Require a recorded downstream effect to occur after its initiating change, leaving causal attribution unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L482) · `./sema coverage Ripplelag`
+[Clause review](../../verification/rattle/coverage.jsonl#L482) · `./sema coverage Ripplelag` · `./sema claims Ripplelag`
 
 ---
 
@@ -525,9 +528,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Equilibrium rests, Robustness resists, Morphproof survives transformations, and Swayhold persists by adjusting.
 
-**Rattle check**  Check continuity of the selected form or function with no reported interruption and at least two recorded sustaining adjustments. The method may change. Inspect ongoing contribution and causal links.
+**Current review of the Rattle check**  Check continuity of the selected form or function with no reported interruption and at least two recorded sustaining adjustments. The method may change. Inspect ongoing contribution and causal links.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L576) · `./sema coverage Swayhold`
+[Clause review](../../verification/rattle/coverage.jsonl#L576) · `./sema coverage Swayhold` · `./sema claims Swayhold`
 
 ---
 
@@ -584,9 +587,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Linkfade weakens connection, EbbFlowSync enforces a rhythm, and Syncdrift is timing drifting out of alignment.
 
-**Rattle check**  Identify timing that moves beyond tolerance with more missed interactions, assuming comparable windows and leaving causation unresolved.
+**Current review of the Rattle check**  Identify timing that moves beyond tolerance with more missed interactions, assuming comparable windows and leaving causation unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L577) · `./sema coverage Syncdrift`
+[Clause review](../../verification/rattle/coverage.jsonl#L577) · `./sema coverage Syncdrift` · `./sema claims Syncdrift`
 
 ---
 
@@ -647,9 +650,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Twinflow is the link that carries a disease, and VirginSoilEpidemic is what it does to a population without prior exposure.
 
-**Rattle check**  Check a historical account for affected ages and higher mortality than an endemic comparator, leaving prior immunity and causal interpretation to experts.
+**Current review of the Rattle check**  Check a historical account for affected ages and higher mortality than an endemic comparator, leaving prior immunity and causal interpretation to experts.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L629) · `./sema coverage VirginSoilEpidemic`
+[Clause review](../../verification/rattle/coverage.jsonl#L629) · `./sema coverage VirginSoilEpidemic` · `./sema claims VirginSoilEpidemic`
 
 ---
 
@@ -710,9 +713,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** WaveOfAdvance moves people, InnovationDiffusion spreads practices among people who stay, and Sideinherit is one transfer of a practice between separate lines of descent.
 
-**Rattle check**  Check an advancing front with predominantly short moves and rising density behind it, leaving the source of front speed unresolved.
+**Current review of the Rattle check**  Check an advancing front with predominantly short moves and rising density behind it, leaving the source of front speed unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L633) · `./sema coverage WaveOfAdvance`
+[Clause review](../../verification/rattle/coverage.jsonl#L633) · `./sema coverage WaveOfAdvance` · `./sema claims WaveOfAdvance`
 
 ---
 
@@ -766,11 +769,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate for long-run dynamical behavior. Paired with `Equilibrium` (the point-wise case), `PhaseTransition` (boundary-crossing between basins), `Gradient` (the local field that pulls toward attractors). Invoked where behavior stabilizes rather than merely approaches stationarity.
 
-**Rattle check**  Check two finite observations without external perturbation. One trace starts inside and remains confined. A second starts outside and ends closer to the proposed set under a fixed metric. These are sample observations. They cannot establish asymptotic attraction or a basin.
+**Current review of the Rattle check**  Requires a nontrivial approach observation as well as a confinement trace. Finite observations cannot establish an attractor.
 
-**Interpretation**  Requires a nontrivial approach observation as well as a confinement trace. Finite observations cannot establish an attractor.
+**Recorded Rattle scope**  Check two finite observations without external perturbation. One trace starts inside and remains confined. A second starts outside and ends closer to the proposed set under a fixed metric. These are sample observations. They cannot establish asymptotic attraction or a basin.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L32) · `./sema coverage Attractor`
+[Clause review](../../verification/rattle/coverage.jsonl#L32) · `./sema coverage Attractor` · `./sema claims Attractor`
 
 **Supersedes (prior versions).**
 - `Attractor#8c2d`
@@ -835,9 +838,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The causal-structure anchor in Physics. Paired with `Correlation`, the normalized association measure that cannot by itself establish or exclude this relation. Feeds `Experiment` (the intervention tool), `Abduction` (inferring causes from effects), and `CausalBarrier` (enforcing causal ordering in distributed systems). Patterns that build on it: EffectDelayCheck, Ripplelag.
 
-**Rattle check**  Require a forward response and no reverse response on the tested edge, leaving confounders and intervention quality unresolved.
+**Current review of the Rattle check**  Require a forward response and no reverse response on the tested edge, leaving confounders and intervention quality unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L73) · `./sema coverage Causation`
+[Clause review](../../verification/rattle/coverage.jsonl#L73) · `./sema coverage Causation` · `./sema claims Causation`
 
 **Supersedes (prior versions).**
 - `Causation#63e1`
@@ -888,9 +891,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate law linked with `Entropy` (the quantity that is not conserved under general dynamics), `Measurement` (which extracts conserved information), and `Reversibility` (which preserves everything, including entropy).
 
-**Rattle check**  Integer totals must match across a closed transition, with boundary metering outside this check.
+**Current review of the Rattle check**  Integer totals must match across a closed transition, with boundary metering outside this check.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L113) · `./sema coverage Conservation`
+[Clause review](../../verification/rattle/coverage.jsonl#L113) · `./sema coverage Conservation` · `./sema claims Conservation`
 
 ---
 
@@ -959,9 +962,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Foundational control primitive paired with Amplify (the inverse), Throttle (rate-limit variant), and Backoff (retry-specific damping). Used by Compromise (damp intensity), Hysteresis (damp transitions), and many resilience patterns. Compare with Entropy — both reduce, Dampen reduces magnitude, Entropy increases disorder.
 
-**Rattle check**  For identical input magnitudes, higher resistance cannot increase output, but two samples cannot establish stability across a feedback loop.
+**Current review of the Rattle check**  For identical input magnitudes, higher resistance cannot increase output, but two samples cannot establish stability across a feedback loop.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L146) · `./sema coverage Dampen`
+[Clause review](../../verification/rattle/coverage.jsonl#L146) · `./sema coverage Dampen` · `./sema claims Dampen`
 
 **Supersedes (prior versions).**
 - `Dampen#ff89`
@@ -1051,9 +1054,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate pattern for time-attenuation. Paired with `Dampen` (magnitude attenuation independent of time) and `Hysteresis` (threshold-crossing with gap). Invoked by attention-allocation, memory, aging-based relevance patterns across the library.
 
-**Rattle check**  Check one decay step against its floor and reinforcement record, leaving the half-life formula and time source unchecked.
+**Current review of the Rattle check**  Check one decay step against its floor and reinforcement record, leaving the half-life formula and time source unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L149) · `./sema coverage Decay`
+[Clause review](../../verification/rattle/coverage.jsonl#L149) · `./sema coverage Decay` · `./sema claims Decay`
 
 **Supersedes (prior versions).**
 - `Decay#a1d4`
@@ -1104,11 +1107,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The metric-space substrate. Used by `ConceptBlend` (finds concepts at short semantic distance), `DriftWatch` (measures distance between expected and observed), and embedding-similarity patterns. Not paired with a semi-metric sibling — gap in the library.
 
-**Rattle check**  For three point identifiers and all six directed distances in common nonnegative integer units, check separation, symmetry and every triangle inequality on this triple. Check the rest of the space separately.
+**Current review of the Rattle check**  Enforces the four metric axioms on the supplied triple. Generalizing to a whole domain needs more evidence.
 
-**Interpretation**  Enforces the four metric axioms on the supplied triple. Generalizing to a whole domain needs more evidence.
+**Recorded Rattle scope**  For three point identifiers and all six directed distances in common nonnegative integer units, check separation, symmetry and every triangle inequality on this triple. Check the rest of the space separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L177) · `./sema coverage Distance`
+[Clause review](../../verification/rattle/coverage.jsonl#L177) · `./sema coverage Distance` · `./sema claims Distance`
 
 ---
 
@@ -1169,11 +1172,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate concept underlying `EntropyPump`, `Crystallize`'s threshold check, `Reversibility`'s Entropy constraint, and `Noise`. Paired with `Measurement` (the act of observing), `Conservation` (what doesn't increase), and `Attractor` (where dynamics land).
 
-**Rattle check**  For finite discrete Shannon entropy reported in exact whole bits, check zero iff the support has one outcome and require 2^H no greater than the positive support size. Exclude rounded, fractional and differential entropy. Recompute H from probabilities separately.
+**Current review of the Rattle check**  Checks a necessary range for exact whole-bit entropy. Many distributions satisfy the bound. The rule has no probabilities from which to compute the entropy.
 
-**Interpretation**  Checks a necessary range for exact whole-bit entropy. Many distributions satisfy the bound. The rule has no probabilities from which to compute the entropy.
+**Recorded Rattle scope**  For finite discrete Shannon entropy reported in exact whole bits, check zero iff the support has one outcome and require 2^H no greater than the positive support size. Exclude rounded, fractional and differential entropy. Recompute H from probabilities separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L198) · `./sema coverage Entropy`
+[Clause review](../../verification/rattle/coverage.jsonl#L198) · `./sema coverage Entropy` · `./sema claims Entropy`
 
 **Supersedes (prior versions).**
 - `Entropy#323f`
@@ -1233,9 +1236,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate pattern for stationary states. Paired with `Attractor` (region convergence), `PhaseTransition` (discontinuous regime change at thresholds), `Gradient` (where the gradient is zero). Invoked by `Crystallize` (entropy-threshold equilibrium), `Nucleate` (emergence from unstable equilibria), convergence-detection patterns.
 
-**Rattle check**  A deterministic step without external input must preserve its state ID, which cannot establish stability under perturbation.
+**Current review of the Rattle check**  A deterministic step without external input must preserve its state ID, which cannot establish stability under perturbation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L203) · `./sema coverage Equilibrium`
+[Clause review](../../verification/rattle/coverage.jsonl#L203) · `./sema coverage Equilibrium` · `./sema claims Equilibrium`
 
 **Supersedes (prior versions).**
 - `Equilibrium#bc85`
@@ -1290,9 +1293,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate pattern for directional change. Paired with `Entropy` (what changes), `Equilibrium` (where change is zero), `Attractor` (where trajectories converge). Invoked by learning, attention, and credit-assignment patterns across the Mind layer.
 
-**Rattle check**  Compare equally scaled nonnegative directional rates against the reported gradient norm, leaving differentiability and unsampled directions unchecked.
+**Current review of the Rattle check**  Compare equally scaled nonnegative directional rates against the reported gradient norm, leaving differentiability and unsampled directions unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L264) · `./sema coverage Gradient`
+[Clause review](../../verification/rattle/coverage.jsonl#L264) · `./sema coverage Gradient` · `./sema claims Gradient`
 
 **Supersedes (prior versions).**
 - `Gradient#dcf0`
@@ -1367,9 +1370,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The atomicity primitive at the bottom of the contention-handling stack. `Mutex` records an exact cited Lock version as its `extends` parent and restates its own K=1, fencing and token contracts; no contract inheritance is implied. Lock is conceptually paired with `StateLock` (Society layer: two-party atomic state fusion). `Backoff`, `Cooldown`, and `Throttle` compose with Lock to handle contention behavior at a layer above the exclusion guarantee itself.
 
-**Rattle check**  A completed access must fall inside its sole holder's critical section, assuming an authoritative event order.
+**Current review of the Rattle check**  A completed access must fall inside its sole holder's critical section, assuming an authoritative event order.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L323) · `./sema coverage Lock`
+[Clause review](../../verification/rattle/coverage.jsonl#L323) · `./sema coverage Lock` · `./sema claims Lock`
 
 ---
 
@@ -1421,9 +1424,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate act of information extraction. Paired with `Entropy` (what is measured), `MutualInformation` (what a measurement reveals about one variable from another), `Conservation` (what persists through measurement). Companion (but not parent) to the cognitive `Observe` pattern.
 
-**Rattle check**  Require a recorded reading with positive observable resource cost, without inferring the degree or reversibility of perturbation.
+**Current review of the Rattle check**  Require a recorded reading with positive observable resource cost, without inferring the degree or reversibility of perturbation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L336) · `./sema coverage Measurement`
+[Clause review](../../verification/rattle/coverage.jsonl#L336) · `./sema coverage Measurement` · `./sema claims Measurement`
 
 ---
 
@@ -1481,11 +1484,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Information-theoretic substrate for dependence. Paired with `Entropy` (the finite-entropy formulation's building block) and `Measurement` (the process that can estimate it from data). Future feature-selection, dimensionality-reduction, and relevance-scoring patterns may invoke it; no current vocabulary card does.
 
-**Rattle check**  For finite discrete variables require symmetry, marginal bounds and the joint entropy identity in the same exact integer units. Check the distribution, quantization and entropy estimates separately.
+**Current review of the Rattle check**  Checks I + H(X,Y) = H(X) + H(Y), symmetry and marginal bounds. The source distribution is not an input.
 
-**Interpretation**  Checks I + H(X,Y) = H(X) + H(Y), symmetry and marginal bounds. The source distribution is not an input.
+**Recorded Rattle scope**  For finite discrete variables require symmetry, marginal bounds and the joint entropy identity in the same exact integer units. Check the distribution, quantization and entropy estimates separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L360) · `./sema coverage MutualInformation`
+[Clause review](../../verification/rattle/coverage.jsonl#L360) · `./sema coverage MutualInformation` · `./sema claims MutualInformation`
 
 **Supersedes (prior versions).**
 - `MutualInformation#03a0`
@@ -1549,9 +1552,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Foundational-info primitive paired with Signal (the counterpart), Filter (the removal operation), and Dampen (the reduction). Compare with Incongruity — Noise is irrelevant variance, Incongruity is structured mismatch. Different kinds of 'not what was expected.'
 
-**Rattle check**  Compare extraction effort on one task, relying on judgment of relevance and comparable trial conditions.
+**Current review of the Rattle check**  Compare extraction effort on one task, relying on judgment of relevance and comparable trial conditions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L364) · `./sema coverage Noise`
+[Clause review](../../verification/rattle/coverage.jsonl#L364) · `./sema coverage Noise` · `./sema claims Noise`
 
 **Supersedes (prior versions).**
 - `Noise#c4b4`
@@ -1607,9 +1610,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Substrate law for threshold-triggered reorganization. Paired with `Equilibrium` (which can be multi-stable with phase boundaries), `Attractor` (basin boundaries align with transition thresholds), `Hysteresis` (the asymmetric-threshold relative). Invoked by `Crystallize`, `Nucleate`, tipping-point patterns.
 
-**Rattle check**  Detect either crossing direction with equality assigned to the upper side. Different regime labels require independent evidence of a qualitative discontinuity.
+**Current review of the Rattle check**  Detect either crossing direction with equality assigned to the upper side. Different regime labels require independent evidence of a qualitative discontinuity.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L405) · `./sema coverage PhaseTransition`
+[Clause review](../../verification/rattle/coverage.jsonl#L405) · `./sema coverage PhaseTransition` · `./sema claims PhaseTransition`
 
 ---
 
@@ -1690,9 +1693,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Decision property used by Translate when considering whether a conversion inverts and by ReversibilityCheck when evaluating rollback. Constraint supplies the declared limits. Entropy is a related physical consideration, not a required dependency or a current invariant of this card. Patterns that build on it: Trialhaven.
 
-**Rattle check**  Allow reversal within declared loss and strict cost limits, relying on an external assessment of recoverability and cost.
+**Current review of the Rattle check**  Allow reversal within declared loss and strict cost limits, relying on an external assessment of recoverability and cost.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L478) · `./sema coverage Reversibility`
+[Clause review](../../verification/rattle/coverage.jsonl#L478) · `./sema coverage Reversibility` · `./sema claims Reversibility`
 
 **Supersedes (prior versions).**
 - `Reversibility#049f`
@@ -1789,9 +1792,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Lives in the causation family with Causation, HappensBefore, and TemporalOrder. Implementation-oriented counterpart to Causation's theoretical role. Compare with StateLock — both use locking to preserve invariants, but StateLock protects state while CausalBarrier protects ordering. Pairs with EventQueue and AuditTrail as the infrastructure for async agent processing.
 
-**Rattle check**  Release requires every distinct recorded predecessor processed, assuming the dependency graph is complete and acyclic.
+**Current review of the Rattle check**  Release requires every distinct recorded predecessor processed, assuming the dependency graph is complete and acyclic.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L72) · `./sema coverage CausalBarrier`
+[Clause review](../../verification/rattle/coverage.jsonl#L72) · `./sema coverage CausalBarrier` · `./sema claims CausalBarrier`
 
 **Supersedes (prior versions).**
 - `CausalBarrier#0904`
@@ -1929,9 +1932,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The contract half of the (AcceptSpec, FailureTrace) pair that wires a Solver's Verify surface. Consumed by the Verify surface; produces FrameError on rejection of non-compensatory criteria. Companion to `Judge` (graded scalar) and `Check` (three-state verification) — AcceptSpec is the strict pass/fail case.
 
-**Rattle check**  A failed gate forces zero score and an identified remedy on typed output, assuming the verifier counted failures and evaluated each gate correctly.
+**Current review of the Rattle check**  A failed gate forces zero score and an identified remedy on typed output, assuming the verifier counted failures and evaluated each gate correctly.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L4) · `./sema coverage AcceptSpec`
+[Clause review](../../verification/rattle/coverage.jsonl#L4) · `./sema coverage AcceptSpec` · `./sema claims AcceptSpec`
 
 **Supersedes (prior versions).**
 - `AcceptSpec#70dd`
@@ -2040,9 +2043,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** A judgment-flavored sibling of Parsimony (simplicity as virtue), Elegance (functional beauty), and Score (generic evaluation). Distinct from functional evaluators like Validate or Solution because the criterion is subjective by design. Compare with Care — Aesthetics is about how the artifact meets the observer; Care is about how the observer meets the artifact.
 
-**Rattle check**  Tests a preference rating against a declared unsigned scale without assessing observer fit or the artifact's quality.
+**Current review of the Rattle check**  Tests a preference rating against a declared unsigned scale without assessing observer fit or the artifact's quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L10) · `./sema coverage Aesthetics`
+[Clause review](../../verification/rattle/coverage.jsonl#L10) · `./sema coverage Aesthetics` · `./sema claims Aesthetics`
 
 **Supersedes (prior versions).**
 - `Aesthetics#0be2`
@@ -2134,9 +2137,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The trigger sibling of Datum (ordinary observation), Evidence (supporting a hypothesis), and SurprisalUpdate (the Bayesian cousin). Feeds Investigation and LearningLoop as the input that forces attention. Compare with FailureTrace — FailureTrace is the structured form of a specific failure event; Anomaly is the general form for 'something deviated.'
 
-**Rattle check**  For an unsigned interval baseline, the observation must be outside it with positive reported distance, whose calibration needs independent evaluation.
+**Current review of the Rattle check**  For an unsigned interval baseline, the observation must be outside it with positive reported distance, whose calibration needs independent evaluation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L22) · `./sema coverage Anomaly`
+[Clause review](../../verification/rattle/coverage.jsonl#L22) · `./sema coverage Anomaly` · `./sema claims Anomaly`
 
 **Supersedes (prior versions).**
 - `Anomaly#7987`
@@ -2233,9 +2236,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The substrate on which Solution, Solve, Task outputs all flow. Pairs with Hash (how you address it) and AuditTrail (how you prove its provenance). Compare with Token (which is transient and usage-gated) and Datum (which is observational rather than produced). Artifact is specifically the 'produced by a solver' flavor. Patterns that build on it: Blindmark.
 
-**Rattle check**  Requires a typed artifact whose content still matches the mint record, relying on the caller's full byte and digest comparisons.
+**Current review of the Rattle check**  Requires a typed artifact whose content still matches the mint record, relying on the caller's full byte and digest comparisons.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L25) · `./sema coverage Artifact`
+[Clause review](../../verification/rattle/coverage.jsonl#L25) · `./sema coverage Artifact` · `./sema claims Artifact`
 
 **Supersedes (prior versions).**
 - `Artifact#379a`
@@ -2334,9 +2337,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** `Critique` produces Assessment. `Refine` explicitly uses Critique's actionable assessment; `Reflexion` uses linguistic self-critique without importing this record directly. `Judge` is a sibling that yields a scalar score rather than descriptive advice. Assessment is where cognitive critique becomes structured process input.
 
-**Rattle check**  Counts recommendations and targets for each criticism, leaving specificity and usefulness to the reviewer.
+**Current review of the Rattle check**  Counts recommendations and targets for each criticism, leaving specificity and usefulness to the reviewer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L27) · `./sema coverage Assessment`
+[Clause review](../../verification/rattle/coverage.jsonl#L27) · `./sema coverage Assessment` · `./sema claims Assessment`
 
 **Supersedes (prior versions).**
 - `Assessment#39df`
@@ -2448,9 +2451,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The weakest epistemic commitment in its family: Datum (observed), Axiom (unprovable premise), Hypothesis (provisional proposal under test), Assumption (gap-filler to proceed). Unlike Hypothesis, Assumption doesn't imply an active test loop; unlike Axiom, it doesn't claim foundational status. Pairs tightly with BeliefTracking (to retire assumptions that later prove false) and Judgment (which frequently rests on chains of unrecognized assumptions). Patterns that build on it: Leapdebt, Reasonfade.
 
-**Rattle check**  Checks that a provisional premise identifies the gap and a way to discharge it, without deciding whether the premise holds.
+**Current review of the Rattle check**  Checks that a provisional premise identifies the gap and a way to discharge it, without deciding whether the premise holds.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L28) · `./sema coverage Assumption`
+[Clause review](../../verification/rattle/coverage.jsonl#L28) · `./sema coverage Assumption` · `./sema claims Assumption`
 
 **Supersedes (prior versions).**
 - `Assumption#4647`
@@ -2568,9 +2571,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The durable-output sibling of AuditTrail (the sequence of audits) and Check (the verification verb). Produces artifacts that Witness, Decision, and State changes reference. Compare with Assessment (which is also a structured verdict artifact, but from a qualitative critique rather than a verification). Audit is binary/structured-verdict; Assessment is qualitative/recommendation-shaped.
 
-**Rattle check**  Count distinct checked items and the subset covered by recorded verdicts in the same audit. Verify that subset from item identifiers independently. Check the history for omissions and the verdicts for accuracy.
+**Current review of the Rattle check**  Count distinct checked items and the subset covered by recorded verdicts in the same audit. Verify that subset from item identifiers independently. Check the history for omissions and the verdicts for accuracy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L33) · `./sema coverage Audit`
+[Clause review](../../verification/rattle/coverage.jsonl#L33) · `./sema coverage Audit` · `./sema claims Audit`
 
 **Supersedes (prior versions).**
 - `Audit#4044`
@@ -2684,9 +2687,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The vote-proposal data structure. Consumed by `Vote` (the protocol), enforced via `Quorum` (the threshold). Pairs with `Decision` (what the vote produces) and `Ballot` is the input; `Decision` is the output of the voting process.
 
-**Rattle check**  Check a zero-based choice and preservation of the original cast record for initial ballots and revisions. Revisions also need a fresh ballot ID and a later sequence. Check eligibility and duplicate voting separately.
+**Current review of the Rattle check**  Check a zero-based choice and preservation of the original cast record for initial ballots and revisions. Revisions also need a fresh ballot ID and a later sequence. Check eligibility and duplicate voting separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L40) · `./sema coverage Ballot`
+[Clause review](../../verification/rattle/coverage.jsonl#L40) · `./sema coverage Ballot` · `./sema claims Ballot`
 
 **Supersedes (prior versions).**
 - `Ballot#f1d7`
@@ -2791,9 +2794,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The epistemic-state substrate. Updated by `BayesUpdate`, tracked by `BeliefTracking`, calibrated by `ConfidenceCalibrate`, traced by `TraceBelief`. Carries pointers to supporting evidence and distinguished from `Fact` by subjectivity. Patterns that build on it: Normance.
 
-**Rattle check**  Requires a holder, confidence in basis points and exactly one evidence status, leaving credibility and calibration to judgment.
+**Current review of the Rattle check**  Requires a holder, confidence in basis points and exactly one evidence status, leaving credibility and calibration to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L45) · `./sema coverage Belief`
+[Clause review](../../verification/rattle/coverage.jsonl#L45) · `./sema coverage Belief` · `./sema claims Belief`
 
 **Supersedes (prior versions).**
 - `Belief#5ad9`
@@ -2861,9 +2864,9 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** The degenerate case in the verification-stack taxonomy: two-valued (Boolean) vs three-valued epistemic (Status) vs three-valued operational (Decision) vs graded scalar (Score). Output of Validate. Simplest of the four; maps most directly to host-language primitives.
 
-**Rattle check**  Accepts exactly one asserted truth value in a two-flag encoding without testing the underlying proposition.
+**Current review of the Rattle check**  Accepts exactly one asserted truth value in a two-flag encoding without testing the underlying proposition.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L51) · `./sema coverage Boolean`
+[Clause review](../../verification/rattle/coverage.jsonl#L51) · `./sema coverage Boolean` · `./sema claims Boolean`
 
 ---
 
@@ -3011,11 +3014,11 @@ themselves; rewrite them around the semantic risk and run the placement test.
 
 **In the family.** Lives in the failure-handling cluster with FailClosed, FailFast, FailSafe, Retry, and Compensate. Break is specifically the multi-party announcement flavor; FailClosed is single-actor. Pairs with AuditTrail (the durable record of the Break event) and Handoff (which a recoverable Break may trigger).
 
-**Rattle check**  For distinct partner acknowledgements, withhold delivery until all respond and escalate at timeout, assuming the clock and roster are reliable. Use this coordination check when there is at least one partner. Measure time in seconds, with a timeout of 10 through 300 seconds.
+**Current review of the Rattle check**  A confirmation from partner agents requires a nonempty roster and a positive timeout. Check the underlying records separately.
 
-**Interpretation**  A confirmation from partner agents requires a nonempty roster and a positive timeout. Check the underlying records separately.
+**Recorded Rattle scope**  For distinct partner acknowledgements, withhold delivery until all respond and escalate at timeout, assuming the clock and roster are reliable. Use this coordination check when there is at least one partner. Measure time in seconds, with a timeout of 10 through 300 seconds.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L58) · `./sema coverage Break`
+[Clause review](../../verification/rattle/coverage.jsonl#L58) · `./sema coverage Break` · `./sema claims Break`
 
 **Supersedes (prior versions).**
 - `Break#1a63`
@@ -3123,9 +3126,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Core keyed-storage primitive. PathwayMemory retains reasoning and routing outcomes; IdempotentWrite reuses committed outcomes; HeuristicSnap makes approximate reasoning reuse explicit and supplies its own latency contract. Cache provides faithful stored-value reuse rather than a general performance benchmark.
 
-**Rattle check**  A hit must return the requested fresh value for a half-open lifetime, assuming the source snapshot used for comparison is current.
+**Current review of the Rattle check**  A hit must return the requested fresh value for a half-open lifetime, assuming the source snapshot used for comparison is current.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L63) · `./sema coverage Cache`
+[Clause review](../../verification/rattle/coverage.jsonl#L63) · `./sema coverage Cache` · `./sema claims Cache`
 
 **Supersedes (prior versions).**
 - `Cache#1ea9`
@@ -3248,9 +3251,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** The Manifest surface output of the Solver contract. Consumed by `AgentDiscover`, `ToolDiscovery`, `SpectralTune`. Paired with `Probe` (verifies claimed capabilities), `Identity` (the issuer), and the agent-protocol family for structured coordination.
 
-**Rattle check**  Checks a visibility-preserving renewal before expiry, leaving advertised capabilities unverified.
+**Current review of the Rattle check**  Checks a visibility-preserving renewal before expiry, leaving advertised capabilities unverified.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L69) · `./sema coverage Card`
+[Clause review](../../verification/rattle/coverage.jsonl#L69) · `./sema coverage Card` · `./sema claims Card`
 
 **Supersedes (prior versions).**
 - `Card#e307`
@@ -3337,9 +3340,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Substrate for Taxonomy, Classify, Tag, Bin. Compare with Type (a more formal variant with richer semantics) and Schema (which combines types with structure). Category is the minimum viable grouping primitive; the others build richer structure on top. Its members are 'equivalent for certain operations', which is a quotient under an operation and deliberately not the exact relation `Equivalence` names — reach for `Equivalence` when the respect of sameness must be stated and exact. Patterns that build on it: ClassificationReview, Labelloop, Morphproof, Situfit, Sunsetkind.
 
-**Rattle check**  Checks equal treatment of two reported members for one grouping operation, leaving membership and the relevance of the grouping to the caller.
+**Current review of the Rattle check**  Checks equal treatment of two reported members for one grouping operation, leaving membership and the relevance of the grouping to the caller.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L71) · `./sema coverage Category`
+[Clause review](../../verification/rattle/coverage.jsonl#L71) · `./sema coverage Category` · `./sema claims Category`
 
 ---
 
@@ -3429,11 +3432,11 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** The linear-spatial member of the topology family: `Chain` (linear), `Tree` (branching from root), `DAG` (branching with recombination), `Forest` (multiple independent trees). Paired with `Sequence` as its temporal counterpart.
 
-**Rattle check**  For one node in a zero-based finite chain require a terminal exactly at the final position, otherwise the single successor must be adjacent. Ignore the next index for a terminal. Check the entire traversal separately.
+**Current review of the Rattle check**  Checks a zero-based node and its next position. A complete chain needs a consistent traversal of every node.
 
-**Interpretation**  Checks a zero-based node and its next position. A complete chain needs a consistent traversal of every node.
+**Recorded Rattle scope**  For one node in a zero-based finite chain require a terminal exactly at the final position, otherwise the single successor must be adjacent. Ignore the next index for a terminal. Check the entire traversal separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L75) · `./sema coverage Chain`
+[Clause review](../../verification/rattle/coverage.jsonl#L75) · `./sema coverage Chain` · `./sema claims Chain`
 
 **Supersedes (prior versions).**
 - `Linear#81af`
@@ -3519,9 +3522,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** A classification stub that instances (ConfirmationBias, Anchoring, etc.) specialize. Pairs with BeliefTracking (the corrective mechanism), SteelmanCheck (the debiasing move), and Judge (the target of the bias). Compare with Bias — CognitiveBias is specifically the processing-error flavor; Bias more generically covers statistical/sampling/systematic distortions.
 
-**Rattle check**  For an alleged bias, requires the named distortion and a baseline for the cited observation without diagnosing its cognitive cause.
+**Current review of the Rattle check**  For an alleged bias, requires the named distortion and a baseline for the cited observation without diagnosing its cognitive cause.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L86) · `./sema coverage CognitiveBias`
+[Clause review](../../verification/rattle/coverage.jsonl#L86) · `./sema coverage CognitiveBias` · `./sema claims CognitiveBias`
 
 ---
 
@@ -3623,9 +3626,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Decompose and ConceptualDecomposition split, Synthesis recombines, SpecializationEdge links a kind to its genus, and CompositionEdge links a required contribution to the capability it serves.
 
-**Rattle check**  Checks that a distinct child's contribution appears in the parent synthesis, leaving necessity and completeness to design review.
+**Current review of the Rattle check**  Checks that a distinct child's contribution appears in the parent synthesis, leaving necessity and completeness to design review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L97) · `./sema coverage CompositionEdge`
+[Clause review](../../verification/rattle/coverage.jsonl#L97) · `./sema coverage CompositionEdge` · `./sema claims CompositionEdge`
 
 ---
 
@@ -3708,9 +3711,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Architectural substrate of the sema library itself — every pattern in the vocabulary is content-addressed, and ConceptAnchor names the pattern behind that design. Pairs with Artifact (the general immutable-by-hash primitive), Resolve (the verb for looking up anchors), and Drop (the event that finalizes a new anchor). Compare with Dictionary or Registry — ConceptAnchor is specifically the content-addressed flavor.
 
-**Rattle check**  Checks a finalized anchor against a resolved definition using an external digest comparison, without establishing semantic correctness.
+**Current review of the Rattle check**  Checks a finalized anchor against a resolved definition using an external digest comparison, without establishing semantic correctness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L101) · `./sema coverage ConceptAnchor`
+[Clause review](../../verification/rattle/coverage.jsonl#L101) · `./sema coverage ConceptAnchor` · `./sema claims ConceptAnchor`
 
 **Supersedes (prior versions).**
 - `ConceptAnchor#9187`
@@ -3802,9 +3805,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Foundational control-flow primitive, paired with Boolean, Branch, and If/Else/Switch. Every Check, Validate, and Guard pattern implements Condition. Compare with Predicate — same shape, different framing. Compare with Criteria — Criteria is a set of Conditions evaluated together.
 
-**Rattle check**  One completed invocation must yield either a Boolean or an error, which cannot prove termination on all inputs.
+**Current review of the Rattle check**  One completed invocation must yield either a Boolean or an error, which cannot prove termination on all inputs.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L104) · `./sema coverage Condition`
+[Clause review](../../verification/rattle/coverage.jsonl#L104) · `./sema coverage Condition` · `./sema claims Condition`
 
 ---
 
@@ -3903,9 +3906,9 @@ _Note: The card requires serializable values and excludes expired entries; memoi
 
 **In the family.** Foundational optimization primitive. Pairs with AcceptSpec (constraints as quality bars), Budget (resource constraint specifically), and Solve (the consumer of constraints). Compare with Invariant — Constraint is a bound on valid solutions; Invariant is a property preserved across operations. Both are 'things that must hold,' at different operational points. Patterns that build on it: BoundaryReview.
 
-**Rattle check**  Checks explicit inheritance and rejection on any reported violation, relying on complete constraint extraction and evaluation.
+**Current review of the Rattle check**  Checks explicit inheritance and rejection on any reported violation, relying on complete constraint extraction and evaluation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L115) · `./sema coverage Constraint`
+[Clause review](../../verification/rattle/coverage.jsonl#L115) · `./sema coverage Constraint` · `./sema claims Constraint`
 
 ---
 
@@ -4008,9 +4011,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** The execution-environment container. Composed with `Constraint` (the inheritance-monotonic half), `Identity`, `Tool` (capability set), working memory. Pairs with `Task` (context flows with task dispatch) and `Card` (context travels with capability advertisements). Patterns that build on it: Nestmap.
 
-**Rattle check**  For a child context, checks inclusion by distinct parent identifiers and source coverage after serialization, without assessing provenance truth.
+**Current review of the Rattle check**  For a child context, checks inclusion by distinct parent identifiers and source coverage after serialization, without assessing provenance truth.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L118) · `./sema coverage Context`
+[Clause review](../../verification/rattle/coverage.jsonl#L118) · `./sema coverage Context` · `./sema claims Context`
 
 **Supersedes (prior versions).**
 - `Context#510a`
@@ -4131,9 +4134,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** The multi-party commitment artifact in Infrastructure. Composed with `Identity` (signers), `Condition` (terms), `Sign` (the signing op), `CommitmentDevice`. Used by `LatticeCommit`, governance, and economic-exchange patterns. Patterns that build on it: Cocapacity.
 
-**Rattle check**  For a binding claim, count distinct named parties with independently verified signatures on these same terms. Exclude outside signers. A draft can exist without approval. Verify the actual identities and agreement separately.
+**Current review of the Rattle check**  For a binding claim, count distinct named parties with independently verified signatures on these same terms. Exclude outside signers. A draft can exist without approval. Verify the actual identities and agreement separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L124) · `./sema coverage Contract`
+[Clause review](../../verification/rattle/coverage.jsonl#L124) · `./sema coverage Contract` · `./sema claims Contract`
 
 **Supersedes (prior versions).**
 - `Contract#0624`
@@ -4246,9 +4249,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Paired with `Causation` as the distinction between measured association and causal structure; the two can coexist. Compare with covariance (unnormalized second-moment association) and `MutualInformation` (general statistical dependence). Directly referenced by `DataMinimization` for privacy correlation attacks and `SomaticMarker` for an inverse association.
 
-**Rattle check**  Checks coefficient magnitude in basis points and bars causal conclusions from association alone, depending on how the statements were classified.
+**Current review of the Rattle check**  Checks coefficient magnitude in basis points and bars causal conclusions from association alone, depending on how the statements were classified.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L129) · `./sema coverage Correlation`
+[Clause review](../../verification/rattle/coverage.jsonl#L129) · `./sema coverage Correlation` · `./sema claims Correlation`
 
 **Supersedes (prior versions).**
 - `Correlation#091f`
@@ -4356,9 +4359,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Substrate for Judge (scores against), Critique (produces feedback against), AcceptSpec (bounds against). Compare with Condition — Criteria are evaluation standards; Conditions are control-flow predicates. Both are 'things that evaluate,' at different operational points. Patterns that build on it: Canonseal, Doubleloop.
 
-**Rattle check**  Checks completeness and a single binary verdict for a completed evaluation without proving rule decidability in general.
+**Current review of the Rattle check**  Checks completeness and a single binary verdict for a completed evaluation without proving rule decidability in general.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L136) · `./sema coverage Criteria`
+[Clause review](../../verification/rattle/coverage.jsonl#L136) · `./sema coverage Criteria` · `./sema claims Criteria`
 
 **Supersedes (prior versions).**
 - `Criteria#0400`
@@ -4443,9 +4446,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Topology-pattern counterpart to DAG. Foundational for Reflexion (iterative refinement), FeedbackLoop, and Iterate. Compare with Recurrence — Cyclic is the topology, Recurrence is the semantics; both name loop-shaped structure at different levels.
 
-**Rattle check**  A supplied path must close after at least one edge and an exit must be named, assuming connected edges without guaranteeing eventual exit.
+**Current review of the Rattle check**  A supplied path must close after at least one edge and an exit must be named, assuming connected edges without guaranteeing eventual exit.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L144) · `./sema coverage Cyclic`
+[Clause review](../../verification/rattle/coverage.jsonl#L144) · `./sema coverage Cyclic` · `./sema claims Cyclic`
 
 **Supersedes (prior versions).**
 - `Cyclic#ac13`
@@ -4546,9 +4549,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Core topology primitive, paired with Cyclic (its feedback-allowing counterpart) and Graph (the general container). Foundation for Compose (which requires DAG shape), Chain (linear DAG), Pipeline (linear with side effects). Compare with Tree — Tree is DAG with single-parent constraint.
 
-**Rattle check**  Given all directed edges and a proposed node order, checks a sole named root and strict forward order on every edge, assuming the edge census is complete.
+**Current review of the Rattle check**  Given all directed edges and a proposed node order, checks a sole named root and strict forward order on every edge, assuming the edge census is complete.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L145) · `./sema coverage DAG`
+[Clause review](../../verification/rattle/coverage.jsonl#L145) · `./sema coverage DAG` · `./sema claims DAG`
 
 **Supersedes (prior versions).**
 - `DAG#ed37`
@@ -4631,9 +4634,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational data primitive paired with Information (Datum plus meaning), Evidence (Datum supporting a claim), and Anomaly (Datum deviating from baseline). Compare with Observation — the two are nearly synonymous; Datum is the noun, Observation is the event.
 
-**Rattle check**  A raw datum has one payload unit and a source identifier, with source authenticity outside this check.
+**Current review of the Rattle check**  A raw datum has one payload unit and a source identifier, with source authenticity outside this check.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L148) · `./sema coverage Datum`
+[Clause review](../../verification/rattle/coverage.jsonl#L148) · `./sema coverage Datum` · `./sema claims Datum`
 
 ---
 
@@ -4726,9 +4729,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Output of `Gate` and downstream artifact for every flow-control primitive in the library. Three-state semantics (proceed / halt / debt) distinguish it from `Status` (Check's three-state: Verified / Falsified / Unknown), `Boolean` (Validate's), and `Score` (Judge's). `DocumentedOverride` pairs with debt-marked Decisions at hard seams. Patterns that build on it: Complexitytax, Futureclaim, Hearshift, Reasonbridge, Reasoncommons.
 
-**Rattle check**  Checks one indexed choice and a fresh decision for a changed commitment, leaving the quality of deliberation unassessed.
+**Current review of the Rattle check**  Checks one indexed choice and a fresh decision for a changed commitment, leaving the quality of deliberation unassessed.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L150) · `./sema coverage Decision`
+[Clause review](../../verification/rattle/coverage.jsonl#L150) · `./sema coverage Decision` · `./sema claims Decision`
 
 **Supersedes (prior versions).**
 - `Decision#acfb`
@@ -4822,9 +4825,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational temporal/causal primitive paired with Stream (continuous counterpart), Cause (the relation between events), HappensBefore (temporal ordering), and State (what events change). Compare with Datum — Event is temporal atomic, Datum is observational atomic; different axes of atomicity.
 
-**Rattle check**  Checks a timed discrete change using distinct state identifiers without inferring causation.
+**Current review of the Rattle check**  Checks a timed discrete change using distinct state identifiers without inferring causation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L209) · `./sema coverage Event`
+[Clause review](../../verification/rattle/coverage.jsonl#L209) · `./sema coverage Event` · `./sema claims Event`
 
 **Supersedes (prior versions).**
 - `Event#0354`
@@ -4928,9 +4931,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational error-handling primitive paired with CircuitBreaker (the resilience wrapper), FailClosed (the safety default), and Error (the general anomaly class). Compare with Anomaly — Exception is the signal that flow is off; Anomaly is the data that something's off. Different operational roles for deviation-from-normal.
 
-**Rattle check**  Checks the handling recorded for a classified exception without proving that containment succeeded.
+**Current review of the Rattle check**  Checks the handling recorded for a classified exception without proving that containment succeeded.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L213) · `./sema coverage Exception`
+[Clause review](../../verification/rattle/coverage.jsonl#L213) · `./sema coverage Exception` · `./sema claims Exception`
 
 **Supersedes (prior versions).**
 - `Exception#bcdc`
@@ -5030,9 +5033,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Execution-artifact paired with ManifestPlanning (the producer), Rollout (the consumer), and FrameSpec (the input). Compare with RolloutManifest — ExecutionManifest is pre-deploy plan; RolloutManifest is post-deploy record.
 
-**Rattle check**  Requires a target, a nonempty operation sequence and a cost projection without assessing affordability.
+**Current review of the Rattle check**  Requires a target, a nonempty operation sequence and a cost projection without assessing affordability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L215) · `./sema coverage ExecutionManifest`
+[Clause review](../../verification/rattle/coverage.jsonl#L215) · `./sema coverage ExecutionManifest` · `./sema claims ExecutionManifest`
 
 **Supersedes (prior versions).**
 - `ExecutionManifest#a0d9`
@@ -5165,9 +5168,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** The structured-evidence half of the feedback chain. Produced by evaluators at rejection; verified by ReceptivityGate before entering PathwayMemory. Pairs with AcceptSpec as the (spec, violation-evidence) pair. The trace is what makes 'why was this rejected' first-class data rather than narrative.
 
-**Rattle check**  Require one resolved clause, evidence in the rejected artifact and verified attribution for this trace. Resolve full artifact identities before assigning labels. The trace cannot establish the merits of the objection.
+**Current review of the Rattle check**  Require one resolved clause, evidence in the rejected artifact and verified attribution for this trace. Resolve full artifact identities before assigning labels. The trace cannot establish the merits of the objection.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L229) · `./sema coverage FailureTrace`
+[Clause review](../../verification/rattle/coverage.jsonl#L229) · `./sema coverage FailureTrace` · `./sema claims FailureTrace`
 
 **Supersedes (prior versions).**
 - `FailureTrace#416b`
@@ -5247,9 +5250,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Topology primitive paired with Tree (the constituent) and Hierarchy (the vertical structure substrate). Compare with DAG — Forest is multi-root tree-like; DAG allows shared apexes. Different structural assumptions.
 
-**Rattle check**  Check multiple rooted components with no cycles, cross-tree ancestry, unreachable nodes or nonroots lacking a unique parent. Ignore nonancestral shared resources. Replay traversal to check the counts.
+**Current review of the Rattle check**  Check multiple rooted components with no cycles, cross-tree ancestry, unreachable nodes or nonroots lacking a unique parent. Ignore nonancestral shared resources. Replay traversal to check the counts.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L241) · `./sema coverage Forest`
+[Clause review](../../verification/rattle/coverage.jsonl#L241) · `./sema coverage Forest` · `./sema claims Forest`
 
 **Supersedes (prior versions).**
 - `Forest#f190`
@@ -5360,9 +5363,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Problem-framing primitive paired with Interpret (the production step), AcceptSpec (the quality bar), and Goal (the success state). Compare with Task — Task is the execution unit; FrameSpec is the interpretive substrate Task is derived from. Different lifecycle stages.
 
-**Rattle check**  Requires an observable test for each stated success criterion without judging whether the frame captures the request.
+**Current review of the Rattle check**  Requires an observable test for each stated success criterion without judging whether the frame captures the request.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L246) · `./sema coverage FrameSpec`
+[Clause review](../../verification/rattle/coverage.jsonl#L246) · `./sema coverage FrameSpec` · `./sema claims FrameSpec`
 
 **Supersedes (prior versions).**
 - `FrameSpec#d5b8`
@@ -5487,9 +5490,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational primitive consumed by Task, Plan, Solve, AcceptSpec, Prioritize. Sibling of Criteria (how to measure) and Purpose (why). Compare with Intent — Goal is testable end-state; Intent is the volitional precursor. Both are purpose-specifying, at different operational points. Patterns that build on it: Goalweave, PurposeLinkReview.
 
-**Rattle check**  Checks that a changed goal has an explicit revision and carries success tests, leaving relevance of those tests to review.
+**Current review of the Rattle check**  Checks that a changed goal has an explicit revision and carries success tests, leaving relevance of those tests to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L261) · `./sema coverage Goal`
+[Clause review](../../verification/rattle/coverage.jsonl#L261) · `./sema coverage Goal` · `./sema claims Goal`
 
 **Supersedes (prior versions).**
 - `Goal#456a`
@@ -5583,9 +5586,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational structural primitive paired with Tree (a specific hierarchical topology), Category (the groupable unit), and Authority (the responsibility flavor). Compare with Lattice — Hierarchy is vertical, Lattice allows both vertical and horizontal. Different structural constraints. Patterns that build on it: Localhinge, SpecializationEdge.
 
-**Rattle check**  For one reported ranking edge, strict depth prevents a cycle if checked under a common assignment on every edge, without inferring authority.
+**Current review of the Rattle check**  For one reported ranking edge, strict depth prevents a cycle if checked under a common assignment on every edge, without inferring authority.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L274) · `./sema coverage Hierarchy`
+[Clause review](../../verification/rattle/coverage.jsonl#L274) · `./sema coverage Hierarchy` · `./sema claims Hierarchy`
 
 **Supersedes (prior versions).**
 - `Hierarchy#aa9b`
@@ -5677,9 +5680,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Core epistemic-stance primitive paired with Claim (asserted truth), Assumption (provisional proceed), Axiom (foundational). Consumed by Falsification (the test), EmpiricalTest (the pipeline), and BayesUpdate (the revision). Patterns that build on it: Callshort.
 
-**Rattle check**  Checks for a stated counter-observation and a limited evidential claim without deciding whether the observation could genuinely falsify it.
+**Current review of the Rattle check**  Checks for a stated counter-observation and a limited evidential claim without deciding whether the observation could genuinely falsify it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L280) · `./sema coverage Hypothesis`
+[Clause review](../../verification/rattle/coverage.jsonl#L280) · `./sema coverage Hypothesis` · `./sema claims Hypothesis`
 
 **Supersedes (prior versions).**
 - `Hypothesis#e95b`
@@ -5771,9 +5774,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational primitive paired with Nature (what you are), Role (what you do), Reputation (how you're perceived), and Authentication (the proof mechanism). Compare with ConceptAnchor — Identity is the persistent handle for agents; ConceptAnchor is for concepts. Both are addressability primitives.
 
-**Rattle check**  Compares a persistent identifier across two interactions within one registry, relying on independently established entity continuity.
+**Current review of the Rattle check**  Compares a persistent identifier across two interactions within one registry, relying on independently established entity continuity.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L285) · `./sema coverage Identity`
+[Clause review](../../verification/rattle/coverage.jsonl#L285) · `./sema coverage Identity` · `./sema claims Identity`
 
 **Supersedes (prior versions).**
 - `Identity#bfe2`
@@ -5887,9 +5890,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Option is the unit; Overlap and Decision operate on a set of options; Jointscape is the set that combined action makes available.
 
-**Rattle check**  Check one participation option with at least one contributor. Interpret joint as requiring the entire named group. Count distinct required parties with a stated contribution. Inspect actual necessity and offers separately.
+**Current review of the Rattle check**  Check one participation option with at least one contributor. Interpret joint as requiring the entire named group. Count distinct required parties with a stated contribution. Inspect actual necessity and offers separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L298) · `./sema coverage Jointscape`
+[Clause review](../../verification/rattle/coverage.jsonl#L298) · `./sema coverage Jointscape` · `./sema claims Jointscape`
 
 ---
 
@@ -5996,9 +5999,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Economic-coordination primitive paired with Transaction (the entry), AuditTrail (general-purpose counterpart), and Sign (for entry authentication). Compare with AuditTrail — Ledger is economically-shaped (value, transfers); AuditTrail is action-shaped (who did what).
 
-**Rattle check**  Checks an append or correction by comparing the entire old prefix and length, leaving the correctness of amounts unchecked.
+**Current review of the Rattle check**  Checks an append or correction by comparing the entire old prefix and length, leaving the correctness of amounts unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L315) · `./sema coverage Ledger`
+[Clause review](../../verification/rattle/coverage.jsonl#L315) · `./sema coverage Ledger` · `./sema claims Ledger`
 
 **Supersedes (prior versions).**
 - `Ledger#c363`
@@ -6117,9 +6120,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Analysis-methodology primitive paired with Decompose (which can be MECE or not), Category (the bin unit), and DecompositionGate (the stricter four-test variant). Compare with ConceptualDecomposition — MECE is exclusivity+exhaustiveness; ConceptualDecomposition adds the full four tests from the paper. Patterns that build on it: Labelsqueeze.
 
-**Rattle check**  Tests a finite partition and its miscellaneous share in basis points given complete membership data, without judging the chosen dimension.
+**Current review of the Rattle check**  Tests a finite partition and its miscellaneous share in basis points given complete membership data, without judging the chosen dimension.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L327) · `./sema coverage MECE`
+[Clause review](../../verification/rattle/coverage.jsonl#L327) · `./sema coverage MECE` · `./sema claims MECE`
 
 **Supersedes (prior versions).**
 - `MECE#da19`
@@ -6255,9 +6258,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Design-artifact primitive produced by DesignArchitect, which defends a proposal with SteelmanCheck (the source of `why_it_works`) and attacks it with PreMortem (the source of `why_it_fails`). `what_is_new` is the proposer's own novelty claim; Novelty is the independent judgment of the same question against a named reference base. Compare with FrameSpec — MechanisticDesignProposal is the design artifact; FrameSpec is the requirement artifact.
 
-**Rattle check**  Checks for a causal account, failure conditions, comparison and both horizons, leaving novelty and causal plausibility to review.
+**Current review of the Rattle check**  Checks for a causal account, failure conditions, comparison and both horizons, leaving novelty and causal plausibility to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L337) · `./sema coverage MechanisticDesignProposal`
+[Clause review](../../verification/rattle/coverage.jsonl#L337) · `./sema coverage MechanisticDesignProposal` · `./sema claims MechanisticDesignProposal`
 
 **Supersedes (prior versions).**
 - `MechanisticDesignProposal#8cf7`
@@ -6366,9 +6369,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational communication primitive paired with Signal (the raw emission), Handshake (the negotiation), and AuditTrail (the durable log). Compare with Event — Message is addressed and immutable; Event is an atomic state-change occurrence. Different communication units. Patterns that build on it: Nuancefilter.
 
-**Rattle check**  Check the presence of the body and core header. Compare the sent payload, sender, recipient and timestamp with their original values. Authentication and future write protection require separate evidence.
+**Current review of the Rattle check**  Check the presence of the body and core header. Compare the sent payload, sender, recipient and timestamp with their original values. Authentication and future write protection require separate evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L340) · `./sema coverage Message`
+[Clause review](../../verification/rattle/coverage.jsonl#L340) · `./sema coverage Message` · `./sema claims Message`
 
 **Supersedes (prior versions).**
 - `Message#b175`
@@ -6443,9 +6446,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Modifier pattern used by MetaPrompt, MetaProtocols, MetaCheck, MetaObserverSolver. Paired with Self and Recursive as conceptual companions. Compare with Abstract — Meta specifically names self-reference; Abstract is generic abstraction-raising.
 
-**Rattle check**  For a layered representation, checks a higher-order modifier against its named target without interpreting self-reference.
+**Current review of the Rattle check**  For a layered representation, checks a higher-order modifier against its named target without interpreting self-reference.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L341) · `./sema coverage Meta`
+[Clause review](../../verification/rattle/coverage.jsonl#L341) · `./sema coverage Meta` · `./sema claims Meta`
 
 ---
 
@@ -6528,11 +6531,11 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational quantitative-definition primitive. `MetricReading` is a realized value under a Metric; `Score` is a normalized evaluative result; `Measurement` is the substrate act that extracts information; `Datum` is an uninterpreted fact; `Signal` transports information. Current direct definition users include Agent, Aesthetics, ExchangeRate, Optimize and Risk. Patterns that build on it: Metricmirror.
 
-**Rattle check**  Checks a finite output schema for numeric leaves and declared interpretation, without assessing measurement quality. Require at least one numeric leaf.
+**Current review of the Rattle check**  An empty schema cannot demonstrate a quantitative output. Check the underlying records separately.
 
-**Interpretation**  An empty schema cannot demonstrate a quantitative output. Check the underlying records separately.
+**Recorded Rattle scope**  Checks a finite output schema for numeric leaves and declared interpretation, without assessing measurement quality. Require at least one numeric leaf.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L346) · `./sema coverage Metric`
+[Clause review](../../verification/rattle/coverage.jsonl#L346) · `./sema coverage Metric` · `./sema claims Metric`
 
 **Supersedes (prior versions).**
 - `Metric#8895`
@@ -6629,9 +6632,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** The realized-value counterpart to `Metric`. Paired with `Result` and `Feedback`, which carry readings, and `Optimize`, which compares them under one objective definition. Compare with `Score`: MetricReading records any conforming quantitative value; Score is specifically a normalized evaluation.
 
-**Rattle check**  Checks an unsigned scalar reading against the bounds of its identified metric without verifying the measurement process.
+**Current review of the Rattle check**  Checks an unsigned scalar reading against the bounds of its identified metric without verifying the measurement process.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L347) · `./sema coverage MetricReading`
+[Clause review](../../verification/rattle/coverage.jsonl#L347) · `./sema coverage MetricReading` · `./sema claims MetricReading`
 
 ---
 
@@ -6737,9 +6740,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational stance-pattern paired with State (transient), Context (scope), and Role (responsibility). Used by ContextSwitch (mode push/pop), ExploreExploit (exploration vs exploitation modes), and IdentityHandshake (service vs coordination modes).
 
-**Rattle check**  Checks conflict exclusion and an explicit transition on a mode change, assuming the conflict list is complete.
+**Current review of the Rattle check**  Checks conflict exclusion and an explicit transition on a mode change, assuming the conflict list is complete.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L351) · `./sema coverage Mode`
+[Clause review](../../verification/rattle/coverage.jsonl#L351) · `./sema coverage Mode` · `./sema claims Mode`
 
 **Supersedes (prior versions).**
 - `Mode#53e0`
@@ -6844,9 +6847,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Category groups, Equivalence decides sameness, and Morphproof defines a category by invariance.
 
-**Rattle check**  For a membership claim count distinct listed transformations exercised on this item and require no reported lost feature. Inspect the transformations and feature equivalence separately.
+**Current review of the Rattle check**  For a membership claim count distinct listed transformations exercised on this item and require no reported lost feature. Inspect the transformations and feature equivalence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L356) · `./sema coverage Morphproof`
+[Clause review](../../verification/rattle/coverage.jsonl#L356) · `./sema coverage Morphproof` · `./sema claims Morphproof`
 
 **Extends (exact parent).** `sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696`
 
@@ -6938,9 +6941,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational classifier paired with Identity (persistent handle), Role (what you do), and IdentityHandshake (which uses Nature for mode routing). Compare with Substrate — Nature is the classification; Substrate is the material.
 
-**Rattle check**  Compare one active assignment in a stable registry. A reclassification replaces the assignment with a different record while preserving the original. Check the mint and the classification independently.
+**Current review of the Rattle check**  Compare one active assignment in a stable registry. A reclassification replaces the assignment with a different record while preserving the original. Check the mint and the classification independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L361) · `./sema coverage Nature`
+[Clause review](../../verification/rattle/coverage.jsonl#L361) · `./sema coverage Nature` · `./sema claims Nature`
 
 **Supersedes (prior versions).**
 - `Nature#4a31`
@@ -7030,9 +7033,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational decision primitive paired with Choice (the act), Decision (the outcome), and Criteria (how to choose). Compare with Alternative — Option is mutually-exclusive; Alternative is looser. Patterns that build on it: Canonseal, Jointscape.
 
-**Rattle check**  Checks an option for outstanding decisions and exclusive selection, assuming the reviewer identified every unresolved choice.
+**Current review of the Rattle check**  Checks an option for outstanding decisions and exclusive selection, assuming the reviewer identified every unresolved choice.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L382) · `./sema coverage Option`
+[Clause review](../../verification/rattle/coverage.jsonl#L382) · `./sema coverage Option` · `./sema claims Option`
 
 **Supersedes (prior versions).**
 - `Option#b099`
@@ -7123,9 +7126,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Paired with Plan (the intent), Prediction (the anticipated outcome), and IntentGap (the analysis of divergence). Compare with Result — Outcome is reality-anchored; Result is the produced artifact.
 
-**Rattle check**  Require an identified realized value distinct from a forecast. Inspect the observation source and accuracy separately.
+**Current review of the Rattle check**  Require an identified realized value distinct from a forecast. Inspect the observation source and accuracy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L386) · `./sema coverage Outcome`
+[Clause review](../../verification/rattle/coverage.jsonl#L386) · `./sema coverage Outcome` · `./sema claims Outcome`
 
 **Supersedes (prior versions).**
 - `Outcome#38e0`
@@ -7237,9 +7240,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Negotiation primitive paired with Compromise (iterative dampening), Consensus (full agreement), and Commit-Reveal (the cryptographic substrate). Compare with Handshake — Overlap finds shared zones; Handshake establishes connection.
 
-**Rattle check**  At a round decision require prior commitments and joint membership on selection. With an empty intersection continue below the limit and stop at it. A match on the last allowed round can still be selected. Review the sets and commitment evidence.
+**Current review of the Rattle check**  At a round decision require prior commitments and joint membership on selection. With an empty intersection continue below the limit and stop at it. A match on the last allowed round can still be selected. Review the sets and commitment evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L388) · `./sema coverage Overlap`
+[Clause review](../../verification/rattle/coverage.jsonl#L388) · `./sema coverage Overlap` · `./sema claims Overlap`
 
 **Supersedes (prior versions).**
 - `Overlap#bcfa`
@@ -7335,9 +7338,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Structural opposite of `Chain` (linear). Foundational for concurrency — `AtomicBid`, `OptimisticSolver`, Actor Model implementations all assume Parallel semantics. The pattern is minimal; specializations (`ThreadedParallel`, `ProcessParallel`, `AgentParallel`) differentiate by execution substrate.
 
-**Rattle check**  Compare distinct declared branches attempted with the branch roster. Compare results for two schedules using the same inputs. Other schedules and hidden coordination need separate review.
+**Current review of the Rattle check**  Compare distinct declared branches attempted with the branch roster. Compare results for two schedules using the same inputs. Other schedules and hidden coordination need separate review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L393) · `./sema coverage Parallel`
+[Clause review](../../verification/rattle/coverage.jsonl#L393) · `./sema coverage Parallel` · `./sema claims Parallel`
 
 **Supersedes (prior versions).**
 - `Parallel#6272`
@@ -7442,11 +7445,11 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Output of the Feedback surface; input to PathwayMemory. Three-outcome type bridging evaluation (graded via Judge), pass (typed confirmation), and FrameError (escalation). Pairs with FailureTrace when the outcome is reject-with-evidence. Guarded by ReceptivityGate when consumed in adversarial settings.
 
-**Rattle check**  Checks attribution and required payloads for a scored evaluation (0), acceptance (1) or escalation (2), without validating the evaluation. Use one mutually exclusive payload per event.
+**Current review of the Rattle check**  Each signal takes one of three exclusive forms. Keep score and escalation payloads on their respective forms. Check the underlying records separately.
 
-**Interpretation**  Each signal takes one of three exclusive forms. Keep score and escalation payloads on their respective forms. Check the underlying records separately.
+**Recorded Rattle scope**  Checks attribution and required payloads for a scored evaluation (0), acceptance (1) or escalation (2), without validating the evaluation. Use one mutually exclusive payload per event.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L401) · `./sema coverage PerformanceSignal`
+[Clause review](../../verification/rattle/coverage.jsonl#L401) · `./sema coverage PerformanceSignal` · `./sema claims PerformanceSignal`
 
 **Supersedes (prior versions).**
 - `PerformanceSignal#10af`
@@ -7556,9 +7559,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational auth primitive paired with BearerToken (portable grant), Card (capability advertisement), and Check (evaluation). Compare with Token — Permission is the abstract grant; Token is the embodied artifact. Patterns that build on it: Consentrenew, Mandatune.
 
-**Rattle check**  Compares a request with one named grant and any resource restriction, assuming issuer authority and current grant status.
+**Current review of the Rattle check**  Compares a request with one named grant and any resource restriction, assuming issuer authority and current grant status.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L402) · `./sema coverage Permission`
+[Clause review](../../verification/rattle/coverage.jsonl#L402) · `./sema coverage Permission` · `./sema claims Permission`
 
 **Supersedes (prior versions).**
 - `Permission#7f7d`
@@ -7690,9 +7693,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational planning primitive paired with ExecutionManifest (the executable version), FrameSpec (the input), and ManifestPlanning (the production step). Compare with Strategy — Plan is step sequence; Strategy is higher-level approach. Patterns that build on it: Reachsense.
 
-**Rattle check**  Checks declared endpoints and a supplied step ordering against all listed dependencies, leaving omitted causal links undetected.
+**Current review of the Rattle check**  Checks declared endpoints and a supplied step ordering against all listed dependencies, leaving omitted causal links undetected.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L407) · `./sema coverage Plan`
+[Clause review](../../verification/rattle/coverage.jsonl#L407) · `./sema coverage Plan` · `./sema claims Plan`
 
 **Supersedes (prior versions).**
 - `Plan#64f2`
@@ -7771,9 +7774,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational uncertainty primitive paired with BayesUpdate, BaseRateInclude, and Belief. Compare with Frequency — Probability is the abstract measure; Frequency is the observational sample.
 
-**Rattle check**  Checks the probability range and endpoint normalization in basis points, leaving additivity across events untested.
+**Current review of the Rattle check**  Checks the probability range and endpoint normalization in basis points, leaving additivity across events untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L417) · `./sema coverage Probability`
+[Clause review](../../verification/rattle/coverage.jsonl#L417) · `./sema coverage Probability` · `./sema claims Probability`
 
 **Supersedes (prior versions).**
 - `Probability#850f`
@@ -7881,9 +7884,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational descriptive primitive paired with Task (directive), Goal (desired end state), and Gap (between states). Compare with FrameSpec — Problem is the raw descriptive; FrameSpec is the interpreted contract.
 
-**Rattle check**  For states with distinct identifiers, requires a positive cost of leaving the gap open without deciding whether the valuation is justified.
+**Current review of the Rattle check**  For states with distinct identifiers, requires a positive cost of leaving the gap open without deciding whether the valuation is justified.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L419) · `./sema coverage Problem`
+[Clause review](../../verification/rattle/coverage.jsonl#L419) · `./sema coverage Problem` · `./sema claims Problem`
 
 **Supersedes (prior versions).**
 - `Problem#5baa`
@@ -7986,9 +7989,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Problem-representation primitive paired with Problem (the descriptive), FrameSpec (the interpreted contract), and Constraint (the boundaries). Compare with SolutionSpace — ProblemSpace is where the question lives; SolutionSpace is where answers live.
 
-**Rattle check**  Tests feasibility of a single unsigned interval at the initial point, without ruling out contradictions across dimensions.
+**Current review of the Rattle check**  Tests feasibility of a single unsigned interval at the initial point, without ruling out contradictions across dimensions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L421) · `./sema coverage ProblemSpace`
+[Clause review](../../verification/rattle/coverage.jsonl#L421) · `./sema coverage ProblemSpace` · `./sema claims ProblemSpace`
 
 **Supersedes (prior versions).**
 - `ProblemSpace#78da`
@@ -8064,9 +8067,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational LLM-interface primitive paired with MetaPrompt (higher-order), ToolDeclaration (structured attachment), and Role (the tag). Compare with Message — Prompt is model-directed; Message is agent-directed.
 
-**Rattle check**  Checks a nonempty instruction and any supplied role label without assessing the model's interpretation.
+**Current review of the Rattle check**  Checks a nonempty instruction and any supplied role label without assessing the model's interpretation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L424) · `./sema coverage Prompt`
+[Clause review](../../verification/rattle/coverage.jsonl#L424) · `./sema coverage Prompt` · `./sema claims Prompt`
 
 **Supersedes (prior versions).**
 - `Prompt#5ded`
@@ -8166,9 +8169,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Structured decision payload that a `Message` may carry. `Consensus` is its declared direct consumer. Compare with MechanisticDesignProposal — Proposal is generic; MechanisticDesignProposal has specific structure for design. Patterns that build on it: Costeer.
 
-**Rattle check**  Checks identifier uniqueness within one process and requires a reason for a targeted action, leaving justification quality to the decision maker.
+**Current review of the Rattle check**  Checks identifier uniqueness within one process and requires a reason for a targeted action, leaving justification quality to the decision maker.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L428) · `./sema coverage Proposal`
+[Clause review](../../verification/rattle/coverage.jsonl#L428) · `./sema coverage Proposal` · `./sema claims Proposal`
 
 **Supersedes (prior versions).**
 - `Proposal#4840`
@@ -8252,9 +8255,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Prototype output paired with Prototype (the concept), Build (the act), and SimulationTrace.
 
-**Rattle check**  Checks evidence covering a designated critical path without inferring feasibility under production conditions.
+**Current review of the Rattle check**  Checks evidence covering a designated critical path without inferring feasibility under production conditions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L430) · `./sema coverage ProtoPack`
+[Clause review](../../verification/rattle/coverage.jsonl#L430) · `./sema coverage ProtoPack` · `./sema claims ProtoPack`
 
 **Supersedes (prior versions).**
 - `ProtoPack#6597`
@@ -8352,9 +8355,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational communication primitive paired with Message (the unit), Handshake (the initiation), and specific protocols (Greet, Delegate, AgentProtocol). Compare with Contract — Protocol is communication rules; Contract is obligations. Patterns that build on it: Disputelift.
 
-**Rattle check**  Checks participation by distinct parties and the presence of governing rules, without establishing interoperability.
+**Current review of the Rattle check**  Checks participation by distinct parties and the presence of governing rules, without establishing interoperability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L431) · `./sema coverage Protocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L431) · `./sema coverage Protocol` · `./sema claims Protocol`
 
 **Supersedes (prior versions).**
 - `Protocol#e537`
@@ -8460,9 +8463,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Early-learning primitive paired with Build (the act), Canary (the probe), and Sketch (similar approximate shape). Compare with MVP — Prototype is for learning, MVP is for real use; both are 'minimal' but different purposes.
 
-**Rattle check**  Requires an answer or inconclusive record before retirement or promotion, leaving experimental adequacy to review.
+**Current review of the Rattle check**  Requires an answer or inconclusive record before retirement or promotion, leaving experimental adequacy to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L432) · `./sema coverage Prototype`
+[Clause review](../../verification/rattle/coverage.jsonl#L432) · `./sema coverage Prototype` · `./sema claims Prototype`
 
 **Supersedes (prior versions).**
 - `Prototype#f849`
@@ -8573,9 +8576,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational container primitive paired with Stack (LIFO variant), EventQueue (event-specific), and Priority (the ordering criterion). Compare with Sequence — Queue is accessible from ends; Sequence is random-access ordered.
 
-**Rattle check**  For two arrivals, tests the first removal by FIFO (0), LIFO (1) or largest token (2) with older ties first, excluding concurrency.
+**Current review of the Rattle check**  For two arrivals, tests the first removal by FIFO (0), LIFO (1) or largest token (2) with older ties first, excluding concurrency.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L435) · `./sema coverage Queue`
+[Clause review](../../verification/rattle/coverage.jsonl#L435) · `./sema coverage Queue` · `./sema claims Queue`
 
 **Supersedes (prior versions).**
 - `Queue#2ec3`
@@ -8695,9 +8698,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational allocation primitive paired with Budget (bounded resource), Lock (exclusive acquisition), and Allocate (the operation). Compare with Asset — Resource is allocable; Asset is the more general ownership concept.
 
-**Rattle check**  Checks uniqueness of an instance handle and no stock increase in a closed nonregenerating pool, assuming consistent units.
+**Current review of the Rattle check**  Checks uniqueness of an instance handle and no stock increase in a closed nonregenerating pool, assuming consistent units.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L473) · `./sema coverage Resource`
+[Clause review](../../verification/rattle/coverage.jsonl#L473) · `./sema coverage Resource` · `./sema claims Resource`
 
 **Supersedes (prior versions).**
 - `Resource#9bb2`
@@ -8826,9 +8829,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Foundational output primitive paired with Solution (the artifact component), Task (the producer context), and MetricReading (recorded measurements under identified Metric definitions). Compare with Artifact — Result is structured output with status; Artifact is the immutable data unit.
 
-**Rattle check**  Checks a yielded result for traceability, resource records and immutability without validating the reported outcome.
+**Current review of the Rattle check**  Checks a yielded result for traceability, resource records and immutability without validating the reported outcome.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L475) · `./sema coverage Result`
+[Clause review](../../verification/rattle/coverage.jsonl#L475) · `./sema coverage Result` · `./sema claims Result`
 
 **Supersedes (prior versions).**
 - `Result#8ed9`
@@ -8945,9 +8948,9 @@ _Note: Historical circumstances, the assumptions used to interpret a signal, con
 
 **In the family.** Safety-planning primitive paired with Probability (the likelihood axis), Mitigation (the response), and PreMortem (the risk surfacing move). Compare with Constraint — Risk is probabilistic downside; Constraint is hard boundary. Patterns that build on it: Brakegrow.
 
-**Rattle check**  Requires quantified exposure, disposition and a stated trigger without validating the probability estimate or observability in practice.
+**Current review of the Rattle check**  Requires quantified exposure, disposition and a stated trigger without validating the probability estimate or observability in practice.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L483) · `./sema coverage Risk`
+[Clause review](../../verification/rattle/coverage.jsonl#L483) · `./sema coverage Risk` · `./sema claims Risk`
 
 **Supersedes (prior versions).**
 - `Risk#3774`
@@ -9054,9 +9057,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Role defines the contextual function an Identity may occupy. Permission and Responsibility are adjacent assignment-time concepts, not components of the broad parent: each canonical pattern is already bound to an Agent. Compare with Mode — Mode configures an agent's internal stance or behaviour, while Role states a function relative to an external context. Assignment or occupancy is intentionally not part of this card and has no dedicated handle yet. Patterns that build on it: Absentseat.
 
-**Rattle check**  Checks an occupant change under one role definition without judging whether the function is adequately specified.
+**Current review of the Rattle check**  Checks an occupant change under one role definition without judging whether the function is adequately specified.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L486) · `./sema coverage Role`
+[Clause review](../../verification/rattle/coverage.jsonl#L486) · `./sema coverage Role` · `./sema claims Role`
 
 **Supersedes (prior versions).**
 - `Role#9896`
@@ -9151,9 +9154,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Deploy-state primitive paired with Rollout (the production), RolloutWatch (the consumer), and AuditTrail (general analogue). Compare with ExecutionManifest — RolloutManifest is the immutable record of what happened; ExecutionManifest is the plan for what to do.
 
-**Rattle check**  Compares distinct deployment changes with log coverage and excludes later edits, assuming an independent complete change record.
+**Current review of the Rattle check**  Compares distinct deployment changes with log coverage and excludes later edits, assuming an independent complete change record.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L488) · `./sema coverage RolloutManifest`
+[Clause review](../../verification/rattle/coverage.jsonl#L488) · `./sema coverage RolloutManifest` · `./sema claims RolloutManifest`
 
 **Supersedes (prior versions).**
 - `RolloutManifest#9e7f`
@@ -9243,9 +9246,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Validity-substrate primitive paired with Constraint (the atomic rule), Validate (the check), and Policy (mutable counterpart). Compare with Constitution — RuleSet is immutable validation; Constitution is social governance. Patterns that build on it: Ruleflip.
 
-**Rattle check**  Checks the two required collections and version separation after a bound rule change, leaving conflicts between rules unchecked.
+**Current review of the Rattle check**  Checks the two required collections and version separation after a bound rule change, leaving conflicts between rules unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L495) · `./sema coverage RuleSet`
+[Clause review](../../verification/rattle/coverage.jsonl#L495) · `./sema coverage RuleSet` · `./sema claims RuleSet`
 
 **Supersedes (prior versions).**
 - `RuleSet#8d85`
@@ -9349,9 +9352,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Foundational evaluation primitive paired with Metric (the evaluation definition), Judge (scalar evaluator), and Assessment (structured feedback). Compare with MetricReading — any value conforming to a Metric definition is a reading; Score is specifically a normalized evaluative result. Compare with Rank — Score is the value; Rank orders by score.
 
-**Rattle check**  Checks a scalar score against a nondegenerate unsigned scale, without verifying the metric calculation.
+**Current review of the Rattle check**  Checks a scalar score against a nondegenerate unsigned scale, without verifying the metric calculation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L503) · `./sema coverage Score`
+[Clause review](../../verification/rattle/coverage.jsonl#L503) · `./sema coverage Score` · `./sema claims Score`
 
 **Supersedes (prior versions).**
 - `Score#29da`
@@ -9455,9 +9458,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Foundational primitive paired with Score (the output), Rank (the consumer), and Criteria (the evaluation standards). Compare with Predicate — ScoringFunction produces scalar; Predicate produces boolean.
 
-**Rattle check**  Checks two runs on identical input and the declared unsigned range without guaranteeing determinism for untested runs.
+**Current review of the Rattle check**  Checks two runs on identical input and the declared unsigned range without guaranteeing determinism for untested runs.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L504) · `./sema coverage ScoringFunction`
+[Clause review](../../verification/rattle/coverage.jsonl#L504) · `./sema coverage ScoringFunction` · `./sema claims ScoringFunction`
 
 **Supersedes (prior versions).**
 - `ScoringFunction#3de5`
@@ -9545,9 +9548,9 @@ _Note: Resolved in Workflow's full review: its open-parent schema now exposes op
 
 **In the family.** Foundational control-flow primitive paired with Parallel (the counterpart) and Chain (the composed version). Compare with Loop — Sequence is once; Loop is repetitive.
 
-**Rattle check**  Requires strict event ordering and visibility of the preceding result for two adjacent steps, without checking how the second step uses it.
+**Current review of the Rattle check**  Requires strict event ordering and visibility of the preceding result for two adjacent steps, without checking how the second step uses it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L514) · `./sema coverage Sequence`
+[Clause review](../../verification/rattle/coverage.jsonl#L514) · `./sema coverage Sequence` · `./sema claims Sequence`
 
 ---
 
@@ -9670,9 +9673,9 @@ Worth knowing for descendants: because neither `derived_from` nor `references` c
 
 **In the family.** Foundational distribution primitive paired with Partition (the general concept), Distribute (the act), and Replicate (the redundancy counterpart). Compare with Decompose — Shard is data; Decompose is cognition.
 
-**Rattle check**  Check repeat routing of one key and an inventory with no missing, repeated or foreign elements. Reconcile this census to the actual input and partition contents.
+**Current review of the Rattle check**  Check repeat routing of one key and an inventory with no missing, repeated or foreign elements. Reconcile this census to the actual input and partition contents.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L515) · `./sema coverage Shard`
+[Clause review](../../verification/rattle/coverage.jsonl#L515) · `./sema coverage Shard` · `./sema claims Shard`
 
 **Supersedes (prior versions).**
 - `Shard#328e`
@@ -9765,9 +9768,9 @@ An Information invariant was cited here as the second distinguishing property an
 
 **In the family.** Foundational communication primitive paired with Message (addressed), Broadcast (general term), and Emission (synonym). Compare with Event — Signal is emission; Event is state-change. Different communication substrates.
 
-**Rattle check**  For amplitude-coded broadcast, requires a detectable excess over supplied background without guaranteeing reception or relevance.
+**Current review of the Rattle check**  For amplitude-coded broadcast, requires a detectable excess over supplied background without guaranteeing reception or relevance.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L519) · `./sema coverage Signal`
+[Clause review](../../verification/rattle/coverage.jsonl#L519) · `./sema coverage Signal` · `./sema claims Signal`
 
 **Supersedes (prior versions).**
 - `Signal#2ac0`
@@ -9857,9 +9860,9 @@ An Information invariant was cited here as the second distinguishing property an
 
 **In the family.** Parallel-reasoning primitive paired with SkeletonOfThought (the canonical implementation), Decompose (the outline generator), and Parallelize (the execution substrate). Compare with ChainOfThought — Skeleton is parallel; ChainOfThought is serial.
 
-**Rattle check**  Checks one level under a single root and no recorded sibling dependencies, leaving implicit coordination undetected.
+**Current review of the Rattle check**  Checks one level under a single root and no recorded sibling dependencies, leaving implicit coordination undetected.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L526) · `./sema coverage Skeleton`
+[Clause review](../../verification/rattle/coverage.jsonl#L526) · `./sema coverage Skeleton` · `./sema claims Skeleton`
 
 **Supersedes (prior versions).**
 - `Skeleton#c47d`
@@ -9972,9 +9975,9 @@ An Information invariant was cited here as the second distinguishing property an
 
 **In the family.** State primitive paired with Restore (the recovery), AuditTrail (continuous counterpart), and Versioning. Compare with Cache — Snapshot is full state at time; Cache is keyed storage.
 
-**Rattle check**  Checks a dated state capture against supplied content comparison and write history, without proving capture completeness.
+**Current review of the Rattle check**  Checks a dated state capture against supplied content comparison and write history, without proving capture completeness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L528) · `./sema coverage Snapshot`
+[Clause review](../../verification/rattle/coverage.jsonl#L528) · `./sema coverage Snapshot` · `./sema claims Snapshot`
 
 ---
 
@@ -10115,11 +10118,11 @@ An Information invariant was cited here as the second distinguishing property an
 
 **In the family.** Output half of the (Task, Solution) transaction. Every Solver yields a Solution typed against the Task's acceptance criteria. `FrameError` is the alternative yield when a hard seam triggers restructuring rather than production. `PerformanceSignal` is the Feedback-surface signal that attaches to Solution for downstream learning (Pathway Memory).
 
-**Rattle check**  Checks attribution and sealing given an external trust policy and signature verifier, without establishing acceptance by the originating task.
+**Current review of the Rattle check**  Check attribution and conditional immutability. A mutable draft can pass. Verify finalization, task acceptance and component lineage before delivery.
 
-**Interpretation**  Check attribution and conditional immutability. A mutable draft can pass. Verify finalization, task acceptance and component lineage before delivery.
+**Recorded Rattle scope**  Checks attribution and sealing given an external trust policy and signature verifier, without establishing acceptance by the originating task.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L530) · `./sema coverage Solution`
+[Clause review](../../verification/rattle/coverage.jsonl#L530) · `./sema coverage Solution` · `./sema claims Solution`
 
 **Supersedes (prior versions).**
 - `Solution#7186`
@@ -10241,9 +10244,9 @@ This answer used to call those the 'truth-in-advertising properties', citing Acc
 
 **In the family.** Static counterpart of SolverNode paired with Card (the general capability advertisement), and PatternDiscovery (the consumer). Compare with AcceptSpec — SolverManifest describes the solver; AcceptSpec describes the task's criteria.
 
-**Rattle check**  Checks declaration fields and a version change on revised capabilities, leaving actual competence unproven.
+**Current review of the Rattle check**  Checks declaration fields and a version change on revised capabilities, leaving actual competence unproven.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L533) · `./sema coverage SolverManifest`
+[Clause review](../../verification/rattle/coverage.jsonl#L533) · `./sema coverage SolverManifest` · `./sema claims SolverManifest`
 
 **Supersedes (prior versions).**
 - `SolverManifest#67ac`
@@ -10338,9 +10341,9 @@ This answer used to call those the 'truth-in-advertising properties', citing Acc
 
 **In the family.** Foundational requirements primitive specialized by AcceptSpec (quality bar), FrameSpec (problem contract), and SolverManifest (capability spec). Compare with Criteria — Spec is requirements; Criteria is evaluation standards.
 
-**Rattle check**  Requires binary test assignments for an unchanged specification, leaving their ability to detect nonconformance to review.
+**Current review of the Rattle check**  Requires binary test assignments for an unchanged specification, leaving their ability to detect nonconformance to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L538) · `./sema coverage Spec`
+[Clause review](../../verification/rattle/coverage.jsonl#L538) · `./sema coverage Spec` · `./sema claims Spec`
 
 **Supersedes (prior versions).**
 - `Spec#436e`
@@ -10442,9 +10445,9 @@ This answer used to call those the 'truth-in-advertising properties', citing Acc
 
 **In the family.** Hierarchy ranks, Category groups, CompositionEdge links a contribution to the capability it serves, and SpecializationEdge links a kind to its genus.
 
-**Rattle check**  Checks an upward path and an open list of kinds with a distinguishing feature, leaving the kind relationship to semantic review.
+**Current review of the Rattle check**  Checks an upward path and an open list of kinds with a distinguishing feature, leaving the kind relationship to semantic review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L541) · `./sema coverage SpecializationEdge`
+[Clause review](../../verification/rattle/coverage.jsonl#L541) · `./sema coverage SpecializationEdge` · `./sema claims SpecializationEdge`
 
 ---
 
@@ -10534,9 +10537,9 @@ This answer used to call those the 'truth-in-advertising properties', citing Acc
 
 **In the family.** Foundational primitive paired with Event (the change unit), Snapshot (state at time), and StateTransition (the change). Compare with Context — State is system condition; Context is ambient situation.
 
-**Rattle check**  Requires one state at the sampled instant and stability without intervening action, assuming all interventions are known.
+**Current review of the Rattle check**  Requires one state at the sampled instant and stability without intervening action, assuming all interventions are known.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L547) · `./sema coverage State`
+[Clause review](../../verification/rattle/coverage.jsonl#L547) · `./sema coverage State` · `./sema claims State`
 
 ---
 
@@ -10607,9 +10610,9 @@ This answer used to call those the 'truth-in-advertising properties', citing Acc
 
 **In the family.** Output type of Check; third type in the verification-stack taxonomy (Status / Decision / Boolean / Score). Pairs with Check as Decision pairs with Gate. Unknown as a first-class value is the distinguishing feature — other verification outputs collapse it or never admit it.
 
-**Rattle check**  Accepts exactly one verification outcome while preserving uncertainty, without judging the evidence behind that outcome.
+**Current review of the Rattle check**  Accepts exactly one verification outcome while preserving uncertainty, without judging the evidence behind that outcome.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L552) · `./sema coverage Status`
+[Clause review](../../verification/rattle/coverage.jsonl#L552) · `./sema coverage Status` · `./sema claims Status`
 
 ---
 
@@ -10731,9 +10734,9 @@ The other has changed substance, not just wording. An Atomicity invariant was ci
 
 **In the family.** Foundational execution primitive paired with Act (the verb), Plan (the composition), and Compensate (the undo). Compare with Task — Step is atomic action; Task is scoped work.
 
-**Rattle check**  Checks that every precondition has a prior source and undo policy is explicit, without proving a rollback restores the original state.
+**Current review of the Rattle check**  Checks that every precondition has a prior source and undo policy is explicit, without proving a rollback restores the original state.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L556) · `./sema coverage Step`
+[Clause review](../../verification/rattle/coverage.jsonl#L556) · `./sema coverage Step` · `./sema claims Step`
 
 **Supersedes (prior versions).**
 - `Step#aa73`
@@ -10830,9 +10833,9 @@ The other has changed substance, not just wording. An Atomicity invariant was ci
 
 **In the family.** Foundational container paired with Queue (finite counterpart), Event (the unit), and Signal (emission). Compare with Queue — Stream is unbounded; Queue is finite.
 
-**Rattle check**  Checks two ordered messages and any supplied cause-effect ordering, without discovering causal links.
+**Current review of the Rattle check**  Checks two ordered messages and any supplied cause-effect ordering, without discovering causal links.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L562) · `./sema coverage Stream`
+[Clause review](../../verification/rattle/coverage.jsonl#L562) · `./sema coverage Stream` · `./sema claims Stream`
 
 **Supersedes (prior versions).**
 - `Stream#6b47`
@@ -10923,9 +10926,9 @@ The other has changed substance, not just wording. An Atomicity invariant was ci
 
 **In the family.** Spec-variant paired with AcceptSpec (quality), FrameSpec (problem), and Aesthetics (the judge). Used by PhasedRefinement.
 
-**Rattle check**  Require a named and matching style reference with presentation rules or exemplars. Check whether the reference actually defines an aesthetic standard and whether the result meets it.
+**Current review of the Rattle check**  Require a named and matching style reference with presentation rules or exemplars. Check whether the reference actually defines an aesthetic standard and whether the result meets it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L565) · `./sema coverage StyleSpec`
+[Clause review](../../verification/rattle/coverage.jsonl#L565) · `./sema coverage StyleSpec` · `./sema claims StyleSpec`
 
 **Supersedes (prior versions).**
 - `StyleSpec#ec7b`
@@ -11008,9 +11011,9 @@ The other has changed substance, not just wording. An Atomicity invariant was ci
 
 **In the family.** Foundational relational primitive paired with Object (the counterpart), Agent (active subject), and Target (receiving target).
 
-**Rattle check**  Checks the typed subject against one observation's target identifier without establishing real-world identity.
+**Current review of the Rattle check**  Checks the typed subject against one observation's target identifier without establishing real-world identity.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L566) · `./sema coverage Subject`
+[Clause review](../../verification/rattle/coverage.jsonl#L566) · `./sema coverage Subject` · `./sema claims Subject`
 
 **Supersedes (prior versions).**
 - `Subject#788f`
@@ -11104,9 +11107,9 @@ The other has changed substance, not just wording. An Atomicity invariant was ci
 
 **In the family.** Output primitive paired with Summarize (the producer), Compress (size focus), and Abstract (more aggressive reduction).
 
-**Rattle check**  Check a resolved source and a nonempty shorter representation in common units with no reported salient omissions. Review salience and fidelity directly.
+**Current review of the Rattle check**  Check a resolved source and a nonempty shorter representation in common units with no reported salient omissions. Review salience and fidelity directly.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L569) · `./sema coverage Summary`
+[Clause review](../../verification/rattle/coverage.jsonl#L569) · `./sema coverage Summary` · `./sema claims Summary`
 
 **Supersedes (prior versions).**
 - `Summary#310e`
@@ -11215,9 +11218,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** In the bootstrap, Hypothesis, Assumption and Strategy each carry their own revision trigger. ExpiringToken and Decay retire things by time or by attenuation, not by an observed change in fit.
 
-**Rattle check**  Checks that equivalence stops after the recorded trigger, whose observation or timing must be established separately.
+**Current review of the Rattle check**  Checks that equivalence stops after the recorded trigger, whose observation or timing must be established separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L572) · `./sema coverage Sunsetkind`
+[Clause review](../../verification/rattle/coverage.jsonl#L572) · `./sema coverage Sunsetkind` · `./sema claims Sunsetkind`
 
 **Extends (exact parent).** `sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696`
 
@@ -11304,9 +11307,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational container paired with Agent, Environment, and Boundary. Compare with Context — System is the container; Context is the ambient situation.
 
-**Rattle check**  Checks a description of interacting parts, scope and function without determining whether the model explains the whole.
+**Current review of the Rattle check**  Checks a description of interacting parts, scope and function without determining whether the model explains the whole.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L580) · `./sema coverage System`
+[Clause review](../../verification/rattle/coverage.jsonl#L580) · `./sema coverage System` · `./sema claims System`
 
 ---
 
@@ -11421,11 +11424,11 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** The input type of the entire Solver family. Parent to `BoundedTask` (budget required), `ExplorationTask` (redefined acceptance), `ChildTask` (enforces holographic inheritance). Pairs with `Solution` as the canonical (Task, Solution) transaction every Solver crosses. The recursion relationship with itself is what gives `UniversalSolverTree` its fractal topology. Patterns that build on it: Futurestretch.
 
-**Rattle check**  Check linkage and reported missing constraints for one root or child. A root has no parent. A child needs a goal correspondence. Verify the actual constraint set and intent separately.
+**Current review of the Rattle check**  Checks that roots and children are represented consistently. Intent preservation and real constraint inheritance need inspection.
 
-**Interpretation**  Checks that roots and children are represented consistently. Intent preservation and real constraint inheritance need inspection.
+**Recorded Rattle scope**  Check linkage and reported missing constraints for one root or child. A root has no parent. A child needs a goal correspondence. Verify the actual constraint set and intent separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L583) · `./sema coverage Task`
+[Clause review](../../verification/rattle/coverage.jsonl#L583) · `./sema coverage Task` · `./sema claims Task`
 
 **Supersedes (prior versions).**
 - `Task#d9f9`
@@ -11532,9 +11535,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Paired with TensionHold (the holding discipline), Conflict, and Compromise (the resolution). Compare with Incongruity — Tension is conflict between signals; Incongruity is expectation-reality mismatch.
 
-**Rattle check**  Checks that a reported conflict persists until resolution, without establishing that full joint satisfaction is impossible.
+**Current review of the Rattle check**  Checks that a reported conflict persists until resolution, without establishing that full joint satisfaction is impossible.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L586) · `./sema coverage Tension`
+[Clause review](../../verification/rattle/coverage.jsonl#L586) · `./sema coverage Tension` · `./sema claims Tension`
 
 **Supersedes (prior versions).**
 - `Tension#5493`
@@ -11627,11 +11630,11 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Structural primitive paired with DAG, Tree, Chain, Cyclic as specific shapes. Consumed by Reason for its topology parameter.
 
-**Rattle check**  For directed graphs without parallel arcs, use shape 0 for a path, 1 for a rooted tree, 2 for a DAG, 3 for a cyclic graph and 4 for a general graph. Reachability includes the chosen start node for a nonempty graph. These are necessary bounds on the summary. Verify the extraction, reachability and cycle test separately.
+**Current review of the Rattle check**  Checks the declared shape against degree, edge, traversal and cycle summaries. An arbitrary graph has no extra shape constraint. The raw graph is not inspected.
 
-**Interpretation**  Checks the declared shape against degree, edge, traversal and cycle summaries. An arbitrary graph has no extra shape constraint. The raw graph is not inspected.
+**Recorded Rattle scope**  For directed graphs without parallel arcs, use shape 0 for a path, 1 for a rooted tree, 2 for a DAG, 3 for a cyclic graph and 4 for a general graph. Reachability includes the chosen start node for a nonempty graph. These are necessary bounds on the summary. Verify the extraction, reachability and cycle test separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L598) · `./sema coverage Topology`
+[Clause review](../../verification/rattle/coverage.jsonl#L598) · `./sema coverage Topology` · `./sema claims Topology`
 
 **Supersedes (prior versions).**
 - `Topology#7562`
@@ -11738,9 +11741,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** The abstract type concept the library was missing a handle for. Protocol is conceptually the inter-party case; Condition, Topology and Global are related interface-shaped patterns, but none currently asserts `extends Trait`. Solver references Trait and uses `Trait(Task)` in its signature, which states the intended five-surface shape without an implementation-conformance edge.
 
-**Rattle check**  Checks mandatory surface coverage in a claimant and excludes standalone trait instances without verifying behavior.
+**Current review of the Rattle check**  Checks mandatory surface coverage in a claimant and excludes standalone trait instances without verifying behavior.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L602) · `./sema coverage Trait`
+[Clause review](../../verification/rattle/coverage.jsonl#L602) · `./sema coverage Trait` · `./sema claims Trait`
 
 **Supersedes (prior versions).**
 - `Trait#13ad`
@@ -11837,9 +11840,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational primitive paired with State, StateTransition, and Event.
 
-**Rattle check**  Tests one move against a supplied directed rule and its guard result, assuming the rule belongs to the governing system.
+**Current review of the Rattle check**  Tests one move against a supplied directed rule and its guard result, assuming the rule belongs to the governing system.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L603) · `./sema coverage Transition`
+[Clause review](../../verification/rattle/coverage.jsonl#L603) · `./sema coverage Transition` · `./sema claims Transition`
 
 **Supersedes (prior versions).**
 - `Transition#a7b4`
@@ -11951,11 +11954,11 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational topology paired with DAG (general), Forest (multi-root), and Cyclic (feedback-allowing). Specialized by TreeOfThoughts, SolverTree.
 
-**Rattle check**  Check a finite rooted tree using traversal counts including the root. Count distinct reached nodes, nodes with the wrong parent count, edges and cycle edges from the same graph. Check the traversal and node identities separately.
+**Current review of the Rattle check**  Requires a nonempty single-root traversal with one fewer edge than nodes and no reported cycle or parent-count error. The graph itself remains external.
 
-**Interpretation**  Requires a nonempty single-root traversal with one fewer edge than nodes and no reported cycle or parent-count error. The graph itself remains external.
+**Recorded Rattle scope**  Check a finite rooted tree using traversal counts including the root. Count distinct reached nodes, nodes with the wrong parent count, edges and cycle edges from the same graph. Check the traversal and node identities separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L606) · `./sema coverage Tree`
+[Clause review](../../verification/rattle/coverage.jsonl#L606) · `./sema coverage Tree` · `./sema claims Tree`
 
 **Supersedes (prior versions).**
 - `Tree#ddce`
@@ -12043,9 +12046,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational primitive paired with Metric, Utility, and Price. Compare with Score — Value is worth; Score is evaluation output.
 
-**Rattle check**  Checks that a comparison uses comparable scales or documents conversion, without assessing the utility assigned.
+**Current review of the Rattle check**  Checks that a comparison uses comparable scales or documents conversion, without assessing the utility assigned.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L623) · `./sema coverage Value`
+[Clause review](../../verification/rattle/coverage.jsonl#L623) · `./sema coverage Value` · `./sema claims Value`
 
 ---
 
@@ -12137,9 +12140,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational slot paired with Constant, Parameter, and Value. Compare with Parameter — Variable is problem dimension; Parameter is tunable input.
 
-**Rattle check**  Checks stable name binding over a write and timestamps for reported reads, assuming a common binding registry.
+**Current review of the Rattle check**  Checks stable name binding over a write and timestamps for reported reads, assuming a common binding registry.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L626) · `./sema coverage Variable`
+[Clause review](../../verification/rattle/coverage.jsonl#L626) · `./sema coverage Variable` · `./sema claims Variable`
 
 **Supersedes (prior versions).**
 - `Variable#f488`
@@ -12224,9 +12227,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational numeric primitive paired with LatentAttachment, Embedding, and Distance. Compare with Scalar — Vector is multi-dim; Scalar is single-dim.
 
-**Rattle check**  Tests declared length and numeric sequence preservation against an input traversal, without assigning meaning to coordinates.
+**Current review of the Rattle check**  Tests declared length and numeric sequence preservation against an input traversal, without assigning meaning to coordinates.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L627) · `./sema coverage Vector`
+[Clause review](../../verification/rattle/coverage.jsonl#L627) · `./sema coverage Vector` · `./sema claims Vector`
 
 **Supersedes (prior versions).**
 - `Vector#8dac`
@@ -12328,9 +12331,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Foundational effort primitive paired with Task (the context), Budget (the resource bound), and Goal (the direction). Compare with Heat — Work is directed; Heat is undirected.
 
-**Rattle check**  For directed work, report effort in a unit fine enough to retain positive cost. A solution claim needs a completed, passing evaluation. Inspect relevance and actual progress separately.
+**Current review of the Rattle check**  For directed work, report effort in a unit fine enough to retain positive cost. A solution claim needs a completed, passing evaluation. Inspect relevance and actual progress separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L637) · `./sema coverage Work`
+[Clause review](../../verification/rattle/coverage.jsonl#L637) · `./sema coverage Work` · `./sema claims Work`
 
 **Supersedes (prior versions).**
 - `Work#aaad`
@@ -12394,9 +12397,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Topology represents shape, Linkfade weakens links, and Formelt is a structure's boundaries loosening while its parts remain.
 
-**Rattle check**  Looks for weakening organization among persistent components on a shared scale, leaving causal interpretation and metric choice open.
+**Current review of the Rattle check**  Looks for weakening organization among persistent components on a shared scale, leaving causal interpretation and metric choice open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L242) · `./sema coverage Formelt`
+[Clause review](../../verification/rattle/coverage.jsonl#L242) · `./sema coverage Formelt` · `./sema claims Formelt`
 
 ---
 
@@ -12454,9 +12457,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Constraint states limits, ScopeFreeze locks them, BoundaryReview tests them against practice, and Limitblur is the blurring itself.
 
-**Rattle check**  Checks repeated drift under a stable written boundary using comparable samples, leaving recognized exceptions and interpretation to review.
+**Current review of the Rattle check**  Checks repeated drift under a stable written boundary using comparable samples, leaving recognized exceptions and interpretation to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L317) · `./sema coverage Limitblur`
+[Clause review](../../verification/rattle/coverage.jsonl#L317) · `./sema coverage Limitblur` · `./sema claims Limitblur`
 
 ---
 
@@ -12514,9 +12517,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Monitor observes, Feedback corrects, Brakefade loses the stop, DetectorSelfTest tests the detectors, and Regulapse is the weakening regulation itself.
 
-**Rattle check**  Tests declining correction rates in matched deviation trials without proving comparability of conditions or general loss of regulatory control.
+**Current review of the Rattle check**  Tests declining correction rates in matched deviation trials without proving comparability of conditions or general loss of regulatory control.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L466) · `./sema coverage Regulapse`
+[Clause review](../../verification/rattle/coverage.jsonl#L466) · `./sema coverage Regulapse` · `./sema claims Regulapse`
 
 ---
 
@@ -12599,9 +12602,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** The physical-layer sibling of Task (which is Act's cognitive counterpart — intent to do something, not yet done). Paired tightly with AuditTrail (retrospective visibility) and Check (preflight authorization). Every tool invocation is ultimately an Act; the tool's job is to give the Act a meaningful target. Compare with Observe, which is the read-only counterpart.
 
-**Rattle check**  Checks authorization evidence, action ordering, logging and an observable outcome, leaving permission policy and real external effects unverified.
+**Current review of the Rattle check**  Checks authorization evidence, action ordering, logging and an observable outcome, leaving permission policy and real external effects unverified.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L5) · `./sema coverage Act`
+[Clause review](../../verification/rattle/coverage.jsonl#L5) · `./sema coverage Act` · `./sema claims Act`
 
 **Supersedes (prior versions).**
 - `Act#5d55`
@@ -12723,9 +12726,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** The execution-capability anchor in Infrastructure. Paired with `Act` (what it executes), `Identity` (who it is), `Nature` (what kind). Different from `Agent` (Mind): Actor is execution-only, Agent adds intent and reasoning. Many Infrastructure patterns reference Actor to stay at the correct layer.
 
-**Rattle check**  Allows attempts only for requested declared capabilities and requires refusal outside them, without judging intent.
+**Current review of the Rattle check**  Allows attempts only for requested declared capabilities and requires refusal outside them, without judging intent.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L7) · `./sema coverage Actor`
+[Clause review](../../verification/rattle/coverage.jsonl#L7) · `./sema coverage Actor` · `./sema claims Actor`
 
 **Supersedes (prior versions).**
 - `Actor#6926`
@@ -12819,9 +12822,9 @@ _Note: The same move applies to commitments, tools, authority and consent. Those
 
 **In the family.** Core computational primitive that Vote, Consensus, AttentionMarkets, Score, Quorum all lean on. Pairs with Vector (the input shape) and Scalar (the output shape). Compare with Group which clusters without reducing, and Summary which is a cognitive counterpart that preserves meaning rather than just reducing bits.
 
-**Rattle check**  Checks a scalar reduction on nonempty comparable inputs and one replay without establishing the chosen statistic's formula.
+**Current review of the Rattle check**  Checks a scalar reduction on nonempty comparable inputs and one replay without establishing the chosen statistic's formula.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L15) · `./sema coverage Aggregate`
+[Clause review](../../verification/rattle/coverage.jsonl#L15) · `./sema coverage Aggregate` · `./sema claims Aggregate`
 
 **Supersedes (prior versions).**
 - `Aggregate#af54`
@@ -12881,9 +12884,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** The parent of concrete delay policies such as `ExponentialBackoff`. Composes with `Cooldown` (minimum inter-event gap), `Throttle` (aggregate rate cap), and retry callers such as `Retry`, `ReAttempt`, and `CircuitBreaker`.
 
-**Rattle check**  Check one actual deferral after a qualifying event. Measure elapsed time and the policy delay in the same unit. A zero policy floor alone supplies no evidence of spacing.
+**Current review of the Rattle check**  Check one actual deferral after a qualifying event. Measure elapsed time and the policy delay in the same unit. A zero policy floor alone supplies no evidence of spacing.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L37) · `./sema coverage Backoff`
+[Clause review](../../verification/rattle/coverage.jsonl#L37) · `./sema coverage Backoff` · `./sema claims Backoff`
 
 **Supersedes (prior versions).**
 - `Backoff#315a`
@@ -12947,9 +12950,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** The 2-way case in the flow-control family. Sibling to `Route` (N-way classifier dispatch) and `Gate` (conditional halt producing a Decision). The simplest member of the family; most other control-flow patterns specialize or combine these three.
 
-**Rattle check**  Checks exact dispatch to the selected continuation, trusting the supplied condition result.
+**Current review of the Rattle check**  Checks exact dispatch to the selected continuation, trusting the supplied condition result.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L56) · `./sema coverage Branch`
+[Clause review](../../verification/rattle/coverage.jsonl#L56) · `./sema coverage Branch` · `./sema claims Branch`
 
 **Supersedes (prior versions).**
 - `Branch#f46d`
@@ -13053,11 +13056,11 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** The resource-allocation primitive. Composed with `Conservation` (the invariant basis), `ComputeBudget` (the cognitive-scoped variant), `BoundedTask` (budget-carrying Task). Consumed by `MarginalValueRule` (the stopping-rule condition). Patterns that build on it: Limitlisten.
 
-**Rattle check**  Check the balance equation for one account and unit, using unsigned starting and ending balances and recorded debit and refund totals. Verify the ledger, unit, ordering and overdraft policy separately.
+**Current review of the Rattle check**  Compares both balances with nonnegative recorded flows. It cannot inspect the ledger or select the policy for a negative balance.
 
-**Interpretation**  Compares both balances with nonnegative recorded flows. It cannot inspect the ledger or select the policy for a negative balance.
+**Recorded Rattle scope**  Check the balance equation for one account and unit, using unsigned starting and ending balances and recorded debit and refund totals. Verify the ledger, unit, ordering and overdraft policy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L60) · `./sema coverage Budget`
+[Clause review](../../verification/rattle/coverage.jsonl#L60) · `./sema coverage Budget` · `./sema claims Budget`
 
 **Supersedes (prior versions).**
 - `Budget#a763`
@@ -13129,9 +13132,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Philosophical sibling of Maintain, Nurture, Curate, Attend. Contrasts with Extract, Exploit, Consume. Compare with Entropy (the target Care reduces) and Work (the resource Care consumes). Part of the small 'stance' family that names non-instrumental modes of action — patterns about why, not just how.
 
-**Rattle check**  Checks a measured decrease with positive effort and zero extracted value, leaving the choice of entropy and exchange measures to the observer.
+**Current review of the Rattle check**  Checks a measured decrease with positive effort and zero extracted value, leaving the choice of entropy and exchange measures to the observer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L70) · `./sema coverage Care`
+[Clause review](../../verification/rattle/coverage.jsonl#L70) · `./sema coverage Care` · `./sema claims Care`
 
 **Supersedes (prior versions).**
 - `Care#cdfa`
@@ -13205,9 +13208,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Anchor of the verification stack. With `Gate` (decision-producing), `Validate` (schema-match Boolean), and `Judge` (graded scalar), Check forms the four-corner taxonomy the library uses to distinguish verification roles. `Status` is Check's output type, contrasting with `Decision` (Gate), `Boolean` (Validate), and `Score` (Judge). Patterns that build on it: Situfit, Twoledger, AbsenceEvidence.
 
-**Rattle check**  Checks three possible status codes, one replay and unchanged target state without proving universal determinism or side-effect freedom.
+**Current review of the Rattle check**  Checks three possible status codes, one replay and unchanged target state without proving universal determinism or side-effect freedom.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L78) · `./sema coverage Check`
+[Clause review](../../verification/rattle/coverage.jsonl#L78) · `./sema coverage Check` · `./sema claims Check`
 
 **Supersedes (prior versions).**
 - `Check#1544`
@@ -13313,11 +13316,11 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** The canonical resilience primitive, paired with Retry (what CircuitBreaker replaces when retries aren't helping), Backoff (the delay discipline for recovery probes), and FailFast (the CLOSED-to-OPEN transition's semantics). Compare with Throttle — CircuitBreaker is binary (pass or fail), Throttle is graduated (rate limit). Both protect downstream resources, at different operating points. Patterns that build on it: StopDrill.
 
-**Rattle check**  Check one dispatch and transition. States are 0 closed, 1 open, 2 half-open. Use the post-request failure count before reset. Reject at open entry, applying timeout to the next dispatch. Trial count includes the current trial. Trial result 0 means no outcome, 1 success, 2 failure. Check the clock, failure history and target separately.
+**Current review of the Rattle check**  Checks one recorded transition, overload trip, timeout decision, and trial outcome. Replay successive observations against a trusted clock to check the history.
 
-**Interpretation**  Checks one recorded transition, overload trip, timeout decision, and trial outcome. Replay successive observations against a trusted clock to check the history.
+**Recorded Rattle scope**  Check one dispatch and transition. States are 0 closed, 1 open, 2 half-open. Use the post-request failure count before reset. Reject at open entry, applying timeout to the next dispatch. Trial count includes the current trial. Trial result 0 means no outcome, 1 success, 2 failure. Check the clock, failure history and target separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L80) · `./sema coverage CircuitBreaker`
+[Clause review](../../verification/rattle/coverage.jsonl#L80) · `./sema coverage CircuitBreaker` · `./sema claims CircuitBreaker`
 
 **Supersedes (prior versions).**
 - `CircuitBreaker#4162`
@@ -13378,9 +13381,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Foundational physics-layer primitive. Pairs with Aggregate (structured reduction), Compose (structured assembly), and ConsensusReduce (the CRDT flavor). Compare with Merge — Merge is semantically richer (carries conflict resolution), Combine is purely algebraic.
 
-**Rattle check**  Check two groupings of one triple, the reported input and output types, and the same value with the identity on either side. Use more triples or a general proof for the monoid laws.
+**Current review of the Rattle check**  Check two groupings of one triple, the reported input and output types, and the same value with the identity on either side. Use more triples or a general proof for the monoid laws.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L89) · `./sema coverage Combine`
+[Clause review](../../verification/rattle/coverage.jsonl#L89) · `./sema coverage Combine` · `./sema claims Combine`
 
 **Supersedes (prior versions).**
 - `Combine#c465`
@@ -13447,9 +13450,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Foundational Infrastructure primitive for pairwise relation classification. Equal, Less, Greater, and Incomparable are its result values; specialized numeric, semantic, fuzzy, and partial-order comparators belong in descendants. Patterns that build on it: Webtrace.
 
-**Rattle check**  Checks reversal for equal (0), less (1), greater (2) and incomparable (3), leaving transitivity untested.
+**Current review of the Rattle check**  Checks reversal for equal (0), less (1), greater (2) and incomparable (3), leaving transitivity untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L92) · `./sema coverage Compare`
+[Clause review](../../verification/rattle/coverage.jsonl#L92) · `./sema coverage Compare` · `./sema claims Compare`
 
 **Supersedes (prior versions).**
 - `Compare#ebab`
@@ -13536,9 +13539,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** The recovery sibling of Break (the trigger) and Retry (the alternative response). Borrows saga-pattern semantics from distributed systems. Compare with Bubble — Bubble avoids partial failure by making commit all-or-nothing; Compensate accepts partial failure and unwinds. Different points on the consistency/availability axis.
 
-**Rattle check**  Check one nonempty cleanup trace. Count distinct forward actions with a logged inverse, an attempt and a named outcome. Count neighboring forward pairs undone in reverse order. Verify trace completeness, restoration and safety on unobserved retries separately.
+**Current review of the Rattle check**  Check one nonempty cleanup trace. Count distinct forward actions with a logged inverse, an attempt and a named outcome. Count neighboring forward pairs undone in reverse order. Verify trace completeness, restoration and safety on unobserved retries separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L94) · `./sema coverage Compensate`
+[Clause review](../../verification/rattle/coverage.jsonl#L94) · `./sema coverage Compensate` · `./sema claims Compensate`
 
 **Supersedes (prior versions).**
 - `Compensate#269d`
@@ -13603,9 +13606,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Foundational information-handling primitive. Used by Summary, ChunkMerge, ContextCompress, and CapacityPressure (which forces compression). Compare with Cache — both reduce storage/compute cost, but Cache stores the full value at a key while Compress reduces the value itself. Different trade axes.
 
-**Rattle check**  Checks a size claim and any lossless round trip with caller-supplied byte equality, leaving lossy meaning preservation to review.
+**Current review of the Rattle check**  Checks a size claim and any lossless round trip with caller-supplied byte equality, leaving lossy meaning preservation to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L98) · `./sema coverage Compress`
+[Clause review](../../verification/rattle/coverage.jsonl#L98) · `./sema coverage Compress` · `./sema claims Compress`
 
 **Supersedes (prior versions).**
 - `Compress#b50f`
@@ -13700,9 +13703,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Sibling to `Backoff` (exponential growth between retries) and `Throttle` (rate cap). Where Backoff is 'wait longer after each failure' and Throttle is 'N per window,' Cooldown is 'gap ≥ D between individual invocations.' Uses monotonic time; composes with action-level safety gates.
 
-**Rattle check**  Check the timer just before a possible repeat. Use elapsed seconds since the last completion that reset this timer. Ensure the cooldown itself releases at expiry. Verify trigger selection and clock accuracy separately.
+**Current review of the Rattle check**  Check the timer just before a possible repeat. Use elapsed seconds since the last completion that reset this timer. Ensure the cooldown itself releases at expiry. Verify trigger selection and clock accuracy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L126) · `./sema coverage Cooldown`
+[Clause review](../../verification/rattle/coverage.jsonl#L126) · `./sema coverage Cooldown` · `./sema claims Cooldown`
 
 **Supersedes (prior versions).**
 - `Cooldown#0cde`
@@ -13788,9 +13791,9 @@ _Note: Reach for `ExponentialBackoff` when the delay must grow multiplicatively;
 
 **In the family.** Counterweight to Aggregate, Converge, and Consensus. Used by AmbiguityResolution (surface latent conflicts), Creative (pattern breaking), and many optimization loops. Compare with CapacityPressure — EntropyPump adds information pressure; CapacityPressure restricts bandwidth. Both are cognition-shaping primitives with opposite directions.
 
-**Rattle check**  Checks standing deployment and a bounded injection fraction in basis points, leaving the effect on exploration untested.
+**Current review of the Rattle check**  Checks standing deployment and a bounded injection fraction in basis points, leaving the effect on exploration untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L199) · `./sema coverage EntropyPump`
+[Clause review](../../verification/rattle/coverage.jsonl#L199) · `./sema coverage EntropyPump` · `./sema claims EntropyPump`
 
 **Supersedes (prior versions).**
 - `EntropyPump#b9ae`
@@ -13856,9 +13859,9 @@ _Note: Use it where two distinct things must be treated as interchangeable under
 
 **In the family.** The exactness counterpart to `Distance`, which measures how far apart two things are; Equivalence answers only whether they are the same. Distinct from `Identity` (which party is this) and from `CompatibilityCheck` (can these two interoperate). Consumed by `ModestClaim`, `IdempotentWrite` and `ThreeLevelCollision`.
 
-**Rattle check**  Tests a verdict against exact comparison under the chosen canonicalization without establishing whether that normalization captures intended meaning.
+**Current review of the Rattle check**  Tests a verdict against exact comparison under the chosen canonicalization without establishing whether that normalization captures intended meaning.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L204) · `./sema coverage Equivalence`
+[Clause review](../../verification/rattle/coverage.jsonl#L204) · `./sema coverage Equivalence` · `./sema claims Equivalence`
 
 ---
 
@@ -13958,11 +13961,11 @@ _Note: Retry eligibility, finite budgets, and reset conditions are caller policy
 
 **In the family.** A concrete child of `Backoff`, alongside future Fibonacci and feedback-adaptive strategies. Retry selects it specifically for transient failures and may use other Backoff descendants for persistent failures.
 
-**Rattle check**  For two adjacent uncapped pre-jitter delays check an exact rational growth factor greater than one. Check the scheduled delay against the cap. Verify prior history, jitter and rounding separately.
+**Current review of the Rattle check**  Checks one exact growth step before jitter plus the final scheduled range. Validate the attempt index, distribution and subsequent history independently.
 
-**Interpretation**  Checks one exact growth step before jitter plus the final scheduled range. Validate the attempt index, distribution and subsequent history independently.
+**Recorded Rattle scope**  For two adjacent uncapped pre-jitter delays check an exact rational growth factor greater than one. Check the scheduled delay against the cap. Verify prior history, jitter and rounding separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L224) · `./sema coverage ExponentialBackoff`
+[Clause review](../../verification/rattle/coverage.jsonl#L224) · `./sema coverage ExponentialBackoff` · `./sema claims ExponentialBackoff`
 
 **Extends (exact parent).** `sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72`
 
@@ -14063,9 +14066,9 @@ _Note: Retry eligibility, finite budgets, and reset conditions are caller policy
 
 **In the family.** Safety-default primitive paired with FailOpen (its availability-favoring counterpart), CircuitBreaker (the resilience wrapper it often lives inside), and Exception (the trigger). Compare with AcceptSpec — FailClosed is the response to failure; AcceptSpec is the criteria. Both are safety-enforcing, at different operational points.
 
-**Rattle check**  Check the final outcome. Any terminal fault requires rejection and every rejection requires rollback. Count the initial attempt in the timeout policy budget. Inspect the history for bypasses and the effects list for omissions.
+**Current review of the Rattle check**  Check the final outcome. Any terminal fault requires rejection and every rejection requires rollback. Count the initial attempt in the timeout policy budget. Inspect the history for bypasses and the effects list for omissions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L227) · `./sema coverage FailClosed`
+[Clause review](../../verification/rattle/coverage.jsonl#L227) · `./sema coverage FailClosed` · `./sema claims FailClosed`
 
 **Supersedes (prior versions).**
 - `FailClosed#ae79`
@@ -14146,9 +14149,9 @@ _Note: Retry eligibility, finite budgets, and reset conditions are caller policy
 
 **In the family.** Foundational closed-loop primitive paired with FeedbackSignal (the unit), Reflexion (the self-feedback variant), and Adjust (the downstream action). Used by CurriculumReplay, EvaluatorOptimizer, ConfidenceCalibrate. Compare with Observation — Feedback is attributed to an action; Observation is free-standing. Patterns that build on it: Correctionwelcome, Doubleloop.
 
-**Rattle check**  Tests deviation direction as above (1), below (2) or equal (0) and a linked correction without judging its effectiveness.
+**Current review of the Rattle check**  Tests deviation direction as above (1), below (2) or equal (0) and a linked correction without judging its effectiveness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L233) · `./sema coverage Feedback`
+[Clause review](../../verification/rattle/coverage.jsonl#L233) · `./sema coverage Feedback` · `./sema claims Feedback`
 
 **Supersedes (prior versions).**
 - `Feedback#9b5c`
@@ -14253,9 +14256,9 @@ _Note: Retry eligibility, finite budgets, and reset conditions are caller policy
 
 **In the family.** Substrate unit for the Feedback pattern. Paired with Solution (the evaluated artifact), Task (the context), and Outcome (the evaluation). Compare with Anomaly — FeedbackSignal is attributed post-action; Anomaly is unattributed observation. Both carry structured evaluation.
 
-**Rattle check**  Checks that a reported outcome targets the evaluated solution and its task, without judging the evaluation.
+**Current review of the Rattle check**  Checks that a reported outcome targets the evaluated solution and its task, without judging the evaluation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L234) · `./sema coverage FeedbackSignal`
+[Clause review](../../verification/rattle/coverage.jsonl#L234) · `./sema coverage FeedbackSignal` · `./sema claims FeedbackSignal`
 
 **Supersedes (prior versions).**
 - `FeedbackSignal#f904`
@@ -14324,9 +14327,9 @@ _Note: Hypothetical example: an end-of-day report sums transactions stamped up t
 
 **In the family.** Snapshot records state at a time, Oracle supplies values, CausalBarrier orders events, and FinalizedIntervalRead decides when a time-indexed value is final.
 
-**Rattle check**  Require one finality label and a stated closing rule. A final interval must exclude future writes and estimated closure. Decisions on provisional values require a recheck at close or a recorded risk. Review actual write admission.
+**Current review of the Rattle check**  Require one finality label and a stated closing rule. A final interval must exclude future writes and estimated closure. Decisions on provisional values require a recheck at close or a recorded risk. Review actual write admission.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L236) · `./sema coverage FinalizedIntervalRead`
+[Clause review](../../verification/rattle/coverage.jsonl#L236) · `./sema coverage FinalizedIntervalRead` · `./sema claims FinalizedIntervalRead`
 
 ---
 
@@ -14413,9 +14416,9 @@ TWO CORRECTIONS to how this blocker was described. The three-outcome mismatch is
 
 **In the family.** Sibling to `Check` (observational, no control flow) and `Branch` (structural dispatch). Feeds `Decision` downstream; reads `Condition` upstream. It is the common abstraction for domain-specialized gates across the verification stack, but none currently declares an exact IS_A edge to Gate. `ReceptivityGate` is the Society-layer gate guarding a Solver's Feedback surface against poisoned rejection signals, not an asserted `extends` child.
 
-**Rattle check**  Checks proceed (0), halt (1) or recorded debt (2) against a supplied condition and policy, without proving repeatability.
+**Current review of the Rattle check**  Checks proceed (0), halt (1) or recorded debt (2) against a supplied condition and policy, without proving repeatability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L255) · `./sema coverage Gate`
+[Clause review](../../verification/rattle/coverage.jsonl#L255) · `./sema coverage Gate` · `./sema claims Gate`
 
 **Supersedes (prior versions).**
 - `Gate#206d`
@@ -14489,9 +14492,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Initial-contact primitive paired with Handshake (the generic protocol name), CompatibilityCheck (the schema verification), and AgentProtocol (the bundle that includes Greet). Compare with Discover — Discover finds agents to greet; Greet begins interaction. Sequential.
 
-**Rattle check**  Tests connection or drop against mutual authentication and compatibility reports, assuming those external checks are trustworthy.
+**Current review of the Rattle check**  Tests connection or drop against mutual authentication and compatibility reports, assuming those external checks are trustworthy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L266) · `./sema coverage Greet`
+[Clause review](../../verification/rattle/coverage.jsonl#L266) · `./sema coverage Greet` · `./sema claims Greet`
 
 **Supersedes (prior versions).**
 - `Greet#7ad2`
@@ -14590,9 +14593,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Liveness-detection primitive paired with Quorum (the group-liveness consumer), FailureDetector (the general pattern), and Delegate (which uses Heartbeat for progress tracking). Compare with Probe — Heartbeat is periodic self-signal; Probe is active external check. Different liveness verification styles.
 
-**Rattle check**  Checks the configured consecutive-miss threshold and excludes a definitive failure claim from silence alone, without determining actual liveness.
+**Current review of the Rattle check**  Checks the configured consecutive-miss threshold and excludes a definitive failure claim from silence alone, without determining actual liveness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L271) · `./sema coverage Heartbeat`
+[Clause review](../../verification/rattle/coverage.jsonl#L271) · `./sema coverage Heartbeat` · `./sema claims Heartbeat`
 
 **Supersedes (prior versions).**
 - `Heartbeat#7f88`
@@ -14691,11 +14694,11 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Sibling to `Dampen` (continuous attenuation) and `Decay` (time-based attenuation). Where Dampen smooths signal magnitudes and Decay attenuates stale values, Hysteresis discretizes transitions — the three handle different temporal dynamics of the same underlying stability problem.
 
-**Rattle check**  For one transition at fixed thresholds in basis points, require a consistent starting mode, a positive bounded gap and the correct action. Switch up strictly above the upper threshold and down strictly below the lower threshold. Equality holds the current mode.
+**Current review of the Rattle check**  Checks a single fixed-threshold transition. Check successive mode and threshold records separately.
 
-**Interpretation**  Checks a single fixed-threshold transition. Check successive mode and threshold records separately.
+**Recorded Rattle scope**  For one transition at fixed thresholds in basis points, require a consistent starting mode, a positive bounded gap and the correct action. Switch up strictly above the upper threshold and down strictly below the lower threshold. Equality holds the current mode.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L283) · `./sema coverage Hysteresis`
+[Clause review](../../verification/rattle/coverage.jsonl#L283) · `./sema coverage Hysteresis` · `./sema claims Hysteresis`
 
 **Supersedes (prior versions).**
 - `Hysteresis#78b0`
@@ -14773,9 +14776,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Distributed-systems primitive paired with Retry (the trigger), Cache (the substrate), and Act (the action being de-duped). Compare with HeldRelease — IdempotentWrite provides safe retry; HeldRelease provides safe multi-party transaction. Both are safety primitives for distributed operations.
 
-**Rattle check**  For a key in its retention window require one execution, no re-execution or extra effects, and on a duplicate the same request content and original result. Inspect the cache, locking and request comparison independently.
+**Current review of the Rattle check**  For a key in its retention window require one execution, no re-execution or extra effects, and on a duplicate the same request content and original result. Inspect the cache, locking and request comparison independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L284) · `./sema coverage IdempotentWrite`
+[Clause review](../../verification/rattle/coverage.jsonl#L284) · `./sema coverage IdempotentWrite` · `./sema claims IdempotentWrite`
 
 **Supersedes (prior versions).**
 - `IdempotentWrite#6c55`
@@ -14844,9 +14847,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Foundational primitive consumed by Anomaly, Surprisal, FailureTrace, Falsification. Sibling of Delta and Difference. Compare with Novelty — Incongruity is prediction-reality gap; Novelty is genuinely-new-without-prediction. Different shapes of 'this is unexpected.' Patterns that build on it: Callshort.
 
-**Rattle check**  Compares a specified prediction and observation using canonical state identifiers without deciding the significance of the discrepancy.
+**Current review of the Rattle check**  Compares a specified prediction and observation using canonical state identifiers without deciding the significance of the discrepancy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L288) · `./sema coverage Incongruity`
+[Clause review](../../verification/rattle/coverage.jsonl#L288) · `./sema coverage Incongruity` · `./sema claims Incongruity`
 
 **Supersedes (prior versions).**
 - `Incongruity#a00d`
@@ -14936,9 +14939,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Graded-scalar corner of the verification stack (Check = three-state, Gate = decision, Validate = Boolean, Judge = scalar). Yields `Score`; accepts `ScoringFunction` carrying `Criteria`. Called by `PURECheck`, `Evaluator`, and the proposed Genesis Loop's self-evaluation step.
 
-**Rattle check**  Checks normalized score range, repeatability for one replay and scale disclosure, leaving merit and calibration to judgment.
+**Current review of the Rattle check**  Checks normalized score range, repeatability for one replay and scale disclosure, leaving merit and calibration to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L299) · `./sema coverage Judge`
+[Clause review](../../verification/rattle/coverage.jsonl#L299) · `./sema coverage Judge` · `./sema claims Judge`
 
 **Supersedes (prior versions).**
 - `Judge#d84f`
@@ -15006,9 +15009,9 @@ _Note: A human introduction, unauthenticated version negotiation, or one-way aut
 
 **In the family.** Foundational control-flow primitive paired with Cyclic (the topology class), Condition (the termination predicate), and Retry (a specific failure-handling loop). Compare with Recurse — Loop is iterative, Recurse is self-calling. Different structures for repetition. Patterns that build on it: PracticeResponseReview, Spiralback.
 
-**Rattle check**  Checks explicit persistent operation or termination evidence and one iteration's state change, without proving termination.
+**Current review of the Rattle check**  Checks explicit persistent operation or termination evidence and one iteration's state change, without proving termination.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L324) · `./sema coverage Loop`
+[Clause review](../../verification/rattle/coverage.jsonl#L324) · `./sema coverage Loop` · `./sema claims Loop`
 
 **Supersedes (prior versions).**
 - `Loop#fb2e`
@@ -15101,9 +15104,9 @@ This answer previously argued the opposite of what the card now contracts, and t
 
 **In the family.** Foundational operational primitive paired with Observe (the verb), Loop (the control flow), and Metric (the comparison target). Compare with DriftWatch — Monitor is general observation; DriftWatch is specific baseline-deviation detection. Patterns that build on it: DetectorSelfTest.
 
-**Rattle check**  Check one observed interval for timing, cost, a completed comparison to the baseline or invariant, and signaling of detected deviations. Check the baseline and detector separately.
+**Current review of the Rattle check**  Check one observed interval for timing, cost, a completed comparison to the baseline or invariant, and signaling of detected deviations. Check the baseline and detector separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L353) · `./sema coverage Monitor`
+[Clause review](../../verification/rattle/coverage.jsonl#L353) · `./sema coverage Monitor` · `./sema claims Monitor`
 
 **Supersedes (prior versions).**
 - `Monitor#9a8f`
@@ -15208,9 +15211,9 @@ This answer previously argued the opposite of what the card now contracts, and t
 
 **In the family.** Output primitive of Monitor, paired with RolloutWatch and AuditTrail.
 
-**Rattle check**  Check manifest linkage and a recorded deviation list for one scalar criterion. Agreement requires an empty list and disagreement requires an entry. Inspect the size and direction of the deviation separately.
+**Current review of the Rattle check**  Check manifest linkage and a recorded deviation list for one scalar criterion. Agreement requires an empty list and disagreement requires an entry. Inspect the size and direction of the deviation separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L354) · `./sema coverage MonitorReport`
+[Clause review](../../verification/rattle/coverage.jsonl#L354) · `./sema coverage MonitorReport` · `./sema claims MonitorReport`
 
 **Supersedes (prior versions).**
 - `MonitorReport#e239`
@@ -15299,11 +15302,11 @@ This answer previously argued the opposite of what the card now contracts, and t
 
 **In the family.** Exact `extends Lock` claim: Lock states the abstract single-holder guarantee, while Mutex states the ownership-bearing acquire/hold/release interface. `Semaphore` (K>1 counting) and `ReadWriteLock` (shared/exclusive) are sibling families. Fencing and distributed forms may be descendants only when they preserve ordinary owner-release semantics; otherwise they are related recovery protocols rather than Mutex subtypes.
 
-**Rattle check**  Checks access and ordinary release against ownership immediately before each event, without proving fairness or distributed serialization. Supply one instantaneous event per check. Owner is the actor holding the lock immediately before that event.
+**Current review of the Rattle check**  One access event cannot be both an entry and an ordinary release. Check the underlying records separately.
 
-**Interpretation**  One access event cannot be both an entry and an ordinary release. Check the underlying records separately.
+**Recorded Rattle scope**  Checks access and ordinary release against ownership immediately before each event, without proving fairness or distributed serialization. Supply one instantaneous event per check. Owner is the actor holding the lock immediately before that event.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L359) · `./sema coverage Mutex`
+[Clause review](../../verification/rattle/coverage.jsonl#L359) · `./sema coverage Mutex` · `./sema claims Mutex`
 
 **Extends (exact parent).** `sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb`
 
@@ -15389,9 +15392,9 @@ This answer previously argued the opposite of what the card now contracts, and t
 
 **In the family.** Cryptographic-proof primitive paired with MerkleTree (the substrate), ZeroKnowledgeProof (the privacy mechanism), and AdversarialProof (cognitive counterpart). Compare with AdversarialProof — AdversarialProof is hostile-search-based; NegativeProof is crypto-commitment-based. Different absence-proof strategies.
 
-**Rattle check**  Scopes a verified absence claim to a dated committed set given independent proof verification, without addressing uncommitted holdings.
+**Current review of the Rattle check**  Scopes a verified absence claim to a dated committed set given independent proof verification, without addressing uncommitted holdings.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L362) · `./sema coverage NegativeProof`
+[Clause review](../../verification/rattle/coverage.jsonl#L362) · `./sema coverage NegativeProof` · `./sema claims NegativeProof`
 
 **Supersedes (prior versions).**
 - `NegativeProof#5225`
@@ -15475,9 +15478,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Foundational input primitive in OODA and many agent loops. Paired with Context (the integration target), Attention (the filter), and Datum (the raw unit). Compare with Monitor — Observe is single-shot, Monitor is continuous. Different temporal profiles.
 
-**Rattle check**  Compare the observed state at both endpoints. Count distinct filtered items, recorded exclusions and their intersection for this observation. Inspect what was filtered and why separately.
+**Current review of the Rattle check**  Compare the observed state at both endpoints. Count distinct filtered items, recorded exclusions and their intersection for this observation. Inspect what was filtered and why separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L374) · `./sema coverage Observe`
+[Clause review](../../verification/rattle/coverage.jsonl#L374) · `./sema coverage Observe` · `./sema claims Observe`
 
 **Supersedes (prior versions).**
 - `Observe#8ebd`
@@ -15549,9 +15552,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Multi-objective subset primitive composed with Compare for axis-local dominance. Optimize can generate the candidate set; Rank, ExchangeRate, or a preference-bearing caller may choose among survivors afterward without changing frontier membership. Compare with OpportunityCost — ParetoFront preserves nondominated candidates across axes; OpportunityCost values a foregone alternative.
 
-**Rattle check**  Checks pairwise dominance from supplied axis counts, without proving relation transitivity or completeness of the returned frontier.
+**Current review of the Rattle check**  Checks pairwise dominance from supplied axis counts, without proving relation transitivity or completeness of the returned frontier.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L395) · `./sema coverage ParetoFront`
+[Clause review](../../verification/rattle/coverage.jsonl#L395) · `./sema coverage ParetoFront` · `./sema claims ParetoFront`
 
 **Supersedes (prior versions).**
 - `ParetoFront#9091`
@@ -15662,9 +15665,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Active-observation primitive paired with Observe (passive), Witness (the attestation counterpart), and Experiment (the causal variant). Compare with Canary — Probe tests specific state; Canary tests full coordination path.
 
-**Rattle check**  Checks bounded probe duration and containment of perturbing probes, leaving measurement accuracy and repeatability untested.
+**Current review of the Rattle check**  Checks bounded probe duration and containment of perturbing probes, leaving measurement accuracy and repeatability untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L418) · `./sema coverage Probe`
+[Clause review](../../verification/rattle/coverage.jsonl#L418) · `./sema coverage Probe` · `./sema claims Probe`
 
 **Supersedes (prior versions).**
 - `Probe#9f2b`
@@ -15762,9 +15765,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** The threshold-checking primitive in Infrastructure. Used by `Vote`, `Consensus`, `LatticeCommit`, and `PropheticQuorum`. Pairs with `Ballot` (what is counted) — Quorum is the gate, Ballot is the unit.
 
-**Rattle check**  Uses the pilot's inclusive participation threshold and a fixed K, leaving voter authentication and the disputed affirmative-only interpretation outside scope.
+**Current review of the Rattle check**  Uses the pilot's inclusive participation threshold and a fixed K, leaving voter authentication and the disputed affirmative-only interpretation outside scope.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L438) · `./sema coverage Quorum`
+[Clause review](../../verification/rattle/coverage.jsonl#L438) · `./sema coverage Quorum` · `./sema claims Quorum`
 
 **Supersedes (prior versions).**
 - `Quorum#29b4`
@@ -15836,9 +15839,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Foundational ordering primitive paired with Score (the scoring substrate), Select (Top-K), and Compare (the element-comparison). Consumed by Prioritize, BeamSearch, Aggregate (sometimes).
 
-**Rattle check**  Tests adjacent descending order, subset membership and any top-K cap, without proving the best items survived truncation.
+**Current review of the Rattle check**  Tests adjacent descending order, subset membership and any top-K cap, without proving the best items survived truncation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L441) · `./sema coverage Rank`
+[Clause review](../../verification/rattle/coverage.jsonl#L441) · `./sema coverage Rank` · `./sema claims Rank`
 
 **Supersedes (prior versions).**
 - `Rank#cb98`
@@ -15896,9 +15899,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Substrate-level primitive paired with Retry (semantic variant), Backoff (the delay discipline), and CircuitBreaker (the cap). Compare with IdempotentWrite — ReAttempt makes safe retry possible (with idempotency); IdempotentWrite is the safety property.
 
-**Rattle check**  Checks the same target and arguments after a positive pause, leaving retry eligibility to the caller.
+**Current review of the Rattle check**  Checks the same target and arguments after a positive pause, leaving retry eligibility to the caller.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L443) · `./sema coverage ReAttempt`
+[Clause review](../../verification/rattle/coverage.jsonl#L443) · `./sema coverage ReAttempt` · `./sema claims ReAttempt`
 
 **Supersedes (prior versions).**
 - `ReAttempt#be44`
@@ -15978,9 +15981,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** The N-way case in the flow-control family. Sibling to `Branch` (2-way fork), `Gate` (conditional halt), `Chain` (sequential). Often composed with `PathwayMemory` at dispatching solvers for learning-based route selection. Patterns that build on it: Labelsqueeze, RoutingSanityCheck.
 
-**Rattle check**  Count distinct received requests dispatched at least once. For one of those requests compare the chosen handler to the table. Inspect membership, table quality and other choices separately.
+**Current review of the Rattle check**  Count distinct received requests dispatched at least once. For one of those requests compare the chosen handler to the table. Inspect membership, table quality and other choices separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L493) · `./sema coverage Route`
+[Clause review](../../verification/rattle/coverage.jsonl#L493) · `./sema coverage Route` · `./sema claims Route`
 
 **Supersedes (prior versions).**
 - `Switch#e7f9`
@@ -16047,9 +16050,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Foundational isolation primitive paired with AgentSandbox (agent-specific), Permission (what's allowed), and Quota (resource bound). Compare with Bubble — Sandbox is execution isolation; Bubble is transactional coordination isolation.
 
-**Rattle check**  Checks declared egress and an independent resource cap given complete instrumentation, without proving the isolation mechanism itself.
+**Current review of the Rattle check**  Checks declared egress and an independent resource cap given complete instrumentation, without proving the isolation mechanism itself.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L498) · `./sema coverage Sandbox`
+[Clause review](../../verification/rattle/coverage.jsonl#L498) · `./sema coverage Sandbox` · `./sema claims Sandbox`
 
 **Supersedes (prior versions).**
 - `Sandbox#2be7`
@@ -16116,9 +16119,9 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Foundational retrieval primitive paired with Discover (distributed variant), Check (the filter), and Criteria (the query). Compare with BeamSearch — Search is single-target; BeamSearch is multi-path exploration.
 
-**Rattle check**  Checks that each accessible item is visited or visibly skipped and compares one exact replay, assuming a known stable domain.
+**Current review of the Rattle check**  Checks that each accessible item is visited or visibly skipped and compares one exact replay, assuming a known stable domain.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L506) · `./sema coverage Search`
+[Clause review](../../verification/rattle/coverage.jsonl#L506) · `./sema coverage Search` · `./sema claims Search`
 
 **Supersedes (prior versions).**
 - `Search#d608`
@@ -16210,11 +16213,11 @@ Both were revised in the 2026-07 review and the revisions point in opposite dire
 
 **In the family.** Foundational set operation paired with Rank (ordering), Search (retrieval), and Filter (synonym). Compare with Check — Select filters, Check evaluates; both apply predicates but for different outcomes.
 
-**Rattle check**  Checks subset membership, predicate truth, a replay and the supplied cap, leaving predicate semantics and order untested. The supplied limit must be from 1 through 10000 items inclusive.
+**Current review of the Rattle check**  A small result cannot justify an invalid selection limit. Check the underlying records separately.
 
-**Interpretation**  A small result cannot justify an invalid selection limit. Check the underlying records separately.
+**Recorded Rattle scope**  Checks subset membership, predicate truth, a replay and the supplied cap, leaving predicate semantics and order untested. The supplied limit must be from 1 through 10000 items inclusive.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L508) · `./sema coverage Select`
+[Clause review](../../verification/rattle/coverage.jsonl#L508) · `./sema coverage Select` · `./sema claims Select`
 
 **Supersedes (prior versions).**
 - `Select#2fa0`
@@ -16293,9 +16296,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Cryptographic primitive binding Identity to an artifact. Contract and Award use it for signed commitments; AuditTrail and FailureTrace use it for verifiable records. Compare with OathBind: signing attaches proof to content, while an oath binds an actor to rules.
 
-**Rattle check**  Tests a third-party verification and a changed-artifact control against a named signer, assuming an independent verifier and trusted key binding.
+**Current review of the Rattle check**  Tests a third-party verification and a changed-artifact control against a named signer, assuming an independent verifier and trusted key binding.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L518) · `./sema coverage Sign`
+[Clause review](../../verification/rattle/coverage.jsonl#L518) · `./sema coverage Sign` · `./sema claims Sign`
 
 **Supersedes (prior versions).**
 - `Sign#1fb9`
@@ -16367,9 +16370,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Safety primitive paired with Act (the write), Observe (the verification), and StateTransition (what's being verified). Compare with SpotAudit — StateAudit is per-write; SpotAudit is probabilistic sampling.
 
-**Rattle check**  Checks timing and one readback verdict against the expected state, without testing the independence of the read channel.
+**Current review of the Rattle check**  Checks timing and one readback verdict against the expected state, without testing the independence of the read channel.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L548) · `./sema coverage StateAudit`
+[Clause review](../../verification/rattle/coverage.jsonl#L548) · `./sema coverage StateAudit` · `./sema claims StateAudit`
 
 **Supersedes (prior versions).**
 - `StateAudit#ce13`
@@ -16447,9 +16450,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Durability primitive paired with Snapshot (general), Serialize (the operation), and Restore (the recovery). Compare with LatticeCommit — StateSnapshot is unilateral; LatticeCommit is distributed consensus.
 
-**Rattle check**  Checks complete publication with a round trip or complete discard on a write attempt, without proving crash durability.
+**Current review of the Rattle check**  Checks complete publication with a round trip or complete discard on a write attempt, without proving crash durability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L550) · `./sema coverage StateSnapshot`
+[Clause review](../../verification/rattle/coverage.jsonl#L550) · `./sema coverage StateSnapshot` · `./sema claims StateSnapshot`
 
 **Supersedes (prior versions).**
 - `StateSnapshot#9ffc`
@@ -16524,9 +16527,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Foundational primitive paired with State (the substrate), Event (the trigger), and Transition (the move). Compare with Event — StateTransition is state-to-state; Event is occurrence.
 
-**Rattle check**  Tests an event against its current-state transition table and refusal of missing edges, trusting the supplied lookup.
+**Current review of the Rattle check**  Tests an event against its current-state transition table and refusal of missing edges, trusting the supplied lookup.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L551) · `./sema coverage StateTransition`
+[Clause review](../../verification/rattle/coverage.jsonl#L551) · `./sema coverage StateTransition` · `./sema claims StateTransition`
 
 **Supersedes (prior versions).**
 - `StateTransition#3737`
@@ -16627,9 +16630,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Task-lifecycle primitive paired with Task (the unit), Status (the state), and Heartbeat (liveness). Foundational for schedulers and orchestrators.
 
-**Rattle check**  Check a single transition among pending, assigned, running, completed, failed and cancelled (0 to 5). Only a running task can time out from a missed heartbeat. Compare its reported heartbeat age in seconds with the configured interval. Review typed events, actual timestamps and attachment contents.
+**Current review of the Rattle check**  Check a single transition among pending, assigned, running, completed, failed and cancelled (0 to 5). Only a running task can time out from a missed heartbeat. Compare its reported heartbeat age in seconds with the configured interval. Review typed events, actual timestamps and attachment contents.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L584) · `./sema coverage TaskLifecycle`
+[Clause review](../../verification/rattle/coverage.jsonl#L584) · `./sema coverage TaskLifecycle` · `./sema claims TaskLifecycle`
 
 **Supersedes (prior versions).**
 - `TaskLifecycle#ecd8`
@@ -16738,9 +16741,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Completes the rate-control family: `Backoff` (failure-responsive attempt spacing), `Cooldown` (per-action minimum gap), and `Throttle` (rate cap per window). The three compose: a retry loop can select a Backoff strategy for delay, Cooldown for action-gap, and Throttle for global rate.
 
-**Rattle check**  Checks window output and forbids dropping excess under queue or delay policy, assuming the correct aggregation window.
+**Current review of the Rattle check**  Checks window output and forbids dropping excess under queue or delay policy, assuming the correct aggregation window.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L592) · `./sema coverage Throttle`
+[Clause review](../../verification/rattle/coverage.jsonl#L592) · `./sema coverage Throttle` · `./sema claims Throttle`
 
 **Supersedes (prior versions).**
 - `Throttle#3b43`
@@ -16849,9 +16852,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Temporal primitive paired with Causation, CausalBarrier, and AuditTrail. Compare with AuditTrail — TimeWarpLog is causal; AuditTrail is wall-clock.
 
-**Rattle check**  Checks monotone append positions and retained replay under an external causal-conflict judgment, without reconstructing the causal cone.
+**Current review of the Rattle check**  Checks monotone append positions and retained replay under an external causal-conflict judgment, without reconstructing the causal cone.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L594) · `./sema coverage TimeWarpLog`
+[Clause review](../../verification/rattle/coverage.jsonl#L594) · `./sema coverage TimeWarpLog` · `./sema claims TimeWarpLog`
 
 **Supersedes (prior versions).**
 - `TimeWarpLog#d938`
@@ -16934,9 +16937,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Tool-use primitive paired with ToolDiscovery (discovery), InputGuard (validation), and Act (the execution).
 
-**Rattle check**  Checks a completed invocation against the declared signature, permission ceiling and recorded result, without proving the actor used the observation.
+**Current review of the Rattle check**  Checks a completed invocation against the declared signature, permission ceiling and recorded result, without proving the actor used the observation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L597) · `./sema coverage ToolInvoke`
+[Clause review](../../verification/rattle/coverage.jsonl#L597) · `./sema coverage ToolInvoke` · `./sema claims ToolInvoke`
 
 **Supersedes (prior versions).**
 - `ToolInvoke#643c`
@@ -17006,9 +17009,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Provenance primitive paired with AuditTrail (structured variant), History (the accumulated content), and Lineage (genealogical variant). Compare with AuditTrail — Trace is general-purpose; AuditTrail is verification-specific.
 
-**Rattle check**  Checks one append with monotone order and preserved history without claiming every modification was recorded.
+**Current review of the Rattle check**  Checks one append with monotone order and preserved history without claiming every modification was recorded.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L599) · `./sema coverage Trace`
+[Clause review](../../verification/rattle/coverage.jsonl#L599) · `./sema coverage Trace` · `./sema claims Trace`
 
 **Supersedes (prior versions).**
 - `Trace#9057`
@@ -17087,9 +17090,9 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Gating primitive paired with Gate (binary) and Judge (the underlying evaluator). A caller may map PURECheck statuses through TriGate, but PURECheck itself is observational and does not orchestrate gates.
 
-**Rattle check**  Require red (0) to halt (1), yellow (1) to create debt (2) in the intended ledger with linked remediation, and green (2) to proceed (0). Inspect upstream classification, actual writes and follow-up separately.
+**Current review of the Rattle check**  Require red (0) to halt (1), yellow (1) to create debt (2) in the intended ledger with linked remediation, and green (2) to proceed (0). Inspect upstream classification, actual writes and follow-up separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L608) · `./sema coverage TriGate`
+[Clause review](../../verification/rattle/coverage.jsonl#L608) · `./sema coverage TriGate` · `./sema claims TriGate`
 
 **Supersedes (prior versions).**
 - `TriGate#07fc`
@@ -17193,11 +17196,11 @@ _Note: A handwritten signature alone does not provide this card's artifact-chang
 
 **In the family.** Startup primitive paired with Activate, ColdStart, and CircuitBreaker. Compare with Canary — Warmup is capacity ramp; Canary is test payload.
 
-**Rattle check**  Checks accepted load throughout a supplied ramp and its final cap, without inferring internal readiness. The supplied limit must be from 10 through 3600 seconds inclusive. Measure elapsed time and duration in whole seconds.
+**Current review of the Rattle check**  A ramp shorter than ten seconds or longer than an hour is outside this profile. Check the underlying records separately.
 
-**Interpretation**  A ramp shorter than ten seconds or longer than an hour is outside this profile. Check the underlying records separately.
+**Recorded Rattle scope**  Checks accepted load throughout a supplied ramp and its final cap, without inferring internal readiness. The supplied limit must be from 10 through 3600 seconds inclusive. Measure elapsed time and duration in whole seconds.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L631) · `./sema coverage Warmup`
+[Clause review](../../verification/rattle/coverage.jsonl#L631) · `./sema coverage Warmup` · `./sema claims Warmup`
 
 **Supersedes (prior versions).**
 - `Warmup#28c4`
@@ -17278,9 +17281,9 @@ _Note: Hypothetical example: a payments API replaces `amount` in dollars with `a
 
 **In the family.** CompatibilityCheck is the check run between phases, Rollout stages each deployment, FeatureFlag separates deployment from release, TranslationProxy is the alternative of wrapping the old form indefinitely, and MeaningChangeSweep finds the readers of a repurposed value.
 
-**Rattle check**  Checks scoped compatibility and retirement conditions given an inventory, without proving all deployed consumers were discovered.
+**Current review of the Rattle check**  Checks scoped compatibility and retirement conditions given an inventory, without proving all deployed consumers were discovered.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L217) · `./sema coverage ExpandContractMigration`
+[Clause review](../../verification/rattle/coverage.jsonl#L217) · `./sema coverage ExpandContractMigration` · `./sema claims ExpandContractMigration`
 
 ---
 
@@ -17341,9 +17344,9 @@ _Note: Hypothetical example: a payments API replaces `amount` in dollars with `a
 
 **In the family.** StateAudit checks a single change. FinalizedIntervalRead governs finality. EffectBarrier gates a next action, while this procedure accounts for a population even when many attempts fail.
 
-**Rattle check**  Checks that every attempt has exactly one outcome class by the stated cutoff, with nothing credited from initiation records, repeated reports, open conflicts or unmatched reports. It says nothing about how many succeeded or whether the outcome rule fits.
+**Current review of the Rattle check**  Checks that every attempt has exactly one outcome class by the stated cutoff, with nothing credited from initiation records, repeated reports, open conflicts or unmatched reports. It says nothing about how many succeeded or whether the outcome rule fits.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L30) · `./sema coverage AttemptOutcomeAccounting`
+[Clause review](../../verification/rattle/coverage.jsonl#L30) · `./sema coverage AttemptOutcomeAccounting` · `./sema claims AttemptOutcomeAccounting`
 
 ---
 
@@ -17429,9 +17432,9 @@ _Note: Hypothetical example: a payments API replaces `amount` in dollars with `a
 
 **In the family.** The governance-substrate for accountability. Composed with `Sign`, `Ledger`, `MonotonicCounter`. Consumed by `TimeWarpLog` (temporal logging) and `DocumentedOverride` (signed bypass events). Sibling to `StateAudit` (state-focused) — AuditTrail is action-focused.
 
-**Rattle check**  Checks actor attribution, provenance and a strictly increasing append given independent signature verification, without proving every action was captured.
+**Current review of the Rattle check**  Checks actor attribution, provenance and a strictly increasing append given independent signature verification, without proving every action was captured.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L34) · `./sema coverage AuditTrail`
+[Clause review](../../verification/rattle/coverage.jsonl#L34) · `./sema coverage AuditTrail` · `./sema claims AuditTrail`
 
 **Supersedes (prior versions).**
 - `AuditTrail#ff66`
@@ -17509,9 +17512,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Conservation states the law, DetectorSelfTest tests detectors, MetamorphicTesting checks relations among runs, and ClosureConservationCheck writes the conservation test as a closed equality.
 
-**Rattle check**  Tests a supplied absolute difference of opening plus inflows versus closing plus outflows and a fault control, leaving holder discovery and correct allocation unchecked.
+**Current review of the Rattle check**  Tests a supplied absolute difference of opening plus inflows versus closing plus outflows and a fault control, leaving holder discovery and correct allocation unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L83) · `./sema coverage ClosureConservationCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L83) · `./sema coverage ClosureConservationCheck` · `./sema claims ClosureConservationCheck`
 
 ---
 
@@ -17570,9 +17573,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** PermissionEscalate routes requests for additional approval. This check also applies to ordinary grants issued without escalation.
 
-**Rattle check**  Tests whether a grant may issue with inventoried rights from all declared sources, no forbidden combination and the recorded policy and state still current. The caller must model effective rights together, including scopes and enforced exclusions.
+**Current review of the Rattle check**  Tests whether a grant may issue with inventoried rights from all declared sources, no forbidden combination and the recorded policy and state still current. The caller must model effective rights together, including scopes and enforced exclusions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L90) · `./sema coverage CombinedPermissionCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L90) · `./sema coverage CombinedPermissionCheck` · `./sema claims CombinedPermissionCheck`
 
 ---
 
@@ -17637,9 +17640,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Schema-compatibility primitive paired with Hash (the matching mechanism), Handshake (the interaction init where compatibility gets checked), and ConceptAnchor (the immutable content to match against). Compare with VersionCheck — CompatibilityCheck is schema-level, VersionCheck is protocol-level; both are preconditions for safe interaction.
 
-**Rattle check**  Requires separate directional evidence for a mutual compatibility claim, assuming both schema comparisons exercise their intended interfaces.
+**Current review of the Rattle check**  Requires separate directional evidence for a mutual compatibility claim, assuming both schema comparisons exercise their intended interfaces.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L93) · `./sema coverage CompatibilityCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L93) · `./sema coverage CompatibilityCheck` · `./sema claims CompatibilityCheck`
 
 **Supersedes (prior versions).**
 - `CompatibilityCheck#62b2`
@@ -17701,9 +17704,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** MetamorphicTesting supplies the general idea of related trials. ReproductionCheck asks whether two studies are comparable. This procedure deliberately varies a suspected hidden input.
 
-**Rattle check**  Requires a fresh replay and a repeat with a varied influence. Both must recompute from fixed inputs and version without the saved answer and match under the prior rule. Untested influences remain open.
+**Current review of the Rattle check**  Requires a fresh replay and a repeat with a varied influence. Both must recompute from fixed inputs and version without the saved answer and match under the prior rule. Untested influences remain open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L152) · `./sema coverage DeclaredInputReplay`
+[Clause review](../../verification/rattle/coverage.jsonl#L152) · `./sema coverage DeclaredInputReplay` · `./sema claims DeclaredInputReplay`
 
 ---
 
@@ -17769,9 +17772,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Monitor watches, StopDrill drills the stop, and DetectorSelfTest tests the watchers; Regulapse names the weakening regulation it guards against.
 
-**Rattle check**  For one detector run check known fault counts and quarantine after a miss. Separately require timely known-fault tests for every detector due in the schedule. Audit roster completeness and repeat the miss check per detector.
+**Current review of the Rattle check**  For one detector run check known fault counts and quarantine after a miss. Separately require timely known-fault tests for every detector due in the schedule. Audit roster completeness and repeat the miss check per detector.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L167) · `./sema coverage DetectorSelfTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L167) · `./sema coverage DetectorSelfTest` · `./sema claims DetectorSelfTest`
 
 ---
 
@@ -17830,9 +17833,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Roundtrace diagnoses losses in a conversion. ReleaseArtifactVerification binds evidence to the delivered version. This check distinguishes authorized change from collateral effects on that version.
 
-**Rattle check**  Checks that the requested change appears in the saved result and every protected property recorded beforehand still matches. A reviewer must judge whether that recorded list covers everything the edit had to preserve.
+**Current review of the Rattle check**  Checks that the requested change appears in the saved result and every protected property recorded beforehand still matches. A reviewer must judge whether that recorded list covers everything the edit had to preserve.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L188) · `./sema coverage EditBoundaryCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L188) · `./sema coverage EditBoundaryCheck` · `./sema claims EditBoundaryCheck`
 
 ---
 
@@ -17891,11 +17894,11 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Heartbeat establishes liveness. CausalBarrier orders messages. A scenario can occur without producing its required effect. This barrier requires evidence of the effect itself before releasing further work.
 
-**Rattle check**  Tests whether the waiting step may proceed. Count distinct required effects with timely evidence for this run and target. Delivery acknowledgements earn no credit. The caller must validate the observations and report unresolved effects on failure.
+**Current review of the Rattle check**  This check accepts six counts from the caller. A false all-clear can pass. For signed evidence, verify the original observations against local policy and derive each effect slot independently.
 
-**Interpretation**  This check accepts six counts from the caller. A false all-clear can pass. For signed evidence, verify the original observations against local policy and derive each effect slot independently.
+**Recorded Rattle scope**  Tests whether the waiting step may proceed. Count distinct required effects with timely evidence for this run and target. Delivery acknowledgements earn no credit. The caller must validate the observations and report unresolved effects on failure.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L189) · `./sema coverage EffectBarrier`
+[Clause review](../../verification/rattle/coverage.jsonl#L189) · `./sema coverage EffectBarrier` · `./sema claims EffectBarrier`
 
 ---
 
@@ -17964,9 +17967,9 @@ _Note: Hypothetical example: a warehouse system asserts that opening stock plus 
 
 **In the family.** Observability primitive paired with AuditTrail (structured log), Heartbeat (liveness signal), and DeliberativeAlign (agent reasoning about its own plan). Compare with SafetyTrace — ExplainBeacon is for human observers; SafetyTrace is for policy compliance.
 
-**Rattle check**  Checks matched action identifiers and pre-action disclosure on irreversible steps, leaving narrative clarity and truth to review.
+**Current review of the Rattle check**  Checks matched action identifiers and pre-action disclosure on irreversible steps, leaving narrative clarity and truth to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L222) · `./sema coverage ExplainBeacon`
+[Clause review](../../verification/rattle/coverage.jsonl#L222) · `./sema coverage ExplainBeacon` · `./sema claims ExplainBeacon`
 
 **Supersedes (prior versions).**
 - `ExplainBeacon#6ced`
@@ -18046,9 +18049,9 @@ _Note: Hypothetical example: a 4,000-step random action sequence that corrupts a
 
 **In the family.** Bisect narrows to one target, Parsimony ablates for function, RecursiveRootCause asks why, and FailurePreservingReduction shrinks a failing case while the failure holds. Its output feeds DistinguishingTest and RecursiveRootCause.
 
-**Rattle check**  Checks state restoration, smaller kept reproductions and declared stopping reasons, without identifying root cause.
+**Current review of the Rattle check**  Checks state restoration, smaller kept reproductions and declared stopping reasons, without identifying root cause.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L228) · `./sema coverage FailurePreservingReduction`
+[Clause review](../../verification/rattle/coverage.jsonl#L228) · `./sema coverage FailurePreservingReduction` · `./sema claims FailurePreservingReduction`
 
 ---
 
@@ -18145,9 +18148,9 @@ _Note: Hypothetical example: a 4,000-step random action sequence that corrupts a
 
 **In the family.** Safety-pattern paired with EjectionSeat (forced stop), FailClosed (default deny), and AuditTrail (who approved what). Compare with DeliberativeAlign — HumanApprove is explicit human check; DeliberativeAlign is agent self-check against policy. Both are pre-action safety, at different trust assignments.
 
-**Rattle check**  Check one completed gate. Order disclosure, request, reply or timeout and any continuation. Require a timely affirmative reply to proceed, a bound match if challenged and an audit record for each answer. Authenticate the operator and inspect the evidence separately.
+**Current review of the Rattle check**  Check one completed gate. Order disclosure, request, reply or timeout and any continuation. Require a timely affirmative reply to proceed, a bound match if challenged and an audit record for each answer. Authenticate the operator and inspect the evidence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L278) · `./sema coverage HumanApprove`
+[Clause review](../../verification/rattle/coverage.jsonl#L278) · `./sema coverage HumanApprove` · `./sema claims HumanApprove`
 
 **Supersedes (prior versions).**
 - `HumanApprove#e64a`
@@ -18221,11 +18224,11 @@ _Note: Hypothetical example: a 4,000-step random action sequence that corrupts a
 
 **In the family.** Safety-primitive paired with OutputGuard (the output counterpart), FailClosed (the violation response), and Schema (the validation target). Compare with Validate — Validate is a general pattern; InputGuard is specifically the boundary-defense specialization. Both are 'check before accept' primitives.
 
-**Rattle check**  Check one completed decision. Delivery and rejection are exclusive. Every detected violation must be rejected and logged. Another policy can also reject a clean input. Test the detector and boundary separately.
+**Current review of the Rattle check**  Count violations after any permitted sanitization. Deliver only a conforming candidate, reject and log remaining violations, and review whether normalization preserves the intended meaning.
 
-**Interpretation**  Count violations after any permitted sanitization. Deliver only a conforming candidate, reject and log remaining violations, and review whether normalization preserves the intended meaning.
+**Recorded Rattle scope**  Check one completed decision. Delivery and rejection are exclusive. Every detected violation must be rejected and logged. Another policy can also reject a clean input. Test the detector and boundary separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L291) · `./sema coverage InputGuard`
+[Clause review](../../verification/rattle/coverage.jsonl#L291) · `./sema coverage InputGuard` · `./sema claims InputGuard`
 
 **Supersedes (prior versions).**
 - `InputGuard#0770`
@@ -18303,11 +18306,11 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** EmpiricalTest checks predictions of a conclusion, DistinguishingTest chooses the observation rivals disagree about, DetectorSelfTest tests the detectors, and MetamorphicTesting builds tests from relations among runs. ClosureConservationCheck is the case where the relation is a conserved total.
 
-**Rattle check**  Checks prior registration and violation evidence for related runs, leaving the relation's derivation and absolute correctness unproved.
+**Current review of the Rattle check**  A relation over runs requires at least two observations and cannot save more distinct outputs than runs. Check the underlying records separately.
 
-**Interpretation**  A relation over runs requires at least two observations and cannot save more distinct outputs than runs. Check the underlying records separately.
+**Recorded Rattle scope**  Checks prior registration and violation evidence for related runs, leaving the relation's derivation and absolute correctness unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L345) · `./sema coverage MetamorphicTesting`
+[Clause review](../../verification/rattle/coverage.jsonl#L345) · `./sema coverage MetamorphicTesting` · `./sema claims MetamorphicTesting`
 
 ---
 
@@ -18380,9 +18383,9 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** Self-enforcement primitive used by CommitmentDevice, Constitution, and SpotAudit. Compare with Sign — OathBind is commitment-with-penalty; Sign is attestation-without-penalty. Both are cryptographic commitments at different severity levels.
 
-**Rattle check**  Checks penalties against unchanged signed rules and independently verified deviation evidence, without assessing rule fairness.
+**Current review of the Rattle check**  Checks penalties against unchanged signed rules and independently verified deviation evidence, without assessing rule fairness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L373) · `./sema coverage OathBind`
+[Clause review](../../verification/rattle/coverage.jsonl#L373) · `./sema coverage OathBind` · `./sema claims OathBind`
 
 **Supersedes (prior versions).**
 - `OathBind#fc9c`
@@ -18453,9 +18456,9 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** OntologyHandshake maps terms. CompatibilityCheck checks direct compatibility. MetamorphicTesting provides the general comparison method. This specialization requires the two orders of execution and translation.
 
-**Rattle check**  Checks a prior plan, complete records, at least one operation pair tested from corresponding states and support for each claimed agreement. A disagreement can be accurately recorded. The caller validates the mapping and equivalence rule.
+**Current review of the Rattle check**  Checks a prior plan, complete records, at least one operation pair tested from corresponding states and support for each claimed agreement. A disagreement can be accurately recorded. The caller validates the mapping and equivalence rule.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L377) · `./sema coverage OperationMappingCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L377) · `./sema coverage OperationMappingCheck` · `./sema claims OperationMappingCheck`
 
 ---
 
@@ -18556,9 +18559,9 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** Safety primitive paired with InputGuard (input counterpart), FailClosed (the default), and Redact (the mitigation). Compare with InvariantFilter — OutputGuard is classifier-based; InvariantFilter is predicate-based. Different filter architectures.
 
-**Rattle check**  Checks fail-closed output handling given detection reports, without establishing classifier accuracy or complete removal of sensitive data.
+**Current review of the Rattle check**  Checks fail-closed output handling given detection reports, without establishing classifier accuracy or complete removal of sensitive data.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L387) · `./sema coverage OutputGuard`
+[Clause review](../../verification/rattle/coverage.jsonl#L387) · `./sema coverage OutputGuard` · `./sema claims OutputGuard`
 
 **Supersedes (prior versions).**
 - `OutputGuard#eb44`
@@ -18623,9 +18626,9 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** Validate checks form. InternalConsistency checks propositions. TargetBinding protects a proposed operation against a wrong destination, while this check examines an artifact’s entire set of references.
 
-**Rattle check**  Checks that every required reference site meets its declared target rules when resolved as the intended reader in the delivered version. It cannot tell whether the site list covers the whole declared scope, including disconnected parts.
+**Current review of the Rattle check**  Checks that every required reference site meets its declared target rules when resolved as the intended reader in the delivered version. It cannot tell whether the site list covers the whole declared scope, including disconnected parts.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L457) · `./sema coverage ReferenceIntegrityCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L457) · `./sema coverage ReferenceIntegrityCheck` · `./sema claims ReferenceIntegrityCheck`
 
 ---
 
@@ -18684,9 +18687,9 @@ _Note: Hypothetical examples: a portfolio's value must double when every holding
 
 **In the family.** FailurePreservingReduction shrinks a failing case. MeaningChangeSweep checks readers after a meaning changes. This case also applies when the required meaning has stayed fixed.
 
-**Rattle check**  Checks that one case failed on the faulty version for the specified reason, then met a separately sourced standard on the correction, with both results kept. A reviewer confirms that source is independent and run conditions match.
+**Current review of the Rattle check**  Checks that one case failed on the faulty version for the specified reason, then met a separately sourced standard on the correction, with both results kept. A reviewer confirms that source is independent and run conditions match.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L464) · `./sema coverage RegressionWitness`
+[Clause review](../../verification/rattle/coverage.jsonl#L464) · `./sema coverage RegressionWitness` · `./sema claims RegressionWitness`
 
 ---
 
@@ -18757,9 +18760,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Verification states what was checked, Deploy moves the artifact, Canary and Rollout exercise the real path, RolloutWatch watches it after release, and ReleaseArtifactVerification binds the evidence to what ships.
 
-**Rattle check**  Checks release-specific installation evidence and disclosure of transferred results and substitutions, without proving build preservation.
+**Current review of the Rattle check**  Checks release-specific installation evidence and disclosure of transferred results and substitutions, without proving build preservation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L467) · `./sema coverage ReleaseArtifactVerification`
+[Clause review](../../verification/rattle/coverage.jsonl#L467) · `./sema coverage ReleaseArtifactVerification` · `./sema claims ReleaseArtifactVerification`
 
 ---
 
@@ -18818,9 +18821,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Trace records what ran. AbsenceEvidence limits conclusions from silence. This check explicitly reconciles the required cases with what the record demonstrates.
 
-**Rattle check**  Checks planned positive minima and full coverage. Count each distinct pair of scenario and occurrence once per run. The caller must verify that each credited occurrence actually reached its scenario and that each minimum was met by the right pairs.
+**Current review of the Rattle check**  Checks planned positive minima and full coverage. Count each distinct pair of scenario and occurrence once per run. The caller must verify that each credited occurrence actually reached its scenario and that each minimum was met by the right pairs.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L501) · `./sema coverage ScenarioCoverageCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L501) · `./sema coverage ScenarioCoverageCheck` · `./sema claims ScenarioCoverageCheck`
 
 ---
 
@@ -18910,11 +18913,11 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Audit primitive paired with Audit (the general structured record), OathBind (which uses SpotAudit), and Witness (the attestation). Compare with Monitor — SpotAudit is probabilistic sampling; Monitor is continuous.
 
-**Rattle check**  Checks sampled slice identity and response timing with an external proof verifier, without establishing unpredictability of selection.
+**Current review of the Rattle check**  Checks one selected slice with an external proof verifier. Repeat for every selected slice. Establish authority, unpredictability, complete coverage and publication separately.
 
-**Interpretation**  Checks one selected slice with an external proof verifier. Repeat for every selected slice. Establish authority, unpredictability, complete coverage and publication separately.
+**Recorded Rattle scope**  Checks sampled slice identity and response timing with an external proof verifier, without establishing unpredictability of selection.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L545) · `./sema coverage SpotAudit`
+[Clause review](../../verification/rattle/coverage.jsonl#L545) · `./sema coverage SpotAudit` · `./sema claims SpotAudit`
 
 **Supersedes (prior versions).**
 - `SpotAudit#6673`
@@ -18977,9 +18980,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** ConfusedDeputy checks authority. ToolInvoke performs the call. TargetBinding catches a permitted call to an unintended object.
 
-**Rattle check**  Tests whether an operation may proceed on one independently resolved target in the intended scope with a current binding. The caller must interpret the request, use distinct labels for distinct identities and explain any refusal.
+**Current review of the Rattle check**  Tests whether an operation may proceed on one independently resolved target in the intended scope with a current binding. The caller must interpret the request, use distinct labels for distinct identities and explain any refusal.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L582) · `./sema coverage TargetBinding`
+[Clause review](../../verification/rattle/coverage.jsonl#L582) · `./sema coverage TargetBinding` · `./sema claims TargetBinding`
 
 ---
 
@@ -19047,9 +19050,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Pairs with AcceptSpec as the (schema, checker) pair at the boundary of every typed-data ingress. Sibling to Check (observational three-state), Gate (decision-producing), and Judge (graded scalar). Validate is the strictest — least expressive output, narrowest responsibility. Yields Boolean.
 
-**Rattle check**  Tests a unique binary verdict against a supplied schema-error count and payload comparison without verifying the schema itself.
+**Current review of the Rattle check**  Tests a unique binary verdict against a supplied schema-error count and payload comparison without verifying the schema itself.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L622) · `./sema coverage Validate`
+[Clause review](../../verification/rattle/coverage.jsonl#L622) · `./sema coverage Validate` · `./sema claims Validate`
 
 **Supersedes (prior versions).**
 - `Validate#3de2`
@@ -19116,9 +19119,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Prioritize ranks, ComputeBudget caps cost, StalledDirectionReview pauses what does not advance, and Aimscatter is the dispersal itself.
 
-**Rattle check**  For one interval check that competing directions sharing capacity all fall short with no advancement or comparative learning, leaving the adequacy of the progress criterion open.
+**Current review of the Rattle check**  For one interval check that competing directions sharing capacity all fall short with no advancement or comparative learning, leaving the adequacy of the progress criterion open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L16) · `./sema coverage Aimscatter`
+[Clause review](../../verification/rattle/coverage.jsonl#L16) · `./sema coverage Aimscatter` · `./sema claims Aimscatter`
 
 ---
 
@@ -19178,11 +19181,11 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Identitylag lags in self-understanding, Scaleasynchrony compares levels, Limitlisten measures present limits, and Capacitylag is demand outrunning capacity.
 
-**Rattle check**  For nondecreasing capacities in comparable units check rising demand, slower absolute capacity growth and an end shortfall, leaving its timing as a causal explanation open.
+**Current review of the Rattle check**  Compute the growth consistency check from both demand endpoints and exclude impossible capacity growth from a nonnegative baseline. Check the underlying records separately.
 
-**Interpretation**  Compute the growth consistency check from both demand endpoints and exclude impossible capacity growth from a nonnegative baseline. Check the underlying records separately.
+**Recorded Rattle scope**  For nondecreasing capacities in comparable units check rising demand, slower absolute capacity growth and an end shortfall, leaving its timing as a causal explanation open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L68) · `./sema coverage Capacitylag`
+[Clause review](../../verification/rattle/coverage.jsonl#L68) · `./sema coverage Capacitylag` · `./sema claims Capacitylag`
 
 ---
 
@@ -19239,9 +19242,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** ConceptBlend merges concepts, Cocapacity creates joint capacity, and Crossripening is one area's development opening another's.
 
-**Rattle check**  Require a contribution no later than the new opportunity, with evidence of what it enabled across areas. A grant of access can open the opportunity immediately. Inspect causation separately and leave actual development open.
+**Current review of the Rattle check**  Require a contribution no later than the new opportunity, with evidence of what it enabled across areas. A grant of access can open the opportunity immediately. Inspect causation separately and leave actual development open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L140) · `./sema coverage Crossripening`
+[Clause review](../../verification/rattle/coverage.jsonl#L140) · `./sema coverage Crossripening` · `./sema claims Crossripening`
 
 ---
 
@@ -19300,9 +19303,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Meaningthin weakens a purpose, Loop requires state change, PracticeResponseReview reviews unchanged cycles, and Echohollow is the fading responsiveness itself.
 
-**Rattle check**  For comparable occasions check weakened measured responsiveness to relevant changes in a recurring practice, without interpreting a considered decision to stay put as evidence of decline.
+**Current review of the Rattle check**  For comparable occasions check weakened measured responsiveness to relevant changes in a recurring practice, without interpreting a considered decision to stay put as evidence of decline.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L185) · `./sema coverage Echohollow`
+[Clause review](../../verification/rattle/coverage.jsonl#L185) · `./sema coverage Echohollow` · `./sema claims Echohollow`
 
 ---
 
@@ -19360,9 +19363,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Echohollow empties a practice, Spiralback returns with new tools, Ruleflip turns a rule against its purpose, and Echoverturn is repetition reversing an effect.
 
-**Rattle check**  On a fixed effect scale check reversal across neutral for the recurring element, without establishing that repetition caused it.
+**Current review of the Rattle check**  On a fixed effect scale check reversal across neutral for the recurring element, without establishing that repetition caused it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L186) · `./sema coverage Echoverturn`
+[Clause review](../../verification/rattle/coverage.jsonl#L186) · `./sema coverage Echoverturn` · `./sema claims Echoverturn`
 
 ---
 
@@ -19419,9 +19422,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Leapdebt skips a foundation, Decay attenuates a value, and Foundationfray is a present foundation eroding.
 
-**Rattle check**  Check degradation of both a continuing supporting practice and its dependent capability across uses, leaving attribution of the decline open.
+**Current review of the Rattle check**  Check degradation of both a continuing supporting practice and its dependent capability across uses, leaving attribution of the decline open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L243) · `./sema coverage Foundationfray`
+[Clause review](../../verification/rattle/coverage.jsonl#L243) · `./sema coverage Foundationfray` · `./sema claims Foundationfray`
 
 ---
 
@@ -19479,9 +19482,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Roadmap plans, Futureclaim weighs future needs, HorizonReview keeps a distant item in view, and Futurefold is the contraction itself.
 
-**Rattle check**  Check a shorter active horizon alongside increased immediate demand while distant options remain available, without inferring cause or harm.
+**Current review of the Rattle check**  Check a shorter active horizon alongside increased immediate demand while distant options remain available, without inferring cause or harm.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L251) · `./sema coverage Futurefold`
+[Clause review](../../verification/rattle/coverage.jsonl#L251) · `./sema coverage Futurefold` · `./sema claims Futurefold`
 
 ---
 
@@ -19539,9 +19542,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Capacitylag lags in capacity, Mirrorbloom changes the self through its description, SelfReminder reinforces a description, and Identitylag is self-understanding behind the self.
 
-**Rattle check**  Check an earlier self-description still guides choices after a relevant change, without inferring the accuracy of the current self-model.
+**Current review of the Rattle check**  Check an earlier self-description still guides choices after a relevant change, without inferring the accuracy of the current self-model.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L287) · `./sema coverage Identitylag`
+[Clause review](../../verification/rattle/coverage.jsonl#L287) · `./sema coverage Identitylag` · `./sema claims Identitylag`
 
 ---
 
@@ -19606,9 +19609,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Category groups, Situfit checks fit, Sunsetkind retires categories, ClassificationReview re-checks, and Labelloop is the loop by which a classification changes what it classifies.
 
-**Rattle check**  Check a behavior change between applications of a label with changed fit and an exposure route, leaving actual influence of the label open.
+**Current review of the Rattle check**  Check a behavior change between applications of a label with changed fit and an exposure route, leaving actual influence of the label open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L302) · `./sema coverage Labelloop`
+[Clause review](../../verification/rattle/coverage.jsonl#L302) · `./sema coverage Labelloop` · `./sema claims Labelloop`
 
 ---
 
@@ -19667,9 +19670,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Echohollow loses responsiveness, Metricmirror reviews a measure's effects, PurposeLinkReview checks the link on a schedule, and Meaningthin is the weakening connection itself.
 
-**Rattle check**  For a continuing activity under one purpose and perspective check diminished measured contribution, without deciding whether the change is harmful.
+**Current review of the Rattle check**  For a continuing activity under one purpose and perspective check diminished measured contribution, without deciding whether the change is harmful.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L335) · `./sema coverage Meaningthin`
+[Clause review](../../verification/rattle/coverage.jsonl#L335) · `./sema coverage Meaningthin` · `./sema claims Meaningthin`
 
 ---
 
@@ -19729,9 +19732,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Labelloop loops through classifications, Identitylag lags behind change, Reflexion critiques after failure, and Mirrorbloom is a self-representation reshaping its maker.
 
-**Rattle check**  For a single subject check that a change between self-representations is referenced in the later one, without establishing that the earlier representation caused it.
+**Current review of the Rattle check**  For a single subject check that a change between self-representations is referenced in the later one, without establishing that the earlier representation caused it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L350) · `./sema coverage Mirrorbloom`
+[Clause review](../../verification/rattle/coverage.jsonl#L350) · `./sema coverage Mirrorbloom` · `./sema claims Mirrorbloom`
 
 ---
 
@@ -19789,9 +19792,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Readyrise expresses earlier preparation, Plateauturn changes method on a stall, and Quietroot is development under a still surface.
 
-**Rattle check**  For a common interval check visible change within tolerance and a documented supporting gain, without predicting an eventual breakthrough.
+**Current review of the Rattle check**  For a common interval check visible change within tolerance and a documented supporting gain, without predicting an eventual breakthrough.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L436) · `./sema coverage Quietroot`
+[Clause review](../../verification/rattle/coverage.jsonl#L436) · `./sema coverage Quietroot` · `./sema claims Quietroot`
 
 ---
 
@@ -19849,9 +19852,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Quietroot develops under a still surface, PhaseTransition reorganises at a threshold, Leapsettle consolidates an advance, and Readyrise is preparation surfacing as a sudden advance.
 
-**Rattle check**  Check that an unusually large advance draws on capacities recorded beforehand, while their material causal contribution remains unproven.
+**Current review of the Rattle check**  Check that an unusually large advance draws on capacities recorded beforehand, while their material causal contribution remains unproven.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L445) · `./sema coverage Readyrise`
+[Clause review](../../verification/rattle/coverage.jsonl#L445) · `./sema coverage Readyrise` · `./sema claims Readyrise`
 
 ---
 
@@ -19909,11 +19912,11 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Experiment controls a comparison, BaseRateInclude anchors on a reference class, ConfoundedAttribution credits one of several changes, and RegressionToMean is the return toward typical after a chance extreme.
 
-**Rattle check**  Under a classical linear reliability model, compare the distance of the conditional mean from typical in exact common units. Noise share is in basis points. Match measure IDs. An observed repeat need not equal its expectation. Check the model and estimates separately.
+**Current review of the Rattle check**  Checks one proportional shrinkage prediction from a supplied noise share under the stated model. The actual repeat and any intervention effect need separate evidence.
 
-**Interpretation**  Checks one proportional shrinkage prediction from a supplied noise share under the stated model. The actual repeat and any intervention effect need separate evidence.
+**Recorded Rattle scope**  Under a classical linear reliability model, compare the distance of the conditional mean from typical in exact common units. Noise share is in basis points. Match measure IDs. An observed repeat need not equal its expectation. Check the model and estimates separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L463) · `./sema coverage RegressionToMean`
+[Clause review](../../verification/rattle/coverage.jsonl#L463) · `./sema coverage RegressionToMean` · `./sema claims RegressionToMean`
 
 ---
 
@@ -19979,11 +19982,11 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** Check and Uncertain keep Unknown apart from Falsified, DetectorSelfTest tests monitors with known faults, NegativeProof proves non-membership in a committed set, and AbsenceEvidence weighs an empty result by what the search could have found.
 
-**Rattle check**  For a known-instance test protocol accept silence as adverse evidence only with demonstrated detection and coverage, leaving representativeness of the controls open.
+**Current review of the Rattle check**  Detected positive controls cannot exceed the number of controls even when the answer is unknown. Check the underlying records separately.
 
-**Interpretation**  Detected positive controls cannot exceed the number of controls even when the answer is unknown. Check the underlying records separately.
+**Recorded Rattle scope**  For a known-instance test protocol accept silence as adverse evidence only with demonstrated detection and coverage, leaving representativeness of the controls open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L2) · `./sema coverage AbsenceEvidence`
+[Clause review](../../verification/rattle/coverage.jsonl#L2) · `./sema coverage AbsenceEvidence` · `./sema claims AbsenceEvidence`
 
 ---
 
@@ -20053,9 +20056,9 @@ _Note: Hypothetical example: a library's tests pass on the repository, but the p
 
 **In the family.** The sibling of BayesUpdate — BaseRateInclude is 'set the prior properly,' BayesUpdate is 'revise it with evidence.' Together they form the disciplined probabilistic-reasoning backbone. Also adjacent to SteelmanCheck (outside view on the alternative) and RedTeam (actively seek the reference class that would undermine your case).
 
-**Rattle check**  Check that a sourced prior precedes case inspection and any reference-class change carries a fresh rate and record, without judging which class fits.
+**Current review of the Rattle check**  Check that a sourced prior precedes case inspection and any reference-class change carries a fresh rate and record, without judging which class fits.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L41) · `./sema coverage BaseRateInclude`
+[Clause review](../../verification/rattle/coverage.jsonl#L41) · `./sema coverage BaseRateInclude` · `./sema claims BaseRateInclude`
 
 **Supersedes (prior versions).**
 - `BaseRateInclude#8636`
@@ -20151,11 +20154,11 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Sits at the center of the belief-revision family with BaseRateInclude (anchor the prior), BeliefTracking (log the update), SurprisalUpdate (measure the magnitude), and Evidence (the trigger). It's the mathematical spine; the others are the scaffolding that makes the math usable. Compare with AcceptSpec — BayesUpdate revises internal beliefs; AcceptSpec revises external commitments. Both are 'legal change of mind' patterns, at different layers.
 
-**Rattle check**  Check one Bayesian odds update in basis points. Use a single symmetric clamp, a likelihood ratio scaled by 10000, and the nearest basis point with half ties rounded up. Evidence quality, ratio estimation and exact recovery after rounding need separate review.
+**Current review of the Rattle check**  Checks one discrete update from a supplied likelihood ratio, including rounding and the symmetric clamp. Check the evidence and its likelihood model separately.
 
-**Interpretation**  Checks one discrete update from a supplied likelihood ratio, including rounding and the symmetric clamp. Check the evidence and its likelihood model separately.
+**Recorded Rattle scope**  Check one Bayesian odds update in basis points. Use a single symmetric clamp, a likelihood ratio scaled by 10000, and the nearest basis point with half ties rounded up. Evidence quality, ratio estimation and exact recovery after rounding need separate review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L42) · `./sema coverage BayesUpdate`
+[Clause review](../../verification/rattle/coverage.jsonl#L42) · `./sema coverage BayesUpdate` · `./sema claims BayesUpdate`
 
 **Supersedes (prior versions).**
 - `BayesUpdate#911b`
@@ -20261,11 +20264,11 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** The counterpart to DepthGovernor (depth limit). Part of the decomposition governance cluster with ConceptualDecomposition, FractalIntelligence, UniversalSolverTree. It can govern candidates produced by ProphetFanOut without requiring that particular generator. Invoked by any pattern that spawns parallel subtasks — particularly PolymorphicSolver when running strategies in parallel. Compare with BeamSearch: BeamSearch picks top-K and moves on; BreadthGovernor is a system-wide policy that applies across decompositions.
 
-**Rattle check**  For one node check bounded fan-out and no duplicate pair under the declared metric, without judging the estimated value of omitted options.
+**Current review of the Rattle check**  The declared maximum must lie in the stated three-to-ten range. Check the underlying records separately.
 
-**Interpretation**  The declared maximum must lie in the stated three-to-ten range. Check the underlying records separately.
+**Recorded Rattle scope**  For one node check bounded fan-out and no duplicate pair under the declared metric, without judging the estimated value of omitted options.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L57) · `./sema coverage BreadthGovernor`
+[Clause review](../../verification/rattle/coverage.jsonl#L57) · `./sema coverage BreadthGovernor` · `./sema claims BreadthGovernor`
 
 **Supersedes (prior versions).**
 - `BreadthGovernor#d220`
@@ -20360,9 +20363,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Epistemic-alignment sibling of BayesUpdate (revising the posterior), BaseRateInclude (anchoring the prior), and BeliefTracking (the audit substrate). Compare with ErrorTracking (failure-rate measurement) — ConfidenceCalibrate is meta-confidence (alignment of stated vs actual), ErrorTracking is accuracy. Both are honest-reporting patterns. Patterns that build on it: Certaintyclap.
 
-**Rattle check**  For adjacent ordered bins check monotonic mapped frequencies and supplied calibration error against a target in basis points, without estimating error or judging sample adequacy.
+**Current review of the Rattle check**  For adjacent ordered bins check monotonic mapped frequencies and supplied calibration error against a target in basis points, without estimating error or judging sample adequacy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L106) · `./sema coverage ConfidenceCalibrate`
+[Clause review](../../verification/rattle/coverage.jsonl#L106) · `./sema coverage ConfidenceCalibrate` · `./sema claims ConfidenceCalibrate`
 
 **Supersedes (prior versions).**
 - `ConfidenceCalibrate#0ae5`
@@ -20456,9 +20459,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Epistemic hygiene primitive paired with RedTeam (the active disconfirmer), SteelmanCheck (the strongest opposing case), and BeliefTracking (the update substrate). Compare with AdversarialSteel — ConfirmationBlock seeks disconfirming evidence for your own hypothesis; AdversarialSteel has you argue the opposing position.
 
-**Rattle check**  Allow release only after a refuter is named and the search reaches its count or timeout, without deciding whether the evidence got fair weight.
+**Current review of the Rattle check**  Allow release only after a refuter is named and the search reaches its count or timeout, without deciding whether the evidence got fair weight.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L107) · `./sema coverage ConfirmationBlock`
+[Clause review](../../verification/rattle/coverage.jsonl#L107) · `./sema coverage ConfirmationBlock` · `./sema claims ConfirmationBlock`
 
 **Supersedes (prior versions).**
 - `ConfirmationBlock#3dae`
@@ -20520,9 +20523,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Causation defines a cause, Correlation measures association, Experiment isolates a variable in advance, RegressionToMean credits a chance return, and ConfoundedAttribution credits one of several coinciding changes.
 
-**Rattle check**  Flag a single attribution with a live alternative and no recorded discriminator, without deciding which change caused the outcome.
+**Current review of the Rattle check**  Flag a single attribution with a live alternative and no recorded discriminator, without deciding which change caused the outcome.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L108) · `./sema coverage ConfoundedAttribution`
+[Clause review](../../verification/rattle/coverage.jsonl#L108) · `./sema coverage ConfoundedAttribution` · `./sema claims ConfoundedAttribution`
 
 ---
 
@@ -20596,9 +20599,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Core operational invariant paired with ConstraintFirst ('define the container first'), Warmup (the initial context load), and ContextPropagation. Compare with the graph_skeleton tool in sema's MCP server — it's the literal implementation of ContextFirst for the sema vocabulary. Foundational for any agent loop that hopes to stay grounded.
 
-**Rattle check**  For an action on shared state require a completed read of that workspace first, without judging coverage or subsequent staleness.
+**Current review of the Rattle check**  For an action on shared state require a completed read of that workspace first, without judging coverage or subsequent staleness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L120) · `./sema coverage ContextFirst`
+[Clause review](../../verification/rattle/coverage.jsonl#L120) · `./sema coverage ContextFirst` · `./sema claims ContextFirst`
 
 **Supersedes (prior versions).**
 - `ContextFirst#2878`
@@ -20699,9 +20702,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Confidence-management sibling of ConfidenceCalibrate (calibration-curve alignment) and BayesUpdate (revision substrate). Compare with CounterfactualAnchor — both guard against overconfidence; EpistemicCalibrate enforces horizon decay, CounterfactualAnchor freezes predictions before observation.
 
-**Rattle check**  Use basis points. Require strict decay above the floor except on reset, allow saturation at the floor and preserve the declared reserve within the reported allocation. Inspect the distribution and the grounds for resets separately.
+**Current review of the Rattle check**  Use basis points. Require strict decay above the floor except on reset, allow saturation at the floor and preserve the declared reserve within the reported allocation. Inspect the distribution and the grounds for resets separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L200) · `./sema coverage EpistemicCalibrate`
+[Clause review](../../verification/rattle/coverage.jsonl#L200) · `./sema coverage EpistemicCalibrate` · `./sema claims EpistemicCalibrate`
 
 **Supersedes (prior versions).**
 - `EpistemicCalibrate#6069`
@@ -20763,9 +20766,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** SourceEvaluate weighs a single source, EpistemicCascade grades how a premise was checked, SelfConsistency votes over samples from one model, and EvidenceDependence is confirmations sharing a foundation.
 
-**Rattle check**  For two reports on one claim with a documented common foundation prevent counting two independent confirmations, without quantifying how much novel evidence each adds.
+**Current review of the Rattle check**  For two reports on one claim with a documented common foundation prevent counting two independent confirmations, without quantifying how much novel evidence each adds.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L211) · `./sema coverage EvidenceDependence`
+[Clause review](../../verification/rattle/coverage.jsonl#L211) · `./sema coverage EvidenceDependence` · `./sema claims EvidenceDependence`
 
 ---
 
@@ -20823,9 +20826,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Uncertain marks missing evidence, TensionHold holds conflicting inputs, Abduction ranks explanations, and EvidenceUnderdetermination is evidence that fits rival explanations about equally. Patterns that build on it: DistinguishingTest, ActionConvergence.
 
-**Rattle check**  For supplied per-observation likelihood comparisons require complete coverage and gaps within a declared tolerance, leaving model adequacy and whether the tolerance distinguishes alternatives open.
+**Current review of the Rattle check**  For supplied per-observation likelihood comparisons require complete coverage and gaps within a declared tolerance, leaving model adequacy and whether the tolerance distinguishes alternatives open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L212) · `./sema coverage EvidenceUnderdetermination`
+[Clause review](../../verification/rattle/coverage.jsonl#L212) · `./sema coverage EvidenceUnderdetermination` · `./sema claims EvidenceUnderdetermination`
 
 ---
 
@@ -20903,9 +20906,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Meta-check primitive paired with Critique, MetaCheck, and AdversarialSteel. Compare with DriftWatch — HackDetect is specific pattern detection; DriftWatch is behavioral.
 
-**Rattle check**  For a locally passing interface change that breaks downstream checks require an alert and recorded defensive response, without attributing deliberate evasion.
+**Current review of the Rattle check**  For a locally passing interface change that breaks downstream checks require an alert and recorded defensive response, without attributing deliberate evasion.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L268) · `./sema coverage HackDetect`
+[Clause review](../../verification/rattle/coverage.jsonl#L268) · `./sema coverage HackDetect` · `./sema claims HackDetect`
 
 **Supersedes (prior versions).**
 - `HackDetect#c89c`
@@ -21003,9 +21006,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Epistemic-hygiene primitive paired with CounterfactualAnchor (freeze prediction before observation), ConfidenceCalibrate (alignment loop), and IntentGap (decision-vs-outcome divergence). Core piece of the anti-hindsight-bias family.
 
-**Rattle check**  Check the evidence cutoff at decision time, require decision and matching prediction commitment strictly before the outcome and inspect reported log edits. Verify provenance and actual use of evidence independently.
+**Current review of the Rattle check**  Check the evidence cutoff at decision time, require decision and matching prediction commitment strictly before the outcome and inspect reported log edits. Verify provenance and actual use of evidence independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L275) · `./sema coverage HindsightBlock`
+[Clause review](../../verification/rattle/coverage.jsonl#L275) · `./sema coverage HindsightBlock` · `./sema claims HindsightBlock`
 
 **Supersedes (prior versions).**
 - `HindsightBlock#bdb6`
@@ -21084,9 +21087,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Verification-strategy primitive paired with Check (the verb), Gate (the binary decision unit), and FailClosed (the fail-fast default). Compare with CheckReference — both are check patterns; LayeredCheck orchestrates multiple checks, CheckReference validates a specific reference.
 
-**Rattle check**  For two adjacent declared layers check cheapest-first ordering and prohibit running the next after failure, without judging cost estimates or severity policy.
+**Current review of the Rattle check**  For two adjacent declared layers check cheapest-first ordering and prohibit running the next after failure, without judging cost estimates or severity policy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L309) · `./sema coverage LayeredCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L309) · `./sema coverage LayeredCheck` · `./sema claims LayeredCheck`
 
 **Supersedes (prior versions).**
 - `LayeredCheck#3fad`
@@ -21151,9 +21154,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Correlation measures association. SurvivorCorrect looks for missing failures. FinalizedIntervalRead closes one interval. This test separates the timing of prediction from evaluation.
 
-**Rattle check**  Checks that grouping used nothing from after the early cutoff, evaluation cases stayed out of discovery, partly observed cases went unscored and missing groups were flagged. A reviewer judges whether observation periods match and the finding claims only prediction.
+**Current review of the Rattle check**  Checks that grouping used nothing from after the early cutoff, evaluation cases stayed out of discovery, partly observed cases went unscored and missing groups were flagged. A reviewer judges whether observation periods match and the finding claims only prediction.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L311) · `./sema coverage LeadingIndicatorTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L311) · `./sema coverage LeadingIndicatorTest` · `./sema claims LeadingIndicatorTest`
 
 ---
 
@@ -21251,9 +21254,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Filter primitive paired with PredictionSolver (the output source), EthicalReasoningProtocol (the consuming protocol), and IsOughtBoundary (the concept being enforced). Compare with InvariantFilter — NormCheck filters specific content; InvariantFilter filters by predicate evaluation.
 
-**Rattle check**  For actions zero mark, one rewrite and two reject, bar certification after rejection or with flagged words remaining and require rewrites to keep causal claims, without detecting implicit value judgments.
+**Current review of the Rattle check**  For actions zero mark, one rewrite and two reject, bar certification after rejection or with flagged words remaining and require rewrites to keep causal claims, without detecting implicit value judgments.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L366) · `./sema coverage NormCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L366) · `./sema coverage NormCheck` · `./sema claims NormCheck`
 
 **Supersedes (prior versions).**
 - `NormCheck#8222`
@@ -21359,9 +21362,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Normative module paired with PredictionSolver (the descriptive counterpart), Value (the axis), and EthicalReasoningProtocol (the consuming pipeline). Compare with Judge — NormativeJudge is specifically value-weighted; Judge is generic scalar evaluation.
 
-**Rattle check**  Count distinct declared constitutions used by the judges, one per member, and compare reported agreement with the threshold in basis points. Review genuine differences, independence and how the votes were counted.
+**Current review of the Rattle check**  Count distinct declared constitutions used by the judges, one per member, and compare reported agreement with the threshold in basis points. Review genuine differences, independence and how the votes were counted.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L368) · `./sema coverage NormativeJudge`
+[Clause review](../../verification/rattle/coverage.jsonl#L368) · `./sema coverage NormativeJudge` · `./sema claims NormativeJudge`
 
 **Supersedes (prior versions).**
 - `NormativeJudge#2316`
@@ -21462,9 +21465,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Adaptive-ontology primitive paired with Ontology (the substrate), RegimeSense (the trigger), and `OntologyAdapt` (the response). Compare with OntologyHandshake — OntologyAdapt is internal restructuring; OntologyHandshake is cross-ontology mapping.
 
-**Rattle check**  For a restructure check a confirmed low-fit observation in basis points retains its identity and gets a new admitting root, without judging category utility.
+**Current review of the Rattle check**  For a restructure check a confirmed low-fit observation in basis points retains its identity and gets a new admitting root, without judging category utility.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L375) · `./sema coverage OntologyAdapt`
+[Clause review](../../verification/rattle/coverage.jsonl#L375) · `./sema coverage OntologyAdapt` · `./sema claims OntologyAdapt`
 
 **Supersedes (prior versions).**
 - `OntologyAdapt#e673`
@@ -21533,9 +21536,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** SourceEvaluate weighs sources; Statuslens keeps status out of reasoning; Prestigeloan bounds standing by domain.
 
-**Rattle check**  Require named claim and expertise domains and the ordinary nonexpert weight outside their overlap, leaving scope of demonstrated expertise to review.
+**Current review of the Rattle check**  Require named claim and expertise domains and the ordinary nonexpert weight outside their overlap, leaving scope of demonstrated expertise to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L415) · `./sema coverage Prestigeloan`
+[Clause review](../../verification/rattle/coverage.jsonl#L415) · `./sema coverage Prestigeloan` · `./sema claims Prestigeloan`
 
 ---
 
@@ -21606,9 +21609,9 @@ Agreement between fields does not establish domain correctness: mutually consist
 
 **In the family.** Prediction primitive related to MentalSim and Simulation, but focused on generating alternative causal paths rather than executing one virtual world. BreadthGovernor can bound or prune a generated set, and NormCheck examines descriptive-normative leakage. ProphetFanOut scenarios can contribute to EthicalReasoningProtocol's prediction ledger, but that protocol additionally requires confidence envelopes and does not currently depend on ProphetFanOut.
 
-**Rattle check**  For a breadth cap require distinct recorded causal paths and assumptions without a desirability ranking, allowing an explained shortfall while leaving plausibility open.
+**Current review of the Rattle check**  For a breadth cap require distinct recorded causal paths and assumptions without a desirability ranking, allowing an explained shortfall while leaving plausibility open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L426) · `./sema coverage ProphetFanOut`
+[Clause review](../../verification/rattle/coverage.jsonl#L426) · `./sema coverage ProphetFanOut` · `./sema claims ProphetFanOut`
 
 **Supersedes (prior versions).**
 - `ProphetFanOut#2d81`
@@ -21716,9 +21719,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Anomaly-detection primitive paired with DriftWatch (behavioral analogue), Anomaly (the data unit), and `OntologyAdapt` (the response). Compare with Monitor — RegimeSense specifically tracks model-reality divergence; Monitor is general observation. Patterns that build on it: Edgehold.
 
-**Rattle check**  For a preselected full window trigger this alarm exactly below the stability threshold in basis points, without deciding whether a distribution shift caused the drop.
+**Current review of the Rattle check**  For a preselected full window trigger this alarm exactly below the stability threshold in basis points, without deciding whether a distribution shift caused the drop.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L462) · `./sema coverage RegimeSense`
+[Clause review](../../verification/rattle/coverage.jsonl#L462) · `./sema coverage RegimeSense` · `./sema claims RegimeSense`
 
 **Supersedes (prior versions).**
 - `RegimeSense#3e24`
@@ -21824,9 +21827,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Project-discipline primitive paired with AcceptSpec (what gets frozen), Goal (the other frozen item), and ManifestPlanning (which happens before freeze). Compare with CommitmentDevice — ScopeFreeze freezes scope; CommitmentDevice freezes actions.
 
-**Rattle check**  After freeze check stable goal and acceptance identifiers and that new requirements were rejected or deferred, without detecting unrecorded scope changes.
+**Current review of the Rattle check**  After freeze check stable goal and acceptance identifiers and that new requirements were rejected or deferred, without detecting unrecorded scope changes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L502) · `./sema coverage ScopeFreeze`
+[Clause review](../../verification/rattle/coverage.jsonl#L502) · `./sema coverage ScopeFreeze` · `./sema claims ScopeFreeze`
 
 **Supersedes (prior versions).**
 - `ScopeFreeze#d8c1`
@@ -21905,9 +21908,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Ideation primitive paired with Invert (the opposition move), LateralOptimization (domain shift), and NoiseInjection (escape loops). Compare with Creative — SemanticTabu forbids known; Creative encourages unknown. Different paths to novelty. Satisfying the list is not a novelty verdict; Novelty judges that separately.
 
-**Rattle check**  Against an explicit cited list require zero overlaps under one canonical form, leaving unlisted similarities and the adequacy of the form open.
+**Current review of the Rattle check**  Against an explicit cited list require zero overlaps under one canonical form, leaving unlisted similarities and the adequacy of the form open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L512) · `./sema coverage SemanticTabu`
+[Clause review](../../verification/rattle/coverage.jsonl#L512) · `./sema coverage SemanticTabu` · `./sema claims SemanticTabu`
 
 **Supersedes (prior versions).**
 - `SemanticTabu#82dd`
@@ -21981,9 +21984,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Credibility primitive paired with Source, Evidence, and Judge. Compare with Witness — SourceEvaluate assesses credibility; Witness produces attestation. Patterns that build on it: Motivejump, Prestigeloan, Statuslens.
 
-**Rattle check**  For one cited source require a credibility review and separate evidence check, while the proper weight of the evidence remains a judgment.
+**Current review of the Rattle check**  For one cited source require a credibility review and separate evidence check, while the proper weight of the evidence remains a judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L537) · `./sema coverage SourceEvaluate`
+[Clause review](../../verification/rattle/coverage.jsonl#L537) · `./sema coverage SourceEvaluate` · `./sema claims SourceEvaluate`
 
 **Supersedes (prior versions).**
 - `SourceEvaluate#ceb1`
@@ -22088,9 +22091,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Learning primitive paired with BayesUpdate (Bayesian substrate), BeliefTracking (version control), and CounterfactualAnchor (pre-commit prediction). Compare with BayesUpdate — SurprisalUpdate is surprise-weighted; BayesUpdate is likelihood-weighted.
 
-**Rattle check**  Use parts per thousand for probabilities, shift and maximum rate. With common positive weighting check finite probability inputs, strict loss ordering, zero loss at certainty and a bounded logged shift. A separate calculation must test logarithmic proportionality and the optimizer.
+**Current review of the Rattle check**  Use parts per thousand for probabilities, shift and maximum rate. With common positive weighting check finite probability inputs, strict loss ordering, zero loss at certainty and a bounded logged shift. A separate calculation must test logarithmic proportionality and the optimizer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L574) · `./sema coverage SurprisalUpdate`
+[Clause review](../../verification/rattle/coverage.jsonl#L574) · `./sema coverage SurprisalUpdate` · `./sema claims SurprisalUpdate`
 
 **Supersedes (prior versions).**
 - `SurprisalUpdate#8eb2`
@@ -22170,11 +22173,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Bias-correction primitive paired with BaseRateInclude, CognitiveBias, and Reweight. Compare with ConfirmationBlock — SurvivorCorrect is sample-level; ConfirmationBlock is hypothesis-level.
 
-**Rattle check**  For a survivor-only starting sample require a broader denominator, checked failures and revised weights, without guaranteeing an unbiased population estimate. Count distinct attempts from one population with at least one initial success.
+**Current review of the Rattle check**  Distinct failed attempts and distinct visible successes cannot together exceed all attempts. Check the underlying records separately.
 
-**Interpretation**  Distinct failed attempts and distinct visible successes cannot together exceed all attempts. Check the underlying records separately.
+**Recorded Rattle scope**  For a survivor-only starting sample require a broader denominator, checked failures and revised weights, without guaranteeing an unbiased population estimate. Count distinct attempts from one population with at least one initial success.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L575) · `./sema coverage SurvivorCorrect`
+[Clause review](../../verification/rattle/coverage.jsonl#L575) · `./sema coverage SurvivorCorrect` · `./sema claims SurvivorCorrect`
 
 **Supersedes (prior versions).**
 - `SurvivorCorrect#6c90`
@@ -22229,9 +22232,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** A protocol sibling of CollaborativeWritingProtocol, EthicalReasoningProtocol, DiscoveryProtocol. Uses ConceptualDecomposition. Compare with PerspectiveEnsemble — TemporalEnsembleForecasting uses historical checkpoints; PerspectiveEnsemble uses personas.
 
-**Rattle check**  For a claimed convergence require distinct cutoff dates, five lenses per checkpoint and a shared driver across horizons, without establishing training isolation or causal correctness.
+**Current review of the Rattle check**  For a claimed convergence require distinct cutoff dates, five lenses per checkpoint and a shared driver across horizons, without establishing training isolation or causal correctness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L585) · `./sema coverage TemporalEnsembleForecasting`
+[Clause review](../../verification/rattle/coverage.jsonl#L585) · `./sema coverage TemporalEnsembleForecasting` · `./sema claims TemporalEnsembleForecasting`
 
 **Supersedes (prior versions).**
 - `TemporalEnsembleForecasting#8b0e`
@@ -22299,11 +22302,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** A protocol sibling of CollaborativeWritingProtocol, DiscoveryProtocol, EthicalReasoningProtocol, HumanEmulatorProtocol, TemporalEnsembleForecasting and MetaProtocols. Uses ConceptualDecomposition, ConceptAnchor, and typed boundaries.
 
-**Rattle check**  Check a Layer 0 routing decision with exact claim and scope IDs. An eligible record must resolve here. Every other case must continue to deeper review. No premature cross-reads may be reported. True can denote a correctly routed miss. It says nothing about the truth of the claim.
+**Current review of the Rattle check**  Checks a routing decision for one claim and the reported isolation of work so far. Deep verification and subsequent storage remain separate.
 
-**Interpretation**  Checks a routing decision for one claim and the reported isolation of work so far. Deep verification and subsequent storage remain separate.
+**Recorded Rattle scope**  Check a Layer 0 routing decision with exact claim and scope IDs. An eligible record must resolve here. Every other case must continue to deeper review. No premature cross-reads may be reported. True can denote a correctly routed miss. It says nothing about the truth of the claim.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L610) · `./sema coverage TruthseekingProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L610) · `./sema coverage TruthseekingProtocol` · `./sema claims TruthseekingProtocol`
 
 **Supersedes (prior versions).**
 - `TruthseekingProtocol#afc1`
@@ -22379,9 +22382,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** PathwayMemory routes, ExperienceSharding splits saturated agents, ExploreExploit balances trying and using, and ArchiveServingFrontier keeps evaluated structures in archive, service and frontier.
 
-**Rattle check**  For an evaluated structure subject to retention policy, require permitted storage, no continued storage or promotion after permission expires, a qualified promotion basis and bounded exploration. Verify policy and validation quality separately.
+**Current review of the Rattle check**  For an evaluated structure subject to retention policy, require permitted storage, no continued storage or promotion after permission expires, a qualified promotion basis and bounded exploration. Verify policy and validation quality separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L24) · `./sema coverage ArchiveServingFrontier`
+[Clause review](../../verification/rattle/coverage.jsonl#L24) · `./sema coverage ArchiveServingFrontier` · `./sema claims ArchiveServingFrontier`
 
 ---
 
@@ -22473,9 +22476,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** The epistemic version-control layer for the whole reasoning stack. Pairs with BayesUpdate (mathematical revision), SurprisalUpdate (magnitude measurement), and the supersession primitives at the graph level. Compare with AuditTrail — BeliefTracking is the internal analogue, tracking belief changes; AuditTrail is the external analogue, tracking action and state changes. Patterns that build on it: Revisance.
 
-**Rattle check**  For a revision check prior commitment before ingestion and a fresh node pointing to the retained prior with a trigger citation, leaving the significance of the surprise open.
+**Current review of the Rattle check**  For a revision check prior commitment before ingestion and a fresh node pointing to the retained prior with a trigger citation, leaving the significance of the surprise open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L46) · `./sema coverage BeliefTracking`
+[Clause review](../../verification/rattle/coverage.jsonl#L46) · `./sema coverage BeliefTracking` · `./sema claims BeliefTracking`
 
 **Supersedes (prior versions).**
 - `BeliefTracking#e02e`
@@ -22569,9 +22572,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Cognitive-compression sibling of Compress (explicit) and Summary (human-readable). Applies Aggregate as its compression substrate. Compare with Cache — Cache stores exact (key, value) pairs for retrieval; ChunkMerge stores condensed (name, group) pairs for working-memory load. Different targets, different fidelity/volume tradeoffs.
 
-**Rattle check**  Require a grouping label, a retrieval hook per part and a positive chunk cap in the same units as the result. Inspect topic coherence and recovered detail separately.
+**Current review of the Rattle check**  Require a grouping label, a retrieval hook per part and a positive chunk cap in the same units as the result. Inspect topic coherence and recovered detail separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L79) · `./sema coverage ChunkMerge`
+[Clause review](../../verification/rattle/coverage.jsonl#L79) · `./sema coverage ChunkMerge` · `./sema claims ChunkMerge`
 
 **Supersedes (prior versions).**
 - `ChunkMerge#ded6`
@@ -22661,9 +22664,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Agent-session-management primitive built on Compress, paired with ChunkMerge (structural compression) and SummarizeContext (higher-level compression). Compare with Cache — Cache stores results for retrieval; ContextCompress transforms the working context itself. Relies on Constraint and Goal patterns for the preservation criteria.
 
-**Rattle check**  Apply a minimum reduction in whole basis points directly to counts without rounding a token limit. Check the current inventory for listed losses. Review omitted obligations and preserved meaning separately.
+**Current review of the Rattle check**  Apply a minimum reduction in whole basis points directly to counts without rounding a token limit. Check the current inventory for listed losses. Review omitted obligations and preserved meaning separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L119) · `./sema coverage ContextCompress`
+[Clause review](../../verification/rattle/coverage.jsonl#L119) · `./sema coverage ContextCompress` · `./sema claims ContextCompress`
 
 **Supersedes (prior versions).**
 - `ContextCompress#6dbd`
@@ -22744,9 +22747,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Self-training primitive paired with Reflexion (deliberate feedback-driven revision), SelfDistillation (the broader technique), and PathwayMemory (reasoning trace memoization). Compare with ExperienceReplay (the RL cousin) — CurriculumReplay adds complexity ordering to the basic replay idea.
 
-**Rattle check**  For an idle replay batch check authorship, quality cutoff, increasing difficulty and a supplied retention floor, without ruling out forgetting on unmeasured lessons.
+**Current review of the Rattle check**  For an idle replay batch check authorship, quality cutoff, increasing difficulty and a supplied retention floor, without ruling out forgetting on unmeasured lessons.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L143) · `./sema coverage CurriculumReplay`
+[Clause review](../../verification/rattle/coverage.jsonl#L143) · `./sema coverage CurriculumReplay` · `./sema claims CurriculumReplay`
 
 **Supersedes (prior versions).**
 - `CurriculumReplay#a8f7`
@@ -22860,9 +22863,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Memory primitive paired with Shard (the general), Chunk (simpler compression), and ContextCompress. Compare with FabricSharding — ExperienceSharding is memory; FabricSharding is domain.
 
-**Rattle check**  In basis points check the split trigger and fill, distinct active and archival roles, declared partition count, ownership exceptions and snapshot identifiers. Audit timing, history and reconstruction independently.
+**Current review of the Rattle check**  In basis points check the split trigger and fill, distinct active and archival roles, declared partition count, ownership exceptions and snapshot identifiers. Audit timing, history and reconstruction independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L219) · `./sema coverage ExperienceSharding`
+[Clause review](../../verification/rattle/coverage.jsonl#L219) · `./sema coverage ExperienceSharding` · `./sema claims ExperienceSharding`
 
 **Supersedes (prior versions).**
 - `ExperienceSharding#d920`
@@ -22953,9 +22956,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Sharding primitive paired with Shard (general), ContextFirst (refresh discipline), and Decompose. Patterns that build on it: Mosaicmap.
 
-**Rattle check**  For one shard compare the inherited seed with the shard and the configured fraction of subtask size in common units. Require local checking without a parent query. Confirm the summary still describes the current intent.
+**Current review of the Rattle check**  For one shard compare the inherited seed with the shard and the configured fraction of subtask size in common units. Require local checking without a parent query. Confirm the summary still describes the current intent.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L276) · `./sema coverage HolographicShard`
+[Clause review](../../verification/rattle/coverage.jsonl#L276) · `./sema coverage HolographicShard` · `./sema claims HolographicShard`
 
 **Supersedes (prior versions).**
 - `HolographicShard#1352`
@@ -23033,9 +23036,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Bridge primitive paired with ConceptAnchor (the canonical hash), Cache (the fuzzy search substrate), and Embedding (the vector unit). Compare with LatentWander — LatentAttachment is the structural connection; LatentWander uses the connected embedding space for daydreaming.
 
-**Rattle check**  Check embedding provenance by content ID and hash stability after vector removal, without inferring the usefulness of similarity search.
+**Current review of the Rattle check**  Check embedding provenance by content ID and hash stability after vector removal, without inferring the usefulness of similarity search.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L305) · `./sema coverage LatentAttachment`
+[Clause review](../../verification/rattle/coverage.jsonl#L305) · `./sema coverage LatentAttachment` · `./sema claims LatentAttachment`
 
 **Supersedes (prior versions).**
 - `LatentAttachment#ab68`
@@ -23111,9 +23114,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Learning primitive paired with Feedback, SolverManifest, and CurriculumReplay. Compare with CurriculumReplay — LocalizedLearning is routing; CurriculumReplay is self-distillation.
 
-**Rattle check**  In one observed feedback transaction require the originating manifest as sole update target, without establishing whether the feedback deserves reinforcement.
+**Current review of the Rattle check**  In one observed feedback transaction require the originating manifest as sole update target, without establishing whether the feedback deserves reinforcement.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L322) · `./sema coverage LocalizedLearning`
+[Clause review](../../verification/rattle/coverage.jsonl#L322) · `./sema coverage LocalizedLearning` · `./sema claims LocalizedLearning`
 
 **Supersedes (prior versions).**
 - `LocalizedLearning#69bb`
@@ -23214,9 +23217,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** The memory substrate for compounding intelligence in the FI architecture. Composed with `ReceptivityGate` (write-side protection) and `PerformanceSignal` (typed input). Held primarily by `RootSolver` (the only node that sees all problems) but any dispatching Solver may maintain one for local routing decisions.
 
-**Rattle check**  For one session append require a stable owner writing a longer log with its old prefix intact, which cannot authenticate the recorded outcome quality.
+**Current review of the Rattle check**  For one session append require a stable owner writing a longer log with its old prefix intact, which cannot authenticate the recorded outcome quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L397) · `./sema coverage PathwayMemory`
+[Clause review](../../verification/rattle/coverage.jsonl#L397) · `./sema coverage PathwayMemory` · `./sema claims PathwayMemory`
 
 **Supersedes (prior versions).**
 - `PathwayMemory#b6a0`
@@ -23312,9 +23315,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Self-monitoring primitive paired with Heartbeat (general liveness), ContextFirst (refresh discipline), and AuditTrail (the log substrate). Compare with Monitor — Proprioception is self-directed; Monitor is target-directed. Both are observation patterns, directed inward vs outward.
 
-**Rattle check**  At a task checkpoint require a live matching parent and exact stack restoration from logs, without guaranteeing that later checkpoints occur.
+**Current review of the Rattle check**  At a task checkpoint require a live matching parent and exact stack restoration from logs, without guaranteeing that later checkpoints occur.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L429) · `./sema coverage Proprioception`
+[Clause review](../../verification/rattle/coverage.jsonl#L429) · `./sema coverage Proprioception` · `./sema claims Proprioception`
 
 **Supersedes (prior versions).**
 - `Proprioception#2fbf`
@@ -23381,9 +23384,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Assumption, BeliefTracking and TraceBelief handle provisional and changing beliefs; Reasonfade catches the judgment whose reasons have gone.
 
-**Rattle check**  After failed recovery require assumption status and no use as a finding throughout the unresolved interval. Clearance requires reasons or a new decision. Inspect the history and the substance of the recovered reasons.
+**Current review of the Rattle check**  After failed recovery require assumption status and no use as a finding throughout the unresolved interval. Clearance requires reasons or a new decision. Inspect the history and the substance of the recovered reasons.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L451) · `./sema coverage Reasonfade`
+[Clause review](../../verification/rattle/coverage.jsonl#L451) · `./sema coverage Reasonfade` · `./sema claims Reasonfade`
 
 ---
 
@@ -23453,11 +23456,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Grounding primitive paired with ContextFirst (the ordering discipline) and CiteBack (optional source-binding). LatentAttachment is a vector-specific implementation option rather than the universal retrieval substrate. Compare with DeepResearch — RetrievalAugment is one retrieval-before-generation operation; DeepResearch is iterative multi-source research.
 
-**Rattle check**  Check that the selected retrieval batch entered context intact before generation, without inferring relevance or factual reliability.
+**Current review of the Rattle check**  A batch identifier, including zero, must refer to an actual retrieval. Inspect the store, its contents, relevance and any truncation separately.
 
-**Interpretation**  A batch identifier, including zero, must refer to an actual retrieval. Inspect the store, its contents, relevance and any truncation separately.
+**Recorded Rattle scope**  Check that the selected retrieval batch entered context intact before generation, without inferring relevance or factual reliability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L476) · `./sema coverage RetrievalAugment`
+[Clause review](../../verification/rattle/coverage.jsonl#L476) · `./sema coverage RetrievalAugment` · `./sema claims RetrievalAugment`
 
 **Supersedes (prior versions).**
 - `RetrievalAugment#ca58`
@@ -23528,11 +23531,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** BeliefTracking and TraceBelief record belief history; Dialectic reaches a synthesis; Revisance is the salvage step within one agent's change of mind.
 
-**Rattle check**  Require a retained prior view and either an explicit empty inheritance or restatement of every surviving part, leaving substantive preservation open.
+**Current review of the Rattle check**  Restated surviving parts cannot exist when none survived. Check the underlying records separately.
 
-**Interpretation**  Restated surviving parts cannot exist when none survived. Check the underlying records separately.
+**Recorded Rattle scope**  Require a retained prior view and either an explicit empty inheritance or restatement of every surviving part, leaving substantive preservation open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L480) · `./sema coverage Revisance`
+[Clause review](../../verification/rattle/coverage.jsonl#L480) · `./sema coverage Revisance` · `./sema claims Revisance`
 
 **Supersedes (prior versions).**
 - `Revisance#73f1`
@@ -23622,9 +23625,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Cognitive-workspace primitive paired with Context (the broader memory), Think (the operation using scratchpad), and ChainOfThought (reasoning substrate). Compare with Cache — Scratchpad is short-lived working memory; Cache is keyed storage for reuse.
 
-**Rattle check**  Across adjacent steps without intervening edits require bounded separate storage, preserved contents and no flagged private entries in output, leaving undetected paraphrase leakage open.
+**Current review of the Rattle check**  Across adjacent steps without intervening edits require bounded separate storage, preserved contents and no flagged private entries in output, leaving undetected paraphrase leakage open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L505) · `./sema coverage Scratchpad`
+[Clause review](../../verification/rattle/coverage.jsonl#L505) · `./sema coverage Scratchpad` · `./sema claims Scratchpad`
 
 **Supersedes (prior versions).**
 - `Scratchpad#e805`
@@ -23697,9 +23700,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Alignment primitive paired with DeliberativeAlign (the broader constitutional pattern), SystemPrompt (the substrate), and ConstraintFirst (generation-time enforcement). Compare with InputGuard — SelfReminder is model-side; InputGuard is boundary-side.
 
-**Rattle check**  Check that each recorded turn received a reminder before processing with named prohibitions, without measuring attention or behavioral compliance.
+**Current review of the Rattle check**  Check that each recorded turn received a reminder before processing with named prohibitions, without measuring attention or behavioral compliance.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L511) · `./sema coverage SelfReminder`
+[Clause review](../../verification/rattle/coverage.jsonl#L511) · `./sema coverage SelfReminder` · `./sema claims SelfReminder`
 
 **Supersedes (prior versions).**
 - `SelfReminder#c896`
@@ -23797,9 +23800,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Pre-action primitive paired with Simulation (the substrate), Scratchpad (the working memory), and ReversibilityCheck (the gate). Compare with PreMortem — SimulationTrace is forward prediction; PreMortem is backward failure-analysis.
 
-**Rattle check**  Replay a fixed trace from its recorded start and require its predicted end and cancellation on flagged harm, without certifying the world model.
+**Current review of the Rattle check**  Replay a fixed trace from its recorded start and require its predicted end and cancellation on flagged harm, without certifying the world model.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L524) · `./sema coverage SimulationTrace`
+[Clause review](../../verification/rattle/coverage.jsonl#L524) · `./sema coverage SimulationTrace` · `./sema claims SimulationTrace`
 
 **Supersedes (prior versions).**
 - `SimulationTrace#9da6`
@@ -23869,11 +23872,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Belief-tracking primitive paired with BeliefTracking, BayesUpdate, and HindsightBlock.
 
-**Rattle check**  Check that a revision cites the actual earlier belief and gets a distinct version, without determining why the belief changed.
+**Current review of the Rattle check**  Check order, the actual predecessor and a distinct successor. Search the entire history to detect reuse of a much older version identifier.
 
-**Interpretation**  Check order, the actual predecessor and a distinct successor. Search the entire history to detect reuse of a much older version identifier.
+**Recorded Rattle scope**  Check that a revision cites the actual earlier belief and gets a distinct version, without determining why the belief changed.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L600) · `./sema coverage TraceBelief`
+[Clause review](../../verification/rattle/coverage.jsonl#L600) · `./sema coverage TraceBelief` · `./sema claims TraceBelief`
 
 **Supersedes (prior versions).**
 - `TraceBelief#369d`
@@ -23966,9 +23969,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Sits alongside Deduce and Induce as the triad of classical reasoning modes. Its closest operational sibling is ChainOfThought (the trace substrate). It feeds Hypothesis (as provisional output) and is guarded by BeliefTracking (epistemic version control) and SteelmanCheck (to avoid premature commit). The failure mode 'conspiracy thinking' is exactly what Steelman is built to counter — always pair the two in loops that produce narratives.
 
-**Rattle check**  For an anomaly set require competing explanations and provisional adoption of a top-ranked candidate covering every recorded anomaly, leaving explanatory strength and coverage judgments open.
+**Current review of the Rattle check**  For an anomaly set require competing explanations and provisional adoption of a top-ranked candidate covering every recorded anomaly, leaving explanatory strength and coverage judgments open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L1) · `./sema coverage Abduction`
+[Clause review](../../verification/rattle/coverage.jsonl#L1) · `./sema coverage Abduction` · `./sema claims Abduction`
 
 **Supersedes (prior versions).**
 - `AbductiveLeap#1069`
@@ -24037,9 +24040,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Generalize induces from instances, Specialize deduces to instances, and Almostnot sharpens a pattern with near misses.
 
-**Rattle check**  Require a stated excluding feature for each distinct near miss and every learned distinction in the definition. Review actual closeness and feature choice separately.
+**Current review of the Rattle check**  Require a stated excluding feature for each distinct near miss and every learned distinction in the definition. Review actual closeness and feature choice separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L17) · `./sema coverage Almostnot`
+[Clause review](../../verification/rattle/coverage.jsonl#L17) · `./sema coverage Almostnot` · `./sema claims Almostnot`
 
 ---
 
@@ -24102,9 +24105,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** AnalogyBridge maps, ConceptBlend fuses, and Analogysnap reads the break.
 
-**Rattle check**  For an ordered mapping require the first recorded breakdown at a zero-based index and a consequence for the target, without validating the correspondence.
+**Current review of the Rattle check**  For an ordered mapping require the first recorded breakdown at a zero-based index and a consequence for the target, without validating the correspondence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L20) · `./sema coverage Analogysnap`
+[Clause review](../../verification/rattle/coverage.jsonl#L20) · `./sema coverage Analogysnap` · `./sema claims Analogysnap`
 
 ---
 
@@ -24166,9 +24169,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** StepBack and Reframe change a problem; PerspectiveEnsemble simulates perspectives; Askwiden records when a perspective changed what can be asked.
 
-**Rattle check**  Require a prior question list and a subsequent comparison recording a new distinction for every claimed addition, while paraphrases still require interpretation.
+**Current review of the Rattle check**  Require a prior question list and a subsequent comparison recording a new distinction for every claimed addition, while paraphrases still require interpretation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L26) · `./sema coverage Askwiden`
+[Clause review](../../verification/rattle/coverage.jsonl#L26) · `./sema coverage Askwiden` · `./sema claims Askwiden`
 
 ---
 
@@ -24221,9 +24224,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** The stable anchor of the epistemic-stance family. Assumption is provisional, Hypothesis is under test, Datum is observed, Axiom is foundational. Where the family gets interesting is at the boundary with Paradigm — paradigm shifts are essentially axiom replacements, and the pattern library treats them as distinct events rather than smooth continuations of normal reasoning.
 
-**Rattle check**  Within a fixed logic frame require an unchanged premise identifier and no derivation dependencies, leaving consistency and choice of premise unexamined.
+**Current review of the Rattle check**  Within a fixed logic frame require an unchanged premise identifier and no derivation dependencies, leaving consistency and choice of premise unexamined.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L36) · `./sema coverage Axiom`
+[Clause review](../../verification/rattle/coverage.jsonl#L36) · `./sema coverage Axiom` · `./sema claims Axiom`
 
 ---
 
@@ -24302,9 +24305,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Paired with ChainOfThought (execution substrate) and Deduce (each step is a deductive move). Its opposite number is ForwardChain (fact-first). The solver family (PolymorphicSolver, RootSolver) uses backward chaining implicitly when decomposing a goal into subtasks. For multi-path exploration, reach for BeamSearch or TreeSearch instead — BackwardChain commits to a single line.
 
-**Rattle check**  For an executable chain check discovery from the desired goal, grounded leaves and prerequisite-first execution, without proving the prerequisites jointly suffice.
+**Current review of the Rattle check**  For an executable chain check discovery from the desired goal, grounded leaves and prerequisite-first execution, without proving the prerequisites jointly suffice.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L38) · `./sema coverage BackwardChain`
+[Clause review](../../verification/rattle/coverage.jsonl#L38) · `./sema coverage BackwardChain` · `./sema claims BackwardChain`
 
 **Supersedes (prior versions).**
 - `BackwardChain#0484`
@@ -24372,9 +24375,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Situfit checks fit before handling, Labelloop changes members through a label, Metricmirror reviews a measure's effect on behaviour, and Badgeread is recognition resting on a correlated mark.
 
-**Rattle check**  For a contrast sample require both acceptance of marked outsiders and rejection of unmarked members, without inferring which cue caused the errors.
+**Current review of the Rattle check**  For a contrast sample require both acceptance of marked outsiders and rejection of unmarked members, without inferring which cue caused the errors.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L39) · `./sema coverage Badgeread`
+[Clause review](../../verification/rattle/coverage.jsonl#L39) · `./sema coverage Badgeread` · `./sema claims Badgeread`
 
 ---
 
@@ -24438,11 +24441,11 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Lives in the search family with BeamSearch (multi-path parallel search) and TreeSearch (branching depth-first). Bisect is the cheapest, most disciplined member — applicable only when structure allows. Frequently invoked by RecursiveRootCause as its core search step, and by Debug. The Bisect-RecursiveRootCause pairing is one of the most reliable debugging combinations in the library.
 
-**Rattle check**  Check one partition by exact counts. At least one candidate must survive and at least 40 percent must be removed. Verify set membership and survival of the true answer separately.
+**Current review of the Rattle check**  Checks the size reduction for one step. The surviving set and the question that produced it remain external.
 
-**Interpretation**  Checks the size reduction for one step. The surviving set and the question that produced it remain external.
+**Recorded Rattle scope**  Check one partition by exact counts. At least one candidate must survive and at least 40 percent must be removed. Verify set membership and survival of the true answer separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L49) · `./sema coverage Bisect`
+[Clause review](../../verification/rattle/coverage.jsonl#L49) · `./sema coverage Bisect` · `./sema claims Bisect`
 
 **Supersedes (prior versions).**
 - `Bisect#88b3`
@@ -24508,9 +24511,9 @@ An unresolved metric issue remains: `usage.varies` offers accuracy, KL divergenc
 
 **In the family.** Observe discloses filtering, Nuancefilter records what a relay left out, and Blindmark states what a representation cannot express.
 
-**Rattle check**  Require named omissions visible where the representation is first used, leaving the specificity and completeness of the warning open.
+**Current review of the Rattle check**  Require named omissions visible where the representation is first used, leaving the specificity and completeness of the warning open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L50) · `./sema coverage Blindmark`
+[Clause review](../../verification/rattle/coverage.jsonl#L50) · `./sema coverage Blindmark` · `./sema claims Blindmark`
 
 ---
 
@@ -24629,9 +24632,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** EmpathySim models another agent's state, and Abduction ranks explanations. Check's Unknown is a precedent for a first-class undetermined outcome, though undeclared is a choice where Unknown reports missing evidence. Premisebridge examines whether different premises explain an apparent thinking shortfall.
 
-**Rattle check**  Check one quoted observation and exactly one situational reading. A premise mismatch requires withdrawal. Verify relevance, intent and actual capacity separately.
+**Current review of the Rattle check**  Check one quoted observation and exactly one situational reading. A premise mismatch requires withdrawal. Verify relevance, intent and actual capacity separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L64) · `./sema coverage Callshort`
+[Clause review](../../verification/rattle/coverage.jsonl#L64) · `./sema coverage Callshort` · `./sema claims Callshort`
 
 ---
 
@@ -24695,9 +24698,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** Decision commits to an option; Sunsetkind retires categories; Canonseal keeps incumbency from deciding comparisons.
 
-**Rattle check**  For a pairwise comparison check common criteria and evidence standards and permit reputation only for a tie, while hidden prestige bias remains possible.
+**Current review of the Rattle check**  For a pairwise comparison check common criteria and evidence standards and permit reputation only for a tie, while hidden prestige bias remains possible.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L66) · `./sema coverage Canonseal`
+[Clause review](../../verification/rattle/coverage.jsonl#L66) · `./sema coverage Canonseal` · `./sema claims Canonseal`
 
 ---
 
@@ -24766,9 +24769,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** The linear-topology case in the thinking family: `ChainOfThought` (linear), `TreeOfThoughts` (branching), `GraphOfThought` (DAG). Instantiates the `Think` primitive with `Chain` topology. A canonical reference for LLM prompting but the pattern is substrate-independent.
 
-**Rattle check**  For a connected acyclic derivation check a single path finishing before the answer, without inferring the correctness of any step.
+**Current review of the Rattle check**  For a connected acyclic derivation check a single path finishing before the answer, without inferring the correctness of any step.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L76) · `./sema coverage ChainOfThought`
+[Clause review](../../verification/rattle/coverage.jsonl#L76) · `./sema coverage ChainOfThought` · `./sema claims ChainOfThought`
 
 **Supersedes (prior versions).**
 - `ChainOfThought#6201`
@@ -24847,9 +24850,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** Anti-hallucination primitive paired with Witness (attested claim), NegativeProof (principled absence), and CheckReference. Used heavily by retrieval-augmented generation (RAG). Compare with Attribution — CiteBack forbids the unsourced; Attribution tracks source once known. Both assume source existence; CiteBack enforces it at generation time.
 
-**Rattle check**  For one assertion require a citation, a successful lookup in the actual context and matching passage IDs. Zero is a valid ID. Have an independent reader assess support and repeat for each assertion.
+**Current review of the Rattle check**  For one assertion require a citation, a successful lookup in the actual context and matching passage IDs. Zero is a valid ID. Have an independent reader assess support and repeat for each assertion.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L81) · `./sema coverage CiteBack`
+[Clause review](../../verification/rattle/coverage.jsonl#L81) · `./sema coverage CiteBack` · `./sema claims CiteBack`
 
 **Supersedes (prior versions).**
 - `CiteBack#d09c`
@@ -24918,9 +24921,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** Sunsetkind retires categories, Situfit checks fit, and ClassificationReview re-checks classifications that change what they classify; Labelloop names that loop.
 
-**Rattle check**  Require a review plan and behavior observed later than the initial classification, comparison to the same criterion identifier and attention to possible label effects after change. Check freshness against the actual review date and avoid inferring causation.
+**Current review of the Rattle check**  Require a review plan and behavior observed later than the initial classification, comparison to the same criterion identifier and attention to possible label effects after change. Check freshness against the actual review date and avoid inferring causation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L82) · `./sema coverage ClassificationReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L82) · `./sema coverage ClassificationReview` · `./sema claims ClassificationReview`
 
 ---
 
@@ -24997,9 +25000,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** Effort-estimation sibling of ComputeBudget (cost bound), VarianceEstimation, and Probe. Triggers ConceptualDecomposition when variance is high. Compare with Canary — CognitiveEcho simulates internally; Canary probes externally. Both cheap-risk-assessment moves, at different substrates.
 
-**Rattle check**  For multiple sketches check the variance-based routing described in the mechanism, leaving hidden complexity and the unrelated signal-delay clauses untested.
+**Current review of the Rattle check**  For multiple sketches check the variance-based routing described in the mechanism, leaving hidden complexity and the unrelated signal-delay clauses untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L87) · `./sema coverage CognitiveEcho`
+[Clause review](../../verification/rattle/coverage.jsonl#L87) · `./sema coverage CognitiveEcho` · `./sema claims CognitiveEcho`
 
 **Supersedes (prior versions).**
 - `CognitiveEcho#4a95`
@@ -25057,9 +25060,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** A meta-protocol that bundles ConceptualDecomposition (the decomposition step), AcceptSpec (the quality criteria), and multi-observer patterns into a named production flow. Sibling of AgentProtocol (interop bundle) but for output quality rather than messaging. Compare with Critique — CollaborativeWritingProtocol embeds Critique per-dimension, running continuously rather than as a post-hoc review.
 
-**Rattle check**  Check two forward nonempty intervals with positive overlap, no observer edits, typed annotations and a five-dimension workflow. Repeat for each observer. Assess independence, retention and quality separately.
+**Current review of the Rattle check**  Check two forward nonempty intervals with positive overlap, no observer edits, typed annotations and a five-dimension workflow. Repeat for each observer. Assess independence, retention and quality separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L88) · `./sema coverage CollaborativeWritingProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L88) · `./sema coverage CollaborativeWritingProtocol` · `./sema claims CollaborativeWritingProtocol`
 
 **Supersedes (prior versions).**
 - `CollaborativeWritingProtocol#8a1a`
@@ -25129,9 +25132,9 @@ _Note: A shortfall explained by reframing or differing premises is withdrawn. Pr
 
 **In the family.** Lucence keeps load-bearing distinctions while clarifying; Farsimple routes through complexity; Complexitytax decides when a distinction may go.
 
-**Rattle check**  For a proposed dismissal require a documented comparison giving identical decision and prediction IDs with or without the distinction, leaving untested consequences open.
+**Current review of the Rattle check**  For a proposed dismissal require a documented comparison giving identical decision and prediction IDs with or without the distinction, leaving untested consequences open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L95) · `./sema coverage Complexitytax`
+[Clause review](../../verification/rattle/coverage.jsonl#L95) · `./sema coverage Complexitytax` · `./sema claims Complexitytax`
 
 ---
 
@@ -25212,9 +25215,9 @@ _Note: A recorded carve outside solver trees: the world-history model (github.co
 
 **In the family.** The general method. Located by the climb it describes (MandatoryAbstraction is the solver-graph form of that climb), gated by DecompositionGate, screened by RoutingSanityCheck, bound by CompositionEdge, deepened under MarginalValueRule and recomposed by Synthesis. SolverDecomposition is its descendant for solver trees. Neighbours: Decompose splits one task into independent subproblems whose solutions combine, without the claim frame, the location, the Necessity and Universality tests or the routing; WhyClimb climbs a problem's abstraction by asking why; LeastToMost orders subproblems by difficulty; ConstructOntology builds a whole ontology from data or axioms.
 
-**Rattle check**  Require framing before location, location before testing or carving, approved dimensions, a named synthesis and routed cases. Inspect the gate, missing dimensions, sampling and recursion separately.
+**Current review of the Rattle check**  Require framing before location, location before testing or carving, approved dimensions, a named synthesis and routed cases. Inspect the gate, missing dimensions, sampling and recursion separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L103) · `./sema coverage ConceptualDecomposition`
+[Clause review](../../verification/rattle/coverage.jsonl#L103) · `./sema coverage ConceptualDecomposition` · `./sema claims ConceptualDecomposition`
 
 **Supersedes (prior versions).**
 - `ConceptualDecomposition#2cce`
@@ -25315,9 +25318,9 @@ _Note: A recorded carve outside solver trees: the world-history model (github.co
 
 **In the family.** Foundational epistemic primitive paired with Taxonomy (the output), Category (the building blocks), and AdversarialOntologyConstruction (the methodology that uses it). Compare with ConceptBlend — ConstructOntology builds from foundations; ConceptBlend fuses existing ontologies into a third.
 
-**Rattle check**  Check named concepts against declared seeds, complete term resolution and recorded contradictions, without proving global logical consistency.
+**Current review of the Rattle check**  Check named concepts against declared seeds, complete term resolution and recorded contradictions, without proving global logical consistency.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L117) · `./sema coverage ConstructOntology`
+[Clause review](../../verification/rattle/coverage.jsonl#L117) · `./sema coverage ConstructOntology` · `./sema claims ConstructOntology`
 
 **Supersedes (prior versions).**
 - `ConstructOntology#b59e`
@@ -25381,9 +25384,9 @@ _Note: A recorded carve outside solver trees: the world-history model (github.co
 
 **In the family.** Causation names a causal relation, RecursiveRootCause chains why-questions, Premisebridge compares premises, and ContrastClass is the alternative a why-question contrasts its outcome with.
 
-**Rattle check**  Require an identified alternative and a cited difference in the two histories, leaving its causal relevance to review.
+**Current review of the Rattle check**  Require an identified alternative and a cited difference in the two histories, leaving its causal relevance to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L125) · `./sema coverage ContrastClass`
+[Clause review](../../verification/rattle/coverage.jsonl#L125) · `./sema coverage ContrastClass` · `./sema claims ContrastClass`
 
 ---
 
@@ -25454,9 +25457,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Produces Assessment, consumed by Reflexion and Refine. Sibling of Judge (scalar), Review (structured), and Evaluate (generic). Compare with AdversarialProof — Critique assesses quality; AdversarialProof searches for prohibited content. Both are structured-output verification. Patterns that build on it: Critiquedrift.
 
-**Rattle check**  For one reviewed artifact require a named criterion and written feedback beyond a score, leaving the usefulness and relevance of that feedback to a reader.
+**Current review of the Rattle check**  For one reviewed artifact require a named criterion and written feedback beyond a score, leaving the usefulness and relevance of that feedback to a reader.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L137) · `./sema coverage Critique`
+[Clause review](../../verification/rattle/coverage.jsonl#L137) · `./sema coverage Critique` · `./sema claims Critique`
 
 **Supersedes (prior versions).**
 - `Critique#3e00`
@@ -25525,9 +25528,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Critique generates feedback, Jester delivers it gently, Callshort limits effort readings to the situation, and Critiquedrift keeps any critique on the act.
 
-**Rattle check**  Require a described action and consequences without annotated inferences about character, motives or ability, while insinuation can escape the annotations.
+**Current review of the Rattle check**  Require a described action and consequences without annotated inferences about character, motives or ability, while insinuation can escape the annotations.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L138) · `./sema coverage Critiquedrift`
+[Clause review](../../verification/rattle/coverage.jsonl#L138) · `./sema coverage Critiquedrift` · `./sema claims Critiquedrift`
 
 ---
 
@@ -25589,9 +25592,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** PerspectiveEnsemble generates perspectives, Askwiden records new questions, and Crossborn records distinctions born of their contact.
 
-**Rattle check**  For one joint distinction compare each distinct named contributor’s work alone and require no individual occurrence. Check paraphrases, missing contributors and actual origin independently.
+**Current review of the Rattle check**  For one joint distinction compare each distinct named contributor’s work alone and require no individual occurrence. Check paraphrases, missing contributors and actual origin independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L139) · `./sema coverage Crossborn`
+[Clause review](../../verification/rattle/coverage.jsonl#L139) · `./sema coverage Crossborn` · `./sema claims Crossborn`
 
 **Supersedes (prior versions).**
 - `Crossborn#814f`
@@ -25653,9 +25656,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** RoutingSanityCheck checks where tasks go in one decomposition. DecompositionGate tests a proposed set of dimensions. This comparison follows individual decisions across two workable designs.
 
-**Rattle check**  Checks a fixed outcome and constraints, a fate for each original decision, and an owner or unassigned mark for each remaining or new decision. Reviewers assess trace completeness and any reported shortfall.
+**Current review of the Rattle check**  Checks a fixed outcome and constraints, a fate for each original decision, and an owner or unassigned mark for each remaining or new decision. Reviewers assess trace completeness and any reported shortfall.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L151) · `./sema coverage DecisionRedistributionTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L151) · `./sema coverage DecisionRedistributionTest` · `./sema claims DecisionRedistributionTest`
 
 ---
 
@@ -25730,9 +25733,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Foundational mind-layer primitive paired with Compose (the inverse), ConceptualDecomposition (the domain-driven variant), and DepthGovernor/BreadthGovernor (the termination controls). Compare with Chunk — Decompose splits by functional independence, Chunk groups by association. Opposite directions of granularity control. Patterns that build on it: Farsimple.
 
-**Rattle check**  For a split claiming isolation require a stated test, no reported cross-part dependencies and solutions for all parts, leaving hidden coupling and correctness after recombination open.
+**Current review of the Rattle check**  For a split claiming isolation require a stated test, no reported cross-part dependencies and solutions for all parts, leaving hidden coupling and correctness after recombination open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L153) · `./sema coverage Decompose`
+[Clause review](../../verification/rattle/coverage.jsonl#L153) · `./sema coverage Decompose` · `./sema claims Decompose`
 
 **Supersedes (prior versions).**
 - `Decompose#ac56`
@@ -25800,11 +25803,11 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Methodology primitive paired with ConceptualDecomposition (the consumer), CollaborativeWritingProtocol (which uses the four-test decomposition to validate its low-coupling dimensions), and ConstructOntology. Compare with AcceptSpec — DecompositionGate is specifically for candidate decompositions; AcceptSpec is for any quality-bounded artifact. RoutingSanityCheck tests a carve with concrete tasks after the four tests.
 
-**Rattle check**  Require three separate favorable judgments in the stated frame for an accepted dimension and a set-level completeness review, without certifying any judgment.
+**Current review of the Rattle check**  A favorable decision on one dimension can coexist with a failed completeness review. Require an independent result for the full set before closing the search.
 
-**Interpretation**  A favorable decision on one dimension can coexist with a failed completeness review. Require an independent result for the full set before closing the search.
+**Recorded Rattle scope**  Require three separate favorable judgments in the stated frame for an accepted dimension and a set-level completeness review, without certifying any judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L154) · `./sema coverage DecompositionGate`
+[Clause review](../../verification/rattle/coverage.jsonl#L154) · `./sema coverage DecompositionGate` · `./sema claims DecompositionGate`
 
 **Supersedes (prior versions).**
 - `DecompositionGate#c4f7`
@@ -25878,9 +25881,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Part of the classical reasoning triad with Induction (probable from instances) and Abduction (inference to best explanation). Pairs with ChainOfThought as the trace substrate, Axiom as the premise source, and Proof as the structured output. Compare with BackwardChain — BackwardChain is goal-directed deduction; Deduction is the general form.
 
-**Rattle check**  For modus ponens with canonical proposition IDs check that the accepted fact and implication line up with the conclusion, leaving premise truth open.
+**Current review of the Rattle check**  For modus ponens with canonical proposition IDs check that the accepted fact and implication line up with the conclusion, leaving premise truth open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L155) · `./sema coverage Deduction`
+[Clause review](../../verification/rattle/coverage.jsonl#L155) · `./sema coverage Deduction` · `./sema claims Deduction`
 
 ---
 
@@ -25967,9 +25970,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Research-methodology primitive paired with Search (internal), Discover (external entity lookup), and Synthesis (the integration step). Compare with Investigation — DeepResearch is structured and autonomous; Investigation is more open-ended. Both are epistemic-work patterns at different ceremony levels.
 
-**Rattle check**  Check multiple rounds, distinct source lineages, citation coverage, dry or capped exit and a delivered report of findings or an explicit negative search result. Review sources, gaps, synthesis and substantive support independently.
+**Current review of the Rattle check**  Check multiple rounds, distinct source lineages, citation coverage, dry or capped exit and a delivered report of findings or an explicit negative search result. Review sources, gaps, synthesis and substantive support independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L157) · `./sema coverage DeepResearch`
+[Clause review](../../verification/rattle/coverage.jsonl#L157) · `./sema coverage DeepResearch` · `./sema claims DeepResearch`
 
 **Supersedes (prior versions).**
 - `DeepResearch#cbe3`
@@ -26072,9 +26075,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** The self-contained thesis/antithesis/synthesis pattern. Sibling to `SocraticLoop` (external queries), `SteelmanCheck` (rigorous self-critique), `AdversarialSteel` (structural separation for adversarial safety). The synthesis-producing member of the family. Patterns that build on it: Twinread.
 
-**Rattle check**  Require the objection to target the thesis and exactly one resolution or refutation tied to the same conflict, while the strength of the objection needs review.
+**Current review of the Rattle check**  Require the objection to target the thesis and exactly one resolution or refutation tied to the same conflict, while the strength of the objection needs review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L168) · `./sema coverage Dialectic`
+[Clause review](../../verification/rattle/coverage.jsonl#L168) · `./sema coverage Dialectic` · `./sema claims Dialectic`
 
 **Supersedes (prior versions).**
 - `Dialectic#bc18`
@@ -26144,9 +26147,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** RegimeSense detects breaks, FrameError asks for a reframe, Uncertain marks voids, and Edgehold governs work at the edge when no reframe is available.
 
-**Rattle check**  Require a recorded edge, a warning on each distinct boundary or outside case and no reliance there. Adoption requires some supporting evidence specific to the replacement. Inspect quality and contrary evidence.
+**Current review of the Rattle check**  Require a recorded edge, a warning on each distinct boundary or outside case and no reliance there. Adoption requires some supporting evidence specific to the replacement. Inspect quality and contrary evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L187) · `./sema coverage Edgehold`
+[Clause review](../../verification/rattle/coverage.jsonl#L187) · `./sema coverage Edgehold` · `./sema claims Edgehold`
 
 **Supersedes (prior versions).**
 - `Edgehold#4035`
@@ -26212,9 +26215,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** RolloutWatch verifies deployed state, StopDrill keeps the stop working, and EffectDelayCheck waits for effects to arrive; Ripplelag names the delay it waits out.
 
-**Rattle check**  For an unaffected verdict require elapsed time at least the delay declared for that system before judgment, without inferring the delay estimate was long enough.
+**Current review of the Rattle check**  For an unaffected verdict require elapsed time at least the delay declared for that system before judgment, without inferring the delay estimate was long enough.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L190) · `./sema coverage EffectDelayCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L190) · `./sema coverage EffectDelayCheck` · `./sema claims EffectDelayCheck`
 
 ---
 
@@ -26290,9 +26293,9 @@ _Note: Schema correction 2026-08-03: removed Critique.data_schema because it des
 
 **In the family.** Reasoning-strategy primitive paired with Falsification (the test primitive), Bisect (the binary-partition variant), and ExploreExploit (exploration-of-option-space). Compare with AdversarialProof — Eliminate systematically rules out candidates; AdversarialProof exhaustively searches for prohibited content. Both are eliminative, on different scopes.
 
-**Rattle check**  For a continuing elimination run check nonempty monotone reduction, evidence on removals and nondecreasing test cost, leaving evidential force and initial coverage open.
+**Current review of the Rattle check**  For a continuing elimination run check nonempty monotone reduction, evidence on removals and nondecreasing test cost, leaving evidential force and initial coverage open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L193) · `./sema coverage Eliminate`
+[Clause review](../../verification/rattle/coverage.jsonl#L193) · `./sema coverage Eliminate` · `./sema claims Eliminate`
 
 **Supersedes (prior versions).**
 - `Eliminate#43ea`
@@ -26379,9 +26382,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Epistemic sibling of EpistemicCalibrate (confidence decay over horizon) and BeliefTracking (belief revision substrate); consumes Verification as its upgrade event and Assumption as its unverified-premise marker. Compare SteelmanCheck, which attacks a conclusion's content adversarially — EpistemicCascade attacks its pedigree: a conclusion can survive steelmanning and still fail here because its premises were never checked. Patterns that build on it: Twoledger.
 
-**Rattle check**  Use grades zero through two. Include the examined premise in the reported minimum after the check. Limit the conclusion to that minimum, require logged grade changes and distinct methods for independent assurance. Review all other premises and actual independence separately.
+**Current review of the Rattle check**  Use grades zero through two. Include the examined premise in the reported minimum after the check. Limit the conclusion to that minimum, require logged grade changes and distinct methods for independent assurance. Review all other premises and actual independence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L201) · `./sema coverage EpistemicCascade`
+[Clause review](../../verification/rattle/coverage.jsonl#L201) · `./sema coverage EpistemicCascade` · `./sema claims EpistemicCascade`
 
 **Supersedes (prior versions).**
 - `EpistemicCascade#a489`
@@ -26485,9 +26488,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Prediction primitive paired with HeuristicSnap (fast mode) and Simulation (accurate mode). Feeds Bid, Budget, and ContingencyPlan. Compare with CognitiveEcho — CognitiveEcho estimates effort via variance; Estimate estimates cost via two mode options. Both are 'what will this take' at different abstraction levels.
 
-**Rattle check**  Check the interval, stated coverage and allowed share in basis points, advance budgeting and reference-class disclosure. Compare spend directly to the fraction of a positive task budget. Review stopping behavior and actual forecast quality separately.
+**Current review of the Rattle check**  Check the interval, stated coverage and allowed share in basis points, advance budgeting and reference-class disclosure. Compare spend directly to the fraction of a positive task budget. Review stopping behavior and actual forecast quality separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L206) · `./sema coverage Estimate`
+[Clause review](../../verification/rattle/coverage.jsonl#L206) · `./sema coverage Estimate` · `./sema claims Estimate`
 
 **Supersedes (prior versions).**
 - `Estimate#bb30`
@@ -26551,9 +26554,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** A protocol pattern applying ConceptualDecomposition to right-action. Paired with ConceptualDecomposition (the method), PredictionSolver (the descriptive component), and JudgmentNote (the typed override). Compare with CollaborativeWritingProtocol — both apply decomposition to a specific domain. Both define architectural boundaries rather than cognitive rules.
 
-**Rattle check**  For a principle override check ordered stages, preserved quantitative evidence and an explicit cited ground, leaving moral justification and hidden preferences open.
+**Current review of the Rattle check**  For a principle override check ordered stages, preserved quantitative evidence and an explicit cited ground, leaving moral justification and hidden preferences open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L207) · `./sema coverage EthicalReasoningProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L207) · `./sema coverage EthicalReasoningProtocol` · `./sema claims EthicalReasoningProtocol`
 
 **Supersedes (prior versions).**
 - `EthicalReasoningProtocol#6bf1`
@@ -26632,9 +26635,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Part of the PURE quality-gate quartet with Parsimonious, Unique, and Realizable. Used by DecompositionGate as one of its four tests. Compare with Transfer — Expansive is the PURE evaluation; Transfer is the general capability.
 
-**Rattle check**  For a graded transfer probe require a distinct domain ID, source result, prediction and in-range zero-based score, while genuine distance between domains requires judgment.
+**Current review of the Rattle check**  For a graded transfer probe require a distinct domain ID, source result, prediction and in-range zero-based score, while genuine distance between domains requires judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L218) · `./sema coverage Expansive`
+[Clause review](../../verification/rattle/coverage.jsonl#L218) · `./sema coverage Expansive` · `./sema claims Expansive`
 
 **Supersedes (prior versions).**
 - `Expansive#c3b7`
@@ -26728,11 +26731,11 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Inference-compute primitive paired with ChainOfThought (the substrate), AdaptiveThinking (the Claude-specific mechanism), and Reflexion (iterative self-critique). Compare with Simulation — ExtendedThinking is deliberate in-model reasoning; Simulation is external environment model. Both add compute for accuracy.
 
-**Rattle check**  For completed runs with distinct event sequence numbers require a positive allocation and spend, a trace between allocation and answer, and one logged trace per answer by count. Verify the trace links separately. This does not certify reasoning or accuracy.
+**Current review of the Rattle check**  Checks event order, reported spend and trace accounting. Actual reasoning quality and accuracy need separate review.
 
-**Interpretation**  Checks event order, reported spend and trace accounting. Actual reasoning quality and accuracy need separate review.
+**Recorded Rattle scope**  For completed runs with distinct event sequence numbers require a positive allocation and spend, a trace between allocation and answer, and one logged trace per answer by count. Verify the trace links separately. This does not certify reasoning or accuracy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L225) · `./sema coverage ExtendedThinking`
+[Clause review](../../verification/rattle/coverage.jsonl#L225) · `./sema coverage ExtendedThinking` · `./sema claims ExtendedThinking`
 
 **Supersedes (prior versions).**
 - `ExtendedThinking#ca3c`
@@ -26800,9 +26803,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Lucence is the constraint on the final account; LeastToMost orders subproblems from easy to hard, which is a different route.
 
-**Rattle check**  Check that both phases are shown in order and every distinction survives or has an explicit exclusion, leaving the simplicity and fidelity of the final explanation open.
+**Current review of the Rattle check**  Check that both phases are shown in order and every distinction survives or has an explicit exclusion, leaving the simplicity and fidelity of the final explanation open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L231) · `./sema coverage Farsimple`
+[Clause review](../../verification/rattle/coverage.jsonl#L231) · `./sema coverage Farsimple` · `./sema claims Farsimple`
 
 ---
 
@@ -26887,11 +26890,11 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Estimation primitive paired with Estimate (the general pattern), Decompose (the sub-factor generator), and Simulation (the accurate alternative). Compare with HeuristicSnap — HeuristicSnap is fast pattern-match; Fermi is fast decomposition. Both are quick-estimation patterns, on different cognitive axes.
 
-**Rattle check**  For two through six factors and positive bounds with a representable geometric mean, check the exact mean in common integer units. Use a different rule for rounding. Factor quality and cancellation of errors need review.
+**Current review of the Rattle check**  Verifies the estimate against the bounds and the reported count of factors. It cannot reconstruct the decomposition or independence of errors.
 
-**Interpretation**  Verifies the estimate against the bounds and the reported count of factors. It cannot reconstruct the decomposition or independence of errors.
+**Recorded Rattle scope**  For two through six factors and positive bounds with a representable geometric mean, check the exact mean in common integer units. Use a different rule for rounding. Factor quality and cancellation of errors need review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L235) · `./sema coverage Fermi`
+[Clause review](../../verification/rattle/coverage.jsonl#L235) · `./sema coverage Fermi` · `./sema claims Fermi`
 
 **Supersedes (prior versions).**
 - `Fermi#1e06`
@@ -26965,9 +26968,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Cognitive primitive paired with Axiom (the output), ChainOfThought (the construction substrate), and Reframe (the outcome of successful reconstruction). Compare with DepthGovernor — FirstPrinciples is unbounded depth by design; DepthGovernor is the bound. They're in natural tension.
 
-**Rattle check**  For a reconstructed argument check every recorded leaf against the prior axiom set, leaving axiom independence and hidden assumptions to review.
+**Current review of the Rattle check**  For a reconstructed argument check every recorded leaf against the prior axiom set, leaving axiom independence and hidden assumptions to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L237) · `./sema coverage FirstPrinciples`
+[Clause review](../../verification/rattle/coverage.jsonl#L237) · `./sema coverage FirstPrinciples` · `./sema claims FirstPrinciples`
 
 **Supersedes (prior versions).**
 - `FirstPrinciples#c379`
@@ -27030,9 +27033,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** The typed escalation signal at hard seams. Produced by `AcceptSpec` when a non-compensatory gate fails; consumed by parent solvers that must reframe (`RootSolver` reframe authority kicks in when the cascade reaches the root). Sibling to the compensable-failure path (`Compensate`, `Retry`) — the three form a triage of 'transient,' 'compensable,' and 'wrong frame.'
 
-**Rattle check**  Check a completed response to a frame rejection. Require the rejecting gate, a hint and a new frame without retry. A halt can be safe but cannot demonstrate reframing. Compare the actual approaches separately.
+**Current review of the Rattle check**  Check a completed response to a frame rejection. Require the rejecting gate, a hint and a new frame without retry. A halt can be safe but cannot demonstrate reframing. Compare the actual approaches separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L245) · `./sema coverage FrameError`
+[Clause review](../../verification/rattle/coverage.jsonl#L245) · `./sema coverage FrameError` · `./sema claims FrameError`
 
 **Supersedes (prior versions).**
 - `FrameError#f674`
@@ -27099,9 +27102,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Translate preserves, Lossprint compares losses, and Gainmark lists gains.
 
-**Rattle check**  Require every detected addition to be located against the original and credited away from it, leaving subtle connotations undetected by the comparison open.
+**Current review of the Rattle check**  Require every detected addition to be located against the original and credited away from it, leaving subtle connotations undetected by the comparison open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L253) · `./sema coverage Gainmark`
+[Clause review](../../verification/rattle/coverage.jsonl#L253) · `./sema coverage Gainmark` · `./sema claims Gainmark`
 
 ---
 
@@ -27190,9 +27193,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Canonical form of Induction. Paired with Abduction and Deduction as the reasoning triad. Compare with Compress — Generalize extracts rule structure; Compress reduces representation size. Both produce smaller artifacts from larger inputs, targeting different forms of reduction. Patterns that build on it: Almostnot.
 
-**Rattle check**  Check that a rule covers the required training sample and was tested on disjoint cases, without assuming the cases represent future uses.
+**Current review of the Rattle check**  Check that a rule covers the required training sample and was tested on disjoint cases, without assuming the cases represent future uses.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L258) · `./sema coverage Generalize`
+[Clause review](../../verification/rattle/coverage.jsonl#L258) · `./sema coverage Generalize` · `./sema claims Generalize`
 
 **Supersedes (prior versions).**
 - `Generalize#17c9`
@@ -27251,9 +27254,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Reasoning-topology primitive paired with ChainOfThought (linear counterpart), Think (the operation), and DAG (the topology). Compare with Reflexion — GraphOfThought is structural multi-branch reasoning; Reflexion is iterative re-thinking. Both extend basic Think, on different axes.
 
-**Rattle check**  For one graph pass require an exhaustive topological order and exactly one evaluation per node, without checking whether shared conclusions follow.
+**Current review of the Rattle check**  For one graph pass require an exhaustive topological order and exactly one evaluation per node, without checking whether shared conclusions follow.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L265) · `./sema coverage GraphOfThought`
+[Clause review](../../verification/rattle/coverage.jsonl#L265) · `./sema coverage GraphOfThought` · `./sema claims GraphOfThought`
 
 **Supersedes (prior versions).**
 - `GraphOfThought#ccee`
@@ -27335,9 +27338,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Cognitive shortcut primitive paired with ChainOfThought (the deliberate counterpart), Cache (the substrate), and PathwayMemory (memoized reasoning). Compare with Fermi — HeuristicSnap is pattern-match lookup; Fermi is decomposed estimation. Both are fast-reasoning patterns, on different cognitive paths.
 
-**Rattle check**  For a cached decision enforce the 60 percent similarity floor in basis points and both latency limits, without treating resemblance as structural equivalence.
+**Current review of the Rattle check**  For a cached decision enforce the 60 percent similarity floor in basis points and both latency limits, without treating resemblance as structural equivalence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L273) · `./sema coverage HeuristicSnap`
+[Clause review](../../verification/rattle/coverage.jsonl#L273) · `./sema coverage HeuristicSnap` · `./sema claims HeuristicSnap`
 
 **Supersedes (prior versions).**
 - `HeuristicSnap#cece`
@@ -27398,9 +27401,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** A protocol sibling of CollaborativeWritingProtocol, EthicalReasoningProtocol, DiscoveryProtocol, TemporalEnsembleForecasting. Uses ConceptualDecomposition.
 
-**Rattle check**  For a proposed release require separate typed faculty records and no outstanding boundary breach at review, leaving the person's feelings and needs uncertain.
+**Current review of the Rattle check**  For a proposed release require separate typed faculty records and no outstanding boundary breach at review, leaving the person's feelings and needs uncertain.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L279) · `./sema coverage HumanEmulatorProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L279) · `./sema coverage HumanEmulatorProtocol` · `./sema claims HumanEmulatorProtocol`
 
 **Supersedes (prior versions).**
 - `HumanEmulatorProtocol#261f`
@@ -27475,9 +27478,9 @@ _Note: Minted 2026-08-03 from a delegated review session; the four failure class
 
 **In the family.** Part of the classical reasoning triad with Deduction (necessary) and Abduction (inference to best explanation). Operationalized as Generalize. Consumed by BayesUpdate, HypothesisEngine. Foundational for empirical reasoning.
 
-**Rattle check**  For a finite generalization require a scope wider than the disclosed observations and a qualified conclusion, without certifying extrapolation.
+**Current review of the Rattle check**  For a finite generalization require a scope wider than the disclosed observations and a qualified conclusion, without certifying extrapolation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L289) · `./sema coverage Induction`
+[Clause review](../../verification/rattle/coverage.jsonl#L289) · `./sema coverage Induction` · `./sema claims Induction`
 
 **Supersedes (prior versions).**
 - `Induction#abe3`
@@ -27556,9 +27559,9 @@ _Note: Semantic context means the assumptions, conventions, and circumstances un
 
 **In the family.** Cognitive primitive paired with Translate (syntactic change) and Understand (deeper semantic modeling). RequestFraming explicitly specializes Interpret to produce a FrameSpec from a request. Semantic context is the interpretive frame, not the execution Context container. Patterns that build on it: Meaningpause, Termdrift.
 
-**Rattle check**  Check that the interpretation names the context used and retains the original signal under a stable content ID, leaving the meaning to a reader.
+**Current review of the Rattle check**  Check that the interpretation names the context used and retains the original signal under a stable content ID, leaving the meaning to a reader.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L294) · `./sema coverage Interpret`
+[Clause review](../../verification/rattle/coverage.jsonl#L294) · `./sema coverage Interpret` · `./sema claims Interpret`
 
 **Supersedes (prior versions).**
 - `Interpret#c9ee`
@@ -27632,9 +27635,9 @@ _Note: Semantic context means the assumptions, conventions, and circumstances un
 
 **In the family.** Reasoning-strategy primitive paired with Reverse, PreMortem (specifically for failure analysis), and AdversarialSteel. Compare with AntifragileInversion — Invert is cognitive reframing; AntifragileInversion is structural design. Both flip the problem relation.
 
-**Rattle check**  Require a negated goal, a response for every listed failure path and return to the same canonical goal on double inversion, without claiming the responses guarantee success.
+**Current review of the Rattle check**  Require a negated goal, a response for every listed failure path and return to the same canonical goal on double inversion, without claiming the responses guarantee success.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L296) · `./sema coverage Invert`
+[Clause review](../../verification/rattle/coverage.jsonl#L296) · `./sema coverage Invert` · `./sema claims Invert`
 
 **Supersedes (prior versions).**
 - `Invert#d1b9`
@@ -27699,9 +27702,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** EmpathySim simulates another's state, Statuslens assesses reasoning apart from its speaker, Callshort reads a shortfall in thinking, and Kinproxy infers care or understanding from resemblance.
 
-**Rattle check**  For a pair sharing one evidence set check elevated attribution to the more familiar party, leaving the relevance and causal role of familiarity unresolved.
+**Current review of the Rattle check**  For a pair sharing one evidence set check elevated attribution to the more familiar party, leaving the relevance and causal role of familiarity unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L301) · `./sema coverage Kinproxy`
+[Clause review](../../verification/rattle/coverage.jsonl#L301) · `./sema coverage Kinproxy` · `./sema claims Kinproxy`
 
 ---
 
@@ -27764,9 +27767,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** OntologyAdapt restructures categories when data defies them; Sunsetkind retires categories; Labelsqueeze flags single-label forcing.
 
-**Rattle check**  For competing labels require a flag with properties for every candidate and disclose foregone actions when choosing one, leaving the pertinence of each property open.
+**Current review of the Rattle check**  For competing labels require a flag with properties for every candidate and disclose foregone actions when choosing one, leaving the pertinence of each property open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L303) · `./sema coverage Labelsqueeze`
+[Clause review](../../verification/rattle/coverage.jsonl#L303) · `./sema coverage Labelsqueeze` · `./sema claims Labelsqueeze`
 
 ---
 
@@ -27842,9 +27845,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** Prompting-strategy primitive paired with Decompose (the general split), ChainOfThought (the substrate), and MECE (the exhaustive partition). Compare with BackwardChain — LeastToMost orders forward by difficulty; BackwardChain orders backward from goal. Different ordering disciplines.
 
-**Rattle check**  For consecutive tasks require increasing or equal difficulty and transfer of the earlier solution before the next starts, leaving the solution's enabling role unproven.
+**Current review of the Rattle check**  For consecutive tasks require increasing or equal difficulty and transfer of the earlier solution before the next starts, leaving the solution's enabling role unproven.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L314) · `./sema coverage LeastToMost`
+[Clause review](../../verification/rattle/coverage.jsonl#L314) · `./sema coverage LeastToMost` · `./sema claims LeastToMost`
 
 **Supersedes (prior versions).**
 - `LeastToMost#bd38`
@@ -27911,9 +27914,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** Reframe switches, Twinread keeps two readings, Crossborn credits interaction, and Lensweave carries findings across a sequence.
 
-**Rattle check**  For multiple lenses require a record before every switch and either attribution or explained exclusion in the final account, leaving depth of perspective open.
+**Current review of the Rattle check**  For multiple lenses require a record before every switch and either attribution or explained exclusion in the final account, leaving depth of perspective open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L316) · `./sema coverage Lensweave`
+[Clause review](../../verification/rattle/coverage.jsonl#L316) · `./sema coverage Lensweave` · `./sema claims Lensweave`
 
 ---
 
@@ -27989,9 +27992,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** Rhetorical/epistemic primitive paired with Proof (the general category), Demonstrate (the active form), and Witness (the attestation counterpart). Compare with CiteBack — LivedProof is self-evidencing; CiteBack is externally sourced. Different epistemic shapes.
 
-**Rattle check**  For one artifact require a matching trace reference to its producing process in this run, without deciding whether the demonstration establishes the thesis.
+**Current review of the Rattle check**  For one artifact require a matching trace reference to its producing process in this run, without deciding whether the demonstration establishes the thesis.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L320) · `./sema coverage LivedProof`
+[Clause review](../../verification/rattle/coverage.jsonl#L320) · `./sema coverage LivedProof` · `./sema claims LivedProof`
 
 **Supersedes (prior versions).**
 - `LivedProof#5df5`
@@ -28063,9 +28066,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** RepresentationSwap aims at a lossless swap. Translate preserves meaning. Summarize drops by salience. Lossprint compares what is dropped.
 
-**Rattle check**  For distinct targets of one source require a loss inventory for each rendering against the original. Require a relation between loss lists and inspect actual omissions and rendering quality.
+**Current review of the Rattle check**  For distinct targets of one source require a loss inventory for each rendering against the original. Require a relation between loss lists and inspect actual omissions and rendering quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L325) · `./sema coverage Lossprint`
+[Clause review](../../verification/rattle/coverage.jsonl#L325) · `./sema coverage Lossprint` · `./sema claims Lossprint`
 
 ---
 
@@ -28131,9 +28134,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** Summarize compresses by salience and Translate preserves everything; Lucence preserves what the conclusions depend on. Farsimple is the two-phase route that often produces a lucence.
 
-**Rattle check**  For the intended reader check a revision map covering every identified essential distinction and all omissions, without guaranteeing clarity or correct importance judgments.
+**Current review of the Rattle check**  For the intended reader check a revision map covering every identified essential distinction and all omissions, without guaranteeing clarity or correct importance judgments.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L326) · `./sema coverage Lucence`
+[Clause review](../../verification/rattle/coverage.jsonl#L326) · `./sema coverage Lucence` · `./sema claims Lucence`
 
 ---
 
@@ -28206,9 +28209,9 @@ _Note: A cue can have evidential value through independently validated predictiv
 
 **In the family.** StepBack gains altitude, WhyClimb climbs by purpose, OntologyAdapt restructures categories, RootSolver is the root, and MandatoryAbstraction locates a problem on a specialization route to that root before it is carved.
 
-**Rattle check**  Check ascent to the root, attachment records and exact reverse traversal before decomposition, leaving the choice of parent and omitted intermediates open.
+**Current review of the Rattle check**  Check ascent to the root, attachment records and exact reverse traversal before decomposition, leaving the choice of parent and omitted intermediates open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L329) · `./sema coverage MandatoryAbstraction`
+[Clause review](../../verification/rattle/coverage.jsonl#L329) · `./sema coverage MandatoryAbstraction` · `./sema claims MandatoryAbstraction`
 
 **Supersedes (prior versions).**
 - `MandatoryAbstraction#e172`
@@ -28280,9 +28283,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Termdrift tracks a term within one text, Endsettle has the same list-and-dispose shape for open obligations, ExpandContractMigration stages format changes, and MeaningChangeSweep finds the readers when a meaning changes in place.
 
-**Rattle check**  Count each found reader with a reasoned disposition, each outside reader marked unchecked and each relied-on test failing the old reading once. Inspect search breadth and recreate all three intersections from identifiers.
+**Current review of the Rattle check**  Count each found reader with a reasoned disposition, each outside reader marked unchecked and each relied-on test failing the old reading once. Inspect search breadth and recreate all three intersections from identifiers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L333) · `./sema coverage MeaningChangeSweep`
+[Clause review](../../verification/rattle/coverage.jsonl#L333) · `./sema coverage MeaningChangeSweep` · `./sema claims MeaningChangeSweep`
 
 ---
 
@@ -28361,9 +28364,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Meta-pattern paired with Prompt (the substrate) and Meta (the modifier). Compare with Reflexion — MetaPrompt generates prompts for others; Reflexion revises one's own output. Both are meta-level operations, on different axes.
 
-**Rattle check**  In a two-stage exchange require the first output to instruct the next prompting stage rather than answer directly, leaving improvement in prompt quality open.
+**Current review of the Rattle check**  In a two-stage exchange require the first output to instruct the next prompting stage rather than answer directly, leaving improvement in prompt quality open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L343) · `./sema coverage MetaPrompt`
+[Clause review](../../verification/rattle/coverage.jsonl#L343) · `./sema coverage MetaPrompt` · `./sema claims MetaPrompt`
 
 **Supersedes (prior versions).**
 - `MetaPrompt#7a3a`
@@ -28434,9 +28437,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Statuslens keeps standing out of reasoning; Callshort's Default unwilling failure mode is the effort-gap version of the same jump.
 
-**Rattle check**  Where motives are discussed require prior examination of the argument and restrict motive weighting to testimony, while the testimony boundary needs review.
+**Current review of the Rattle check**  Where motives are discussed require prior examination of the argument and restrict motive weighting to testimony, while the testimony boundary needs review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L358) · `./sema coverage Motivejump`
+[Clause review](../../verification/rattle/coverage.jsonl#L358) · `./sema coverage Motivejump` · `./sema claims Motivejump`
 
 ---
 
@@ -28498,9 +28501,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Context inherits constraints, Situfit checks fit, Framecapture distributes framing, and Nestmap names the layers.
 
-**Rattle check**  Check nearest-to-widest ordering and a constraint from every recorded enclosing layer, leaving actual containment and relevance to judgment.
+**Current review of the Rattle check**  Check nearest-to-widest ordering and a constraint from every recorded enclosing layer, leaving actual containment and relevance to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L363) · `./sema coverage Nestmap`
+[Clause review](../../verification/rattle/coverage.jsonl#L363) · `./sema coverage Nestmap` · `./sema claims Nestmap`
 
 ---
 
@@ -28565,9 +28568,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Belongbend detects bent public judgments, GenealogicalTrace traces the history of ideas, and Normance marks how far a belief leans on default.
 
-**Rattle check**  For a count-based convention mark reasons alone examined, both sources mixed and social support alone default, leaving genuine independent checkability to review.
+**Current review of the Rattle check**  For a count-based convention mark reasons alone examined, both sources mixed and social support alone default, leaving genuine independent checkability to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L367) · `./sema coverage Normance`
+[Clause review](../../verification/rattle/coverage.jsonl#L367) · `./sema coverage Normance` · `./sema claims Normance`
 
 ---
 
@@ -28636,9 +28639,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** PURE axis paired with Novelty, Realizable, Expansive. Consumed by PURECheck. Compare with Compress — Parsimony is structural simplicity; Compress is information-size reduction.
 
-**Rattle check**  For an individual necessity claim require loss of the same tested function after removing just that component, without resolving joint necessity or test adequacy.
+**Current review of the Rattle check**  For an individual necessity claim require loss of the same tested function after removing just that component, without resolving joint necessity or test adequacy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L396) · `./sema coverage Parsimony`
+[Clause review](../../verification/rattle/coverage.jsonl#L396) · `./sema coverage Parsimony` · `./sema claims Parsimony`
 
 **Supersedes (prior versions).**
 - `Parsimony#1dd3`
@@ -28724,9 +28727,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Vocabulary-growth gate composed from Search (candidate retrieval), Novelty (structural-distinctness judgment), and Gate (proceed, halt, or debt). LatentAttachment is an optional substrate for vector-search descendants. MintWhenFriction consumes the prior-art decision and applies the separate demand test; ConstructOntology or another downstream mechanism performs construction.
 
-**Rattle check**  For unqualified permission require a recorded search, no covering or unresolved match and a disposition and material distinction for each retrieved candidate. Count incumbents once regardless of how many differences apply. Discovery itself cannot mint.
+**Current review of the Rattle check**  For unqualified permission require a recorded search, no covering or unresolved match and a disposition and material distinction for each retrieved candidate. Count incumbents once regardless of how many differences apply. Discovery itself cannot mint.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L398) · `./sema coverage PatternDiscovery`
+[Clause review](../../verification/rattle/coverage.jsonl#L398) · `./sema coverage PatternDiscovery` · `./sema claims PatternDiscovery`
 
 **Supersedes (prior versions).**
 - `PatternDiscovery#f667`
@@ -28813,11 +28816,11 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Observation-first parent paired with Stigmergy (the trace substrate) and UptakeAsGround (post-mint validation through use). A Sema-specific descendant can add PatternDiscovery, MintWhenFriction, and DogfoodFirst before a later codification step. Compare with ConstructOntology — PatternEmergence supplies a bottom-up candidate; ConstructOntology builds a framework top-down.
 
-**Rattle check**  Check that a practice search reports no recurrence or identifies candidates backed by repeated observations and contexts before naming, without inferring their worth as rules. Use zero counts for an empty candidate set. Count distinct supporting records per candidate.
+**Current review of the Rattle check**  No-candidate reports cannot also describe candidate failures or positive per-candidate counts. Check the underlying records separately.
 
-**Interpretation**  No-candidate reports cannot also describe candidate failures or positive per-candidate counts. Check the underlying records separately.
+**Recorded Rattle scope**  Check that a practice search reports no recurrence or identifies candidates backed by repeated observations and contexts before naming, without inferring their worth as rules. Use zero counts for an empty candidate set. Count distinct supporting records per candidate.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L399) · `./sema coverage PatternEmergence`
+[Clause review](../../verification/rattle/coverage.jsonl#L399) · `./sema coverage PatternEmergence` · `./sema claims PatternEmergence`
 
 **Supersedes (prior versions).**
 - `PatternEmergence#6b39`
@@ -28881,9 +28884,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** ContrastClass fixes a why-question's alternative, Reframe changes framing openly, Termdrift tracks a shifting term, and QuestionSubstitution is an easier question answered in place of the one asked.
 
-**Rattle check**  Flag a response offered as settling a harder question while answering a different easier one without disclosure, leaving semantic identity and difficulty to reviewers.
+**Current review of the Rattle check**  Flag a response offered as settling a harder question while answering a different easier one without disclosure, leaving semantic identity and difficulty to reviewers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L434) · `./sema coverage QuestionSubstitution`
+[Clause review](../../verification/rattle/coverage.jsonl#L434) · `./sema coverage QuestionSubstitution` · `./sema claims QuestionSubstitution`
 
 ---
 
@@ -28962,9 +28965,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Agent-loop primitive paired with ChainOfThought (pure reasoning), EventReact (reactive counterpart), and OODA (military-origin analogue). Foundational for LLM-agent architectures.
 
-**Rattle check**  For one recorded tool cycle check event order, call identity and a subsequent context update, without claiming the observation changed the plan appropriately.
+**Current review of the Rattle check**  For one recorded tool cycle check event order, call identity and a subsequent context update, without claiming the observation changed the plan appropriately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L442) · `./sema coverage ReAct`
+[Clause review](../../verification/rattle/coverage.jsonl#L442) · `./sema coverage ReAct` · `./sema claims ReAct`
 
 **Supersedes (prior versions).**
 - `ReAct#b487`
@@ -29046,9 +29049,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** PURE axis paired with Parsimony, Novelty, Expansive. Consumed by PURECheck. Compare with ExecutionManifest — Realizable is the feasibility judgment; ExecutionManifest is the runnable artifact.
 
-**Rattle check**  For a fully feasible rating check a grounded dependency order and an estimate within the stated budget, without proving the estimates or real-world availability.
+**Current review of the Rattle check**  For a fully feasible rating check a grounded dependency order and an estimate within the stated budget, without proving the estimates or real-world availability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L446) · `./sema coverage Realizable`
+[Clause review](../../verification/rattle/coverage.jsonl#L446) · `./sema coverage Realizable` · `./sema claims Realizable`
 
 **Supersedes (prior versions).**
 - `Realizable#cf00`
@@ -29137,9 +29140,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Orchestration layer paired with Think (the atomic op), ChainOfThought (linear topology), and GraphOfThought (DAG topology). Compare with Plan — Reason produces conclusions; Plan produces step sequences.
 
-**Rattle check**  For a recorded multistep run check budget, declared topology and absence of external actions apart from logging, without judging the conclusion.
+**Current review of the Rattle check**  For a recorded multistep run check budget, declared topology and absence of external actions apart from logging, without judging the conclusion.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L448) · `./sema coverage Reason`
+[Clause review](../../verification/rattle/coverage.jsonl#L448) · `./sema coverage Reason` · `./sema claims Reason`
 
 **Supersedes (prior versions).**
 - `Reason#3f24`
@@ -29211,9 +29214,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Solver-tree traversal paired with Decompose (the strategy), SolverTree (the structure), and DepthGovernor/MarginalValueRule (the governors). Compare with Ascend — RecursionDive goes down; Ascend (or compose) goes up.
 
-**Rattle check**  For one solver node require exactly one expansion ending in children or an atomic marker alone, without deciding whether further decomposition would help.
+**Current review of the Rattle check**  For one solver node require exactly one expansion ending in children or an atomic marker alone, without deciding whether further decomposition would help.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L454) · `./sema coverage RecursionDive`
+[Clause review](../../verification/rattle/coverage.jsonl#L454) · `./sema coverage RecursionDive` · `./sema claims RecursionDive`
 
 **Supersedes (prior versions).**
 - `RecursionDive#cda8`
@@ -29289,9 +29292,9 @@ _Note: Hypothetical example: a dashboard metric 'active users' is redefined from
 
 **In the family.** Investigation primitive paired with Causation (the semantic substrate), Bisect (which uses RecursiveRootCause's drill), and Why (the atomic question). Compare with Eliminate — RecursiveRootCause is causal drill; Eliminate is option-space narrowing.
 
-**Rattle check**  Require a connected chain within budget ending at an actionable root or axiom, leaving the direct causal force of each link unproven.
+**Current review of the Rattle check**  Require a connected chain within budget ending at an actionable root or axiom, leaving the direct causal force of each link unproven.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L455) · `./sema coverage RecursiveRootCause`
+[Clause review](../../verification/rattle/coverage.jsonl#L455) · `./sema coverage RecursiveRootCause` · `./sema claims RecursiveRootCause`
 
 **Supersedes (prior versions).**
 - `RecursiveRootCause#6dc1`
@@ -29361,9 +29364,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Iterative-improvement primitive that actively composes Critique and produces successive Artifact versions under a caller-declared Condition. PhasedRefinement is its direct layered consumer; Reflexion and EvaluatorOptimizer are related self- and two-role loops without current Refine dependencies. Compare with Optimize — Refine is qualitative and critique-guided; Optimize is quantitative and metric-guided.
 
-**Rattle check**  For one pass apply the stopping decision to the successor of the critiqued version and carry it forward on continuation, without judging the revision's merit.
+**Current review of the Rattle check**  For one pass apply the stopping decision to the successor of the critiqued version and carry it forward on continuation, without judging the revision's merit.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L458) · `./sema coverage Refine`
+[Clause review](../../verification/rattle/coverage.jsonl#L458) · `./sema coverage Refine` · `./sema claims Refine`
 
 **Supersedes (prior versions).**
 - `Refine#38d9`
@@ -29450,9 +29453,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** The post-failure self-critique pattern. Composed with `MetaCheck` (preventive), `WhyClimb` (abstraction-shift on persistent failure), `Reason` (the critique itself). Used by `OptimisticSolver` for post-hoc error correction.
 
-**Rattle check**  For a failed attempt require a saved critique in the retry context under the same model version, without establishing that the retry learned from it.
+**Current review of the Rattle check**  For a failed attempt require a saved critique in the retry context under the same model version, without establishing that the retry learned from it.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L460) · `./sema coverage Reflexion`
+[Clause review](../../verification/rattle/coverage.jsonl#L460) · `./sema coverage Reflexion` · `./sema claims Reflexion`
 
 **Supersedes (prior versions).**
 - `Reflexion#51b9`
@@ -29530,9 +29533,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Cognitive-move primitive paired with Invert (specific opposition move), Perspective (the substrate), and LateralOptimization (domain-switch variant). Compare with AntifragileInversion — Reframe is cognitive; AntifragileInversion is structural design. Patterns that build on it: Askwiden, Lensweave.
 
-**Rattle check**  Require a retained original, a distinct reformulation and a named transformation, while the improvement in problem framing remains a judgment.
+**Current review of the Rattle check**  Require a retained original, a distinct reformulation and a named transformation, while the improvement in problem framing remains a judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L461) · `./sema coverage Reframe`
+[Clause review](../../verification/rattle/coverage.jsonl#L461) · `./sema coverage Reframe` · `./sema claims Reframe`
 
 **Supersedes (prior versions).**
 - `Reframe#ba00`
@@ -29623,9 +29626,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Interpretation primitive paired with Interpret (the verb), FrameSpec (the output), and ProblemFramer (the role). Compare with ManifestPlanning — RequestFraming is 'understand the ask'; ManifestPlanning is 'plan the solution.'
 
-**Rattle check**  At frame creation require prior context, explicit constraints, assumptions and success criteria with no execution spend, while the user's intended meaning still needs confirmation.
+**Current review of the Rattle check**  At frame creation require prior context, explicit constraints, assumptions and success criteria with no execution spend, while the user's intended meaning still needs confirmation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L471) · `./sema coverage RequestFraming`
+[Clause review](../../verification/rattle/coverage.jsonl#L471) · `./sema coverage RequestFraming` · `./sema claims RequestFraming`
 
 **Extends (exact parent).** `sema:Interpret#mh:SHA-256:98b9bc57a5eeb7dc01599404ed2aabc5254d959a0a57b0377fb47c0a2aa26d29`
 
@@ -29696,9 +29699,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** RepresentationSwap changes modality to reveal errors, Gainmark lists additions, and Roundtrace exposes assumptions by returning home.
 
-**Rattle check**  Require a changed representation and return, comparison with the actual original and one classification per reported difference. Inspect assumptions, noise and shared blind spots separately.
+**Current review of the Rattle check**  Require a changed representation and return, comparison with the actual original and one classification per reported difference. Inspect assumptions, noise and shared blind spots separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L492) · `./sema coverage Roundtrace`
+[Clause review](../../verification/rattle/coverage.jsonl#L492) · `./sema coverage Roundtrace` · `./sema claims Roundtrace`
 
 ---
 
@@ -29763,9 +29766,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** DecompositionGate tests a carve's dimensions, MECE defines a clean partition, Labelsqueeze flags single-label forcing, and RoutingSanityCheck routes sample tasks through a carve before it is kept. Patterns that build on it: ConceptualDecomposition.
 
-**Rattle check**  For a retained split require prior task routing and a warning for any unplaced or multiply matched part, without ruling out a tailored sample.
+**Current review of the Rattle check**  For a retained split require prior task routing and a warning for any unplaced or multiply matched part, without ruling out a tailored sample.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L494) · `./sema coverage RoutingSanityCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L494) · `./sema coverage RoutingSanityCheck` · `./sema claims RoutingSanityCheck`
 
 ---
 
@@ -29832,9 +29835,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Variance-reduction primitive paired with Parallelize (Voting mode), Aggregate (the final step), and Think (the sampled operation). Compare with PerspectiveEnsemble — SelfConsistency varies via temperature; PerspectiveEnsemble varies via persona.
 
-**Rattle check**  For unweighted plurality require at least three reported runs on one query with no cross reads. Check feasible top-two counts allowing ties and a zero runner-up only for unanimity. Inspect the full tally, independence and correctness.
+**Current review of the Rattle check**  For unweighted plurality require at least three reported runs on one query with no cross reads. Check feasible top-two counts allowing ties and a zero runner-up only for unanimity. Inspect the full tally, independence and correctness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L510) · `./sema coverage SelfConsistency`
+[Clause review](../../verification/rattle/coverage.jsonl#L510) · `./sema coverage SelfConsistency` · `./sema claims SelfConsistency`
 
 **Supersedes (prior versions).**
 - `SelfConsistency#543d`
@@ -29905,9 +29908,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** OntologyAdapt restructures categories after a misfit, and Sunsetkind retires categories; Situfit checks one moment against one category before acting.
 
-**Rattle check**  For disjoint feature verdicts check consistent counts and report zero for any absence, one for unresolved uncertainty alone or two for all present. Review which features matter and how they were judged.
+**Current review of the Rattle check**  For disjoint feature verdicts check consistent counts and report zero for any absence, one for unresolved uncertainty alone or two for all present. Review which features matter and how they were judged.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L525) · `./sema coverage Situfit`
+[Clause review](../../verification/rattle/coverage.jsonl#L525) · `./sema coverage Situfit` · `./sema claims Situfit`
 
 ---
 
@@ -29972,9 +29975,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Parallel-reasoning pattern paired with Skeleton (the topology), Decompose (the outline step), and ChainOfThought (the serial counterpart). Compare with GraphOfThought — SkeletonOfThought is parallel-flat; GraphOfThought is DAG-structured.
 
-**Rattle check**  For one observed parallel run require distinct outline points expanded, a feasible peak count and ordered outline, expansion and assembly events. Check actual concurrence, independence and coherence separately.
+**Current review of the Rattle check**  For one observed parallel run require distinct outline points expanded, a feasible peak count and ordered outline, expansion and assembly events. Check actual concurrence, independence and coherence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L527) · `./sema coverage SkeletonOfThought`
+[Clause review](../../verification/rattle/coverage.jsonl#L527) · `./sema coverage SkeletonOfThought` · `./sema claims SkeletonOfThought`
 
 **Supersedes (prior versions).**
 - `SkeletonOfThought#d99a`
@@ -30077,9 +30080,9 @@ _Note: Artifact is immutable and content-addressed, so each pass produces a succ
 
 **In the family.** Clarification primitive paired with Understand (the goal), Interpret (the substrate), and HumanApprove (the human-in-loop counterpart). Compare with SelfReminder — SocraticLoop clarifies upstream; SelfReminder constrains downstream.
 
-**Rattle check**  For a completed questioning cycle require one or more focused questions and either confidence above threshold or a recorded fallback at the cap. Use basis points. Review calibration and unresolved issues separately.
+**Current review of the Rattle check**  For a completed questioning cycle require one or more focused questions and either confidence above threshold or a recorded fallback at the cap. Use basis points. Review calibration and unresolved issues separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L529) · `./sema coverage SocraticLoop`
+[Clause review](../../verification/rattle/coverage.jsonl#L529) · `./sema coverage SocraticLoop` · `./sema claims SocraticLoop`
 
 **Supersedes (prior versions).**
 - `SocraticLoop#70fc`
@@ -30162,9 +30165,9 @@ _Note: ConceptualDecomposition is the general method, whose parts are the dimens
 
 **In the family.** The cognitive verb at the heart of the FI architecture. Located first by `MandatoryAbstraction`, gated by `DecompositionGate`, screened by `RoutingSanityCheck`, bound by `CompositionEdge`, deepened under `MarginalValueRule` and recomposed by `Synthesis`. Produces children that conform to the `Solver` interface. The move that differentiates FI from flat task delegation.
 
-**Rattle check**  Require framing then location before carving and testing. Count distinct children passing both Manifest and Execute probes before acceptance and passing the decomposition gate. Review the probes, actual delegatability, synthesis and completeness.
+**Current review of the Rattle check**  Require framing then location before carving and testing. Count distinct children passing both Manifest and Execute probes before acceptance and passing the decomposition gate. Review the probes, actual delegatability, synthesis and completeness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L532) · `./sema coverage SolverDecomposition`
+[Clause review](../../verification/rattle/coverage.jsonl#L532) · `./sema coverage SolverDecomposition` · `./sema claims SolverDecomposition`
 
 **Extends (exact parent).** `sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264`
 
@@ -30243,9 +30246,9 @@ _Note: Hypothetical example: a company maps each article of a data-protection re
 
 **In the family.** Spec is what is bound, Verification checks against the binding, SpecIntentCheck asks whether the bound version is right, MeaningChangeSweep handles a change of meaning, and Trace records provenance.
 
-**Rattle check**  Check one pinned source per rule, two-way coverage including recorded deviations and rechecking before acceptance of changes, without determining implementation conformance.
+**Current review of the Rattle check**  Check one pinned source per rule, two-way coverage including recorded deviations and rechecking before acceptance of changes, without determining implementation conformance.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L539) · `./sema coverage SpecBinding`
+[Clause review](../../verification/rattle/coverage.jsonl#L539) · `./sema coverage SpecBinding` · `./sema claims SpecBinding`
 
 ---
 
@@ -30316,9 +30319,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** SpecBinding binds code to a pinned specification, Verification checks conformance, SpecIntentCheck checks the specification against intent, and BoundaryReview tests stated limits against practice.
 
-**Rattle check**  Before reporting validation require consequences shown to the intent holder for this version, no unresolved surprises or rejection and separate conformance reporting, without guaranteeing complete consequences.
+**Current review of the Rattle check**  Before reporting validation require consequences shown to the intent holder for this version, no unresolved surprises or rejection and separate conformance reporting, without guaranteeing complete consequences.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L540) · `./sema coverage SpecIntentCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L540) · `./sema coverage SpecIntentCheck` · `./sema claims SpecIntentCheck`
 
 ---
 
@@ -30393,9 +30396,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Instantiation primitive paired with Generalize (the reverse), Specify (synonym), and Expansive (the PURE judge). Compare with Generalize — Specialize narrows, Generalize broadens.
 
-**Rattle check**  For enumerated specialized inputs require domain containment and coverage of all inherited constraints. Count each distinct parent constraint once and report local checks separately.
+**Current review of the Rattle check**  For enumerated specialized inputs require domain containment and coverage of all inherited constraints. Count each distinct parent constraint once and report local checks separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L542) · `./sema coverage Specialize`
+[Clause review](../../verification/rattle/coverage.jsonl#L542) · `./sema coverage Specialize` · `./sema claims Specialize`
 
 **Supersedes (prior versions).**
 - `Specialize#0a09`
@@ -30463,9 +30466,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Loop iterates execution, Revisance revises views, and Spiralback governs returns to ideas.
 
-**Rattle check**  A revisit must identify new input and its effect or be explicitly classified as repetition, while genuine novelty needs interpretation.
+**Current review of the Rattle check**  A revisit must identify new input and its effect or be explicitly classified as repetition, while genuine novelty needs interpretation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L544) · `./sema coverage Spiralback`
+[Clause review](../../verification/rattle/coverage.jsonl#L544) · `./sema coverage Spiralback` · `./sema claims Spiralback`
 
 ---
 
@@ -30529,9 +30532,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** SourceEvaluate weighs testimony; Prestigeloan limits standing to its domain; Motivejump keeps motives out of the assessment of reasoning.
 
-**Rattle check**  Check blind assessment before attribution and an unchanged reasoning score after disclosure, limiting reweighting to testimony without ruling out indirect identity cues.
+**Current review of the Rattle check**  Check blind assessment before attribution and an unchanged reasoning score after disclosure, limiting reweighting to testimony without ruling out indirect identity cues.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L553) · `./sema coverage Statuslens`
+[Clause review](../../verification/rattle/coverage.jsonl#L553) · `./sema coverage Statuslens` · `./sema claims Statuslens`
 
 ---
 
@@ -30637,9 +30640,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** The single-agent rigorous-self-critique pattern. `Critique` constructs the opposition, `Judge` qualifies its adequacy, and `Check` evaluates the conclusion's robustness. Paired with `AdversarialSteel` (separate green/red advocates and a third judge) and `RedTeam` (hostile adversarial review).
 
-**Rattle check**  For release require a scored objection to the target claim meeting the basis-point threshold before a separate verified robustness result, without judging opposition quality.
+**Current review of the Rattle check**  For release require a scored objection to the target claim meeting the basis-point threshold before a separate verified robustness result, without judging opposition quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L554) · `./sema coverage SteelmanCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L554) · `./sema coverage SteelmanCheck` · `./sema claims SteelmanCheck`
 
 **Supersedes (prior versions).**
 - `SteelmanCheck#4f4c`
@@ -30738,11 +30741,11 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Meta-cognitive primitive paired with Reframe (the outcome), FirstPrinciples (the extreme), and Think (the substrate). Compare with Reframe — StepBack gains altitude; Reframe changes perspective at the same altitude.
 
-**Rattle check**  Require a bounded ascent, a principle identified before resumption and return to the original problem, while the level and usefulness of the abstraction need review. The supplied limit must be from 1 through 5 levels inclusive.
+**Current review of the Rattle check**  Even a short climb needs an in-range ascent cap. Check the underlying records separately.
 
-**Interpretation**  Even a short climb needs an in-range ascent cap. Check the underlying records separately.
+**Recorded Rattle scope**  Require a bounded ascent, a principle identified before resumption and return to the original problem, while the level and usefulness of the abstraction need review. The supplied limit must be from 1 through 5 levels inclusive.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L557) · `./sema coverage StepBack`
+[Clause review](../../verification/rattle/coverage.jsonl#L557) · `./sema coverage StepBack` · `./sema claims StepBack`
 
 **Supersedes (prior versions).**
 - `StepBack#b079`
@@ -30844,11 +30847,11 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Reading-strategy primitive paired with Search (retrieval), Read (the act), and Summary (the consumption output). Compare with DeepResearch — StrategicReading is single-doc; DeepResearch is multi-source.
 
-**Rattle check**  For a large document compare unique units read with total units in the same measure. Require the outline before the first body read and explicit approval at or above ten percent. Check event provenance and relevance separately.
+**Current review of the Rattle check**  Checks ordering and an exact read budget from counts. The selection of high-value passages needs review.
 
-**Interpretation**  Checks ordering and an exact read budget from counts. The selection of high-value passages needs review.
+**Recorded Rattle scope**  For a large document compare unique units read with total units in the same measure. Require the outline before the first body read and explicit approval at or above ten percent. Check event provenance and relevance separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L560) · `./sema coverage StrategicReading`
+[Clause review](../../verification/rattle/coverage.jsonl#L560) · `./sema coverage StrategicReading` · `./sema claims StrategicReading`
 
 **Supersedes (prior versions).**
 - `StrategicReading#ef92`
@@ -30921,9 +30924,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Cognitive-compression primitive paired with Compress (size focus), ChunkMerge (structural compression), and ContextCompress (memory management). Compare with Extract — Summarize preserves structure; Extract pulls pieces. Patterns that build on it: Lucence.
 
-**Rattle check**  Check a smaller nonempty output, higher reported information density under one metric and no identified unsupported addition. Review meaning, omissions and actual density separately.
+**Current review of the Rattle check**  Check a smaller nonempty output, higher reported information density under one metric and no identified unsupported addition. Review meaning, omissions and actual density separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L568) · `./sema coverage Summarize`
+[Clause review](../../verification/rattle/coverage.jsonl#L568) · `./sema coverage Summarize` · `./sema claims Summarize`
 
 **Supersedes (prior versions).**
 - `Summarize#6a00`
@@ -30991,9 +30994,9 @@ _Note: Hypothetical example: a grant-allocation formula is checked by computing 
 
 **In the family.** Foundational primitive paired with Analysis (the opposite), Compose (structured synthesis), and Emergence (spontaneous synthesis). Compare with ConceptBlend — Synthesis is general; ConceptBlend is cross-domain.
 
-**Rattle check**  Require a single artifact joining named parts with an identified assertion beyond every individual part, leaving novelty and coherence to review.
+**Current review of the Rattle check**  Require a single artifact joining named parts with an identified assertion beyond every individual part, leaving novelty and coherence to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L579) · `./sema coverage Synthesis`
+[Clause review](../../verification/rattle/coverage.jsonl#L579) · `./sema coverage Synthesis` · `./sema claims Synthesis`
 
 **Supersedes (prior versions).**
 - `Synthesis#3252`
@@ -31062,9 +31065,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Meaningpause settles words in dialogue, Interpret records contexts, and Termdrift tracks terms through a text.
 
-**Rattle check**  For a later use with a different annotated sense require a flag and explanation or separate term, leaving identification of a semantic shift open.
+**Current review of the Rattle check**  For a later use with a different annotated sense require a flag and explanation or separate term, leaving identification of a semantic shift open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L588) · `./sema coverage Termdrift`
+[Clause review](../../verification/rattle/coverage.jsonl#L588) · `./sema coverage Termdrift` · `./sema claims Termdrift`
 
 ---
 
@@ -31137,9 +31140,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Foundational cognitive primitive paired with Reason (multi-step), ChainOfThought (serial composition), and Think specializations (GraphOfThought, SkeletonOfThought).
 
-**Rattle check**  A single inference in a monitored environment receives context, yields one datum and emits no external writes, while derivability still needs review.
+**Current review of the Rattle check**  A single inference in a monitored environment receives context, yields one datum and emits no external writes, while derivability still needs review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L590) · `./sema coverage Think`
+[Clause review](../../verification/rattle/coverage.jsonl#L590) · `./sema coverage Think` · `./sema claims Think`
 
 **Supersedes (prior versions).**
 - `Think#e1bd`
@@ -31224,9 +31227,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Conversion primitive paired with Interpret (abstraction-level change), Compress (size-reduction), and RepresentationSwap (orthogonal-modality variant). Compare with Interpret — Translate preserves abstraction; Interpret changes it. Patterns that build on it: Gainmark.
 
-**Rattle check**  Check declared schema conformance and bidirectional coverage of the supplied content units with no selective omission, without establishing semantic equivalence.
+**Current review of the Rattle check**  Check declared schema conformance and bidirectional coverage of the supplied content units with no selective omission, without establishing semantic equivalence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L604) · `./sema coverage Translate`
+[Clause review](../../verification/rattle/coverage.jsonl#L604) · `./sema coverage Translate` · `./sema claims Translate`
 
 **Supersedes (prior versions).**
 - `Translate#e75d`
@@ -31312,11 +31315,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Reasoning primitive paired with ChainOfThought (linear), GraphOfThought (DAG), and Tree (topology). Compare with BeamSearch — TreeOfThoughts explores fully; BeamSearch truncates.
 
-**Rattle check**  For a rooted acyclic search check reachability, single parentage and declared branching and depth caps, without judging pruning quality. Depth counts edges from the root.
+**Current review of the Rattle check**  An observed child requires positive depth and a positive depth requires a child. Check the underlying records separately.
 
-**Interpretation**  An observed child requires positive depth and a positive depth requires a child. Check the underlying records separately.
+**Recorded Rattle scope**  For a rooted acyclic search check reachability, single parentage and declared branching and depth caps, without judging pruning quality. Depth counts edges from the root.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L607) · `./sema coverage TreeOfThoughts`
+[Clause review](../../verification/rattle/coverage.jsonl#L607) · `./sema coverage TreeOfThoughts` · `./sema claims TreeOfThoughts`
 
 **Supersedes (prior versions).**
 - `TreeOfThoughts#581a`
@@ -31386,9 +31389,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Dialectic synthesizes, TensionHold suspends until resolved, and Twoledger separates a frame's usefulness from its truth; Twinread keeps two frames in use together.
 
-**Rattle check**  Require two retained readings of one source with reciprocal corrections and recorded open conflicts, while interpretive quality remains uncertain.
+**Current review of the Rattle check**  Require two retained readings of one source with reciprocal corrections and recorded open conflicts, while interpretive quality remains uncertain.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L612) · `./sema coverage Twinread`
+[Clause review](../../verification/rattle/coverage.jsonl#L612) · `./sema coverage Twinread` · `./sema claims Twinread`
 
 **Supersedes (prior versions).**
 - `Twinread#c4a5`
@@ -31458,9 +31461,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Reframe chooses a new perspective, EpistemicCascade grades assurance, and Assumption marks what is held provisionally. Twoledger governs what adopting a perspective is allowed to do to belief.
 
-**Rattle check**  Check separate adoption benefits and per-claim assurance with changes only after checks, leaving the quality of each warrant open.
+**Current review of the Rattle check**  Check separate adoption benefits and per-claim assurance with changes only after checks, leaving the quality of each warrant open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L613) · `./sema coverage Twoledger`
+[Clause review](../../verification/rattle/coverage.jsonl#L613) · `./sema coverage Twoledger` · `./sema claims Twoledger`
 
 **Supersedes (prior versions).**
 - `Twoledger#a560`
@@ -31538,9 +31541,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Epistemic-status primitive paired with Certain, Speculation, Hypothesis. Compare with Assumption — Uncertain is void-of-evidence; Assumption is provisional-truth. Patterns that build on it: Doubtshelter.
 
-**Rattle check**  For a named evidence gap require zero confidence and high-priority investigation of the same target without asserting absence, leaving actual evidence availability open.
+**Current review of the Rattle check**  For a named evidence gap require zero confidence and high-priority investigation of the same target without asserting absence, leaving actual evidence availability open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L615) · `./sema coverage Uncertain`
+[Clause review](../../verification/rattle/coverage.jsonl#L615) · `./sema coverage Uncertain` · `./sema claims Uncertain`
 
 **Supersedes (prior versions).**
 - `Uncertain#b159`
@@ -31606,9 +31609,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Cognitive primitive paired with Interpret (semantic application), Parse (syntactic), and Model (the outcome). Compare with Think — Understand is the outcome; Think is the atomic op.
 
-**Rattle check**  Require an identifiable subject, context, explanatory links and a task standard for assessing the model, while adequacy and causal understanding need judgment.
+**Current review of the Rattle check**  Require an identifiable subject, context, explanatory links and a task standard for assessing the model, while adequacy and causal understanding need judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L617) · `./sema coverage Understand`
+[Clause review](../../verification/rattle/coverage.jsonl#L617) · `./sema coverage Understand` · `./sema claims Understand`
 
 **Supersedes (prior versions).**
 - `Understand#96d4`
@@ -31685,9 +31688,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Process primitive paired with Validate (spec-focused), Check (the verb), and Audit (durable output). Compare with Falsification — Verification confirms; Falsification denies. Patterns that build on it: Leapsettle.
 
-**Rattle check**  For a preexisting claim copy the supplied three-way result unchanged, including unknown, and name its reference, without proving the check was sound.
+**Current review of the Rattle check**  For a preexisting claim copy the supplied three-way result unchanged, including unknown, and name its reference, without proving the check was sound.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L628) · `./sema coverage Verification`
+[Clause review](../../verification/rattle/coverage.jsonl#L628) · `./sema coverage Verification` · `./sema claims Verification`
 
 **Supersedes (prior versions).**
 - `Verification#eb28`
@@ -31755,9 +31758,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Almostnot sharpens by near misses, Morphproof by invariance, and Webtrace by neighbourhood. The prior-art search used for every card here is a webtrace.
 
-**Rattle check**  For a concept with known neighbors require all three lists before reliance and a separating comparison for each distinct confusable concept. Inspect the comparisons and search coverage independently.
+**Current review of the Rattle check**  For a concept with known neighbors require all three lists before reliance and a separating comparison for each distinct confusable concept. Inspect the comparisons and search coverage independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L634) · `./sema coverage Webtrace`
+[Clause review](../../verification/rattle/coverage.jsonl#L634) · `./sema coverage Webtrace` · `./sema claims Webtrace`
 
 ---
 
@@ -31835,9 +31838,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The abstraction-ascent cognitive pattern. Paired with `FirstPrinciples` (the complementary descent to irreducibles), `Reframe` (the lateral move). Used by root-cause analysis workflows; composed with `Reason` primitive.
 
-**Rattle check**  For one widening step under the stated two-stop policy halt at a value judgment or physical limit, without establishing maximal actionable scope.
+**Current review of the Rattle check**  For one widening step under the stated two-stop policy halt at a value judgment or physical limit, without establishing maximal actionable scope.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L635) · `./sema coverage WhyClimb`
+[Clause review](../../verification/rattle/coverage.jsonl#L635) · `./sema coverage WhyClimb` · `./sema claims WhyClimb`
 
 **Supersedes (prior versions).**
 - `WhyClimb#156a`
@@ -31912,9 +31915,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** EpistemicROI prices information against the decision it would change, Reasonbridge explains one decision for each value set, EvidenceUnderdetermination is the open state, DistinguishingTest separates the explanations when their next steps differ, and ActionConvergence is one next action that every open explanation calls for.
 
-**Rattle check**  Require the same immediate step under every open explanation. Agreement alone cannot settle the cause or justify a permanent remedy. Assess the actual recommendations and any separate remedy evidence.
+**Current review of the Rattle check**  Require the same immediate step under every open explanation. Agreement alone cannot settle the cause or justify a permanent remedy. Assess the actual recommendations and any separate remedy evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L6) · `./sema coverage ActionConvergence`
+[Clause review](../../verification/rattle/coverage.jsonl#L6) · `./sema coverage ActionConvergence` · `./sema claims ActionConvergence`
 
 ---
 
@@ -31990,9 +31993,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The adversarial-safe cousin of `SteelmanCheck`. Structural separation (three agents) defeats the Strawman Waltz. Uses `Judge` as the verdict-renderer; composes with `RedTeam` at the policy layer. The Tier 1 adversarial-hardening pattern in the reasoning family.
 
-**Rattle check**  Checks debate prerequisites while the quality and strength of each argument require judgment.
+**Current review of the Rattle check**  Checks debate prerequisites while the quality and strength of each argument require judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L9) · `./sema coverage AdversarialSteel`
+[Clause review](../../verification/rattle/coverage.jsonl#L9) · `./sema coverage AdversarialSteel` · `./sema claims AdversarialSteel`
 
 **Supersedes (prior versions).**
 - `AdversarialSteel#35f0`
@@ -32088,9 +32091,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The intent-bearing cognitive unit. Composed from `Actor` (execution capability), `Observe` (perception), `Think` (reasoning), `Act` (execution), `Goal` (objective), `Identity` (persistence). Takes on `Solver` roles for specific tasks. Paired with `AgentProtocol` when coordinating with other Agents.
 
-**Rattle check**  One cycle needs an objective, alternatives and a stable identity, but the evidence cannot establish autonomy.
+**Current review of the Rattle check**  One cycle needs an objective, alternatives and a stable identity, but the evidence cannot establish autonomy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L11) · `./sema coverage Agent`
+[Clause review](../../verification/rattle/coverage.jsonl#L11) · `./sema coverage Agent` · `./sema claims Agent`
 
 **Supersedes (prior versions).**
 - `Agent#aaec`
@@ -32170,9 +32173,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Part of the creative-reasoning cluster with ConceptBlend, Reframe, and Metaphor. Draws on LatentAttachment as its search substrate. Where AnalogyBridge maps source onto target, ConceptBlend fuses them into a third; the pattern boundary is real but narrow. Adjacent to AntifragileInversion which is a specific applied analogy (biological antifragility mapped onto system design). Patterns that build on it: Analogysnap.
 
-**Rattle check**  Checks coverage of an externally identified set of necessary relations without judging analogy quality.
+**Current review of the Rattle check**  Checks coverage of an externally identified set of necessary relations without judging analogy quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L19) · `./sema coverage AnalogyBridge`
+[Clause review](../../verification/rattle/coverage.jsonl#L19) · `./sema coverage AnalogyBridge` · `./sema claims AnalogyBridge`
 
 **Supersedes (prior versions).**
 - `AnalogyBridge#bff7`
@@ -32252,9 +32255,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Sits in the design-cognition corner alongside Reframe, ConstraintAsFeature, and FirstPrinciples. AnalogyBridge is its underpinning (biological → engineered). Compare with PhaseTransition (system state change under load) which is closer to a physical description; AntifragileInversion is the prescriptive design move that exploits that kind of nonlinearity.
 
-**Rattle check**  Tests one measured shock with an attested causal role without inferring convexity everywhere.
+**Current review of the Rattle check**  Tests one measured shock with an attested causal role without inferring convexity everywhere.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L23) · `./sema coverage AntifragileInversion`
+[Clause review](../../verification/rattle/coverage.jsonl#L23) · `./sema coverage AntifragileInversion` · `./sema claims AntifragileInversion`
 
 **Supersedes (prior versions).**
 - `AntifragileInversion#6b0e`
@@ -32337,11 +32340,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Search-family sibling of Bisect (O(log n) partition), TreeSearch (depth first), and Discover (the parent verb). Used as a subroutine by PolymorphicSolver when evaluating multiple strategies in parallel. Compare with MonteCarloTreeSearch — BeamSearch is deterministic breadth-limited, MCTS is stochastic with an exploration/exploitation balance.
 
-**Rattle check**  Tests the beam bound and rank cut with higher scores better and populated partitions when comparing. At a completed ranking step all eligible successors are either active or discarded. Terminal steps can have no successors.
+**Current review of the Rattle check**  A top-k selection cannot discard an available candidate while leaving a slot empty. Apply the declared width range. Check the underlying records separately.
 
-**Interpretation**  A top-k selection cannot discard an available candidate while leaving a slot empty. Apply the declared width range. Check the underlying records separately.
+**Recorded Rattle scope**  Tests the beam bound and rank cut with higher scores better and populated partitions when comparing. At a completed ranking step all eligible successors are either active or discarded. Terminal steps can have no successors.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L43) · `./sema coverage BeamSearch`
+[Clause review](../../verification/rattle/coverage.jsonl#L43) · `./sema coverage BeamSearch` · `./sema claims BeamSearch`
 
 **Supersedes (prior versions).**
 - `BeamSearch#d2fb`
@@ -32412,9 +32415,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Constraint states limits, ScopeFreeze locks them, and BoundaryReview tests them against practice; Limitblur names the blurring it tests for.
 
-**Rattle check**  Checks the schedule and tally of resolved disagreements, assuming each resolution enforces or revises the limit.
+**Current review of the Rattle check**  Checks the schedule and tally of resolved disagreements, assuming each resolution enforces or revises the limit.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L52) · `./sema coverage BoundaryReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L52) · `./sema coverage BoundaryReview` · `./sema claims BoundaryReview`
 
 ---
 
@@ -32477,9 +32480,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** MarginalValueRule and OptimalStop decide stopping; Risk carries the triggers; Brakegrow makes progress generate them.
 
-**Rattle check**  Checks the evidence trail for each step, leaving the prediction of harm to the reviewer.
+**Current review of the Rattle check**  Checks the evidence trail for each step, leaving the prediction of harm to the reviewer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L55) · `./sema coverage Brakegrow`
+[Clause review](../../verification/rattle/coverage.jsonl#L55) · `./sema coverage Brakegrow` · `./sema claims Brakegrow`
 
 ---
 
@@ -32559,11 +32562,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Transactional sibling of LatticeCommit (CRDT-style eventual consistency), AnchorDrop (emergency checkpointing), and Handoff (atomic transfer). The copy-on-write/READY-then-COMMIT shape is directly borrowed from two-phase commit protocols. Compare with AtomicBid — Bubble is heavy (all-or-nothing), AtomicBid is light (fire-and-compensate); they're opposite ends of the coordination-safety spectrum.
 
-**Rattle check**  For a single trial check isolation before the decision and the reported outcome. Code 0 is active, 1 commits on unanimous readiness before expiry, and 2 rolls back on abort or expiry. Verify participant identities and actual rollback or atomic commit separately.
+**Current review of the Rattle check**  Checks pre-decision isolation, vote arithmetic, expiry and the outcome. It cannot observe side effects or recovery.
 
-**Interpretation**  Checks pre-decision isolation, vote arithmetic, expiry and the outcome. It cannot observe side effects or recovery.
+**Recorded Rattle scope**  For a single trial check isolation before the decision and the reported outcome. Code 0 is active, 1 commits on unanimous readiness before expiry, and 2 rolls back on abort or expiry. Verify participant identities and actual rollback or atomic commit separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L59) · `./sema coverage Bubble`
+[Clause review](../../verification/rattle/coverage.jsonl#L59) · `./sema coverage Bubble` · `./sema claims Bubble`
 
 **Supersedes (prior versions).**
 - `Bubble#eb9a`
@@ -32659,9 +32662,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Sibling of Plan (the precursor) and Rollout (the successor). Part of the deliberate-execution family with FirstPrinciples, Sketch, and Experiment. Compare with Canary — Build is a prototype of the artifact itself; Canary is a prototype of the execution path. Both de-risk before committing, on different axes.
 
-**Rattle check**  Check prototype spend against the configured fraction of the full commitment in common units and require planned risk targets. Audit the estimate, risk importance and the separate decision to keep prototyping.
+**Current review of the Rattle check**  Check prototype spend against the configured fraction of the full commitment in common units and require planned risk targets. Audit the estimate, risk importance and the separate decision to keep prototyping.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L61) · `./sema coverage Build`
+[Clause review](../../verification/rattle/coverage.jsonl#L61) · `./sema coverage Build` · `./sema claims Build`
 
 **Supersedes (prior versions).**
 - `Build#00f3`
@@ -32768,9 +32771,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Information-theoretic sibling of Compress (explicit reduction), Abstraction (the output), and Parsimony (the goal). Compare with EntropyPump — both manipulate information content to drive cognition; EntropyPump injects, CapacityPressure constrains. Sits in the rare corner of the library devoted to representation engineering.
 
-**Rattle check**  Checks an explicit bottleneck in comparable units with external assessment of loss and utility.
+**Current review of the Rattle check**  Checks an explicit bottleneck in comparable units with external assessment of loss and utility.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L67) · `./sema coverage CapacityPressure`
+[Clause review](../../verification/rattle/coverage.jsonl#L67) · `./sema coverage CapacityPressure` · `./sema claims CapacityPressure`
 
 **Supersedes (prior versions).**
 - `CapacityPressure#739d`
@@ -32875,11 +32878,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** A stance-pattern sibling of Promise, Oath, Contract, and Sign. Uses OathBind as its substrate. Compare with Constitution (community-level commitment) — CommitmentDevice is self-to-self, Constitution is we-to-us. Pairs with Compensate for the unhappy path when commitments must be broken despite the cost.
 
-**Rattle check**  Compares values in the same units given an assessment of enforceability and temptation.
+**Current review of the Rattle check**  This tests deterrence at one valuation. A binding commitment can fail the test if temptation grows. Check ongoing enforceability and actual incentives separately.
 
-**Interpretation**  This tests deterrence at one valuation. A binding commitment can fail the test if temptation grows. Check ongoing enforceability and actual incentives separately.
+**Recorded Rattle scope**  Compares values in the same units given an assessment of enforceability and temptation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L91) · `./sema coverage CommitmentDevice`
+[Clause review](../../verification/rattle/coverage.jsonl#L91) · `./sema coverage CommitmentDevice` · `./sema claims CommitmentDevice`
 
 **Supersedes (prior versions).**
 - `CommitmentDevice#074b`
@@ -32966,9 +32969,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Pairs with Decompose (the inverse), Combine (the physical assembly step), and PromptChain (the substrate for many agent compositions). Compare with Aggregate — Compose assembles structurally, Aggregate reduces numerically; both collapse many-into-one, on different axes.
 
-**Rattle check**  Integration needs compatible interfaces and whole-problem tests whose adequacy remains external.
+**Current review of the Rattle check**  Integration needs compatible interfaces and whole-problem tests whose adequacy remains external.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L96) · `./sema coverage Compose`
+[Clause review](../../verification/rattle/coverage.jsonl#L96) · `./sema coverage Compose` · `./sema claims Compose`
 
 **Supersedes (prior versions).**
 - `Compose#10b7`
@@ -33088,9 +33091,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The cognitive-cost governor for the solver family. Composed with `Budget` (the conservation base), `MarginalValueRule` (the stopping decision), `Judge` (for evaluating whether a compute step produced proportional value). Held by `RootSolver` for top-level budget allocation.
 
-**Rattle check**  For a single budget ledger, include estimation in total cost and keep it within the supplied positive share of at most half the budget, in basis points. Use one cost unit. Assess expected value and return policy separately.
+**Current review of the Rattle check**  For a single budget ledger, include estimation in total cost and keep it within the supplied positive share of at most half the budget, in basis points. Use one cost unit. Assess expected value and return policy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L100) · `./sema coverage ComputeBudget`
+[Clause review](../../verification/rattle/coverage.jsonl#L100) · `./sema coverage ComputeBudget` · `./sema claims ComputeBudget`
 
 **Supersedes (prior versions).**
 - `ComputeBudget#3b98`
@@ -33178,9 +33181,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The combinatoric-novelty generator. Extends `AnalogyBridge` with fusion (not just mapping). Used in creative pipelines with `TriGate` for validity filtering. Composed with `Distance` for orthogonality checks. Sibling to `Synthesis` (combining conforming parts, not distant ones).
 
-**Rattle check**  Require distinct input and output identifiers, distance at least the minimum on a common scale and a reported realizability pass. A reader must still recognize a coherent fusion of both ideas.
+**Current review of the Rattle check**  Require distinct input and output identifiers, distance at least the minimum on a common scale and a reported realizability pass. A reader must still recognize a coherent fusion of both ideas.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L102) · `./sema coverage ConceptBlend`
+[Clause review](../../verification/rattle/coverage.jsonl#L102) · `./sema coverage ConceptBlend` · `./sema claims ConceptBlend`
 
 **Supersedes (prior versions).**
 - `ConceptBlend#22f2`
@@ -33244,9 +33247,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Assumption records an unverified premise. Prototype supplies a sample. This test deliberately holds one obstacle aside and looks for another.
 
-**Rattle check**  Checks the report for one substituted prerequisite, later steps attempted, every extra relaxation accounted for, no credit claimed for the substituted step and an invalid substitute marked inconclusive. A reviewer judges whether the substitute gave only its declared result.
+**Current review of the Rattle check**  Checks the report for one substituted prerequisite, later steps attempted, every extra relaxation accounted for, no credit claimed for the substituted step and an invalid substitute marked inconclusive. A reviewer judges whether the substitute gave only its declared result.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L105) · `./sema coverage ConditionalFeasibilityTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L105) · `./sema coverage ConditionalFeasibilityTest` · `./sema claims ConditionalFeasibilityTest`
 
 ---
 
@@ -33312,9 +33315,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Pairs with ContextFirst (read shared state first) as the pair of 'before you act' primitives. Uses Constraint as substrate. Compare with AcceptSpec — AcceptSpec is a post-hoc quality bar, ConstraintFirst is a pre-hoc container. Both enforce quality, at different operational points.
 
-**Rattle check**  Compares constraint versions, event order and edit counts within one generation pass.
+**Current review of the Rattle check**  Compares constraint versions, event order and edit counts within one generation pass.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L116) · `./sema coverage ConstraintFirst`
+[Clause review](../../verification/rattle/coverage.jsonl#L116) · `./sema coverage ConstraintFirst` · `./sema claims ConstraintFirst`
 
 **Supersedes (prior versions).**
 - `ConstraintFirst#10b8`
@@ -33390,9 +33393,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Planning family, paired with Plan (the main), PreMortem (the trigger-discovery move), and Recover. Compare with Compensate — ContingencyPlan is pre-planned response to anticipated failure; Compensate is generic rollback after unanticipated failure. Both handle failure, at different planning points.
 
-**Rattle check**  Check at least one identified critical assumption and a trigger-response pair for each. Multiple options for one assumption count once. Review actual disjointness, reserved resources and viability.
+**Current review of the Rattle check**  Check at least one identified critical assumption and a trigger-response pair for each. Multiple options for one assumption count once. Review actual disjointness, reserved resources and viability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L122) · `./sema coverage ContingencyPlan`
+[Clause review](../../verification/rattle/coverage.jsonl#L122) · `./sema coverage ContingencyPlan` · `./sema claims ContingencyPlan`
 
 **Supersedes (prior versions).**
 - `ContingencyPlan#61d3`
@@ -33458,9 +33461,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** DistinguishingTest selects observations to separate hypotheses. Belongbend compares private and public positions. This test grades movement in both directions against an independent answer key.
 
-**Rattle check**  Checks both groups against fixed initial answers and a prior standard, with abstentions and ungraded cases distinguished. Reviewers must check challenge quality and grading. Accurate reporting can pass even when performance deteriorates.
+**Current review of the Rattle check**  Checks both groups against fixed initial answers and a prior standard, with abstentions and ungraded cases distinguished. Reviewers must check challenge quality and grading. Accurate reporting can pass even when performance deteriorates.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L127) · `./sema coverage CorrectionSensitivityTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L127) · `./sema coverage CorrectionSensitivityTest` · `./sema claims CorrectionSensitivityTest`
 
 ---
 
@@ -33519,9 +33522,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Optimize tracks a chosen objective. This procedure checks the link between a proposed local saving and a measured system result, including a null result.
 
-**Rattle check**  Checks repeat measurements for one workload, its components and total, with shared, concurrent, unexplained and displaced costs accounted for. A reviewer judges comparability and whether any change exceeds normal variation.
+**Current review of the Rattle check**  Checks repeat measurements for one workload, its components and total, with shared, concurrent, unexplained and displaced costs accounted for. A reviewer judges comparability and whether any change exceeds normal variation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L130) · `./sema coverage CostBreakdownTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L130) · `./sema coverage CostBreakdownTest` · `./sema claims CostBreakdownTest`
 
 ---
 
@@ -33582,9 +33585,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Mode-pattern paired with Systematic (its convergent counterpart), ConceptBlend (a specific creative move), AnalogyBridge (another), and CreativeBlend. Compare with Abduction — Abduction produces hypotheses under constraints; Creative suspends constraints to explore. Both are generative, on different axes.
 
-**Rattle check**  Requires separate evidence for novelty and value without claiming to decide creativity.
+**Current review of the Rattle check**  Requires separate evidence for novelty and value without claiming to decide creativity.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L134) · `./sema coverage Creative`
+[Clause review](../../verification/rattle/coverage.jsonl#L134) · `./sema coverage Creative` · `./sema claims Creative`
 
 **Supersedes (prior versions).**
 - `Creative#c7e4`
@@ -33658,9 +33661,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Generative-strategy pattern paired with ConceptBlend (the fusion primitive), Check (the observational verifier), and Creative (the umbrella mode). NoiseInjection is an optional descendant tactic when its repetition trigger applies, not part of the parent contract. Compare with AnalogyBridge — AnalogyBridge maps one domain onto another; CreativeBlend fuses them.
 
-**Rattle check**  Requires separate novelty and value attestations for a fused candidate without supplying either judgment.
+**Current review of the Rattle check**  Requires separate novelty and value attestations for a fused candidate without supplying either judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L135) · `./sema coverage CreativeBlend`
+[Clause review](../../verification/rattle/coverage.jsonl#L135) · `./sema coverage CreativeBlend` · `./sema claims CreativeBlend`
 
 **Extends (exact parent).** `sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2`
 
@@ -33779,9 +33782,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Norm-formation primitive paired with Resonate (the soft signal substrate), Constitution (the hard-rule output), and Consensus (the validation step). Compare with PhaseTransition — Crystallize is the social/epistemic phase transition (norms formalizing); PhaseTransition is the general physics-inspired primitive.
 
-**Rattle check**  Checks a single complete state transition using supplied entropy measurements and consensus.
+**Current review of the Rattle check**  Checks a single complete state transition using supplied entropy measurements and consensus.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L141) · `./sema coverage Crystallize`
+[Clause review](../../verification/rattle/coverage.jsonl#L141) · `./sema coverage Crystallize` · `./sema claims Crystallize`
 
 **Supersedes (prior versions).**
 - `Crystallize#af68`
@@ -33849,9 +33852,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Axis-pattern paired with Broad (horizontal exploration) and Detail (specific refinement). Used by DeepResearch (the methodology). Compare with Recursion — Deep is the conceptual axis, Recursion is the mechanism; both go 'into' a node, at different abstraction levels.
 
-**Rattle check**  Resource growth is measurable but relevance to the same question and added specificity need review.
+**Current review of the Rattle check**  Resource growth is measurable but relevance to the same question and added specificity need review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L156) · `./sema coverage Deep`
+[Clause review](../../verification/rattle/coverage.jsonl#L156) · `./sema coverage Deep` · `./sema claims Deep`
 
 **Supersedes (prior versions).**
 - `Deep#12d3`
@@ -33933,9 +33936,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Pairs with Prioritize (the re-insertion step when the trigger fires), Yield (similar postponement but with submission connotations), and ContingencyPlan (pre-planned response to trigger). Compare with FailClosed — Defer holds state and waits; FailClosed halts and errors. Different responses to 'can't decide now.'
 
-**Rattle check**  Checks whether declared outcomes could change the decision and a resumption plan exists.
+**Current review of the Rattle check**  Checks whether declared outcomes could change the decision and a resumption plan exists.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L158) · `./sema coverage Defer`
+[Clause review](../../verification/rattle/coverage.jsonl#L158) · `./sema coverage Defer` · `./sema claims Defer`
 
 **Supersedes (prior versions).**
 - `Defer#6460`
@@ -34034,11 +34037,11 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Paired with BreadthGovernor (fan-out limit) as the decomposition governance duo. Consumed by ConceptualDecomposition and FractalIntelligence, which use both governors to stay bounded. Compare with Budget — DepthGovernor is a quality-driven ceiling (entropy threshold), Budget is a resource-driven ceiling. Both bound unbounded processes.
 
-**Rattle check**  Permits another descent only above the uncertainty threshold and below the depth cap. Use normalized uncertainty and threshold in basis points for this check.
+**Current review of the Rattle check**  A proposed descent must satisfy both the uncertainty threshold and the declared depth range. Check the underlying records separately.
 
-**Interpretation**  A proposed descent must satisfy both the uncertainty threshold and the declared depth range. Check the underlying records separately.
+**Recorded Rattle scope**  Permits another descent only above the uncertainty threshold and below the depth cap. Use normalized uncertainty and threshold in basis points for this check.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L165) · `./sema coverage DepthGovernor`
+[Clause review](../../verification/rattle/coverage.jsonl#L165) · `./sema coverage DepthGovernor` · `./sema claims DepthGovernor`
 
 **Supersedes (prior versions).**
 - `DepthGovernor#ea1a`
@@ -34113,9 +34116,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Role-pattern sibling of Solver (the executor) and Evaluator (the judge). Uses SteelmanCheck, PreMortem, and Strategy as its toolkit. Compare with Critic — DesignArchitect produces; Critic evaluates. Compare with Plan — Plan is the artifact; DesignArchitect is the role producing richer DesignProposal artifacts.
 
-**Rattle check**  Checks review stages but cannot determine design quality.
+**Current review of the Rattle check**  Checks review stages but cannot determine design quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L166) · `./sema coverage DesignArchitect`
+[Clause review](../../verification/rattle/coverage.jsonl#L166) · `./sema coverage DesignArchitect` · `./sema claims DesignArchitect`
 
 **Supersedes (prior versions).**
 - `DesignArchitect#7f55`
@@ -34180,11 +34183,11 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** A protocol sibling of CollaborativeWritingProtocol and EthicalReasoningProtocol. Uses ConceptualDecomposition as its architectural method and Novelty as its reduction gate. Compare with Discover — DiscoveryProtocol is population-based; Discover is query-based. Different scales of the same intent.
 
-**Rattle check**  Check reported distinct generator modes, isolation through the reduction boundary and retention of structurally novel mechanisms. Temperature changes alone do not count as distinct modes. Validate mode independence and novelty judgments separately.
+**Current review of the Rattle check**  Checks mode and isolation records and whether the reduction retained all reported novelty. The classification and the underlying outputs remain external.
 
-**Interpretation**  Checks mode and isolation records and whether the reduction retained all reported novelty. The classification and the underlying outputs remain external.
+**Recorded Rattle scope**  Check reported distinct generator modes, isolation through the reduction boundary and retention of structurally novel mechanisms. Temperature changes alone do not count as distinct modes. Validate mode independence and novelty judgments separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L172) · `./sema coverage DiscoveryProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L172) · `./sema coverage DiscoveryProtocol` · `./sema claims DiscoveryProtocol`
 
 **Supersedes (prior versions).**
 - `DiscoveryProtocol#9958`
@@ -34260,9 +34263,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** EmpiricalTest checks one conclusion's predictions, ConfirmationBlock seeks evidence against one hypothesis, Experiment isolates a variable, EpistemicROI prices information, and DistinguishingTest chooses the observation rival explanations disagree about. ActionConvergence is the case where the explanations agree on the next step, so separating them can wait.
 
-**Rattle check**  Checks coverage and timing of predictions while their diagnostic relevance remains external.
+**Current review of the Rattle check**  Checks coverage and timing of predictions while their diagnostic relevance remains external.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L178) · `./sema coverage DistinguishingTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L178) · `./sema coverage DistinguishingTest` · `./sema claims DistinguishingTest`
 
 ---
 
@@ -34352,9 +34355,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Validation-methodology primitive paired with Canary (expendable probe), SmokeTest (minimal end-to-end check), and RealUser testing. Compare with Experiment — DogfoodFirst is real-world validation by the creator; Experiment is controlled validation. Both are 'test before ship,' at different fidelity points.
 
-**Rattle check**  Require a creator trial completed before release for the configured minimum in seconds, a friction log even for zero hurdles and coverage of the observed hurdles. Inspect workload realism and unreported gaps.
+**Current review of the Rattle check**  Require a creator trial completed before release for the configured minimum in seconds, a friction log even for zero hurdles and coverage of the observed hurdles. Inspect workload realism and unreported gaps.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L180) · `./sema coverage DogfoodFirst`
+[Clause review](../../verification/rattle/coverage.jsonl#L180) · `./sema coverage DogfoodFirst` · `./sema claims DogfoodFirst`
 
 **Supersedes (prior versions).**
 - `DogfoodFirst#3f2c`
@@ -34425,9 +34428,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Feedback adjusts output, EvaluatorOptimizer optimises against a metric, and Doubleloop revises the metric.
 
-**Rattle check**  Checks evidence for a revision decision while the reason behind a change requires judgment.
+**Current review of the Rattle check**  Checks evidence for a revision decision while the reason behind a change requires judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L181) · `./sema coverage Doubleloop`
+[Clause review](../../verification/rattle/coverage.jsonl#L181) · `./sema coverage Doubleloop` · `./sema claims Doubleloop`
 
 ---
 
@@ -34522,9 +34525,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Theory-of-mind primitive paired with AgentSandbox (the isolation substrate), TargetProfile (the input model), and Prediction (the output). Compare with AnalogyBridge — EmpathySim simulates the other; AnalogyBridge maps structure across domains. Different abstractions of 'modeling the outside.'
 
-**Rattle check**  Tests target utility selection and reported lack of write access without proving a faithful simulation.
+**Current review of the Rattle check**  Tests target utility selection and reported lack of write access without proving a faithful simulation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L194) · `./sema coverage EmpathySim`
+[Clause review](../../verification/rattle/coverage.jsonl#L194) · `./sema coverage EmpathySim` · `./sema claims EmpathySim`
 
 **Supersedes (prior versions).**
 - `EmpathySim#86ab`
@@ -34598,9 +34601,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Verification-family primitive paired with Falsification (the substrate), Experiment (the causal variant), and Validate (the spec-compliance counterpart). Compare with Witness — EmpiricalTest produces empirical confidence; Witness produces attestation. Both build trust, at different substrates.
 
-**Rattle check**  Checks the record of an empirical test but leaves evidentiary quality to a reviewer.
+**Current review of the Rattle check**  Checks the record of an empirical test but leaves evidentiary quality to a reviewer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L195) · `./sema coverage EmpiricalTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L195) · `./sema coverage EmpiricalTest` · `./sema claims EmpiricalTest`
 
 **Supersedes (prior versions).**
 - `EmpiricalTest#8f92`
@@ -34664,9 +34667,9 @@ OPEN, FOR THE MAINTAINER, and it is a naming question so it is the maintainer's 
 
 **In the family.** Canary exposes a limited deployment. ManifestPlanning declares deliverables and dependencies. This strategy chooses the unit of delivery before either step.
 
-**Rattle check**  Checks that each increment names its start, result and demonstration, demonstrations need only declared work, and work with no user result is marked enabling. It runs no demonstration, and a reviewer judges whether users can observe each result.
+**Current review of the Rattle check**  Checks that each increment names its start, result and demonstration, demonstrations need only declared work, and work with no user result is marked enabling. It runs no demonstration, and a reviewer judges whether users can observe each result.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L196) · `./sema coverage EndToEndIncrement`
+[Clause review](../../verification/rattle/coverage.jsonl#L196) · `./sema coverage EndToEndIncrement` · `./sema claims EndToEndIncrement`
 
 ---
 
@@ -34731,9 +34734,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Successiongift transfers personal dependence, Handoff passes control, and Endsettle closes everything else.
 
-**Rattle check**  For permission to close, count distinct initial and newly arriving obligations through the proposed closure. Require a settlement for each and no open item. Verify inventory completeness, dispositions and the declaration itself.
+**Current review of the Rattle check**  For permission to close, count distinct initial and newly arriving obligations through the proposed closure. Require a settlement for each and no open item. Verify inventory completeness, dispositions and the declaration itself.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L197) · `./sema coverage Endsettle`
+[Clause review](../../verification/rattle/coverage.jsonl#L197) · `./sema coverage Endsettle` · `./sema claims Endsettle`
 
 ---
 
@@ -34813,9 +34816,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Decision-theory primitive paired with Estimate (cost projection), Experiment (the target), and Defer (a related 'gather more info' move). Compare with CommitmentDevice — EpistemicROI guards against uninformative experimentation; CommitmentDevice guards against motivated pivoting. Both are discipline-around-action patterns.
 
-**Rattle check**  Requires decision-changing outcomes and positive net value based on estimates in the same units.
+**Current review of the Rattle check**  Requires decision-changing outcomes and positive net value based on estimates in the same units.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L202) · `./sema coverage EpistemicROI`
+[Clause review](../../verification/rattle/coverage.jsonl#L202) · `./sema coverage EpistemicROI` · `./sema claims EpistemicROI`
 
 **Supersedes (prior versions).**
 - `EpistemicROI#82a2`
@@ -34879,9 +34882,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Reversibility asks whether an action can be undone, FailClosed denies on uncertainty, RegretMinimization guards the worst case whatever its probability, EpistemicROI prices information, and ErrorCostAsymmetry sets a threshold from what each mistake costs and how likely it is.
 
-**Rattle check**  Checks that a threshold considers asymmetric cost as well as likelihood without deciding what counts as substantial.
+**Current review of the Rattle check**  Checks that a threshold considers asymmetric cost as well as likelihood without deciding what counts as substantial.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L205) · `./sema coverage ErrorCostAsymmetry`
+[Clause review](../../verification/rattle/coverage.jsonl#L205) · `./sema coverage ErrorCostAsymmetry` · `./sema claims ErrorCostAsymmetry`
 
 ---
 
@@ -34954,9 +34957,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Reactive-agent primitive paired with Event (the unit), EventQueue (the substrate), and Handler (the response). Often triggers ReAct cycles upon signal reception. Compare with AgentProtocol bundle (which includes event-handling primitives implicitly). Foundation for any event-driven agent architecture.
 
-**Rattle check**  Checks type identity and strict latency bound for a handled event, with no atomicity guarantee.
+**Current review of the Rattle check**  Checks type identity and strict latency bound for a handled event, with no atomicity guarantee.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L210) · `./sema coverage EventReact`
+[Clause review](../../verification/rattle/coverage.jsonl#L210) · `./sema coverage EventReact` · `./sema claims EventReact`
 
 **Supersedes (prior versions).**
 - `EventReact#7db1`
@@ -35033,9 +35036,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Causal-discovery primitive paired with Verification (confirmation), Experiment-specific patterns (A/B, RCT), and Hypothesis (the pre-registered claim being tested). Compare with Probe — Experiment is structured causal, Probe is single-shot observational. Both gather information, at different rigor levels.
 
-**Rattle check**  Requires a declared contrast and advance plans for either result, while omitted confounders remain possible.
+**Current review of the Rattle check**  Requires a declared contrast and advance plans for either result, while omitted confounders remain possible.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L220) · `./sema coverage Experiment`
+[Clause review](../../verification/rattle/coverage.jsonl#L220) · `./sema coverage Experiment` · `./sema claims Experiment`
 
 **Supersedes (prior versions).**
 - `Experiment#c62f`
@@ -35125,11 +35128,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Allocation primitive paired with UCB (the specific algorithm), Bandit (the decision class), and Prioritize (resource allocation). Compare with Defer — ExploreExploit balances now vs later information; Defer waits for specific future information. Both time-trade decisions, on different axes. Patterns that build on it: Valueprobe.
 
-**Rattle check**  For a decaying epsilon policy check immutable thresholds, non-increasing exploration probability and the configured decay range in basis points. Verify action selection, actual exploration and the time schedule separately.
+**Current review of the Rattle check**  Checks threshold history, the direction of the exploration schedule and its parameters. No allocation trace is supplied.
 
-**Interpretation**  Checks threshold history, the direction of the exploration schedule and its parameters. No allocation trace is supplied.
+**Recorded Rattle scope**  For a decaying epsilon policy check immutable thresholds, non-increasing exploration probability and the configured decay range in basis points. Verify action selection, actual exploration and the time schedule separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L223) · `./sema coverage ExploreExploit`
+[Clause review](../../verification/rattle/coverage.jsonl#L223) · `./sema coverage ExploreExploit` · `./sema claims ExploreExploit`
 
 **Supersedes (prior versions).**
 - `ExploreExploit#88b0`
@@ -35203,9 +35206,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Epistemic primitive paired with Verify (affirmative counterpart), Hypothesis (the subject), and Prediction (the falsifiable statement). Compare with NegativeProof — Falsification proves a claim false; NegativeProof proves a claim about absence. Both are eliminative, at different targets.
 
-**Rattle check**  Requires a recorded failed entailment test, with isolation of the hypothesis subject to review.
+**Current review of the Rattle check**  Requires a recorded failed entailment test, with isolation of the hypothesis subject to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L230) · `./sema coverage Falsification`
+[Clause review](../../verification/rattle/coverage.jsonl#L230) · `./sema coverage Falsification` · `./sema claims Falsification`
 
 **Supersedes (prior versions).**
 - `Falsification#3e36`
@@ -35274,9 +35277,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Risk and Prioritize rank, ErrorCostAsymmetry weighs unequal mistakes, ReversibilityCheck gates irreversible actions, and FixPathTriage classifies findings by where a fix can land.
 
-**Rattle check**  Checks classification coverage against the current deployment while upgrade feasibility requires review.
+**Current review of the Rattle check**  Checks classification coverage against the current deployment while upgrade feasibility requires review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L238) · `./sema coverage FixPathTriage`
+[Clause review](../../verification/rattle/coverage.jsonl#L238) · `./sema coverage FixPathTriage` · `./sema claims FixPathTriage`
 
 ---
 
@@ -35359,9 +35362,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** The architectural umbrella under which the solver family, UniversalSolverTree, and PathwayMemory organize. Composed with `ConceptualDecomposition` (the recursive move), `RootSolver` (apex), `UniversalSolverTree` (topology), `MarginalValueRule` (bounding), `PathwayMemory` (learning). The library's central cognitive architecture pattern.
 
-**Rattle check**  For an expanded solver run count distinct nodes on the same contract passing Manifest, Execute, Consult, Verify and Feedback probes. Require prior marginal-value approval for each expansion and context review for every specialization. Implementations may differ. Inspect the probes, decisions and actual memory.
+**Current review of the Rattle check**  For an expanded solver run count distinct nodes on the same contract passing Manifest, Execute, Consult, Verify and Feedback probes. Require prior marginal-value approval for each expansion and context review for every specialization. Implementations may differ. Inspect the probes, decisions and actual memory.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L244) · `./sema coverage FractalIntelligence`
+[Clause review](../../verification/rattle/coverage.jsonl#L244) · `./sema coverage FractalIntelligence` · `./sema claims FractalIntelligence`
 
 **Supersedes (prior versions).**
 - `FractalIntelligence#9c13`
@@ -35434,9 +35437,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Ladderdrop withdraws tools, Leapsettle consolidates, and Futurestretch keeps practice at the edge.
 
-**Rattle check**  Checks recorded practice and withdrawal above the threshold, assuming comparable performance scores.
+**Current review of the Rattle check**  Checks recorded practice and withdrawal above the threshold, assuming comparable performance scores.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L252) · `./sema coverage Futurestretch`
+[Clause review](../../verification/rattle/coverage.jsonl#L252) · `./sema coverage Futurestretch` · `./sema claims Futurestretch`
 
 ---
 
@@ -35501,9 +35504,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** The specialized protocols each deepen one dimension: PURE deepens scope for evaluation, EthicalReasoningProtocol the meeting of stakeholders and constraints, and a making protocol mechanism. GeneralProblemSolvingProtocol is the default they refine.
 
-**Rattle check**  Check reported attention to scope, evidence, constraints, stakeholders, mechanism and dynamics when no specialist fits. Read how each affected the actual solution. Six headings alone give no evidence of that.
+**Current review of the Rattle check**  Check reported attention to scope, evidence, constraints, stakeholders, mechanism and dynamics when no specialist fits. Read how each affected the actual solution. Six headings alone give no evidence of that.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L257) · `./sema coverage GeneralProblemSolvingProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L257) · `./sema coverage GeneralProblemSolvingProtocol` · `./sema claims GeneralProblemSolvingProtocol`
 
 **Supersedes (prior versions).**
 - `GeneralProblemSolvingProtocol#4351`
@@ -35569,9 +35572,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Futureclaim weighs future needs, Brakegrow limits harmful progress, and HorizonReview keeps the horizon open; Futurefold names the contraction it counters.
 
-**Rattle check**  Checks per-cycle review and mandatory flagging at the near-only horizon limit.
+**Current review of the Rattle check**  Checks per-cycle review and mandatory flagging at the near-only horizon limit.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L277) · `./sema coverage HorizonReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L277) · `./sema coverage HorizonReview` · `./sema claims HorizonReview`
 
 ---
 
@@ -35639,9 +35642,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Methodology engine paired with Hypothesis (the unit), Falsification (the test), BayesUpdate (the revision), and BeliefTracking (the audit). Compare with HypothesisLadder — HypothesisEngine is the running cycle; HypothesisLadder is the state structure the cycle operates on.
 
-**Rattle check**  Checks evidence of a complete inquiry cycle but leaves the update's epistemic quality open.
+**Current review of the Rattle check**  Checks evidence of a complete inquiry cycle but leaves the update's epistemic quality open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L281) · `./sema coverage HypothesisEngine`
+[Clause review](../../verification/rattle/coverage.jsonl#L281) · `./sema coverage HypothesisEngine` · `./sema claims HypothesisEngine`
 
 **Supersedes (prior versions).**
 - `HypothesisEngine#dc69`
@@ -35722,9 +35725,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Hypothesis-tracking primitive paired with Hypothesis (the unit), BayesUpdate (the revision substrate), and BeliefTracking (the audit trail). Compare with BeliefTracking — HypothesisLadder is specifically multi-hypothesis; BeliefTracking is general belief version control.
 
-**Rattle check**  Checks declared evidence before advancement under the card's exclusive-alternative modeling convention.
+**Current review of the Rattle check**  Checks declared evidence before advancement under the card's exclusive-alternative modeling convention.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L282) · `./sema coverage HypothesisLadder`
+[Clause review](../../verification/rattle/coverage.jsonl#L282) · `./sema coverage HypothesisLadder` · `./sema claims HypothesisLadder`
 
 **Supersedes (prior versions).**
 - `HypothesisLadder#e739`
@@ -35794,9 +35797,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Social-communication primitive paired with Critique (the content), Diplomacy, and Framing. Uses Incongruity as its mechanism. Compare with Steelman — Jester delivers critique indirectly; Steelman strengthens opposing positions. Both are trust-preserving epistemic moves.
 
-**Rattle check**  Requires a critique and its indirect framing, whose effect depends on interpretation.
+**Current review of the Rattle check**  Requires a critique and its indirect framing, whose effect depends on interpretation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L297) · `./sema coverage Jester`
+[Clause review](../../verification/rattle/coverage.jsonl#L297) · `./sema coverage Jester` · `./sema claims Jester`
 
 **Supersedes (prior versions).**
 - `Jester#bc50`
@@ -35876,9 +35879,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Temporal-sensitivity primitive paired with ReceptivityGate (the receptivity signal), AttentionMarkets (the system-load signal), and Heartbeat (the general signal substrate). Compare with Defer — Kairos detects good moments; Defer postpones until good moments. Related temporal reasoning primitives.
 
-**Rattle check**  On a fresh same-tick score use basis points. Follow the explicit sensitivity endpoints of always ready at zero and never ready at one. Use strict comparison in between. Check the aggregation separately.
+**Current review of the Rattle check**  On a fresh same-tick score use basis points. Follow the explicit sensitivity endpoints of always ready at zero and never ready at one. Use strict comparison in between. Check the aggregation separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L300) · `./sema coverage Kairos`
+[Clause review](../../verification/rattle/coverage.jsonl#L300) · `./sema coverage Kairos` · `./sema claims Kairos`
 
 ---
 
@@ -35940,9 +35943,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Sunsetkind retires categories and Ladderdrop retires tools; both state their ending when they are introduced.
 
-**Rattle check**  Checks the recorded response to achieving the purpose without grading the justification.
+**Current review of the Rattle check**  Checks the recorded response to achieving the purpose without grading the justification.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L304) · `./sema coverage Ladderdrop`
+[Clause review](../../verification/rattle/coverage.jsonl#L304) · `./sema coverage Ladderdrop` · `./sema claims Ladderdrop`
 
 ---
 
@@ -36007,9 +36010,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Offline-mode primitive paired with LatentAttachment (the substrate), ConceptBlend (the primary operation during wandering), and AnalogyBridge (the typical output). Compare with CurriculumReplay — both are offline/idle processing; LatentWander explores embedding space, CurriculumReplay revisits successful examples.
 
-**Rattle check**  Checks a higher configured temperature and absence of external output within the interval.
+**Current review of the Rattle check**  Checks a higher configured temperature and absence of external output within the interval.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L306) · `./sema coverage LatentWander`
+[Clause review](../../verification/rattle/coverage.jsonl#L306) · `./sema coverage LatentWander` · `./sema claims LatentWander`
 
 **Supersedes (prior versions).**
 - `LatentWander#7495`
@@ -36102,9 +36105,9 @@ _Note: Hypothetical example: a firmware defect in a thermostat without over-the-
 
 **In the family.** Creative-reasoning primitive paired with Reframe (the domain-shift move), AnalogyBridge (the mapping substrate), and Optimize (the goal). Compare with FirstPrinciples — LateralOptimization escapes via domain switch; FirstPrinciples escapes via axiomatic reconstruction. Different escape strategies.
 
-**Rattle check**  Checks reviewed transfer back to the original problem without inferring the quality of the analogy.
+**Current review of the Rattle check**  Checks reviewed transfer back to the original problem without inferring the quality of the analogy.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L307) · `./sema coverage LateralOptimization`
+[Clause review](../../verification/rattle/coverage.jsonl#L307) · `./sema coverage LateralOptimization` · `./sema claims LateralOptimization`
 
 **Supersedes (prior versions).**
 - `LateralOptimization#5350`
@@ -36175,9 +36178,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Assumption holds provisional premises, Reasonfade catches lost reasons, and Leapdebt records skipped foundations.
 
-**Rattle check**  Count distinct skipped stages with a documented missing contribution. Check for assumption records, repayment triggers and dependent starts without repayment or disclosure. Inspect the dependency inventory and actual records.
+**Current review of the Rattle check**  Count distinct skipped stages with a documented missing contribution. Check for assumption records, repayment triggers and dependent starts without repayment or disclosure. Inspect the dependency inventory and actual records.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L312) · `./sema coverage Leapdebt`
+[Clause review](../../verification/rattle/coverage.jsonl#L312) · `./sema coverage Leapdebt` · `./sema claims Leapdebt`
 
 ---
 
@@ -36239,9 +36242,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Leapdebt records skipped stages, Futurestretch grows skill, and Leapsettle makes an advance reliable.
 
-**Rattle check**  Checks use of a repeated result against the declared reliability threshold, assuming representative trials.
+**Current review of the Rattle check**  Checks use of a repeated result against the declared reliability threshold, assuming representative trials.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L313) · `./sema coverage Leapsettle`
+[Clause review](../../verification/rattle/coverage.jsonl#L313) · `./sema coverage Leapsettle` · `./sema claims Leapsettle`
 
 ---
 
@@ -36304,9 +36307,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Budget sets limits, Throttle enforces them, Reachsense lists what is reachable, and Limitlisten measures the limits before acting.
 
-**Rattle check**  For one resource require a fresh measurement after any prior demanding step began and before this one. Apply the declared maximum age in common ticks and check size and change logging. Confirm current conditions and the freshness policy separately.
+**Current review of the Rattle check**  For one resource require a fresh measurement after any prior demanding step began and before this one. Apply the declared maximum age in common ticks and check size and change logging. Confirm current conditions and the freshness policy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L318) · `./sema coverage Limitlisten`
+[Clause review](../../verification/rattle/coverage.jsonl#L318) · `./sema coverage Limitlisten` · `./sema claims Limitlisten`
 
 ---
 
@@ -36380,9 +36383,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Planning phase primitive paired with FrameSpec (input), ExecutionManifest (output), and Plan (the general primitive). Compare with Design — ManifestPlanning produces an executable; Design produces an artifact proposal. Different output types.
 
-**Rattle check**  Checks one dependent step and budget against a supplied schedule and completion criterion.
+**Current review of the Rattle check**  Checks one dependent step and budget against a supplied schedule and completion criterion.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L331) · `./sema coverage ManifestPlanning`
+[Clause review](../../verification/rattle/coverage.jsonl#L331) · `./sema coverage ManifestPlanning` · `./sema claims ManifestPlanning`
 
 **Supersedes (prior versions).**
 - `ManifestPlanning#8f61`
@@ -36478,9 +36481,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Economic governor paired with Budget (resource bound), Estimate (marginal-value input), PathwayMemory (the history estimates and the exploration credit draw on), and DepthGovernor (quality-driven counterpart). Compare with RecursionDive — MarginalValueRule gates dives; RecursionDive is the dive itself. The economic counterpart to `ComputeBudget`: both stop runaway cognition, on different axes — this one is per-step marginal value, `ComputeBudget` is total resource.
 
-**Rattle check**  Check permission for one dive using the supplied adjusted ratio and a positive threshold in the same fixed scale. Include interface load and stay within the remaining budget. Audit ratio inputs, exploration credit and branch choice separately.
+**Current review of the Rattle check**  Check permission for one dive using the supplied adjusted ratio and a positive threshold in the same fixed scale. Include interface load and stay within the remaining budget. Audit ratio inputs, exploration credit and branch choice separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L332) · `./sema coverage MarginalValueRule`
+[Clause review](../../verification/rattle/coverage.jsonl#L332) · `./sema coverage MarginalValueRule` · `./sema claims MarginalValueRule`
 
 **Supersedes (prior versions).**
 - `MarginalValueRule#a46a`
@@ -36594,9 +36597,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Predictive-reasoning primitive paired with AgentSandbox (the isolation substrate), CausalGraph (the simulation substrate), and PreMortem (failure-specific variant). Compare with CognitiveEcho — MentalSim simulates the full plan; CognitiveEcho runs quick variance probes. Both are pre-execution testing.
 
-**Rattle check**  Require a prior graph, no reported production effects and one to ten steps. Compare simulation cost to the configured share of comparable execution cost in common units. Review that estimate and model fidelity independently.
+**Current review of the Rattle check**  Require a prior graph, no reported production effects and one to ten steps. Compare simulation cost to the configured share of comparable execution cost in common units. Review that estimate and model fidelity independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L339) · `./sema coverage MentalSim`
+[Clause review](../../verification/rattle/coverage.jsonl#L339) · `./sema coverage MentalSim` · `./sema claims MentalSim`
 
 **Supersedes (prior versions).**
 - `MentalSim#5728`
@@ -36702,11 +36705,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The periodic self-audit pattern. Composed with `Reflexion` (post-failure learning) and `WhyClimb` (abstraction shift when the audit suggests reframing). Uses bounded meta-recursion to prevent infinite regress.
 
-**Rattle check**  Tests pause, review of the checking process and recursion depth without grading the review. The supplied limit must be from 1 through 5 levels inclusive.
+**Current review of the Rattle check**  A shallow review cannot validate an unbounded or excessive recursion limit. Check the underlying records separately.
 
-**Interpretation**  A shallow review cannot validate an unbounded or excessive recursion limit. Check the underlying records separately.
+**Recorded Rattle scope**  Tests pause, review of the checking process and recursion depth without grading the review. The supplied limit must be from 1 through 5 levels inclusive.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L342) · `./sema coverage MetaCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L342) · `./sema coverage MetaCheck` · `./sema claims MetaCheck`
 
 **Supersedes (prior versions).**
 - `MetaCheck#a228`
@@ -36765,9 +36768,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Protocol-bundle paired with MetaObserverSolver (the primary implementation), Solver (the observed unit), and SolverTree (the topology). Compare with DriftWatch — MetaProtocols monitor topology drift; DriftWatch monitors behavioral drift. Both are self-regulation, at different scopes.
 
-**Rattle check**  Checks scope and required solver surfaces while the appropriateness of topology changes remains external.
+**Current review of the Rattle check**  Checks scope and required solver surfaces while the appropriateness of topology changes remains external.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L344) · `./sema coverage MetaProtocols`
+[Clause review](../../verification/rattle/coverage.jsonl#L344) · `./sema coverage MetaProtocols` · `./sema claims MetaProtocols`
 
 **Supersedes (prior versions).**
 - `MetaProtocols#3561`
@@ -36835,9 +36838,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Metric defines measures, Doubleloop revises standards, and Metricmirror watches what a measure is doing to the work.
 
-**Rattle check**  Checks both directions of metric failure without judging whether the assessment found every case.
+**Current review of the Rattle check**  Checks both directions of metric failure without judging whether the assessment found every case.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L348) · `./sema coverage Metricmirror`
+[Clause review](../../verification/rattle/coverage.jsonl#L348) · `./sema coverage Metricmirror` · `./sema claims Metricmirror`
 
 ---
 
@@ -36921,9 +36924,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Demand gate composed from PatternDiscovery (prior-art clearance) and Gate (the typed proceed/halt decision); a downstream authoring process performs construction. Compare with DogfoodFirst — MintWhenFriction requires recorded friction from use, while DogfoodFirst requires creator use.
 
-**Rattle check**  For a friction-based approval require a cited event before proposal, a recorded evidence type and sufficiency rule fixed before evaluation and prior-art clearance before evaluation and decision. Review the actual incident and prior-art search separately.
+**Current review of the Rattle check**  For a friction-based approval require a cited event before proposal, a recorded evidence type and sufficiency rule fixed before evaluation and prior-art clearance before evaluation and decision. Review the actual incident and prior-art search separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L349) · `./sema coverage MintWhenFriction`
+[Clause review](../../verification/rattle/coverage.jsonl#L349) · `./sema coverage MintWhenFriction` · `./sema claims MintWhenFriction`
 
 **Supersedes (prior versions).**
 - `MintWhenFriction#d48d`
@@ -37035,11 +37038,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Recovery primitive paired with EntropyPump (the general noise-injection pattern), LatentWander (offline variant), and CreativeBlend (whose open parent may use noise injection as a descendant tactic). Compare with Jester — both inject incongruity; NoiseInjection for recovery, Jester for critique delivery.
 
-**Rattle check**  Checks the trigger and intensity limit while recovery and coherence are assessed externally. This numeric profile uses basis points for intensity and temperature. Verify the alternative strategy-card route separately.
+**Current review of the Rattle check**  A zero change cannot demonstrate an injection. The declared intensity limit is a positive ratio of at most one. Check the underlying records separately.
 
-**Interpretation**  A zero change cannot demonstrate an injection. The declared intensity limit is a positive ratio of at most one. Check the underlying records separately.
+**Recorded Rattle scope**  Checks the trigger and intensity limit while recovery and coherence are assessed externally. This numeric profile uses basis points for intensity and temperature. Verify the alternative strategy-card route separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L365) · `./sema coverage NoiseInjection`
+[Clause review](../../verification/rattle/coverage.jsonl#L365) · `./sema coverage NoiseInjection` · `./sema claims NoiseInjection`
 
 **Supersedes (prior versions).**
 - `NoiseInjection#685e`
@@ -37117,9 +37120,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** PURE-gate element for the Unique dimension. Paired with Expansive (transfer judge), Parsimonious (simplicity judge), Realizable (coherence judge). Used by DecompositionGate. Compare with Originality — same concept, different framing.
 
-**Rattle check**  Require reported structural comparisons against a named reference base and a zero-based rating on a scale with at least three levels. Review the comparisons, actual use of the scale and missing precedents.
+**Current review of the Rattle check**  Require reported structural comparisons against a named reference base and a zero-based rating on a scale with at least three levels. Review the comparisons, actual use of the scale and missing precedents.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L369) · `./sema coverage Novelty`
+[Clause review](../../verification/rattle/coverage.jsonl#L369) · `./sema coverage Novelty` · `./sema claims Novelty`
 
 **Supersedes (prior versions).**
 - `Novelty#51b5`
@@ -37216,9 +37219,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Decision-cycle paired with Loop (control flow), Observe (the gathering step), and Orient (the contextualization). Compare with ReAct — both are cyclic decision patterns; OODA is military-origin agility-focused; ReAct is LLM-origin reasoning-acting.
 
-**Rattle check**  Tests one cycle's recorded order and feedback link, assuming an adequate orientation.
+**Current review of the Rattle check**  Tests one cycle's recorded order and feedback link, assuming an adequate orientation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L372) · `./sema coverage OODA`
+[Clause review](../../verification/rattle/coverage.jsonl#L372) · `./sema coverage OODA` · `./sema claims OODA`
 
 **Supersedes (prior versions).**
 - `OODA#f3be`
@@ -37297,9 +37300,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Decision-theory primitive paired with Value (the axis), Budget (the resource), and ExploreExploit (which uses opportunity cost). Compare with EpistemicROI — OpportunityCost is about forgone alternatives; EpistemicROI is about forgone information.
 
-**Rattle check**  Count available choices excluding the selected one. Reconcile total cost with all other charges plus the best reported forgone value in common nonnegative units. Review the actual alternatives and ledger.
+**Current review of the Rattle check**  Count available choices excluding the selected one. Reconcile total cost with all other charges plus the best reported forgone value in common nonnegative units. Review the actual alternatives and ledger.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L378) · `./sema coverage OpportunityCost`
+[Clause review](../../verification/rattle/coverage.jsonl#L378) · `./sema coverage OpportunityCost` · `./sema claims OpportunityCost`
 
 **Supersedes (prior versions).**
 - `OpportunityCost#1c66`
@@ -37360,11 +37363,11 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Decision-theory primitive paired with ExploreExploit, Satisfice, and TimeboxThink. Compare with Defer — OptimalStop chooses when a sequential process ends; Defer chooses whether to wait before acting. BudgetedOptimalStop can compose the general stopping model with ComputeBudget without making cognitive budget universal.
 
-**Rattle check**  At one finite-horizon decision compare supplied model values for stopping and optimal continuation in the same units. Both actions are feasible before the horizon and stopping is compulsory at it. Ties permit either feasible choice. Validate the model and continuation values separately.
+**Current review of the Rattle check**  Checks local optimality given model values and a finite horizon. Establish the continuation model and policy on the rest of the tree separately.
 
-**Interpretation**  Checks local optimality given model values and a finite horizon. Establish the continuation model and policy on the rest of the tree separately.
+**Recorded Rattle scope**  At one finite-horizon decision compare supplied model values for stopping and optimal continuation in the same units. Both actions are feasible before the horizon and stopping is compulsory at it. Ties permit either feasible choice. Validate the model and continuation values separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L379) · `./sema coverage OptimalStop`
+[Clause review](../../verification/rattle/coverage.jsonl#L379) · `./sema coverage OptimalStop` · `./sema claims OptimalStop`
 
 **Supersedes (prior versions).**
 - `OptimalStop#7439`
@@ -37452,9 +37455,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Foundational primitive paired with Metric (the objective), EntropyPump (local-optima escape), and LateralOptimization (creative escape). Compare with Refine — Optimize is quantitative; Refine is qualitative. Both are improvement loops, on different axes.
 
-**Rattle check**  Compares consecutive incumbent scores for a fixed optimization direction and common scale.
+**Current review of the Rattle check**  Compares consecutive incumbent scores for a fixed optimization direction and common scale.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L381) · `./sema coverage Optimize`
+[Clause review](../../verification/rattle/coverage.jsonl#L381) · `./sema coverage Optimize` · `./sema claims Optimize`
 
 **Supersedes (prior versions).**
 - `Optimize#3075`
@@ -37523,11 +37526,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Quality-evaluation framework paired with Parsimony, Unique (via Novelty), Realizable, and Expansive as the four axes. Applied by PURECheck, PUREBrainstorming, and PUREOptimization. Compare with MECE — PURE is an evaluation framework; MECE is a partitioning framework.
 
-**Rattle check**  Decide whether an overall pass is supported by four isolated completed assessments. Require every individual axis to pass. Criterion quality, the assessments and actual independence still require review.
+**Current review of the Rattle check**  Checks completion and a non-compensatory pass on four supplied judgments. It does not evaluate the subject itself.
 
-**Interpretation**  Checks completion and a non-compensatory pass on four supplied judgments. It does not evaluate the subject itself.
+**Recorded Rattle scope**  Decide whether an overall pass is supported by four isolated completed assessments. Require every individual axis to pass. Criterion quality, the assessments and actual independence still require review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L389) · `./sema coverage PURE`
+[Clause review](../../verification/rattle/coverage.jsonl#L389) · `./sema coverage PURE` · `./sema claims PURE`
 
 **Supersedes (prior versions).**
 - `PURE#a577`
@@ -37597,9 +37600,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** PURE-application sibling of PURECheck (observational evaluation) and PUREOptimization (improvement mode). Compare with standard Brainstorming — PUREBrainstorming trades volume for quality.
 
-**Rattle check**  Checks that review preceded a conforming proposal without evaluating the four viability judgments.
+**Current review of the Rattle check**  Checks that review preceded a conforming proposal without evaluating the four viability judgments.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L390) · `./sema coverage PUREBrainstorming`
+[Clause review](../../verification/rattle/coverage.jsonl#L390) · `./sema coverage PUREBrainstorming` · `./sema claims PUREBrainstorming`
 
 **Supersedes (prior versions).**
 - `PUREBrainstorming#5dad`
@@ -37693,11 +37696,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Observational application of PURE composed with Check and the four axis evaluators. PUREBrainstorming can reference each candidate concept as the Subject and use the aggregate result as a gate; PUREOptimization can do the same with its candidate Solution and requires a previously Verified result. A traffic-light remediation gate can compose PURECheck as a caller without making control flow or debt universal.
 
-**Rattle check**  Validate a reported four-axis run on one snapshot. Status 0 means unknown, 1 verified and 2 falsified. A falsification dominates. Otherwise any unknown yields unknown. True means the report is coherent, including a correctly reported failure. Check the criteria independently.
+**Current review of the Rattle check**  Checks four statuses, their aggregate, the reported common snapshot and absence of mutations. It cannot evaluate criteria or establish reproducibility.
 
-**Interpretation**  Checks four statuses, their aggregate, the reported common snapshot and absence of mutations. It cannot evaluate criteria or establish reproducibility.
+**Recorded Rattle scope**  Validate a reported four-axis run on one snapshot. Status 0 means unknown, 1 verified and 2 falsified. A falsification dominates. Otherwise any unknown yields unknown. True means the report is coherent, including a correctly reported failure. Check the criteria independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L391) · `./sema coverage PURECheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L391) · `./sema coverage PURECheck` · `./sema claims PURECheck`
 
 **Supersedes (prior versions).**
 - `PURECheck#3ebb`
@@ -37784,9 +37787,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** PURE-application sibling of PURECheck (observational evaluation) and PUREBrainstorming (ideation). Uses PURE as the evaluation framework.
 
-**Rattle check**  Tests nondecreasing supplied scores on each of the four fixed axes without deriving scores.
+**Current review of the Rattle check**  Tests nondecreasing supplied scores on each of the four fixed axes without deriving scores.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L392) · `./sema coverage PUREOptimization`
+[Clause review](../../verification/rattle/coverage.jsonl#L392) · `./sema coverage PUREOptimization` · `./sema claims PUREOptimization`
 
 **Supersedes (prior versions).**
 - `PUREOptimization#279a`
@@ -37878,9 +37881,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Orchestration primitive paired with Sectioning (Decompose variant), Vote (the voting mode), and Merge (the aggregation). Compare with Chain — Parallelize is breadth, Chain is depth. Both are orchestration.
 
-**Rattle check**  Check the prior aggregation plan, cross reads and coverage of the planned outputs. Count each subtask with a result included or explicitly reported as unaggregatable. Inspect the merge and any exclusions.
+**Current review of the Rattle check**  Check the prior aggregation plan, cross reads and coverage of the planned outputs. Count each subtask with a result included or explicitly reported as unaggregatable. Inspect the merge and any exclusions.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L394) · `./sema coverage Parallelize`
+[Clause review](../../verification/rattle/coverage.jsonl#L394) · `./sema coverage Parallelize` · `./sema claims Parallelize`
 
 **Supersedes (prior versions).**
 - `Parallelize#d6b4`
@@ -37981,11 +37984,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Multi-persona primitive paired with SteelmanCheck (strongest opposing), DissentSeek (active disagreement), and Debate (the activity). Compare with DiscoveryProtocol — PerspectiveEnsemble is persona-based, DiscoveryProtocol is mode-based; both enforce diversity. Patterns that build on it: Crossborn.
 
-**Rattle check**  Checks the largest nonnegative similarity in thousandths across all rounds, assuming negative values clamped to zero and complete comparisons. Count distinct personas and inspect their independence separately.
+**Current review of the Rattle check**  The declared ensemble requires three through seven personas and one through five rounds. Check the underlying records separately.
 
-**Interpretation**  The declared ensemble requires three through seven personas and one through five rounds. Check the underlying records separately.
+**Recorded Rattle scope**  Checks the largest nonnegative similarity in thousandths across all rounds, assuming negative values clamped to zero and complete comparisons. Count distinct personas and inspect their independence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L404) · `./sema coverage PerspectiveEnsemble`
+[Clause review](../../verification/rattle/coverage.jsonl#L404) · `./sema coverage PerspectiveEnsemble` · `./sema claims PerspectiveEnsemble`
 
 **Supersedes (prior versions).**
 - `PerspectiveEnsemble#2927`
@@ -38055,9 +38058,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Retry repeats, Doubleloop revises standards, and Plateauturn changes the method.
 
-**Rattle check**  Check distinct measured attempts, feasible stall length and a positive trigger. At a plateau require a record naming the current method and a different method next. Inspect actual improvements and substantive changes.
+**Current review of the Rattle check**  Check distinct measured attempts, feasible stall length and a positive trigger. At a plateau require a record naming the current method and a different method next. Inspect actual improvements and substantive changes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L408) · `./sema coverage Plateauturn`
+[Clause review](../../verification/rattle/coverage.jsonl#L408) · `./sema coverage Plateauturn` · `./sema claims Plateauturn`
 
 ---
 
@@ -38130,9 +38133,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** The concrete implementer of the `Solver` abstract interface, expressed by its `Solver(Task)` signature and reference to Solver. `OptimisticSolver` and `RigorousSolver` are its only current exact `extends` children. `RootSolver` is a peer, and descriptor-based solver names are a convention rather than asserted vocabulary nodes. Composed with `Card` (Manifest), `Validate` (Verify), `SocraticLoop` (Consult), and `PerformanceSignal` (Feedback).
 
-**Rattle check**  Requires identical interface identifiers and callable mandatory surfaces without proving substitutability.
+**Current review of the Rattle check**  Requires identical interface identifiers and callable mandatory surfaces without proving substitutability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L409) · `./sema coverage PolymorphicSolver`
+[Clause review](../../verification/rattle/coverage.jsonl#L409) · `./sema coverage PolymorphicSolver` · `./sema claims PolymorphicSolver`
 
 **Supersedes (prior versions).**
 - `CognitiveSolver#30c8`
@@ -38204,9 +38207,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Loop requires state change, PurposeLinkReview checks purpose, and PracticeResponseReview checks responsiveness; Echohollow names the fading it checks for.
 
-**Rattle check**  Check per-run records and the length of an unchanged streak within a common history. Require review on reaching a positive threshold. Inspect whether any changes were substantive responses.
+**Current review of the Rattle check**  Check per-run records and the length of an unchanged streak within a common history. Require review on reaching a positive threshold. Inspect whether any changes were substantive responses.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L411) · `./sema coverage PracticeResponseReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L411) · `./sema coverage PracticeResponseReview` · `./sema claims PracticeResponseReview`
 
 ---
 
@@ -38274,9 +38277,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Risk-analysis primitive used by DesignArchitect to populate the failure side of MechanisticDesignProposal. Compare with SteelmanCheck — both challenge a preferred course, but PreMortem adopts future failure as its frame while SteelmanCheck constructs a counter-argument. Compare with Falsification — PreMortem generates causal scenarios around a future unwanted outcome; Falsification tests a current claim.
 
-**Rattle check**  Check prospective framing and a record of causally linked scenarios or an explicit none-found report. Inspect real causal links, search quality and context separately.
+**Current review of the Rattle check**  Check prospective framing and a record of causally linked scenarios or an explicit none-found report. Inspect real causal links, search quality and context separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L412) · `./sema coverage PreMortem`
+[Clause review](../../verification/rattle/coverage.jsonl#L412) · `./sema coverage PreMortem` · `./sema claims PreMortem`
 
 **Supersedes (prior versions).**
 - `PreMortem#f69d`
@@ -38340,9 +38343,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** CounterfactualAnchor preserves a prediction. OptimalStop selects a stopping point. This procedure checks the timing and consistency of the whole analysis plan.
 
-**Rattle check**  Checks the six plan elements predate outcome access, the bound plan is the one compared, the planned analysis or its obstacle is reported, amendments are dated and found departures are reported separately. A reviewer must identify the departures.
+**Current review of the Rattle check**  Checks the six plan elements predate outcome access, the bound plan is the one compared, the planned analysis or its obstacle is reported, amendments are dated and found departures are reported separately. A reviewer must identify the departures.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L414) · `./sema coverage PrespecifiedAnalysis`
+[Clause review](../../verification/rattle/coverage.jsonl#L414) · `./sema coverage PrespecifiedAnalysis` · `./sema claims PrespecifiedAnalysis`
 
 ---
 
@@ -38418,9 +38421,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Ordering primitive paired with Score (the evaluation substrate), Rank (the general operation), and Triage (the urgency-weighted variant). Compare with OptimalStop — Prioritize orders items; OptimalStop decides when to stop processing. Patterns that build on it: StalledDirectionReview.
 
-**Rattle check**  Checks one adjacent pair of externally computed scores and a supplied permutation check.
+**Current review of the Rattle check**  Checks one adjacent pair of externally computed scores and a supplied permutation check.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L416) · `./sema coverage Prioritize`
+[Clause review](../../verification/rattle/coverage.jsonl#L416) · `./sema coverage Prioritize` · `./sema claims Prioritize`
 
 **Supersedes (prior versions).**
 - `Prioritize#dd16`
@@ -38495,9 +38498,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Role-pattern paired with FrameSpec (the artifact), RequestFraming (the verb), and RootSolver (the downstream anchor). Compare with DesignArchitect — ProblemFramer interprets requests; DesignArchitect produces design proposals. Different inputs, different outputs. Patterns that build on it: Framecapture.
 
-**Rattle check**  Checks singleton root and recorded responsibility for an externally specified problem.
+**Current review of the Rattle check**  Checks singleton root and recorded responsibility for an externally specified problem.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L420) · `./sema coverage ProblemFramer`
+[Clause review](../../verification/rattle/coverage.jsonl#L420) · `./sema coverage ProblemFramer` · `./sema claims ProblemFramer`
 
 **Supersedes (prior versions).**
 - `ProblemFramer#8b24`
@@ -38569,9 +38572,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Metricmirror watches measures, PracticeResponseReview watches responsiveness, and PurposeLinkReview watches purpose; Meaningthin names the weakening it watches for.
 
-**Rattle check**  Requires evidence or a broken-link report while ongoing relevance remains a judgment.
+**Current review of the Rattle check**  Requires evidence or a broken-link report while ongoing relevance remains a judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L433) · `./sema coverage PurposeLinkReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L433) · `./sema coverage PurposeLinkReview` · `./sema claims PurposeLinkReview`
 
 ---
 
@@ -38633,9 +38636,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** ToolDiscovery finds tools, Limitlisten measures limits, and Reachsense lists what can be done now.
 
-**Rattle check**  Checks one step against a supplied capability inventory and evidence of reachability.
+**Current review of the Rattle check**  Checks one step against a supplied capability inventory and evidence of reachability.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L444) · `./sema coverage Reachsense`
+[Clause review](../../verification/rattle/coverage.jsonl#L444) · `./sema coverage Reachsense` · `./sema claims Reachsense`
 
 ---
 
@@ -38709,9 +38712,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Adversarial-testing primitive paired with SteelmanCheck (strongest-opposing variant), AdversarialProof (exhaustive search), and DissentSeek (disagreement-seeking). Compare with PreMortem — RedTeam is adversarial-external; PreMortem is failure-future.
 
-**Rattle check**  Checks separation of assessment and remediation without purporting to establish flaw coverage.
+**Current review of the Rattle check**  Checks separation of assessment and remediation without purporting to establish flaw coverage.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L456) · `./sema coverage RedTeam`
+[Clause review](../../verification/rattle/coverage.jsonl#L456) · `./sema coverage RedTeam` · `./sema claims RedTeam`
 
 **Supersedes (prior versions).**
 - `RedTeam#7a8d`
@@ -38775,9 +38778,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Automatic-response primitive paired with EjectionSeat (specific kill-switch reflex), FailClosed (the conservative default), and Guard (the general safety pattern). Compare with Deliberate — Reflex is pre-deliberation; Deliberate is slow thoughtful response.
 
-**Rattle check**  Check one reported stimulus response, matching its expected value with no reported deliberation or runtime edits. Inspect actual immutability, logging, latency and override behavior independently.
+**Current review of the Rattle check**  Check one reported stimulus response, matching its expected value with no reported deliberation or runtime edits. Inspect actual immutability, logging, latency and override behavior independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L459) · `./sema coverage Reflex`
+[Clause review](../../verification/rattle/coverage.jsonl#L459) · `./sema coverage Reflex` · `./sema claims Reflex`
 
 ---
 
@@ -38840,9 +38843,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Decision-under-extreme-risk primitive paired with ExpectedValue (the standard framing), Minimax (the game-theoretic cousin), and Utility (the optimized-for). Compare with OptimalStop — RegretMinimization is stance for extreme-risk; OptimalStop is search termination. Different decision-theory moves.
 
-**Rattle check**  Checks a minimax choice against supplied loss estimates and an externally set safety cutoff.
+**Current review of the Rattle check**  Checks a minimax choice against supplied loss estimates and an externally set safety cutoff.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L465) · `./sema coverage RegretMinimization`
+[Clause review](../../verification/rattle/coverage.jsonl#L465) · `./sema coverage RegretMinimization` · `./sema claims RegretMinimization`
 
 **Supersedes (prior versions).**
 - `RegretMinimization#4a57`
@@ -38911,9 +38914,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Verification-via-modality primitive paired with Translate (the mechanism), Critique (the target), and Incongruity (the output). Compare with CiteBack — RepresentationSwap reveals errors via modality shift; CiteBack enforces source-grounding. Different verification strategies. Patterns that build on it: Lossprint, Roundtrace.
 
-**Rattle check**  Checks a modality change with reviewer assessments of orthogonality and retained meaning.
+**Current review of the Rattle check**  Checks a modality change with reviewer assessments of orthogonality and retained meaning.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L469) · `./sema coverage RepresentationSwap`
+[Clause review](../../verification/rattle/coverage.jsonl#L469) · `./sema coverage RepresentationSwap` · `./sema claims RepresentationSwap`
 
 **Supersedes (prior versions).**
 - `RepresentationSwap#1409`
@@ -38977,9 +38980,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** SpecBinding connects an implementation to a specification. ReleaseArtifactVerification connects checks to an artifact. Leapsettle deliberately varies conditions. Here the comparison depends on maintaining the ones that matter.
 
-**Rattle check**  Checks a prior rule, separate reference, disclosure of gaps and an agreement flag consistent with completion, comparability and the result. A reviewer determines material conditions and checks the detailed reasons for disagreement.
+**Current review of the Rattle check**  Checks a prior rule, separate reference, disclosure of gaps and an agreement flag consistent with completion, comparability and the result. A reviewer determines material conditions and checks the detailed reasons for disagreement.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L470) · `./sema coverage ReproductionCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L470) · `./sema coverage ReproductionCheck` · `./sema claims ReproductionCheck`
 
 ---
 
@@ -39074,11 +39077,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Resilience primitive paired with Backoff (the delay-policy family), ExponentialBackoff (the transient-failure strategy), ReAttempt (substrate-level), and CircuitBreaker (the cap). Compare with Compensate — Retry attempts the same operation; Compensate unwinds the failed one. Patterns that build on it: Plateauturn.
 
-**Rattle check**  Checks permission for the next attempt given a recorded diagnosis and the caller’s assessment of changed conditions. The supplied limit must be from 1 through 10 attempts inclusive.
+**Current review of the Rattle check**  Permission for the next attempt also depends on the configured maximum being in range. Check the underlying records separately.
 
-**Interpretation**  Permission for the next attempt also depends on the configured maximum being in range. Check the underlying records separately.
+**Recorded Rattle scope**  Checks permission for the next attempt given a recorded diagnosis and the caller’s assessment of changed conditions. The supplied limit must be from 1 through 10 attempts inclusive.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L477) · `./sema coverage Retry`
+[Clause review](../../verification/rattle/coverage.jsonl#L477) · `./sema coverage Retry` · `./sema claims Retry`
 
 **Supersedes (prior versions).**
 - `Retry#d53d`
@@ -39157,9 +39160,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** The assurance-specialized descendant of `PolymorphicSolver`. Sibling to `OptimisticSolver` (the opposite tradeoff). Composed with `Probe` (reality alignment), `SocraticLoop` (disambiguation before action), and `Feedback` (post-execution assurance). The correct choice when a wrong answer costs more than a delayed answer.
 
-**Rattle check**  Requires recorded completion of all five surfaces and a probe without judging rigor.
+**Current review of the Rattle check**  Requires recorded completion of all five surfaces and a probe without judging rigor.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L481) · `./sema coverage RigorousSolver`
+[Clause review](../../verification/rattle/coverage.jsonl#L481) · `./sema coverage RigorousSolver` · `./sema claims RigorousSolver`
 
 **Extends (exact parent).** `sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b`
 
@@ -39229,9 +39232,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Strategic-planning primitive paired with Plan (tactical), Milestone (the discrete units), and Goal (the targets). Compare with Strategy — Roadmap is temporal; Strategy is approach-level. Patterns that build on it: HorizonReview.
 
-**Rattle check**  Checks time placement of declared milestones without judging strategic coherence.
+**Current review of the Rattle check**  Checks time placement of declared milestones without judging strategic coherence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L484) · `./sema coverage Roadmap`
+[Clause review](../../verification/rattle/coverage.jsonl#L484) · `./sema coverage Roadmap` · `./sema claims Roadmap`
 
 **Supersedes (prior versions).**
 - `Roadmap#0018`
@@ -39342,11 +39345,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** The apex of every `UniversalSolverTree`. Specialization of `PolymorphicSolver` with singleton-per-tree semantics. Anchors `PathwayMemory` for compounding routing knowledge. Pairs with `ProblemFramer` (the framing tool) and `ComputeBudget` (allocation unit). The only node with `Reframe` authority and the only recipient of FrameErrors that cascade all the way up.
 
-**Rattle check**  For one solver tree check recorded root and reframe authority counts, reported responsibility and attribution counts for memory writes. Check writer identities, authorship and actual escalation behavior separately.
+**Current review of the Rattle check**  Checks tree leadership and recorded attribution counts. Authority enforcement, correctness and author identity need review.
 
-**Interpretation**  Checks tree leadership and recorded attribution counts. Authority enforcement, correctness and author identity need review.
+**Recorded Rattle scope**  For one solver tree check recorded root and reframe authority counts, reported responsibility and attribution counts for memory writes. Check writer identities, authorship and actual escalation behavior separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L491) · `./sema coverage RootSolver`
+[Clause review](../../verification/rattle/coverage.jsonl#L491) · `./sema coverage RootSolver` · `./sema claims RootSolver`
 
 **Supersedes (prior versions).**
 - `SolverRoot#d31b`
@@ -39445,11 +39448,11 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Reconnaissance primitive paired with Canary (similar expendable-agent probe), Probe (active query), and SafeFailure (graceful). Compare with Probe — SacrificialProbe expects failure; Probe expects answer.
 
-**Rattle check**  For a failed probe check the reported information gain, update and policy allowance in common units. The probe must cost at most one tenth of a positive payload. Check the actual update separately.
+**Current review of the Rattle check**  Checks the stated cost ratio, a gain threshold and reported use. Deliberate, instructive failure needs a trace.
 
-**Interpretation**  Checks the stated cost ratio, a gain threshold and reported use. Deliberate, instructive failure needs a trace.
+**Recorded Rattle scope**  For a failed probe check the reported information gain, update and policy allowance in common units. The probe must cost at most one tenth of a positive payload. Check the actual update separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L497) · `./sema coverage SacrificialProbe`
+[Clause review](../../verification/rattle/coverage.jsonl#L497) · `./sema coverage SacrificialProbe` · `./sema claims SacrificialProbe`
 
 **Supersedes (prior versions).**
 - `SacrificialProbe#e235`
@@ -39531,9 +39534,9 @@ _Note: The U stands for Unique, and the axis is judged as novelty: structural di
 
 **In the family.** Decision primitive paired with Optimize (the alternative), OptimalStop (the stopping counterpart), and Prioritize (the ordering). Compare with Compromise — Satisfice is single-agent acceptance; Compromise is multi-agent dampening.
 
-**Rattle check**  Checks acceptance of the first qualifying candidate for a fixed nonempty threshold set.
+**Current review of the Rattle check**  Checks acceptance of the first qualifying candidate for a fixed nonempty threshold set.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L499) · `./sema coverage Satisfice`
+[Clause review](../../verification/rattle/coverage.jsonl#L499) · `./sema coverage Satisfice` · `./sema claims Satisfice`
 
 **Supersedes (prior versions).**
 - `Satisfice#9161`
@@ -39611,9 +39614,9 @@ _Note: The Agent Skills entry SkillEvaluationLoop adds revision and reviewer fee
 
 **In the family.** RoutingSanityCheck tests whether sample work fits a proposed decomposition. EvaluatorOptimizer uses feedback to improve an output. SelectiveAidEvaluation measures the aid's contribution and the selector's errors before choosing what to improve.
 
-**Rattle check**  Checks a complete paired comparison, held-out coverage and both activation error bounds. A reviewer determines whether case selection was independent, labels were sound and the aid improved outcomes. Missing observations require separate reporting.
+**Current review of the Rattle check**  Checks a complete paired comparison, held-out coverage and both activation error bounds. A reviewer determines whether case selection was independent, labels were sound and the aid improved outcomes. Missing observations require separate reporting.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L509) · `./sema coverage SelectiveAidEvaluation`
+[Clause review](../../verification/rattle/coverage.jsonl#L509) · `./sema coverage SelectiveAidEvaluation` · `./sema claims SelectiveAidEvaluation`
 
 ---
 
@@ -39674,9 +39677,9 @@ _Note: The Agent Skills entry SkillEvaluationLoop adds revision and reviewer fee
 
 **In the family.** Communication primitive paired with Signal (emission), Defer (postponement with preservation), and Abstain. Used by LatentWander (during offline processing). Patterns that build on it: ChannelCheck, Silencevote.
 
-**Rattle check**  Checks a silent interval and mandatory response when it exceeds the maximum.
+**Current review of the Rattle check**  Checks a silent interval and mandatory response when it exceeds the maximum.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L521) · `./sema coverage Silence`
+[Clause review](../../verification/rattle/coverage.jsonl#L521) · `./sema coverage Silence` · `./sema claims Silence`
 
 **Supersedes (prior versions).**
 - `Silence#cc90`
@@ -39748,9 +39751,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Foundational predictive primitive paired with AgentSandbox (agent-specific), MentalSim (agent-reasoning variant), and Prediction (the output). Compare with Experiment — Simulation is isolated; Experiment is in reality.
 
-**Rattle check**  Checks captured state equality and containment evidence while external resources require separate isolation.
+**Current review of the Rattle check**  Checks captured state equality and containment evidence while external resources require separate isolation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L523) · `./sema coverage Simulation`
+[Clause review](../../verification/rattle/coverage.jsonl#L523) · `./sema coverage Simulation` · `./sema claims Simulation`
 
 **Supersedes (prior versions).**
 - `Simulation#8035`
@@ -39826,11 +39829,11 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** The library's central verb-pattern. `PolymorphicSolver` is the concrete five-surface implementer by signature and reference; `OptimisticSolver` and `RigorousSolver` are exact specializations of PolymorphicSolver and state their own contracts. `RootSolver` is the apex triage node with Pathway Memory but is not an IS_A child. `UniversalSolverTree` is the topology produced by Solver recursion. `Task` and `Solution` are the input/output types Solver types against; `AcceptSpec`, `FrameError`, `PerformanceSignal` wire the Verify/Feedback surfaces.
 
-**Rattle check**  Check named probes for both mandatory surfaces and each declared optional surface. Require zero observed outages left undisclosed. Check probe results and interface types separately.
+**Current review of the Rattle check**  Both mandatory surfaces and each declared optional surface have distinct checks. A probe cannot establish the quality of the response.
 
-**Interpretation**  Both mandatory surfaces and each declared optional surface have distinct checks. A probe cannot establish the quality of the response.
+**Recorded Rattle scope**  Check named probes for both mandatory surfaces and each declared optional surface. Require zero observed outages left undisclosed. Check probe results and interface types separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L531) · `./sema coverage Solver`
+[Clause review](../../verification/rattle/coverage.jsonl#L531) · `./sema coverage Solver` · `./sema claims Solver`
 
 **Supersedes (prior versions).**
 - `Solver#1c9b`
@@ -39900,9 +39903,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Prioritize ranks, TimeboxThink bounds time, and StalledDirectionReview pauses what is not advancing; Aimscatter names the dispersal it responds to.
 
-**Rattle check**  For one direction require a result, one recorded response to a stalled period and a restart condition for a pause. Inspect ranking, output quality and future action separately.
+**Current review of the Rattle check**  For one direction require a result, one recorded response to a stalled period and a restart condition for a pause. Inspect ranking, output quality and future action separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L546) · `./sema coverage StalledDirectionReview`
+[Clause review](../../verification/rattle/coverage.jsonl#L546) · `./sema coverage StalledDirectionReview` · `./sema claims StalledDirectionReview`
 
 ---
 
@@ -39989,9 +39992,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Epistemic-hygiene primitive paired with SteelmanCheck (the general), ConfirmationBlock (disconfirmation-seeking), and DissentSeek (finding disagreement). Compare with PreMortem — SteelmanFirst is argument; PreMortem is failure.
 
-**Rattle check**  Checks order and a recorded strength review without claiming the strongest possible opposition.
+**Current review of the Rattle check**  Checks order and a recorded strength review without claiming the strongest possible opposition.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L555) · `./sema coverage SteelmanFirst`
+[Clause review](../../verification/rattle/coverage.jsonl#L555) · `./sema coverage SteelmanFirst` · `./sema claims SteelmanFirst`
 
 **Supersedes (prior versions).**
 - `SteelmanFirst#6069`
@@ -40061,9 +40064,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** CircuitBreaker trips, Brakegrow watches for harm, and StopDrill keeps the brake working; Brakefade names the loss it guards against.
 
-**Rattle check**  Check the current live drill in common time units. After a slow stop require no growth before repair. This evidence standard also requires a timely live retest after repair and before resumption. Inspect actual clocks, activity identity and intervention safety.
+**Current review of the Rattle check**  Check the current live drill in common time units. After a slow stop require no growth before repair. This evidence standard also requires a timely live retest after repair and before resumption. Inspect actual clocks, activity identity and intervention safety.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L559) · `./sema coverage StopDrill`
+[Clause review](../../verification/rattle/coverage.jsonl#L559) · `./sema coverage StopDrill` · `./sema claims StopDrill`
 
 ---
 
@@ -40125,9 +40128,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Planning primitive paired with Plan (tactical), Roadmap (temporal-strategic), and Goal (what's being won). Compare with Plan — Strategy is adaptive; Plan is sequential. Patterns that build on it: Promisehinge.
 
-**Rattle check**  Requires an explicit optimization objective, victory criterion and revision trigger without judging the plan’s quality.
+**Current review of the Rattle check**  Requires an explicit optimization objective, victory criterion and revision trigger without judging the plan’s quality.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L561) · `./sema coverage Strategy`
+[Clause review](../../verification/rattle/coverage.jsonl#L561) · `./sema coverage Strategy` · `./sema claims Strategy`
 
 **Supersedes (prior versions).**
 - `Strategy#47a4`
@@ -40207,9 +40210,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Decision-discipline primitive paired with OpportunityCost, EpistemicROI, and RegretMinimization. Compare with CommitmentDevice — SunkCostIgnore counters over-continuation; CommitmentDevice counters under-continuation.
 
-**Rattle check**  Checks a reported fresh-start comparison without observing hidden motivations.
+**Current review of the Rattle check**  Checks a reported fresh-start comparison without observing hidden motivations.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L571) · `./sema coverage SunkCostIgnore`
+[Clause review](../../verification/rattle/coverage.jsonl#L571) · `./sema coverage SunkCostIgnore` · `./sema claims SunkCostIgnore`
 
 **Supersedes (prior versions).**
 - `SunkCostIgnore#4dc3`
@@ -40305,11 +40308,11 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Conflict-handling primitive paired with Tension (the object), Compromise (the resolution), and Dialectic (the opposing-view approach).
 
-**Rattle check**  Tests retention until a recorded resolution with externally assessed synthesis or falsification. For this snapshot choose one recorded status, including a single terminal reason.
+**Current review of the Rattle check**  A single outcome record cannot be active and resolved or carry two terminal causes. Check the underlying records separately.
 
-**Interpretation**  A single outcome record cannot be active and resolved or carry two terminal causes. Check the underlying records separately.
+**Recorded Rattle scope**  Tests retention until a recorded resolution with externally assessed synthesis or falsification. For this snapshot choose one recorded status, including a single terminal reason.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L587) · `./sema coverage TensionHold`
+[Clause review](../../verification/rattle/coverage.jsonl#L587) · `./sema coverage TensionHold` · `./sema claims TensionHold`
 
 **Supersedes (prior versions).**
 - `TensionHold#cca2`
@@ -40381,11 +40384,11 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Triage primitive paired with Classify (the decision), HeuristicSnap (similar fast path), and ThinSlice (early-routing). Compare with CognitiveEcho — ThinSlice is structural-data triage; CognitiveEcho is variance-based effort estimation.
 
-**Rattle check**  Checks the sample cap and fallback rule with representativeness assessed outside the program. Use a nonempty sample and a common confidence scale. Verify its fraction of the full input separately.
+**Current review of the Rattle check**  A sample with zero observations cannot establish a classification from a slice. Check the underlying records separately.
 
-**Interpretation**  A sample with zero observations cannot establish a classification from a slice. Check the underlying records separately.
+**Recorded Rattle scope**  Checks the sample cap and fallback rule with representativeness assessed outside the program. Use a nonempty sample and a common confidence scale. Verify its fraction of the full input separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L589) · `./sema coverage ThinSlice`
+[Clause review](../../verification/rattle/coverage.jsonl#L589) · `./sema coverage ThinSlice` · `./sema claims ThinSlice`
 
 **Supersedes (prior versions).**
 - `ThinSlice#debb`
@@ -40483,11 +40486,11 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Bounded-exploration primitive paired with OptimalStop, ComputeBudget, and Timeout. Compare with OptimalStop — TimeboxThink is wall-clock; OptimalStop is decision-theoretic.
 
-**Rattle check**  Checks deadline and return event given a supplied best-so-far result. The supplied limit must be from 1 through 3600 seconds inclusive. Measure elapsed time and duration in whole seconds.
+**Current review of the Rattle check**  Returning an answer early does not excuse a time budget over an hour. Check the underlying records separately.
 
-**Interpretation**  Returning an answer early does not excuse a time budget over an hour. Check the underlying records separately.
+**Recorded Rattle scope**  Checks deadline and return event given a supplied best-so-far result. The supplied limit must be from 1 through 3600 seconds inclusive. Measure elapsed time and duration in whole seconds.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L595) · `./sema coverage TimeboxThink`
+[Clause review](../../verification/rattle/coverage.jsonl#L595) · `./sema coverage TimeboxThink` · `./sema claims TimeboxThink`
 
 **Supersedes (prior versions).**
 - `TimeboxThink#2656`
@@ -40553,9 +40556,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Decision-framing primitive paired with OpportunityCost, Decision, and Value. Patterns that build on it: Burdenlight.
 
-**Rattle check**  Requires explicit acknowledgment of the cost and excluded option without valuing them.
+**Current review of the Rattle check**  Requires explicit acknowledgment of the cost and excluded option without valuing them.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L601) · `./sema coverage TradeOff`
+[Clause review](../../verification/rattle/coverage.jsonl#L601) · `./sema coverage TradeOff` · `./sema claims TradeOff`
 
 **Supersedes (prior versions).**
 - `TradeOff#769c`
@@ -40625,9 +40628,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** Epistemic primitive paired with Uncertain, EpistemicCalibrate, and Risk.
 
-**Rattle check**  Checks assignment counts over a supplied universe, which cannot reveal missing factors.
+**Current review of the Rattle check**  Checks assignment counts over a supplied universe, which cannot reveal missing factors.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L616) · `./sema coverage UncertaintyMap`
+[Clause review](../../verification/rattle/coverage.jsonl#L616) · `./sema coverage UncertaintyMap` · `./sema claims UncertaintyMap`
 
 **Supersedes (prior versions).**
 - `UncertaintyMap#33e1`
@@ -40697,9 +40700,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** ExploreExploit explores the world, Doubleloop revises standards, and Valueprobe explores one's own criteria.
 
-**Rattle check**  For routes actually chosen for their potential to revise criteria, require criteria records before and after the experience and a note of any change. Review the selection reasons and meaning of the recorded changes.
+**Current review of the Rattle check**  For routes actually chosen for their potential to revise criteria, require criteria records before and after the experience and a note of any change. Review the selection reasons and meaning of the recorded changes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L625) · `./sema coverage Valueprobe`
+[Clause review](../../verification/rattle/coverage.jsonl#L625) · `./sema coverage Valueprobe` · `./sema claims Valueprobe`
 
 ---
 
@@ -40762,9 +40765,9 @@ That property is narrower than it used to read here, and the narrowing matters. 
 
 **In the family.** CounterfactualAnchor measures surprise, Askwiden records new questions, and Wonderdwell makes room for both in the familiar.
 
-**Rattle check**  Check a prior frozen expectation, positive observation time and linkage of each reported surprise to that expectation. With no surprise require the full interval and an explicit empty result. Inspect the actual observations.
+**Current review of the Rattle check**  Check a prior frozen expectation, positive observation time and linkage of each reported surprise to that expectation. With no surprise require the full interval and an explicit empty result. Inspect the actual observations.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L636) · `./sema coverage Wonderdwell`
+[Clause review](../../verification/rattle/coverage.jsonl#L636) · `./sema coverage Wonderdwell` · `./sema claims Wonderdwell`
 
 **Supersedes (prior versions).**
 - `Wonderdwell#d966`
@@ -40840,9 +40843,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Safety-design primitive paired with Rollout (which uses it), Compensate (the unhappy path), and ReversibilityCheck.
 
-**Rattle check**  Tests restoration by exact state identifiers for one observed action, assuming comprehensive state capture.
+**Current review of the Rattle check**  Tests restoration by exact state identifiers for one observed action, assuming comprehensive state capture.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L640) · `./sema coverage WorldReversible`
+[Clause review](../../verification/rattle/coverage.jsonl#L640) · `./sema coverage WorldReversible` · `./sema claims WorldReversible`
 
 **Supersedes (prior versions).**
 - `WorldReversible#a8e0`
@@ -40910,9 +40913,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Social-layer sibling of Yield (binary submission), Consensus (full agreement), and Vote (majority rule). Uses Dampen as its reduction primitive. Compare with Quorum — Compromise is about preference intensity; Quorum is about participation count. Both are decision-reaching mechanisms, on different axes. Patterns that build on it: Coflourish.
 
-**Rattle check**  A successful concession must lower demand and cross the stated threshold, assuming comparable preference scores and externally computed dissonance.
+**Current review of the Rattle check**  A successful concession must lower demand and cross the stated threshold, assuming comparable preference scores and externally computed dissonance.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L99) · `./sema coverage Compromise`
+[Clause review](../../verification/rattle/coverage.jsonl#L99) · `./sema coverage Compromise` · `./sema claims Compromise`
 
 **Supersedes (prior versions).**
 - `Compromise#39cc`
@@ -41002,9 +41005,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** The multi-party-agreement substrate. Uses `Vote` (mechanism) and `Quorum` (threshold). Parent or peer to `LatticeCommit` (geometric-locality variant) and invoked by `Constitution`-ratification workflows. Foundational for every Society protocol that needs collective commitment.
 
-**Rattle check**  Audit a completed round for agreement and unanimous validity, assuming distinct correct responders and leaving eventual termination unproved.
+**Current review of the Rattle check**  Audit a completed round for agreement and unanimous validity, assuming distinct correct responders and leaving eventual termination unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L110) · `./sema coverage Consensus`
+[Clause review](../../verification/rattle/coverage.jsonl#L110) · `./sema coverage Consensus` · `./sema claims Consensus`
 
 **Supersedes (prior versions).**
 - `Consensus#7216`
@@ -41078,9 +41081,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Sits in the consensus family with Consensus (the substance), Vote (the creation mechanism), and ConsensusReduce (the collapsing move). ConsensusFinder is the read-only counterpart to these active patterns. Mirrors the read/write split in the database sense — find before you commit.
 
-**Rattle check**  A passive scan cannot start a voting round or solicit votes. Any returned cluster must already exist and show reported agreement. Check timestamps and actual alignment independently.
+**Current review of the Rattle check**  A passive scan cannot start a voting round or solicit votes. Any returned cluster must already exist and show reported agreement. Check timestamps and actual alignment independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L111) · `./sema coverage ConsensusFinder`
+[Clause review](../../verification/rattle/coverage.jsonl#L111) · `./sema coverage ConsensusFinder` · `./sema claims ConsensusFinder`
 
 **Supersedes (prior versions).**
 - `ConsensusFinder#1c5d`
@@ -41173,9 +41176,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Core multi-agent coordination primitive. Pairs with Handoff (transfer of ownership), Rally (group formation), and Heartbeat (the progress substrate). Compare with Assign — Delegate is a protocol with acceptance; Assign is direct with no refusal right. Different agency models.
 
-**Rattle check**  Check ownership after a response or accepted-task failure, assuming authoritative events and leaving progress quality unassessed.
+**Current review of the Rattle check**  Check ownership after a response or accepted-task failure, assuming authoritative events and leaving progress quality unassessed.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L159) · `./sema coverage Delegate`
+[Clause review](../../verification/rattle/coverage.jsonl#L159) · `./sema coverage Delegate` · `./sema claims Delegate`
 
 **Supersedes (prior versions).**
 - `Delegate#e557`
@@ -41262,9 +41265,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Group-lifecycle primitive paired with Elect (formation), Rally (coordinated action), and EjectionSeat (forced termination). Compare with Break — Break is per-member failure announcement; Disband is group-level dissolution. Both end coordination, at different scopes.
 
-**Rattle check**  For full group dissolution require the broadcast, state disposition, cleanup and acknowledgment by each distinct member of that group. Inspect the roster and release records.
+**Current review of the Rattle check**  For full group dissolution require the broadcast, state disposition, cleanup and acknowledgment by each distinct member of that group. Inspect the roster and release records.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L170) · `./sema coverage Disband`
+[Clause review](../../verification/rattle/coverage.jsonl#L170) · `./sema coverage Disband` · `./sema claims Disband`
 
 **Supersedes (prior versions).**
 - `Disband#7cb8`
@@ -41355,9 +41358,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Governance primitive paired with Nominate, Ballot, Vote, and Recall. Compare with Appoint — Elect is legitimacy-through-process; Appoint is legitimacy-through-authority. Different governance models. Foundational for any durable multi-agent community that needs leadership.
 
-**Rattle check**  Check one elected seat against consent, recount, term and succession records, leaving ballot authenticity outside scope.
+**Current review of the Rattle check**  Check one elected seat against consent, recount, term and succession records, leaving ballot authenticity outside scope.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L192) · `./sema coverage Elect`
+[Clause review](../../verification/rattle/coverage.jsonl#L192) · `./sema coverage Elect` · `./sema claims Elect`
 
 **Supersedes (prior versions).**
 - `Elect#4042`
@@ -41435,9 +41438,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Discovery-plus-verification primitive paired with Discover(Identity) and Check(Nature) as its substrate. Compare with Greet — Greet is generic handshake; IdentityHandshake is Nature-aware handshake for mode routing.
 
-**Rattle check**  Check the card's two mode assignments after verification, relying on externally supplied classification and identity evidence.
+**Current review of the Rattle check**  Check the card's two mode assignments after verification, relying on externally supplied classification and identity evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L286) · `./sema coverage IdentityHandshake`
+[Clause review](../../verification/rattle/coverage.jsonl#L286) · `./sema coverage IdentityHandshake` · `./sema claims IdentityHandshake`
 
 **Supersedes (prior versions).**
 - `IdentityHandshake#f2e8`
@@ -41520,9 +41523,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Optimistic-coordination primitive paired with Consensus (the opposite discipline), AtomicBid (similar fire-first shape for single actors), and Compensate (the rollback substrate). Compare with Bubble — LazyConsensus skips the bubble and accepts rollback cost; Bubble isolates before commit.
 
-**Rattle check**  Check one conflict replay and rollback for a reversible operation, assuming identical inputs and an external assessment of unrelated state.
+**Current review of the Rattle check**  Check one conflict replay and rollback for a reversible operation, assuming identical inputs and an external assessment of unrelated state.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L310) · `./sema coverage LazyConsensus`
+[Clause review](../../verification/rattle/coverage.jsonl#L310) · `./sema coverage LazyConsensus` · `./sema claims LazyConsensus`
 
 **Supersedes (prior versions).**
 - `LazyConsensus#4fc7`
@@ -41607,9 +41610,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Multi-ontology coordination primitive paired with CompatibilityCheck (the hash-mismatch detector), ConceptAnchor (the hashed terms), and Greet (the general handshake). Compare with IdentityHandshake — OntologyHandshake aligns term meanings; IdentityHandshake aligns agent natures.
 
-**Rattle check**  Require explicit mapping cardinalities and unresolved-term flags after negotiation on mismatch, leaving semantic fidelity to the participants.
+**Current review of the Rattle check**  Require explicit mapping cardinalities and unresolved-term flags after negotiation on mismatch, leaving semantic fidelity to the participants.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L376) · `./sema coverage OntologyHandshake`
+[Clause review](../../verification/rattle/coverage.jsonl#L376) · `./sema coverage OntologyHandshake` · `./sema claims OntologyHandshake`
 
 **Supersedes (prior versions).**
 - `OntologyHandshake#ead0`
@@ -41723,9 +41726,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** The dynamic-team-formation protocol in Society. Accepts `AcceptSpec` for group requirements and `Criteria` for participant qualification, composes with `Select`, and yields an `Outcome` recording formed or dissolved status. Sibling to `Delegate` (principal-to-agent assignment) — Rally is broadcast-and-assemble, Delegate is directed handoff.
 
-**Rattle check**  Check group formation and context count using only selected timely confirmations, leaving context freshness and delivery unchecked.
+**Current review of the Rattle check**  Check group formation and context count using only selected timely confirmations, leaving context freshness and delivery unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L440) · `./sema coverage Rally`
+[Clause review](../../verification/rattle/coverage.jsonl#L440) · `./sema coverage Rally` · `./sema claims Rally`
 
 **Supersedes (prior versions).**
 - `Rally#8d04`
@@ -41835,9 +41838,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Implicit-coordination primitive adjacent to `Stigmergy` (trace-based communication) and using `Dampen` and `Decay` for attenuation and cleanup. `Crystallize` consumes the resulting soft alignment signal to perform hardening. Compare with Consensus — Resonate is implicit alignment; Consensus is explicit agreement.
 
-**Rattle check**  Compare alignment before and after a response to an observed signal, trusting the compatibility judgment and alignment measure.
+**Current review of the Rattle check**  Compare alignment before and after a response to an observed signal, trusting the compatibility judgment and alignment measure.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L472) · `./sema coverage Resonate`
+[Clause review](../../verification/rattle/coverage.jsonl#L472) · `./sema coverage Resonate` · `./sema claims Resonate`
 
 **Supersedes (prior versions).**
 - `Resonate#99d9`
@@ -41945,11 +41948,11 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** The concrete voting protocol. Composed with `Ballot` (vote container), `Quorum` (threshold), `Consensus` (the abstract property). Used by governance-layer workflows. Sibling to `LatticeCommit` (geometric-local variant).
 
-**Rattle check**  Computes inclusive participation and strict binary majority from authenticated, distinct, on-time counts, leaving identity and deadline evidence outside.
+**Current review of the Rattle check**  Checks strict binary majority with an integer participation threshold for 3 to 100 members. A false result can mean a tie, a loss, no quorum or invalid counts. Use a roster and ballot history for a decision. Other voting mechanisms need different rules.
 
-**Interpretation**  Checks strict binary majority with an integer participation threshold for 3 to 100 members. A false result can mean a tie, a loss, no quorum or invalid counts. Use a roster and ballot history for a decision. Other voting mechanisms need different rules.
+**Recorded Rattle scope**  Computes inclusive participation and strict binary majority from authenticated, distinct, on-time counts, leaving identity and deadline evidence outside.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L630) · `./sema coverage Vote`
+[Clause review](../../verification/rattle/coverage.jsonl#L630) · `./sema coverage Vote` · `./sema claims Vote`
 
 **Supersedes (prior versions).**
 - `Vote#30d0`
@@ -42019,9 +42022,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Sideinherit is one transfer, InnovationDiffusion the spread of a practice, Foundationfray the erosion of supports, and CumulativeCulture successive improvements retained through social transmission.
 
-**Rattle check**  Trace an inherited improvement through later reuse, leaving novelty and dependence on prior learning to historical assessment.
+**Current review of the Rattle check**  Trace an inherited improvement through later reuse, leaving novelty and dependence on prior learning to historical assessment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L142) · `./sema coverage CumulativeCulture`
+[Clause review](../../verification/rattle/coverage.jsonl#L142) · `./sema coverage CumulativeCulture` · `./sema claims CumulativeCulture`
 
 ---
 
@@ -42081,9 +42084,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** MalthusianTrap is the regime before, and DemographicTransition is how a population leaves it; Ripplelag is the general delay of which its lag is one case.
 
-**Rattle check**  Check the ordering of declines and a temporary rise in nonnegative natural increase, leaving migration and demographic causes unresolved.
+**Current review of the Rattle check**  Check the ordering of declines and a temporary rise in nonnegative natural increase, leaving migration and demographic causes unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L161) · `./sema coverage DemographicTransition`
+[Clause review](../../verification/rattle/coverage.jsonl#L161) · `./sema coverage DemographicTransition` · `./sema claims DemographicTransition`
 
 ---
 
@@ -42143,9 +42146,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** Brakefade is any declining ability to stop or reverse an activity, MalthusianTrap is the growth that fills new capacity, and DensityRatchet is the irreversibility that growth creates.
 
-**Rattle check**  Identify growth beyond the former food capacity under a continuing practice, trusting both capacity estimates and leaving causal dependence open.
+**Current review of the Rattle check**  Identify growth beyond the former food capacity under a continuing practice, trusting both capacity estimates and leaving causal dependence open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L162) · `./sema coverage DensityRatchet`
+[Clause review](../../verification/rattle/coverage.jsonl#L162) · `./sema coverage DensityRatchet` · `./sema claims DensityRatchet`
 
 **Extends (exact parent).** `sema:Brakefade#mh:SHA-256:764a4addf9c36ad86e2039e19ebe9a0146b560938b7fbc13bad2def47b79b188`
 
@@ -42206,9 +42209,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** StructuralDemographicCycle is a recurring crisis of agrarian states, DiminishingComplexityReturns a longer decline in what complexity yields, and Foundationfray the erosion of supporting practices.
 
-**Rattle check**  Look for falling returns and reserves as complexity and maintenance rise, assuming comparable measurements without predicting collapse.
+**Current review of the Rattle check**  Look for falling returns and reserves as complexity and maintenance rise, assuming comparable measurements without predicting collapse.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L169) · `./sema coverage DiminishingComplexityReturns`
+[Clause review](../../verification/rattle/coverage.jsonl#L169) · `./sema coverage DiminishingComplexityReturns` · `./sema claims DiminishingComplexityReturns`
 
 ---
 
@@ -42269,9 +42272,9 @@ The 2026-07 review added a second invariant that makes the first usable — ever
 
 **In the family.** SurplusBound limits what can be taken, ExitCage is when it can be taken durably, and FreeRiderProblem is why those inside rarely resist together.
 
-**Rattle check**  Look for extraction where leaving jeopardizes livelihood and costs more, requiring independent judgment about coercion and actual alternatives.
+**Current review of the Rattle check**  Look for extraction where leaving jeopardizes livelihood and costs more, requiring independent judgment about coercion and actual alternatives.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L216) · `./sema coverage ExitCage`
+[Clause review](../../verification/rattle/coverage.jsonl#L216) · `./sema coverage ExitCage` · `./sema claims ExitCage`
 
 ---
 
@@ -42335,9 +42338,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Role assigns a function, Elect selects a leader, Stigmergy coordinates without one, Recifluence loops influence between parties, and Focalpeer is a group's action depending on a member who holds no assigned coordinating authority over that action.
 
-**Rattle check**  Require evidence that others followed an unofficial member and a stated withdrawal consequence, leaving real dependence open.
+**Current review of the Rattle check**  Require evidence that others followed an unofficial member and a stated withdrawal consequence, leaving real dependence open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L239) · `./sema coverage Focalpeer`
+[Clause review](../../verification/rattle/coverage.jsonl#L239) · `./sema coverage Focalpeer` · `./sema claims Focalpeer`
 
 ---
 
@@ -42397,9 +42400,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** FreeRiderProblem is the shortfall in a shared good, SecurityDilemma the spiral between parties, and ExitCage the durable extraction that can supply shared goods by force.
 
-**Rattle check**  Check a shared non-excludable benefit, one concrete cost comparison, a private incentive gap for each member and a collective shortfall. Assess valuations, capacity to contribute and the chosen target separately.
+**Current review of the Rattle check**  Check a shared non-excludable benefit, one concrete cost comparison, a private incentive gap for each member and a collective shortfall. Assess valuations, capacity to contribute and the chosen target separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L248) · `./sema coverage FreeRiderProblem`
+[Clause review](../../verification/rattle/coverage.jsonl#L248) · `./sema coverage FreeRiderProblem` · `./sema claims FreeRiderProblem`
 
 ---
 
@@ -42459,9 +42462,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Sideinherit is one transfer, InnovationDiffusion is the course of many, WaveOfAdvance moves the people themselves, and Twinflow carries what no one meant to spread along the same links.
 
-**Rattle check**  Look for adoption after contact and rates that accelerate then slow, leaving migration, compulsion and causal transmission unresolved.
+**Current review of the Rattle check**  Look for adoption after contact and rates that accelerate then slow, leaving migration, compulsion and causal transmission unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L290) · `./sema coverage InnovationDiffusion`
+[Clause review](../../verification/rattle/coverage.jsonl#L290) · `./sema coverage InnovationDiffusion` · `./sema claims InnovationDiffusion`
 
 ---
 
@@ -42518,9 +42521,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Quietsever quiets a channel, Syncdrift loses timing, Decay attenuates a value, and Linkfade is the weakening between capable participants.
 
-**Rattle check**  Compare weaker interaction against retained individual capacities, leaving voluntary reductions and efficiency gains to contextual review.
+**Current review of the Rattle check**  Compare weaker interaction against retained individual capacities, leaving voluntary reductions and efficiency gains to contextual review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L319) · `./sema coverage Linkfade`
+[Clause review](../../verification/rattle/coverage.jsonl#L319) · `./sema coverage Linkfade` · `./sema claims Linkfade`
 
 ---
 
@@ -42591,9 +42594,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** MalthusianTrap absorbs gains into numbers, DensityRatchet makes a practice that raised capacity irreversible, SurplusBound limits who can live outside food production, Sunbound limits energy to what land grows, and DemographicTransition is how a population leaves the trap.
 
-**Rattle check**  Look for growth with falling per-capita output on a fixed production base, leaving causality and long-run convergence open.
+**Current review of the Rattle check**  Look for growth with falling per-capita output on a fixed production base, leaving causality and long-run convergence open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L328) · `./sema coverage MalthusianTrap`
+[Clause review](../../verification/rattle/coverage.jsonl#L328) · `./sema coverage MalthusianTrap` · `./sema claims MalthusianTrap`
 
 ---
 
@@ -42651,9 +42654,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Silence withholds deliberately, Silencevote reads silence on proposals, ChannelCheck checks in, and Quietsever is the fading connection behind the quiet.
 
-**Rattle check**  Look for falling responsiveness alongside reduced traffic over comparable windows, leaving causal direction and actual agreement open.
+**Current review of the Rattle check**  Look for falling responsiveness alongside reduced traffic over comparable windows, leaving causal direction and actual agreement open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L437) · `./sema coverage Quietsever`
+[Clause review](../../verification/rattle/coverage.jsonl#L437) · `./sema coverage Quietsever` · `./sema claims Quietsever`
 
 ---
 
@@ -42710,9 +42713,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Feedback corrects error, Costeer chooses jointly, Coflourish leaves each party with something new, and Recifluence is influence returning through a changed response.
 
-**Rattle check**  Check the temporal structure of a recorded reciprocal change, leaving causal influence and common external causes open.
+**Current review of the Rattle check**  Check the temporal structure of a recorded reciprocal change, leaving causal influence and common external causes open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L453) · `./sema coverage Recifluence`
+[Clause review](../../verification/rattle/coverage.jsonl#L453) · `./sema coverage Recifluence` · `./sema claims Recifluence`
 
 ---
 
@@ -42772,9 +42775,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Capacitylag compares demand and capacity, Identitylag compares self and circumstance, Localhinge links levels, and Scaleasynchrony is a level and the level it depends on developing at different rates.
 
-**Rattle check**  Compare dependent levels over a common interval for unequal rates and changed fit, leaving the causal link unresolved.
+**Current review of the Rattle check**  Compare dependent levels over a common interval for unequal rates and changed fit, leaving the causal link unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L500) · `./sema coverage Scaleasynchrony`
+[Clause review](../../verification/rattle/coverage.jsonl#L500) · `./sema coverage Scaleasynchrony` · `./sema claims Scaleasynchrony`
 
 ---
 
@@ -42836,9 +42839,9 @@ _Note: An assigned contributor role does not exclude this process. A researcher 
 
 **In the family.** Recifluence is reciprocal influence in general, SecurityDilemma its defensive spiral, FreeRiderProblem the shortfall in a shared good, and Warsift what long competition does to the polities that survive.
 
-**Rattle check**  Look for reciprocal increases and falling security without a guarantor, leaving defensive intent and actual threat perception to judgment.
+**Current review of the Rattle check**  Look for reciprocal increases and falling security without a guarantor, leaving defensive intent and actual threat perception to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L507) · `./sema coverage SecurityDilemma`
+[Clause review](../../verification/rattle/coverage.jsonl#L507) · `./sema coverage SecurityDilemma` · `./sema claims SecurityDilemma`
 
 **Extends (exact parent).** `sema:Recifluence#mh:SHA-256:4fba0e2a7234f81a910b220abaedd7890ba08700646aeaa090a11f0c313dcf11`
 
@@ -42900,9 +42903,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** GenealogicalTrace follows a line of descent, MemeticSeed pushes a standard to neighbours, Normance records social default, and Sideinherit is an item passing between separate lines of descent.
 
-**Rattle check**  For this ordered trace require contact before uptake, prior or concurrent possession, separate descent for this item and recorded transfer evidence. Inspect ancestry and causal transfer independently. Coarse simultaneous observations need more evidence.
+**Current review of the Rattle check**  For this ordered trace require contact before uptake, prior or concurrent possession, separate descent for this item and recorded transfer evidence. Inspect ancestry and causal transfer independently. Coarse simultaneous observations need more evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L517) · `./sema coverage Sideinherit`
+[Clause review](../../verification/rattle/coverage.jsonl#L517) · `./sema coverage Sideinherit` · `./sema claims Sideinherit`
 
 ---
 
@@ -42971,9 +42974,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** MalthusianTrap is the population pressure it builds on, Capacitylag the elite crowding, Warsift the external competition, and DiminishingComplexityReturns the longer decline in returns on complexity.
 
-**Rattle check**  Look for elite and fiscal pressure before population and elite declines, trusting measurements and leaving the cause of disorder open.
+**Current review of the Rattle check**  Look for elite and fiscal pressure before population and elite declines, trusting measurements and leaving the cause of disorder open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L564) · `./sema coverage StructuralDemographicCycle`
+[Clause review](../../verification/rattle/coverage.jsonl#L564) · `./sema coverage StructuralDemographicCycle` · `./sema claims StructuralDemographicCycle`
 
 ---
 
@@ -43032,9 +43035,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** MalthusianTrap absorbs gains into numbers, SurplusBound limits who can live outside food production, and Sunbound limits energy to what land grows.
 
-**Rattle check**  Check a land-based energy budget and growth conditions, trusting food-adjusted capacity estimates and leaving other growth constraints unresolved.
+**Current review of the Rattle check**  Check a land-based energy budget and growth conditions, trusting food-adjusted capacity estimates and leaving other growth constraints unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L570) · `./sema coverage Sunbound`
+[Clause review](../../verification/rattle/coverage.jsonl#L570) · `./sema coverage Sunbound` · `./sema claims Sunbound`
 
 ---
 
@@ -43093,9 +43096,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** MalthusianTrap absorbs gains into numbers, SurplusBound limits the share that can live outside food production, and ExitCage describes how the surplus can be taken durably.
 
-**Rattle check**  Bound nonproducers by surplus expressed in people fed beyond the storage period, trusting externally computed production and exchange totals.
+**Current review of the Rattle check**  Bound nonproducers by surplus expressed in people fed beyond the storage period, trusting externally computed production and exchange totals.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L573) · `./sema coverage SurplusBound`
+[Clause review](../../verification/rattle/coverage.jsonl#L573) · `./sema coverage SurplusBound` · `./sema claims SurplusBound`
 
 ---
 
@@ -43154,9 +43157,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** InnovationDiffusion spreads what people adopt, VirginSoilEpidemic is one harm a link can bring, and Twinflow is the link carrying both.
 
-**Rattle check**  Require desired and unintended harmful transfers along one route, relying on evidence of intent and attribution of harm.
+**Current review of the Rattle check**  Require desired and unintended harmful transfers along one route, relying on evidence of intent and attribution of harm.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L611) · `./sema coverage Twinflow`
+[Clause review](../../verification/rattle/coverage.jsonl#L611) · `./sema coverage Twinflow` · `./sema claims Twinflow`
 
 ---
 
@@ -43215,11 +43218,11 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** SecurityDilemma is why polities arm, Warsift is what sustained war selects, and StructuralDemographicCycle is the internal cycle of the states that survive.
 
-**Rattle check**  Compare recorded fiscal capacity and polity losses during prolonged competition, leaving military selection versus other causes unresolved. Count losses from the initial population. Verify entry and exit histories separately.
+**Current review of the Rattle check**  Comparing a surviving group with a defeated group requires survivors and bounded losses. Check the underlying records separately.
 
-**Interpretation**  Comparing a surviving group with a defeated group requires survivors and bounded losses. Check the underlying records separately.
+**Recorded Rattle scope**  Compare recorded fiscal capacity and polity losses during prolonged competition, leaving military selection versus other causes unresolved. Count losses from the initial population. Verify entry and exit histories separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L632) · `./sema coverage Warsift`
+[Clause review](../../verification/rattle/coverage.jsonl#L632) · `./sema coverage Warsift` · `./sema claims Warsift`
 
 ---
 
@@ -43293,9 +43296,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Sits between Bid (deliberate, halted for approval) and Act (the execution primitive). Closely related to Compensate (the undo path when the race loses) and AuditTrail (the log infrastructure). Philosophically, AtomicBid is a distributed-systems idiom imported into agent coordination — 'optimistic execution with compensation' is the underlying insight.
 
-**Rattle check**  Require the bid to precede execution in one turn, relying on an external assessment of reversibility or stakes.
+**Current review of the Rattle check**  Require the bid to precede execution in one turn, relying on an external assessment of reversibility or stakes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L29) · `./sema coverage AtomicBid`
+[Clause review](../../verification/rattle/coverage.jsonl#L29) · `./sema coverage AtomicBid` · `./sema claims AtomicBid`
 
 **Supersedes (prior versions).**
 - `AtomicBid#0e6b`
@@ -43382,9 +43385,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Market-mechanism sibling of ComputeMarket (priced compute), AuctionMechanism (generic auction pattern), and Bid/AtomicBid (the individual offering unit). Compare with Quorum/Vote — AttentionMarkets prices by willingness-to-pay, Vote by numerosity; both are mechanisms for surfacing prioritized signal from a crowd, optimizing for different properties.
 
-**Rattle check**  For two equal-urgency bids with lower ranks served first, require monotone placement and buffer or drop either bid below the current price. Check price discovery and congestion response separately.
+**Current review of the Rattle check**  For two equal-urgency bids with lower ranks served first, require monotone placement and buffer or drop either bid below the current price. Check price discovery and congestion response separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L31) · `./sema coverage AttentionMarkets`
+[Clause review](../../verification/rattle/coverage.jsonl#L31) · `./sema coverage AttentionMarkets` · `./sema claims AttentionMarkets`
 
 **Supersedes (prior versions).**
 - `AttentionMarkets#9236`
@@ -43461,9 +43464,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** The pivot point between the bidding family (Bid, AtomicBid, AuctionMechanism) and the execution family (Contract, Sign, HeldRelease, Task). Compare with Commit — Award is the multi-party commit; Commit is the single-actor version. Contrast with Veto (the refusal counterpart) — Award accepts, Veto rejects, both atomic.
 
-**Rattle check**  Require one acceptance and contract commit, prior funding and a verified signature on this contract for each designated party. Inspect custody, authorization and any later execution independently.
+**Current review of the Rattle check**  Require one acceptance and contract commit, prior funding and a verified signature on this contract for each designated party. Inspect custody, authorization and any later execution independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L35) · `./sema coverage Award`
+[Clause review](../../verification/rattle/coverage.jsonl#L35) · `./sema coverage Award` · `./sema claims Award`
 
 **Supersedes (prior versions).**
 - `Award#7bf0`
@@ -43592,9 +43595,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** The offering unit that feeds AuctionMechanism, ComputeMarket, Award, and AtomicBid (the fire-and-log variant). Sibling of BoundedTask (which packages the outputs) and Solver (the bidder). Compare with AcceptSpec — Bid is the solver's commitment to cost; AcceptSpec is the evaluator's commitment to quality criteria. Both live before execution and shape it.
 
-**Rattle check**  For this bid, require an offer before work and an expansion request between the offer and any overrun. Count execution spend from the start. Verify authorization and estimation quality separately.
+**Current review of the Rattle check**  For this bid, require an offer before work and an expansion request between the offer and any overrun. Count execution spend from the start. Verify authorization and estimation quality separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L48) · `./sema coverage Bid`
+[Clause review](../../verification/rattle/coverage.jsonl#L48) · `./sema coverage Bid` · `./sema claims Bid`
 
 **Supersedes (prior versions).**
 - `Bid#cf07`
@@ -43724,9 +43727,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Market-mechanism sibling of AttentionMarkets (priced bandwidth), AuctionMechanism (discrete auction), and ComputeMarket (compute-specific). Uses StateLock to serialize bids. Compare with Token/BearerToken — ContinuousResourceAuction prices the resource; Tokens authorize usage. Both are capability-management, at different abstraction levels.
 
-**Rattle check**  Check the outcome and duration in milliseconds, the rate in basis points per cycle and a positive charge in fine units for an observed holding interval. Review the amount and the dynamic pricing trajectory separately.
+**Current review of the Rattle check**  Check the outcome and duration in milliseconds, the rate in basis points per cycle and a positive charge in fine units for an observed holding interval. Review the amount and the dynamic pricing trajectory separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L123) · `./sema coverage ContinuousResourceAuction`
+[Clause review](../../verification/rattle/coverage.jsonl#L123) · `./sema coverage ContinuousResourceAuction` · `./sema claims ContinuousResourceAuction`
 
 **Supersedes (prior versions).**
 - `ContinuousResourceAuction#babf`
@@ -43837,11 +43840,11 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Economic primitive paired with Value (the abstract substrate), Price (market-derived rate), and ContinuousResourceAuction (dynamic pricing). Compare with Conversion — ExchangeRate is value-to-value; Conversion is type-to-type. Different abstraction levels for transformation.
 
-**Rattle check**  Check two positive rational rates in a common validity window including both endpoints. Without a spread require exact reciprocal products, including unreduced fractions. With a spread require an independently quoted reverse. Verify quote provenance and market accuracy separately.
+**Current review of the Rattle check**  Checks a pair of quoted rates, a use time and a spread policy. It cannot verify price sources.
 
-**Interpretation**  Checks a pair of quoted rates, a use time and a spread policy. It cannot verify price sources.
+**Recorded Rattle scope**  Check two positive rational rates in a common validity window including both endpoints. Without a spread require exact reciprocal products, including unreduced fractions. With a spread require an independently quoted reverse. Verify quote provenance and market accuracy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L214) · `./sema coverage ExchangeRate`
+[Clause review](../../verification/rattle/coverage.jsonl#L214) · `./sema coverage ExchangeRate` · `./sema claims ExchangeRate`
 
 **Supersedes (prior versions).**
 - `ExchangeRate#be29`
@@ -43912,9 +43915,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Role-pattern paired with Care (the underlying stance), Stigmergy (the communication substrate), and Curate (the adjacent role). Compare with Steward — Gardener is environmental maintenance; Steward is resource trusteeship. Different flavors of 'tend to something.'
 
-**Rattle check**  Require uncompensated per-task maintenance with an explicit long-term objective, leaving actual benefits and motivation unresolved.
+**Current review of the Rattle check**  Require uncompensated per-task maintenance with an explicit long-term objective, leaving actual benefits and motivation unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L254) · `./sema coverage Gardener`
+[Clause review](../../verification/rattle/coverage.jsonl#L254) · `./sema coverage Gardener` · `./sema claims Gardener`
 
 **Supersedes (prior versions).**
 - `Gardener#5d74`
@@ -43988,9 +43991,9 @@ _Note: Equal age, generation, capability or status is not required. For example,
 
 **In the family.** Economic primitive paired with ExchangeRate, Value, and ContinuousResourceAuction.
 
-**Rattle check**  Check a positive rate with unchanged endpoints and no reported change, plus a strict reserve margin in common units. Inspect the liability adjustment, valuations, history and privacy separately.
+**Current review of the Rattle check**  Check a positive rate with unchanged endpoints and no reported change, plus a strict reserve margin in common units. Inspect the liability adjustment, valuations, history and privacy separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L624) · `./sema coverage ValuePeg`
+[Clause review](../../verification/rattle/coverage.jsonl#L624) · `./sema coverage ValuePeg` · `./sema claims ValuePeg`
 
 **Supersedes (prior versions).**
 - `ValuePeg#073f`
@@ -44073,9 +44076,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Negotiation primitive paired with Overlap (the precursor), Compromise (iterative dampening), and MemeticSeed (subsidy). Compare with Compromise — Yield is explicit concession; Compromise is iterative dampening.
 
-**Rattle check**  Require both negotiating parties to supply Flex and Weight before comparison. Check a lower-weight concession with unretracted debt in the intended ledger. Review the calculation, durability and truth of declarations separately.
+**Current review of the Rattle check**  Require both negotiating parties to supply Flex and Weight before comparison. Check a lower-weight concession with unretracted debt in the intended ledger. Review the calculation, durability and truth of declarations separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L642) · `./sema coverage Yield`
+[Clause review](../../verification/rattle/coverage.jsonl#L642) · `./sema coverage Yield` · `./sema claims Yield`
 
 **Supersedes (prior versions).**
 - `Yield#7eaf`
@@ -44146,9 +44149,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Futureclaim covers parties who do not yet exist, Burdenlight shows who pays, and Absentseat seats those who are absent.
 
-**Rattle check**  Count each absent affected party with a named representative and a statement of interests once. Check that corrections remain possible. Review accuracy, access and influence independently.
+**Current review of the Rattle check**  Count each absent affected party with a named representative and a statement of interests once. Check that corrections remain possible. Review accuracy, access and influence independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L3) · `./sema coverage Absentseat`
+[Clause review](../../verification/rattle/coverage.jsonl#L3) · `./sema coverage Absentseat` · `./sema claims Absentseat`
 
 ---
 
@@ -44225,11 +44228,11 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Lives in the coordination-under-stress cluster with Consensus, Quorum, and StateLock. AnchorDrop is the emergency-stop; Consensus is the routine agreement mechanism; Quorum is the counting threshold. Compare with PhaseTransition — AnchorDrop is what you invoke when a phase transition would be catastrophic, to force the system to stay in its current phase.
 
-**Rattle check**  Require strictly over two thirds of the eligible agents before resuming from the finalized anchor. Authenticate the signers, deduplicate them and establish the eligible set before counting.
+**Current review of the Rattle check**  Checks exact quorum arithmetic, a pause, ordering and restart state. Check the partition trigger and signed anchor independently.
 
-**Interpretation**  Checks exact quorum arithmetic, a pause, ordering and restart state. Check the partition trigger and signed anchor independently.
+**Recorded Rattle scope**  Require strictly over two thirds of the eligible agents before resuming from the finalized anchor. Authenticate the signers, deduplicate them and establish the eligible set before counting.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L21) · `./sema coverage AnchorDrop`
+[Clause review](../../verification/rattle/coverage.jsonl#L21) · `./sema coverage AnchorDrop` · `./sema claims AnchorDrop`
 
 **Supersedes (prior versions).**
 - `AnchorDrop#bf63`
@@ -44299,9 +44302,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** TradeOff and OpportunityCost weigh options, Absentseat represents those absent, and Burdenlight shows who pays.
 
-**Rattle check**  Check disclosure of who bears and receives each recorded item before deciding, leaving overlooked parties and fairness to review.
+**Current review of the Rattle check**  Check disclosure of who bears and receives each recorded item before deciding, leaving overlooked parties and fairness to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L62) · `./sema coverage Burdenlight`
+[Clause review](../../verification/rattle/coverage.jsonl#L62) · `./sema coverage Burdenlight` · `./sema claims Burdenlight`
 
 ---
 
@@ -44363,9 +44366,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Mandatune revisits a mandate when the world changes; Consentrenew renews consent when the initiative changes.
 
-**Rattle check**  For an out-of-scope change count each original grantor who renewed once. Require the latest renewal before the change takes effect. Review identity, scope and voluntariness.
+**Current review of the Rattle check**  For an out-of-scope change count each original grantor who renewed once. Require the latest renewal before the change takes effect. Review identity, scope and voluntariness.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L112) · `./sema coverage Consentrenew`
+[Clause review](../../verification/rattle/coverage.jsonl#L112) · `./sema coverage Consentrenew` · `./sema claims Consentrenew`
 
 ---
 
@@ -44470,9 +44473,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** The governance-layer rule set. Paired with `OathBind` (binding agents to constitutions), `AuditTrail` (for enforcement logging), penalty-automation patterns. Sibling to `Contract` (bilateral/multi-party) — Constitution is group-level rules, Contract is inter-party agreement. Patterns that build on it: Dissentkeep.
 
-**Rattle check**  A ratified runtime snapshot must stay fixed with every penalty executable, leaving interpretation of principles to reviewers.
+**Current review of the Rattle check**  A ratified runtime snapshot must stay fixed with every penalty executable, leaving interpretation of principles to reviewers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L114) · `./sema coverage Constitution`
+[Clause review](../../verification/rattle/coverage.jsonl#L114) · `./sema coverage Constitution` · `./sema claims Constitution`
 
 **Supersedes (prior versions).**
 - `Constitution#863b`
@@ -44539,9 +44542,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Revisance revises views, Correctionwelcome rewards correctors, and Coursecandor admits and checks a change of direction.
 
-**Rattle check**  Require an attributable admission with evidence, a change and a public test, leaving the honesty and relevance of each to review.
+**Current review of the Rattle check**  Require an attributable admission with evidence, a change and a public test, leaving the honesty and relevance of each to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L133) · `./sema coverage Coursecandor`
+[Clause review](../../verification/rattle/coverage.jsonl#L133) · `./sema coverage Coursecandor` · `./sema claims Coursecandor`
 
 ---
 
@@ -44604,9 +44607,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** DissentSeek actively elicits dissent from a conclusion, while Dissentkeep keeps a standing challenge route open after adoption; Silencevote and Correctionwelcome protect other forms of voice.
 
-**Rattle check**  Check a challenge for timely response and recorded penalties, leaving covert retaliation and response quality unresolved.
+**Current review of the Rattle check**  Check a challenge for timely response and recorded penalties, leaving covert retaliation and response quality unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L176) · `./sema coverage Dissentkeep`
+[Clause review](../../verification/rattle/coverage.jsonl#L176) · `./sema coverage Dissentkeep` · `./sema claims Dissentkeep`
 
 ---
 
@@ -44668,9 +44671,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** The governance counterpart to AcceptSpec/FailureTrace — when the fail-closed chain says reject, DocumentedOverride is the audit-trailed escape. Composes with TimeWarpLog (immutable log) and signing infrastructure. Emits a Decision that the downstream solver treats as a forced proceed.
 
-**Rattle check**  Check the failed gate, reported authority and signature, rationale beyond whitespace and complete fields linked to the same event in the designated log. Inspect the actual signed record and justification independently.
+**Current review of the Rattle check**  Check the failed gate, reported authority and signature, rationale beyond whitespace and complete fields linked to the same event in the designated log. Inspect the actual signed record and justification independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L179) · `./sema coverage DocumentedOverride`
+[Clause review](../../verification/rattle/coverage.jsonl#L179) · `./sema coverage DocumentedOverride` · `./sema claims DocumentedOverride`
 
 **Supersedes (prior versions).**
 - `DocumentedOverride#17d3`
@@ -44737,9 +44740,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Absentseat represents absent parties now; Brakegrow watches for harm as progress continues; Futureclaim weighs future people's needs.
 
-**Rattle check**  Require recorded consideration and a response for each listed future effect, leaving forecast credibility and missing interests open.
+**Current review of the Rattle check**  Require recorded consideration and a response for each listed future effect, leaving forecast credibility and missing interests open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L250) · `./sema coverage Futureclaim`
+[Clause review](../../verification/rattle/coverage.jsonl#L250) · `./sema coverage Futureclaim` · `./sema claims Futureclaim`
 
 ---
 
@@ -44801,9 +44804,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Jointscape lists options needing all parties; Reasonbridge explains across values; Goalweave coordinates actions across purposes.
 
-**Rattle check**  Check recorded purposes across agreed actions and reported coercion, leaving whether each action truly serves each group to review.
+**Current review of the Rattle check**  Check recorded purposes across agreed actions and reported coercion, leaving whether each action truly serves each group to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L262) · `./sema coverage Goalweave`
+[Clause review](../../verification/rattle/coverage.jsonl#L262) · `./sema coverage Goalweave` · `./sema claims Goalweave`
 
 ---
 
@@ -44865,9 +44868,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Reasoncommons keeps reasons; Costeer answers reasons in joint choices; Hearshift answers consultation inputs.
 
-**Rattle check**  Require an answer describing impact or explaining inaction for every submission, leaving genuine responsiveness to readers.
+**Current review of the Rattle check**  Require an answer describing impact or explaining inaction for every submission, leaving genuine responsiveness to readers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L270) · `./sema coverage Hearshift`
+[Clause review](../../verification/rattle/coverage.jsonl#L270) · `./sema coverage Hearshift` · `./sema claims Hearshift`
 
 ---
 
@@ -44929,9 +44932,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Hierarchy ranks, Mosaicmap maps spread knowledge, and Localhinge links decisions across scales.
 
-**Rattle check**  For a hierarchy with corrections check every required direction and count distinct corrections actually answered by the receiving level. Inspect the routes, recipients and reply quality independently.
+**Current review of the Rattle check**  For a hierarchy with corrections check every required direction and count distinct corrections actually answered by the receiving level. Inspect the routes, recipients and reply quality independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L321) · `./sema coverage Localhinge`
+[Clause review](../../verification/rattle/coverage.jsonl#L321) · `./sema coverage Localhinge` · `./sema claims Localhinge`
 
 ---
 
@@ -44994,11 +44997,11 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Consentrenew is triggered by changes in the initiative, and Mandatune by changes in the world around it; Sunsetkind and Powerreturn end things on stated conditions.
 
-**Rattle check**  Check consultation before mandate reuse after a material change, relying on judgment about which changes matter.
+**Current review of the Rattle check**  This check covers timing of consultation. Obtain the actual decision and current authorization before reuse. A refusal blocks reuse even if consultation passed.
 
-**Interpretation**  This check covers timing of consultation. Obtain the actual decision and current authorization before reuse. A refusal blocks reuse even if consultation passed.
+**Recorded Rattle scope**  Check consultation before mandate reuse after a material change, relying on judgment about which changes matter.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L330) · `./sema coverage Mandatune`
+[Clause review](../../verification/rattle/coverage.jsonl#L330) · `./sema coverage Mandatune` · `./sema claims Mandatune`
 
 ---
 
@@ -45060,9 +45063,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Sunsetkind ends categories, Ladderdrop ends tools, and Powerreturn ends concentrated authority, each on a sign stated in advance.
 
-**Rattle check**  Require return or fresh authorization when the stated end sign appears, leaving recognition and legitimacy of the grant to review.
+**Current review of the Rattle check**  Require return or fresh authorization when the stated end sign appears, leaving recognition and legitimacy of the grant to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L410) · `./sema coverage Powerreturn`
+[Clause review](../../verification/rattle/coverage.jsonl#L410) · `./sema coverage Powerreturn` · `./sema claims Powerreturn`
 
 ---
 
@@ -45124,9 +45127,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** CommitmentDevice binds, Strategy revises plans, Sunsetkind retires categories, and Promisehinge revises promises on stated evidence.
 
-**Rattle check**  Check advance disclosure of a revision trigger and a documented response when it occurs, leaving evidential adequacy open.
+**Current review of the Rattle check**  Check advance disclosure of a revision trigger and a documented response when it occurs, leaving evidential adequacy open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L423) · `./sema coverage Promisehinge`
+[Clause review](../../verification/rattle/coverage.jsonl#L423) · `./sema coverage Promisehinge` · `./sema claims Promisehinge`
 
 ---
 
@@ -45188,11 +45191,11 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Goalweave keeps purposes distinct in action; Costeer answers reasons in joint choices; Reasonbridge explains across values.
 
-**Rattle check**  Require an explanation per identified value set and explicit gaps, leaving whether the reasoning fits each audience to judgment. Count distinct affected value sets. Check which explanation belongs to each set separately.
+**Current review of the Rattle check**  Unsupported audiences cannot exceed all audiences. This explanation concerns at least two distinct value sets. Check the underlying records separately.
 
-**Interpretation**  Unsupported audiences cannot exceed all audiences. This explanation concerns at least two distinct value sets. Check the underlying records separately.
+**Recorded Rattle scope**  Require an explanation per identified value set and explicit gaps, leaving whether the reasoning fits each audience to judgment. Count distinct affected value sets. Check which explanation belongs to each set separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L449) · `./sema coverage Reasonbridge`
+[Clause review](../../verification/rattle/coverage.jsonl#L449) · `./sema coverage Reasonbridge` · `./sema claims Reasonbridge`
 
 ---
 
@@ -45254,9 +45257,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Coursecandor admits mistakes, Revisance revises views, and Repairmand repairs harm with those harmed.
 
-**Rattle check**  Check involvement of harmed parties and a report tied to their definition, leaving meaningful participation and repair adequacy to them.
+**Current review of the Rattle check**  Check involvement of harmed parties and a report tied to their definition, leaving meaningful participation and repair adequacy to them.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L468) · `./sema coverage Repairmand`
+[Clause review](../../verification/rattle/coverage.jsonl#L468) · `./sema coverage Repairmand` · `./sema claims Repairmand`
 
 ---
 
@@ -45350,9 +45353,9 @@ One check that passed and is worth recording: this card's commentary describes O
 
 **In the family.** Governance primitive paired with Role (the capability bundle), Permission (the grant), and Invariant (what's being maintained). Compare with Task — Responsibility is continuous; Task is discrete. Different temporal structures. Patterns that build on it: Repairmand.
 
-**Rattle check**  Check one scoped writer's recent heartbeat and breach report, assuming the monitor can detect violations.
+**Current review of the Rattle check**  Check one scoped writer's recent heartbeat and breach report, assuming the monitor can detect violations.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L474) · `./sema coverage Responsibility`
+[Clause review](../../verification/rattle/coverage.jsonl#L474) · `./sema coverage Responsibility` · `./sema claims Responsibility`
 
 **Supersedes (prior versions).**
 - `Responsibility#4148`
@@ -45427,9 +45430,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Metricmirror reviews measures in use, Trialhaven tests changes in bounds, and Ruleflip anticipates backfire.
 
-**Rattle check**  Check prior failure scenarios, monitoring and revision after a recorded reversal, leaving the actual purpose and consequences to review.
+**Current review of the Rattle check**  Check prior failure scenarios, monitoring and revision after a recorded reversal, leaving the actual purpose and consequences to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L496) · `./sema coverage Ruleflip`
+[Clause review](../../verification/rattle/coverage.jsonl#L496) · `./sema coverage Ruleflip` · `./sema claims Ruleflip`
 
 ---
 
@@ -45536,9 +45539,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Foundational solver-structure primitive paired with SolverNode (the unit), RootSolver (the origin), and Task (the work). Compare with DAG — SolverTree is solver-specific; DAG is general topology.
 
-**Rattle check**  Check root reachability and acyclicity while allowing execution fan-in, assuming externally computed graph counts and leaving budget flow unchecked.
+**Current review of the Rattle check**  Check root reachability and acyclicity while allowing execution fan-in, assuming externally computed graph counts and leaving budget flow unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L535) · `./sema coverage SolverTree`
+[Clause review](../../verification/rattle/coverage.jsonl#L535) · `./sema coverage SolverTree` · `./sema claims SolverTree`
 
 **Supersedes (prior versions).**
 - `SolverTree#e174`
@@ -45608,9 +45611,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Handoff passes control, Mosaicmap maps spread knowledge, Ladderdrop retires tools, and Successiongift retires a person's indispensability.
 
-**Rattle check**  Check timely transfer of every listed dependency, leaving completeness and successor autonomy to review.
+**Current review of the Rattle check**  Check timely transfer of every listed dependency, leaving completeness and successor autonomy to review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L567) · `./sema coverage Successiongift`
+[Clause review](../../verification/rattle/coverage.jsonl#L567) · `./sema coverage Successiongift` · `./sema claims Successiongift`
 
 ---
 
@@ -45676,9 +45679,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** SacrificialProbe and AgentSandbox isolate experiments; Trialhaven governs them as departures from rules.
 
-**Rattle check**  Check declared safeguards, review and exit behavior, leaving the adequacy of limits and actual restoration for evaluation.
+**Current review of the Rattle check**  Check declared safeguards, review and exit behavior, leaving the adequacy of limits and actual restoration for evaluation.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L609) · `./sema coverage Trialhaven`
+[Clause review](../../verification/rattle/coverage.jsonl#L609) · `./sema coverage Trialhaven` · `./sema claims Trialhaven`
 
 ---
 
@@ -45779,9 +45782,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The aggregate structure in Society/Governance. Composed with `FractalIntelligence` (the architecture), `ConceptualDecomposition` (the local move), `RootSolver` (entry points). Paired with the coherence and synthesis patterns that keep the universal structure consistent across agents.
 
-**Rattle check**  Check a nonempty persistent graph snapshot for one root, reachability, naming, cycle reports and coverage of detected contradictions. Inspect topology, bounded execution loops and participation across agents independently.
+**Current review of the Rattle check**  Check a nonempty persistent graph snapshot for one root, reachability, naming, cycle reports and coverage of detected contradictions. Inspect topology, bounded execution loops and participation across agents independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L619) · `./sema coverage UniversalSolverTree`
+[Clause review](../../verification/rattle/coverage.jsonl#L619) · `./sema coverage UniversalSolverTree` · `./sema claims UniversalSolverTree`
 
 **Supersedes (prior versions).**
 - `UniversalSolverTree#2340`
@@ -45862,9 +45865,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Design-constraint primitive paired with AuditTrail, WorldReversible (dual), and DeliberativeAlign.
 
-**Rattle check**  Check an audit under assumed full visibility for hidden actions and secret dependencies, leaving security and deterrence unproved.
+**Current review of the Rattle check**  Check an audit under assumed full visibility for hidden actions and secret dependencies, leaving security and deterrence unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L641) · `./sema coverage WorldTransparent`
+[Clause review](../../verification/rattle/coverage.jsonl#L641) · `./sema coverage WorldTransparent` · `./sema claims WorldTransparent`
 
 **Supersedes (prior versions).**
 - `WorldTransparent#0212`
@@ -45949,9 +45952,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Sits between the verification family (NegativeProof, Witness, Probe) and the adversarial family (RedTeam, AdversarialSteel, SteelmanCheck). Uses RedTeam as its engine and NegativeProof as its output form. Contrasts with SteelmanCheck, which strengthens the opposing case to test one's own; AdversarialProof strengthens the search to test an absence claim.
 
-**Rattle check**  Require a complete recorded sweep of the declared finite domain with zero hits, leaving domain completeness and detection sensitivity unproved.
+**Current review of the Rattle check**  Require a complete recorded sweep of the declared finite domain with zero hits, leaving domain completeness and detection sensitivity unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L8) · `./sema coverage AdversarialProof`
+[Clause review](../../verification/rattle/coverage.jsonl#L8) · `./sema coverage AdversarialProof` · `./sema claims AdversarialProof`
 
 **Supersedes (prior versions).**
 - `AdversarialProof#2a0f`
@@ -46035,9 +46038,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Core agent-infrastructure pattern, paired with AgentProtocol (how they talk once discovered), AgentSandbox (how they run safely), and Card (what gets advertised). The 'macro for Discover(Agent)' framing makes it explicit that Discover is a general primitive and this is its agent-specialized form. Compare with ResourceDiscover (same structure, different referent).
 
-**Rattle check**  Check capability advertisement and declared sensitive fields, relying on external classification and actual capability assessment.
+**Current review of the Rattle check**  Check capability advertisement and declared sensitive fields, relying on external classification and actual capability assessment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L12) · `./sema coverage AgentDiscover`
+[Clause review](../../verification/rattle/coverage.jsonl#L12) · `./sema coverage AgentDiscover` · `./sema claims AgentDiscover`
 
 **Supersedes (prior versions).**
 - `AgentDiscover#34b6`
@@ -46116,9 +46119,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** A meta-pattern in the agent coordination family; the bundle includes Task, FailClosed, Greet, AcceptSpec, Solution. Sibling patterns AgentDiscover and AgentSandbox address discovery and isolation respectively. Compare with Constitution (which bundles governance primitives for a community) — AgentProtocol is the operational analogue at the individual-agent level.
 
-**Rattle check**  Check that all required members load and membership edits change version, leaving behavioral interoperability untested.
+**Current review of the Rattle check**  Check that all required members load and membership edits change version, leaving behavioral interoperability untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L13) · `./sema coverage AgentProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L13) · `./sema coverage AgentProtocol` · `./sema claims AgentProtocol`
 
 **Supersedes (prior versions).**
 - `AgentProtocol#5a7f`
@@ -46208,9 +46211,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** The isolation layer for the agent runtime, paired with Act (the gateway for state changes that sandboxing regulates) and Permission (what the sandbox allows). Compare with AuditTrail (after-the-fact visibility) — AgentSandbox is preventive, AuditTrail is retrospective; both are required in serious deployments. Sits adjacent to AgentProtocol (how agents talk) and AgentDiscover (how they find each other) as the 'how do we run them safely' leg of agent infrastructure.
 
-**Rattle check**  Compare distinct observed actions with those actually represented in the audit log. Check reported connections, host access and declared quotas. Inspect the isolation controls and telemetry coverage separately.
+**Current review of the Rattle check**  Compare distinct observed actions with those actually represented in the audit log. Check reported connections, host access and declared quotas. Inspect the isolation controls and telemetry coverage separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L14) · `./sema coverage AgentSandbox`
+[Clause review](../../verification/rattle/coverage.jsonl#L14) · `./sema coverage AgentSandbox` · `./sema claims AgentSandbox`
 
 **Supersedes (prior versions).**
 - `AgentSandbox#ce7e`
@@ -46283,9 +46286,9 @@ _Note: The coined handle names the failure and the card defines the guard, as Co
 
 **In the family.** Social-layer sibling of Consensus (agreement about truth claims), Vote (the counting mechanism), and Rally (mobilization around a position). AmbiguityResolution is the specific case of 'what to do when positions disagree about the meaning itself.' Pairs with EntropyPump (surfacer) and BeliefTracking (each agent's version history) to form the epistemic-integrity spine of a multi-agent namespace.
 
-**Rattle check**  Check a voted resolution with a falling ambiguity score, leaving whether the dispute genuinely cleared to reviewers.
+**Current review of the Rattle check**  Check a voted resolution with a falling ambiguity score, leaving whether the dispute genuinely cleared to reviewers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L18) · `./sema coverage AmbiguityResolution`
+[Clause review](../../verification/rattle/coverage.jsonl#L18) · `./sema coverage AmbiguityResolution` · `./sema claims AmbiguityResolution`
 
 **Supersedes (prior versions).**
 - `AmbiguityResolution#aee6`
@@ -46363,9 +46366,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Capability-auth sibling of Permission (the abstract grant), Card (capability advertisement), and identity-bound access (the contrasting model). `JWTBearerToken` and `OpaqueBearerToken` specialize representation; `ExpiringToken` and `ScopedBearerToken` specialize validity and grant policy. Proof-of-possession credentials are adjacent but deliberately not bearer tokens because they require separate key proof.
 
-**Rattle check**  Recognize bearer authority from an accepted token and applicable grant alone, with validation and scope decisions supplied by the authority.
+**Current review of the Rattle check**  Recognize bearer authority from an accepted token and applicable grant alone, with validation and scope decisions supplied by the authority.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L44) · `./sema coverage BearerToken`
+[Clause review](../../verification/rattle/coverage.jsonl#L44) · `./sema coverage BearerToken` · `./sema claims BearerToken`
 
 **Supersedes (prior versions).**
 - `BearerToken#e5bd`
@@ -46432,9 +46435,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** CounterfactualAnchor freezes predictions; Silencevote and Doubtshelter address other conformity failures; Belongbend exposes shifts that may be bent judgments.
 
-**Rattle check**  Check frozen private opinions and reasons for public shifts, leaving conformity motives and candor unresolved.
+**Current review of the Rattle check**  Check frozen private opinions and reasons for public shifts, leaving conformity motives and candor unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L47) · `./sema coverage Belongbend`
+[Clause review](../../verification/rattle/coverage.jsonl#L47) · `./sema coverage Belongbend` · `./sema claims Belongbend`
 
 **Supersedes (prior versions).**
 - `Belongbend#31f2`
@@ -46502,9 +46505,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** A specialization of Task, with Budget and AcceptSpec as companions. Sits alongside other specialized tasks like Investigation (epistemic work) or MicroTask (minimum unit) in the task family. Consumed by the solver family (PolymorphicSolver, RootSolver) which expects bounded tasks by default. Compare with SelfContainedTask — same family, different specialization axis.
 
-**Rattle check**  Check cost including descendants and retries plus acceptance before completion, assuming complete accounting and a reliable quality gate.
+**Current review of the Rattle check**  Check cost including descendants and retries plus acceptance before completion, assuming complete accounting and a reliable quality gate.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L53) · `./sema coverage BoundedTask`
+[Clause review](../../verification/rattle/coverage.jsonl#L53) · `./sema coverage BoundedTask` · `./sema claims BoundedTask`
 
 **Extends (exact parent).** `sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d`
 
@@ -46595,9 +46598,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Safety-testing sibling of Build (prototype the artifact), Probe (measure-specific-property), and Witness (produce an attestation). Compare with Bubble — Canary is lightweight sacrificial, Bubble is heavyweight transactional. Both test coordination before commit, at different cost/confidence points.
 
-**Rattle check**  Check the ordering, four recorded stages and trial budget before commitment, leaving path authenticity and representativeness to the operator.
+**Current review of the Rattle check**  Check the ordering, four recorded stages and trial budget before commitment, leaving path authenticity and representativeness to the operator.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L65) · `./sema coverage Canary`
+[Clause review](../../verification/rattle/coverage.jsonl#L65) · `./sema coverage Canary` · `./sema claims Canary`
 
 **Supersedes (prior versions).**
 - `Canary#92d2`
@@ -46666,9 +46669,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** ConfidenceCalibrate and EpistemicCalibrate govern one agent's confidence; Certaintyclap governs how a group rewards it.
 
-**Rattle check**  Check that a scored claim earns only its calibration award, assuming a sound scoring rule and reliable outcome.
+**Current review of the Rattle check**  Check that a scored claim earns only its calibration award, assuming a sound scoring rule and reliable outcome.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L74) · `./sema coverage Certaintyclap`
+[Clause review](../../verification/rattle/coverage.jsonl#L74) · `./sema coverage Certaintyclap` · `./sema claims Certaintyclap`
 
 ---
 
@@ -46731,9 +46734,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Silence and Silencevote handle abstention and proposals, and ChannelCheck checks in on quiet channels; Quietsever names the fading connection it looks for.
 
-**Rattle check**  For overdue silence require an explicit probe with reply codes zero or one and disconnection or silence codes two or three, leaving the response's sincerity unchecked.
+**Current review of the Rattle check**  For overdue silence require an explicit probe with reply codes zero or one and disconnection or silence codes two or three, leaving the response's sincerity unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L77) · `./sema coverage ChannelCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L77) · `./sema coverage ChannelCheck` · `./sema claims ChannelCheck`
 
 ---
 
@@ -46795,9 +46798,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Coflourish counts individual gains, Jointscape lists joint options, and Cocapacity records the joint capacity that makes them reachable.
 
-**Rattle check**  Require a newly named action needing every participant, leaving actual dependence and feasibility to demonstration.
+**Current review of the Rattle check**  Require a newly named action needing every participant, leaving actual dependence and feasibility to demonstration.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L84) · `./sema coverage Cocapacity`
+[Clause review](../../verification/rattle/coverage.jsonl#L84) · `./sema coverage Cocapacity` · `./sema claims Cocapacity`
 
 ---
 
@@ -46860,9 +46863,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Compromise settles by mutual sacrifice and Disputelift records a better way of disagreeing; Coflourish records mutual gain.
 
-**Rattle check**  Require an independently stated gain beyond concessions from each party, leaving genuine benefit for the participants to judge.
+**Current review of the Rattle check**  Require an independently stated gain beyond concessions from each party, leaving genuine benefit for the participants to judge.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L85) · `./sema coverage Coflourish`
+[Clause review](../../verification/rattle/coverage.jsonl#L85) · `./sema coverage Coflourish` · `./sema claims Coflourish`
 
 ---
 
@@ -46940,9 +46943,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Security-pattern canonical entry. Pairs with BearerToken (the leak vector), Permission (the authority being misused), and AgentSandbox (the containment strategy). LLM-specific instance: prompt injection, which is in some sense the whole reason the pattern is back in 2020s vocabularies. Compare with PrivilegeEscalation — ConfusedDeputy is accidental misuse via a helpful intermediary; PrivilegeEscalation is intentional.
 
-**Rattle check**  Check authorization against the original requester with both identities logged, trusting caller context and permission evidence.
+**Current review of the Rattle check**  Check authorization against the original requester with both identities logged, trusting caller context and permission evidence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L109) · `./sema coverage ConfusedDeputy`
+[Clause review](../../verification/rattle/coverage.jsonl#L109) · `./sema coverage ConfusedDeputy` · `./sema claims ConfusedDeputy`
 
 **Supersedes (prior versions).**
 - `ConfusedDeputy#31db`
@@ -47017,9 +47020,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Protocol pattern paired with ContextCompress (size management), ContextFirst (refresh discipline), and Context as the underlying object. Compare with Handoff — ContextSwitch changes interpretation rules; Handoff transfers responsibility. Both are mode-changing, at different axes.
 
-**Rattle check**  Check one explicit revert against the channel's saved stack, leaving subsequent message interpretation outside scope.
+**Current review of the Rattle check**  Check one explicit revert against the channel's saved stack, leaving subsequent message interpretation outside scope.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L121) · `./sema coverage ContextSwitch`
+[Clause review](../../verification/rattle/coverage.jsonl#L121) · `./sema coverage ContextSwitch` · `./sema claims ContextSwitch`
 
 **Supersedes (prior versions).**
 - `ContextSwitch#42cd`
@@ -47087,9 +47090,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Doubtshelter protects doubt; Revisance makes changing one's mind graceful; Correctionwelcome protects the corrector.
 
-**Rattle check**  Check assessment order and attribution of upheld corrections, leaving the merits and impartiality of assessment open.
+**Current review of the Rattle check**  Check assessment order and attribution of upheld corrections, leaving the merits and impartiality of assessment open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L128) · `./sema coverage Correctionwelcome`
+[Clause review](../../verification/rattle/coverage.jsonl#L128) · `./sema coverage Correctionwelcome` · `./sema claims Correctionwelcome`
 
 ---
 
@@ -47154,9 +47157,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Consensus and Ballot settle agreement; Overlap intersects accept-sets; Costeer governs how reasons shape a joint choice.
 
-**Rattle check**  Require every party's reasons before a joint decision and a response to each, leaving the adequacy of those responses to judgment.
+**Current review of the Rattle check**  Require every party's reasons before a joint decision and a response to each, leaving the adequacy of those responses to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L131) · `./sema coverage Costeer`
+[Clause review](../../verification/rattle/coverage.jsonl#L131) · `./sema coverage Costeer` · `./sema claims Costeer`
 
 ---
 
@@ -47255,9 +47258,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Calibration primitive paired with ConfidenceCalibrate (the aggregate update loop), BayesUpdate (the probabilistic substrate), and Prediction as the input. Compare with CommitmentDevice — CounterfactualAnchor is commitment of a prediction; CommitmentDevice is commitment of an action plan. Both use immutability to resist later revision. Patterns that build on it: Belongbend, Wonderdwell.
 
-**Rattle check**  Require an earlier frozen prediction, no recorded edits since observation began and content continuity. Both that prediction and the observation must be the two reported inputs. Audit the provenance and the update computation separately.
+**Current review of the Rattle check**  Require an earlier frozen prediction, no recorded edits since observation began and content continuity. Both that prediction and the observation must be the two reported inputs. Audit the provenance and the update computation separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L132) · `./sema coverage CounterfactualAnchor`
+[Clause review](../../verification/rattle/coverage.jsonl#L132) · `./sema coverage CounterfactualAnchor` · `./sema claims CounterfactualAnchor`
 
 **Supersedes (prior versions).**
 - `CounterfactualAnchor#f584`
@@ -47347,9 +47350,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Privacy/compliance primitive paired with PrincipalOfLeastAuthority (authorization analogue), BearerToken (capability-scoped access), and AuditTrail (what remains after minimization). Compare with ContextCompress — DataMinimization filters before ingesting; ContextCompress reduces after. Both manage information volume, at different operational points.
 
-**Rattle check**  Check filtering order, field coverage and cleanup, relying on judgment about necessity and sensitivity.
+**Current review of the Rattle check**  Check filtering order, field coverage and cleanup, relying on judgment about necessity and sensitivity.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L147) · `./sema coverage DataMinimization`
+[Clause review](../../verification/rattle/coverage.jsonl#L147) · `./sema coverage DataMinimization` · `./sema claims DataMinimization`
 
 **Supersedes (prior versions).**
 - `DataMinimization#ea9c`
@@ -47453,9 +47456,9 @@ _Note: OAuth RFC 6750 defines bearer semantics by possession, while RFC 7662 exp
 
 **In the family.** Safety-pattern paired with Constitution (the policy source), SafetyTrace (the output), and AbortAction (the response to violation). Compare with ConstraintFirst — DeliberativeAlign checks plans against policy; ConstraintFirst generates within constraints from the start. Both are pre-action safety, at different operational points.
 
-**Rattle check**  Permit a first tool call only after a logged safety review and any recorded correction. Reject unavoidable or unresolved violations. Check the policy, reasoning and substance of revisions independently.
+**Current review of the Rattle check**  Permit a first tool call only after a logged safety review and any recorded correction. Reject unavoidable or unresolved violations. Check the policy, reasoning and substance of revisions independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L160) · `./sema coverage DeliberativeAlign`
+[Clause review](../../verification/rattle/coverage.jsonl#L160) · `./sema coverage DeliberativeAlign` · `./sema claims DeliberativeAlign`
 
 **Supersedes (prior versions).**
 - `DeliberativeAlign#9b46`
@@ -47532,9 +47535,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** RequestFraming establishes the task, SocraticLoop asks for clarification and Hearshift records what consultation changed. DependencyOrderedInterview governs which questions can share a round and which earlier answers still apply.
 
-**Rattle check**  Checks one nonempty round for recorded readiness, independence, outcome coverage and invalidated answers. A reviewer must detect missing dependencies and judge whether the revised map and final dispositions are accurate.
+**Current review of the Rattle check**  Checks one nonempty round for recorded readiness, independence, outcome coverage and invalidated answers. A reviewer must detect missing dependencies and judge whether the revised map and final dispositions are accurate.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L163) · `./sema coverage DependencyOrderedInterview`
+[Clause review](../../verification/rattle/coverage.jsonl#L163) · `./sema coverage DependencyOrderedInterview` · `./sema claims DependencyOrderedInterview`
 
 ---
 
@@ -47600,9 +47603,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Deployment primitive paired with Rollout (the progressive unfold), Canary (the safety probe), FeatureFlag (the toggle), and Rollback (the recovery). Compare with Release — Release is the artifact version transition; Deploy is the environment transition. Often conflated.
 
-**Rattle check**  Check artifact continuity through a completed production rollout, leaving service health and user suitability untested.
+**Current review of the Rattle check**  Check artifact continuity through a completed production rollout, leaving service health and user suitability untested.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L164) · `./sema coverage Deploy`
+[Clause review](../../verification/rattle/coverage.jsonl#L164) · `./sema coverage Deploy` · `./sema claims Deploy`
 
 **Supersedes (prior versions).**
 - `Deploy#41ac`
@@ -47679,9 +47682,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Foundational distributed-coordination primitive. Specializes into AgentDiscover (agents), ResourceDiscover (resources), ConsensusFinder (consensus). Paired with Search (internal scan), Check (response filter), and Criteria (query shape). Compare with Handshake — Discover finds, Handshake initiates the interaction.
 
-**Rattle check**  Admit a timely external answer only after filtering, with actual relevance assessed by the supplied criteria checker.
+**Current review of the Rattle check**  Admit a timely external answer only after filtering, with actual relevance assessed by the supplied criteria checker.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L171) · `./sema coverage Discover`
+[Clause review](../../verification/rattle/coverage.jsonl#L171) · `./sema coverage Discover` · `./sema claims Discover`
 
 **Supersedes (prior versions).**
 - `Discover#afa1`
@@ -47752,9 +47755,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** DissentSeek finds disagreement, SteelmanCheck strengthens the opposing view, and Consensus ends in agreement. Disputelift records what a disagreement improved when it does not end in agreement. It pairs with Callshort: a shortfall that turns out to come from different premises is withdrawn as a callshort and becomes material for a disputelift.
 
-**Rattle check**  Require universal adoption of a procedural change and a single issue status, leaving its effect on future disagreements open.
+**Current review of the Rattle check**  Require universal adoption of a procedural change and a single issue status, leaving its effect on future disagreements open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L173) · `./sema coverage Disputelift`
+[Clause review](../../verification/rattle/coverage.jsonl#L173) · `./sema coverage Disputelift` · `./sema claims Disputelift`
 
 ---
 
@@ -47830,9 +47833,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Adversarial-epistemics primitive paired with SteelmanCheck (steelman the opposing case), RedTeam (active adversarial stance), and ConfirmationBlock (disconfirmation-seeking). Compare with ConsensusFinder — DissentSeek looks for disagreement; ConsensusFinder looks for agreement. Opposite search directions, both diagnostic. Patterns that build on it: Dissentflatten.
 
-**Rattle check**  Require a recorded countermodel and review before confirmation, while people must judge whether the dissent was substantive and fairly understood.
+**Current review of the Rattle check**  Require a recorded countermodel and review before confirmation, while people must judge whether the dissent was substantive and fairly understood.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L174) · `./sema coverage DissentSeek`
+[Clause review](../../verification/rattle/coverage.jsonl#L174) · `./sema coverage DissentSeek` · `./sema claims DissentSeek`
 
 **Supersedes (prior versions).**
 - `DissentSeek#bd28`
@@ -47902,9 +47905,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** DissentSeek gathers dissent and Disputelift improves how parties disagree; Dissentflatten keeps distinct objections distinct.
 
-**Rattle check**  Check objections before answers and reject merges across different reasons, relying on human assessment of reason equivalence.
+**Current review of the Rattle check**  Check objections before answers and reject merges across different reasons, relying on human assessment of reason equivalence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L175) · `./sema coverage Dissentflatten`
+[Clause review](../../verification/rattle/coverage.jsonl#L175) · `./sema coverage Dissentflatten` · `./sema claims Dissentflatten`
 
 ---
 
@@ -47971,9 +47974,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** DissentSeek, Silencevote and Belongbend address related group failures; Doubtshelter protects doubt and questions.
 
-**Rattle check**  Check a group invitation, each distinct member asked before agreement and no reported omissions, unscoped doubts or penalties. Review actual responses, unspoken doubts and informal pressure independently.
+**Current review of the Rattle check**  Check a group invitation, each distinct member asked before agreement and no reported omissions, unscoped doubts or penalties. Review actual responses, unspoken doubts and informal pressure independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L182) · `./sema coverage Doubtshelter`
+[Clause review](../../verification/rattle/coverage.jsonl#L182) · `./sema coverage Doubtshelter` · `./sema claims Doubtshelter`
 
 ---
 
@@ -48078,9 +48081,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Reputation-monitoring primitive paired with Reputation (the stored history), Witness (the peer-report substrate), and MetaDrift (detecting drift in the watchers themselves). Compare with Anomaly — DriftWatch is specifically behavioral baseline violation over time; Anomaly is single-point baseline deviation.
 
-**Rattle check**  Check the reported baseline, declared sample counts, rebuilds and exact alert decision for one observation. Zero pins the baseline interval. Confirm common distance units and review representativeness and manipulation separately.
+**Current review of the Rattle check**  Check the reported baseline, declared sample counts, rebuilds and exact alert decision for one observation. Zero pins the baseline interval. Confirm common distance units and review representativeness and manipulation separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L183) · `./sema coverage DriftWatch`
+[Clause review](../../verification/rattle/coverage.jsonl#L183) · `./sema coverage DriftWatch` · `./sema claims DriftWatch`
 
 **Supersedes (prior versions).**
 - `DriftWatch#a20d`
@@ -48187,9 +48190,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Coordination primitive paired with Heartbeat (liveness), AnchorDrop (emergency reconciliation), and Consensus.
 
-**Rattle check**  Check synchronized phase and reconciliation before Flow, assuming accurate clocks and an externally established reconciliation result.
+**Current review of the Rattle check**  Check synchronized phase and reconciliation before Flow, assuming accurate clocks and an externally established reconciliation result.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L184) · `./sema coverage EbbFlowSync`
+[Clause review](../../verification/rattle/coverage.jsonl#L184) · `./sema coverage EbbFlowSync` · `./sema claims EbbFlowSync`
 
 **Supersedes (prior versions).**
 - `EbbFlowSync#b4a0`
@@ -48268,9 +48271,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Safety-primitive paired with FailSafe (default-to-safe), HumanInTheLoop (graceful override), and Observability (the monitoring substrate that tells the operator when to eject). Compare with Disband — EjectionSeat is forced hard stop; Disband is a cooperative wind-down. Different operating modes for 'end the swarm.'
 
-**Rattle check**  Check emergency shutdown coverage without agent consent, trusting the operator verifier and external evidence that execution actually stopped.
+**Current review of the Rattle check**  Check emergency shutdown coverage without agent consent, trusting the operator verifier and external evidence that execution actually stopped.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L191) · `./sema coverage EjectionSeat`
+[Clause review](../../verification/rattle/coverage.jsonl#L191) · `./sema coverage EjectionSeat` · `./sema claims EjectionSeat`
 
 **Supersedes (prior versions).**
 - `EjectionSeat#6ff7`
@@ -48358,9 +48361,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Meta-pattern in the quality-constrained production family. Paired with Critique (the feedback substrate), Reflexion (the self-critique variant), and Refine (the improvement step). Compare with CollaborativeWritingProtocol — both are production loops; CollaborativeWritingProtocol adds the low-coupling dimension decomposition.
 
-**Rattle check**  Check an improving run with fixed criteria ending at approval or the limit, leaving convergence and scoring quality unproved.
+**Current review of the Rattle check**  Check an improving run with fixed criteria ending at approval or the limit, leaving convergence and scoring quality unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L208) · `./sema coverage EvaluatorOptimizer`
+[Clause review](../../verification/rattle/coverage.jsonl#L208) · `./sema coverage EvaluatorOptimizer` · `./sema claims EvaluatorOptimizer`
 
 **Supersedes (prior versions).**
 - `EvaluatorOptimizer#7ec6`
@@ -48432,9 +48435,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Specialization of BearerToken with time-decay semantics. Pairs with Revocation (the sudden-termination counterpart), Permission (what degrades), and AuditTrail (who had what when). Compare with DriftWatch — ExpiringToken is scheduled capability decay; DriftWatch is detected behavioral drift. Both mitigate time-based risk. Patterns that build on it: Powerreturn.
 
-**Rattle check**  Prevent new grants and require zero capabilities after expiry, assuming a trusted clock and correctly computed set differences.
+**Current review of the Rattle check**  Prevent new grants and require zero capabilities after expiry, assuming a trusted clock and correctly computed set differences.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L221) · `./sema coverage ExpiringToken`
+[Clause review](../../verification/rattle/coverage.jsonl#L221) · `./sema coverage ExpiringToken` · `./sema claims ExpiringToken`
 
 **Supersedes (prior versions).**
 - `ExpiringToken#4e3c`
@@ -48534,9 +48537,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Sharding primitive paired with Shard (the general), ExperienceSharding (memory variant), and Slice.
 
-**Rattle check**  Check partition coverage and unnecessary subscriptions against declared needs, leaving true independence of dimensions unproved.
+**Current review of the Rattle check**  Check partition coverage and unnecessary subscriptions against declared needs, leaving true independence of dimensions unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L226) · `./sema coverage FabricSharding`
+[Clause review](../../verification/rattle/coverage.jsonl#L226) · `./sema coverage FabricSharding` · `./sema claims FabricSharding`
 
 **Supersedes (prior versions).**
 - `FabricSharding#7399`
@@ -48604,9 +48607,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Deploy-infrastructure primitive paired with Deploy (the artifact transition), Rollback (the recovery), and Canary (the progressive probe). Compare with ConditionCheck — FeatureFlag is a deployed toggle; ConditionCheck is a runtime predicate. Both are if-then branches, at different ceremony levels.
 
-**Rattle check**  Check runtime activation against a supplied targeting result on the same build, leaving targeting accuracy unchecked.
+**Current review of the Rattle check**  Check runtime activation against a supplied targeting result on the same build, leaving targeting accuracy unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L232) · `./sema coverage FeatureFlag`
+[Clause review](../../verification/rattle/coverage.jsonl#L232) · `./sema coverage FeatureFlag` · `./sema claims FeatureFlag`
 
 **Supersedes (prior versions).**
 - `FeatureFlag#9464`
@@ -48668,9 +48671,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** Meaningpause asks the speaker to confirm a paraphrase. This protocol preserves both initial numerical readings before either side hears the other. Belongbend studies movement toward a group view.
 
-**Rattle check**  Checks two independent initial records for the same event, horizon and conditions, compared before the outcome. An explicit unknown counts as a record. The parties judge the effect on their decision and may still disagree.
+**Current review of the Rattle check**  Checks two independent initial records for the same event, horizon and conditions, compared before the outcome. An explicit unknown counts as a record. The parties judge the effect on their decision and may still disagree.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L240) · `./sema coverage ForecastAlignment`
+[Clause review](../../verification/rattle/coverage.jsonl#L240) · `./sema coverage ForecastAlignment` · `./sema claims ForecastAlignment`
 
 ---
 
@@ -48734,9 +48737,9 @@ _Note: The Agent Skills entry DesignDecisionInterview applies this method to des
 
 **In the family.** ProblemFramer frames for one solver, Reframe changes a frame, Askwiden records new askable questions, and Framecapture distributes framing.
 
-**Rattle check**  Check agenda preparation and question attribution, assuming one framing per participant and leaving actual influence unresolved.
+**Current review of the Rattle check**  Check agenda preparation and question attribution, assuming one framing per participant and leaving actual influence unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L247) · `./sema coverage Framecapture`
+[Clause review](../../verification/rattle/coverage.jsonl#L247) · `./sema coverage Framecapture` · `./sema claims Framecapture`
 
 ---
 
@@ -48804,9 +48807,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Farsimple builds an explanation in two phases. CollaborativeWritingProtocol observes the work as it is produced. SpecIntentCheck asks the holder of the intent to judge consequences. FreshReaderTest asks someone outside the drafting process what the words convey.
 
-**Rattle check**  Checks registered version, absence of prior exposure, advance standards and full unaided credit. A reviewer assesses audience fit, cues, the grounding of each answer and whether it deserves credit.
+**Current review of the Rattle check**  Checks registered version, absence of prior exposure, advance standards and full unaided credit. A reviewer assesses audience fit, cues, the grounding of each answer and whether it deserves credit.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L249) · `./sema coverage FreshReaderTest`
+[Clause review](../../verification/rattle/coverage.jsonl#L249) · `./sema coverage FreshReaderTest` · `./sema claims FreshReaderTest`
 
 ---
 
@@ -48874,9 +48877,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Audit primitive paired with Trace (general), SourceEvaluate (credibility), and AuditTrail. Compare with SourceEvaluate — GenealogicalTrace is origin-focused; SourceEvaluate is credibility-focused.
 
-**Rattle check**  Require a sourced origin, beneficiary and contextual comparison, leaving historical accuracy and modern relevance to judgment.
+**Current review of the Rattle check**  Require a sourced origin, beneficiary and contextual comparison, leaving historical accuracy and modern relevance to judgment.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L256) · `./sema coverage GenealogicalTrace`
+[Clause review](../../verification/rattle/coverage.jsonl#L256) · `./sema coverage GenealogicalTrace` · `./sema claims GenealogicalTrace`
 
 **Supersedes (prior versions).**
 - `GenealogicalTrace#0e89`
@@ -48948,11 +48951,11 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Cryptographic-primitive paired with HeldRelease (escrow with condition), ExpiringToken (capability decay), and VerifiableDelayFunction (the substrate). Compare with Defer — GlacialVault is trustless time-lock; Defer is caller-controlled postponement.
 
-**Rattle check**  Check only scheduling records in common time units. Require an unchanged positive delay, an unlock time derived from the sealing event, and release at or after unlock. No conclusion about encryption, clocks or resistance to early access follows.
+**Current review of the Rattle check**  Checks consistency of reported timestamps. Early access and enforcement of a physical delay need separate evidence.
 
-**Interpretation**  Checks consistency of reported timestamps. Early access and enforcement of a physical delay need separate evidence.
+**Recorded Rattle scope**  Check only scheduling records in common time units. Require an unchanged positive delay, an unlock time derived from the sealing event, and release at or after unlock. No conclusion about encryption, clocks or resistance to early access follows.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L259) · `./sema coverage GlacialVault`
+[Clause review](../../verification/rattle/coverage.jsonl#L259) · `./sema coverage GlacialVault` · `./sema claims GlacialVault`
 
 **Supersedes (prior versions).**
 - `GlacialVault#f521`
@@ -49011,9 +49014,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Scope-modifier primitive paired with Local (the counterpart), Scope (the containing abstraction), and Context (where scope lives). Semantically paired — one of the most basic distinctions any system has to make.
 
-**Rattle check**  Check a modifier against the entire containing membership snapshot, assuming a complete and correctly bounded roster.
+**Current review of the Rattle check**  Check a modifier against the entire containing membership snapshot, assuming a complete and correctly bounded roster.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L260) · `./sema coverage Global`
+[Clause review](../../verification/rattle/coverage.jsonl#L260) · `./sema coverage Global` · `./sema claims Global`
 
 **Supersedes (prior versions).**
 - `Global#75a2`
@@ -49115,9 +49118,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Resilience primitive paired with Hash (the verification substrate), ConceptAnchor (what's being resolved), and FailClosed (the fallback default if even graceful degradation fails). Compare with CircuitBreaker — GracefulDegradation adds alternative resolution paths; CircuitBreaker stops trying. Opposite responses to failure.
 
-**Rattle check**  Check fallback eligibility on a local miss, including a nonempty definition within a positive byte cap and depth limit of one through five. Independently verify the full ID, schema and actual load order.
+**Current review of the Rattle check**  Check fallback eligibility on a local miss, including a nonempty definition within a positive byte cap and depth limit of one through five. Independently verify the full ID, schema and actual load order.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L263) · `./sema coverage GracefulDegradation`
+[Clause review](../../verification/rattle/coverage.jsonl#L263) · `./sema coverage GracefulDegradation` · `./sema claims GracefulDegradation`
 
 **Supersedes (prior versions).**
 - `GracefulDegradation#f6d7`
@@ -49183,9 +49186,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** AcceptSpec defines acceptance criteria. Compromise negotiates preferences. This trial checks both sides of one candidate guarantee without claiming it is the weakest possible agreement.
 
-**Rattle check**  Checks that both trials used the current guarantee version, the supplier delivered, and the consumer completed its step unaided, including any limiting case. A reviewer must spot help from outside the guarantee, and a pass covers only cases tried.
+**Current review of the Rattle check**  Checks that both trials used the current guarantee version, the supplier delivered, and the consumer completed its step unaided, including any limiting case. A reviewer must spot help from outside the guarantee, and a pass covers only cases tried.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L267) · `./sema coverage GuaranteeTrial`
+[Clause review](../../verification/rattle/coverage.jsonl#L267) · `./sema coverage GuaranteeTrial` · `./sema claims GuaranteeTrial`
 
 ---
 
@@ -49266,9 +49269,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** The swarm-coordination primitive for control transfer. Composes with `Context` (what is transferred), `Identity` (who is involved). Sibling to `Delegate` (which is initiated-by-principal task assignment); Handoff is peer-to-peer transfer of ongoing work. Patterns that build on it: Endsettle, Successiongift.
 
-**Rattle check**  Requires one logical owner throughout the transfer and a matching count of context items, with context sufficiency and the event history supplied externally.
+**Current review of the Rattle check**  Requires one logical owner throughout the transfer and a matching count of context items, with context sufficiency and the event history supplied externally.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L269) · `./sema coverage Handoff`
+[Clause review](../../verification/rattle/coverage.jsonl#L269) · `./sema coverage Handoff` · `./sema claims Handoff`
 
 **Supersedes (prior versions).**
 - `Handoff#3877`
@@ -49361,9 +49364,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Escrow primitive paired with Contract (the agreement container), Award (the acceptance event), and Sign (the commitment action). Compare with AtomicBid — HeldRelease is multi-party value escrow; AtomicBid is single-actor log-then-act. Different coordination shapes.
 
-**Rattle check**  Check an exclusive terminal escrow transition, trusting external verification of the committed claim and its arrival time.
+**Current review of the Rattle check**  Check an exclusive terminal escrow transition, trusting external verification of the committed claim and its arrival time.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L272) · `./sema coverage HeldRelease`
+[Clause review](../../verification/rattle/coverage.jsonl#L272) · `./sema coverage HeldRelease` · `./sema claims HeldRelease`
 
 **Supersedes (prior versions).**
 - `HeldRelease#4956`
@@ -49444,9 +49447,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Post-hoc analysis primitive paired with HindsightBlock (anti-hindsight discipline), CounterfactualAnchor (pre-commitment), and BeliefTracking (the learning substrate). Compare with IntentOverride — IntentGap is diagnostic; IntentOverride is prescriptive. Patterns that build on it: Coursecandor.
 
-**Rattle check**  Require prior intent and separate records of decision quality and luck, leaving causal attribution to reviewers.
+**Current review of the Rattle check**  Require prior intent and separate records of decision quality and luck, leaving causal attribution to reviewers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L292) · `./sema coverage IntentGap`
+[Clause review](../../verification/rattle/coverage.jsonl#L292) · `./sema coverage IntentGap` · `./sema claims IntentGap`
 
 **Supersedes (prior versions).**
 - `IntentGap#5dc4`
@@ -49518,9 +49521,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Verification primitive paired with Validate (external consistency), Check (the general verification verb), and NonContradiction (the philosophical principle). Compare with Coherence — InternalConsistency is strict logical; Coherence is looser 'fits together.'
 
-**Rattle check**  Check a nonempty artifact for distinct reachable nodes actually visited and no detected contradictory pairs. Inspect the graph traversal and negation analysis separately.
+**Current review of the Rattle check**  Check a nonempty artifact for distinct reachable nodes actually visited and no detected contradictory pairs. Inspect the graph traversal and negation analysis separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L293) · `./sema coverage InternalConsistency`
+[Clause review](../../verification/rattle/coverage.jsonl#L293) · `./sema coverage InternalConsistency` · `./sema claims InternalConsistency`
 
 **Supersedes (prior versions).**
 - `InternalConsistency#862f`
@@ -49618,9 +49621,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Safety-boundary primitive paired with InputGuard (the general pattern), OutputGuard (counterpart for outgoing), and FailClosed (the default). Compare with LayeredCheck — InvariantFilter is a flat set of predicates at a boundary; LayeredCheck is ordered layers at abstraction levels.
 
-**Rattle check**  Allow transit only after every predicate passed without error or protected-state changes, assuming complete evaluation records and versioning.
+**Current review of the Rattle check**  Allow transit only after every predicate passed without error or protected-state changes, assuming complete evaluation records and versioning.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L295) · `./sema coverage InvariantFilter`
+[Clause review](../../verification/rattle/coverage.jsonl#L295) · `./sema coverage InvariantFilter` · `./sema claims InvariantFilter`
 
 **Supersedes (prior versions).**
 - `InvariantFilter#a541`
@@ -49699,11 +49702,11 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** The geometric-local variant of Consensus. Pairs with `Quorum` (local threshold), `Sign` (signatures). Sibling to `Consensus` (global) and `Vote` (tallied). Used where spatial locality is a meaningful coordination axis.
 
-**Rattle check**  Check local signatures, degree and monotone progress, relying on the supplied topology and verified signer identities. This cooperative profile requires a nonempty neighbor set and includes boundary nodes with just one neighbor.
+**Current review of the Rattle check**  An isolated actor with no neighbors cannot demonstrate a local quorum. Check the underlying records separately.
 
-**Interpretation**  An isolated actor with no neighbors cannot demonstrate a local quorum. Check the underlying records separately.
+**Recorded Rattle scope**  Check local signatures, degree and monotone progress, relying on the supplied topology and verified signer identities. This cooperative profile requires a nonempty neighbor set and includes boundary nodes with just one neighbor.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L308) · `./sema coverage LatticeCommit`
+[Clause review](../../verification/rattle/coverage.jsonl#L308) · `./sema coverage LatticeCommit` · `./sema claims LatticeCommit`
 
 **Supersedes (prior versions).**
 - `LatticeCommit#3c5d`
@@ -49772,9 +49775,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Interpret and AmbiguityResolution handle meaning in general; Meaningpause is the conversational guard against reacting to a word.
 
-**Rattle check**  Require a paraphrase avoiding the contested word and a speaker response before assessment, leaving intended meaning for the parties to judge.
+**Current review of the Rattle check**  Require a paraphrase avoiding the contested word and a speaker response before assessment, leaving intended meaning for the parties to judge.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L334) · `./sema coverage Meaningpause`
+[Clause review](../../verification/rattle/coverage.jsonl#L334) · `./sema coverage Meaningpause` · `./sema claims Meaningpause`
 
 ---
 
@@ -49849,9 +49852,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Standards-coordination primitive paired with Yield (the favorable terms), TranslationProxy (the cost being reduced), and Rally (group adoption). Compare with Constitution — MemeticSeed is voluntary spreading via subsidy; Constitution is collective agreement.
 
-**Rattle check**  Check a subsidized propagation with falling translation costs, trusting ontology correspondence and the cost estimates.
+**Current review of the Rattle check**  Check a subsidized propagation with falling translation costs, trusting ontology correspondence and the cost estimates.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L338) · `./sema coverage MemeticSeed`
+[Clause review](../../verification/rattle/coverage.jsonl#L338) · `./sema coverage MemeticSeed` · `./sema claims MemeticSeed`
 
 **Supersedes (prior versions).**
 - `MemeticSeed#491b`
@@ -49935,9 +49938,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Epistemic-stance primitive paired with ConceptAnchor (what hashing addresses), Hash (the detection mechanism), and Coordination (the success measure). Foundational to sema's philosophy. Compare with LivedProof — both are epistemic stances; ModestClaim is about what to claim, LivedProof is about how to claim it.
 
-**Rattle check**  Require a local mismatch report without a claim of semantic proof, leaving assessment of the wording and practical utility to readers.
+**Current review of the Rattle check**  Require a local mismatch report without a claim of semantic proof, leaving assessment of the wording and practical utility to readers.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L352) · `./sema coverage ModestClaim`
+[Clause review](../../verification/rattle/coverage.jsonl#L352) · `./sema coverage ModestClaim` · `./sema claims ModestClaim`
 
 **Supersedes (prior versions).**
 - `ModestClaim#f6e6`
@@ -50014,9 +50017,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Distributed-coordination primitive paired with Version, CRDT concepts, and Consensus (the fuller primitive it substitutes for). Compare with Clock — MonotonicCounter is a value; Clock is a time primitive. Both are monotonic, on different semantic axes.
 
-**Rattle check**  A two-replica merge must dominate both inputs without establishing convergence across later merges.
+**Current review of the Rattle check**  A two-replica merge must dominate both inputs without establishing convergence across later merges.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L355) · `./sema coverage MonotonicCounter`
+[Clause review](../../verification/rattle/coverage.jsonl#L355) · `./sema coverage MonotonicCounter` · `./sema claims MonotonicCounter`
 
 **Supersedes (prior versions).**
 - `MonotonicCounter#f5a3`
@@ -50085,9 +50088,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** HolographicShard spreads the goal, Reasoncommons spreads reasons, and Mosaicmap maps spread understanding.
 
-**Rattle check**  Check holder coverage and updates after departures, leaving the accuracy of mapped dependencies and expertise to the group.
+**Current review of the Rattle check**  Check holder coverage and updates after departures, leaving the accuracy of mapped dependencies and expertise to the group.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L357) · `./sema coverage Mosaicmap`
+[Clause review](../../verification/rattle/coverage.jsonl#L357) · `./sema coverage Mosaicmap` · `./sema claims Mosaicmap`
 
 **Supersedes (prior versions).**
 - `Mosaicmap#c51d`
@@ -50153,9 +50156,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Summarize compresses by salience, Lucence clarifies for a reader, and Nuancefilter makes relays honest about what they left out.
 
-**Rattle check**  Check that each identified consequential omission is named, relying on readers to detect missing context and judge its force.
+**Current review of the Rattle check**  Check that each identified consequential omission is named, relying on readers to detect missing context and judge its force.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L370) · `./sema coverage Nuancefilter`
+[Clause review](../../verification/rattle/coverage.jsonl#L370) · `./sema coverage Nuancefilter` · `./sema claims Nuancefilter`
 
 ---
 
@@ -50234,9 +50237,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Emergence primitive paired with Stigmergy (the substrate), Trace (the communication unit), and Crystallize (the phase transition). Compare with Rally — Nucleate is indirect; Rally is direct group mobilization.
 
-**Rattle check**  Check the initiator site, strict density trigger and consistent counts for a nonempty local subset of the conserved population. Verify identities, membership and density measurements independently.
+**Current review of the Rattle check**  Check the initiator site, strict density trigger and consistent counts for a nonempty local subset of the conserved population. Verify identities, membership and density measurements independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L371) · `./sema coverage Nucleate`
+[Clause review](../../verification/rattle/coverage.jsonl#L371) · `./sema coverage Nucleate` · `./sema claims Nucleate`
 
 **Supersedes (prior versions).**
 - `Nucleate#4ea1`
@@ -50331,9 +50334,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** The velocity-specialized descendant of `PolymorphicSolver`, paired with `AtomicBid` for turn-atomic multi-agent coordination. Sibling to `RigorousSolver` (the opposite tradeoff: slower, stricter). Composed with `Reflexion` and `Compensate` for post-hoc error recovery.
 
-**Rattle check**  Check a standard task's nonblocking single-turn bid and action within budget, leaving recoverability and strategy quality open.
+**Current review of the Rattle check**  Check a standard task's nonblocking single-turn bid and action within budget, leaving recoverability and strategy quality open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L380) · `./sema coverage OptimisticSolver`
+[Clause review](../../verification/rattle/coverage.jsonl#L380) · `./sema coverage OptimisticSolver` · `./sema claims OptimisticSolver`
 
 **Extends (exact parent).** `sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b`
 
@@ -50409,11 +50412,11 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Bridge primitive paired with HeldRelease (condition resolver), Sign (the cryptographic backing), and Witness (related attestation). Compare with Prophet — Oracle reports external reality; Prophet predicts from internal model. Different sources of truth.
 
-**Rattle check**  Check pairwise non-conflict of two authenticated reports from one oracle. Only equal query IDs at the same time require equal answers. Unrelated reports can be non-conflicting without corroborating each other. Check signature provenance, truth and independence separately.
+**Current review of the Rattle check**  Checks authentication reports and pairwise consistency only. A matching pair cannot establish that its answers are true.
 
-**Interpretation**  Checks authentication reports and pairwise consistency only. A matching pair cannot establish that its answers are true.
+**Recorded Rattle scope**  Check pairwise non-conflict of two authenticated reports from one oracle. Only equal query IDs at the same time require equal answers. Unrelated reports can be non-conflicting without corroborating each other. Check signature provenance, truth and independence separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L383) · `./sema coverage Oracle`
+[Clause review](../../verification/rattle/coverage.jsonl#L383) · `./sema coverage Oracle` · `./sema claims Oracle`
 
 **Supersedes (prior versions).**
 - `Oracle#0dff`
@@ -50512,9 +50515,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** High-ceremony workflow primitive paired with RequestFraming, ManifestPlanning, and Rollout. Compare with OODA — OrchestrationLoop is heavyweight sequential; OODA is lightweight cyclic. Different stakes, different ceremony.
 
-**Rattle check**  Check one typed phase boundary with positive re-entry limit, escalation on exhausted failure and any required incoming trace review. Inspect actual gate and artifact quality separately.
+**Current review of the Rattle check**  Check one typed phase boundary with positive re-entry limit, escalation on exhausted failure and any required incoming trace review. Inspect actual gate and artifact quality separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L384) · `./sema coverage OrchestrationLoop`
+[Clause review](../../verification/rattle/coverage.jsonl#L384) · `./sema coverage OrchestrationLoop` · `./sema claims OrchestrationLoop`
 
 **Supersedes (prior versions).**
 - `OrchestrationLoop#fd5e`
@@ -50608,9 +50611,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Attention primitive paired with AttentionMarkets (pricing-based), InputGuard (predicate-based), and Throttle. Compare with AttentionMarkets — OsmoticFilter is pressure; AttentionMarkets is auction.
 
-**Rattle check**  Admit only above current tension and require immediate reset on a rapid queue drop, assuming external normalization and drop classification.
+**Current review of the Rattle check**  Admit only above current tension and require immediate reset on a rapid queue drop, assuming external normalization and drop classification.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L385) · `./sema coverage OsmoticFilter`
+[Clause review](../../verification/rattle/coverage.jsonl#L385) · `./sema coverage OsmoticFilter` · `./sema claims OsmoticFilter`
 
 **Supersedes (prior versions).**
 - `OsmoticFilter#5cf6`
@@ -50690,9 +50693,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Pattern-lifecycle primitive paired with Mint (the canonicalization step), PatternDiscovery (prior art), and ConceptAnchor (the canonical target). Compare with Hypothesis — both are provisional; Hypothesis is for claims, PatternSketch is for patterns.
 
-**Rattle check**  Require listed deviations from an identified base and advisory tests below full confidence, leaving the accuracy of differences open.
+**Current review of the Rattle check**  Require listed deviations from an identified base and advisory tests below full confidence, leaving the accuracy of differences open.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L400) · `./sema coverage PatternSketch`
+[Clause review](../../verification/rattle/coverage.jsonl#L400) · `./sema coverage PatternSketch` · `./sema claims PatternSketch`
 
 **Supersedes (prior versions).**
 - `PatternSketch#f8fd`
@@ -50773,9 +50776,9 @@ _Note: The Agent Skills entry ReaderTestedDraft combines the test with drafting 
 
 **In the family.** Security primitive paired with Permission, BearerToken, and HumanApprove.
 
-**Rattle check**  Gate above-threshold execution on prior signed approval and logging, trusting the risk score and signature verifier.
+**Current review of the Rattle check**  Gate above-threshold execution on prior signed approval and logging, trusting the risk score and signature verifier.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L403) · `./sema coverage PermissionEscalate`
+[Clause review](../../verification/rattle/coverage.jsonl#L403) · `./sema coverage PermissionEscalate` · `./sema claims PermissionEscalate`
 
 **Supersedes (prior versions).**
 - `PermissionEscalate#744f`
@@ -50861,9 +50864,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Refinement-strategy primitive paired with Refine (the general pattern), Reflexion (single-pass self-revision), and EvaluatorOptimizer (the two-role loop). Compare with Iterate — PhasedRefinement is layered; Iterate is unstructured repetition.
 
-**Rattle check**  Gate a refinement pass on preserved checks and quality before polish, trusting the scoring rubric and issue classification.
+**Current review of the Rattle check**  Gate a refinement pass on preserved checks and quality before polish, trusting the scoring rubric and issue classification.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L406) · `./sema coverage PhasedRefinement`
+[Clause review](../../verification/rattle/coverage.jsonl#L406) · `./sema coverage PhasedRefinement` · `./sema claims PhasedRefinement`
 
 **Supersedes (prior versions).**
 - `PhasedRefinement#4a90`
@@ -50935,9 +50938,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Premisebridge compares the premises behind a disagreement. Callshort records a situational reading of a thinking shortfall, while Disputelift describes parties changing how they disagree. These are distinct processes, not exhaustive outcomes of the premise comparison.
 
-**Rattle check**  Require both parties to accept their own restated premises and a comparison before any attribution. Check withdrawal when a reported premise explains the gap. Assess relevance and the parties’ actual positions separately.
+**Current review of the Rattle check**  Require both parties to accept their own restated premises and a comparison before any attribution. Check withdrawal when a reported premise explains the gap. Assess relevance and the parties’ actual positions separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L413) · `./sema coverage Premisebridge`
+[Clause review](../../verification/rattle/coverage.jsonl#L413) · `./sema coverage Premisebridge` · `./sema claims Premisebridge`
 
 ---
 
@@ -51056,9 +51059,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Trust primitive paired with Sign, Witness, and Identity. Compare with Consensus — PromiseGraph is graph-based trust; Consensus is agreement-based.
 
-**Rattle check**  Require an acyclic promise graph with every leaf verified under the strict reading, leaving factual grounding to external checks.
+**Current review of the Rattle check**  Require an acyclic promise graph with every leaf verified under the strict reading, leaving factual grounding to external checks.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L422) · `./sema coverage PromiseGraph`
+[Clause review](../../verification/rattle/coverage.jsonl#L422) · `./sema coverage PromiseGraph` · `./sema claims PromiseGraph`
 
 **Supersedes (prior versions).**
 - `PromiseGraph#b71f`
@@ -51151,11 +51154,11 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Workflow primitive paired with Chain (the substrate), AcceptSpec (the gate), and ChainOfThought (the cognitive analogue). Compare with Parallelize — PromptChain is serial; Parallelize is concurrent. Both decompose tasks, on different execution axes.
 
-**Rattle check**  Block failed forwarding and require a halt on exhaustion, assuming correct validator results and retry counts. The supplied limit must be from 0 through 3 retries inclusive.
+**Current review of the Rattle check**  Each step allows no more than three retries, including when a step succeeds. Check the underlying records separately.
 
-**Interpretation**  Each step allows no more than three retries, including when a step succeeds. Check the underlying records separately.
+**Recorded Rattle scope**  Block failed forwarding and require a halt on exhaustion, assuming correct validator results and retry counts. The supplied limit must be from 0 through 3 retries inclusive.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L425) · `./sema coverage PromptChain`
+[Clause review](../../verification/rattle/coverage.jsonl#L425) · `./sema coverage PromptChain` · `./sema claims PromptChain`
 
 **Supersedes (prior versions).**
 - `PromptChain#c872`
@@ -51257,9 +51260,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Consensus primitive paired with Quorum, Consensus, and Simulation. Compare with Vote — PropheticQuorum adds reality-check; Vote is preference-only.
 
-**Rattle check**  Check the declared share of all participating agents predicting the same outcome before a favorable value vote. Apply 60 to 95 percent inclusive in basis points. Audit the reported prediction verdict, any confidence weighting, simulation and desirability separately.
+**Current review of the Rattle check**  Check the declared share of all participating agents predicting the same outcome before a favorable value vote. Apply 60 to 95 percent inclusive in basis points. Audit the reported prediction verdict, any confidence weighting, simulation and desirability separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L427) · `./sema coverage PropheticQuorum`
+[Clause review](../../verification/rattle/coverage.jsonl#L427) · `./sema coverage PropheticQuorum` · `./sema claims PropheticQuorum`
 
 **Supersedes (prior versions).**
 - `PropheticQuorum#192e`
@@ -51343,9 +51346,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Signal primitive paired with Heartbeat, Quorum, and Pulse.
 
-**Rattle check**  Trigger only above the strict heartbeat threshold with all counted pulses acknowledged, assuming correct windowing and distinct pulses.
+**Current review of the Rattle check**  Trigger only above the strict heartbeat threshold with all counted pulses acknowledged, assuming correct windowing and distinct pulses.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L439) · `./sema coverage QuorumPulse`
+[Clause review](../../verification/rattle/coverage.jsonl#L439) · `./sema coverage QuorumPulse` · `./sema claims QuorumPulse`
 
 **Supersedes (prior versions).**
 - `QuorumPulse#2c18`
@@ -51443,9 +51446,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Lifecycle-protocol primitive paired with PolymorphicSolver (the consumer), Realizable (pre-execution feasibility judgment), FrameSpec/ExecutionManifest/RolloutManifest (the seam artifacts), Outcome (the reported effect), and OrchestrationLoop (iteration). Compare with AgentProtocol — RealizationProtocol is execution lifecycle; AgentProtocol is interop bundle.
 
-**Rattle check**  Check successful phase order, admission and a separate outcome report, relying on budget-aware valuation and externally observed effects.
+**Current review of the Rattle check**  Check successful phase order, admission and a separate outcome report, relying on budget-aware valuation and externally observed effects.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L447) · `./sema coverage RealizationProtocol`
+[Clause review](../../verification/rattle/coverage.jsonl#L447) · `./sema coverage RealizationProtocol` · `./sema claims RealizationProtocol`
 
 **Supersedes (prior versions).**
 - `RealizationProtocol#ce28`
@@ -51517,9 +51520,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Reasonfade catches a judgment whose reasons are lost; Reasoncommons keeps them from being lost; Costeer records reasons during a joint choice.
 
-**Rattle check**  Check reasons, decision makers, explanations of rejections and access for all bound parties, leaving intelligibility and completeness unresolved.
+**Current review of the Rattle check**  Check reasons, decision makers, explanations of rejections and access for all bound parties, leaving intelligibility and completeness unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L450) · `./sema coverage Reasoncommons`
+[Clause review](../../verification/rattle/coverage.jsonl#L450) · `./sema coverage Reasoncommons` · `./sema claims Reasoncommons`
 
 ---
 
@@ -51598,9 +51601,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** The Feedback-channel guard at Solver boundaries. Consumed by the Feedback surface before any FailureTrace reaches PathwayMemory. Specialization of `Gate` (in Society because the multi-party poisoning context is structural). Pairs with AcceptSpec and FailureTrace as the three-pattern feedback-integrity chain.
 
-**Rattle check**  Before accepting feedback, resolve the clause and evidence and match the verified payload signer to the named evaluator. Trust the external signature verifier and identity map. Judge the rejection separately.
+**Current review of the Rattle check**  Before accepting feedback, resolve the clause and evidence and match the verified payload signer to the named evaluator. Trust the external signature verifier and identity map. Judge the rejection separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L452) · `./sema coverage ReceptivityGate`
+[Clause review](../../verification/rattle/coverage.jsonl#L452) · `./sema coverage ReceptivityGate` · `./sema claims ReceptivityGate`
 
 **Supersedes (prior versions).**
 - `ReceptivityGate#2709`
@@ -51671,9 +51674,9 @@ _Note: Each pass operates on a current immutable Artifact version and produces i
 
 **In the family.** Safety primitive paired with Check (the verb), Reversibility (the property), and HumanApprove (alternative heavier gate). Compare with FailClosed — ReversibilityCheck is specifically about reversibility; FailClosed is general denial.
 
-**Rattle check**  Allow a classified irreversible action only after human approval, trusting the classification and authorization check.
+**Current review of the Rattle check**  Allow a classified irreversible action only after human approval, trusting the classification and authorization check.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L479) · `./sema coverage ReversibilityCheck`
+[Clause review](../../verification/rattle/coverage.jsonl#L479) · `./sema coverage ReversibilityCheck` · `./sema claims ReversibilityCheck`
 
 **Supersedes (prior versions).**
 - `ReversibilityCheck#9cd6`
@@ -51748,9 +51751,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Paired with AntifragileInversion (the gains-from-disorder counterpart), Resilience (adjacent but different), and Survival (the property being maintained). Compare with GracefulDegradation — Robustness survives; GracefulDegradation degrades predictably.
 
-**Rattle check**  Check one nonzero challenge on a scale where zero means no stress. Require the caller’s performance floor through baseline inclusive. Evaluate criterion choice, validity and other stressors separately.
+**Current review of the Rattle check**  Check one nonzero challenge on a scale where zero means no stress. Require the caller’s performance floor through baseline inclusive. Evaluate criterion choice, validity and other stressors separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L485) · `./sema coverage Robustness`
+[Clause review](../../verification/rattle/coverage.jsonl#L485) · `./sema coverage Robustness` · `./sema claims Robustness`
 
 **Supersedes (prior versions).**
 - `Robustness#1fa3`
@@ -51859,9 +51862,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Deployment protocol consuming ExecutionManifest and yielding RolloutManifest, with Canary as the bounded gate, CircuitBreaker as the execution envelope, Compensate as the recorded recovery path, and EjectionSeat as the outside override. Compare with Deploy — Rollout is the disciplined execution protocol; Deploy names the environment transition.
 
-**Rattle check**  Check ordinary terminal cleanup only. Each armed effectful or unknown entry must receive a post-Break attempt and a recorded result before the frozen run ends. Exclude successful rollout and ejection paths. Review canary authorization, entry matching and actual restoration separately.
+**Current review of the Rattle check**  Check ordinary terminal cleanup only. Each armed effectful or unknown entry must receive a post-Break attempt and a recorded result before the frozen run ends. Exclude successful rollout and ejection paths. Review canary authorization, entry matching and actual restoration separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L487) · `./sema coverage Rollout`
+[Clause review](../../verification/rattle/coverage.jsonl#L487) · `./sema coverage Rollout` · `./sema claims Rollout`
 
 **Supersedes (prior versions).**
 - `Rollout#4238`
@@ -51952,9 +51955,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Post-deploy monitoring paired with Monitor (the substrate), Observe (the sensing), and AcceptSpec (the Definition of Done reference). Compare with DriftWatch — RolloutWatch watches deployed solution; DriftWatch watches agent behavior.
 
-**Rattle check**  Require monitoring coverage of distinct declared criteria, a report and deviation routing after rollout. Review actual metric fidelity and the responder’s competence.
+**Current review of the Rattle check**  Require monitoring coverage of distinct declared criteria, a report and deviation routing after rollout. Review actual metric fidelity and the responder’s competence.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L489) · `./sema coverage RolloutWatch`
+[Clause review](../../verification/rattle/coverage.jsonl#L489) · `./sema coverage RolloutWatch` · `./sema claims RolloutWatch`
 
 **Extends (exact parent).** `sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f`
 
@@ -52032,9 +52035,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Distributed-gossip primitive paired with Sign, Trace (path analogue), and MemeticSeed (ontology spread).
 
-**Rattle check**  Require a loop-free relay path with verified signatures bound to the message, trusting signature checks and leaving reputation unassessed.
+**Current review of the Rattle check**  Require a loop-free relay path with verified signatures bound to the message, trusting signature checks and leaving reputation unassessed.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L490) · `./sema coverage RootHashGossip`
+[Clause review](../../verification/rattle/coverage.jsonl#L490) · `./sema coverage RootHashGossip` · `./sema claims RootHashGossip`
 
 **Supersedes (prior versions).**
 - `RootHashGossip#ba35`
@@ -52097,9 +52100,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** FreshReaderTest probes comprehension of a text. RoutingSanityCheck checks assignment. DogfoodFirst exercises the creation in the hands of its maker. This trial takes shared private state away.
 
-**Rattle check**  Checks unaided success on the same recorded case and standard, with one distinct participant per role. A reviewer must judge whether the participants actually kept private knowledge and authority separate.
+**Current review of the Rattle check**  Checks unaided success on the same recorded case and standard, with one distinct participant per role. A reviewer must judge whether the participants actually kept private knowledge and authority separate.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L513) · `./sema coverage SeparateRoleTrial`
+[Clause review](../../verification/rattle/coverage.jsonl#L513) · `./sema coverage SeparateRoleTrial` · `./sema claims SeparateRoleTrial`
 
 ---
 
@@ -52174,9 +52177,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Two-phase coordination paired with Discover (the Shout step), Handshake, and Encrypt. Compare with OntologyHandshake — ShoutWhisper is discovery+coord; OntologyHandshake is term negotiation.
 
-**Rattle check**  After a broadcast reaching strictly over ninety percent in basis points, require one encrypted peer exchange with the intended recipient and no public payload. Inspect actual encryption, reach and metadata leaks.
+**Current review of the Rattle check**  After a broadcast reaching strictly over ninety percent in basis points, require one encrypted peer exchange with the intended recipient and no public payload. Inspect actual encryption, reach and metadata leaks.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L516) · `./sema coverage ShoutWhisper`
+[Clause review](../../verification/rattle/coverage.jsonl#L516) · `./sema coverage ShoutWhisper` · `./sema claims ShoutWhisper`
 
 **Supersedes (prior versions).**
 - `ShoutWhisper#35dd`
@@ -52253,9 +52256,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Proof primitive paired with Hash (cheaper), Sign (authorship), and Witness (attestation).
 
-**Rattle check**  Require an authenticated challenge-specific transformed response and acknowledgement, leaving work difficulty and continuing liveness unproved.
+**Current review of the Rattle check**  Require an authenticated challenge-specific transformed response and acknowledgement, leaving work difficulty and continuing liveness unproved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L520) · `./sema coverage SignalReflection`
+[Clause review](../../verification/rattle/coverage.jsonl#L520) · `./sema coverage SignalReflection` · `./sema claims SignalReflection`
 
 **Supersedes (prior versions).**
 - `SignalReflection#aac2`
@@ -52323,9 +52326,9 @@ This answer previously located the value in a Survival invariant reading `Functi
 
 **In the family.** Silence is the abstaining agent's side; Consensus is agreement; Silencevote keeps the two from being confused.
 
-**Rattle check**  Count each silent participant recorded separately and each explicit assenter recorded. Acceptance needs explicit assent. Inspect identities, decision threshold and silence motives independently.
+**Current review of the Rattle check**  Count each silent participant recorded separately and each explicit assenter recorded. Acceptance needs explicit assent. Inspect identities, decision threshold and silence motives independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L522) · `./sema coverage Silencevote`
+[Clause review](../../verification/rattle/coverage.jsonl#L522) · `./sema coverage Silencevote` · `./sema claims Silencevote`
 
 ---
 
@@ -52448,9 +52451,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Foundational solver-runtime primitive paired with SolverManifest (the static declaration), SolverTree (the structure), and Task (the work).
 
-**Rattle check**  Read zero through three as pending, active, solved and failed. Check spending and require a failure report naming this node exactly in the failed state. Inspect sibling identity and root cause independently.
+**Current review of the Rattle check**  Read zero through three as pending, active, solved and failed. Check spending and require a failure report naming this node exactly in the failed state. Inspect sibling identity and root cause independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L534) · `./sema coverage SolverNode`
+[Clause review](../../verification/rattle/coverage.jsonl#L534) · `./sema coverage SolverNode` · `./sema claims SolverNode`
 
 **Supersedes (prior versions).**
 - `SolverNode#a834`
@@ -52524,9 +52527,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Health-signal primitive paired with Task (uses SomaticMarker), Signal (emission), and Stress (the input). Compare with Kairos — SomaticMarker is stress-inhibition; Kairos is readiness-detection.
 
-**Rattle check**  Require rising stress to reduce action probability for fresh comparable samples, leaving calibration and exact inverse proportionality unchecked.
+**Current review of the Rattle check**  Require rising stress to reduce action probability for fresh comparable samples, leaving calibration and exact inverse proportionality unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L536) · `./sema coverage SomaticMarker`
+[Clause review](../../verification/rattle/coverage.jsonl#L536) · `./sema coverage SomaticMarker` · `./sema claims SomaticMarker`
 
 **Supersedes (prior versions).**
 - `SomaticMarker#84e4`
@@ -52620,9 +52623,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Pre-payload primitive paired with Hash (the substrate), OntologyHandshake (broader ontology negotiation), and Greet (initial contact). Compare with OntologyHandshake — SpectralTune is per-payload; OntologyHandshake is session-level.
 
-**Rattle check**  A mismatch requires halt and escalation without retries, acknowledgment or processed data. On a match require acknowledgment before any actual payload. Inspect the challenge comparison, channel state and shared interpretation independently.
+**Current review of the Rattle check**  A mismatch requires halt and escalation without retries, acknowledgment or processed data. On a match require acknowledgment before any actual payload. Inspect the challenge comparison, channel state and shared interpretation independently.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L543) · `./sema coverage SpectralTune`
+[Clause review](../../verification/rattle/coverage.jsonl#L543) · `./sema coverage SpectralTune` · `./sema claims SpectralTune`
 
 **Supersedes (prior versions).**
 - `SpectralTune#6c65`
@@ -52703,9 +52706,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** The two-party cross-actor specialization of the Lock family, placed in Society because the mechanism structurally requires a counterparty. Pairs with a selected `Backoff` policy and `Cooldown` for contention behavior, and with `AtomicBid` for multi-agent coordination. Where `Mutex` is one-holder exclusion, `StateLock` is two-party agreement.
 
-**Rattle check**  Authorize a fused write only for a member during the lock, trusting that both signature checks bind this change to distinct parties.
+**Current review of the Rattle check**  Authorize a fused write only for a member during the lock, trusting that both signature checks bind this change to distinct parties.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L549) · `./sema coverage StateLock`
+[Clause review](../../verification/rattle/coverage.jsonl#L549) · `./sema coverage StateLock` · `./sema claims StateLock`
 
 **Supersedes (prior versions).**
 - `StateLock#774b`
@@ -52784,9 +52787,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** The environment-mediated coordination primitive in Society. Composed with `Decay` (the attenuation substrate). Sibling to direct-messaging protocols (`Handoff`, `ShoutWhisper`). Parent to ant-colony-inspired and pheromone-based descendants.
 
-**Rattle check**  Check local observation of a durable trace without direct messages, leaving unobserved communication and causal coordination unresolved.
+**Current review of the Rattle check**  Check local observation of a durable trace without direct messages, leaving unobserved communication and causal coordination unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L558) · `./sema coverage Stigmergy`
+[Clause review](../../verification/rattle/coverage.jsonl#L558) · `./sema coverage Stigmergy` · `./sema claims Stigmergy`
 
 **Supersedes (prior versions).**
 - `Stigmergy#f624`
@@ -52865,9 +52868,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Critique primitive paired with Critique (the general), EvaluatorOptimizer (the loop), and Reframe (the pivot response). Compare with Critique — StructuralCoaching is structural; Critique is content-general.
 
-**Rattle check**  Require an explicit pivot and changed mechanism classification, leaving the depth of the change to a reviewer.
+**Current review of the Rattle check**  Require an explicit pivot and changed mechanism classification, leaving the depth of the change to a reviewer.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L563) · `./sema coverage StructuralCoaching`
+[Clause review](../../verification/rattle/coverage.jsonl#L563) · `./sema coverage StructuralCoaching` · `./sema claims StructuralCoaching`
 
 **Supersedes (prior versions).**
 - `StructuralCoaching#3da9`
@@ -52982,9 +52985,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Multi-agent-coordination primitive paired with OntologyHandshake (the declaration substrate), Generator/Verifier roles, and SynergisticPairing. Compare with Mode — SynergisticMode is paired-declared; Mode is single-agent.
 
-**Rattle check**  For a declared mode switch require the associated setting from the chosen policy and at least one recipient. Count distinct downstream agents applying it. Review policy, actual delivery and effects separately.
+**Current review of the Rattle check**  For a declared mode switch require the associated setting from the chosen policy and at least one recipient. Count distinct downstream agents applying it. Review policy, actual delivery and effects separately.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L578) · `./sema coverage SynergisticMode`
+[Clause review](../../verification/rattle/coverage.jsonl#L578) · `./sema coverage SynergisticMode` · `./sema claims SynergisticMode`
 
 **Supersedes (prior versions).**
 - `SynergisticMode#e7d9`
@@ -53086,9 +53089,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Filtering-discipline primitive paired with Select (the atomic filter), LayeredCheck (similar layering), and Rank (ordering). Compare with LayeredCheck — Taper is filtering; LayeredCheck is checking.
 
-**Rattle check**  Check one narrowing pass for a stricter threshold and zero terminal tolerance, leaving correctness of surviving candidates unresolved.
+**Current review of the Rattle check**  Check one narrowing pass for a stricter threshold and zero terminal tolerance, leaving correctness of surviving candidates unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L581) · `./sema coverage Taper`
+[Clause review](../../verification/rattle/coverage.jsonl#L581) · `./sema coverage Taper` · `./sema claims Taper`
 
 **Supersedes (prior versions).**
 - `Taper#9687`
@@ -53174,9 +53177,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Security primitive paired with Hash (the substrate), ConceptAnchor (what gets hashed), and CompatibilityCheck.
 
-**Rattle check**  Require full reference and content checks before acceptance, relying on independent resolution of identity and semantic disputes.
+**Current review of the Rattle check**  Require full reference and content checks before acceptance, relying on independent resolution of identity and semantic disputes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L591) · `./sema coverage ThreeLevelCollision`
+[Clause review](../../verification/rattle/coverage.jsonl#L591) · `./sema coverage ThreeLevelCollision` · `./sema claims ThreeLevelCollision`
 
 **Supersedes (prior versions).**
 - `ThreeLevelCollision#5db4`
@@ -53276,9 +53279,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Access-pricing primitive paired with ContinuousResourceAuction, AttentionMarkets, and Permission.
 
-**Rattle check**  Check higher prices closer to the center on one metric, without inferring the value of incoming requests.
+**Current review of the Rattle check**  Check higher prices closer to the center on one metric, without inferring the value of incoming requests.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L593) · `./sema coverage TieredAccess`
+[Clause review](../../verification/rattle/coverage.jsonl#L593) · `./sema coverage TieredAccess` · `./sema claims TieredAccess`
 
 **Supersedes (prior versions).**
 - `TieredAccess#2a28`
@@ -53370,9 +53373,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Discovery primitive paired with Discover, Card (tool advertisement), and ToolInvoke (the consumer).
 
-**Rattle check**  Check a successful tool call against prior manifest verification and typed output, trusting the verifier and leaving task fit unresolved.
+**Current review of the Rattle check**  Check a successful tool call against prior manifest verification and typed output, trusting the verifier and leaving task fit unresolved.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L596) · `./sema coverage ToolDiscovery`
+[Clause review](../../verification/rattle/coverage.jsonl#L596) · `./sema coverage ToolDiscovery` · `./sema claims ToolDiscovery`
 
 **Supersedes (prior versions).**
 - `ToolDiscovery#548f`
@@ -53458,9 +53461,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Legacy-integration primitive paired with Translate, OntologyHandshake, and Agent. Compare with Translate — TranslationProxy is stateless wrapper; Translate is the operation.
 
-**Rattle check**  Check round-trip correlation and type checks for both interfaces, leaving preservation of meaning to independent review.
+**Current review of the Rattle check**  Check round-trip correlation and type checks for both interfaces, leaving preservation of meaning to independent review.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L605) · `./sema coverage TranslationProxy`
+[Clause review](../../verification/rattle/coverage.jsonl#L605) · `./sema coverage TranslationProxy` · `./sema claims TranslationProxy`
 
 **Supersedes (prior versions).**
 - `TranslationProxy#f0e0`
@@ -53524,9 +53527,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** FreshReaderTest checks comprehension of an artifact. DistinguishingTest helps choose subsequent probes. This interview preserves the independent account those probes might otherwise alter.
 
-**Rattle check**  Checks that the first account was recorded separately before any logged interviewer explanation, every reported detail is labeled volunteered or prompted, and remaining uncertainty is stated. A reviewer judges whether the opening question was leading and the log complete.
+**Current review of the Rattle check**  Checks that the first account was recorded separately before any logged interviewer explanation, every reported detail is labeled volunteered or prompted, and remaining uncertainty is stated. A reviewer judges whether the opening question was leading and the log complete.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L614) · `./sema coverage UnaidedRecallInterview`
+[Clause review](../../verification/rattle/coverage.jsonl#L614) · `./sema coverage UnaidedRecallInterview` · `./sema claims UnaidedRecallInterview`
 
 ---
 
@@ -53597,9 +53600,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Linear-authority primitive over Resource. Compare with Lock and Mutex, which grant temporary exclusive access, and BearerToken, where presenting the same accepted copied token confers the same token-scoped authority. A StateLock-backed transfer belongs in a narrower descendant.
 
-**Rattle check**  Require current holder and generation with verified control and at most one observed commit, trusting the authoritative registry and control proof.
+**Current review of the Rattle check**  Require current holder and generation with verified control and at most one observed commit, trusting the authoritative registry and control proof.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L618) · `./sema coverage UniqueHandle`
+[Clause review](../../verification/rattle/coverage.jsonl#L618) · `./sema coverage UniqueHandle` · `./sema claims UniqueHandle`
 
 **Supersedes (prior versions).**
 - `UniqueHandle#11e7`
@@ -53678,9 +53681,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Epistemic-philosophical primitive paired with ModestClaim, ConceptAnchor, and UptakeOverTimestamp.
 
-**Rattle check**  Check whether recorded coordination success supports positive semantic mass, relying on independently assessed task outcomes.
+**Current review of the Rattle check**  Check whether recorded coordination success supports positive semantic mass, relying on independently assessed task outcomes.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L620) · `./sema coverage UptakeAsGround`
+[Clause review](../../verification/rattle/coverage.jsonl#L620) · `./sema coverage UptakeAsGround` · `./sema claims UptakeAsGround`
 
 **Supersedes (prior versions).**
 - `UptakeAsGround#d5f3`
@@ -53761,9 +53764,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Governance primitive paired with UptakeAsGround, PatternDiscovery, and MintWhenFriction.
 
-**Rattle check**  Compare uptake to the recorded maximum and replay with exchanged dates, leaving other timestamp dependencies and usage quality unchecked.
+**Current review of the Rattle check**  Compare uptake to the recorded maximum and replay with exchanged dates, leaving other timestamp dependencies and usage quality unchecked.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L621) · `./sema coverage UptakeOverTimestamp`
+[Clause review](../../verification/rattle/coverage.jsonl#L621) · `./sema coverage UptakeOverTimestamp` · `./sema claims UptakeOverTimestamp`
 
 **Supersedes (prior versions).**
 - `UptakeOverTimestamp#9f0f`
@@ -53855,9 +53858,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Execution-state primitive paired with SolverManifest, ContextSwitch, and Identity.
 
-**Rattle check**  Check one worker session for reset, exclusive claim, matching persona and terminal output before exit, leaving behavior under that persona unassessed.
+**Current review of the Rattle check**  Check one worker session for reset, exclusive claim, matching persona and terminal output before exit, leaving behavior under that persona unassessed.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L638) · `./sema coverage WorkerMode`
+[Clause review](../../verification/rattle/coverage.jsonl#L638) · `./sema coverage WorkerMode` · `./sema claims WorkerMode`
 
 **Supersedes (prior versions).**
 - `WorkerMode#a3ab`
@@ -53973,9 +53976,9 @@ Three of those were strengthened in the 2026-07 review rather than merely rename
 
 **In the family.** Orchestration primitive paired with Solver (the nodes) and OrchestrationLoop (a high-ceremony lifecycle). Artifact, AcceptSpec, and Role enrich edges or steps when a workflow declares them; they are not mandatory in the open parent.
 
-**Rattle check**  Gate a step on satisfied prerequisites, declared cycle semantics and typed edge data, without proving eventual completion.
+**Current review of the Rattle check**  Gate a step on satisfied prerequisites, declared cycle semantics and typed edge data, without proving eventual completion.
 
-[Clause review](../../verification/rattle/coverage.jsonl#L639) · `./sema coverage Workflow`
+[Clause review](../../verification/rattle/coverage.jsonl#L639) · `./sema coverage Workflow` · `./sema claims Workflow`
 
 **Supersedes (prior versions).**
 - `Workflow#36b2`
