@@ -38,6 +38,33 @@ of “safe”.
 when rollback is the chosen stop. A slow-down can leave the result within
 the agreed limit. Check `StopWithinLimit` for that separate question.
 
+## When two answers differ
+
+Suppose the first agent requests up to 10,001 matching records. The
+second agent finds 10,002 and returns 10,001. One calculation checks
+the number returned. The other requires a limit of at most 10,000.
+
+```sh
+./sema --library claims check '{"claim":"SelectionCountWithLimit","inputs":{"matches":10002,"limit":10001,"returned":10001}}'
+./sema --library claims check '{"claim":"SelectProfile","inputs":{"n_outside_input":0,"n_false_in_output":0,"n_first_result_set":9,"n_replay_result_set":9,"n_output_size":10001,"n_limit":10001}}'
+```
+
+The first answer is `supported`. The second is `contradicted` because
+the limit exceeds that profile's range. The receiver can use the first
+answer for the count. It must still check which records were returned.
+If the parties required the bounded profile, they need a new agreement
+before proceeding outside its range.
+
+The opposite error is just as easy. With three matches and a limit of
+five, an agent can repeatedly return the same two valid rows. The
+bounded profile can pass while the count fails. Request the missing row
+or an explanation of the selection strategy. Passing one claim never
+settles a different question.
+
+The [executable examples](../../libraries/claims/tests/aspects.rs) also
+show how a correct ledger can record a forbidden overdraft, and how
+finishing every test can reveal that one requirement failed.
+
 ## Choose a rule
 
 1. Read the word, its conditions and the roles of its dependencies.
