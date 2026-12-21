@@ -307,9 +307,17 @@ The [Lean model](../../libraries/claims/proof/Typed.lean) proves that a
 definite answer under partial observations agrees with every completion
 of those observations. Complete inputs decide the mathematical expression.
 The [correspondence check](../../libraries/claims/equivalence.py) compares
-the Rust compiler's formula tree for each mapped profile with an independent
-reading of the corresponding AnTT expression. It does not certify the Rust
-parser, the full runtime, the quality of the source observations or the
-entire meaning of a word. New independent claims get example tests and the
-typed evaluator semantics. They have no Rattle proof unless separately linked
-and checked.
+all 815 formula trees exported by the Rust Claims compiler with an
+independent reading of their AnTT expressions. The
+[full Rattle build](../../rattle/README.md#rebuild-and-verify) reuses
+642 Bootstrap predicates for their exact profiles and checks 173 additional
+total functions against their own contracts. With all inputs supplied the
+Rattle peer calls the compiled function. With inputs missing it evaluates
+the recorded formula under three-valued logic.
+
+When adding a claim, check the examples, both agents and the correspondence
+theorems. Rebuild the full compiler receipt before claiming compiler coverage
+for a new function. Changing a binding alone still requires a fresh review
+of what it says about the word. The proofs leave the parsers, the rest of
+the runtime, the quality of observations and the full meaning of the word
+outside their scope.

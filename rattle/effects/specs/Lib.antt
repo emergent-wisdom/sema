@@ -1,0 +1,66 @@
+-- The first bit records a positive reading. The second records a contradiction.
+-- Both can be true. One slot admits at most one unit of credit.
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+from native.List use length
+from std.Bool use Bool, false, not, true, ◌&&◌, ◌||◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Logic use ◌↔◌
+from std.Path use ◌≡◌
+
+abbrev pub observe : Bool → Bool → Bool → Bool → Bool × Bool
+observe s c a m = (s || (not a && m), c || (not a && not m))
+
+abbrev pub credit : Bool → Bool → Bool
+credit s c = s && not c
+
+abbrev pub all_credit : List (Bool × Bool) → Bool
+all_credit [] = true
+all_credit (x ∷ xs) = credit x.0 x.1 && all_credit xs
+
+abbrev pub release : ℕ → ℕ → Bool → List (Bool × Bool) → Bool
+release claimed established barrier slots =
+    not (eqb (length slots) 0) && all_credit slots && barrier &&
+    eqb claimed (length slots) && eqb claimed established
+
+pub ack_unchanged : (s c m : Bool) → observe s c true m ≡ (s, c)
+ack_unchanged s c m = grind_qf
+
+pub replay_idempotent : (s c a m : Bool) →
+    observe (observe s c a m).0 (observe s c a m).1 a m ≡ observe s c a m
+replay_idempotent s c a m = grind_qf
+
+pub commute : (s c a m b n : Bool) →
+    observe (observe s c a m).0 (observe s c a m).1 b n ≡
+    observe (observe s c b n).0 (observe s c b n).1 a m
+commute s c a m b n = grind_qf
+
+pub contradiction_blocks : (s c : Bool) →
+    credit (observe s c false false).0 (observe s c false false).1 ≡ false
+contradiction_blocks s c = grind_qf
+
+pub conflict_persists : (s a m : Bool) → (observe s true a m).1 ≡ true
+conflict_persists s a m = grind_qf
+
+pub release_iff : (claimed established : ℕ) (barrier : Bool) (slots : List (Bool × Bool)) →
+    (release claimed established barrier slots ≡ true) ↔
+    ((eqb (length slots) 0 ≡ false) × (all_credit slots ≡ true) ×
+      (barrier ≡ true) × (claimed ≡ length slots) × (claimed ≡ established))
+release_iff claimed established barrier slots = grind_qf
+
+-- A missing or contradictory slot blocks the whole list, irrespective of how
+-- many other effects have readings. Its position and both counts are arbitrary.
+pub gap : (before after : List (Bool × Bool)) (s c : Bool) →
+    credit s c ≡ false → all_credit (before ++ ((s, c) ∷ after)) ≡ false
+gap [] after s c no_credit = grind_qf
+gap (x ∷ xs) after s c no_credit = grind_qf (gap xs after s c no_credit)
+
+pub gap_blocks_release : (before after : List (Bool × Bool)) (s c : Bool)
+    (claimed established : ℕ) (barrier : Bool) → credit s c ≡ false →
+    release claimed established barrier (before ++ ((s, c) ∷ after)) ≡ false
+gap_blocks_release before after s c claimed established barrier no_credit =
+    grind_qf (gap before after s c no_credit)
+
+pub empty_refused : (claimed established : ℕ) (barrier : Bool) →
+    release claimed established barrier [] ≡ false
+empty_refused claimed established barrier = grind_qf

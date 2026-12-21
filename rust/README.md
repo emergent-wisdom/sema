@@ -1,5 +1,9 @@
 # Sema in Rust
 
+Rust is the primary agent. The [Rattle agent](../rattle/README.md)
+shares the same Bootstrap, Agent Skills and Claims editions. The
+[Python package](../src/sema/) continues to serve SQLite workspaces.
+
 The [Fourth Clamp](../docs/guides/the-fourth-clamp.md) demo lets one agent
 challenge another's claim by checking the signed observations. The full
 Bootstrap demo gives each agent 642 definitions and their typed rules.
@@ -20,6 +24,7 @@ run this on macOS or Linux.
 
 ```sh
 ./sema demo fourth-clamp
+./sema --library claims demo
 ./sema demo
 ./sema --library agent-skills demo
 ```
@@ -27,12 +32,18 @@ run this on macOS or Linux.
 From source, install Rust 1.85+ with Cargo and a platform linker. The first
 run downloads the locked crates and builds a release binary. Once built, you
 can copy `rust/target/release/sema` elsewhere and run it alone. All cards,
-rules and examples for both libraries are embedded. The executable runs
+rules, Claims links and examples are embedded. The executable runs
 offline with no Python, Rattle, model, credentials or separate database.
 
 The parent launches two independent MCP servers over local pipes. The
 focused demo generates temporary keys for four simulated sensors. See the
 [evidence guide](../docs/guides/signed-evidence.md) to use your own sensors.
+On x86-64 Linux with AVX2, run
+`./sema demo fourth-clamp --rattle ./sema-rattle` from the combined
+package to use the compiled peer with Python 3 and PyNaCl for signature
+checks. Both agents independently replay `EffectsCountedOnce` on the
+reported count and the recount from signed evidence.
+
 In each full demo, each server
 checks one accepting and one rejecting example for every card in the
 selected library. That means 1,284 fixtures for Bootstrap and 368 for
@@ -90,9 +101,10 @@ under those assumptions. An `unchecked` failure mode remains possible.
 
 `resolve` by reference includes the full review. Resolution by handle and
 `check` show counts and a pointer to `sema_coverage`. These counts describe
-the rule's reach and stay the same when a case fails. Agent Skills and
-local mints return `coverage: null` on resolution. Only Bootstrap has clause
-reviews. Agent Skills still have typed checks and scope notes.
+the rule's reach and stay the same when a case fails. Both Bootstrap and
+Agent Skills have clause reviews. Try
+`./sema --library agent-skills coverage BehaviorTestSlices`.
+Local mints return `coverage: null` on resolution.
 
 A batch `PASS` means every named predicate accepted its own observations.
 For each check, `direct_dependencies.included` names dependencies that also
@@ -257,7 +269,7 @@ or `Sema::rpc`.
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
 | Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
 | Exchange signed readings | With a trusted local policy, `create_claim` packages the readings and `verify_claim` checks them independently for EffectBarrier. |
-| Inspect gaps | `coverage` maps Bootstrap clauses to the inputs that constrain them and lists dependency checks to consider. |
+| Inspect gaps | `coverage` maps Bootstrap or Agent Skills clauses to the inputs that constrain them and lists dependency checks to consider. |
 | Count votes | `tally` replays an ordered binary poll against an agreed Ballot, Quorum and Vote context. The caller supplies the authenticated roster, ordered ballots, integer threshold and times. The first timely vote counts. Ties reject. |
 | Create local cards | `validate` and `mint` check a candidate against the current vocabulary. `use` reports storage and `reset_session` clears search history. |
 
@@ -315,6 +327,31 @@ For a new edition, follow the repository vocabulary workflow, review the affecte
 rules and examples, regenerate the evidence with the full compiler, then
 update the pins in `rust/build.rs` and rerun these checks. Never change a pin
 just to bypass a mismatch.
+
+## Package a tested build
+
+The [packager](../scripts/package_native.py) reads the locked Cargo
+dependency notices and checks the executable architecture. It writes a new
+archive with checksums. Run from the checkout with the Rust target and
+linker installed. This example builds for Apple silicon.
+
+```sh
+target=aarch64-apple-darwin
+export CARGO_ENCODED_RUSTFLAGS="$(printf '%s\037%s' "--remap-path-prefix=$HOME=/home/build" "--remap-path-prefix=$PWD=/sema")"
+cargo build --locked --release --manifest-path rust/Cargo.toml --target "$target"
+binary="rust/target/$target/release/sema"
+"$binary" demo fourth-clamp
+python3 -B scripts/package_native.py --target "$target" --binary "$binary" \
+  --output-dir .local-work/packages
+```
+
+Use `x86_64-apple-darwin` for Intel macOS, `aarch64-unknown-linux-musl`
+or `x86_64-unknown-linux-musl` for Linux. Run the tests on the target
+platform. The x86-64 Linux package can include
+`--rattle-dir .local-work/rattle-agent` after the
+[full Rattle build](../rattle/README.md#rebuild-and-verify). The packager
+checks the executable and data against the receipt in this checkout.
+Verify `SHA256SUMS` in the unpacked directory before use.
 
 ## Python compatibility
 

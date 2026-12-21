@@ -7,7 +7,7 @@
 
 # Sema: When the Hash Is the Word
 
-**Content-addressed semantics for multi-agent coordination.**
+**A shared vocabulary for agents that need to agree on a word and check a claim.**
 
 [![PyPI](https://img.shields.io/pypi/v/semahash.svg)](https://pypi.org/project/semahash/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-blue)](https://registry.modelcontextprotocol.io/servers/io.github.emergent-wisdom/semahash)
@@ -15,13 +15,31 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19462702.svg)](https://doi.org/10.5281/zenodo.19462702)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-Sema is a content-addressed reference system for reasoning and communication. Participants encode and hash information under an agreed representation, then reuse the content address as a verifiable reference, optionally paired with a human-readable handle. Matching full references establishes identity of the resolved hashed content; semantic equivalence, correctness, and enforcement remain separate questions.
+When one agent says “all four clamps are open,” another can ask what
+counts as open, request the signed readings and count them independently.
+Sema gives each definition a content address. Agents can check that they
+mean the same recorded definition, agree on a precise question about it
+and exchange evidence. A matching address alone cannot establish that a
+clamp moved.
+
+| Runtime | What to use it for |
+| --- | --- |
+| [Rust](rust/README.md) | Primary agent, offline CLI, stdio MCP and demos on macOS and Linux. |
+| [Rattle](rattle/README.md) | Second agent on x86-64 Linux with AVX2. Runs the compiled rules and exchanges claims with Rust. |
+| [Python](src/sema/) | SQLite vocabularies, Python API, publishing, search and the web service. Existing installations keep their command. |
+
+Rust and Rattle share **642 Bootstrap words**, **184 Agent Skills** and
+**815 Claims**. A word can have several claims. Adding a claim and its
+link leaves the word's ID unchanged. The definition governs meaning.
+Check the rule's [coverage and open questions](docs/guides/verification-gaps.md)
+before relying on its answer.
 
 **Web:** [semahash.org](https://semahash.org) · **Discord:** [Join](https://discord.gg/hRhVqAuDYQ)
 
 ## Try two agents locally
 
-From the repository root on macOS or Linux, run this with Rust and Cargo installed.
+From the repository root on macOS or Linux, run this with Rust 1.85+ and Cargo installed.
+The same command works from an unpacked native package without Cargo.
 
 ```sh
 ./sema demo fourth-clamp
@@ -30,7 +48,13 @@ From the repository root on macOS or Linux, run this with Rust and Cargo install
 The ship says all four clamps are open. Nell asks for the signed readings.
 She gets A, B, C and C. Watch her catch the duplicate, reject an altered
 reading and wait for D. The sensors are simulated. Two independent MCP
-processes exchange real signed observations.
+processes exchange real signed observations. Both run Rust by default.
+In the combined Linux package, use the [Rattle peer](rattle/README.md#the-fourth-clamp)
+for Nell with Python 3 and PyNaCl available for signature checks.
+
+```sh
+./sema demo fourth-clamp --rattle ./sema-rattle
+```
 
 Read [The Fourth Clamp](docs/guides/the-fourth-clamp.md) or
 [send a claim between your own agents](docs/guides/signed-evidence.md).
@@ -100,7 +124,30 @@ before treating a passing check as a successful outcome.
 
 ## Install
 
-### MCP Server (recommended)
+### Rust MCP server
+
+From the checkout, run `cargo build --manifest-path rust/Cargo.toml --release --locked`.
+Use the absolute path of `rust/target/release/sema` or the unpacked `sema`
+executable in your MCP client. For a read-only session use
+
+```json
+{
+  "mcpServers": {
+    "sema": {
+      "command": "/absolute/path/to/sema",
+      "args": ["mcp"],
+      "env": {"SEMA_DISABLE_MINT": "true"}
+    }
+  }
+}
+```
+
+The default Bootstrap server offers `sema_claims` and `sema_replay_claim`.
+For independent read-only Claims commands use `./sema --library claims help`.
+The [Rattle executable](rattle/README.md) takes the same arguments.
+Inspect the tools advertised by the selected library.
+
+### Python MCP server for SQLite
 
 Add to any MCP client (Claude Code, Cursor, VS Code, Windsurf, Claude Desktop):
 
@@ -137,7 +184,11 @@ claude plugin marketplace add emergent-wisdom/marketplace
 claude plugin install sema
 ```
 
-This gives you the MCP server **and** the `sema-usage` skill (auto-loaded), which teaches when to search vs mint, how to embed handles in text, and how to verify meaning at boundaries. The skill is a Claude Code convenience — the MCP server works with any client.
+This gives you the MCP server and the [sema-usage skill](skills/sema-usage/SKILL.md).
+In a checkout the [launcher](hooks/serve-sema.sh) selects Rust by default.
+Set `SEMA_RUNTIME=python` to keep using a database selected with `sema use`.
+A configured `SEMA_DB_PATH` or a Python-only installation selects Python
+automatically. Set `SEMA_RUNTIME=rust` to select the native checkout explicitly.
 
 For local development:
 
@@ -145,7 +196,7 @@ For local development:
 claude --plugin-dir /path/to/sema
 ```
 
-### Permanent install (pip)
+### Permanent Python install (pip)
 
 ```bash
 pip install "semahash[mcp]"
@@ -157,7 +208,7 @@ For CLI-only use (no MCP server):
 pip install semahash
 ```
 
-## Quick Start
+## Python quick start
 
 ### Use with AI Agents (MCP)
 
@@ -168,7 +219,9 @@ git clone https://github.com/emergent-wisdom/sema.git
 pip install -e "./sema[mcp]"
 ```
 
-Your agent now has access to `sema_search`, `sema_lookup`, `sema_handshake`, and 9 more tools. Any MCP-compatible client works — Sema exposes a standard stdio server.
+Your agent can use `sema_search`, `sema_lookup` and `sema_handshake`.
+The Python server supports definition agreement and clause reviews. Use
+Rust or Rattle to replay typed Claims.
 
 **Verify it works** — ask your agent: *"Search sema for coordination patterns and handshake on StateLock"*
 
@@ -324,7 +377,10 @@ typed dependencies where those fields are identity-defining.
 
 ## MCP Tools
 
-When running as an MCP server (`sema mcp`), these tools are available:
+Rust and Rattle expose the same Bootstrap tools for checking rules,
+replaying Claims and verifying signed packets when configured.
+See the [native guide](rust/README.md) for executable checks. The table
+below covers the Python server (`sema mcp`) with database tools enabled.
 
 | Tool | Description |
 |------|-------------|
@@ -446,9 +502,13 @@ Full walkthrough: [docs/guides/understanding-graph.md](docs/guides/understanding
 
 ```
 sema/
-├── src/sema/              Python library, CLI, MCP server and API
-├── rust/                  Native runtime, CLI, MCP server and interoperability tests
-├── verification/rattle/   Rattle contracts, examples and verification evidence
+├── sema                   Launcher for the primary Rust runtime
+├── rust/                  Native CLI, MCP server and interoperability tests
+├── rattle/                Compiled peer, Claims contracts, effect checks and build receipt
+├── src/sema/              Python compatibility library, CLI, MCP server and API
+├── libraries/claims/      Claims catalog, mapping, evaluator and Lean correspondence
+├── libraries/agent-skills/  Optional library of 184 procedures
+├── verification/rattle/   Card contracts, clause coverage, tests and verification evidence
 ├── data/                  Vocabulary pattern cards + taxonomy databases
 ├── docs/                  Documentation (philosophy, schema spec, CLI reference)
 ├── paper/                 Academic paper (sema.tex)
@@ -484,8 +544,8 @@ renders a "Cite this repository" button from it).
 
 ## Safety
 
-Sema exchanges pattern definitions as data. The Rust runtime can evaluate a
-fixed set of compiled predicates over supplied observations. It never runs code
+Sema exchanges pattern definitions as data. The Rust and Rattle runtimes evaluate a
+fixed set of compiled predicates over supplied observations. They never run code
 from a card or peer. Passing a predicate says nothing about whether the
 observations are truthful or the described behavior actually occurred.
 

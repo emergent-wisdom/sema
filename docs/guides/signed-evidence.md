@@ -6,11 +6,19 @@ Run the [Fourth Clamp story](the-fourth-clamp.md) with two local Rust agents.
 ./sema demo fourth-clamp
 ```
 
+To run Nell on the [Rattle agent](../../rattle/README.md), use
+`./sema demo fourth-clamp --rattle ./sema-rattle` in the combined
+package on x86-64 Linux with AVX2, Python 3 and PyNaCl.
+
 The ship says four clamps are open. Nell asks for the observations. The
 demo generates four temporary Ed25519 keys outside both agents and gives
 each agent the same public policy. Only the simulated sensors sign readings.
 The agents agree on the full `EffectBarrier` definition and Rattle rule,
 then exchange JSON over MCP. The default `./sema demo` includes this scene.
+The [Claims](../manuals/claims.md) predicate `EffectsCountedOnce` answers
+a question about counts. Each agent replays it first on the reported
+numbers and then on the independently verified counts. A plain
+`sema_replay_claim` call cannot verify signatures.
 
 | What the ship supplies | What Nell can conclude |
 | --- | --- |
@@ -50,8 +58,10 @@ Add one entry per additional effect to `required`.
 ```
 
 Set `SEMA_EVIDENCE_POLICY` to the **JSON text** on the sensor, sender and
-receiver hosts. Launch each native MCP server with `./sema mcp`. The two
-claim tools appear only in configured Bootstrap sessions. In Rust, use
+receiver hosts. Launch Rust with `./sema mcp` and Rattle with
+`./sema-rattle mcp`. The Rattle launcher delegates only public-key and
+signature checks to PyNaCl. The two signed evidence tools appear only in
+configured Bootstrap sessions. In Rust, use
 `Sema::open(None)?.with_evidence_policy(policy_json)?`. Start another
 session with a new policy for the next run. Only public information
 belongs in this configuration.
@@ -112,9 +122,11 @@ window and cannot be in the future. Rechecking the same packet in the same
 live run is allowed. Use unique run IDs, synchronized clocks and a separate
 one-time action guard where repeated execution would be harmful.
 
-Rattle's existing proof covers the predicate on its typed inputs. The Rust
-signature checks, observation handling and count reconstruction are tested
-separately. No card hashes or rule digests change when observations change.
+Rattle's contracts cover the predicate on typed inputs and the
+[effect transitions and final gate](../../rattle/effects/src/lib.rt).
+The peers use separate signature libraries. Their observation handling,
+binding checks and recounts are tested with signed packets in both
+directions. No card hashes or rule digests change when observations change.
 
 ## Wire format
 

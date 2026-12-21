@@ -83,12 +83,15 @@ fn fourth_clamp_demo_recounts_the_evidence_before_towing() {
         "Simulated sensors",
         "Rattle rule",
         "EffectBarrier accepts the reported count",
+        "EffectsCountedOnce is supported by the reported numbers alone",
         "A B C C",
         "HOLD",
         "3/4 confirmed",
+        "Three distinct readings contradict the claim",
         "Show me the one from D.",
         "signature fails",
         "A B C D",
+        "Permission to act is separate",
         "PASS",
         "4/4 confirmed",
     ] {
@@ -104,6 +107,31 @@ fn fourth_clamp_demo_recounts_the_evidence_before_towing() {
         .unwrap();
     assert!(!skills.status.success());
     assert!(String::from_utf8_lossy(&skills.stderr).contains("requires Bootstrap"));
+}
+
+#[test]
+fn fourth_clamp_requires_an_explicit_rattle_peer_and_never_falls_back() {
+    let exe = env!("CARGO_BIN_EXE_sema");
+    for args in [
+        vec!["demo", "fourth-clamp", "--rattle"],
+        vec!["demo", "fourth-clamp", "--rattle", ""],
+        vec!["demo", "fourth-clamp", "--rattle", exe],
+        vec!["demo", "fourth-clamp", "--rattle", exe, "extra"],
+        vec!["demo", "--rattle", exe],
+        vec![
+            "--library",
+            "agent-skills",
+            "demo",
+            "fourth-clamp",
+            "--rattle",
+            exe,
+        ],
+        vec!["--workspace", ".", "demo", "fourth-clamp", "--rattle", exe],
+    ] {
+        let output = Command::new(exe).args(&args).output().unwrap();
+        assert!(!output.status.success(), "unexpected success for {args:?}");
+        assert!(output.stdout.is_empty(), "unexpected demo for {args:?}");
+    }
 }
 
 #[test]

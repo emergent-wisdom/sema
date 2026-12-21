@@ -10,6 +10,10 @@ Bootstrap predicates and 173 address additional questions. There are 876
 reviewed links. 179 words have multiple claims and 44 claims are useful
 under more than one word. An independent claim requires no Rattle installation.
 
+The [Rust](../../rust/README.md) and [Rattle](../../rattle/README.md)
+agents expose the same `sema_claims` and `sema_replay_claim` tools in
+Bootstrap mode. Both also provide a read-only `--library claims` CLI.
+
 From the repository root, try the example and look up both directions.
 
 ```sh
@@ -37,7 +41,7 @@ definition open.
 
 Run in the source checkout. The first command checks identities and clause
 paths. The second runs the examples over the native agent protocol. The
-last uses Lean to compare the compiled profile trees to their AnTT specifications.
+last uses Lean to compare all 815 compiled formula trees to their AnTT specifications.
 
 ```sh
 python3 -B libraries/claims/verify.py
@@ -46,6 +50,8 @@ python3 -B libraries/claims/tests/interop.py rust/target/release/sema
 python3 -B libraries/claims/equivalence.py
 ```
 
-See the [Rattle verification guide](../../verification/rattle/README.md) for
-the separate compiler procedure. Neither a proof of a predicate nor a valid
+The [full Rattle build](../../rattle/README.md#rebuild-and-verify) checks
+642 existing predicates and 173 additional Claims functions. Its
+[comparison suite](../../rattle/tests/claims.py) tests both agents across
+all 876 bindings. Neither a proof of a predicate nor a valid
 binding certifies a report about the outside world.

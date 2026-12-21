@@ -24,6 +24,8 @@ jobs:
       - name: Check recorded Rattle inputs
         run: |
           python3 -B verification/rattle/verify.py
+          python3 -B rattle/build.py
+          python3 -B -m unittest rattle.tests.test_build
       - name: Check claim identities, links and typed examples
         run: |
           python3 -B libraries/claims/verify.py
@@ -182,6 +184,9 @@ jobs:
           scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
+          scripts/package_native.py
+          rattle/
+          libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py
           scripts/verify_release_artifacts.py
@@ -196,6 +201,9 @@ jobs:
           scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
+          scripts/package_native.py
+          rattle/
+          libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py
           scripts/verify_release_artifacts.py

@@ -61,7 +61,9 @@ one definition. It says nothing about whether a speaker observed the facts.
 
 ## Select the question first
 
-When the native Bootstrap MCP server advertises `sema_claims`, call it
+In a checkout the plugin defaults to Rust. Python supports SQLite
+workspaces. Inspect the active tools before assuming either runtime.
+When a Rust or Rattle Bootstrap server advertises `sema_claims`, call it
 with the word's full `ref`. Check each scope and boundary. Pick the question
 that bears on the decision. For `Brakefade`, control cost can rise while
 capacity holds and rollback time remains unknown. Preserve all three answers.

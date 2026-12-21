@@ -11,9 +11,12 @@ const HELP: &str = r#"Sema · native agent runtime
 Usage    sema [--workspace DIR | --library agent-skills | --library claims] COMMAND [JSON | REFERENCE]
 
   --library agent-skills  Select the read-only Agent Skills rules and cards
+  --library claims        Run the read-only Claims commands (try demo or help)
 
   demo                  Run two offline agents on the selected library
   demo fourth-clamp     Replay a ship's claim and signed sensor readings
+  demo fourth-clamp --rattle PATH
+                        Pair Rust with a trusted local sema-rattle launcher
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
   stats | root          Show the vocabulary or its content identities
   search TEXT           Search by keywords
@@ -47,7 +50,8 @@ Examples
 
 PASS applies only to the named predicates on supplied observations.
 Review the evidence, remaining clauses and dependency checks separately.
-For claim tools set SEMA_EVIDENCE_POLICY to trusted local policy JSON.
+Only signed sensor tools require trusted local policy JSON in SEMA_EVIDENCE_POLICY.
+Claims replay does not verify signatures, dependencies or authority.
 Use - to read the JSON argument from stdin. Never accept peer-supplied policy.
 
 Use an existing private directory for optional local storage. Without it, new
@@ -100,10 +104,20 @@ fn run() -> Result<(), String> {
         };
     let command = args.next().unwrap_or_else(|| "--help".into());
     let arg = args.next();
+    let clamp = command == "demo" && arg.as_deref() == Some("fourth-clamp");
+    let partner = if clamp && args.peek().is_some_and(|s| s == "--rattle") {
+        args.next();
+        Some(
+            args.next()
+                .filter(|s| !s.is_empty())
+                .ok_or("Expected --rattle PATH")?,
+        )
+    } else {
+        None
+    };
     if args.next().is_some() {
         return Err("Expected one JSON argument. See sema --help.".into());
     }
-    let clamp = command == "demo" && arg.as_deref() == Some("fourth-clamp");
     if arg.is_some() && !clamp && matches!(command.as_str(), "demo" | "mcp") {
         return Err(format!("Unexpected argument for {command}"));
     }
@@ -122,7 +136,12 @@ fn run() -> Result<(), String> {
         "demo" if clamp && library != Library::Bootstrap => {
             return Err("The Fourth Clamp requires Bootstrap".into())
         }
-        "demo" if clamp => return demo::fourth_clamp(),
+        "demo" if clamp => {
+            return match partner {
+                Some(path) => demo::fourth_clamp_mixed(Path::new(&path)),
+                None => demo::fourth_clamp(),
+            }
+        }
         "demo" => return demo::run(library),
         _ => {}
     }

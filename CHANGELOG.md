@@ -12,6 +12,11 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ### Added
 
+The [Rattle peer](rattle/README.md) can exchange Claims and signed readings
+with Rust on x86-64 Linux with AVX2. Both agents include the same 642 words,
+184 skills, clause reviews and 815 Claims. The full compiler receipt includes
+173 additional Claims functions and the effect gate.
+
 The separate [Claims library](libraries/claims/) has 815 typed claims and
 876 reviewed links to 642 Bootstrap words. A word can have multiple claims
 and a claim can apply to several words. The [Claims manual](docs/manuals/claims.md)
@@ -33,13 +38,17 @@ covers 184 optional workflows with separate identities. Each library has
 [Rattle checks](verification/rattle/README.md) with examples and explicit
 limits on what passing establishes.
 
-Rust and Python now expose [clause coverage](verification/rattle/README.md#clause-coverage)
-for all 642 Bootstrap cards through the CLI and the `sema_coverage` MCP tool.
+Rust, Rattle and Python expose [clause coverage](verification/rattle/README.md#clause-coverage)
+for all 642 Bootstrap cards and 184 Agent Skills through the CLI and the `sema_coverage` MCP tool.
 Each review identifies checked, partial and unchecked clauses and links to
 dependency reviews. Native check results show which direct dependencies ran
 separately in the same batch. Reviews leave card IDs and rule digests intact.
 
 ### Changed
+
+Rust is the primary agent in the checkout. The plugin selects Python
+for `SEMA_DB_PATH`, `SEMA_RUNTIME=python` or a Python-only installation.
+Use Python for existing SQLite workspaces, the web service and publishing.
 
 The [MIT License](LICENSE) now covers Sema's language, Bootstrap library,
 code, Rattle rules and first-party documentation. Bootstrap releases
@@ -54,7 +63,7 @@ the old edition halts. Earlier Rattle compiler evidence remains bound
 to its original inputs. The [revision table](verification/rattle/definition-revisions.jsonl)
 records each change of binding.
 
-Rust checks the Draft 7 constraints used by the 120 Bootstrap data schemas.
+Rust and Rattle check the Draft 7 constraints used by the 120 Bootstrap data schemas.
 Python and Rust reject links listing the same dependency as a related
 word even when one uses a full ID or a short reference.
 

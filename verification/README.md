@@ -1,4 +1,13 @@
-# Sema formal-verification pilot
+# Sema verification
+
+* [Agent build](../rattle/README.md#rebuild-and-verify) checks the Rattle
+  executable, the effect gate and all 999 distinct predicates.
+* [Card verification](rattle/README.md) covers 642 Bootstrap rules and
+  184 Agent Skills. Clause reviews show where the definitions go further.
+* [Claims correspondence](../libraries/claims/README.md#check-the-edition)
+  checks the mathematical meaning of 815 typed questions in Lean.
+
+## Handshake and encoding pilot
 
 This directory contains Sema's first machine-checked safety proofs. The pilot
 uses Lean 4 to verify two properties at the trusted coordination boundary:

@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Start the Rattle agent with an optional Ed25519 verification channel.
+
+The core makes every decision. It has no Ed25519 arithmetic of its own, so when
+the operator has set SEMA_EVIDENCE_POLICY this process stays beside it and
+checks public keys and verifies signatures on exact bytes over private pipes.
+It holds no signing keys, opens no sockets, and never parses the policy,
+the MCP traffic or the core's results.
+"""
+
+import os
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CORE = HERE / "sema-rattle-core"
+POLICY = "SEMA_EVIDENCE_POLICY"
+CHANNEL = "SEMA_VERIFIER_FDS"  # "<requests>,<answers>" as numbered in the core.
+MAX_BODY = 4096  # A key, a signature and one reading's message need under 1 KiB.
+
+
+def verifier():
+    """Return PyNaCl's two checks, or None if python3-nacl is missing or incomplete."""
+    try:
+        from nacl.bindings import crypto_core_ed25519_is_valid_point as is_key
+        from nacl.exceptions import BadSignatureError
+        from nacl.signing import VerifyKey
+
+        # The base point is valid. The all-zero encoding has small order.
+        if not is_key(bytes.fromhex("58" + "66" * 31)) or is_key(bytes(32)):
+            return None
+    except Exception:
+        return None
+
+    def is_signed(key, signature, message):
+        try:
+            return is_key(key) and VerifyKey(key).verify(message, signature) == message
+        except BadSignatureError:
+            return False
+
+    return is_key, is_signed
+
+
+def serve(requests, replies, is_key, is_signed):
+    """Answer the core until it closes the channel or sends anything unexpected.
+
+    A request is one byte K or V, a two-byte big-endian body length and the body.
+    K carries a 32-byte public key. V carries the key, a 64-byte signature and
+    the message. The reply is one byte, 1 for valid or 0 for invalid.
+    """
+    while True:
+        head = requests.read(3)
+        size = int.from_bytes(head[1:], "big")
+        if len(head) != 3 or size > MAX_BODY:
+            return
+        body = requests.read(size)
+        if len(body) != size:
+            return
+        if head[:1] == b"K" and size == 32:
+            valid = is_key(body)
+        elif head[:1] == b"V" and size > 96:
+            valid = is_signed(body[:32], body[32:96], body[96:])
+        else:
+            return
+        replies.write(b"\x01" if valid else b"\x00")
+
+
+def main():
+    command = [str(CORE), *sys.argv[1:]]
+    env = dict(os.environ)
+    env.pop(CHANNEL, None)  # Only this launcher may name a channel.
+    checks = verifier() if POLICY in env else None
+    if checks is None:
+        if POLICY in env:
+            print(
+                "sema-rattle: python3-nacl is unavailable. Claim tools will refuse.",
+                file=sys.stderr,
+            )
+        for ignored in (signal.SIGPIPE, signal.SIGXFSZ):
+            signal.signal(
+                ignored, signal.SIG_DFL
+            )  # Python ignores these. The core expects the defaults.
+        os.execve(command[0], command, env)
+
+    requests_in, requests_out = os.pipe()
+    answers_in, answers_out = os.pipe()
+    env[CHANNEL] = f"{requests_out},{answers_in}"
+    core = subprocess.Popen(command, env=env, pass_fds=(requests_out, answers_in))
+    os.close(requests_out)
+    os.close(answers_in)
+    for number in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+        signal.signal(number, lambda received, _frame: core.send_signal(received))
+    try:
+        with open(requests_in, "rb") as requests, open(answers_out, "wb", buffering=0) as replies:
+            serve(requests, replies, *checks)
+    except Exception as error:  # Both ends close. The core then refuses every claim.
+        print(f"sema-rattle: verifier stopped: {error}", file=sys.stderr)
+    status = core.wait()
+    return status if status >= 0 else 128 - status
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except OSError as error:
+        sys.exit(f"sema-rattle: cannot start {CORE.name}: {error}")

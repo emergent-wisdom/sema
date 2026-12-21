@@ -217,7 +217,7 @@ def exercise(binary, cwd):
         with peer(binary, cwd) as tug:
             tug("verify_claim", packet=packet, error=True)
     print(
-        "Verified Python-signed readings in Rust over MCP and CLI. Rejected false all-clear cases."
+        f"Verified Python-signed readings with {binary.name} over MCP and CLI. Rejected false all-clear cases."
     )
 
 

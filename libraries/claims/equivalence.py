@@ -6,11 +6,13 @@ Write statements that Lean must check for every assignment, without fixture valu
 import json
 import re
 import subprocess
-
+import sys
 import tempfile
 from pathlib import Path
 
-from verify import HERE as ROOT, VERIFICATION, check, digest, records, verify as check_index
+from verify import HERE as ROOT
+from verify import VERIFICATION, check, digest, records
+from verify import verify as check_index
 
 
 class Specification:
@@ -141,13 +143,23 @@ def statements(variants, trees):
     return "\n".join(out) + "\n"
 
 
-def compiled(equivalents, variants):
+def compiled(equivalents, variants, bundled):
     output = subprocess.check_output([ROOT / "target/release/sema-claims", "trees"], timeout=45)
     programs = {}
     for row in map(json.loads, output.splitlines()):
         check(row["claim"] not in programs, "Duplicate compiled claim")
         programs[row["claim"]] = row["program"]
-    return {v["handle"]: programs[equivalents[v["variant"]["ref"]]] for v in variants}
+    check(
+        {x["rule"]["id"]: x["program"] for x in bundled} == programs,
+        "Rattle and Rust disagree about the Claims expressions",
+    )
+    trees = {}
+    for row in variants:
+        ref = row["variant"]["ref"]
+        claim = equivalents[ref] if ref.startswith("sema:") else ref
+        trees[row["handle"]] = programs[claim]
+    check(len(trees) == len(programs), "The correspondence must cover every claim")
+    return trees
 
 
 def verify(src, rows, folder):
@@ -186,11 +198,16 @@ def verify(src, rows, folder):
 
 def main():
     equivalents = check_index()
+    sys.path.insert(0, str(ROOT.parents[1]))
+    from rattle.claim_rules import edition
+
+    bundled, _, extra, _, _ = edition()
     variants = records(VERIFICATION / "variants.jsonl")
     check(len(variants) == len(equivalents), "Wrong translation count")
+    variants += extra
     subprocess.run(["cargo", "build", "--release", "--locked"], cwd=ROOT, check=True)
     subprocess.run(["lake", "build", "--wfail"], cwd=ROOT, check=True)
-    trees = compiled(equivalents, variants)
+    trees = compiled(equivalents, variants, bundled)
     src = statements(variants, trees)
     with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as folder:
         verify(src, variants, Path(folder))

@@ -8,6 +8,14 @@ full card ID to a function, an AnTT specification and a statement of scope.
 | [Bootstrap](variants.jsonl) | 642 | [1,284](fixtures/predicates.jsonl) |
 | [Agent Skills](skills/variants.jsonl) | 184 | [368](skills/fixtures/predicates.jsonl) |
 
+The [Rattle agent](../../rattle/README.md) uses these 826 functions
+directly. Its [Claims compiler](../../rattle/claim_rules.py) reuses the 642
+Bootstrap predicates and generates 173 additional functions with AnTT
+contracts. This brings the combined total to 999 distinct predicates.
+The [full agent build](../../rattle/README.md#rebuild-and-verify) includes
+these contracts, the effect library and the agent itself. The replay in
+this directory checks the card libraries and pilot only.
+
 The [rule revision guide](review.md) covers the compiler edition. It revised
 190 Bootstrap and 19 skill rules, with 125 and 19 input schema changes
 respectively. The process tests also run [668 Bootstrap](fixtures/regressions.jsonl)

@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.effects.crate.given use release-given
+from Rattle.effects.specs use all_credit
+from std.Bool use ◌&&◌
+from std.Path use ◌≡◌
+
+-- Every slot already visited must be credited for the remainder to matter.
+abbrev pub release {𝓁} : release-given {𝓁, _}
+release = record {
+    loop-slot = λ now. now.complete && all_credit now.slot-iterator ≡ all_credit now.slots.now;
+}

@@ -9,3 +9,25 @@ The artificial superintelligence aboard the first passenger ship bound for Satur
 The ship sends a beautiful argument for why D is almost certainly open. Nell checks the fine print on their Sema card. Rattle has proved that the code implements the agreed test. The test can check the numbers Nell supplies. It can’t see a clamp. So Nell swings the tug’s inspection camera under the hull. A strip of orange packing material has jammed the latch on D.
 
 Eleven minutes later, a dockhand frees the latch. Nell checks four fresh readings, runs the same rule again and eases the ship away from the dock. By the time she gets back to the peas, the superintelligence has proposed a small change to the fleet’s departure procedure. From now on, every ship that says “all clear” should send the four readings with it.
+
+## Run the exchange
+
+From the checkout or a native package, run `./sema demo fourth-clamp`.
+The default simulation uses two Rust processes. In the combined package
+on x86-64 Linux with AVX2, Python 3 and PyNaCl, give Nell the compiled
+[Rattle agent](../../rattle/README.md).
+
+```sh
+./sema demo fourth-clamp --rattle ./sema-rattle
+```
+
+Watch the same [Claims](../manuals/claims.md) question,
+`EffectsCountedOnce`, get different answers. The ship reports four
+distinct effects. On those numbers the claim is supported. Nell checks
+the signatures against her own policy, counts three distinct readings
+and contradicts the claim. Relabeling C as D fails signature verification.
+With a genuine fourth reading the recount supports the claim.
+
+Each agent checks the other's packet. Their agreement covers the readings
+received under the simulated sensor policy. A faulty sensor could still
+sign a false observation. The demo has no connection to real machinery.

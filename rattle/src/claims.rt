@@ -1,0 +1,367 @@
+#![dialect(Rust)]
+
+// Only the two local, digest-checked tables supply expressions and routes.
+// The peer supplies identities and observations, never a program.
+use crate::json::{parse, parse_tree, Value};
+use crate::{catalog, dispatch, field, identity, object, string, uint, word, Answer};
+use std::io::{self, Read};
+
+struct Entry {
+    rule: Value,
+    program: Value,
+    route: usize,
+}
+
+pub struct Library {
+    entries: Vec<Entry>,
+    links: Vec<Value>,
+}
+
+fn table(file: &str, digest: &str) -> Answer {
+    let data = catalog::read(file)?;
+    if identity::sha256(data.as_bytes()) != digest {
+        return Err(format!("Claims digest mismatch for {}", file));
+    }
+    Ok(data)
+}
+
+fn index(v: &Value) -> Result<usize, String> {
+    if let Value::Num(n) = v {
+        return n.parse::<usize>().map_err(|_| "Bad Claims index".to_string());
+    }
+    Err("Missing Claims index".to_string())
+}
+
+pub fn load() -> Result<Library, String> {
+    let mut entries = Vec::new();
+    let source = table("claims.jsonl", dispatch::CLAIMS_DIGEST)?;
+    for line in source.lines() {
+        let data = parse_tree(line).ok_or("Malformed claim")?;
+        let route = index(data.get("route").ok_or("Missing claim route")?)?;
+        if route >= dispatch::CLAIM_COUNT {
+            return Err("Invalid compiled claim route".to_string());
+        }
+        entries.push(Entry {
+            rule: data.get("rule").ok_or("Missing rule")?.clone(),
+            program: data.get("program").ok_or("Missing program")?.clone(),
+            route,
+        });
+    }
+    let mut links = Vec::new();
+    let bindings = table("claim-links.jsonl", dispatch::CLAIM_LINKS_DIGEST)?;
+    for line in bindings.lines() {
+        links.push(parse(line).ok_or("Malformed claim link")?);
+    }
+    if entries.len() != dispatch::CLAIM_COUNT || links.len() != dispatch::LINK_COUNT {
+        return Err("Incomplete Claims edition".to_string());
+    }
+    Ok(Library { entries, links })
+}
+
+// The same partial-information semantics as Claims. A known false conjunct
+// or true disjunct settles a gate even if another operand has not arrived.
+// Values are unsigned. The typed tree separates truth values (0, 1) from
+// numbers. The generator bounds all intermediate expressions by u128::MAX.
+fn partial(node: &Value, facts: &[Option<u32>]) -> Result<Option<u128>, String> {
+    let Value::Obj(parts) = node else {
+        return Err("Invalid claim expression".to_string());
+    };
+    let (op, args) = &parts[0];
+    let key = op.as_str();
+    if key == "flag" || key == "slot" {
+        let i = index(args.get("i").ok_or("Missing slot")?)?;
+        return Ok(facts[i].map(|n| n as u128));
+    }
+    if key == "lit" {
+        return Ok(Some(index(args.get("v").ok_or("Missing literal")?)? as u128));
+    }
+    let left = partial(args.get("x").ok_or("Missing operand")?, facts)?;
+    if key == "neg" {
+        return Ok(left.map(|v| if v == 0 { 1 } else { 0 }));
+    }
+    let right = partial(args.get("y").ok_or("Missing operand")?, facts)?;
+    if key == "both" && (left == Some(0) || right == Some(0)) {
+        return Ok(Some(0));
+    }
+    if key == "either" && (left == Some(1) || right == Some(1)) {
+        return Ok(Some(1));
+    }
+    let (Some(a), Some(b)) = (left, right) else {
+        return Ok(None);
+    };
+    Ok(Some(match key {
+        "both" => 1,
+        "either" => 0,
+        "eq" => (a == b) as u128,
+        "lt" => (a < b) as u128,
+        "le" => (a <= b) as u128,
+        "plus" => a.checked_add(b).ok_or("Overflow")?,
+        "times" => a.checked_mul(b).ok_or("Overflow")?,
+        "minus" => a.saturating_sub(b),
+        _ => return Err("Unknown claim expression".to_string()),
+    }))
+}
+
+impl Entry {
+    fn inputs(&self) -> &Value {
+        self.program.get("inputs").unwrap()
+    }
+
+    fn evaluate(&self, inputs: &Value) -> Result<(Option<bool>, Value), String> {
+        let Some(Value::List(schema)) = self.program.get("inputs") else {
+            return Err("No claim inputs".to_string());
+        };
+        let Value::Obj(values) = inputs else {
+            return Err("Expected observation object".to_string());
+        };
+        let mut missing = Vec::new();
+        let mut facts = Vec::new();
+        let mut ordered = Vec::new();
+        for slot in schema {
+            let name = field(slot, "name");
+            if let Some(value) = inputs.get(name) {
+                let Some(n) = word(field(slot, "ty"), value) else {
+                    return Err(format!("wrong type for {}", name));
+                };
+                facts.push(Some(n));
+                ordered.push(n);
+            } else {
+                facts.push(None);
+                missing.push(string(name));
+            }
+        }
+        if values.len() > 32 || ordered.len() != values.len() {
+            return Err("unexpected input name".to_string());
+        }
+        let answer = if missing.is_empty() {
+            Some(dispatch::claim(self.route, &ordered))
+        } else {
+            let root = self.program.get("root").ok_or("Missing claim expression")?;
+            partial(root, &facts)?.map(|v| v != 0)
+        };
+        Ok((answer, Value::List(missing)))
+    }
+}
+
+impl Library {
+    fn get(&self, reference: &str) -> Result<&Entry, String> {
+        let mut lo = 0;
+        let mut hi = self.entries.len();
+        let key = match reference.strip_prefix("claim:") {
+            Some(s) => s.split_once('#').map(|(h, _)| h).unwrap_or(reference),
+            None => reference,
+        };
+        while lo < hi {
+            let mid = lo + (hi - lo) / 2;
+            let entry = &self.entries[mid];
+            let name = field(&entry.rule, "name");
+            if key == name {
+                if reference == name || reference == field(&entry.rule, "id") {
+                    return Ok(entry);
+                }
+                return Err("Stale claim ID".to_string());
+            }
+            if name < key {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        Err("Unknown claim".to_string())
+    }
+
+    fn lookup(&self, reference: &str) -> Answer {
+        let entry = self.get(reference)?;
+        let mut links = Vec::new();
+        for link in &self.links {
+            if field(link, "claim") == field(&entry.rule, "id") {
+                links.push(link.clone());
+            }
+        }
+        Ok(object(vec![
+            ("bindings", Value::List(links)),
+            ("inputs", entry.inputs().clone()),
+            ("result_scope", string("claim_only")),
+            ("rule", entry.rule.clone()),
+        ]).encode())
+    }
+
+    pub fn for_word(&self, reference: &str) -> Answer {
+        let mut definition = "";
+        let mut rows = Vec::new();
+        let prefix = format!("sema:{}#", reference);
+        for link in &self.links {
+            let id = field(link, "definition");
+            if id == reference || id.starts_with(prefix.as_str()) {
+                definition = id;
+                let entry = self.get(field(link, "claim"))?;
+                rows.push(object(vec![
+                    ("inputs", entry.inputs().clone()),
+                    ("kind", string(field(&entry.rule, "kind"))),
+                    ("link", link.clone()),
+                    ("name", string(field(&entry.rule, "name"))),
+                    ("scope", string(field(&entry.rule, "scope"))),
+                ]));
+            }
+        }
+        if rows.is_empty() {
+            return Err("No mapping for this exact word".to_string());
+        }
+        Ok(object(vec![
+            ("claims", Value::List(rows)),
+            ("definition", string(definition)),
+            ("definition_verification", string("incomplete")),
+            ("dependencies_evaluated", Value::Bool(false)),
+        ]).encode())
+    }
+
+    pub fn check(&self, query: &Value, peer: bool) -> Answer {
+        let Value::Obj(fields) = query else {
+            return Err("Expected claim request".to_string());
+        };
+        let bound = peer || query.get("definition").is_some() || query.get("binding").is_some();
+        if fields.len() != (if bound { 4 } else { 2 }) || query.encode().len() > 65536 {
+            return Err("Unexpected claim arguments or size".to_string());
+        }
+        let id = field(query, "claim");
+        let entry = self.get(id)?;
+        let mut link = Value::Null;
+        if bound {
+            for item in &self.links {
+                if field(item, "claim") == id
+                    && field(item, "definition") == field(query, "definition")
+                    && field(item, "binding") == field(query, "binding")
+                {
+                    link = item.clone();
+                    break;
+                }
+            }
+            if matches!(link, Value::Null) {
+                return Err("Unknown, stale or mismatched claim binding".to_string());
+            }
+        }
+        let (result, missing) = entry.evaluate(query.get("inputs").ok_or("Missing inputs")?)?;
+        let state = match result {
+            Some(true) => "supported",
+            Some(false) => "contradicted",
+            None => "unresolved",
+        };
+        Ok(object(vec![
+            ("action_authorized", Value::Bool(false)),
+            ("binding_checked", Value::Bool(bound)),
+            ("claim", string(field(&entry.rule, "id"))),
+            ("definition_verification", string("incomplete")),
+            ("dependencies_evaluated", Value::Bool(false)),
+            ("inputs_authenticated", Value::Bool(false)),
+            ("kind", string(field(&entry.rule, "kind"))),
+            ("link", link),
+            ("missing", missing),
+            ("predicate_result", result.map(Value::Bool).unwrap_or(Value::Null)),
+            ("result_scope", string("claim_only")),
+            ("scope", string(field(&entry.rule, "scope"))),
+            ("state", string(state)),
+        ]).encode())
+    }
+
+    fn demo(&self) -> Answer {
+        let mut results = Vec::new();
+        for (name, sample) in [
+            ("ControlCostIncreased", r#"{"ongoing":true,"same_objective":true,"same_control":true,"cost_before":4,"cost_after":7}"#),
+            ("ControlCapacityDeclined", r#"{"ongoing":true,"same_objective":true,"same_control":true,"capacity_before":10,"capacity_after":10}"#),
+            ("RollbackSlower", r#"{"same_target":true,"before_ms":1500}"#),
+        ] {
+            let entry = self.get(name)?;
+            let id = field(&entry.rule, "id");
+            let mut found = false;
+            for link in &self.links {
+                let definition = field(link, "definition");
+                if definition.starts_with("sema:Brakefade#") && field(link, "claim") == id {
+                    let request = object(vec![
+                        ("definition", string(definition)),
+                        ("claim", string(id)),
+                        ("binding", string(field(link, "binding"))),
+                        ("inputs", parse(sample).ok_or("Bad demo data")?),
+                    ]);
+                    let result = parse(&self.check(&request, true)?).ok_or("Invalid result")?;
+                    results.push(object(vec![
+                        ("name", string(name)), ("request", request), ("result", result),
+                    ]));
+                    found = true;
+                    break;
+                }
+            }
+            if !found {
+                return Err("Missing demo link".to_string());
+            }
+        }
+        Ok(object(vec![
+            ("word", string("Brakefade")),
+            ("results", Value::List(results)),
+            ("reading", string("The same control costs more. Its measured capacity is unchanged. Rollback time remains unknown. Review comparability and other controls independently.")),
+        ]).encode())
+    }
+}
+
+pub fn cli(args: &[String]) -> Result<(), String> {
+    if args.is_empty() || (args.len() == 1 && matches!(args[0].as_str(), "help" | "--help" | "-h")) {
+        println!("Sema Claims · demo | stats | list | for WORD | lookup CLAIM | check JSON | replay JSON");
+        println!("Use - for JSON on stdin. The claim alone never authenticates inputs or authorizes actions.");
+        return Ok(());
+    }
+    let library = load()?;
+    let cmd = args[0].as_str();
+    let text = if args.len() == 1 {
+        match cmd {
+            "stats" => object(vec![
+                ("counts", object(vec![
+                    ("claims", uint(library.entries.len())),
+                    ("mapped_words", uint(dispatch::BOOTSTRAP_COUNT)),
+                    ("bindings", uint(library.links.len())),
+                ])),
+                ("edition", parse(dispatch::CLAIM_EDITION).ok_or("Invalid edition")?),
+            ]).encode(),
+            "demo" => library.demo()?,
+            "list" => {
+                let mut names = Vec::new();
+                for entry in &library.entries {
+                    names.push(string(field(&entry.rule, "name")));
+                }
+                Value::List(names).encode()
+            }
+            "trees" => {
+                for entry in &library.entries {
+                    let item = object(vec![
+                        ("claim", string(field(&entry.rule, "id"))),
+                        ("program", entry.program.clone()),
+                    ]);
+                    println!("{}", item.encode());
+                }
+                return Ok(());
+            }
+            _ => return Err("Unknown Claims command or missing arguments".to_string()),
+        }
+    } else if args.len() == 2 {
+        let arg = args[1].as_str();
+        match cmd {
+            "for" => library.for_word(arg)?,
+            "lookup" => library.lookup(arg)?,
+            "check" | "replay" => {
+                let mut buf = String::new();
+                if arg == "-" {
+                    io::stdin().take(65537).read_to_string(&mut buf).map_err(|e| e.to_string())?;
+                } else {
+                    buf.push_str(arg);
+                }
+                if buf.len() > 65536 {
+                    return Err("Claim request exceeds 64 KiB".to_string());
+                }
+                library.check(&parse(&buf).ok_or("Expected JSON claim request")?, cmd == "replay")?
+            }
+            _ => return Err("Unknown Claims command".to_string()),
+        }
+    } else {
+        return Err("Unexpected Claims arguments".to_string());
+    };
+    println!("{}", text);
+    Ok(())
+}

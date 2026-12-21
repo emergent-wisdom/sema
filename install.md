@@ -15,7 +15,47 @@ cannot establish that either agent followed the procedure.
 
 Referencing a pattern is not authorization to perform the actions it describes. Patterns are definitions, not permissions.
 
-## MCP Server (recommended)
+## Start the Rust agent
+
+On macOS or Linux, run these from the repository root with Rust 1.85+
+and Cargo, or from the unpacked native package without a compiler.
+
+```sh
+./sema demo fourth-clamp
+./sema --library claims demo
+./sema demo
+./sema --library agent-skills demo
+```
+
+For MCP, use the absolute path of the unpacked `sema` binary or
+`rust/target/release/sema` after the first build. Use `["mcp"]` for
+Bootstrap and its Claims links. Independent Claims commands are available
+from the CLI with `--library claims`.
+
+```json
+{
+  "mcpServers": {
+    "sema": {
+      "command": "/absolute/path/to/sema",
+      "args": ["mcp"],
+      "env": {"SEMA_DISABLE_MINT": "true"}
+    }
+  }
+}
+```
+
+The [Rattle agent](https://github.com/emergent-wisdom/sema/tree/main/rattle)
+uses the same arguments on Linux x86-64 with AVX2. In the combined package,
+run `./sema demo fourth-clamp --rattle ./sema-rattle` with Python 3 and
+PyNaCl installed. The launcher checks Ed25519 signatures. The compiled
+`sema-rattle-core` runs ordinary Claims without Python.
+
+## Keep using the Python MCP server
+
+Use Python for SQLite workspaces, database switching and registry sync.
+The checkout plugin uses Rust by default. Set `SEMA_RUNTIME=python` to
+keep a database selected with `sema use`. A configured `SEMA_DB_PATH`
+also selects Python by default.
 
 Add to your MCP client config (Claude Code, Cursor, VS Code, Claude Desktop):
 
@@ -44,7 +84,7 @@ Ask your agent:
 
 You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
 
-## Tools available
+## Python tools
 
 | Tool | What it does |
 |------|-------------|
@@ -61,10 +101,11 @@ You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
 | `sema_mint(pattern_json)` | Create a new pattern (hide with `SEMA_DISABLE_MINT=true`) |
 | `sema_pull()` | Sync the active DB with upstream; returns structured stats (hide with `SEMA_DISABLE_PULL=true`) |
 
-## Replay a claim in Rust
+## Replay a claim in Rust or Rattle
 
 The Python package includes coverage reports. For executable Claims,
-use a source checkout with Rust 1.85+ and Cargo on macOS or Linux.
+use Rust below or substitute `./sema-rattle-core` in the Linux package.
+The Bootstrap MCP tools are `sema_claims` and `sema_replay_claim`.
 
 ```sh
 ./sema --library claims demo
@@ -84,7 +125,7 @@ Sema handles are thinking tools, not footnotes:
 
 > "Apply `Decompose#4d69` first, then `Prioritize#c32d` the subproblems"
 
-## Create your own vocabulary
+## Create your own Python SQLite vocabulary
 
 The bundled vocabulary is read-only. To mint your own patterns:
 

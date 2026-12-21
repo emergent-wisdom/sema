@@ -1,0 +1,98 @@
+#![dialect(Rust)]
+
+// Each library binds one ordered export to its own compiled rule indices.
+// The binary can run directly. It never consults a caller's directory for data.
+use crate::json::{parse, Value};
+use crate::{dispatch, field, identity};
+
+// Agent Skills 0.2.0 manifest roots. Adding rules must preserve these identities.
+const SEMANTIC: &str = "0cba0b4b5b43dd987eff7fc6c8e5664b16a06762c86b868f28a4cc76d7a2fb2e";
+const CATALOG: &str = "725a63774106169a64522dceb2e4e526712d9ec698e90570435eae40672be8f3";
+
+pub fn name(skills: bool) -> &'static str {
+    if skills {
+        "agent-skills"
+    } else {
+        "Bootstrap"
+    }
+}
+
+pub fn count(skills: bool) -> usize {
+    if skills {
+        dispatch::SKILLS_COUNT
+    } else {
+        dispatch::BOOTSTRAP_COUNT
+    }
+}
+
+pub fn digest(skills: bool) -> &'static str {
+    if skills {
+        dispatch::SKILLS_DIGEST
+    } else {
+        dispatch::BOOTSTRAP_DIGEST
+    }
+}
+
+pub fn read(name: &str) -> Result<String, String> {
+    let exe = std::env::current_exe().map_err(|_| "Cannot locate the Rattle agent")?;
+    let dir = exe.parent().ok_or("Missing executable directory")?;
+    std::fs::read_to_string(dir.join(name))
+        .map_err(|_| format!("Cannot read {} beside the Rattle agent", name))
+}
+
+pub fn load(skills: bool) -> Result<Vec<Value>, String> {
+    let library = name(skills);
+    let path = if skills {
+        "agent-skills.jsonl"
+    } else {
+        "bootstrap.jsonl"
+    };
+    let data = read(path)?;
+    // This binds routing order, labels, scopes, specifications and implementations.
+    if identity::sha256(data.as_bytes()) != digest(skills) {
+        return Err(format!("{} catalog digest mismatch", library));
+    }
+    let mut rows = Vec::new();
+    let mut bindings: Vec<(String, String)> = Vec::new();
+    for line in data.lines() {
+        let row = parse(line).ok_or("Invalid catalog record")?;
+        let card = row.get("bootstrap").ok_or("Missing card")?;
+        let rule = row.get("variant").ok_or("Missing rule")?;
+        let handle = field(&row, "handle");
+        let previous = if bindings.is_empty() {
+            ""
+        } else {
+            bindings[bindings.len() - 1].0.as_str()
+        };
+        let hash = identity::card_hash(card).ok_or("Missing v3 identity")?;
+        let stub = &hash[..4];
+        let id = format!("sema:{}#mh:SHA-256:{}", handle, hash);
+        // Lookup is a binary search, so the handles must strictly ascend.
+        if handle <= previous
+            || handle != field(card, "handle")
+            || field(card, "sema_stub") != stub
+            || field(card, "sema_ref") != format!("{}#{}", handle, stub)
+            || field(card, "sema_id") != id
+            || field(rule, "ref") != id
+            || !matches!(rule.get("inputs"), Some(Value::Obj(inputs)) if !inputs.is_empty())
+            || identity::sha256(rule.encode().as_bytes()) != field(&row, "variant_sha256")
+        {
+            return Err(format!(
+                "Invalid {} card or rule binding for {}",
+                library, handle
+            ));
+        }
+        bindings.push((handle.to_string(), hash));
+        rows.push(row);
+    }
+    if rows.len() != count(skills) {
+        return Err(format!("{} catalog count mismatch", library));
+    }
+    if skills {
+        let (semantic_root, catalog_root) = identity::roots(&bindings);
+        if semantic_root != SEMANTIC || catalog_root != CATALOG {
+            return Err(format!("Unexpected {} manifest roots", library));
+        }
+    }
+    Ok(rows)
+}

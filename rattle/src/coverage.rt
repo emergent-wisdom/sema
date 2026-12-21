@@ -1,0 +1,251 @@
+#![dialect(Rust)]
+
+// Reviewed annotations are indexed separately from the definitions and rules.
+// They never enter a workspace record, a card hash or a peer's proposal.
+use crate::json::{parse, quote, Value};
+use crate::session::Session;
+use crate::{boot, dispatch, field, identity, object, protocol, string, uint, Answer};
+
+pub struct Review {
+    raw: String,
+    pub summary: Value,
+}
+
+// Keep the relation and alias of every edge, even when two lead to one card.
+pub fn links(card: &Value) -> Vec<(&str, Option<&str>, &str)> {
+    let mut edges = Vec::new();
+    if let Some(Value::Obj(groups)) = card.get("dependencies") {
+        for (relation, group) in groups {
+            if let Value::Obj(refs) = group {
+                for (alias, target) in refs {
+                    edges.push((
+                        relation.as_str(),
+                        Some(alias.as_str()),
+                        target.text().unwrap_or(""),
+                    ));
+                }
+            }
+        }
+    }
+    if let Some(parent) = card.get("extends") {
+        edges.push(("extends", None, parent.text().unwrap_or("")));
+    }
+    edges
+}
+
+fn validate(raw: &str, row: &Value, rows: &[Value]) -> Result<Value, String> {
+    let handle = field(row, "handle");
+    let review = parse(raw).ok_or("Malformed clause review")?;
+    let rule = row.get("variant").ok_or("Missing variant")?;
+    let mut stale = field(&review, "schema") != "sema-coverage-v2"
+        || field(&review, "definition_verification") != "incomplete"
+        || field(&review, "handle") != handle
+        || field(&review, "ref") != field(boot(row), "sema_id")
+        || field(&review, "variant_sha256") != field(row, "variant_sha256");
+    for key in ["kind", "scope", "predicate"] {
+        stale = stale || field(&review, key) != field(rule, key);
+    }
+    if stale {
+        return Err(format!("Stale clause review for {}", handle));
+    }
+    let Some(Value::List(deps)) = review.get("dependencies") else {
+        return Err(format!("Missing dependency review for {}", handle));
+    };
+    // Each reviewed edge must account for exactly one link of the card.
+    let mut expected = links(boot(row));
+    for edge in deps {
+        let reference = field(edge, "ref");
+        let target = &rows[protocol::resolve(reference, rows)?];
+        let alias = match edge.get("alias") {
+            Some(Value::Null) => None,
+            Some(Value::Str(s)) => Some(s.as_str()),
+            _ => return Err(format!("Invalid dependency alias for {}", handle)),
+        };
+        let relation = field(edge, "relation");
+        let found = expected
+            .iter()
+            .position(|link| link.0 == relation && link.1 == alias && link.2 == reference);
+        let Some(at) = found else {
+            return Err(format!("Invalid dependency review for {}", handle));
+        };
+        expected.remove(at);
+        if field(edge, "status") != "separate"
+            || field(edge, "handle") != field(target, "handle")
+            || reference != field(boot(target), "sema_id")
+            || field(edge, "variant_sha256") != field(target, "variant_sha256")
+            || field(edge, "kind")
+                != field(target.get("variant").ok_or("Missing target rule")?, "kind")
+        {
+            return Err(format!("Invalid dependency review for {}", handle));
+        }
+    }
+    if !expected.is_empty() {
+        return Err(format!("Incomplete dependency review for {}", handle));
+    }
+    let Some(Value::List(clauses)) = review.get("clauses") else {
+        return Err(format!("Missing clauses for {}", handle));
+    };
+    let mut checked = 0usize;
+    let mut partial = 0usize;
+    let mut unchecked = 0usize;
+    let mut open = Vec::new();
+    for clause in clauses {
+        if field(clause, "status") != "checked" {
+            open.push(string(field(clause, "path")));
+        }
+        match field(clause, "status") {
+            "checked" => checked += 1,
+            "partial" => partial += 1,
+            "unchecked" => unchecked += 1,
+            _ => return Err(format!("Invalid clause status for {}", handle)),
+        }
+    }
+    Ok(object(vec![
+        ("tool", string("sema_coverage")),
+        ("definition_verification", string(field(&review, "definition_verification"))),
+        ("open_on_pass", Value::List(open)),
+        ("checked", uint(checked)),
+        ("partial", uint(partial)),
+        ("unchecked", uint(unchecked)),
+    ]))
+}
+
+// Each library carries one independently pinned review per built-in row.
+pub fn load(skills: bool, rows: &[Value]) -> Result<Vec<Review>, String> {
+    let (path, pin) = if skills {
+        ("agent-skills-coverage.jsonl", dispatch::SKILL_COVERAGE_DIGEST)
+    } else {
+        ("coverage.jsonl", dispatch::COVERAGE_DIGEST)
+    };
+    let source = crate::catalog::read(path)?;
+    let mut lines = Vec::new();
+    for line in source.lines() {
+        lines.push(line);
+    }
+    if identity::sha256(source.as_bytes()) != pin || lines.len() != rows.len() {
+        return Err(format!(
+            "{} clause review digest or size mismatch",
+            crate::catalog::name(skills)
+        ));
+    }
+    let mut reviews = Vec::new();
+    for i in 0..rows.len() {
+        let counts = validate(lines[i], &rows[i], rows)?;
+        reviews.push(Review {
+            raw: lines[i].to_string(),
+            summary: counts,
+        });
+    }
+    Ok(reviews)
+}
+
+// Locally minted workspace cards have no bundled clause review.
+pub fn summary(state: &Session, id: usize) -> Value {
+    if id < state.reviews.len() {
+        state.reviews[id].summary.clone()
+    } else {
+        Value::Null
+    }
+}
+
+pub fn resolve(id: usize, state: &Session) -> Answer {
+    let mut fields = match &state.rows[id] {
+        Value::Obj(fields) => fields.clone(),
+        _ => return Err("Invalid catalog row".to_string()),
+    };
+    let review = if id < state.reviews.len() {
+        parse(&state.reviews[id].raw).ok_or("Invalid clause review")?
+    } else {
+        Value::Null
+    };
+    fields.push(("coverage".to_string(), review));
+    Ok(Value::Obj(fields).encode())
+}
+
+// A link without an alias, such as extends, sorts before any named one.
+fn rank(alias: Option<&str>) -> (usize, &str) {
+    match alias {
+        Some(name) => (1, name),
+        None => (0, ""),
+    }
+}
+
+pub fn report(start: usize, args: &Value, state: &Session) -> Answer {
+    let depth = match args.get("depth") {
+        None => 0,
+        Some(Value::Num(n)) => n
+            .parse::<u64>()
+            .map_err(|_| "Expected nonnegative integer depth")?,
+        _ => return Err("Expected nonnegative integer depth".to_string()),
+    };
+    let rows = &state.rows;
+    let mut queue = vec![(start, 0u64)];
+    let mut seen = vec![false; rows.len()];
+    seen[start] = true;
+    let mut records = Vec::new();
+    let mut at = 0;
+    while at < queue.len() {
+        let (id, distance) = queue[at];
+        at += 1;
+        let handle = field(&rows[id], "handle");
+        if id >= state.reviews.len() {
+            return Err(format!("No clause review for {}", handle));
+        }
+        records.push(format!("{}:{}", quote(handle), state.reviews[id].raw));
+        if distance < depth {
+            // Match the relation and alias order in the review and Python resolver.
+            let mut edges = links(boot(&rows[id]));
+            edges.sort_unstable_by(|a, b| {
+                let (x, y) = (rank(a.1), rank(b.1));
+                a.0.cmp(&b.0)
+                    .then(x.0.cmp(&y.0))
+                    .then(x.1.cmp(&y.1))
+                    .then(a.2.cmp(&b.2))
+            });
+            for (_, _, target) in edges {
+                let next = protocol::resolve(target, rows)?;
+                if !seen[next] {
+                    seen[next] = true;
+                    queue.push((next, distance + 1));
+                }
+            }
+        }
+    }
+    Ok(format!(
+        "{{\"root\":{},\"depth\":{},\"count\":{},\"records\":{{{}}}}}",
+        quote(field(&rows[start], "handle")),
+        depth,
+        records.len(),
+        records.join(",")
+    ))
+}
+
+fn names(mut handles: Vec<&str>) -> Value {
+    handles.sort_unstable();
+    let mut items = Vec::new();
+    for handle in handles {
+        items.push(string(handle));
+    }
+    Value::List(items)
+}
+
+// Presence in the same batch means only that a separate predicate ran.
+pub fn direct(id: usize, batch: &[usize], rows: &[Value]) -> Result<Value, String> {
+    let mut included: Vec<&str> = Vec::new();
+    let mut separate: Vec<&str> = Vec::new();
+    for (_, _, target) in links(boot(&rows[id])) {
+        let next = protocol::resolve(target, rows)?;
+        let name = field(&rows[next], "handle");
+        if batch.contains(&next) {
+            if !included.contains(&name) {
+                included.push(name);
+            }
+        } else if !separate.contains(&name) {
+            separate.push(name);
+        }
+    }
+    Ok(object(vec![
+        ("included", names(included)),
+        ("separate", names(separate)),
+    ]))
+}

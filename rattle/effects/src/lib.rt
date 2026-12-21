@@ -1,0 +1,34 @@
+//! A slot belongs to one required effect. The caller authenticates each
+//! observation, binds it to a slot, and supplies the expected-value comparison.
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn observe(seen: bool, conflict: bool, ack: bool, matches: bool) -> (bool, bool)
+    ensures { result ≡ specs.observe seen conflict ack matches }
+{
+    if ack {
+        (seen, conflict)
+    } else if matches {
+        (true, conflict)
+    } else {
+        (seen, true)
+    }
+}
+
+#[total]
+pub fn credit(seen: bool, conflict: bool) -> bool
+    ensures { result ≡ specs.credit seen conflict }
+{
+    seen && !conflict
+}
+
+#[total]
+pub fn release(claimed: u32, established: u32, barrier: bool, slots: &[(bool, bool)]) -> bool
+    ensures { result ≡ specs.release claimed established barrier slots.now }
+{
+    let mut complete = true;
+    for slot in slots {
+        complete = complete && credit(slot.0, slot.1);
+    }
+    !slots.is_empty() && complete && barrier && claimed as usize == slots.len() && claimed == established
+}
