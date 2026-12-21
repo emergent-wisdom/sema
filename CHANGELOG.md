@@ -62,6 +62,13 @@ The compact graph bundled with Python now tracks all 642 words and 1,556
 dependency and specialization links. The vocabulary workflow checks it
 against the exports.
 
+### Fixed
+
+`sema pull` now handles old related links that have become dependencies,
+including `Retry` → `Backoff`. A stale local link could block the entire
+upgrade. `--dry-run` distinguishes metadata edits from unchanged cards.
+See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
+
 ## [0.11.0] - 2026-11-17
 
 ### Changed

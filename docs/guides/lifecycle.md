@@ -268,8 +268,10 @@ pattern into the active DB. It does **not** wipe the target — it reconciles.
   changes, your local patterns that depend on it get re-hashed too. Their
   identity stays mathematically consistent with the new upstream.
 - **Metadata is field-merged.** Upstream owns `_meta.path`, `tier`,
-  `ring`, `supersedes` — taxonomy reorganizations propagate. You
-  own `_meta.caution` and `_meta.related` — your local annotations survive.
+  `ring` and `supersedes`. Pull keeps your `_meta.caution` and additional
+  `_meta.related` links. If a link now names a dependency, the dependency
+  takes its place. If both lists name the same word, the upstream spelling
+  wins. This comparison uses the handle even for a stub or a full ID.
 
 ### Supersession cleanup
 

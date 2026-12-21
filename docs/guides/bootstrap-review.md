@@ -106,6 +106,31 @@ valid use. A failed required check keeps the dependent action on hold.
    The 815 claim identities survived this migration. Future claims can be
    added without changing any Bootstrap definition.
 
+### Upgrade from 0.11.0
+
+After installing the new Python package, the bundled read-only snapshot
+already contains the new words. For a named read-only library, run
+`sema update bootstrap` when the release is available through its source.
+For a **writable** workspace, keep a separate copy for historical replay,
+then run these commands against the active database.
+
+```sh
+sema pull --dry-run
+sema pull --verify
+sema root
+```
+
+On a copy of the bundled 0.11.0 database with no local edits, the preview
+adds 25 words, updates 567 and skips 50. Of the 567, 549 change identity
+and 18 change only metadata. A second pull has no work. `sema pull --undo`
+restores the last snapshot that changed the workspace. It does not roll
+back the Python package. Local edits or exclusions can change these counts.
+
+The [overlay rules](lifecycle.md#what-pull-does) matter here. `Retry` now
+depends on `Backoff`. An older related link to `Backoff` would duplicate
+the dependency, so pull keeps the dependency. Unshared local links can
+still name absent words. They are navigation hints outside both roots.
+
 ## What was verified
 
 * The database, exports and manual agree. A deterministic rebuild reproduces

@@ -457,16 +457,18 @@ snapshot, so running `sema pull` twice in a row is safe.
 - **User-only patterns are never silently deleted.** Anything in your active
   DB that isn't in upstream stays put — with one explicit exception:
   supersession cleanup (below).
-- **`_meta` is field-merged.** Upstream owns `layer`, `category`, `tier`,
-  `ring`, `supersedes` (taxonomy reorganizations propagate to you). User
-  owns `caution` and `related` (your local annotations survive).
+- **`_meta` is field-merged.** Upstream owns `path`, `tier`, `ring` and
+  `supersedes`. Pull preserves local `caution` and additional `related`
+  links. A dependency takes precedence over an old related link to the
+  same handle. Shared related links use the upstream spelling.
 - **Hash cascade is automatic.** When an upstream pattern's hash changes,
   your local patterns that depend on it get re-hashed too.
 - **Atomic.** The active DB is snapshotted via `sqlite3.Connection.backup()`
   before the loop. Any failure during the pull restores the snapshot — no
   half-applied state.
-- **Fast-path skip.** Patterns whose stored sema_id already matches upstream
-  are skipped without a write.
+- **Fast-path skip.** Preview and execution both skip a card when its
+  stored `sema_id` and its merged metadata match. A metadata-only edit
+  appears under `updated` even if the definition keeps its ID.
 
 **Supersession cleanup**
 

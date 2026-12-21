@@ -906,6 +906,28 @@ def _load_exclusions() -> set[str]:
     return handles
 
 
+def _pull_metadata(pattern: dict, local: dict) -> dict:
+    """Keep local annotations while respecting upstream dependency roles."""
+    merged = dict(pattern.get("_meta") or {})
+    if "caution" in local:
+        merged["caution"] = local["caution"]
+    if not isinstance(local.get("related"), list):
+        return merged
+
+    # A previous soft link can become a dependency. Compare the handle,
+    # since a local annotation may carry an older stub or full ID. Filter
+    # only inherited links. A conflict in the source must fail validation.
+    upstream = merged.get("related") or []
+    if not isinstance(upstream, list):
+        return merged
+    occupied = get_dependencies_handles({"dependencies": pattern.get("dependencies") or {}})
+    occupied.update(clean_handle(ref) for ref in upstream)
+    inherited = [ref for ref in local["related"] if clean_handle(ref) not in occupied]
+    if inherited:
+        merged["related"] = list(dict.fromkeys([*upstream, *inherited]))
+    return merged
+
+
 def update_db(
     source: str = None,
     dry_run: bool = False,
@@ -919,9 +941,9 @@ def update_db(
     anything fails partway, the target DB is rolled back to pre-pull state.
 
     For each upstream pattern (leaves first, roots last):
-      - Fast-path: if upstream sema_id == target sema_id, skip.
-      - If handle exists in target: deep-merge user's local _meta over upstream
-        defaults, then re-mint. User annotations (caution, related) survive.
+      - If the handle exists, keep local caution and additional related
+        links, unless a link now names an upstream dependency.
+      - Skip when both sema_id and merged metadata match the target.
       - If handle is new: add it.
       - skip_cascade=True during the loop avoids O(N^2) write amplification;
         a single cascade sweep runs at the end keyed off changed handles.
@@ -1106,8 +1128,19 @@ def update_db(
             del upstream_patterns[h]
             upstream_sema_ids.pop(h, None)
 
-    new_count = len(upstream_patterns.keys() - target_handles)
-    update_count = len(upstream_patterns.keys() & target_handles)
+    # Use one merge and one fast-path decision for preview and execution.
+    # Metadata-only edits (e.g. taxonomy moves) also require a write.
+    existing = upstream_patterns.keys() & target_handles
+    unchanged = set()
+    for handle in existing:
+        pattern = upstream_patterns[handle]
+        local = target_local_meta[handle] or {}
+        merged = _pull_metadata(pattern, local)
+        upstream_patterns[handle] = {**pattern, "_meta": merged}
+        if upstream_sema_ids[handle] == target_sema_ids[handle] and merged == local:
+            unchanged.add(handle)
+    new_count = len(upstream_patterns) - len(existing)
+    update_count = len(existing) - len(unchanged)
     # Use the unfiltered upstream set so excluded handles aren't falsely
     # reported as "upstream removed".
     upstream_removed = sorted(target_handles - upstream_all_handles)
@@ -1127,7 +1160,7 @@ def update_db(
 
     print(f"\nUpstream: {len(upstream_patterns)} patterns")
     print(f"Target:   {len(target_handles)} patterns")
-    print(f"  New: {new_count}, Update: {update_count}")
+    print(f"  New: {new_count}, Update: {update_count}, Unchanged: {len(unchanged)}")
     if excluded:
         print(f"  Excluded: {len(excluded)} handle(s) skipped per user opt-out")
         dormant = excluded - upstream_all_handles
@@ -1170,7 +1203,7 @@ def update_db(
         )
 
     if dry_run:
-        print(f"\nWould apply {len(sorted_handles)} patterns in topological order.")
+        print(f"\nWould apply {new_count + update_count} patterns in topological order.")
         if upstream_removed:
             print(f"User-only patterns (no longer in upstream): {len(upstream_removed)}")
 
@@ -1178,7 +1211,8 @@ def update_db(
         # preview (pure analysis — no DB writes). This lets MCP callers decide
         # whether to run the real pull without executing it.
         outcome["added"] = sorted(upstream_patterns.keys() - target_handles)
-        outcome["updated"] = sorted(upstream_patterns.keys() & target_handles)
+        outcome["updated"] = sorted(existing - unchanged)
+        outcome["skipped"] = sorted(unchanged)
         outcome["upstream_removed"] = list(upstream_removed)
         if not preserve_superseded:
             preview: dict[str, list[str]] = {}
@@ -1270,42 +1304,12 @@ def update_db(
         if canonicalization_change is not None:
             target_store.set_canonicalization(canonicalization_change)
 
-        # Field-level merge policy for the unhashed _meta block:
-        # - User OWNS these keys: caution, related (their personal annotations)
-        # - Upstream OWNS everything else: layer, category, tier, ring, supersedes
-        #   (taxonomy reorganizations propagate to users — paper §3.2 "Mutable Overlay")
-
         for handle in sorted_handles:
+            if handle in unchanged:
+                skipped.append(handle)
+                continue
             pattern = upstream_patterns[handle]
             existed = handle in target_handles
-
-            # Build merged _meta: start with upstream, layer user-owned keys on top.
-            # `related` is a list — union, preserving order (upstream first).
-            merged_meta = dict(pattern.get("_meta", {}))
-            if existed and target_local_meta.get(handle):
-                local = target_local_meta[handle]
-                if "caution" in local:
-                    merged_meta["caution"] = local["caution"]
-                if "related" in local and isinstance(local["related"], list):
-                    upstream_related = merged_meta.get("related", []) or []
-                    # Defensive: if upstream data is malformed (e.g. a string
-                    # instead of a list), coerce before unioning.
-                    if isinstance(upstream_related, str):
-                        upstream_related = [upstream_related]
-                    merged_meta["related"] = list(
-                        dict.fromkeys(list(upstream_related) + list(local["related"]))
-                    )
-            pattern = {**pattern, "_meta": merged_meta}
-
-            # Fast-path: skip mint only if BOTH the semantic hash matches
-            # AND the merged _meta equals the stored _meta. This catches
-            # taxonomy-only changes (layer/category) — they don't change
-            # the sema_id but DO need to update the IN_CATEGORY edges.
-            if existed and upstream_sema_ids.get(handle) == target_sema_ids.get(handle):
-                if merged_meta == target_local_meta.get(handle, {}):
-                    skipped.append(handle)
-                    continue
-
             result = mint_pattern(
                 pattern,
                 target_store,

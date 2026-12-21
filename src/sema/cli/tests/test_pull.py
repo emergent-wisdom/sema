@@ -147,6 +147,9 @@ class TestPull(unittest.TestCase):
         result = update_db(dry_run=True)
 
         self.assertTrue(result["success"])
+        self.assertEqual(result["added"], ["Beta"])
+        self.assertEqual(result["updated"], [])
+        self.assertEqual(result["skipped"], ["Alpha"])
         self.assertEqual(self._get_handles(self.user_db), {"Alpha"})
 
     @patch("sema.cli.main.get_default_db_path")
@@ -946,6 +949,8 @@ class TestTaxonomyOverlay(unittest.TestCase):
         # Upstream re-categorizes to Society/Protocols (sema_id unchanged)
         self._add(self.upstream_db, "Foo", layer="Society", category="Protocols")
 
+        preview = update_db(dry_run=True)
+        self.assertEqual(preview["updated"], ["Foo"])
         result = update_db()
         self.assertTrue(result["success"])
 
@@ -985,6 +990,74 @@ class TestTaxonomyOverlay(unittest.TestCase):
         meta = self._pattern_meta(self.user_db, "Foo")
         self.assertEqual(meta.get("path"), ["Society", "Protocols"])
         self.assertEqual(meta.get("caution"), "user note")
+
+    def test_promoted_related_link_does_not_break_pull_or_restore_stale_duplicates(self):
+        """A 0.11.0 annotation can now be an upstream dependency (Retry → Backoff)."""
+        for db in (self.upstream_db, self.user_db):
+            self._add(db, "Backoff")
+        previous = "sema:Backoff#mh:SHA-256:" + "a" * 64
+        self._add(
+            self.user_db,
+            "Retry",
+            meta_extra={
+                "related": [previous, "Backoff#1234", "Delay#5678", "MyLocalNote#abcd"],
+                "caution": "check the cost first",
+            },
+        )
+        upstream = GraphStore(self.upstream_db)
+        result = upstream.add_pattern(
+            {
+                "handle": "Retry",
+                "gloss": "Try again",
+                "mechanism": "Use {{backoff}} before trying again.",
+                "dependencies": {"composes_with": {"backoff": "Backoff"}},
+                "_meta": {**self._pattern_meta(self.upstream_db, "Backoff"), "related": ["Delay"]},
+            }
+        )
+        self.assertTrue(result["success"], result)
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            preview = update_db(source=self.upstream_db, dry_run=True)
+            self.assertIn(previous, self._pattern_meta(self.user_db, "Retry")["related"])
+            applied = update_db(source=self.upstream_db, verify=True)
+            self.assertTrue(applied["success"], applied)
+            self.assertEqual(preview["updated"], applied["updated"])
+            self.assertEqual(applied["updated"], ["Retry"])
+            meta = self._pattern_meta(self.user_db, "Retry")
+            self.assertEqual(meta["related"], ["Delay", "MyLocalNote#abcd"])
+            self.assertEqual(meta["caution"], "check the cost first")
+            self.assertEqual(
+                GraphStore(self.user_db).get_pattern_hash("Retry"),
+                upstream.get_pattern_hash("Retry"),
+            )
+            again = update_db(source=self.upstream_db)
+            self.assertTrue(again["success"], again)
+            self.assertEqual(again["updated"], [])
+
+    def test_upstream_conflict_is_not_masked_by_the_local_overlay(self):
+        """Only inherited links can be pruned. Reject conflicting source data."""
+        self._add(self.upstream_db, "Backoff")
+        self._add(self.user_db, "Retry", meta_extra={"related": ["MyNote"]})
+        source = GraphStore(self.upstream_db)
+        # A low-level write bypasses schema validation on purpose.
+        bad = source.add_pattern(
+            {
+                "handle": "Retry",
+                "gloss": "Try again",
+                "mechanism": "Wait for {{backoff}}.",
+                "dependencies": {"references": {"backoff": "Backoff"}},
+                "_meta": {
+                    **self._pattern_meta(self.upstream_db, "Backoff"),
+                    "related": ["Backoff"],
+                },
+            }
+        )
+        self.assertTrue(bad["success"], bad)
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            result = update_db(source=self.upstream_db)
+        self.assertFalse(result["success"])
+        self.assertIn("Dependency/Related separation", str(result["failed"]))
+        self.assertEqual(self._pattern_meta(self.user_db, "Retry")["related"], ["MyNote"])
+        self.assertIsNone(GraphStore(self.user_db).get_pattern_hash("Backoff"))
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

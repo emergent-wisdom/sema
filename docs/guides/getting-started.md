@@ -133,9 +133,9 @@ sema pull             # bundled DB -> active writable project DB
 sema pull --dry-run   # preview without writing
 ```
 
-`pull` is non-destructive — your custom patterns are preserved, your local
-`_meta.caution` and `_meta.related` annotations survive, and the whole
-operation is atomic (rolls back on failure). See
+`pull` keeps local cautions and additional related links. If a link has
+become a dependency, it appears only as a dependency. Review the preview
+for superseded local words before applying. A failed pull rolls back. See
 [CLI reference](../tools/cli.md#pull---sync-vocabulary-from-upstream) for
 the exclusion list and version-pinning options.
 
