@@ -126,10 +126,20 @@ and 18 change only metadata. A second pull has no work. `sema pull --undo`
 restores the last snapshot that changed the workspace. It does not roll
 back the Python package. Local edits or exclusions can change these counts.
 
-The [overlay rules](lifecycle.md#what-pull-does) matter here. `Retry` now
-depends on `Backoff`. An older related link to `Backoff` would duplicate
-the dependency, so pull keeps the dependency. Unshared local links can
-still name absent words. They are navigation hints outside both roots.
+The [overlay rules](lifecycle.md#what-pull-does) matter here. In 0.11.0
+`Retry` already named `Backoff` as both a dependency and a related word.
+Pull keeps the dependency. A local navigation hint can still name an
+absent word. For example, a writable copy can retain `SafetyCartographer`
+under `Sandbox` even though the new archive drops that hint. Navigation
+hints are outside both roots.
+
+For historical replay, Python can also open a published Bootstrap ZIP or
+an existing installation from 0.5.0 through 0.11.0. These editions share
+three redundant hints. The reader matches the release name, version and
+archive digest, then omits those exact hints from its working copy of
+`Retry`, `PropheticQuorum` and `RecursionDive`. It checks every dependency,
+ID and both roots as usual. The original files stay untouched. Relabeling
+a new archive with an old version does not give it this treatment.
 
 ## What was verified
 

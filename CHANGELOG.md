@@ -64,9 +64,11 @@ against the exports.
 
 ### Fixed
 
-`sema pull` now handles old related links that have become dependencies,
-including `Retry` → `Backoff`. A stale local link could block the entire
-upgrade. `--dry-run` distinguishes metadata edits from unchanged cards.
+`sema pull` now drops an inherited link when it duplicates a dependency.
+A stale local link could block the entire upgrade. `--dry-run` distinguishes
+metadata edits from unchanged cards. Python can also reopen published
+Bootstrap archives and installations from 0.5.0 through 0.11.0 despite
+three redundant navigation hints in those editions.
 See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
 
 ## [0.11.0] - 2026-11-17

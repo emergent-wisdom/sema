@@ -473,6 +473,58 @@ def _load_pattern_files(paths: list[Path]) -> dict[str, dict]:
     return patterns
 
 
+# These published Bootstrap ZIPs predate handle-based validation of related
+# links. The first seven releases shipped byte-identical pattern archives.
+# Pin the artifacts, since a version label alone says nothing about a ZIP.
+_FIRST_BOOTSTRAP_ZIP = "17e9982986ddd0d1b1b729e87884afe06b3740a1a781b77d1cb10ddfe92364ae"
+_LEGACY_BOOTSTRAP_ZIPS = {
+    **{f"0.5.{patch}": _FIRST_BOOTSTRAP_ZIP for patch in range(6)},
+    "0.6.0": _FIRST_BOOTSTRAP_ZIP,
+    "0.7.0": "137b29f7f6ca3534714bbd0a8dfdc7182dcb5ae112e5c096a75ddebb8a823b87",
+    "0.7.1": "222d11fba28f7493cd1343d2c52550d1e68c558cb1ad1168b2c8db4ad6b18437",
+    "0.8.0": "4a8e4e5a4d8c5f6de650239c18c2d768bf64c1a37f464ea92c76e523f68154b2",
+    "0.8.1": "0709f4ca41746732bef1b6ccc0b52c65b6da9c7ea4582fb595ae809bb3703a40",
+    "0.9.0": "4b92024f2796d5cb08f33769abc20ce7e3ea65ae3b4a9b95776c0ab0c69a18e2",
+    "0.9.1": "0404038a75eb4e6876098ddd57bc4e7963ac05aa876371a6b19956f2c5f0a388",
+    "0.10.0": "db89d47f228d6a86f35bd7ad152ca34248514a4ee42c8c262f6533c3a30179e3",
+    "0.11.0": "fdf7c3c80b91aaacf0bcd7e4e9ac7617d7381175a0a1b2c93bf1e908a380ccb3",
+}
+_DUPLICATE_HINTS = {
+    "Retry": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
+    "RecursionDive": "sema:SolverNode#mh:SHA-256:d95df25d55378a330e546ae0929a37764c7a3e78f985256faf60d4739af18807",
+    "PropheticQuorum": "sema:SimulationTrace#mh:SHA-256:e778ab4f3e22ce60d3f822aeb249ae83007ad8cc505e476b01b4356f984aebd3",
+}
+
+
+def _read_legacy_bootstrap(patterns: dict[str, dict], manifest: LibraryManifest) -> dict[str, dict]:
+    """Omit three redundant navigation hints from the in-memory view only.
+
+    The same reader handles an archived ZIP and a pre-existing installation.
+    Keep every dependency, identity and root subject to normal verification.
+    """
+    if (
+        manifest.name != "bootstrap"
+        or _LEGACY_BOOTSTRAP_ZIPS.get(manifest.version) != manifest.patterns.sha256
+    ):
+        return patterns
+    result = patterns.copy()
+    for handle, hint in _DUPLICATE_HINTS.items():
+        pattern = patterns.get(handle, {})
+        meta = pattern.get("_meta")
+        related = meta.get("related") if isinstance(meta, dict) else None
+        if not isinstance(related, list) or hint not in related:
+            continue
+        rest = related.copy()
+        rest.remove(hint)
+        updated = meta.copy()
+        if rest:
+            updated["related"] = rest
+        else:
+            del updated["related"]
+        result[handle] = {**pattern, "_meta": updated}
+    return result
+
+
 def verify_library_patterns(
     patterns: dict[str, dict], manifest: LibraryManifest
 ) -> VerifiedLibrary:
@@ -481,6 +533,7 @@ def verify_library_patterns(
         raise LibraryError(
             f"Pattern count mismatch: expected {manifest.pattern_count}, found {len(patterns)}"
         )
+    patterns = _read_legacy_bootstrap(patterns, manifest)
     handles = set(patterns)
     errors: list[str] = []
     for handle in sorted(patterns):

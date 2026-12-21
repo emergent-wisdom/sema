@@ -39,6 +39,7 @@ from sema.core.libraries import (
     LibraryError,
     LibraryManifest,
     ReleaseMismatchError,
+    _read_legacy_bootstrap,
     github_release_urls,
     install_library,
     package_library,
@@ -195,6 +196,60 @@ def _write_release(
     }
     manifest_path.write_bytes(_json_bytes(manifest))
     return Release(manifest_path, archive_path, patterns, pattern_bytes, roots)
+
+
+@pytest.mark.parametrize(
+    ("version", "digest"),
+    [
+        ("0.5.0", "17e9982986ddd0d1b1b729e87884afe06b3740a1a781b77d1cb10ddfe92364ae"),
+        ("0.11.0", "fdf7c3c80b91aaacf0bcd7e4e9ac7617d7381175a0a1b2c93bf1e908a380ccb3"),
+    ],
+)
+def test_archived_bootstrap_view_preserves_source_and_unrelated_links(
+    tmp_path: Path, version: str, digest: str
+) -> None:
+    release = _write_release(tmp_path)
+    raw = json.loads(release.manifest_path.read_bytes())
+    raw.update(name="bootstrap", version=version)
+    raw["patterns"]["sha256"] = digest
+    if version == "0.11.0":
+        raw.update(manifest_schema=2, canonicalization=3)
+    manifest = LibraryManifest.model_validate(raw)
+    hint = (
+        "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72"
+    )
+    original = {
+        "Retry": {
+            "dependencies": {"references": {"backoff": hint}},
+            "_meta": {"related": [hint, "Plateauturn#240d"], "caution": "Keep this."},
+        },
+        "Other": {"_meta": {"related": [hint]}},
+    }
+    before = copy.deepcopy(original)
+    view = _read_legacy_bootstrap(original, manifest)
+    assert original == before
+    assert view["Retry"]["dependencies"] == before["Retry"]["dependencies"]
+    assert view["Retry"]["_meta"] == {"related": ["Plateauturn#240d"], "caution": "Keep this."}
+    assert view["Other"] == before["Other"]
+    assert _read_legacy_bootstrap(view, manifest) == view
+    for changed in ({"version": "0.12.0"}, {"name": "other"}):
+        assert _read_legacy_bootstrap(original, manifest.model_copy(update=changed)) == before
+    raw["patterns"]["sha256"] = "0" * 64
+    assert _read_legacy_bootstrap(original, LibraryManifest.model_validate(raw)) == before
+
+
+def test_new_zip_cannot_claim_legacy_bootstrap_metadata_by_version(tmp_path: Path) -> None:
+    patterns = _defi_patterns()
+    patterns["LiquidationGuard"]["_meta"]["related"] = [patterns["AssetPrice"]["sema_id"]]
+    release = _write_release(tmp_path, version="0.10.0", patterns=patterns)
+    manifest = json.loads(release.manifest_path.read_bytes())
+    manifest["name"] = "bootstrap"
+    manifest["update_url"], manifest["patterns"]["url"] = github_release_urls(
+        "example/bootstrap", "bootstrap", "0.10.0"
+    )
+    release.manifest_path.write_bytes(_json_bytes(manifest))
+    with pytest.raises(LibraryError, match="Dependency/Related separation"):
+        verify_library_package(release.manifest_path, release.archive_path)
 
 
 def _project_database(directory: Path) -> tuple[Path, dict[str, dict]]:
