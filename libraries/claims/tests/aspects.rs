@@ -961,3 +961,170 @@ fn a_speedup_in_a_parallel_path_need_not_shorten_the_join() {
         "supported"
     );
 }
+
+#[test]
+fn a_review_can_pass_for_an_earlier_draft() {
+    let lib = Library::bundled().unwrap();
+    let review = json!({"steelman_applied":true,"premortem_applied":true,"proposal_produced":true,"proposal_reviewed":true});
+    assert_eq!(
+        replay(&lib, "DesignArchitect", "DesignArchitectProfile", review),
+        "supported"
+    );
+    let mut record = json!({"reviewed":20,"released":21,"objection":7,"tested_objection":7,
+        "strength_bps":8500,"threshold_bps":8500,"attempts":2,"limit":2,"score_seq":3,"result_seq":4,"release_seq":5,"verified":true});
+    for word in ["DesignArchitect", "SteelmanCheck"] {
+        assert_eq!(
+            replay(&lib, word, "ReleaseAfterObjection", record.clone()),
+            "contradicted"
+        );
+    }
+    record["released"] = json!(20);
+    assert_eq!(
+        replay(
+            &lib,
+            "SteelmanCheck",
+            "ReleaseAfterObjection",
+            record.clone()
+        ),
+        "supported"
+    );
+    record["attempts"] = json!(3);
+    assert_eq!(
+        replay(&lib, "SteelmanCheck", "ReleaseAfterObjection", record),
+        "contradicted"
+    );
+}
+
+#[test]
+fn finding_a_difference_is_a_successful_test_but_a_failed_equivalence() {
+    let lib = Library::bundled().unwrap();
+    let report = json!({"equivalence_rule_fixed_before_replay":true,
+        "n_fresh_trials":2,"n_recorded_unlisted_influences_varied":1,
+        "n_distinct_computation_versions_across_trials":1,"n_distinct_declared_input_records_across_trials":1,
+        "n_trials_recomputed":2,"n_trials_matching":1,"saved_output_used_as_input":false});
+    let observations = json!({"fresh":2,"recomputed":2,"matches":1,"differences":1,
+        "versions":1,"input_sets":1,"varied":1,"saved_used":false,"fixed_rule":true});
+    assert_eq!(
+        replay(
+            &lib,
+            "DeclaredInputReplay",
+            "DeclaredInputReplayProfile",
+            report
+        ),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "DeclaredInputReplay",
+            "ReplaysAccounted",
+            observations
+        ),
+        "supported"
+    );
+}
+
+#[test]
+fn alternative_sources_can_cover_the_old_capacity_gap() {
+    let lib = Library::bundled().unwrap();
+    let v = json!({"n_population_before":100,"n_old_capacity":100,"n_population_after":150,
+        "n_new_capacity":155,"new_practice_continues":true});
+    assert_eq!(
+        replay(&lib, "DensityRatchet", "DensityRatchetProfile", v),
+        "supported"
+    );
+    for extra in [49, 50, 51] {
+        let v = json!({"population":150,"prior_capacity":100,"alternative_capacity":extra});
+        assert_eq!(
+            replay(&lib, "DensityRatchet", "ResidualCapacityShortfall", v),
+            if extra < 50 {
+                "supported"
+            } else {
+                "contradicted"
+            }
+        );
+    }
+}
+
+#[test]
+fn synchronization_holds_at_equality_and_waits_for_reconciliation() {
+    let lib = Library::bundled().unwrap();
+    let decide = |was_ebb, demand, ready, now_ebb| {
+        replay(
+            &lib,
+            "EbbFlowSync",
+            "PhaseAtBoundary",
+            json!({
+                "was_ebb":was_ebb,"demand_bp":demand,"low_bp":2000,"high_bp":8000,
+                "reconciled":ready,"now_ebb":now_ebb
+            }),
+        )
+    };
+    assert_eq!(decide(false, 8000, false, true), "contradicted");
+    assert_eq!(decide(false, 8001, false, true), "supported");
+    assert_eq!(decide(true, 2000, true, false), "contradicted");
+    assert_eq!(decide(true, 1999, false, false), "contradicted");
+    assert_eq!(decide(true, 1999, true, false), "supported");
+    assert_eq!(decide(false, 10001, true, true), "contradicted");
+}
+
+#[test]
+fn a_midpoint_and_a_product_answer_different_questions() {
+    let lib = Library::bundled().unwrap();
+    assert_eq!(
+        replay(
+            &lib,
+            "Fermi",
+            "FermiProfile",
+            json!({
+                "n_factors":2,"n_lower":2,"n_upper":8,"n_estimate":4
+            })
+        ),
+        "supported"
+    );
+    let product = |reported| {
+        replay(
+            &lib,
+            "Fermi",
+            "TwoFactorRoundedProduct",
+            json!({
+                "first":3, "second":15, "divisor":10,"reported":reported
+            }),
+        )
+    };
+    assert_eq!(product(4), "contradicted");
+    assert_eq!(product(5), "supported");
+    assert_eq!(
+        replay(
+            &lib,
+            "Fermi",
+            "TwoFactorRoundedProduct",
+            json!({
+                "first":0, "second":1,"divisor":0,"reported":0
+            })
+        ),
+        "contradicted"
+    );
+}
+
+#[test]
+fn the_fourth_effect_needs_its_own_current_observation() {
+    let lib = Library::bundled().unwrap();
+    let credit = |observed, target, deadline, ack| {
+        replay(
+            &lib,
+            "EffectBarrier",
+            "CurrentEffectObserved",
+            json!({
+                "run":8,"observed_run":8,"target":4,"observed_target":target,"effect":9,"observed_effect":9,
+                "started":10,"observed":observed,"received":14,"decision":15,"deadline":deadline,
+                "valid_through":16,"ack_only":ack,"contradicted":false
+            }),
+        )
+    };
+    assert_eq!(credit(12, 4, 15, false), "supported");
+    assert_eq!(credit(12, 3, 15, false), "contradicted");
+    assert_eq!(credit(12, 4, 14, false), "contradicted");
+    assert_eq!(credit(12, 4, 15, true), "contradicted");
+    assert_eq!(credit(9, 4, 15, false), "contradicted");
+}
