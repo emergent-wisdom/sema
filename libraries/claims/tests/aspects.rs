@@ -577,3 +577,101 @@ fn a_complete_small_front_matches_an_independent_enumeration() {
         }
     }
 }
+#[test]
+fn a_higher_accuracy_threshold_admits_more_alerts() {
+    let lib = Library::bundled().unwrap();
+    for hits in 0..=10 {
+        for bps in [0, 1, 7500, 8000, 8001, 8500, 10000, 10001] {
+            for alarm in [false, true] {
+                let mut v = json!({"threshold_bps":bps,"alarm":alarm});
+                for k in 0..10 {
+                    v[format!("hit_{k}")] = json!(i32::from(k < hits));
+                }
+                let expected = bps <= 10000 && (hits * 1000 < bps) == alarm;
+                assert_eq!(
+                    replay(&lib, "RegimeSense", "TenPredictionAlarm", v),
+                    if expected {
+                        "supported"
+                    } else {
+                        "contradicted"
+                    }
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_descending_subset_can_exclude_the_best_item() {
+    let lib = Library::bundled().unwrap();
+    let subset = json!({"n_previous_score":8,"n_next_score":4,"n_noninput_items":0,"limited":true,"n_returned":2,"n_limit":2});
+    let cutoff = json!({"size":3,"k":2,"returned":2,"lowest_kept":4,"highest_skipped":9});
+    assert_eq!(replay(&lib, "Rank", "RankProfile", subset), "supported");
+    assert_eq!(
+        replay(&lib, "Rank", "TopKCutoffHeld", cutoff),
+        "contradicted"
+    );
+}
+#[test]
+fn finishing_verification_does_not_imply_the_tests_passed() {
+    let lib = Library::bundled().unwrap();
+    let events = json!({"manifest_done":true,"execute_done":true,"consult_done":true,"verify_done":true,"feedback_done":true,"probe_done":true});
+    let run = json!({"declared":10,"distinct_passed":9,"distinct_failed":1,"both":0,"outside":0});
+    let result =
+        json!({"required":10,"passed_required":9,"failed_required":1,"unknown_required":0});
+    assert_eq!(
+        replay(&lib, "RigorousSolver", "RigorousSolverProfile", events),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "RigorousSolver", "AllDeclaredTestsRun", run),
+        "supported"
+    );
+    assert_eq!(
+        replay(&lib, "RigorousSolver", "AllDeclaredTestsPassed", result),
+        "contradicted"
+    );
+}
+
+#[test]
+fn release_from_a_terminal_pause_only_continues_cleanup() {
+    let lib = Library::bundled().unwrap();
+    let mut v = json!({"stop":30,"pause":35,"release":42,"resume":43,"freeze":60,"approved_run":11,"resumed_run":11,"during_pause":0,"forward_after_stop":0,"remaining":3,"distinct_results":3});
+    let check = |v: Value| replay(&lib, "Rollout", "CleanupOnlyAfterRelease", v);
+    assert_eq!(check(v.clone()), "supported");
+    for (name, bad) in [
+        ("approved_run", 10),
+        ("resume", 41),
+        ("freeze", 42),
+        ("during_pause", 1),
+        ("forward_after_stop", 1),
+        ("distinct_results", 2),
+    ] {
+        let mut x = v.clone();
+        x[name] = json!(bad);
+        assert_eq!(check(x), "contradicted");
+    }
+    v.as_object_mut().unwrap().remove("release");
+    assert_eq!(check(v), "unresolved");
+}
+
+#[test]
+fn confidence_equal_to_threshold_can_end_clarification() {
+    let lib = Library::bundled().unwrap();
+    let legacy = json!({"n_max_questions":3,"n_questions":2,"n_unfocused_questions":0,"n_confidence_bps":8500,"n_threshold_bps":8500,"confidence_stop":true,"fallback_recorded":false});
+    let current =
+        json!({"before_bps":7000,"after_bps":8500,"threshold_bps":8500,"count":2,"limit":3});
+    assert_eq!(
+        replay(&lib, "SocraticLoop", "SocraticLoopProfile", legacy),
+        "contradicted"
+    );
+    assert_eq!(
+        replay(
+            &lib,
+            "SocraticLoop",
+            "ClarificationReachedThreshold",
+            current
+        ),
+        "supported"
+    );
+}
