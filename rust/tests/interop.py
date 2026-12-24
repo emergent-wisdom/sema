@@ -7,6 +7,7 @@ cards and observation fixtures. The binary starts in an empty directory.
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -676,6 +677,36 @@ def check_workspace(binary, cwd, bindings):
         assert form["card"]["data_schema"] == noted["data_schema"]
         assert tool("payload", ref=form["sema_id"], value={"description": "a"})["valid"] is True
         assert tool("payload", ref=form["sema_id"], value={"description": 1})["valid"] is False
+
+        # Every keyword that the agents' guide lists works. The refusal of any other
+        # schema points to that list.
+        guide = (ROOT / "rust/README.md").read_text(encoding="utf-8")
+        guide = guide.split("can contain these keywords:\n\n", 1)[1].split("\n\n", 1)[0]
+        samples = {
+            **dict.fromkeys(("title", "description", "format"), "date"),
+            **dict.fromkeys(("default", "const", "minimum", "maximum"), 1),
+            **dict.fromkeys(("exclusiveMinimum", "exclusiveMaximum"), 1),
+            **dict.fromkeys(("minLength", "maxLength", "minItems", "maxItems"), 1),
+            **dict.fromkeys(("minProperties", "maxProperties"), 1),
+            **dict.fromkeys(("items", "additionalProperties", "propertyNames", "not"), True),
+            **dict.fromkeys(("anyOf", "oneOf"), [{"type": "string"}, False]),
+            **dict(type="string", enum=[1], pattern=r"\S", uniqueItems=True),
+            **dict(properties={"a": True}, required=["a"], dependencies={"a": ["b"]}),
+        }
+        assert set(re.findall(r"`(\w+)`", guide)) == set(samples)
+        for keyword, value in samples.items():
+            sample = {**status, "data_schema": {keyword: value}}
+            assert tool("validate", pattern_json=json.dumps(sample))["valid"] is True, keyword
+        for schema in (
+            {"$ref": "#"},
+            {"allOf": [True]},
+            {"multipleOf": 2},
+            {"pattern": "^a"},
+            {"items": [True]},
+            {"type": ["string", "null"]},
+        ):
+            sample = json.dumps({**status, "data_schema": schema})
+            assert "rust/README.md" in tool("validate", pattern_json=sample, error=True)
 
         # Only {{name}} is a placeholder. Other braces are ordinary text.
         for text, valid in (

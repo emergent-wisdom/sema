@@ -82,8 +82,10 @@ and IDs of existing Bootstrap cards are unchanged.
 
   // 6. Data Schema: REQUIRED when the taxonomy path ends in "Data Structures".
   // The validator keys on the path, not on the ring — the two do not coincide.
-  // Of 455 bundled patterns, 158 are ring 0 and 94 end in "Data Structures",
-  // overlapping on 55. A pattern outside that category may still define one.
+  // Of 643 bundled patterns, 158 are ring 0 and 102 end in "Data Structures",
+  // overlapping on 56. A pattern outside that category may still define one.
+  // Rust and Rattle accept the keywords listed in rust/README.md. Python
+  // accepts all of Draft 7.
   "data_schema": {
     "type": "object",
     "properties": { ... } // JSON Schema or Zod definition

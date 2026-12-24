@@ -472,7 +472,7 @@ pub fn author(card: &Value, mint: bool, catalog: &[Value]) -> Result<String, Str
             }
             "data_schema" => {
                 if !schema_ok(value) {
-                    return Err("Unsupported or malformed data_schema. Property names and literal values must already use NFC and Sema whitespace.".to_string());
+                    return Err("This data_schema is malformed or uses JSON Schema that this agent does not support. rust/README.md lists the supported keywords. Property names and literal values must already use NFC and Sema whitespace.".to_string());
                 }
             }
             "parameters" => {

@@ -300,11 +300,19 @@ The qualitative rule passes. The second message is missing the metric and
 comparator needed for a threshold. A passing schema check alone cannot tell
 whether approval was obtained or the measurement is reliable.
 
-The agent implements the JSON Schema Draft 7 subset used by Bootstrap.
-It supports property dependencies, boolean subschemas, `oneOf`, `anyOf`,
-`not`, distinct array items and exclusive bounds. The supported pattern is
-`\S` for a nonblank string. A format such as `date-time` is an annotation.
-Unsupported schema keywords and patterns are rejected at validation.
+The agent implements the part of JSON Schema Draft 7 that Bootstrap uses. A
+schema can contain these keywords:
+
+`type`, `title`, `description`, `format`, `default`, `const`, `enum`, `pattern`,
+`minLength`, `maxLength`, `minimum`, `maximum`, `exclusiveMinimum`,
+`exclusiveMaximum`, `properties`, `required`, `additionalProperties`,
+`propertyNames`, `dependencies`, `minProperties`, `maxProperties`, `items`,
+`minItems`, `maxItems`, `uniqueItems`, `anyOf`, `oneOf`, `not`
+
+Give `type` one name, `items` one schema and `dependencies` lists of property
+names. The only `pattern` is `\S`, for a nonblank string. A `format` such as
+`date-time` is an annotation. `validate` and `mint` refuse a card whose schema
+uses anything else, because the agent could not check a value against it.
 The [cross-language tests](tests/payloads.py) include a packet for every
 Bootstrap data schema and compare mutations with Python's Draft 7 validator.
 
