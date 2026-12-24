@@ -226,6 +226,12 @@ def check_replaced_ids(binary, cwd, cards):
 
         vote = cards["Vote"]
         current, old = vote["sema_id"], vote["_meta"]["supersedes"][0]
+        # A group that agreed on an older edition hears the same before anyone counts.
+        poll = tool("propose_context", refs=["Ballot", "Quorum", "Vote"])
+        short = f"Vote#{old.rsplit(':', 1)[1][:4]}"
+        poll["patterns"] = [short if ref == vote["sema_ref"] else ref for ref in poll["patterns"]]
+        for name in ("coordinate", "tally"):
+            assert explanation(short, current) in tool(name, context=poll, error=True)
         made_up = current[:-4] + ("0000" if current[-4:] != "0000" else "1111")
         for args, reason in (
             (dict(ref=made_up), "Reference does not match local card"),

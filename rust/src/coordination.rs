@@ -10,7 +10,11 @@ fn agreed(args: &Value, rows: &[Value]) -> Result<(Vec<usize>, String), String> 
     if field(&v, "verdict") != "PROCEED"
         || !matches!(v.get("variant_checked"), Some(Value::Bool(true)))
     {
-        return Err("The full semantic and variant context must agree".to_string());
+        // The reason tells a replaced ID from an unknown one.
+        return Err(format!(
+            "The full semantic and variant context must agree. {}",
+            field(&v, "reason")
+        ));
     }
     let Some(Value::List(patterns)) = v.get("patterns") else {
         return Err("Missing patterns".to_string());
