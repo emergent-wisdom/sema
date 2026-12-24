@@ -1,0 +1,21 @@
+//! A cap of 10 and two requests of 10. Returns 0 if A pays 10 in total,
+//! B pays 20 and the fixed B pays 10. The contracts alone must prove it.
+#![targets("x86_64-linux")]
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let first = agent_a::pay(10, 0, 10);
+    let second = agent_a::pay(10, first, 10);
+    if first + second != 10 { return 1; }
+
+    let first = agent_b::pay(10, 0, 10);
+    let second = agent_b::pay(10, first, 10);
+    if first + second != 20 { return 2; }
+
+    let first = agent_b_fixed::pay(10, 0, 10);
+    let second = agent_b_fixed::pay(10, first, 10);
+    if first + second != 10 { return 3; }
+    0
+}

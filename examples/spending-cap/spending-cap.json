@@ -1,0 +1,25 @@
+{
+  "handle": "SpendingCap",
+  "gloss": "A limit on all the money an agent may pay out for one job, counted together",
+  "mechanism": "Fix the cap before the first payment. Keep the sum of everything paid for the job. Add each new request to that sum before paying. Pay if the result stays within the cap. Otherwise refuse the request and leave the sum as it is.",
+  "preconditions": [
+    "The job, the cap and its currency are fixed before the first payment."
+  ],
+  "invariants": [
+    "All payments for the job together never exceed the cap.",
+    "Only the one who set the cap can raise it."
+  ],
+  "postconditions": [
+    "A refused request leaves the sum unchanged."
+  ],
+  "failure_modes": [
+    "The cap is read as a limit on each payment, so two payments that each fit can pass it together.",
+    "The sum is lost in a restart and the same cap is spent again.",
+    "Several agents share one cap and each counts only its own payments."
+  ],
+  "_meta": {
+    "path": ["Society", "Economics"],
+    "ring": 2,
+    "tier": 2
+  }
+}

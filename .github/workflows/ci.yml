@@ -55,6 +55,7 @@ jobs:
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema
           python3 -B rust/tests/repaired_rules.py rust/target/release/sema
+          python3 -B examples/spending-cap/test_exchange.py rust/target/release/sema mcp
       - name: Compare instance schemas and verify independent sensor readings
         run: |
           python3 -m pip install 'cryptography>=40' 'jsonschema>=4.0'
@@ -191,6 +192,7 @@ jobs:
           scripts/build_bootstrap_release.py
           scripts/package_native.py
           rattle/
+          examples/spending-cap/
           libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py
@@ -208,6 +210,7 @@ jobs:
           scripts/build_bootstrap_release.py
           scripts/package_native.py
           rattle/
+          examples/spending-cap/
           libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py

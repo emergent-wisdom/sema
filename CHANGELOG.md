@@ -32,6 +32,12 @@ observations. The
 [claim tools](docs/guides/signed-evidence.md) verify individual sources and
 recompute the inputs to `EffectBarrier`.
 
+The [spending cap example](examples/spending-cap/README.md) puts the contracts
+of two Rattle programs on cards. Both agents hold the same word, but one reads
+the cap as a limit on each payment and would pay twice the limit. They compare
+contracts first and the payment stops. It uses only `sema_mint` and
+`sema_handshake`, so it also runs on 0.11.0.
+
 Bootstrap now has 643 patterns. Three additions cover unaided reading, evaluating an aid and
 ordering dependent decisions. A further 22 include `TargetBinding` and
 `EffectBarrier`, which the [Rust demo](rust/README.md) uses to catch a

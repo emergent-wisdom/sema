@@ -63,6 +63,20 @@ needs and [builds it](rust/README.md). After that the demo runs offline. If your
 own library lacks an original, ask the sender for the exact definition card and
 [check it against the agreed ID](rust/README.md#recover-a-missing-definition).
 
+### Stop a payment that breaks the limit
+
+```sh
+python3 examples/spending-cap/exchange.py
+```
+
+Agent A may spend 10 euros on a job and hands it to Agent B. Two bills of 10
+euros come in. Each agent's program has its own [Rattle](https://github.com/anthropics/rattle)
+contract, but A's limit covers all payments together and B's covers each
+payment on its own. B would pay 20. The agents compare contracts through Sema
+first, and B pays nothing until it works under A's. The
+[example](examples/spending-cap/README.md) needs Python 3 as well as Rust. It
+also shows how to try this with your own two agents.
+
 ### Count the evidence
 
 ```sh

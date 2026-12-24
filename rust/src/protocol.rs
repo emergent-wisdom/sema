@@ -209,8 +209,11 @@ pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer 
         Some(Value::Num(n)) => n == "3",
         _ => false,
     };
+    if strict && supplied && args.get("your_canonicalization").is_none() {
+        return halt("Set your_canonicalization to the version sent with the ID");
+    }
     if strict && !version_ok {
-        return halt("Canonicalization mismatch or missing version");
+        return halt("Canonicalization mismatch");
     }
     let full;
     let stub;
@@ -243,7 +246,7 @@ pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer 
         variant = field(row, "variant_sha256").to_string();
     }
     if !suffix.is_empty() && suffix != stub && suffix != full {
-        return halt("Invalid reference digest");
+        return halt("Reference does not match local card");
     }
     let exact = full == candidate;
     let prefix = stub == candidate;

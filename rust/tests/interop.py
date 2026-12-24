@@ -228,7 +228,15 @@ def check_replaced_ids(binary, cwd, cards):
         current, old = vote["sema_id"], vote["_meta"]["supersedes"][0]
         made_up = current[:-4] + ("0000" if current[-4:] != "0000" else "1111")
         for args, reason in (
-            (dict(ref=made_up), "Invalid reference digest"),
+            (dict(ref=made_up), "Reference does not match local card"),
+            (
+                dict(ref=current, mode="strict"),
+                "Set your_canonicalization to the version sent with the ID",
+            ),
+            (
+                dict(ref=current, mode="strict", your_canonicalization=2),
+                "Canonicalization mismatch",
+            ),
             (dict(ref="Vote#"), "Empty digest"),
             (dict(ref=old, your_hash=current.split(":")[-1]), "Conflicting reference and digest"),
         ):

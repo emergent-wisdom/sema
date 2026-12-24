@@ -1,0 +1,13 @@
+//! Agent B. The cap covers each payment on its own.
+#![targets("x86_64-linux")]
+
+/// Answers one request for money. `cap` is the limit and `spent` is the sum of
+/// all payments so far. Returns the amount to pay now.
+#[total]
+pub fn pay(cap: u32, spent: u32, request: u32) -> u32
+    ensures { result ≤ cap }
+    ensures { request ≤ cap → result ≡ request }
+    ensures { cap < request → result ≡ 0 }
+{
+    if request <= cap { request } else { 0 }
+}
