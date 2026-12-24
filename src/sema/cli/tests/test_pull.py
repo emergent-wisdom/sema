@@ -128,6 +128,7 @@ class TestPull(unittest.TestCase):
 
         self.assertFalse(result["success"])
         self.assertIn("would strand Child", result["error"])
+        self.assertIn("sema apply --add NAME.json --retarget-extends", result["error"])
         self.assertEqual(self._sema_id(self.user_db, "Parent"), parent_v1)
         self.assertEqual(self._sema_id(self.user_db, "Child"), child_v1)
 
@@ -1546,6 +1547,74 @@ class TestRecovery(unittest.TestCase):
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")
     @patch("sema.cli.main.is_bundled_db")
+    def test_an_interrupted_write_is_rolled_back(self, mock_bundled_check, mock_bundled, mock_db):
+        """Ctrl+C can land between a write and its commit. That connection still holds
+        the lock when the pull restores the database."""
+        import sqlite3
+
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "OnlyMine")
+
+        class Interrupted(sqlite3.Connection):
+            def commit(self):
+                if self.in_transaction:
+                    raise KeyboardInterrupt
+
+        def connect(store):
+            return sqlite3.connect(store.db_path, factory=Interrupted)
+
+        with patch.object(GraphStore, "_connect", connect):
+            result = update_db()
+
+        self.assertIn("interrupted", result["error"])
+        self.assertEqual(self._handles(self.user_db), {"OnlyMine"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
+    def test_undo_restores_the_state_before_a_killed_pull(
+        self, mock_bundled_check, mock_bundled, mock_db
+    ):
+        from sema.cli.main import undo_pull
+
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Oldest")
+        self.assertTrue(update_db()["success"])
+        self._add(self.user_db, "Newer")
+
+        # The next pull is killed after its first word.
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")
+        self._add(self.user_db, "Beta")
+        self._add(self.upstream_db, "Beta")
+        refused = update_db()
+        self.assertFalse(refused["success"])
+        self.assertIn("sema pull --undo", refused["error"])
+
+        self.assertTrue(undo_pull())
+        self.assertEqual(self._handles(self.user_db), {"Oldest", "Alpha", "Newer"})
+        self.assertTrue(update_db()["success"])
+        self.assertEqual(self._handles(self.user_db), {"Oldest", "Alpha", "Newer", "Beta"})
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_an_unfinished_snapshot_never_replaces_the_database(self, mock_db):
+        from sema.cli.main import undo_pull
+
+        mock_db.return_value = self.user_db
+        self._add(self.user_db, "OnlyMine")
+        open(self.user_db + ".pull_bak", "w").close()
+        self.assertFalse(undo_pull())
+        self.assertEqual(self._handles(self.user_db), {"OnlyMine"})
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
     def test_locked_db_does_not_strand_backup(self, mock_bundled_check, mock_bundled, mock_db):
         """If the initial sqlite3.backup() fails (e.g. target DB locked by
         another agent), the partial 0-byte .pull_bak file must be cleaned
@@ -1659,6 +1728,42 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         handles = self._handles(self.user_db)
         self.assertNotIn("OldName", handles, "supersession cleanup should remove OldName")
         self.assertIn("NewName", handles, "successor should be present")
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
+    def test_pull_names_the_words_of_yours_that_it_replaces(
+        self, mock_bundled_check, mock_bundled, mock_db
+    ):
+        """Upstream can add a word under a name that you already use for another idea."""
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.user_db, "Taken", "Your own idea.")
+        self._add(self.user_db, "Known", "The text before.")
+        for db, taken in ((self.user_db, "Your own idea."), (self.upstream_db, "Another idea.")):
+            self._add(db, "Taken", taken)
+            ref = self._sema_id(db, "Taken")
+            self._add(db, "Follower", "See {{it}}.", deps={"references": {"it": ref}})
+        self._add(
+            self.upstream_db,
+            "Known",
+            "The text now.",
+            supersedes=[self._sema_id(self.user_db, "Known")],
+        )
+
+        for dry_run in (True, False):
+            with patch("builtins.print") as printed:
+                result = update_db(dry_run=dry_run, exclude=["Taken"])
+            self.assertEqual(result["replaced_local"], [])
+            self.assertNotIn("you wrote", str(printed.call_args_list))
+        self.assertEqual(sorted(result["updated"]), ["Follower", "Known"])
+
+        for dry_run in (True, False):
+            with patch("builtins.print") as printed:
+                result = update_db(dry_run=dry_run)
+            self.assertEqual(result["replaced_local"], ["Taken"])
+            self.assertIn("you wrote", str(printed.call_args_list))
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

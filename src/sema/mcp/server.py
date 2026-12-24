@@ -923,7 +923,8 @@ def _sema_pull(
 
     Returns structured JSON with `success`, `added`, `updated`, `skipped`,
     `cascaded_user`, `superseded_removed`, `superseded_kept_orphan`,
-    `upstream_removed`, `vocabulary_root_before`, `vocabulary_root_after`,
+    `upstream_removed`, `replaced_local` (words you wrote or changed that gave
+    way to an upstream word of the same name), `vocabulary_root_before`, `vocabulary_root_after`,
     `vocabulary_root_scheme`, `canonicalization_before` and
     `canonicalization_after` so callers can react programmatically instead of
     parsing the human log. On success, including previews, the

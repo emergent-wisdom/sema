@@ -1,10 +1,13 @@
 import argparse
+import gc
 import json
 import os
 import shlex
 import sqlite3
 import sys
-from contextlib import closing
+import time
+import traceback
+from contextlib import closing, suppress
 from pathlib import Path
 
 from ..core.dependencies import get_dependencies_handles, topological_sort
@@ -869,8 +872,31 @@ def vocab_root(short: bool = False) -> bool:
     return True
 
 
+def _copy_database(source: str, target: str) -> None:
+    """Copy a database with SQLite's backup API, which is safe in WAL mode.
+
+    SQLite alone waits for a lock without end. This gives up after 30 seconds.
+    """
+    deadline = time.monotonic() + 30
+
+    def progress(status: int, _remaining: int, _total: int) -> None:
+        # 5 and 6 are SQLITE_BUSY and SQLITE_LOCKED.
+        if status in (5, 6) and time.monotonic() > deadline:
+            raise sqlite3.OperationalError("database is locked")
+
+    with (
+        closing(sqlite3.connect(source)) as src_conn,
+        closing(sqlite3.connect(target)) as dst_conn,
+    ):
+        # An unfinished copy has no tables. It must not replace a database.
+        src_conn.execute("SELECT 1 FROM nodes LIMIT 1").fetchall()
+        src_conn.backup(dst_conn, progress=progress)
+
+
 def undo_pull() -> bool:
     """Restore the active DB from the pre-pull snapshot.
+
+    A pull that was killed leaves its own snapshot behind. That one comes first.
 
     Uses `sqlite3.Connection.backup()` to safely overwrite the live DB
     regardless of WAL state — a plain `cp` would leave an orphaned -wal
@@ -886,7 +912,9 @@ def undo_pull() -> bool:
         print(f"❌ Cannot restore over the {label} — it is a read-only snapshot.")
         return False
 
-    previous_path = target_db + ".pull_previous"
+    previous_path = target_db + ".pull_bak"
+    if not os.path.exists(previous_path):
+        previous_path = target_db + ".pull_previous"
     if not os.path.exists(previous_path):
         print(f"❌ No previous pull snapshot at {previous_path}.")
         print("   (Snapshots are created after each successful pull that changed something.)")
@@ -894,11 +922,7 @@ def undo_pull() -> bool:
 
     print(f"Restoring {target_db} from {previous_path}...")
     try:
-        with (
-            closing(sqlite3.connect(previous_path)) as src_conn,
-            closing(sqlite3.connect(target_db)) as dst_conn,
-        ):
-            src_conn.backup(dst_conn)
+        _copy_database(previous_path, target_db)
     except sqlite3.Error as e:
         # Locked DB / permission issue: preserve the snapshot for retry.
         print(f"❌ Failed to restore database (is it locked by another agent?): {e}")
@@ -985,14 +1009,16 @@ def update_db(
 
     Returns a structured dict with success flag, counts, full handle lists for
     each category (added/updated/skipped/cascaded_user/superseded_removed/
-    superseded_kept_orphan/upstream_removed), vocabulary_root_before /
-    vocabulary_root_after, and vocabulary_root_scheme. Successful previews
+    superseded_kept_orphan/upstream_removed/replaced_local),
+    vocabulary_root_before / vocabulary_root_after, and
+    vocabulary_root_scheme. Successful previews
     and pulls report annotation_differences by field and handle, without
     copying the contents of local notes.
     """
     from ..core.dependencies import topological_sort
     from ..core.hashing import (
         SEMANTIC_ROOT_SCHEME,
+        generate_sema_hash,
         vocabulary_info,
     )
     from ..core.mint import mint_pattern
@@ -1008,6 +1034,7 @@ def update_db(
         "superseded_removed": [],
         "superseded_kept_orphan": [],
         "upstream_removed": [],
+        "replaced_local": [],
         "vocabulary_root_before": None,
         "vocabulary_root_after": None,
         "vocabulary_root_scheme": SEMANTIC_ROOT_SCHEME,
@@ -1195,6 +1222,45 @@ def update_db(
             else:
                 print("    Run with --dry-run for the full list.")
 
+    def _own_text(card: dict) -> str | None:
+        """Identify the text of a card, whatever versions its links name."""
+        card = {key: value for key, value in card.items() if key != "extends"}
+        with suppress(ValueError):
+            return generate_sema_hash(card, lambda _handle: "0" * 64)["hash"]
+        return None
+
+    # A local word can share only its name with the upstream word. Earlier versions
+    # of a word are on its `supersedes` list. Any other text is the user's own.
+    replaced_local = sorted(
+        handle
+        for handle in existing - unchanged
+        if target_sema_ids[handle] != upstream_sema_ids[handle]
+        and target_sema_ids[handle]
+        not in (upstream_patterns[handle]["_meta"].get("supersedes") or [])
+        and _own_text(target_store._get_pattern_content(handle, include_deps=True))
+        != _own_text(upstream_patterns[handle])
+    )
+
+    def report_replaced() -> None:
+        outcome["replaced_local"] = replaced_local
+        if not replaced_local:
+            return
+        count = len(replaced_local)
+        print(
+            f"⚠️  The pull {'replaces' if dry_run else 'replaced'} {count} "
+            f"{'word' if count == 1 else 'words'} that you wrote or changed. "
+            "Upstream has another text under the same name:"
+        )
+        for h in replaced_local:
+            print(f"    {h}")
+        if not dry_run:
+            print("    `sema pull --undo` takes the pull back.")
+        print(
+            "    To keep your text, save it before a pull with `sema show NAME --json > NAME.json` "
+            "and add it under another name. With `--exclude NAME` it stays where it is, and "
+            "upstream's words link to it."
+        )
+
     new_count = len(upstream_patterns) - len(existing)
     update_count = len(existing) - len(unchanged)
     # Use the unfiltered upstream set so excluded handles aren't falsely
@@ -1250,7 +1316,13 @@ def update_db(
         print("\n❌ Pull preflight failed:")
         for error in specialization_errors:
             print(f"  {error}")
-        outcome["error"] = "; ".join(specialization_errors)
+        way_out = (
+            "To update and keep such a word, save it with `sema show NAME --json > NAME.json`, "
+            "remove it with `sema apply --remove NAME` and pull. Then read its new parent. If the "
+            "word still holds, run `sema apply --add NAME.json --retarget-extends`."
+        )
+        print(f"  {way_out}")
+        outcome["error"] = "; ".join([*specialization_errors, way_out])
         return outcome
     if migration_retargets:
         print(
@@ -1299,6 +1371,7 @@ def update_db(
             outcome["canonicalization_after"] = (
                 canonicalization_change  # what the pull would record
             )
+        report_replaced()
         report_annotations()
         outcome["success"] = True
         return outcome
@@ -1314,40 +1387,29 @@ def update_db(
     # file can be deleted afterward (matters on Windows, leak on POSIX).
     backup_path = target_db + ".pull_bak"
     if os.path.exists(backup_path):
-        # A stranded .pull_bak means a prior pull suffered a catastrophic
-        # rollback failure. Don't overwrite it — that would destroy the
-        # user's only recoverable state. Abort and ask them to intervene.
-        print(f"❌ Stranded backup found at {backup_path}")
-        print("   A previous pull crashed critically during rollback. The backup may")
-        print("   represent your only recoverable pre-pull state. To resolve:")
-        print(f"     1. If you know your DB is healthy, delete {backup_path}")
-        print("     2. If not, restore from it: sqlite3 backup API or manual inspection")
-        print("   Aborting to protect your data.")
-        outcome["error"] = f"Stranded backup at {backup_path} from a prior failed pull"
+        # Another pull is running, or one was killed before it could restore the
+        # database. Don't overwrite the snapshot. It may be the only copy of the
+        # state before that pull.
+        message = (
+            f"An earlier pull did not finish. Its snapshot is at {backup_path}. If no other "
+            "pull is running, `sema pull --undo` restores the database from it."
+        )
+        print(f"❌ {message}")
+        outcome["error"] = message
         return outcome
     # If the target DB is locked (e.g. another agent is mid-write), backup()
     # raises sqlite3.OperationalError. Without this guard, the partial 0-byte
-    # `.pull_bak` file from the with-block would remain on disk and the next
-    # pull would mistake it for a stranded backup from a catastrophic
-    # rollback failure — terrifying false positive. Catch + cleanup.
+    # file from the with-block would remain on disk. It therefore gets its final
+    # name only when it is complete, and the next pull starts it afresh.
+    partial_path = backup_path + ".partial"
     try:
-        with (
-            closing(sqlite3.connect(target_db)) as src_conn,
-            closing(sqlite3.connect(backup_path)) as bak_conn,
-        ):
-            src_conn.backup(bak_conn)
-    except sqlite3.Error as e:
+        Path(partial_path).unlink(missing_ok=True)
+        _copy_database(target_db, partial_path)
+        os.replace(partial_path, backup_path)
+    except (sqlite3.Error, OSError) as e:
         print(f"❌ Could not create pre-pull backup (is the database locked?): {e}")
-        if os.path.exists(backup_path):
-            try:
-                os.remove(backup_path)
-            except OSError:
-                # Antivirus / file indexer might briefly hold the 0-byte
-                # file. Tell the user explicitly — otherwise their next
-                # pull will see this file and falsely report "stranded
-                # backup from catastrophic rollback failure", a terrifying
-                # jump-scare for what was actually a transient lock.
-                print(f"⚠️  Note: Please manually delete the empty {backup_path} file.")
+        with suppress(OSError):
+            Path(partial_path).unlink(missing_ok=True)
         outcome["error"] = f"Could not create pre-pull backup: {e}"
         return outcome
 
@@ -1536,12 +1598,12 @@ def update_db(
         err_msg = "user interrupted (Ctrl+C)" if isinstance(e, KeyboardInterrupt) else str(e)
         print(f"\n❌ Pull aborted: {err_msg}")
         print("   Attempting to restore target DB from backup...")
+        # An interrupted write leaves its connection open in the traceback, and the
+        # connection refers to itself. Its lock would block the restore.
+        traceback.clear_frames(e.__traceback__)
+        gc.collect()
         try:
-            with (
-                closing(sqlite3.connect(backup_path)) as bak_conn,
-                closing(sqlite3.connect(target_db)) as dst_conn,
-            ):
-                bak_conn.backup(dst_conn)
+            _copy_database(backup_path, target_db)
             os.remove(backup_path)
             print("✅ Target DB restored from backup.")
         except (Exception, KeyboardInterrupt) as rollback_err:
@@ -1562,7 +1624,7 @@ def update_db(
             print(f"🚨 CRITICAL: Automatic rollback failed ({err_str})")
             print("   Your database may be in an inconsistent state.")
             print(f"   Your pre-pull backup is preserved at: {backup_path}")
-            print("   To recover manually, restore from that file (sqlite3 backup API).")
+            print("   To restore the database from it, run `sema pull --undo`.")
         if failed:
             for h, errs in failed[:5]:
                 print(f"    {h}: {'; '.join(errs)}")
@@ -1708,6 +1770,7 @@ def update_db(
                 "<category>]`."
             )
 
+    report_replaced()
     print(
         f"\n✅ Pull complete. {len(added)} added, {len(updated)} updated, {len(skipped)} unchanged."
     )
