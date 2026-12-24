@@ -37,6 +37,7 @@ from pydantic import (
 
 from .dependencies import (
     get_dependencies_handles,
+    restore_empty_dependencies,
     topological_sort,
     validate_acyclic,
     validate_layer_direction,
@@ -754,7 +755,7 @@ def _database_patterns(path: Path) -> dict[str, dict]:
                 raise LibraryError(
                     f"Compiled pattern node {handle!r} embeds handle {pattern.get('handle')!r}"
                 )
-            if "dependencies" in pattern:
+            if pattern.get("dependencies"):
                 raise LibraryError(
                     f"Compiled pattern {handle!r} stores dependencies outside graph edges"
                 )
@@ -789,6 +790,7 @@ def _database_patterns(path: Path) -> dict[str, dict]:
             bucket[alias] = target_id_value
         for handle, dependencies in dependencies_by_handle.items():
             patterns[handle]["dependencies"] = dependencies
+        restore_empty_dependencies(patterns.values(), database_canonicalization(path))
         return patterns
     except sqlite3.Error as exc:
         raise LibraryError(f"Could not validate compiled database: {exc}") from exc

@@ -413,11 +413,13 @@ class SemaPattern(BaseModel):
             validate_semantic_hash_input(value)
         return value
 
-    @field_validator("handle")
+    @field_validator("handle", mode="before")
     @classmethod
-    def validate_handle_format(cls, v: str) -> str:
-        """Validate handle is CamelCase and doesn't contain path separator."""
-        if not re.match(r"^[A-Z][a-zA-Z0-9]+$", v):
+    def validate_handle_format(cls, v: Any) -> Any:
+        """Validate the handle as written, before surrounding spaces are stripped."""
+        if not isinstance(v, str):
+            return v
+        if not re.fullmatch(r"[A-Z][a-zA-Z0-9]+", v):
             raise ValueError(
                 f"Handle '{v}' must be CamelCase (start with uppercase, "
                 f"alphanumeric only, no underscores or hyphens)"

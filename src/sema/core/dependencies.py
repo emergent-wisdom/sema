@@ -4,7 +4,9 @@ Extracts dependency graph from patterns and enforces acyclic ordering.
 """
 
 from collections import defaultdict, deque
+from collections.abc import Iterable
 
+from .hashing import generate_sema_hash
 from .validator import clean_handle
 
 # Layer ordering: lower index = more fundamental (Rule 7.6)
@@ -26,6 +28,24 @@ def get_layer(pattern: dict) -> str | None:
     if path and isinstance(path, list) and path:
         return path[0]
     return meta.get("layer")
+
+
+def restore_empty_dependencies(cards: Iterable[dict], canonicalization: int) -> None:
+    """Put back an empty ``dependencies`` field that a card's ID covers.
+
+    A database keeps links as edges. Sema 0.11.0 and earlier therefore left the field
+    out of the stored card, also when it held no link.
+    """
+    for card in cards:
+        if "dependencies" in card:
+            continue
+        complete = {**card, "dependencies": {}}
+        try:
+            full_id = generate_sema_hash(complete, canonicalization=canonicalization)["full_id"]
+        except (ValueError, TypeError, AttributeError):
+            continue
+        if card.get("sema_id") == full_id:
+            card["dependencies"] = {}
 
 
 def get_dependencies_handles(p: dict) -> set[str]:

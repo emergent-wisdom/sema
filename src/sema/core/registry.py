@@ -3,12 +3,14 @@ import os
 import re
 import sqlite3
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 from threading import Lock
 
 import numpy as np
 from pydantic import BaseModel, Field
 
+from .dependencies import restore_empty_dependencies
 from .hashing import (
     DEFAULT_CANONICALIZATION,
     HASH_ALGO,
@@ -759,6 +761,12 @@ class RegistryManager:
                             )
 
                 conn.close()
+                # The shipped cards are complete. A version that this release can't
+                # read is reported by whoever checks an ID.
+                if str(self.db_path) != get_bundled_db_path():
+                    with suppress(ValueError):
+                        version = database_canonicalization(self.db_path)
+                        restore_empty_dependencies(registry.values(), version)
                 if registry:
                     self.source = "database"
                     return registry

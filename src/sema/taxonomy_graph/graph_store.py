@@ -149,6 +149,22 @@ class GraphStore:
         self._migrate_schema()
         self._load_graph()
         self.canonicalization = self._load_canonicalization()
+        self._restore_empty_dependencies()
+
+    def _restore_empty_dependencies(self):
+        """Read cards from an older database with every field that their ID covers."""
+        from ..core.dependencies import restore_empty_dependencies
+
+        cards = {
+            data["text"]: (data.get("metadata") or {}).get("pattern")
+            for _, data in self.get_nodes_by_type(NodeType.PATTERN)
+        }
+        unlinked = [
+            card
+            for handle, card in cards.items()
+            if card and not self.get_dependencies_from_edges(handle)
+        ]
+        restore_empty_dependencies(unlinked, self.canonicalization)
 
     def _connect(self) -> sqlite3.Connection:
         """Open a connection with integrity enforcement enabled.
@@ -894,8 +910,9 @@ class GraphStore:
         pattern_id = None
 
         # Create a copy of solution WITHOUT dependencies for storage
-        # Dependencies are stored as edges only (Merkle DAG design)
-        stored_pattern = {k: v for k, v in solution.items() if k != "dependencies"}
+        # Dependencies are stored as edges only (Merkle DAG design). An empty
+        # field has no edges, but the ID covers it.
+        stored_pattern = {k: v for k, v in solution.items() if k != "dependencies" or not v}
 
         # Derive path + legacy layer/category from _meta. Path is canonical
         # post-0.2.0; layer/category are kept as derived fields on the node

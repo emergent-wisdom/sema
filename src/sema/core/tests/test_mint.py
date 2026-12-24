@@ -2,12 +2,18 @@
 
 import os
 import shutil
+import sqlite3
 import tempfile
+from contextlib import closing
 
 import numpy as np
 import pytest
 
+from sema.cli.main import _verify_hashes
+from sema.core.hashing import generate_sema_hash
 from sema.core.mint import MintResult, mint_pattern
+from sema.core.registry import RegistryManager
+from sema.core.workspace import GraphWorkspace
 from sema.taxonomy_graph.graph_store import EdgeType, GraphStore
 
 
@@ -60,6 +66,44 @@ class TestMintPattern:
         result = mint_pattern(pattern, temp_store)
         assert result.success is False
         assert any("CamelCase" in e for e in result.errors)
+
+    @pytest.mark.parametrize("handle", ["TestMint ", "TestMint\n", " TestMint"])
+    def test_a_handle_is_checked_as_written(self, temp_store, handle):
+        """A stored blank would hide the word and stop the roots of the whole library."""
+        pattern = {
+            "handle": handle,
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        result = mint_pattern(pattern, temp_store)
+        assert result.success is False
+        assert any("CamelCase" in e for e in result.errors)
+
+    @pytest.mark.parametrize("older_database", [False, True])
+    def test_an_empty_dependencies_field_stays_in_the_definition(self, temp_store, older_database):
+        """The ID covers the field. Sema 0.11.0 left it out of the stored card."""
+        pattern = {
+            "handle": "TestMint",
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "dependencies": {},
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        result = mint_pattern(pattern, temp_store)
+        assert result.sema_id == generate_sema_hash(pattern)["full_id"]
+        if older_database:
+            with closing(sqlite3.connect(temp_store.db_path)) as db:
+                db.execute(
+                    "UPDATE nodes SET metadata = json_remove(metadata, '$.pattern.dependencies')"
+                )
+                db.commit()
+        manager = RegistryManager(db_path=temp_store.db_path)
+        assert manager.get_pattern("TestMint")["dependencies"] == {}
+        workspace = GraphWorkspace(registry_manager=manager)
+        answer = workspace.handshake(result.sema_id, strict=True, your_canonicalization=3)
+        assert answer["verdict"] == "PROCEED"
+        assert _verify_hashes(temp_store.db_path) == []
 
     @pytest.mark.parametrize("bad_handle", [1, None, ["Pattern"]])
     def test_non_string_handle_fails_without_graph_mutation(self, temp_store, bad_handle):
