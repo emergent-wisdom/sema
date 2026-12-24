@@ -27,8 +27,9 @@ Registered via [`hooks.json`](./hooks.json) when the plugin is installed:
 | `UNKNOWN` | handle not in registry         | model-visible note, pass    | model-visible note, pass            |
 
 `UNKNOWN` never blocks: the ref pattern can match non-sema text (`PR#12ab`).
-The `STALE` repair message carries the canonical stub and tells the model to
-re-verify with `sema_handshake` / `sema_resolve` before re-issuing the action.
+The `STALE` repair message carries the canonical stub. It tells the model to run
+`sema_handshake`, then to ask the sender for the original card or to agree on the
+current one.
 
 If the registry cannot be loaded, the gate **fails open** (exit 0, with a
 note on stderr) — gate infrastructure must never brick the harness.
