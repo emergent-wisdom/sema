@@ -195,6 +195,11 @@ def check_rules(agents, names, title):
         rule = same(agents, "variant", ref=name)
         ref = rule["variant"]["ref"]
         assert re.fullmatch(rf"sema:{re.escape(name)}#mh:SHA-256:[0-9a-f]{{64}}", ref), ref
+        short = f"{name}#{ref.rsplit(':', 1)[1][:4]}"
+        for query, kind in ((short, "short"), (ref, "full")):
+            (match,) = same(agents, "search", query=query)
+            expect(match, ref, sema_id=ref, reference_match=kind)
+        refused(agents, "search", query=ref[:-1] + ("0" if ref[-1] != "0" else "1"))
         assert rule["variant"]["inputs"] and rule["variant"]["scope"].strip(), name
         check_handshake(agents, ref, rule["variant_sha256"], ref=ref)
         rules[name] = rule
@@ -202,6 +207,7 @@ def check_rules(agents, names, title):
     tally = ", ".join(f"{count} {kind}" for kind, count in sorted(kinds.items()))
     print(f"{title}: both agents hold the same roots and {len(rules)} rules ({tally}).")
     print(f"{title}: each accepted every rule digest and rejected an altered one.")
+    print(f"{title}: both matched short and full searches and refused same-prefix changes.")
     return roots, rules
 
 
@@ -636,7 +642,7 @@ def main(rust, rattle):
     with tempfile.TemporaryDirectory(prefix="sema-peers-") as directory, patch.dict(os.environ):
         os.environ.pop("SEMA_EVIDENCE_POLICY", None)  # No ambient dock configuration.
         cwd = Path(directory)
-        check_library(binaries, cwd, "Bootstrap", None, RATTLE, 642, ["Vote", "Quorum"])
+        check_library(binaries, cwd, "Bootstrap", None, RATTLE, 643, ["Vote", "Quorum"])
         skills = ["BehaviorTestSlices", "AdCreativeTestBrief"]
         check_library(binaries, cwd, "Agent Skills", "agent-skills", RATTLE / "skills", 184, skills)
         check_polls(binaries, cwd)

@@ -27,7 +27,7 @@ from sema.core.hashing import (
     generate_sema_hash,
     vocabulary_roots,
 )
-from verification.rattle.definition_history import compiler_catalog
+from verification.rattle.definition_history import compiler_catalog, prior_edition
 
 
 @contextmanager
@@ -208,7 +208,7 @@ def check_original_bootstrap():
             "bcdc8a23465edd8497309b24a3a15fb10bbecda622f1baf37d7f64baeba1b37a",
         ),
     ):
-        data = original if path == "variants.jsonl" else (RATTLE / path).read_bytes()
+        data = original if path == "variants.jsonl" else prior_edition()[1]
         prefix = data.splitlines(keepends=True)[:size]
         assert hashlib.sha256(b"".join(prefix)).hexdigest() == expected, (path, size)
 
@@ -222,8 +222,28 @@ def catalog_digest(records):
 def check_previous_edition(tool, records):
     # The original 620 handles form a usable subset with their current identities.
     previous = dict(list(records.items())[:620])
+    # Earlier card bodies no longer belong to this edition. Recover the exact
+    # old identities and rules without mixing old IDs with today's text.
+    prefix = b"".join(prior_edition()[0].splitlines(keepends=True)[:620])
+    assert hashlib.sha256(prefix).hexdigest() == (
+        "062909141158b06cd531bbc6829d82de95c2143e42464ddd3995c027b4c9fd3d"
+    )
+    prior = {r["handle"]: r["variant"]["ref"] for r in map(json.loads, prefix.splitlines())}
+    assert prior.keys() == previous.keys()
+    historical = [dict(handle=k, sema_id=prior[k]) for k in sorted(prior)]
+    earlier_root = _compute_context_hash(historical, sorted(prior), 64)
+    assert earlier_root == "94f0b3b44fd89b53fea23bf3699918140cd2b4a6ed1acba940d8fdf958e2d116"
+    earlier = tool(
+        "handshake",
+        ref="catalog",
+        mode="strict",
+        your_hash=earlier_root,
+        your_scheme=CATALOG_ROOT_SCHEME,
+        your_canonicalization=3,
+        your_variant="430b6be890483d75e74e3662929dcce15e128244fbd853cc705ad2c1b640e886",
+    )
+    assert earlier["verdict"] == "HALT" and earlier["variant_checked"] is False
     digest = catalog_digest(previous)
-    assert digest == "430b6be890483d75e74e3662929dcce15e128244fbd853cc705ad2c1b640e886"
     names = sorted(previous)
     cards = [previous[name]["bootstrap"] for name in names]
     root = _compute_context_hash(cards, names, 64)
@@ -504,6 +524,36 @@ def check_workspace(binary, cwd, bindings):
     assert legacy.read_bytes() == before
     print("Verified a persisted mint, restart, updated roots and uncompiled schema checks.")
 
+    # JSON Schema compares property names and literal strings exactly. A
+    # proposed schema must already use the spelling its definition commits to.
+    literals = cwd / "schema-text"
+    literals.mkdir()
+    status = {**card, "handle": "DisplayStatus", "mechanism": "Report display status."}
+    good = {**status, "data_schema": {"type": "string", "const": "Réglé"}}
+    with peer(binary, cwd, literals) as tool:
+        for schema in (
+            {"type": "string", "const": "Re\u0301gle\u0301"},
+            {"enum": [{"status": "on  hold"}]},
+            {"properties": {"status ": True}},
+            {"required": ["\tstatus"]},
+        ):
+            proposal = {**status, "data_schema": schema}
+            tool("validate", pattern_json=json.dumps(proposal), error=True)
+            tool("mint", card=proposal, error=True)
+        minted = tool("mint", card=good)
+        status_id = minted["sema_id"]
+        assert status_id == generate_sema_hash(good)["full_id"]
+        assert tool("payload", ref=status_id, value="Réglé")["valid"] is True
+        assert tool("payload", ref=status_id, value="Re\u0301gle\u0301")["valid"] is False
+        assert tool("payload", ref=status_id, value="Réglé ")["valid"] is False
+    with peer(binary, cwd, literals) as tool:
+        assert tool("lookup", ref=status_id) == minted["card"]
+        assert (
+            tool("handshake", ref=status_id, strict=True, your_canonicalization=3)["verdict"]
+            == "PROCEED"
+        )
+    print("Schema literals and keys survived unchanged. Payload spelling remained exact.")
+
 
 def check_agent_skills(binary, cwd):
     path = ROOT / "libraries/agent-skills/cards.jsonl"
@@ -601,13 +651,47 @@ def check_agent_skills(binary, cwd):
     )
 
 
+def check_discovery(tool, cards):
+    """Search hints can lead to a word, never add a hard dependency."""
+    for name, card in cards.items():
+        (hit,) = tool("search", query=name, limit=1)
+        assert hit["handle"] == name and hit["sema_ref"] == card["sema_ref"], name
+    queries = Path(__file__).with_name("search.jsonl").read_bytes()
+    for query, name, term in map(json.loads, queries.splitlines()):
+        tool("reset_session")
+        (hit,) = tool("search", query=query, limit=1)
+        assert hit["handle"] == name and term in hit["matched_terms"], query
+        assert "situations" in hit["matched_fields"]
+        assert hit["search_hint"] in cards[name]["_meta"]["situations"]
+        (again,) = tool("search", query=query, limit=1)
+        assert again["_seen"] and "search_hint" not in again
+        assert again["matched_terms"] == hit["matched_terms"]
+    tool("reset_session")
+    assert tool("search", query="jvzqxrslk") == []
+    for name, card in cards.items():
+        links = card["_meta"].get("see_also")
+        if links:
+            (hit,) = tool("search", query=name, limit=1)
+            assert hit["see_also"] == links, name
+            for link in links:
+                target = cards[link["handle"]]
+                assert target != card and link["question"] in target["_meta"]["situations"]
+    tool("reset_session")
+    resolved = tool("resolve", handle="Brakefade", depth=1)["patterns"]
+    assert "StopDrill" not in resolved
+    assert "situations" not in resolved["Brakefade"]["_meta"]
+    assert tool("lookup", ref="Brakefade") == cards["Brakefade"]
+    tool("reset_session")
+    print(f"Found all {len(cards)} exact handles and checked search hints and related questions.")
+
+
 def main(binary):
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled")
     check_original_bootstrap()
     exports = sorted((ROOT / "data/vocabulary").glob("*.json"))
     cards = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in exports}
-    assert len(cards) == len(exports) == 642
+    assert len(cards) == len(exports) == 643
     identities = {
         name: generate_sema_hash(card, canonicalization=3) for name, card in cards.items()
     }
@@ -619,6 +703,7 @@ def main(binary):
             json.loads(subprocess.check_output([binary, "root"], cwd=cwd, timeout=30)), roots
         )
         with peer(binary, cwd) as tool:
+            check_discovery(tool, cards)
             check_catalog(tool, cards, identities, roots)
             check_alias_bindings(tool, cards)
             status = tool("use")

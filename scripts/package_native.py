@@ -26,6 +26,15 @@ Run these commands from the unpacked directory.
     ./sema --library claims demo
     ./sema --library agent-skills demo
 
+Find a word from a situation, then read the definition before using it.
+
+    ./sema search '{"query":"keeping someone company","limit":3}'
+    ./sema lookup Care
+    ./sema --library claims review CareProfile
+
+The last command shows what a feedback record can establish. Listening
+to someone can be care even when there is no such record.
+
 For stdio MCP, set the command to the absolute path of this executable
 and the arguments to ["mcp"]. Set SEMA_DISABLE_MINT=true for read-only use.
 

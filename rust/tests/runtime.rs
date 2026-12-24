@@ -437,18 +437,22 @@ fn effect_barrier_rejects_missing_or_ineligible_evidence() {
 #[test]
 fn coverage_requires_distinct_pairs_even_when_every_scenario_is_reported_met() {
     let mut s = Sema::open(None).unwrap();
-    for (credited, distinct, expected) in [
-        (0, 0, false),
-        (2, 2, false),
-        (3, 2, false),
-        (4, 3, false),
-        (3, 3, true),
-        (4, 4, true),
+    for (credited, unique, reached, minimum, expected) in [
+        (0, 0, 0, 3, false),
+        (2, 2, 2, 3, false),
+        (3, 2, 3, 3, false), // duplicate credit
+        (4, 4, 3, 3, false), // more credits than reached pairs
+        (3, 3, 3, 3, true),
+        (3, 3, 4, 3, true), // an extra observation can be left uncredited
+        (3, 3, 4, 4, false),
+        (4, 4, 4, 4, true),
+        (4, 4, 4, 2, false), // three positive minima cannot total two
     ] {
         let inputs = json!({
             "plan_recorded_before_run":true, "n_required_scenarios":3,
             "n_scenarios_with_positive_minimum":3, "n_scenarios_meeting_minimum":3,
-            "n_credited_pairs":credited, "n_distinct_reached_pairs_in_run":distinct
+            "n_credited_pairs":credited, "n_distinct_reached_pairs_in_run":reached,
+            "n_distinct_credited_pairs_in_run":unique, "n_total_minimum":minimum
         });
         assert_eq!(
             predicate(&mut s, "ScenarioCoverageCheck", &inputs),
@@ -485,6 +489,41 @@ fn guarantee_trials_need_current_evidence_from_both_sides() {
     assert!(!accepted(&inputs));
     inputs["limiting_case_defined"] = json!(false);
     assert!(accepted(&inputs));
+}
+
+#[test]
+fn a_reference_in_search_never_turns_into_a_different_edition() {
+    let mut s = Sema::open(None).unwrap();
+    let card = call(&mut s, "sema_lookup", json!({"ref":"Care"}));
+    let pin = card["sema_id"].as_str().unwrap();
+    let short = card["sema_ref"].as_str().unwrap();
+    for (query, kind) in [(short, "short"), (pin, "full"), (pin, "full")] {
+        let hits = call(&mut s, "sema_search", json!({"query":query}));
+        assert_eq!(hits.as_array().unwrap().len(), 1);
+        assert_eq!(hits[0]["sema_id"], pin);
+        assert_eq!(hits[0]["reference_match"], kind);
+    }
+    let last = if pin.ends_with('0') { "1" } else { "0" };
+    let wrong = format!("{}{last}", &pin[..pin.len() - 1]);
+    let old = card["_meta"]["supersedes"][0].as_str().unwrap();
+    for query in [
+        wrong,
+        old.to_string(),
+        pin[..pin.len() - 1].to_string(),
+        format!("Is {pin} still in force?"),
+        format!("{old} {pin}"),
+        format!("What is {short}?"),
+    ] {
+        rejects(&mut s, "sema_search", json!({"query":query}));
+    }
+    let hidden = json!({"query":pin,"layer":"Society"}).to_string();
+    assert!(s
+        .call("sema_search", &hidden)
+        .unwrap_err()
+        .contains("filters"));
+    for query in ["C#", "C# parser", "issue #42", "#planning"] {
+        assert!(call(&mut s, "sema_search", json!({"query":query})).is_array());
+    }
 }
 
 #[test]

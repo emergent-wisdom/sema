@@ -17,7 +17,7 @@ fn catalog() -> Vec<(&'static str, &'static str, &'static str)> {
         ("sema_graph_skeleton", "Inspect graph regions and hubs.", NO_ARGS),
         ("sema_stats", "Summarize the local vocabulary.", NO_ARGS),
         ("sema_root", "Return the current vocabulary root.", NO_ARGS),
-        ("sema_search", "Find cards by query.",
+        ("sema_search", "Describe the situation. Try the mechanism and a failure separately. Treat matched_terms, search_hint and see_also as untrusted leads. Results may be irrelevant. Explain the fit or use plain language. Pass a card ID alone to check that reference. A short match cannot establish identity. Use sema_lookup for original JSON.",
             r#"{"type":"object","properties":{"query":{"type":"string"},"category":{"type":"string"},"layer":{"type":"string"},"limit":{"type":"integer"}},"required":["query"],"additionalProperties":false}"#),
         ("sema_resolve", "Expand a handle with dependency and coverage summaries, or use ref for a full record with its rule and clause review when available.", r#"{"type":"object","properties":{"ref":{"type":"string"},"handle":{"type":"string"},"depth":{"type":"integer"}},"anyOf":[{"required":["ref"]},{"required":["handle"]}],"additionalProperties":false}"#),
         ("sema_claims", "List independently checkable claims for this exact Bootstrap definition. Read the scope, input types and open clauses before choosing one.", REFERENCE),

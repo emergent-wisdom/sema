@@ -116,6 +116,9 @@ fn overlay(card: &Value, rows: &[Value]) -> (Value, Vec<usize>) {
                 },
                 "_meta" => {
                     if let Value::Obj(meta) = value {
+                        // Keep search examples out of expanded dependency trees.
+                        // A lookup still returns the complete, unmodified card.
+                        meta.retain(|pair| pair.0.as_str() != "situations");
                         for (k, v) in meta {
                             if k == "related" {
                                 if let Value::List(items) = v {
@@ -408,20 +411,40 @@ const FIELDS: [&str; 4] = ["handle", "signature", "gloss", "mechanism"];
 const WEIGHTS: [f64; 4] = [1.0, 0.75, 0.70, 0.55];
 
 fn stem(word: &str) -> String {
-    for suffix in ["ies", "ied", "ings", "ing", "ers", "er", "ed", "s"] {
+    // Apply the same rules to queries and cards, including "stopping",
+    // "crashes" and "triggering".
+    for ending in ["ches", "shes", "sses", "xes"] {
+        if word.len() >= 5 && word.ends_with(ending) {
+            return word[..word.len() - 2].to_string();
+        }
+    }
+    for suffix in ["ies", "ied", "ings", "ing", "ed", "s"] {
         if word.len() >= 3 + suffix.len() && word.ends_with(suffix) {
             let base = &word[..word.len() - suffix.len()];
             if suffix == "ies" || suffix == "ied" {
                 return format!("{}y", base);
             }
+            if base.len() >= 5 && base.ends_with("er") {
+                return base[..base.len() - 2].to_string();
+            }
+            if suffix != "s" && base.len() > 3 {
+                let last = base.as_bytes()[base.len() - 1];
+                if last == base.as_bytes()[base.len() - 2] && b"bdgmnprtv".contains(&last) {
+                    return base[..base.len() - 1].to_string();
+                }
+            }
             return base.to_string();
         }
+    }
+    if word.len() >= 5 && word.ends_with("er") {
+        return word[..word.len() - 2].to_string();
     }
     word.to_string()
 }
 
-fn words(query: &str) -> Vec<String> {
+fn words(query: &str) -> (Vec<String>, Vec<String>) {
     let mut result = Vec::new();
+    let mut labels = Vec::new();
     for token in query.split(|c: char| !c.is_ascii_alphanumeric()) {
         if token.len() < 3 || STOPWORDS.split(' ').any(|w| w == token) {
             continue;
@@ -429,12 +452,13 @@ fn words(query: &str) -> Vec<String> {
         let word = stem(token);
         if !result.contains(&word) {
             result.push(word);
+            labels.push(token.to_string());
         }
-        if result.len() == 8 {
+        if result.len() == 16 {
             break;
         }
     }
-    result
+    (result, labels)
 }
 
 fn word_char(c: Option<char>) -> bool {
@@ -468,6 +492,69 @@ struct Match {
     score: f64,
     hits: Vec<f64>,
     fields: Vec<&'static str>,
+    hint: String,
+}
+
+fn match_terms(text: &str, terms: &[String], weight: f64, hits: &mut [f64]) -> bool {
+    let mut matched = false;
+    for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
+        if token.len() < 3 {
+            continue;
+        }
+        let word = stem(token);
+        for (j, term) in terms.iter().enumerate() {
+            let key = term.as_str();
+            let hit = if word == key {
+                weight
+            } else if key.len() >= 4 && word.starts_with(key) {
+                weight * 0.6
+            } else {
+                continue;
+            };
+            hits[j] = hits[j].max(hit);
+            matched = true;
+        }
+    }
+    matched
+}
+
+// Situations are optional search hints. They can change without changing
+// the definition. Never use them to resolve a reference or check a claim.
+fn situations(card: &Value, query: &str, terms: &[String], item: &mut Match) {
+    let meta = match card.get("_meta") {
+        Some(v) => v,
+        None => return,
+    };
+    let hints = match meta.get("situations") {
+        Some(Value::List(list)) => list,
+        _ => return,
+    };
+    let mut best = 0.0;
+    for hint in hints.iter().take(3) {
+        let raw = hint.text().unwrap_or("");
+        if raw.is_empty() || raw.len() > 240 {
+            continue;
+        }
+        let text = raw.to_lowercase();
+        let mut hits = vec![0.0; terms.len()];
+        match_terms(&text, terms, 0.70, &mut hits);
+        let mut relevance = 0.0;
+        if terms.len() > 1 && text.contains(query) {
+            item.score = item.score.max(0.70);
+            relevance = 1.0;
+        }
+        for (total, hit) in item.hits.iter_mut().zip(hits) {
+            *total = total.max(hit);
+            relevance += hit;
+        }
+        if relevance > best {
+            best = relevance;
+            item.hint = raw.to_string();
+        }
+    }
+    if !item.hint.is_empty() {
+        item.fields.push("situations");
+    }
 }
 
 fn score(id: usize, card: &Value, query: &str, terms: &[String]) -> Match {
@@ -476,6 +563,7 @@ fn score(id: usize, card: &Value, query: &str, terms: &[String]) -> Match {
         score: 0.0,
         hits: vec![0.0; terms.len()],
         fields: Vec::new(),
+        hint: String::new(),
     };
     let mut signatures = Vec::new();
     if let Some(Value::List(list)) = card.get("signature") {
@@ -493,7 +581,6 @@ fn score(id: usize, card: &Value, query: &str, terms: &[String]) -> Match {
         let mut text = raw.to_lowercase();
         let exact = phrase(&text, query, WEIGHTS[k]);
         item.score = item.score.max(exact);
-        let mut matched = exact > 0.0;
         if k == 0 {
             // Compound names also participate as individual words.
             text.push(' ');
@@ -505,32 +592,51 @@ fn score(id: usize, card: &Value, query: &str, terms: &[String]) -> Match {
             }
         }
         let weight = if k == 0 { 0.9 } else { WEIGHTS[k] };
-        for token in text.split(|c: char| !c.is_ascii_alphanumeric()) {
-            if token.len() < 3 {
-                continue;
-            }
-            let word = stem(token);
-            for (j, term) in terms.iter().enumerate() {
-                let key = term.as_str();
-                let hit = if word == key {
-                    weight
-                } else if key.len() >= 4 && word.starts_with(key) {
-                    weight * 0.6
-                } else {
-                    continue;
-                };
-                item.hits[j] = item.hits[j].max(hit);
-                matched = true;
-            }
-        }
-        if matched {
+        if match_terms(&text, terms, weight, &mut item.hits) || exact > 0.0 {
             item.fields.push(FIELDS[k]);
         }
     }
+    situations(card, query, terms, &mut item);
     item
 }
 
-fn result(item: &Match, graph: &Graph, rows: &[Value]) -> String {
+// A question points to the card whose search examples include that question.
+// Both ends are optional. A stale pointer never expands the dependency graph.
+fn see_also(card: &Value, rows: &[Value]) -> Vec<String> {
+    let mut links = Vec::new();
+    let Some(Value::List(items)) = card.get("_meta").and_then(|m| m.get("see_also")) else {
+        return links;
+    };
+    for pair in items.iter().take(3) {
+        let target = field(pair, "handle");
+        let question = field(pair, "question");
+        if target == field(card, "handle") || question.is_empty() || question.len() > 240 {
+            continue;
+        }
+        let Some(id) = find(target, rows) else {
+            continue;
+        };
+        let meta = boot(&rows[id]).get("_meta");
+        if let Some(Value::List(hints)) = meta.and_then(|m| m.get("situations")) {
+            for hint in hints.iter().take(3) {
+                if hint.text() == Some(question) {
+                    let link = format!(
+                        "{{\"handle\":{},\"question\":{}}}",
+                        quote(target),
+                        quote(question)
+                    );
+                    if !links.contains(&link) {
+                        links.push(link);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    links
+}
+
+fn result(item: &Match, graph: &Graph, rows: &[Value], labels: &[String]) -> String {
     let id = item.id;
     let card = boot(&rows[id]);
     let mut attr = Vec::new();
@@ -555,6 +661,20 @@ fn result(item: &Match, graph: &Graph, rows: &[Value]) -> String {
     for key in &item.fields {
         fields.push(quote(key));
     }
+    let mut matched = Vec::new();
+    for (label, hit) in labels.iter().zip(&item.hits) {
+        if *hit > 0.0 {
+            matched.push(quote(label));
+        }
+    }
+    attr.push(format!("\"matched_terms\":[{}]", matched.join(",")));
+    if !item.hint.is_empty() {
+        attr.push(format!("\"search_hint\":{}", quote(&item.hint)));
+    }
+    let other = see_also(card, rows);
+    if !other.is_empty() {
+        attr.push(format!("\"see_also\":[{}]", other.join(",")));
+    }
     attr.push(format!(
         "\"score\":{:.3},\"source\":\"keyword\",\"matched_fields\":[{}]",
         item.score,
@@ -572,9 +692,94 @@ fn result(item: &Match, graph: &Graph, rows: &[Value]) -> String {
     format!("{{{}}}", attr.join(","))
 }
 
+// An ID is a request for a particular card. Only unqualified text can
+// enter fuzzy ranking. Keep the original spelling all the way to resolve.
+fn exact(
+    raw: &str,
+    want_layer: &str,
+    want_category: &str,
+    limit: usize,
+    rows: &[Value],
+) -> Result<Option<String>, String> {
+    let Some((name, suffix)) = raw.split_once('#') else {
+        return Ok(None);
+    };
+    let bare_stub = name.is_empty()
+        && suffix.len() == 4
+        && suffix.chars().all(|c| "0123456789abcdefABCDEF".contains(c));
+    if !bare_stub && !suffix.contains('#') && !suffix.to_ascii_lowercase().starts_with("mh:") {
+        // Ordinary prose can mention C#, an issue #42 or a hashtag.
+        if name.trim_end() != name
+            || name.is_empty()
+            || (name == "C" && (suffix.is_empty() || suffix.trim_start() != suffix))
+        {
+            return Ok(None);
+        }
+    }
+    if suffix.contains('#') || raw.chars().any(|c| c.is_whitespace()) {
+        return Err("Search one card ID by itself. Keep the original ID intact.".to_string());
+    }
+    let mut ids = Vec::new();
+    if bare_stub {
+        // A four-digit hint can select several unrelated words.
+        for (i, row) in rows.iter().enumerate() {
+            if field(boot(row), "sema_stub").eq_ignore_ascii_case(suffix) {
+                ids.push(i);
+            }
+        }
+    } else {
+        let Ok(id) = crate::protocol::resolve(raw, rows) else {
+            let (local, _) = crate::protocol::split(raw);
+            let why = if find(local, rows).is_some() {
+                "A card with the same name has a different ID. Do not substitute it."
+            } else {
+                "This library has no card with that name."
+            };
+            return Err(format!(
+                "Exact card not found. {} Ask for the original JSON and full ID.",
+                why
+            ));
+        };
+        ids.push(id);
+    }
+    let (_, hash) = crate::protocol::split(raw);
+    let kind = if hash.len() == 4 { "short" } else { "full" };
+    let mut hits = Vec::new();
+    for &id in &ids {
+        let card = boot(&rows[id]);
+        let layer = field(card, "sema_layer");
+        let category = field(card, "sema_category");
+        if (!want_layer.is_empty() && !layer.eq_ignore_ascii_case(want_layer))
+            || (!want_category.is_empty() && !category.eq_ignore_ascii_case(want_category))
+        {
+            continue;
+        }
+        hits.push(format!(
+            "{{\"handle\":{},\"sema_ref\":{},\"sema_id\":{},\"reference_match\":{},\"gloss\":{},\"mechanism\":{},\"layer\":{},\"category\":{},\"score\":1.000,\"source\":\"reference\"}}",
+            quote(field(card, "handle")),
+            quote(field(card, "sema_ref")),
+            quote(field(card, "sema_id")),
+            quote(kind),
+            quote(&render(field(card, "gloss"), &[], rows)),
+            quote(&render(field(card, "mechanism"), &[], rows)),
+            quote(layer),
+            quote(category)
+        ));
+        if hits.len() == limit {
+            break;
+        }
+    }
+    if hits.is_empty() && !ids.is_empty() {
+        return Err(
+            "The reference matches a card outside these filters. Clear the filters.".to_string(),
+        );
+    }
+    Ok(Some(format!("[{}]", hits.join(","))))
+}
+
 pub fn search(args: &Value, rows: &[Value]) -> Result<String, String> {
-    let query = field(args, "query").trim().to_lowercase();
-    if query.is_empty() {
+    let raw = field(args, "query").trim();
+    if raw.is_empty() {
         return Err("Missing search query".to_string());
     }
     let limit = integer(args, "limit", 10)?.clamp(1, 20) as usize;
@@ -582,9 +787,13 @@ pub fn search(args: &Value, rows: &[Value]) -> Result<String, String> {
     let category = scope(args, "category")?;
     let want_layer = layer.trim();
     let want_category = category.trim();
+    if let Some(found) = exact(raw, want_layer, want_category, limit, rows)? {
+        return Ok(found);
+    }
+    let query = raw.to_lowercase();
     let mut layers = Vec::new();
     let mut categories = Vec::new();
-    let terms = words(&query);
+    let (terms, labels) = words(&query);
     let mut frequency = vec![0usize; terms.len()];
     let mut matches = Vec::new();
     let mut in_scope = 0;
@@ -654,12 +863,19 @@ pub fn search(args: &Value, rows: &[Value]) -> Result<String, String> {
         }
         item.score = item.score.max(sum);
     }
-    matches.sort_unstable_by(|a, b| b.score.partial_cmp(&a.score).unwrap().then(a.id.cmp(&b.id)));
+    matches.sort_unstable_by(|a, b| {
+        let a_name = field(boot(&rows[a.id]), "handle").eq_ignore_ascii_case(&query);
+        let b_name = field(boot(&rows[b.id]), "handle").eq_ignore_ascii_case(&query);
+        b_name
+            .cmp(&a_name)
+            .then(b.score.partial_cmp(&a.score).unwrap())
+            .then(a.id.cmp(&b.id))
+    });
     matches.truncate(limit);
     let g = graph(rows);
     let mut hits = Vec::new();
     for item in &matches {
-        hits.push(result(item, &g, rows));
+        hits.push(result(item, &g, rows, &labels));
     }
     Ok(format!("[{}]", hits.join(",")))
 }

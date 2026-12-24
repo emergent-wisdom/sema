@@ -137,7 +137,17 @@ impl Session {
             let known = self.seen.contains(&key);
             if known || fresh >= 3 {
                 let mut summary = Vec::new();
-                for label in ["handle", "sema_ref", "gloss", "score", "layer", "category"] {
+                for label in [
+                    "handle",
+                    "sema_ref",
+                    "sema_id",
+                    "reference_match",
+                    "gloss",
+                    "score",
+                    "matched_terms",
+                    "layer",
+                    "category",
+                ] {
                     if known && (label == "layer" || label == "category") {
                         continue;
                     }

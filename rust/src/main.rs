@@ -19,7 +19,8 @@ Usage    sema [--workspace DIR | --library agent-skills | --library claims] COMM
                         Pair Rust with a trusted local sema-rattle launcher
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
   stats | root          Show the vocabulary or its content identities
-  search TEXT           Search by keywords
+  search TEXT           Find words by situation, mechanism or name
+                        Check how each mechanism fits. None may apply.
   lookup REF            Read a card
   variant REF           Inspect its rule, input schema and verification scope
   coverage REF | JSON   Inspect clauses and dependencies (depth defaults to 0)

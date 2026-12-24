@@ -1,0 +1,6 @@
+["retry without charging twice","IdempotentWrite","charging"]
+["The training run keeps going after the people who could halt it left","Brakefade","halt"]
+["Every door must be locked before we leave","EffectBarrier","locked"]
+["My friend is grieving and I can only sit with her.","Care","grieving"]
+["Nobody replied to the notice. Did the deadline give us permission?","ObjectionWindow","deadline"]
+["Has anyone actually pressed the emergency button on this machine while it was running?","StopDrill","pressed"]

@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from pathlib import Path
 
 import pytest
 
@@ -55,6 +56,42 @@ def registry(tmp_path):
     )
 
 
+def test_shared_bootstrap_queries_work_without_embeddings():
+    root = Path(__file__).resolve().parents[4]
+    registry = RegistryManager(
+        vocab_dir=root / "data/vocabulary", db_path=str(root / "data/taxonomy.db")
+    )
+    queries = (root / "rust/tests/search.jsonl").read_bytes()
+    for query, name, term in map(json.loads, queries.splitlines()):
+        hit = registry.search(query, use_semantic=False)[0]
+        assert hit["handle"] == name and term in hit["matched_terms"]
+        assert "situations" in hit["matched_fields"]
+        assert hit["search_hint"] in registry.registry[name]["_meta"]["situations"]
+    assert registry.search("jvzqxrslk", use_semantic=False) == []
+    hit = registry.search("Brakefade", use_semantic=False)[0]
+    assert hit["see_also"][0]["handle"] == "StopDrill"
+
+
+def test_reference_search_stops_before_text_ranking_or_embeddings(monkeypatch):
+    root = Path(__file__).resolve().parents[4]
+    registry = RegistryManager(db_path=str(root / "data/taxonomy.db"))
+    card = registry.registry["Care"]
+    current = card["sema_id"]
+    old = card["_meta"]["supersedes"][0]
+    monkeypatch.setattr(registry, "_search_word_index", lambda: pytest.fail("text ranking"))
+    for ref, match in [(card["sema_ref"], "short"), (current, "full")]:
+        (row,) = registry.search(ref)
+        assert row["sema_id"] == current and row["reference_match"] == match
+    with pytest.raises(ValueError, match="filter"):
+        registry.search(current, layer="Physics")
+    for ref in (old, current[:-1], old + " or " + current, "What is " + old + "?"):
+        with pytest.raises(ValueError):
+            registry.search(ref)
+    card["mechanism"] += " Edited."
+    with pytest.raises(ValueError, match="does not match"):
+        registry.search(current)
+
+
 def test_a_question_finds_the_pattern_holding_its_words(registry):
     results = registry.search("make a failing test case smaller", use_semantic=False)
 
@@ -71,6 +108,62 @@ def test_suffixes_are_stripped_on_both_sides(registry):
 def test_a_whole_name_beats_a_name_that_contains_it(registry):
     assert _handles(registry.search("Break", use_semantic=False))[0] == "Break"
     assert _handles(registry.search("circuit breaker", use_semantic=False))[0] == "CircuitBreaker"
+
+
+def test_search_questions_point_at_another_word_without_inflating_the_sender(registry):
+    question = "Which calls should be blocked during repeated failures?"
+    link = {"handle": "CircuitBreaker", "question": question}
+    registry.registry["Break"]["_meta"] = {"see_also": [link, link, {"handle": []}]}
+    registry.registry["CircuitBreaker"]["_meta"] = {"situations": [question]}
+    results = registry.search("Break", use_semantic=False)
+    assert results[0]["see_also"] == [link]
+    assert _handles(registry.search(question, use_semantic=False))[0] == "CircuitBreaker"
+    assert "Break" not in _handles(registry.search("blocked calls", use_semantic=False))
+    assert list(registry.resolve("Break")) == ["Break"]
+
+    registry.registry["CircuitBreaker"]["_meta"]["situations"] = ["A different question"]
+    assert "see_also" not in registry.search("Break", use_semantic=False)[0]
+
+
+def test_situations_are_search_hints_and_report_the_original_terms(registry):
+    registry.registry["Shrink"]["_meta"] = {
+        "situations": [
+            "I want a smaller example",
+            "Thousands of log entries hide the one record that triggers a crash",
+        ]
+    }
+    hit = registry.search("logs triggering crashes", use_semantic=False)[0]
+    assert hit["handle"] == "Shrink"
+    assert hit["matched_fields"] == ["situations"]
+    assert hit["matched_terms"] == ["logs", "triggering", "crashes"]
+    assert hit["search_hint"].startswith("Thousands")
+    assert "situations" not in hit
+    assert "Shrink" not in _handles(
+        registry.search("logs triggering crashes", category="Primitives", use_semantic=False)
+    )
+    assert registry.search("stopping", use_semantic=False)[0]["matched_terms"] == ["stopping"]
+
+
+def test_untrusted_or_very_long_search_hints_are_bounded(registry):
+    registry.registry["Break"]["_meta"] = {"situations": "unexpected"}
+    registry.registry["Shrink"]["_meta"] = {
+        "situations": [None, {"query": "unexpected"}, "unexpected " * 25, "unexpected"]
+    }
+    assert registry.search("unexpected", use_semantic=False) == []
+    assert registry.search("  ", use_semantic=False) == []
+
+
+def test_one_exact_handle_beats_every_incidental_match(registry):
+    registry.registry["Break"]["_meta"] = {"situations": ["Compress " * 20]}
+    registry.registry["Break"]["mechanism"] = "Compress " * 600
+    assert _handles(registry.search("Compress", use_semantic=False))[0] == "Compress"
+
+
+def test_long_question_searches_beyond_eight_terms(registry):
+    words = "wheat flour eggs butter milk buns coffee tea failing input"
+    hit = registry.search(words, use_semantic=False)[0]
+    assert hit["handle"] == "Shrink"
+    assert hit["matched_terms"] == ["failing", "input"]
 
 
 def test_rare_words_count_more_than_common_ones(tmp_path):

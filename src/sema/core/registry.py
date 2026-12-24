@@ -452,7 +452,13 @@ class SearchResult(BaseModel):
 # case smaller" found nothing without embeddings. Each meaningful query word is
 # also matched against the same fields, with light suffix stripping applied to
 # query and text alike, and rare words count for more than common ones.
-_SEARCH_FIELD_WEIGHTS = {"handle": 1.00, "signature": 0.75, "gloss": 0.70, "mechanism": 0.55}
+_SEARCH_FIELD_WEIGHTS = {
+    "handle": 1.00,
+    "signature": 0.75,
+    "gloss": 0.70,
+    "mechanism": 0.55,
+    "situations": 0.70,
+}
 _SEARCH_STOPWORDS = frozenset(
     "a an and are as at be been but by can could did do does for from had has have how "
     "i if in into is it its itself may might my no not of on or our should so still than "
@@ -463,17 +469,32 @@ _SEARCH_STOPWORDS = frozenset(
 # the whole-query pass scores 1.0, so "Break" still finds Break before
 # CircuitBreaker.
 _WORD_FIELD_WEIGHTS = {**_SEARCH_FIELD_WEIGHTS, "handle": 0.9}
-_MAX_QUERY_WORDS = 8
+_MAX_QUERY_WORDS = 16
 _MAX_WORD_MATCHES = 50
-_SUFFIXES = (("ies", "y"), ("ied", "y"), ("ings", ""), ("ing", ""), ("ers", ""), ("er", ""))
+_SUFFIXES = (("ies", "y"), ("ied", "y"), ("ings", ""), ("ing", ""))
 _SUFFIXES += (("ed", ""), ("s", ""))
 
 
 def _stem(word: str) -> str:
     """Strip one common English suffix, keeping at least three letters."""
+    if len(word) >= 5 and word.endswith(("ches", "shes", "sses", "xes")):
+        return word[:-2]
     for suffix, replacement in _SUFFIXES:
         if word.endswith(suffix) and len(word) - len(suffix) >= 3:
-            return word[: -len(suffix)] + replacement
+            base = word[: -len(suffix)]
+            if not replacement and len(base) >= 5 and base.endswith("er"):
+                return base[:-2]
+            if (
+                not replacement
+                and suffix != "s"
+                and len(base) > 3
+                and base[-1] == base[-2]
+                and base[-1] in "bdgmnprtv"
+            ):
+                return base[:-1]
+            return base + replacement
+    if len(word) >= 5 and word.endswith("er"):
+        return word[:-2]
     return word
 
 
@@ -482,11 +503,50 @@ def _word_stems(text: str) -> tuple[str, ...]:
     return tuple(sorted({_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower())}))
 
 
-def _query_words(query: str) -> list[str]:
-    """The first distinct meaningful query words, stemmed."""
-    words = re.findall(r"[a-z0-9]+", query.lower())
-    stems = dict.fromkeys(_stem(w) for w in words if len(w) >= 3 and w not in _SEARCH_STOPWORDS)
-    return list(stems)[:_MAX_QUERY_WORDS]
+def _query_terms(query: str) -> dict[str, str]:
+    """Keep the original term for display, even when its stem matched."""
+    terms: dict[str, str] = {}
+    for token in re.findall(r"[a-z0-9]+", query.lower()):
+        if len(token) >= 3 and token not in _SEARCH_STOPWORDS:
+            terms.setdefault(_stem(token), token)
+            if len(terms) == _MAX_QUERY_WORDS:
+                break
+    return terms
+
+
+def _situations(data: dict) -> list[str]:
+    """Bound optional search hints. They do not participate in identity."""
+    meta = data.get("_meta")
+    items = meta.get("situations") if isinstance(meta, dict) else None
+    if not isinstance(items, list):
+        return []
+    return [s for s in items[:3] if isinstance(s, str) and 0 < len(s.encode("utf-8")) <= 240]
+
+
+def _see_also(handle: str, registry: dict) -> list[dict[str, str]]:
+    """Suggest another question only while the target still advertises it."""
+    meta = registry[handle].get("_meta")
+    items = meta.get("see_also") if isinstance(meta, dict) else None
+    if not isinstance(items, list):
+        return []
+    links = []
+    for pair in items[:3]:
+        if not isinstance(pair, dict):
+            continue
+        target, question = pair.get("handle"), pair.get("question")
+        if not isinstance(target, str) or target == handle or target not in registry:
+            continue
+        if question in _situations(registry[target]):
+            link = {"handle": target, "question": question}
+            if link not in links:
+                links.append(link)
+    return links
+
+
+def _hint_score(hint: str, query: str, words: list[str]) -> float:
+    stems = _word_stems(hint)
+    phrase = len(words) > 1 and query in hint.lower()
+    return float(phrase) + sum(0.7 * _word_match(stems, w) for w in words)
 
 
 def _word_match(stems: tuple[str, ...], word: str) -> float:
@@ -835,6 +895,7 @@ class RegistryManager:
                 "signature": _word_stems(" ".join(data.get("signature") or [])),
                 "gloss": _word_stems(data.get("gloss", "")),
                 "mechanism": _word_stems(data.get("mechanism", "")),
+                "situations": _word_stems(" ".join(_situations(data))),
             }
         self._word_index = (registry, index)
         return index
@@ -915,6 +976,64 @@ class RegistryManager:
             f"Unknown category '{category}'{where}. Categories: {', '.join(sorted(categories))}"
         )
 
+    def _reference_results(self, ref: str, scope: set[str] | None) -> list[dict] | None:
+        """Return a reference match or refusal. None means ordinary search text."""
+        if "#" not in ref:
+            return None
+        name, _, suffix = ref.partition("#")
+        bare_stub = not name and re.fullmatch(r"[a-fA-F0-9]{4}", suffix)
+        if not bare_stub and "#" not in suffix and not suffix.lower().startswith("mh:"):
+            # Keep ordinary questions about an issue #42, a hashtag or C# searchable.
+            if (
+                not name
+                or name[-1].isspace()
+                or (name == "C" and (not suffix or suffix[0].isspace()))
+            ):
+                return None
+        if "#" in suffix or any(c.isspace() for c in ref):
+            raise ValueError("Search one card ID by itself. Keep the original ID intact.")
+        handle = name.removeprefix("sema:")
+        registry = self.registry
+        if bare_stub:
+            names = sorted(
+                h for h, row in registry.items() if row.get("sema_stub") == suffix.lower()
+            )
+        else:
+            if handle not in registry:
+                raise ValueError("Exact card not found. Ask for the original JSON and full ID.")
+            names = [handle]
+        version = (
+            database_canonicalization(self.db_path)
+            if self.db_path and os.path.isfile(self.db_path)
+            else getattr(self, "canonicalization", None)
+        )
+        results = []
+        for name in names:
+            source = registry[name]
+            full_id = verified_card_id(source, name, version, ref)
+            if scope is not None and name not in scope:
+                continue
+            data = self.render_pattern(source)
+            results.append(
+                {
+                    "handle": name,
+                    "sema_ref": source.get("sema_ref", f"{name}#{full_id.rsplit(':', 1)[1][:4]}"),
+                    "sema_id": full_id,
+                    "reference_match": "full" if len(suffix.rsplit(":", 1)[-1]) == 64 else "short",
+                    "gloss": data.get("gloss", ""),
+                    "mechanism": data.get("mechanism", ""),
+                    "layer": source.get("sema_layer", ""),
+                    "category": source.get("sema_category", ""),
+                    "score": 1.0,
+                    "source": "reference",
+                }
+            )
+        if names and not results:
+            raise ValueError(
+                "The reference matches a card outside these filters. Clear the filters."
+            )
+        return results
+
     def search(
         self,
         query: str,
@@ -932,6 +1051,9 @@ class RegistryManager:
         import re
 
         scope = self.scope_handles(layer, category)
+        references = self._reference_results(query.strip(), scope)
+        if references is not None:
+            return references
 
         # 1. Keyword Search with tiered scoring
         #
@@ -942,7 +1064,11 @@ class RegistryManager:
         # hits accumulate so "consensus consensus consensus" beats a single
         # off-hand mention.
         keyword_results = []
-        query_lower = query.lower()
+        query_lower = query.strip().lower()
+        if not query_lower:
+            return []
+        terms = _query_terms(query)
+        words = list(terms)
 
         # Build a word-boundary regex for exact token matching.
         # re.escape handles punctuation; \b gives us word boundaries.
@@ -954,12 +1080,7 @@ class RegistryManager:
         # Field weights (max attainable per field if the match is clean).
         # Handle > signature > gloss > mechanism matches the cognitive
         # hierarchy of what a term "means" in a pattern.
-        FIELD_WEIGHTS = {
-            "handle": 1.00,
-            "signature": 0.75,
-            "gloss": 0.70,
-            "mechanism": 0.55,
-        }
+        field_weights = _SEARCH_FIELD_WEIGHTS
 
         def _field_score(text: str, weight: float) -> float:
             """Score a field: word-boundary hit gets full weight, substring
@@ -991,10 +1112,13 @@ class RegistryManager:
 
             # Per-field sub-scores
             scores = {
-                "handle": _field_score(handle, FIELD_WEIGHTS["handle"]),
-                "signature": _field_score(signatures, FIELD_WEIGHTS["signature"]),
-                "gloss": _field_score(gloss, FIELD_WEIGHTS["gloss"]),
-                "mechanism": _field_score(mechanism, FIELD_WEIGHTS["mechanism"]),
+                "handle": _field_score(handle, field_weights["handle"]),
+                "signature": _field_score(signatures, field_weights["signature"]),
+                "gloss": _field_score(gloss, field_weights["gloss"]),
+                "mechanism": _field_score(mechanism, field_weights["mechanism"]),
+                "situations": field_weights["situations"]
+                if len(words) > 1 and any(query_lower in s.lower() for s in _situations(data))
+                else 0.0,
             }
             total_score = max(scores.values())
             if total_score == 0.0:
@@ -1005,18 +1129,27 @@ class RegistryManager:
         # Per-word pass: a pattern keeps the better of its whole-query and its
         # per-word score. Word matches reach far more patterns than the whole
         # query, so a multi-word query keeps only the best of them.
-        words = _query_words(query)
         if words:
             for handle, (score, fields) in self._word_scores(words, scope).items():
                 phrase_score, phrase_fields = keyword_scores.get(handle, (0.0, []))
-                merged_fields = [f for f in FIELD_WEIGHTS if f in fields or f in phrase_fields]
+                merged_fields = [f for f in field_weights if f in fields or f in phrase_fields]
                 keyword_scores[handle] = (max(score, phrase_score), merged_fields)
-        ranked = sorted(keyword_scores.items(), key=lambda item: item[1][0], reverse=True)
+        ranked = sorted(
+            keyword_scores.items(),
+            key=lambda item: (item[0].lower() != query_lower, -item[1][0], item[0]),
+        )
         if len(words) >= 2:
             ranked = ranked[:_MAX_WORD_MATCHES]
 
+        word_index = self._search_word_index() if terms else {}
         for handle, (total_score, matched_fields) in ranked:
             data = self.registry[handle]
+            details = {}
+            if "situations" in matched_fields:
+                details["search_hint"] = max(
+                    _situations(data), key=lambda hint: _hint_score(hint, query_lower, words)
+                )
+            fields = word_index.get(handle, {})
             keyword_results.append(
                 {
                     "handle": handle,
@@ -1029,6 +1162,12 @@ class RegistryManager:
                     "score": round(total_score, 3),
                     "source": "keyword",
                     "matched_fields": matched_fields,
+                    "matched_terms": [
+                        token
+                        for stem, token in terms.items()
+                        if any(_word_match(stems, stem) for stems in fields.values())
+                    ],
+                    **details,
                 }
             )
 
@@ -1120,7 +1259,11 @@ class RegistryManager:
 
         # Sort by score
         final_results = list(merged.values())
-        final_results.sort(key=lambda x: x.get("score", 0), reverse=True)
+        final_results.sort(key=lambda x: (x["handle"].lower() != query_lower, -x.get("score", 0)))
+        for result in final_results:
+            links = _see_also(result["handle"], self.registry)
+            if links:
+                result["see_also"] = links
 
         return final_results
 

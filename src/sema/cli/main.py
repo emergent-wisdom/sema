@@ -575,7 +575,8 @@ def search_patterns(
 ):
     # Banner goes to stderr under --json so stdout stays parseable
     # (`sema search --json | jq` must work).
-    print(f"🔍 Semantic Search for: '{query}'...", file=sys.stderr if as_json else sys.stdout)
+    mode = "Semantic" if use_semantic else "Keyword"
+    print(f"🔍 {mode} search for '{query}'...", file=sys.stderr if as_json else sys.stdout)
     manager = get_registry()
     try:
         results = manager.search(query, use_semantic=use_semantic, layer=layer, category=category)
@@ -591,6 +592,15 @@ def search_patterns(
             if pattern:
                 pattern["_search_score"] = r.get("score")
                 pattern["_search_source"] = r.get("source")
+                for field in (
+                    "matched_terms",
+                    "matched_fields",
+                    "search_hint",
+                    "see_also",
+                    "reference_match",
+                ):
+                    if field in r:
+                        pattern[f"_{field}"] = r[field]
                 # Enrich top 3 with neighbors (same as MCP)
                 if i < 3:
                     context = manager.get_context(raw_handle)
@@ -603,14 +613,25 @@ def search_patterns(
 
     if results:
         print(f"  Found {len(results)} matches:")
+        print("  Check whether the mechanism fits. You may need to use plain language.")
         for r in results:
             score = r.get("score", 0)
             score_str = f" [Score: {score:.2f}]" if score > 0 else ""
             source = r.get("source", "unknown")
             source_str = f" ({source})" if source != "keyword" else ""
             print(f"  - {r['handle']}{score_str}{source_str}")
+            if r.get("reference_match"):
+                print(f"    {r['reference_match'].capitalize()} reference match · {r['sema_id']}")
             print(f"    Gloss: {r['gloss']}")
+            if r.get("search_hint"):
+                print(f"    Search hint: {r['search_hint']}")
+            for link in r.get("see_also", []):
+                print(f"    See {link['handle']} — {link['question']}")
             if verbose:
+                if r.get("matched_terms"):
+                    print(f"    Matched words: {', '.join(r['matched_terms'])}")
+                if r.get("matched_fields"):
+                    print(f"    Matched fields: {', '.join(r['matched_fields'])}")
                 print(f"    Mechanism: {r['mechanism']}")
                 print(f"    Layer: {r['layer']}")
                 print(f"    Category: {r['category']}")
