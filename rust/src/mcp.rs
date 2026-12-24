@@ -78,8 +78,8 @@ fn list_tools(records: &crate::session::Session) -> String {
         if (name == "sema_mint" && !records.mint_allowed())
             || (matches!(name, "sema_create_claim" | "sema_verify_claim")
                 && records.policy.is_none())
-            || (matches!(name, "sema_tally" | "sema_claims" | "sema_replay_claim")
-                && records.library != crate::Library::Bootstrap)
+            || (name == "sema_tally" && records.library != crate::Library::Bootstrap)
+            || (matches!(name, "sema_claims" | "sema_replay_claim") && !records.claims_tools)
         {
             continue;
         }
@@ -133,6 +133,14 @@ fn initialize(id: &str, params: &Value) -> String {
     )
 }
 
+// Hiding a tool is not enough. A client can call it by name.
+fn run_tool(name: &str, args: &Value, records: &mut crate::session::Session) -> crate::Answer {
+    if matches!(name, "sema_claims" | "sema_replay_claim") && !records.claims_tools {
+        return Err("Claims are off on this connection. The operator can restart Bootstrap with mcp --with-claims.".into());
+    }
+    crate::call(name, args, records)
+}
+
 fn call_tool(id: &str, params: &Value, records: &mut crate::session::Session) -> String {
     let name = match params.get("name").and_then(|v| v.text()) {
         Some(name) => name,
@@ -147,7 +155,7 @@ fn call_tool(id: &str, params: &Value, records: &mut crate::session::Session) ->
         return error(id, -32602, "Tool arguments must be an object");
     }
     // A tool failure is a regular MCP result so the agent can repair its request.
-    let (text, failed) = match crate::call(name, args, records) {
+    let (text, failed) = match run_tool(name, args, records) {
         Ok(value) => (value, false),
         Err(message) => (message, true),
     };

@@ -13,8 +13,9 @@
 - **Coverage.** Call `sema_coverage(ref, depth)`. Read the definition, the
   clauses covered by its rule and the remaining conditions. A missing or
   stale review gives no assurance. A passing rule alone grants no permission.
-- **Evidence.** The Rust runtime in the repository supports a separate
-  Claims library. Discover checks with `sema_claims`. Verify observation
+- **Evidence.** The Rust runtime in the repository supports a separate,
+  optional Claims library. Start it with `mcp --with-claims` to offer the
+  tools. Discover checks with `sema_claims`. Verify observation
   sources independently and replay the selected definition, claim and
   binding with `sema_replay_claim`. Hold any action that needs an unresolved
   result. See the [Claims manual](https://github.com/emergent-wisdom/sema/blob/main/docs/manuals/claims.md).

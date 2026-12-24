@@ -8,7 +8,7 @@ Sources of truth:
 Targets kept in sync:
   - src/sema/__init__.py          — `__version__`
   - src/sema/mcp/__init__.py      — `__version__`
-  - .claude-plugin/plugin.json   — `version`
+  - .claude-plugin/plugin.json   — `version` and the pinned server package
   - server.json                  — `version`, `packages[].version`, pinned MCP
                                    runtime arguments, and the
                                    pattern-count number embedded in the
@@ -107,9 +107,14 @@ def sync_uv_lock(version: str, *, write: bool = True) -> bool:
 
 def sync_plugin_json(version: str, *, write: bool = True) -> bool:
     data = _load_json(PLUGIN_JSON)
-    if data.get("version") == version:
+    server = data["mcpServers"]["sema"]
+    # uvx reuses a cached older package when no version is named. The skill
+    # would then describe a server that the user does not have.
+    arguments = ["--from", f"semahash[mcp]=={version}", "sema", "mcp"]
+    if data.get("version") == version and server["args"] == arguments:
         return False
     data["version"] = version
+    server["args"] = arguments
     if write:
         _dump_json(PLUGIN_JSON, data)
     return True

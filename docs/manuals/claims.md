@@ -264,9 +264,10 @@ negative answer.
 1. Read the word, its conditions and the roles of its dependencies.
    Agree on a full definition ID and canonicalization version. Short hashes
    are for display.
-2. Use `./sema --library claims for WORD` or the Bootstrap agent's
-   `sema_claims` tool. Look at each question, its inputs, its boundary and
-   the open paths. `lookup CLAIM` shows the exact program and reverse links.
+2. Use `./sema --library claims for WORD` or the `sema_claims` tool of an
+   agent started with `mcp --with-claims`. Look at each question, its
+   inputs, its boundary and the open paths. `lookup CLAIM` shows the exact
+   program and reverse links.
 3. Pick the narrowest question that resolves the decision. Establish the
    target, run, unit, window, comparison group and observation method. Name
    any additional required claims and dependencies before seeing results.
@@ -379,8 +380,9 @@ other inputs are missing. Never infer which conjunct failed from
 
 ## Replay across agents
 
-The native Bootstrap MCP server exposes `sema_claims` and
-`sema_replay_claim`. Check the server's advertised tools before using them.
+A native Bootstrap MCP server started with `mcp --with-claims` offers
+`sema_claims` and `sema_replay_claim`. Check the server's advertised tools
+before using them.
 The following shell example uses two independent native processes. The
 first selects one link. The second validates the exact three IDs and
 recomputes the result locally.

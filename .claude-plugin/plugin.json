@@ -6,9 +6,12 @@
   "hooks": "./hooks/hooks.json",
   "mcpServers": {
     "sema": {
-      "command": "sh",
+      "command": "uvx",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/hooks/serve-sema.sh"
+        "--from",
+        "semahash[mcp]==0.11.0",
+        "sema",
+        "mcp"
       ]
     }
   }

@@ -20,7 +20,7 @@ original log before relying on any reported count.
 
 We revisited all 642 words in the prior candidate and admitted one new
 word through the [design manual](../manuals/vocabulary-design.md).
-The latest assessment used Opus 5.6 on Extra for a separate reading.
+The latest assessment included a separate reading by a language model.
 Each decision considered broad uses, variation between contexts, ways
 the definition could fail, neighbouring words and dependent definitions.
 An executable profile can cover one useful aspect of a broad idea.
@@ -59,8 +59,8 @@ The preceding review examined every definition in the candidate, including the 2
 additions since 0.11.0. No words were added or retired in this review.
 We read each word against its intended contexts, tried cases that could
 break it, checked the roles of the referenced words and compared the
-result with the manual and executable rule. A separate reading by Fable
-5.2 on Extra supplied a second set of scenarios and objections. The
+result with the manual and executable rule. A separate reading by a
+language model supplied a second set of scenarios and objections. The
 [review method](review-method.md) and the [design commentary](../../data/design_critique.json)
 explain how to evaluate a proposed repair. A recommendation alone did
 not decide an edit.

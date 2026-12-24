@@ -30,7 +30,6 @@ FORCE_INCLUDE = {
     "verification/rattle/coverage.jsonl": "sema/data/coverage.jsonl",
     "verification/rattle/skills/coverage.jsonl": "sema/data/skills/coverage.jsonl",
     ".claude-plugin": "sema/.claude-plugin",
-    "hooks/serve-sema.sh": "sema/hooks/serve-sema.sh",
     "hooks/hooks.json": "sema/hooks/hooks.json",
     "hooks/ref_gate.py": "sema/hooks/ref_gate.py",
     "skills": "sema/skills",

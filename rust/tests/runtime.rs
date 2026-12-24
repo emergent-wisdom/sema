@@ -1,6 +1,6 @@
 use sema_native::{Sema, AGENT_SKILLS_COUNT, BOOTSTRAP_COUNT};
 use serde_json::{json, Value};
-use std::process::Command;
+use std::process::{Command, Stdio};
 
 fn call(sema: &mut Sema, name: &str, args: Value) -> Value {
     let reply = sema
@@ -21,15 +21,95 @@ fn predicate(s: &mut Sema, handle: &str, inputs: &Value) -> bool {
     result["predicate_result"].as_bool().unwrap()
 }
 
+fn in_order(log: &str, steps: &[&str]) {
+    let mut remaining = log;
+    for step in steps {
+        remaining = remaining
+            .split_once(step)
+            .unwrap_or_else(|| panic!("Missing or out-of-order {step} in {log}"))
+            .1;
+    }
+}
+
+#[test]
+fn the_first_demo_finds_the_lost_sentence_and_waits_for_the_owner() {
+    let folder = std::env::temp_dir().join(format!("sema-demo-{}", std::process::id()));
+    std::fs::create_dir(&folder).unwrap();
+    // A newcomer has no toolchain, settings or workspace for the demo to lean on.
+    let output = Command::new(env!("CARGO_BIN_EXE_sema"))
+        .arg("demo")
+        .env_clear()
+        .current_dir(&folder)
+        .output()
+        .unwrap();
+    std::fs::remove_dir(&folder).expect("The demo left a file behind");
+    assert!(
+        output.status.success() && output.stderr.is_empty(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let log = String::from_utf8(output.stdout).unwrap();
+    in_order(
+        &log,
+        &[
+            "No AI model is running",
+            "requires the owner's approval. It hasn't arrived",
+            "Its ID is a hash of the definition",
+            "Its text gives a different one",
+            "I found the original in my own library",
+            "lost one sentence",
+            "Any separate requirement for explicit approval still applies.",
+            "Both hold the agreed definition. No executable rule was checked",
+            "HOLD",
+            "No files were moved",
+        ],
+    );
+    let ids: Vec<_> = log
+        .split_whitespace()
+        .filter(|word| word.starts_with("sema:ObjectionWindow#mh:SHA-256:"))
+        .collect();
+    let mut sema = Sema::open(None).unwrap();
+    let card = call(&mut sema, "sema_lookup", json!({"ref":"ObjectionWindow"}));
+    assert_eq!(ids.len(), 2, "{log}");
+    assert_eq!(card["sema_id"], ids[0]);
+    assert_ne!(card["sema_id"], ids[1]);
+    assert!(!log.contains("PASS") && !log.contains("Rattle") && !log.contains("Claims"));
+}
+
+#[test]
+fn unknown_demo_and_server_arguments_start_nothing() {
+    for args in [
+        &["demo", "unknown"][..],
+        &["demo", "library", "extra"],
+        &["demo", "--with-claims"],
+        &["--library", "agent-skills", "demo", "library"],
+        &["--workspace", ".", "demo"],
+        &["--workspace", ".", "demo", "library"],
+        &["mcp", "--with-claim"],
+        &["mcp", "--with-claims", "extra"],
+        &["--library", "agent-skills", "mcp", "--with-claims"],
+    ] {
+        let output = Command::new(env!("CARGO_BIN_EXE_sema"))
+            .args(args)
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        assert!(!output.status.success(), "unexpected success for {args:?}");
+        assert!(output.stdout.is_empty() && !output.stderr.is_empty());
+    }
+}
+
 #[test]
 fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
     for (options, count) in [
-        (&[][..], BOOTSTRAP_COUNT),
-        (&["--library", "agent-skills"][..], AGENT_SKILLS_COUNT),
+        (&["demo", "library"][..], BOOTSTRAP_COUNT),
+        (
+            &["--library", "agent-skills", "demo"][..],
+            AGENT_SKILLS_COUNT,
+        ),
     ] {
         let output = Command::new(env!("CARGO_BIN_EXE_sema"))
             .args(options)
-            .arg("demo")
             .output()
             .unwrap();
         assert!(
@@ -46,7 +126,7 @@ fn both_demos_check_the_full_library_and_detect_a_rule_disagreement() {
         ] {
             assert!(log.contains(milestone), "Missing {milestone} in {log}");
         }
-        if options.is_empty() {
+        if count == BOOTSTRAP_COUNT {
             assert!(log.contains("The Fourth Clamp") && log.contains("4/4 confirmed"));
             assert!(log.contains("Refused to tally") && log.contains("APPROVE"));
             assert!(log.contains("TargetBinding") && log.contains("workspace 8"));
@@ -76,8 +156,7 @@ fn fourth_clamp_demo_recounts_the_evidence_before_towing() {
         String::from_utf8_lossy(&output.stderr)
     );
     let log = String::from_utf8(output.stdout).unwrap();
-    let mut remaining = log.as_str();
-    for step in [
+    let steps = [
         "Two local agents",
         "The Fourth Clamp",
         "Simulated sensors",
@@ -94,12 +173,8 @@ fn fourth_clamp_demo_recounts_the_evidence_before_towing() {
         "Permission to act is separate",
         "PASS",
         "4/4 confirmed",
-    ] {
-        remaining = remaining
-            .split_once(step)
-            .unwrap_or_else(|| panic!("Missing or out-of-order {step} in {log}"))
-            .1;
-    }
+    ];
+    in_order(&log, &steps);
     assert!(!log.contains("tally") && !log.contains("CONTRACT_MISMATCH"));
     let skills = Command::new(env!("CARGO_BIN_EXE_sema"))
         .args(["--library", "agent-skills", "demo", "fourth-clamp"])
@@ -803,6 +878,43 @@ fn new_mints_reject_legacy_parents_and_canonically_blank_text() {
     card.as_object_mut().unwrap().remove("postconditions");
     card["mechanism"] = json!(" \u{001c} ");
     rejects(&mut s, "sema_validate", json!({"card":card}));
+}
+
+#[test]
+fn claims_tools_open_over_mcp_only_when_the_operator_asks() {
+    let mut open = Sema::open(None).unwrap().with_claims_tools().unwrap();
+    let mut plain = Sema::open(None).unwrap();
+    let mut skills = Sema::agent_skills().unwrap();
+    assert!(Sema::agent_skills().unwrap().with_claims_tools().is_err());
+    for (server, offered) in [(&mut open, true), (&mut plain, false), (&mut skills, false)] {
+        let mut result = |method: &str, params: Value| -> Value {
+            let request = json!({"jsonrpc":"2.0", "id":1, "method":method, "params":params});
+            let reply = server.rpc(&request.to_string()).unwrap();
+            serde_json::from_str::<Value>(&reply).unwrap()["result"].take()
+        };
+        let list = result("tools/list", json!({}));
+        for name in ["sema_claims", "sema_replay_claim"] {
+            let tools = list["tools"].as_array().unwrap();
+            assert_eq!(tools.iter().any(|tool| tool["name"] == name), offered);
+        }
+        // Hiding a tool is not enough. A client can call it by name.
+        for (name, arguments) in [
+            ("sema_claims", json!({"ref":"Think"})),
+            ("sema_replay_claim", json!({})),
+        ] {
+            let reply = result("tools/call", json!({"name":name, "arguments":arguments}));
+            let text = reply["content"][0]["text"].as_str().unwrap();
+            assert_eq!(text.contains("--with-claims"), !offered, "{text}");
+            assert_eq!(reply["isError"], !offered || name == "sema_replay_claim");
+        }
+        // The short names of the command line must not open a way around the switch.
+        for name in ["claims", "replay_claim"] {
+            let params = json!({"name":name, "arguments":{"ref":"Think"}});
+            let request = json!({"jsonrpc":"2.0", "id":1, "method":"tools/call", "params":params});
+            let reply = server.rpc(&request.to_string()).unwrap();
+            assert!(reply.contains("Unknown tool"), "{reply}");
+        }
+    }
 }
 
 #[test]

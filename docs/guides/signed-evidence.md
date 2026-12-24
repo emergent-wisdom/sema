@@ -14,7 +14,7 @@ The ship says four clamps are open. Nell asks for the observations. The
 demo generates four temporary Ed25519 keys outside both agents and gives
 each agent the same public policy. Only the simulated sensors sign readings.
 The agents agree on the full `EffectBarrier` definition and Rattle rule,
-then exchange JSON over MCP. The default `./sema demo` includes this scene.
+then exchange JSON over MCP. `./sema demo library` includes this scene.
 The [Claims](../manuals/claims.md) predicate `EffectsCountedOnce` answers
 a question about counts. Each agent replays it first on the reported
 numbers and then on the independently verified counts. A plain
@@ -59,9 +59,10 @@ Add one entry per additional effect to `required`.
 
 Set `SEMA_EVIDENCE_POLICY` to the **JSON text** on the sensor, sender and
 receiver hosts. Launch Rust with `./sema mcp` and Rattle with
-`./sema-rattle mcp`. The Rattle launcher delegates only public-key and
-signature checks to PyNaCl. The two signed evidence tools appear only in
-configured Bootstrap sessions. In Rust, use
+`./sema-rattle mcp`. Add `--with-claims` if the agents should also replay
+Claims. The Rattle launcher delegates only public-key and signature checks
+to PyNaCl. The two signed evidence tools appear only in configured Bootstrap
+sessions. In Rust, use
 `Sema::open(None)?.with_evidence_policy(policy_json)?`. Start another
 session with a new policy for the next run. Only public information
 belongs in this configuration.

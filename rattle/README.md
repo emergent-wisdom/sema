@@ -67,10 +67,11 @@ publishing, the hosted service and Python's SQLite workflows stay separate.
 
 ## Choose a claim
 
-The Bootstrap tools `sema_claims` and `sema_replay_claim` let a receiver
-pin a definition, a claim and the reviewed link between them. The 877
-links support both directions of lookup. To use Claims independently,
-run `./sema-rattle-core --library claims help` for the read-only CLI.
+Claims are optional. Start the server with `mcp --with-claims` to offer
+`sema_claims` and `sema_replay_claim`. They let a receiver pin a definition,
+a claim and the reviewed link between them. The 877 links support both
+directions of lookup. To use Claims independently, run
+`./sema-rattle-core --library claims help` for the read-only CLI.
 
 For example, the cost of stopping a process can increase while its
 capacity stays constant. The rollback time may be unknown. Ask each

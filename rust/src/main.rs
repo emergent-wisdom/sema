@@ -13,11 +13,13 @@ Usage    sema [--workspace DIR | --library agent-skills | --library claims] COMM
   --library agent-skills  Select the read-only Agent Skills rules and cards
   --library claims        Run the read-only Claims commands (try demo or help)
 
-  demo                  Run two offline agents on the selected library
+  demo                  Check a received definition against the agreed ID
+  demo library          Check all of Bootstrap with two offline agents
   demo fourth-clamp     Replay a ship's claim and signed sensor readings
   demo fourth-clamp --rattle PATH
                         Pair Rust with a trusted local sema-rattle launcher
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
+  mcp --with-claims     Also offer the tools that list and replay Claims
   stats | root          Show the vocabulary or its content identities
   search TEXT           Find words by situation, mechanism or name
                         Check how each mechanism fits. None may apply.
@@ -39,6 +41,7 @@ Usage    sema [--workspace DIR | --library agent-skills | --library claims] COMM
 
 Examples
   sema demo
+  sema demo library
   sema demo fourth-clamp
   sema --library claims for Brakefade
   sema --library claims demo
@@ -106,6 +109,8 @@ fn run() -> Result<(), String> {
     let command = args.next().unwrap_or_else(|| "--help".into());
     let arg = args.next();
     let clamp = command == "demo" && arg.as_deref() == Some("fourth-clamp");
+    let full = command == "demo" && arg.as_deref() == Some("library");
+    let claims_tools = command == "mcp" && arg.as_deref() == Some("--with-claims");
     let partner = if clamp && args.peek().is_some_and(|s| s == "--rattle") {
         args.next();
         Some(
@@ -119,7 +124,10 @@ fn run() -> Result<(), String> {
     if args.next().is_some() {
         return Err("Expected one JSON argument. See sema --help.".into());
     }
-    if arg.is_some() && !clamp && matches!(command.as_str(), "demo" | "mcp") {
+    if arg.is_some()
+        && !(clamp || full || claims_tools)
+        && matches!(command.as_str(), "demo" | "mcp")
+    {
         return Err(format!("Unexpected argument for {command}"));
     }
     match command.as_str() {
@@ -143,7 +151,11 @@ fn run() -> Result<(), String> {
                 None => demo::fourth_clamp(),
             }
         }
-        "demo" => return demo::run(library),
+        "demo" if full && library != Library::Bootstrap => {
+            return Err("Omit library to check all of Agent Skills".into())
+        }
+        "demo" if full || library != Library::Bootstrap => return demo::run(library),
+        "demo" => return demo::definition(),
         _ => {}
     }
     if command.starts_with("--") {
@@ -161,6 +173,9 @@ fn run() -> Result<(), String> {
             runtime =
                 runtime.with_evidence_policy(policy.to_str().ok_or("Expected UTF-8 policy")?)?;
         }
+    }
+    if claims_tools {
+        runtime = runtime.with_claims_tools()?;
     }
     if command == "mcp" {
         return serve(runtime).map_err(|e| e.to_string());

@@ -44,7 +44,7 @@ links 16 of the first 25 additions to related workflows. The skill definitions k
 own 0.2.0 identities. A change to a rule changes its rule digest independently
 of the definition it describes.
 
-Fable 5.2 on Extra drafted expressions, scope notes and examples for the
+A language model drafted expressions, scope notes and examples for the
 184 skills and the first 25 Bootstrap additions. Review compared them with the
 source cards, challenged acceptance of missing or inconsistent evidence
 and revised the tests before translation into typed contracts. The

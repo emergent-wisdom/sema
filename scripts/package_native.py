@@ -19,24 +19,52 @@ TARGETS = {
 }
 GUIDE = b"""# Sema
 
-Run these commands from the unpacked directory.
+Two agents can check that they have the same definition, even when they
+keep separate copies.
 
-    ./sema demo fourth-clamp
+## Try it offline
+
+Open a terminal in the unpacked folder and run
+
     ./sema demo
-    ./sema --library claims demo
-    ./sema --library agent-skills demo
 
-Find a word from a situation, then read the definition before using it.
+Two local programs follow a script. No model, network connection or API key
+is needed. Watch the receiver find the sentence missing from a copy of a
+definition. It reads the original from its own library using the agreed ID.
 
-    ./sema search '{"query":"keeping someone company","limit":3}'
-    ./sema lookup Care
-    ./sema --library claims review CareProfile
+## Find a word
 
-The last command shows what a feedback record can establish. Listening
-to someone can be care even when there is no such record.
+Describe a situation, then read the definition before using it.
+
+    ./sema search '{"query":"Nobody answered when I asked for approval","limit":3}'
+    ./sema lookup Silencevote
+    ./sema lookup ObjectionWindow
+
+A missing reply supplies no vote. A prior rule may let an action proceed
+after notice. Check the actual agreement. When your library lacks the
+original, ask the sender for the exact card and its dependencies. Check
+them against the agreed full IDs before relying on them.
+
+## Connect an agent
 
 For stdio MCP, set the command to the absolute path of this executable
 and the arguments to ["mcp"]. Set SEMA_DISABLE_MINT=true for read-only use.
+Use ["mcp", "--with-claims"] to let the agent list and replay Claims too.
+
+## Other demonstrations
+
+    ./sema demo library
+    ./sema demo fourth-clamp
+    ./sema --library claims demo
+    ./sema --library agent-skills demo
+
+The library demo checks every rule against examples. The Fourth Clamp uses
+simulated sensors and real signatures. Claims replay a specific calculation
+on supplied inputs. See what one can and cannot establish with
+
+    ./sema --library claims review CareProfile
+
+Listening to someone can be care even when there is no feedback record.
 
 Use the word for its meaning. Use a claim for a specific question.
 Read the exact binding and review remaining clauses and dependencies.

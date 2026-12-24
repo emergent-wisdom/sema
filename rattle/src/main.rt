@@ -35,6 +35,7 @@ Usage    sema-rattle-core [--workspace DIR | --library agent-skills | --library 
 
   demo                  Replay both libraries locally, or only the selected skills
   mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
+  mcp --with-claims     Also offer the tools that list and replay Claims
   stats | root          Show the vocabulary or its content identities
   search TEXT           Find words by situation, mechanism or name
                         Check how each mechanism fits. None may apply.
@@ -389,8 +390,12 @@ fn run() -> Result<(), String> {
     if at + 2 < args.len() {
         return Err("Expected one JSON argument. See sema --help.".to_string());
     }
-    if arg.is_some() && command == "mcp" {
+    let claims_tools = command == "mcp" && arg.is_some() && args[at + 1] == "--with-claims";
+    if arg.is_some() && command == "mcp" && !claims_tools {
         return Err("Unexpected argument for mcp".to_string());
+    }
+    if claims_tools && skills {
+        return Err("Claims mappings require Bootstrap".to_string());
     }
     match command {
         "help" | "--help" | "-h" => {
@@ -425,6 +430,7 @@ fn run() -> Result<(), String> {
         }
     }
     if command == "mcp" {
+        state.claims_tools = claims_tools;
         return serve(state);
     }
     let payload = match arg {

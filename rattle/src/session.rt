@@ -10,6 +10,8 @@ pub struct Session {
     pub rows: Vec<Value>,
     pub reviews: Vec<coverage::Review>,
     pub claims: Option<crate::claims::Library>,
+    // Offer the optional Claims tools over MCP. Set by the operator, never by a peer.
+    pub claims_tools: bool,
     // Set once at startup from the operator's environment. Never from a peer.
     pub policy: Option<crate::evidence::Policy>,
     // The read-only Agent Skills library instead of Bootstrap.
@@ -129,6 +131,7 @@ impl Session {
             rows,
             reviews,
             claims: if skills { None } else { Some(crate::claims::load()?) },
+            claims_tools: false,
             policy: None,
             skills,
             seen: Vec::new(),

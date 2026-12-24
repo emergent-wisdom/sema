@@ -23,9 +23,14 @@ and a claim can apply to several words. The [Claims manual](docs/manuals/claims.
 explains when to use a result, when to ask for evidence and how to add a
 claim without changing a word. Run `./sema --library claims demo`.
 
-The native `./sema demo fourth-clamp` shows two agents exchanging signed
-observations. The [claim tools](docs/guides/signed-evidence.md) verify
-individual sources and recompute the inputs to `EffectBarrier`.
+In the native `./sema demo` one agent receives a copy of `ObjectionWindow`
+with a sentence missing. The copy still carries the agreed ID, but its text
+gives a different one. The receiver finds the original in its own library.
+`./sema demo library` compares all 643 words and their rules between two
+agents. `./sema demo fourth-clamp` shows two agents exchanging signed
+observations. The
+[claim tools](docs/guides/signed-evidence.md) verify individual sources and
+recompute the inputs to `EffectBarrier`.
 
 Bootstrap now has 643 patterns. Three additions cover unaided reading, evaluating an aid and
 ordering dependent decisions. A further 22 include `TargetBinding` and
@@ -47,9 +52,14 @@ separately in the same batch. Reviews leave card IDs and rule digests intact.
 
 ### Changed
 
-Rust is the primary agent in the checkout. The plugin selects Python
-for `SEMA_DB_PATH`, `SEMA_RUNTIME=python` or a Python-only installation.
-Use Python for existing SQLite workspaces, the web service and publishing.
+Rust is the primary agent in the checkout. The Claude Code plugin still
+starts the Python server, now in the plugin's own version, so the skill and
+the server come from the same release. Use Python for existing SQLite
+workspaces, the web service and publishing.
+
+Claims are optional over MCP. Rust and Rattle offer `sema_claims` and
+`sema_replay_claim` only when an operator starts them with
+`mcp --with-claims`. The Claims commands on the command line need no option.
 
 The [MIT License](LICENSE) now covers Sema's language, Bootstrap library,
 code, Rattle rules and first-party documentation. Bootstrap releases

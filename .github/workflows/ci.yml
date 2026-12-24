@@ -48,8 +48,9 @@ jobs:
         run: |
           ./sema --library claims demo
           python3 -B libraries/claims/tests/interop.py rust/target/release/sema
-          ./sema demo fourth-clamp
           ./sema demo
+          ./sema demo library
+          ./sema demo fourth-clamp
           ./sema --library agent-skills demo
           cargo test --release --locked --manifest-path rust/Cargo.toml
           python3 -B rust/tests/interop.py rust/target/release/sema

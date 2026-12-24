@@ -113,11 +113,13 @@ one definition. It says nothing about whether a speaker observed the facts.
 
 ## Select the question first
 
-In a checkout the plugin defaults to Rust. Python supports SQLite
-workspaces. Inspect the active tools before assuming either runtime.
+The plugin starts the Python server for SQLite workspaces. An operator can
+add a native Rust or Rattle agent as a separate server. Inspect the active
+tools before assuming either runtime.
 Use the word on its own when a shared definition is enough. Only look up
-Claims when the decision calls for a specific calculation. If a Rust or
-Rattle Bootstrap server offers `sema_claims`, pass the word's full `ref`.
+Claims when the decision calls for a specific calculation. An operator turns
+the Claims tools on for a native server. If a Rust or Rattle Bootstrap
+server offers `sema_claims`, pass the word's full `ref`.
 Check each scope and boundary. Skip the calculation if none fits.
 For `Brakefade`, control cost can rise while
 capacity holds and rollback time remains unknown. Preserve all three answers.

@@ -71,7 +71,7 @@ def run(binary):
         obj["binding"] = "link:sha256:" + hashlib.sha256(b"sema-link-v1\0" + line).hexdigest()
         links.setdefault(obj["definition"], []).append(obj)
     total = 0
-    with tempfile.TemporaryDirectory() as work, peer(binary, Path(work)) as tool:
+    with tempfile.TemporaryDirectory() as work, peer(binary, Path(work), claims=True) as tool:
         for path in sorted((ROOT / "data/vocabulary").glob("*.json")):
             card = json.loads(path.read_bytes())
             ref = card["sema_id"]

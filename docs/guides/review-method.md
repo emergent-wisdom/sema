@@ -176,7 +176,7 @@ flags 61 of 224 changed cards. A sample of 8 held **one** real contradiction
 (`LayeredCheck`), one mild gap (`EpistemicCalibrate`) and six false positives —
 `Decompose`'s mechanism already stated the criterion framing its new invariant
 adopted, and `Induction`'s already said "disclosure rather than soundness". Roughly
-12%. Worth noting that the three Codex found were found by **reading the cards**, not
+12%. Worth noting that the three a reviewer found were found by **reading the cards**, not
 by running this check, which is the same lesson §4 records five times over: run it as
 a cross-check against a card you are already reading.
 

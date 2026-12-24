@@ -14,8 +14,9 @@ nothing about whether the question is useful in your workflow.
 An independent claim requires no Rattle installation.
 
 The [Rust](../../rust/README.md) and [Rattle](../../rattle/README.md)
-agents expose the same `sema_claims` and `sema_replay_claim` tools in
-Bootstrap mode. Both also provide a read-only `--library claims` CLI.
+agents offer the same `sema_claims` and `sema_replay_claim` tools when an
+operator starts Bootstrap with `mcp --with-claims`. Both also provide a
+read-only `--library claims` CLI.
 
 From the repository root, try the example and look up both directions.
 

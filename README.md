@@ -7,7 +7,7 @@
 
 # Sema: When the Hash Is the Word
 
-**A shared vocabulary for agents that need to agree on a word and check a claim.**
+**Two agents can check that they have the same definition, even when they keep separate copies.**
 
 [![PyPI](https://img.shields.io/pypi/v/semahash.svg)](https://pypi.org/project/semahash/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-blue)](https://registry.modelcontextprotocol.io/servers/io.github.emergent-wisdom/semahash)
@@ -15,12 +15,13 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19462702.svg)](https://doi.org/10.5281/zenodo.19462702)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-When one agent says “all four clamps are open,” another can ask what
-counts as open, request the signed readings and count them independently.
-Sema gives each definition a content address. Agents can check that they
-mean the same recorded definition, agree on a precise question about it
-and exchange evidence. A matching address alone cannot establish that a
-clamp moved.
+Two agents agree on a word and carry on working. Later one of them holds
+a copy with a sentence missing. The name is unchanged, so neither notices.
+Sema gives each definition a content address, a hash of the definition
+itself. An agent can hash its own copy and compare the result with the ID
+it agreed on. If they differ, it looks up the original in its own library or
+asks the sender for it. A match shows that both hold the same recorded
+definition. It cannot show that either followed it or that a report is true.
 
 | Runtime | What to use it for |
 | --- | --- |
@@ -29,10 +30,10 @@ clamp moved.
 | [Python](src/sema/) | SQLite vocabularies, Python API, publishing, search and the web service. Existing installations keep their command. |
 
 Rust and Rattle share **643 Bootstrap words** and two optional libraries,
-**184 Agent Skills** and a research catalog of **816 Claims**. Use a word
-on its own or select the questions that matter for a particular decision.
-Adding a claim and its link leaves the word's ID unchanged. The definition
-governs meaning.
+**184 Agent Skills** and a research catalog of **816 Claims**. A word works
+on its own. No word requires a claim. Select a question when it matters for
+a particular decision. Adding a claim and its link leaves the word's ID
+unchanged. The definition governs meaning.
 Check the rule's [coverage and open questions](docs/guides/verification-gaps.md)
 before relying on its answer.
 
@@ -42,6 +43,27 @@ before relying on its answer.
 
 From the repository root on macOS or Linux, run this with Rust 1.85+ and Cargo installed.
 The same command works from an unpacked native package without Cargo.
+
+```sh
+./sema demo
+```
+
+A team wants to archive a folder. The deadline has passed and nobody
+objected. A separate policy still requires the owner's approval. The agents
+agreed on `ObjectionWindow`, but one of them receives an edited copy that
+still carries the agreed ID. The label looks right, but the text gives a
+different ID. Watch the agent find the original in its own library and name
+the lost sentence. Without that sentence, a passed deadline looks like
+permission. Both agents hold the agreed definition in the end. The approval
+is still missing, so the folder stays where it is.
+
+Two local programs follow a script. No AI model, API key or Python is
+involved. From a checkout, the first run downloads the Rust libraries Sema
+needs and [builds it](rust/README.md). After that the demo runs offline. If your
+own library lacks an original, ask the sender for the exact definition card and
+[check it against the agreed ID](rust/README.md#recover-a-missing-definition).
+
+### Count the evidence
 
 ```sh
 ./sema demo fourth-clamp
@@ -61,21 +83,22 @@ for Nell with Python 3 and PyNaCl available for signature checks.
 
 Read [The Fourth Clamp](docs/guides/the-fourth-clamp.md) or
 [send a claim between your own agents](docs/guides/signed-evidence.md).
-To include the complete library and voting demo, run
+
+### Compare the whole library
 
 ```sh
-./sema demo
+./sema demo library
 ```
 
-The first run builds the [Rust runtime](rust/README.md). Two local processes
-then compare all 643 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
+This includes the Fourth Clamp. The two processes then compare all 643
+Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
 over MCP. Each tries 643 passing and 643 failing examples. In a simulated
 handoff a wrong workspace blocks the write, and four reports for A, B,
 C and C leave the agents waiting for D. Then the agents agree on the
 definition of Quorum but disagree on its rule. They refuse to count
 the votes until the rules match. See [what a passing check establishes](verification/rattle/README.md#how-to-read-a-passing-check).
 
-The compiled demo runs offline without Python, an API key or a Rattle installation.
+The compiled demos run offline without Python, an API key or a Rattle installation.
 `./sema` selects the local Rust launcher. The installed `sema` command and the
 Python installation instructions below still work independently.
 
@@ -164,8 +187,10 @@ executable in your MCP client. For a read-only session use
 }
 ```
 
-The default Bootstrap server offers `sema_claims` and `sema_replay_claim`.
-For independent read-only Claims commands use `./sema --library claims help`.
+To let the agent list and replay [Claims](libraries/claims/README.md) too, use
+`["mcp", "--with-claims"]`. Without that option the server hides
+`sema_claims` and `sema_replay_claim` and refuses calls to them. The
+command line needs no option. Start with `./sema --library claims help`.
 The [Rattle executable](rattle/README.md) takes the same arguments.
 Inspect the tools advertised by the selected library.
 
@@ -207,10 +232,13 @@ claude plugin install sema
 ```
 
 This gives you the MCP server and the [sema-usage skill](skills/sema-usage/SKILL.md).
-In a checkout the [launcher](hooks/serve-sema.sh) selects Rust by default.
-Set `SEMA_RUNTIME=python` to keep using a database selected with `sema use`.
-A configured `SEMA_DB_PATH` or a Python-only installation selects Python
-automatically. Set `SEMA_RUNTIME=rust` to select the native checkout explicitly.
+The plugin starts the Python server above in the plugin's own version. It uses
+the database selected with `sema use` or `SEMA_DB_PATH`. To work with the
+native agent as well, build it and add it under its own name.
+
+```bash
+claude mcp add sema-native -- /absolute/path/to/sema mcp
+```
 
 For local development:
 
@@ -401,8 +429,8 @@ typed dependencies where those fields are identity-defining.
 
 ## MCP Tools
 
-Rust and Rattle expose the same Bootstrap tools for checking rules,
-replaying Claims and verifying signed packets when configured.
+Rust and Rattle expose the same Bootstrap tools for checking rules. An
+operator can turn on tools that replay Claims or verify signed packets.
 See the [native guide](rust/README.md) for executable checks. The table
 below covers the Python server (`sema mcp`) with database tools enabled.
 

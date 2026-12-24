@@ -4,22 +4,11 @@ Rust is the primary agent. The [Rattle agent](../rattle/README.md)
 shares the same Bootstrap, Agent Skills and Claims editions. The
 [Python package](../src/sema/) continues to serve SQLite workspaces.
 
-The [Fourth Clamp](../docs/guides/the-fourth-clamp.md) demo lets one agent
-challenge another's claim by checking the signed observations. The full
-Bootstrap demo gives each agent 643 definitions and their typed rules.
-It also tests what happens when two agents use different voting rules.
-
-## Sema Claims
-
-Run `./sema --library claims demo` from the checkout. The default Bootstrap
-MCP server exposes `sema_claims` for discovery and `sema_replay_claim` for
-a pinned predicate. Read the [Claims manual](../docs/manuals/claims.md)
-for the request format and the difference from signed Fourth Clamp evidence.
-The [standalone crate](../libraries/claims/) also runs without Bootstrap.
-Use `./sema --library claims review CacheProfile` to read a supporting
-case, a contradiction, two ways the answer can mislead and the source
-records a receiver should check. The [review report](../docs/guides/claims-review.md)
-explains when to replace a pinned link.
+The first demo lets one agent find the sentence missing from its copy of a
+definition. In the [Fourth Clamp](../docs/guides/the-fourth-clamp.md) one agent
+challenges another's claim by checking the signed observations. The library
+demo gives each agent 643 definitions and their typed rules. It also tests
+what happens when two agents use different voting rules.
 
 ## Run it
 
@@ -27,9 +16,10 @@ In the repository root or the directory containing the unpacked executable,
 run this on macOS or Linux.
 
 ```sh
+./sema demo
+./sema demo library
 ./sema demo fourth-clamp
 ./sema --library claims demo
-./sema demo
 ./sema --library agent-skills demo
 ```
 
@@ -39,8 +29,14 @@ can copy `rust/target/release/sema` elsewhere and run it alone. All cards,
 rules, Claims links and examples are embedded. The executable runs
 offline with no Python, Rattle, model, credentials or separate database.
 
+In the first demo two MCP servers each hold the whole library. The receiver
+refuses the shortened copy under the agreed ID and works out the ID its text
+really has. It then looks the agreed ID up in its own library and compares
+the two texts. If it lacked the original, it would have to
+[recover it](#recover-a-missing-definition) from the sender.
+
 The parent launches two independent MCP servers over local pipes. The
-focused demo generates temporary keys for four simulated sensors. See the
+Fourth Clamp generates temporary keys for four simulated sensors. See the
 [evidence guide](../docs/guides/signed-evidence.md) to use your own sensors.
 On x86-64 Linux with AVX2, run
 `./sema demo fourth-clamp --rattle ./sema-rattle` from the combined
@@ -192,6 +188,20 @@ the ones left out. Including Vote and Quorum runs both rules. It does
 not run Ballot or reconcile Vote's counts with Quorum's. The caller must
 connect the evidence across checks.
 
+## Sema Claims
+
+Claims are optional questions about a word. Run `./sema --library claims demo`
+from the checkout. Over MCP, start the server with `./sema mcp --with-claims`
+to offer `sema_claims` for discovery and `sema_replay_claim` for a pinned
+predicate. Without that option the server hides both tools and refuses calls
+to them. Read the [Claims manual](../docs/manuals/claims.md)
+for the request format and the difference from signed Fourth Clamp evidence.
+The [standalone crate](../libraries/claims/) also runs without Bootstrap.
+Use `./sema --library claims review CacheProfile` to read a supporting
+case, a contradiction, two ways the answer can mislead and the source
+records a receiver should check. The [review report](../docs/guides/claims-review.md)
+explains when to replace a pinned link.
+
 ## Check the destination
 
 The request names item 42 in workspace 7. The active settings would route
@@ -270,8 +280,8 @@ but the verdict becomes `CONTRACT_MISMATCH`. In a real session, take both
 values from the incoming proposal. A locally constructed message like this
 one only tests the comparison. Neither digest authenticates the sender.
 
-The [Bootstrap review](../docs/guides/bootstrap-review.md) changed 554
-definition IDs. Peers can exchange a subset through `propose_context` and
+After the [Bootstrap review](../docs/guides/bootstrap-review.md), 599 of the
+617 words published in 0.11.0 have new IDs. Peers can exchange a subset through `propose_context` and
 `verify_context` only when its required definitions and rules agree.
 A historical ID does not select the current word. Use an earlier checkout
 to replay an earlier exchange.
@@ -339,7 +349,8 @@ SEMA_DISABLE_MINT=true ./sema mcp
 The server uses newline-delimited JSON-RPC over stdio with an 8 MiB request
 limit. Call `tools/list` for the active tool schemas. CLI names omit the `sema_`
 prefix. Use `Sema::open` or `Sema::agent_skills` in Rust, then `Sema::call`
-or `Sema::rpc`.
+or `Sema::rpc`. `Sema::open(None)?.with_claims_tools()?` also offers the
+Claims tools over `rpc`.
 
 | Agent task | How it works |
 | --- | --- |
@@ -347,6 +358,7 @@ or `Sema::rpc`.
 | Agree on one rule | Supply a full `ref` received from the peer, `mode: "strict"`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
 | Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
+| Ask a separate question | Started with `mcp --with-claims`, `claims` lists the optional questions linked to a word and `replay_claim` evaluates one pinned link on supplied values. |
 | Exchange signed readings | With a trusted local policy, `create_claim` packages the readings and `verify_claim` checks them independently for EffectBarrier. |
 | Inspect gaps | `coverage` maps Bootstrap or Agent Skills clauses to the inputs that constrain them and lists dependency checks to consider. |
 | Count votes | `tally` replays an ordered binary poll against an agreed Ballot, Quorum and Vote context. The caller supplies the authenticated roster, ordered ballots, integer threshold and times. The first timely vote counts. Ties reject. |
@@ -390,6 +402,7 @@ scripts. Both use only the standard library.
 cargo fmt --manifest-path rust/Cargo.toml --check
 cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
 ./sema demo
+./sema demo library
 ./sema --library agent-skills demo
 cargo test --locked --release --manifest-path rust/Cargo.toml
 python3 -B rust/tests/interop.py rust/target/release/sema
@@ -419,6 +432,7 @@ target=aarch64-apple-darwin
 export CARGO_ENCODED_RUSTFLAGS="$(printf '%s\037%s' "--remap-path-prefix=$HOME=/home/build" "--remap-path-prefix=$PWD=/sema")"
 cargo build --locked --release --manifest-path rust/Cargo.toml --target "$target"
 binary="rust/target/$target/release/sema"
+"$binary" demo
 "$binary" demo fourth-clamp
 python3 -B scripts/package_native.py --target "$target" --binary "$binary" \
   --output-dir .local-work/packages

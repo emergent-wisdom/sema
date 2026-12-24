@@ -21,16 +21,25 @@ On macOS or Linux, run these from the repository root with Rust 1.85+
 and Cargo, or from the unpacked native package without a compiler.
 
 ```sh
+./sema demo
+```
+
+A copy of a definition arrives with a sentence missing and the agreed ID
+still on it. Watch the receiver compute the ID of the text, refuse the copy
+and find the original in its own library. No model or API key is involved.
+These run the longer demonstrations.
+
+```sh
+./sema demo library
 ./sema demo fourth-clamp
 ./sema --library claims demo
-./sema demo
 ./sema --library agent-skills demo
 ```
 
 For MCP, use the absolute path of the unpacked `sema` binary or
 `rust/target/release/sema` after the first build. Use `["mcp"]` for
-Bootstrap and its Claims links. Independent Claims commands are available
-from the CLI with `--library claims`.
+Bootstrap. Use `["mcp", "--with-claims"]` to let the agent list and replay
+Claims too. The CLI has them without an option under `--library claims`.
 
 ```json
 {
@@ -53,9 +62,8 @@ PyNaCl installed. The launcher checks Ed25519 signatures. The compiled
 ## Keep using the Python MCP server
 
 Use Python for SQLite workspaces, database switching and registry sync.
-The checkout plugin uses Rust by default. Set `SEMA_RUNTIME=python` to
-keep a database selected with `sema use`. A configured `SEMA_DB_PATH`
-also selects Python by default.
+The Claude Code plugin starts this server in the plugin's own version. It
+uses the database selected with `sema use` or `SEMA_DB_PATH`.
 
 Add to your MCP client config (Claude Code, Cursor, VS Code, Claude Desktop):
 
@@ -118,7 +126,8 @@ An agent without `sema_claims` and `sema_replay_claim` should say so.
 
 The Python package includes coverage reports. For executable Claims,
 use Rust below or substitute `./sema-rattle-core` in the Linux package.
-The Bootstrap MCP tools are `sema_claims` and `sema_replay_claim`.
+Over MCP, start either agent with `mcp --with-claims` to offer
+`sema_claims` and `sema_replay_claim`.
 
 ```sh
 ./sema --library claims demo

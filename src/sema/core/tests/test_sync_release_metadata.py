@@ -1,4 +1,4 @@
-"""Regression tests for the MCP Registry's pinned launch recipe."""
+"""Regression tests for the pinned launch recipes of the MCP Registry and the plugin."""
 
 import importlib.util
 import json
@@ -49,7 +49,17 @@ def test_check_reports_all_drift_without_repairing_it(metadata_module, tmp_path,
     files = {
         "PYTHON_INIT": '__version__ = "0.5.4"\n',
         "MCP_INIT": '__version__ = "0.5.4"\n',
-        "PLUGIN_JSON": '{"version": "0.5.4"}\n',
+        "PLUGIN_JSON": json.dumps(
+            {
+                "version": "0.5.4",
+                "mcpServers": {
+                    "sema": {
+                        "command": "uvx",
+                        "args": ["--from", "semahash[mcp]==0.5.4", "sema", "mcp"],
+                    }
+                },
+            }
+        ),
         "UV_LOCK": '[[package]]\nname = "semahash"\nversion = "0.5.4"\n',
     }
     for key, text in files.items():
@@ -68,6 +78,8 @@ def test_check_reports_all_drift_without_repairing_it(metadata_module, tmp_path,
     monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py"])
     assert module.main() == 0
     assert all(p.read_bytes() != content for p, content in before.items())
+    plugin = json.loads(module.PLUGIN_JSON.read_text())
+    assert plugin["mcpServers"]["sema"]["args"][1] == "semahash[mcp]==0.5.5"
     monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py", "--check"])
     assert module.main() == 0
 

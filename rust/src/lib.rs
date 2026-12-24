@@ -285,6 +285,16 @@ impl Sema {
         Ok(self)
     }
 
+    /// Offer `sema_claims` and `sema_replay_claim` over MCP. No word needs a Claim,
+    /// so a connection starts without them until its operator asks.
+    pub fn with_claims_tools(mut self) -> Result<Self, String> {
+        if self.0.library != Library::Bootstrap {
+            return Err("Claims mappings require Bootstrap".into());
+        }
+        self.0.claims_tools = true;
+        Ok(self)
+    }
+
     /// Run one agent tool with JSON arguments and return its JSON result.
     /// For direct piping, verify_claim also accepts the raw create_claim output.
     pub fn call(&mut self, tool: &str, arguments: &str) -> Result<String, String> {

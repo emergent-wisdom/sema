@@ -9,6 +9,8 @@ pub struct Session {
     pub rows: Vec<Value>,
     pub reviews: Vec<coverage::Review>,
     pub policy: Option<crate::evidence::Policy>,
+    // Offer the optional Claims tools over MCP. Set by the operator, never by a peer.
+    pub claims_tools: bool,
     seen: Vec<String>,
     directory: Option<PathBuf>,
     pub library: Library,
@@ -111,6 +113,7 @@ impl Session {
             rows,
             reviews,
             policy: None,
+            claims_tools: false,
             seen: Vec::new(),
             directory,
             library,

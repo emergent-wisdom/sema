@@ -30,8 +30,17 @@ from sema.core.hashing import (
 from verification.rattle.definition_history import compiler_catalog, prior_edition
 
 
+CLAIMS = {"claims", "replay_claim"}
+# A plain Bootstrap server offers these. Its operator can add Claims or a policy.
+PLAIN = set(
+    "use reset_session graph_skeleton stats root search resolve lookup variant coverage "
+    "handshake tree propose_context verify_context coordinate tally check payload validate "
+    "mint".split()
+)
+
+
 @contextmanager
-def peer(binary, cwd, workspace=None, *, library=None):
+def peer(binary, cwd, workspace=None, *, library=None, claims=False):
     """Run one stdio MCP session and fail on transport errors or a stalled peer."""
     command = [binary]
     if library is not None:
@@ -39,6 +48,8 @@ def peer(binary, cwd, workspace=None, *, library=None):
     if workspace is not None:
         command.extend(["--workspace", workspace])
     command.append("mcp")
+    if claims:
+        command.append("--with-claims")
     with subprocess.Popen(
         command, cwd=cwd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8"
     ) as process:
@@ -64,11 +75,14 @@ def peer(binary, cwd, workspace=None, *, library=None):
             return reply["result"]
 
         def tool(name, *, error=False, **args):
+            # A closed tool refuses every call, so testing its refusals would show nothing.
+            assert claims or name not in CLAIMS, "Open this peer with claims=True"
             result = rpc("tools/call", {"name": "sema_" + name, "arguments": args})
             text = result["content"][0]["text"]
             assert result["isError"] is error, (name, serial, str(args)[:140], text[:240])
             return text if error else json.loads(text)
 
+        tool.rpc = rpc
         try:
             rpc(
                 "initialize",
@@ -555,6 +569,44 @@ def check_workspace(binary, cwd, bindings):
     print("Schema literals and keys survived unchanged. Payload spelling remained exact.")
 
 
+def check_claims_switch(binary, cwd):
+    """Claims stay closed until the operator asks, even to a client that knows their names."""
+
+    def offered(tool):
+        return {t["name"].removeprefix("sema_") for t in tool.rpc("tools/list", {})["tools"]}
+
+    for library, plain in ((None, PLAIN), ("agent-skills", PLAIN - {"tally", "mint"})):
+        with peer(binary, cwd, library=library) as tool:
+            assert offered(tool) == plain, (library, offered(tool) ^ plain)
+            for name in CLAIMS:
+                reply = tool.rpc(
+                    "tools/call", {"name": "sema_" + name, "arguments": {"ref": "Brakefade"}}
+                )
+                assert reply["isError"] and "--with-claims" in reply["content"][0]["text"], reply
+                # The short names of the command line must not open a way around the switch.
+                try:
+                    tool.rpc("tools/call", {"name": name, "arguments": {"ref": "Brakefade"}})
+                except AssertionError as refusal:
+                    assert "Unknown tool" in str(refusal), refusal
+                else:
+                    raise AssertionError(name + " bypassed the switch")
+    with peer(binary, cwd, claims=True) as tool:
+        assert offered(tool) == PLAIN | CLAIMS, offered(tool) ^ PLAIN
+        link = tool("claims", ref="Brakefade")["claims"][0]["link"]
+        pins = {key: link[key] for key in ("claim", "definition", "binding")}
+        assert tool("replay_claim", inputs={}, **pins)["binding_checked"] is True
+    for arguments in (
+        ["mcp", "--with-claim"],
+        ["mcp", "--with-claims", "extra"],
+        ["--library", "agent-skills", "mcp", "--with-claims"],
+    ):
+        run = subprocess.run(
+            [binary, *arguments], cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, timeout=30
+        )
+        assert run.returncode and not run.stdout and run.stderr, (arguments, run)
+    print("Offered Claims over MCP only after the operator asked for them.")
+
+
 def check_agent_skills(binary, cwd):
     path = ROOT / "libraries/agent-skills/cards.jsonl"
     exports = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
@@ -712,6 +764,7 @@ def main(binary):
             summaries = check_coverage(tool, cards, variants)
             check_predicates(tool, variants, RATTLE, cards, summaries)
             check_contexts(tool, cards, variants, ["Vote", "Quorum"])
+        check_claims_switch(binary, cwd)
         check_workspace(binary, cwd, bindings)
         check_agent_skills(binary, cwd)
 

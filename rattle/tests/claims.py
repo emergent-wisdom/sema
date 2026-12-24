@@ -165,14 +165,18 @@ def main(binaries):
         cwd = Path(work)
         query = cli(binaries, cwd)
         with ExitStack() as stack:
-            tools = [stack.enter_context(peer(b, cwd)) for b in binaries]
+            tools = [stack.enter_context(peer(b, cwd, claims=True)) for b in binaries]
             for tool in tools:
                 refusals(tool, query)
             exercise(tools)
         for binary in binaries:
             with peer(binary, cwd, library="agent-skills") as skills:
-                skills("claims", ref="EffectBarrier", error=True)
-                skills("replay_claim", **query, error=True)
+                for name, arguments in (
+                    ("claims", {"ref": "EffectBarrier"}),
+                    ("replay_claim", query),
+                ):
+                    call = {"name": "sema_" + name, "arguments": arguments}
+                    assert skills.rpc("tools/call", call)["isError"]
     print(
         "Both agents rejected stale or mixed references, invalid inputs and out-of-library replays."
     )

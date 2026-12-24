@@ -45,12 +45,14 @@ impl Peer {
     // The caller names the program. Peer messages and the environment never do.
     fn connect(name: &str, mut command: Command, policy: Option<&str>) -> Result<Self, String> {
         // A demo must never depend on the operator's real dock configuration.
-        command.env_remove("SEMA_EVIDENCE_POLICY");
+        command.arg("mcp").env_remove("SEMA_EVIDENCE_POLICY");
         if let Some(policy) = policy {
-            command.env("SEMA_EVIDENCE_POLICY", policy);
+            // The dock needs signed readings and Claims. A plain server offers neither.
+            command
+                .arg("--with-claims")
+                .env("SEMA_EVIDENCE_POLICY", policy);
         }
         let mut child = command
-            .arg("mcp")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -721,7 +723,7 @@ pub fn fourth_clamp_mixed(launcher: &Path) -> Result<(), String> {
     );
     println!("Ship    Rust     {RUST_SERVER} {native}");
     println!(
-        "Nell    Rattle   {RATTLE_SERVER} {external}   ·   {} mcp",
+        "Nell    Rattle   {RATTLE_SERVER} {external}   ·   {} mcp --with-claims",
         launcher.display()
     );
     println!();
@@ -734,6 +736,89 @@ pub fn fourth_clamp_mixed(launcher: &Path) -> Result<(), String> {
 
 pub fn run(library: Library) -> Result<(), String> {
     run_demo(library, false)
+}
+
+/// A scripted handoff. The received copy is edited in memory, never in a catalog.
+pub fn definition() -> Result<(), String> {
+    const WORD: &str = "ObjectionWindow";
+    const APPROVAL: &str = "Any separate requirement for explicit approval still applies.";
+    let mut a = Peer::start("A", Library::Bootstrap, None)?;
+    let mut b = Peer::start("B", Library::Bootstrap, None)?;
+    for peer in [&mut a, &mut b] {
+        if peer.tool("sema_root", json!({}))?["canonicalization"] != 3 {
+            return Err("Both agents must use canonicalization v3".into());
+        }
+    }
+    let agreed = a.tool("sema_lookup", json!({"ref":WORD}))?;
+    let id = agreed["sema_id"].as_str().ok_or("Missing agreed ID")?;
+    let mut copy = agreed.clone();
+    copy["invariants"]
+        .as_array_mut()
+        .ok_or("Missing invariants")?
+        .retain(|sentence| *sentence != APPROVAL);
+    println!("Sema  /  The missing approval");
+    println!("Two local programs follow a script. No AI model is running.");
+    println!("\nThe deadline passed. Nobody objected to archiving the folder.");
+    println!("A separate team policy requires the owner's approval. It hasn't arrived.");
+    println!("\nA  We agreed on {WORD}. Its ID is a hash of the definition.\n   {id}");
+
+    // B's library also holds the original, so comparing IDs alone would match.
+    // The received text itself has to fail.
+    let refused = b.rpc(
+        "tools/call",
+        json!({"name":"sema_validate", "arguments":{"card":copy}}),
+    )?;
+    if refused["isError"] != true
+        || !refused["content"][0]["text"]
+            .as_str()
+            .is_some_and(|text| text.contains("sema_id disagrees"))
+    {
+        return Err("Expected rejection of edited text under the original ID".into());
+    }
+    let fields = copy.as_object_mut().ok_or("Expected a card")?;
+    for label in ["sema_id", "sema_ref", "sema_stub"] {
+        fields.remove(label);
+    }
+    let revised = b.tool("sema_validate", json!({"card":copy}))?;
+    let other = revised["sema_id"].as_str().ok_or("Missing revised ID")?;
+    let compare = |id: &str| json!({"ref":id, "strict":true, "your_canonicalization":3});
+    if revised["valid"] != true
+        || other == id
+        || b.tool("sema_handshake", compare(other))?["verdict"] != "HALT"
+    {
+        return Err("Expected the changed definition to stop the handoff".into());
+    }
+    println!("B  I received a copy labeled with that ID. Its text gives a different one,");
+    println!("   so I can't use it for this agreement.\n   {other}");
+
+    let original = b.tool("sema_lookup", json!({"ref":id}))?;
+    let verified = b.tool("sema_validate", json!({"card":original}))?;
+    let sentences = |card: &Value| card["invariants"].as_array().cloned().unwrap_or_default();
+    let received = sentences(&copy);
+    let lost: Vec<_> = sentences(&original)
+        .into_iter()
+        .filter(|sentence| !received.contains(sentence))
+        .collect();
+    if verified["valid"] != true || verified["sema_id"] != id || lost != [APPROVAL] {
+        return Err("The local original could not be verified. Request the exact card.".into());
+    }
+    let matched = b.tool("sema_handshake", compare(id))?;
+    if matched["verdict"] != "PROCEED"
+        || matched["assurance"] != "full_hash"
+        || matched["full_sema_id"] != id
+        || matched["variant_checked"] != false
+    {
+        return Err("Expected agreement on the definition alone".into());
+    }
+    a.finish()?;
+    b.finish()?;
+    println!("B  I found the original in my own library and checked it against the agreed ID.");
+    println!("   The copy had lost one sentence.");
+    println!("   “{APPROVAL}”");
+    println!("   Without it, a passed deadline looks like permission.");
+    println!("\nBoth hold the agreed definition. No executable rule was checked.");
+    println!("Decision  HOLD. Wait for the owner's approval. No files were moved.");
+    Ok(())
 }
 
 fn run_demo(library: Library, clamp_only: bool) -> Result<(), String> {
