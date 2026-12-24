@@ -97,8 +97,37 @@ def test_schema_text_must_survive_normalization_at_validation_and_readback(schem
     assert not result["valid"]
     assert "NFC" in str(result["errors"])
     workspace.registry_manager.registry[card["handle"]] = card
-    assert "error" in workspace.lookup(card["sema_id"], raw=True)
+    # One such card stops a check of the whole library, so the answer names it.
+    assert "'DisplayStatus'" in workspace.lookup(card["sema_id"], raw=True)["error"]
     assert workspace.handshake(card["sema_id"], strict=True)["verdict"] == "HALT"
+
+
+def test_notes_inside_a_schema_may_use_line_breaks():
+    """`title`, `description` and `$comment` never decide whether a payload is valid."""
+    workspace = make_workspace()
+    note = "Assigned by the shop.\nNever  reused, not even for Re\u0301gle\u0301."
+    order_id = {"type": "string", "title": note, "description": note, "$comment": note}
+    card = _linked_card(
+        "OrderForm",
+        "Record one order.",
+        _meta={"path": ["Infrastructure", "Data Structures"], "tier": 2, "ring": 2},
+        data_schema={
+            "description": note,
+            "properties": {
+                "description": order_id,
+                "const": order_id,
+                "lines": {"items": order_id},
+            },
+        },
+    )
+    assert workspace.validate_pattern(card)["valid"]
+    workspace.registry_manager.registry[card["handle"]] = card
+    assert workspace.lookup(card["sema_id"], raw=True) == card
+    assert workspace.handshake(card["sema_id"], strict=True)["verdict"] == "PROCEED"
+
+    # The same key inside a literal is data that a payload has to match.
+    literal = {**card, "data_schema": {"const": {"description": note}}}
+    assert "NFC" in str(workspace.validate_pattern(literal)["errors"])
 
 
 def test_canonical_schema_text_does_not_restrict_ordinary_prose():

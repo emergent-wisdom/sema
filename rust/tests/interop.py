@@ -649,6 +649,36 @@ def check_workspace(binary, cwd, bindings):
             proposal = {**status, "data_schema": schema}
             tool("validate", pattern_json=json.dumps(proposal), error=True)
             tool("mint", card=proposal, error=True)
+        # A title or a description may run over several lines, as in schemas
+        # that a program generates. It never decides whether a payload is valid.
+        note = "Set by  the shop.\nNever Re\u0301gle\u0301 twice."
+        noted = {
+            **status,
+            "handle": "OrderForm",
+            "data_schema": {
+                "description": note,
+                "properties": {"description": {"type": "string", "title": note}},
+            },
+        }
+        assert tool("validate", pattern_json=json.dumps(noted))["valid"] is True
+        form = tool("mint", card=noted)
+        assert form["sema_id"] == generate_sema_hash(noted)["full_id"]
+        assert form["card"]["data_schema"] == noted["data_schema"]
+        assert tool("payload", ref=form["sema_id"], value={"description": "a"})["valid"] is True
+        assert tool("payload", ref=form["sema_id"], value={"description": 1})["valid"] is False
+
+        # Only {{name}} is a placeholder. Other braces are ordinary text.
+        for text, valid in (
+            ('Return {"a":{"b":1}}.', True),
+            ("Write {{ to open and }} to close.", True),
+            ("{{}} {{#if x}} {{two words}}", True),
+            ("Hold a {{vote}} first.", False),
+            ("Hold a {{{ vote }}} first.", False),
+        ):
+            braces = json.dumps({**card, "handle": "BraceText", "mechanism": text})
+            reply = tool("validate", pattern_json=braces, error=not valid)
+            assert not valid or reply["valid"] is True, reply
+
         minted = tool("mint", card=good)
         status_id = minted["sema_id"]
         assert status_id == generate_sema_hash(good)["full_id"]

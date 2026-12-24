@@ -266,17 +266,34 @@ class DependencyRefs(BaseModel):
         return keys
 
 
-def check_schema_text(value: Any) -> None:
-    """Keep JSON Schema's exact keys and literals stable under Sema normalization."""
+# Notes for a reader. They never decide whether a payload is valid.
+_SCHEMA_NOTES = {"title", "description", "$comment"}
+# These keywords hold a map from names to schemas, or data.
+_SCHEMA_NAMES = {"properties", "patternProperties", "definitions", "$defs", "dependencies"}
+_SCHEMA_DATA = {"const", "enum", "default", "examples"}
+
+
+def check_schema_text(value: Any, kind: str = "schema") -> None:
+    """Keep JSON Schema's exact names and literals stable under Sema normalization."""
     if isinstance(value, dict):
         for key, child in value.items():
             check_schema_text(key)
-            check_schema_text(child)
+            inner = "schema" if kind == "names" else kind
+            if kind == "schema":
+                if key in _SCHEMA_NOTES and isinstance(child, str):
+                    continue
+                if key in _SCHEMA_NAMES:
+                    inner = "names"
+                elif key in _SCHEMA_DATA:
+                    inner = "data"
+            check_schema_text(child, inner)
     elif isinstance(value, list):
         for child in value:
-            check_schema_text(child)
+            check_schema_text(child, kind)
     elif isinstance(value, str) and normalize_string(value) != value:
-        raise ValueError("data_schema keys and strings must already use NFC and Sema whitespace.")
+        raise ValueError(
+            "data_schema property names and literal values must already use NFC and Sema whitespace."
+        )
 
 
 class DataSchema(BaseModel):

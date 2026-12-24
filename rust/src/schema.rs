@@ -328,12 +328,29 @@ mod tests {
             r#"{"properties":{"status ":true}}"#,
             r#"{"required":["\tstatus"]}"#,
             r#"{"not":{"const":1e9999999999}}"#,
+            r#"{"default":"on  hold"}"#,
+            r#"{"const":{"description":"on  hold"}}"#,
+            r#"{"dependencies":{"status ":["reason"]}}"#,
+            r#"{"dependencies":{"status":["reason "]}}"#,
+            r#"{"format":"date "}"#,
         ] {
             assert!(
                 !crate::author::schema_ok(&parse(schema).unwrap()),
                 "{schema}"
             );
         }
+    }
+
+    #[test]
+    fn notes_inside_a_schema_may_use_line_breaks() {
+        let note = r#""Assigned by the shop.\nNever  reused, not even for Re\u0301gle\u0301.""#;
+        let one = format!(r#"{{"type":"string","title":{note},"description":{note}}}"#);
+        let schema = format!(
+            r#"{{"description":{note},"properties":{{"description":{one},"const":{one}}},"items":{one}}}"#
+        );
+        assert!(crate::author::schema_ok(&parse(&schema).unwrap()));
+        assert!(valid(&schema, r#"{"description":"a  b","const":"c"}"#));
+        assert!(!valid(&schema, r#"{"description":1}"#));
     }
 
     #[test]

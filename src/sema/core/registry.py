@@ -633,7 +633,10 @@ def verified_card_id(
     card: dict, handle: str, version: int | None, ref: str = "", registry: dict | None = None
 ) -> str:
     """Recompute the original definition before using a root or a dependency."""
-    check_schema_text(card.get("data_schema"))
+    try:
+        check_schema_text(card.get("data_schema"))
+    except ValueError as exc:
+        raise ValueError(f"Cannot use the definition of '{handle}'. {exc}") from exc
     if version is None:
         version = DEFAULT_CANONICALIZATION
     try:

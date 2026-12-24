@@ -129,7 +129,8 @@ fn subschema(value: &Value) -> bool {
 }
 
 // Schema literals and property names are compared exactly at execution.
-// Require the source to survive Sema text normalization unchanged.
+// Require them to survive Sema text normalization unchanged. A title or a
+// description never decides a payload, so ordinary prose rules apply there.
 fn stable_schema_text(value: &Value) -> bool {
     match value {
         Value::Str(s) => crate::identity::normalized(s) == *s,
@@ -144,7 +145,7 @@ fn stable_schema_text(value: &Value) -> bool {
 // Conservative subset of Draft 7 keywords used in Bootstrap. Reject
 // unsupported schema features instead of claiming full schema validation.
 pub fn schema_ok(schema: &Value) -> bool {
-    stable_schema_text(schema) && crate::schema::supported(schema) && schema_fields(schema)
+    crate::schema::supported(schema) && schema_fields(schema)
 }
 
 fn schema_fields(schema: &Value) -> bool {
@@ -157,8 +158,13 @@ fn schema_fields(schema: &Value) -> bool {
                 "object" | "array" | "string" | "integer" | "number" | "boolean" | "null" => {}
                 _ => return false,
             },
-            "description" | "title" | "format" => {
+            "description" | "title" => {
                 if value.text().is_none() {
+                    return false;
+                }
+            }
+            "format" => {
+                if value.text().is_none() || !stable_schema_text(value) {
                     return false;
                 }
             }
@@ -166,8 +172,8 @@ fn schema_fields(schema: &Value) -> bool {
                 let Value::Obj(props) = value else {
                     return false;
                 };
-                for (_, child) in props {
-                    if !subschema(child) {
+                for (key, child) in props {
+                    if crate::identity::normalized(key) != *key || !subschema(child) {
                         return false;
                     }
                 }
@@ -189,7 +195,7 @@ fn schema_fields(schema: &Value) -> bool {
                 let Value::Obj(deps) = value else {
                     return false;
                 };
-                if !deps.iter().all(|(_, names)| string_list(names)) {
+                if !stable_schema_text(value) || !deps.iter().all(|(_, names)| string_list(names)) {
                     return false;
                 }
             }
@@ -209,15 +215,23 @@ fn schema_fields(schema: &Value) -> bool {
                 let Value::List(items) = value else {
                     return false;
                 };
-                if items.is_empty() || !crate::schema::unique(items) {
+                if items.is_empty() || !stable_schema_text(value) || !crate::schema::unique(items) {
                     return false;
                 }
             }
-            "required" if string_list(value) => {}
+            "required" => {
+                if !string_list(value) || !stable_schema_text(value) {
+                    return false;
+                }
+            }
             "uniqueItems" if matches!(value, Value::Bool(_)) => {}
             // The one regex used by Bootstrap. Reject other patterns at mint.
             "pattern" if value.text() == Some(r"\S") => {}
-            "default" | "const" => {}
+            "default" | "const" => {
+                if !stable_schema_text(value) {
+                    return false;
+                }
+            }
             _ => return false,
         }
     }
@@ -354,18 +368,26 @@ fn bindings(
     Ok(names)
 }
 
+// Only a plain name between two pairs of braces is a placeholder. Other braces
+// are ordinary text. Nested JSON ends in two of them.
 fn placeholders(mut s: &str, unused: &mut Vec<String>, names: &[String]) -> Result<(), String> {
-    while let Some((before, rest)) = s.split_once("{{") {
-        let (raw, tail) = rest.split_once("}}").ok_or("Unclosed placeholder")?;
-        let key = raw.trim().to_string();
-        if before.contains("}}") || !names.contains(&key) {
-            return Err(format!("Malformed or undeclared placeholder {}", raw));
+    while let Some((before, rest)) = s.split_once("}}") {
+        s = rest;
+        let mut raw = before;
+        while let Some((_, inner)) = raw.split_once("{{") {
+            raw = inner;
+        }
+        let key = raw.trim_start_matches('{').trim().to_string();
+        if raw.len() == before.len()
+            || key.is_empty()
+            || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+        {
+            continue;
+        }
+        if !names.contains(&key) {
+            return Err(format!("Undeclared placeholder {}", raw));
         }
         unused.retain(|name| name != &key);
-        s = tail;
-    }
-    if s.contains("}}") {
-        return Err("Unexpected placeholder terminator".to_string());
     }
     Ok(())
 }
@@ -434,7 +456,7 @@ pub fn author(card: &Value, mint: bool, catalog: &[Value]) -> Result<String, Str
             }
             "data_schema" => {
                 if !schema_ok(value) {
-                    return Err("Unsupported or malformed data_schema. Keys and strings must already use NFC and Sema whitespace.".to_string());
+                    return Err("Unsupported or malformed data_schema. Property names and literal values must already use NFC and Sema whitespace.".to_string());
                 }
             }
             "parameters" => {
