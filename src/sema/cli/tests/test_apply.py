@@ -1252,6 +1252,24 @@ class TestExtendsVersionPins(unittest.TestCase):
         with patch("sema.cli.main.get_default_db_path", return_value=self.db_path):
             self.assertFalse(apply_changes(add_files=[str(path)], check_only=True))
 
+    def test_a_link_that_names_another_version_is_reported(self):
+        self._commit(self._card("Gate"))
+        current = self._active_ref("Gate")
+        for ref, moves in ((make_sema_id("Gate", "b"), True), (current, False)):
+            card = self._card("Door", "Pass the {{gate}}.", deps={"references": {"gate": ref}})
+            result, output = self._stage_and_run(card)
+            self.assertTrue(result)
+            self.assertEqual("Door names another version of Gate" in output, moves, output)
+            stored = json.loads((Path(self.patterns_dir) / "Door.json").read_text())
+            self.assertEqual(stored["dependencies"]["references"]["gate"], current)
+        # A word staged in the same batch gets its ID only now.
+        card = self._card(
+            "Door", "Pass the {{gate}}.", deps={"references": {"gate": make_sema_id("Gate", "b")}}
+        )
+        result, output = self._stage_and_run(self._card("Gate", "Another text."), card)
+        self.assertTrue(result)
+        self.assertNotIn("another version", output)
+
     def test_retarget_requires_explicit_option(self):
         parent = self._card("Parent")
         authored_parent_ref = make_sema_id("Parent", "b")

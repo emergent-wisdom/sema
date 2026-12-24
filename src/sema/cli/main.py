@@ -303,6 +303,23 @@ def apply_changes(
                             "in the committed vocabulary or staged batch."
                         )
 
+        # Ordinary links move to the version in this vocabulary. Name each link
+        # that states another one, since the meaning may differ.
+        for _file_path, pattern in add_patterns if not errors else []:
+            moved = set()
+            for links in (pattern.get("dependencies") or {}).values():
+                for ref in links.values():
+                    dependency = clean_handle(ref)
+                    stated = ref.partition("#")[2].rpartition(":")[2].lower()
+                    current = store.get_pattern_hash(dependency) or ""
+                    if dependency not in add_handles and not current.startswith(stated):
+                        moved.add(dependency)
+            if moved:
+                print(
+                    f"  ↻ {pattern['handle']} names another version of {', '.join(sorted(moved))}. "
+                    "Its links move to the version here. Read that version first."
+                )
+
     # 1c. Dependency graph check
     # Patterns being removed must not be referenced by patterns staying
     # (unless those references are also being re-added)
