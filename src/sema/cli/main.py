@@ -2828,9 +2828,11 @@ def main():
         resolve_graph(args.handle)
     elif args.command == "coverage":
         from ..core.coverage import coverage_report
+        from ..core.workspace import GraphWorkspace
 
+        active = GraphWorkspace(registry_manager=get_registry())
         try:
-            result = coverage_report(get_registry().registry, args.ref, args.depth)
+            result = coverage_report(active.registry, args.ref, args.depth, active.canonicalization)
         except ValueError as exc:
             print(str(exc), file=sys.stderr)
             ok = False

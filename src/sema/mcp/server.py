@@ -278,7 +278,8 @@ def sema_coverage(ref: str, depth: Annotated[int, Field(strict=True, ge=0)] = 0)
     workspace = _active_workspace()
     workspace.refresh()
     try:
-        return json.dumps(coverage_report(workspace.registry, ref, depth), indent=2)
+        report = coverage_report(workspace.registry, ref, depth, workspace.canonicalization)
+        return json.dumps(report, indent=2)
     except ValueError as exc:
         return json.dumps({"error": str(exc)})
 

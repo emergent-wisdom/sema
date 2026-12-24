@@ -145,6 +145,46 @@ def test_coverage_command(bootstrap, monkeypatch, capsys):
     assert "Think" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("interface", ["command", "mcp"])
+def test_a_replaced_id_is_explained_in_an_older_database(monkeypatch, capsys, tmp_path, interface):
+    """A database from 0.10.0 or earlier records its IDs under canonicalization 2."""
+    from sema.taxonomy_graph.graph_store import GraphStore
+
+    def word(handle, mechanism, **fields):
+        meta = {"path": ["Mind", "Reasoning"], "ring": 0, "tier": 1}
+        meta["supersedes"] = fields.pop("supersedes", [])
+        return {"handle": handle, "mechanism": mechanism, "gloss": "Kept.", "_meta": meta, **fields}
+
+    base = word("Base", "Decide.")
+    base_id = generate_sema_hash(base, canonicalization=2)["full_id"]
+    old = generate_sema_hash(word("Kept", "The rule before."), canonicalization=2)["full_id"]
+    # The two canonicalizations give this card different IDs.
+    kept = word("Kept", "Ask {{judge}}.", supersedes=[old])
+    kept["dependencies"] = {"references": {"judge": base_id}}
+    ids = {generate_sema_hash(kept, canonicalization=version)["full_id"] for version in (2, 3)}
+    assert len(ids) == 2
+    db = str(tmp_path / "older.db")
+    store = GraphStore(db)
+    store.set_canonicalization(2)
+    store.add_pattern(base)
+    store.add_pattern(kept)
+    manager = RegistryManager(db_path=db)
+    if interface == "mcp":
+        pytest.importorskip("mcp")
+        from sema.mcp import server
+
+        monkeypatch.setattr(server, "REGISTRY_MGR", manager)
+        answer = json.loads(server.sema_coverage(old))["error"]
+    else:
+        monkeypatch.setattr(cli, "_registry_manager", manager)
+        monkeypatch.setattr(sys, "argv", ["sema", "coverage", old])
+        with pytest.raises(SystemExit):
+            cli.main()
+        answer = capsys.readouterr().err
+    assert "is an older version of this word" in answer
+    assert manager.registry["Kept"]["sema_id"] in answer
+
+
 def test_mcp_coverage_uses_active_store_and_sees_changes(bootstrap, monkeypatch, tmp_path):
     pytest.importorskip("mcp")
     import shutil
