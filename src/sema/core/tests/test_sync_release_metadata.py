@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -41,6 +42,34 @@ def write_server_metadata(module, requirement, version="0.5.4"):
     }
     module.SERVER_JSON.write_text(json.dumps(data, indent=2) + "\n")
     return data
+
+
+def test_check_reports_all_drift_without_repairing_it(metadata_module, tmp_path, monkeypatch):
+    module = metadata_module
+    files = {
+        "PYTHON_INIT": '__version__ = "0.5.4"\n',
+        "MCP_INIT": '__version__ = "0.5.4"\n',
+        "PLUGIN_JSON": '{"version": "0.5.4"}\n',
+        "UV_LOCK": '[[package]]\nname = "semahash"\nversion = "0.5.4"\n',
+    }
+    for key, text in files.items():
+        path = tmp_path / key
+        path.write_text(text)
+        monkeypatch.setattr(module, key, path)
+    write_server_metadata(module, "semahash[mcp]==0.5.4")
+    monkeypatch.setattr(module, "read_pyproject_version", lambda: "0.5.5")
+    monkeypatch.setattr(module, "read_pattern_count", lambda _: 457)
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py", "--check"])
+    assert module.main() == 1
+    assert module.main() == 1
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py"])
+    assert module.main() == 0
+    assert all(p.read_bytes() != content for p, content in before.items())
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py", "--check"])
+    assert module.main() == 0
 
 
 @pytest.mark.parametrize("requirement", ["semahash", "semahash==0.5.4"])

@@ -7,7 +7,9 @@ script walks a scoped set of docs, finds every `Handle#stub` mention,
 looks up the current stub from data/vocabulary/*.json, and rewrites
 any mismatch.
 
-Scope: README.md, install.md, docs/**/*.md, skills/**/*.md.
+Also follow local links to headings in the generated vocabulary manual.
+Scope: README.md, install.md, docs/**/*.md, skills/**/*.md and the
+runtime and verification guides listed below.
 Out of scope: paper/, experiments/, tests/, source code — they may
 cite specific historical refs or use intentionally-invalid stubs.
 The generated vocabulary manual's "Supersedes (prior versions)" blocks
@@ -34,6 +36,10 @@ VOCAB_DIR = REPO_ROOT / "data" / "vocabulary"
 SCOPED_PATHS = [
     REPO_ROOT / "README.md",
     REPO_ROOT / "install.md",
+    REPO_ROOT / "verification" / "rattle" / "README.md",
+    REPO_ROOT / "libraries" / "agent-skills" / "introduction.md",
+    REPO_ROOT / "rust" / "README.md",
+    REPO_ROOT / "rattle" / "README.md",
     REPO_ROOT / "docs",
     REPO_ROOT / "skills",
 ]
@@ -47,6 +53,12 @@ SCOPED_SOURCE_FILES = [
 ]
 
 HASH_REF = re.compile(r"(?P<handle>[A-Z][A-Za-z0-9]+)#(?P<stub>[a-f0-9]{4,8})\b")
+# Markdown drops the punctuation from a heading such as "### Think#2c93".
+# Only rewrite links to this manual, never external or archived URLs.
+MANUAL_LINK = re.compile(
+    r"(?P<prefix>\]\((?:\.{1,2}/)*(?:docs/)?(?:manuals/)?vocabulary-design\.md#)"
+    r"(?P<name>[a-z][a-z0-9]*)(?P<stub>[a-f0-9]{4})(?=\))"
+)
 GENERATED_MANUAL = REPO_ROOT / "docs" / "manuals" / "vocabulary-design.md"
 HISTORICAL_MANUAL_HEADINGS = {"**Supersedes (prior versions).**"}
 
@@ -123,6 +135,15 @@ def rewrite_doc(
     in_pinned_block = False
     is_manual = path == GENERATED_MANUAL
 
+    def replace_anchor(m):
+        name, old = m["name"], m["stub"]
+        matches = [handle for handle in current if handle.lower() == name]
+        if len(matches) != 1 or current[matches[0]] == old:
+            return m[0]
+        handle = matches[0]
+        all_changes.append((handle, old, current[handle]))
+        return m["prefix"] + name + current[handle]
+
     for line in text.splitlines(keepends=True):
         stripped = line.strip()
 
@@ -150,7 +171,7 @@ def rewrite_doc(
                 continue
 
         new_line, changes = rewrite(line, current)
-        chunks.append(new_line)
+        chunks.append(MANUAL_LINK.sub(replace_anchor, new_line))
         all_changes.extend(changes)
 
     return "".join(chunks), all_changes

@@ -70,7 +70,7 @@ def _dump_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
-def sync_python_init(path: Path, version: str) -> bool:
+def sync_python_init(path: Path, version: str, *, write: bool = True) -> bool:
     text = path.read_text()
     updated, count = re.subn(
         r'^__version__\s*=\s*"[^"]+"',
@@ -83,11 +83,12 @@ def sync_python_init(path: Path, version: str) -> bool:
         sys.exit(f"sync_release_metadata: could not find __version__ in {path}")
     if updated == text:
         return False
-    path.write_text(updated)
+    if write:
+        path.write_text(updated)
     return True
 
 
-def sync_uv_lock(version: str) -> bool:
+def sync_uv_lock(version: str, *, write: bool = True) -> bool:
     text = UV_LOCK.read_text()
     updated, count = re.subn(
         r'(\[\[package\]\]\nname = "semahash"\nversion = ")[^"]+("\n)',
@@ -99,20 +100,22 @@ def sync_uv_lock(version: str) -> bool:
         sys.exit(f"sync_release_metadata: could not find editable semahash entry in {UV_LOCK}")
     if updated == text:
         return False
-    UV_LOCK.write_text(updated)
+    if write:
+        UV_LOCK.write_text(updated)
     return True
 
 
-def sync_plugin_json(version: str) -> bool:
+def sync_plugin_json(version: str, *, write: bool = True) -> bool:
     data = _load_json(PLUGIN_JSON)
     if data.get("version") == version:
         return False
     data["version"] = version
-    _dump_json(PLUGIN_JSON, data)
+    if write:
+        _dump_json(PLUGIN_JSON, data)
     return True
 
 
-def sync_server_json(version: str, pattern_count: int) -> bool:
+def sync_server_json(version: str, pattern_count: int, *, write: bool = True) -> bool:
     data = _load_json(SERVER_JSON)
     changed = False
 
@@ -159,7 +162,7 @@ def sync_server_json(version: str, pattern_count: int) -> bool:
         data["description"] = new_desc
         changed = True
 
-    if changed:
+    if changed and write:
         _dump_json(SERVER_JSON, data)
     return changed
 
@@ -177,15 +180,15 @@ def main() -> int:
     pattern_count = read_pattern_count(TAXONOMY_DB)
 
     changes: list[str] = []
-    if sync_python_init(PYTHON_INIT, version):
+    if sync_python_init(PYTHON_INIT, version, write=not args.check):
         changes.append(f"  src/sema/__init__.py → version={version}")
-    if sync_python_init(MCP_INIT, version):
+    if sync_python_init(MCP_INIT, version, write=not args.check):
         changes.append(f"  src/sema/mcp/__init__.py → version={version}")
-    if sync_plugin_json(version):
+    if sync_plugin_json(version, write=not args.check):
         changes.append(f"  .claude-plugin/plugin.json → version={version}")
-    if sync_server_json(version, pattern_count):
+    if sync_server_json(version, pattern_count, write=not args.check):
         changes.append(f"  server.json → version={version}, pattern_count={pattern_count}")
-    if sync_uv_lock(version):
+    if sync_uv_lock(version, write=not args.check):
         changes.append(f"  uv.lock → version={version}")
 
     if args.check and changes:
