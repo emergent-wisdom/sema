@@ -29,7 +29,7 @@ fn supplied(card: &Value, key: &str, expected: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn handle_ok(handle: &str) -> bool {
+pub fn handle_ok(handle: &str) -> bool {
     if handle.len() < 2 || handle.len() > 50 || !handle.as_bytes()[0].is_ascii_uppercase() {
         return false;
     }

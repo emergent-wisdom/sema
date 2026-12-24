@@ -704,6 +704,28 @@ fn result(item: &Match, graph: &Graph, rows: &[Value], labels: &[String]) -> Str
     format!("{{{}}}", attr.join(","))
 }
 
+fn id_char(c: char) -> bool {
+    c.is_ascii_alphanumeric() || "_#:-".contains(c)
+}
+
+// Ordinary text can hold C#, issue#42 or the fragment of a web address. A card
+// ID says sema: or mh:, or puts four or more characters after a card's name.
+fn card_id(run: &str, raw: &str, rows: &[Value]) -> bool {
+    let Some((name, rest)) = run.split_once('#') else {
+        return false;
+    };
+    let digest = rest.split_once('#').map(|p| p.0).unwrap_or(rest);
+    if name.starts_with("sema:") || digest.to_ascii_lowercase().starts_with("mh:") {
+        return true;
+    }
+    // A complete ID can also name a card that this library doesn't have.
+    let complete = run == raw
+        && crate::author::handle_ok(name)
+        && digest.len() <= 64
+        && digest.chars().all(|c| "0123456789abcdefABCDEF".contains(c));
+    digest.len() >= 4 && (complete || find(name, rows).is_some())
+}
+
 // An ID is a request for a particular card. Only unqualified text can
 // enter fuzzy ranking. Keep the original spelling all the way to resolve.
 fn exact(
@@ -719,17 +741,16 @@ fn exact(
     let bare_stub = name.is_empty()
         && suffix.len() == 4
         && suffix.chars().all(|c| "0123456789abcdefABCDEF".contains(c));
-    if !bare_stub && !suffix.contains('#') && !suffix.to_ascii_lowercase().starts_with("mh:") {
-        // Ordinary prose can mention C#, an issue #42 or a hashtag.
-        if name.trim_end() != name
-            || name.is_empty()
-            || (name == "C" && (suffix.is_empty() || suffix.trim_start() != suffix))
+    if !bare_stub {
+        if !raw
+            .split(|c: char| !id_char(c))
+            .any(|run| card_id(run, raw, rows))
         {
             return Ok(None);
         }
-    }
-    if suffix.contains('#') || raw.chars().any(|c| c.is_whitespace()) {
-        return Err("Search one card ID by itself. Keep the original ID intact.".to_string());
+        if suffix.contains('#') || !raw.chars().all(id_char) {
+            return Err("Search one card ID by itself. Keep the original ID intact.".to_string());
+        }
     }
     let mut ids = Vec::new();
     if bare_stub {

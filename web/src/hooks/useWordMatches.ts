@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
 import { useSearchPatterns, type SearchResult } from '@/hooks/useApi'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
-import { matchingExample, rankPatterns } from '@/lib/patternSearch'
+import { holdsReference, matchingExample, rankPatterns } from '@/lib/patternSearch'
 import type { Pattern } from '@/types/taxonomy'
 
 /** Search in the same order as the agent's keyword tool. Short name filters
  * and exact references stay local, including when a server is unavailable. */
 export function useWordMatches(patterns: Pattern[], text: string, layer?: string | null) {
   const query = text.trim()
-  const pinned = query.includes('#')
+  const pinned = useMemo(() => holdsReference(patterns, query), [patterns, query])
   const search = !pinned && query.length >= 3 ? query : ''
   const debounced = useDebouncedValue(search, 200)
   const ready = search === debounced

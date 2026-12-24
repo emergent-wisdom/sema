@@ -11,7 +11,7 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 after(() => vite.close())
-const { rankPatterns, matchesReference, matchingExample } = await vite.ssrLoadModule('/src/lib/patternSearch.ts')
+const { rankPatterns, holdsReference, matchesReference, matchingExample } = await vite.ssrLoadModule('/src/lib/patternSearch.ts')
 const pattern = (id, suffix) => ({
   id, handle: id + '#abcd', stub: 'abcd', hash: `sema:${id}#mh:SHA-256:abcd${suffix.repeat(60)}`,
 })
@@ -32,6 +32,19 @@ test('an incorrect full ID never becomes a name or short lookup', () => {
   for (const ref of [one.hash.slice(0, -1) + '1', one.hash.slice(0, -1),
                      one.hash.replace('SHA-256', 'other'), 'One#', 'One#abcd#abcd', 'One#ffff']) {
     assert.deepEqual(search(ref), [], ref)
+  }
+})
+
+test('ordinary text may contain a number sign', () => {
+  const cards = [{ ...one, gloss: 'Close issue#42' }, other]
+  for (const text of ['issue#42', 'F# parser', 'which C# library', 'main.py#L20 fails',
+                      'issue #42 and issue #43', 'https://example.org/a#part-two', '#planning']) {
+    assert.equal(holdsReference(cards, text), false, text)
+  }
+  assert.deepEqual(rankPatterns(cards, 'issue#42').map((r) => r.pattern.id), ['One'])
+  for (const text of ['#abcd', 'One#abcd', 'Missing#abcd', 'What is One#abcd?', 'sema:One#',
+                      'see #mh:SHA-256:abcd']) {
+    assert.equal(holdsReference(cards, text), true, text)
   }
 })
 

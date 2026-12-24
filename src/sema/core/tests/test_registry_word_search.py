@@ -84,12 +84,45 @@ def test_reference_search_stops_before_text_ranking_or_embeddings(monkeypatch):
         assert row["sema_id"] == current and row["reference_match"] == match
     with pytest.raises(ValueError, match="filter"):
         registry.search(current, layer="Physics")
-    for ref in (old, current[:-1], old + " or " + current, "What is " + old + "?"):
+    for ref in (
+        old,
+        current[:-1],
+        old + " or " + current,
+        "What is " + old + "?",
+        f"What is {card['sema_ref']}?",
+        f"({card['sema_ref']})",
+        card["sema_ref"] + "#",
+        "StateLock#zzzz",
+        "Nowhere#12ab",
+        "Nowhere#mh:SHA-256:12ab",
+        "sema:Care#",
+    ):
         with pytest.raises(ValueError):
             registry.search(ref)
     card["mechanism"] += " Edited."
     with pytest.raises(ValueError, match="does not match"):
         registry.search(current)
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "C#",
+        "F# parser",
+        "C#/.NET",
+        "issue #42",
+        "issue#1234",
+        "PR#12 is waiting",
+        "tickets #12 and #14",
+        "a#b",
+        "#planning",
+        "Break#42 is blocked",
+        "https://example.org/#section",
+    ],
+)
+def test_ordinary_text_may_contain_a_number_sign(registry, query):
+    assert registry._reference_results(query, None) is None
+    assert isinstance(registry.search(query, use_semantic=False), list)
 
 
 def test_a_question_finds_the_pattern_holding_its_words(registry):

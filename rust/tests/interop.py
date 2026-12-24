@@ -815,6 +815,34 @@ def check_discovery(tool, cards):
         assert again["matched_terms"] == hit["matched_terms"]
     tool("reset_session")
     assert tool("search", query="jvzqxrslk") == []
+    # Ordinary text may contain a number sign. A card ID stays by itself.
+    for query in (
+        "C#",
+        "F# parser",
+        "C#/.NET",
+        "issue #42",
+        "issue#1234",
+        "PR#12 is waiting",
+        "tickets #12 and #14",
+        "a#b",
+        "#planning",
+        "Task#42 is blocked",
+        "https://example.org/#section",
+    ):
+        assert isinstance(tool("search", query=query), list), query
+    care = cards["Care"]
+    for query in (
+        care["_meta"]["supersedes"][0],
+        care["sema_id"][:-1],
+        f"What is {care['sema_ref']}?",
+        f"({care['sema_ref']})",
+        care["sema_ref"] + "#",
+        "StateLock#zzzz",
+        "Nowhere#12ab",
+        "Nowhere#mh:SHA-256:12ab",
+        "sema:Care#",
+    ):
+        tool("search", query=query, error=True)
     for name, card in cards.items():
         links = card["_meta"].get("see_also")
         if links:

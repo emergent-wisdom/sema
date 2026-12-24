@@ -42,6 +42,20 @@ export function matchesReference(pattern: Pattern, ref: string): boolean {
   return /^[0-9a-f]{64}$/.test(hex) && pattern.hash === `sema:${pattern.id}#mh:SHA-256:${hex}`
 }
 
+// Tell a card ID from C#, issue#42 or a web address by the agents' rule. An ID
+// says sema: or mh:, or puts four or more characters after a card's name.
+export function holdsReference(patterns: Pattern[], query: string): boolean {
+  if (/^#[0-9a-f]{4}$/i.test(query)) return true
+  return query.split(/[^A-Za-z0-9_#:-]/).some((run) => {
+    const [name, digest] = run.split('#')
+    if (digest === undefined) return false
+    if (/^sema:/i.test(name) || /^mh:/i.test(digest)) return true
+    // A complete ID can also name a card that isn't here.
+    const complete = run === query && /^[A-Z][A-Za-z0-9]{1,49}#[0-9A-Fa-f]{4,64}$/.test(run)
+    return digest.length >= 4 && (complete || patterns.some((p) => p.id === name))
+  })
+}
+
 function searchableHandle(pattern: Pattern): string {
   return `${pattern.id} ${pattern.handle.split('#')[0]}`
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -51,7 +65,7 @@ function searchableHandle(pattern: Pattern): string {
 export function rankPatterns(patterns: Pattern[], rawQuery: string): RankedPattern[] {
   const query = rawQuery.trim().toLowerCase().replace(/\s+/g, ' ')
   if (query.length < 2) return []
-  if (query.includes('#')) {
+  if (holdsReference(patterns, rawQuery.trim())) {
     return patterns.filter((p) => matchesReference(p, rawQuery)).map((pattern) => ({ pattern, score: 1 }))
   }
 

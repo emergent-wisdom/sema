@@ -596,7 +596,14 @@ fn a_reference_in_search_never_turns_into_a_different_edition() {
         .call("sema_search", &hidden)
         .unwrap_err()
         .contains("filters"));
-    for query in ["C#", "C# parser", "issue #42", "#planning"] {
+    for query in [
+        "C#",
+        "C#/.NET",
+        "issue #42",
+        "issue#42",
+        "#planning",
+        "PR#12 is waiting",
+    ] {
         assert!(call(&mut s, "sema_search", json!({"query":query})).is_array());
     }
 }

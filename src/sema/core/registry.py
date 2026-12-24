@@ -561,6 +561,20 @@ def _word_match(stems: tuple[str, ...], word: str) -> float:
     return 0.0
 
 
+def _card_id(run: str, query: str, registry: dict) -> bool:
+    """Tell a card ID in a search from C#, issue#42 or the fragment of a web address.
+
+    A card ID says ``sema:`` or ``mh:``, or puts four or more characters after a card's name.
+    """
+    name, _, digest = run.partition("#")
+    digest = digest.partition("#")[0]
+    if name.startswith("sema:") or digest.lower().startswith("mh:"):
+        return "#" in run
+    # A complete ID can also name a card that this library doesn't have.
+    complete = run == query and re.fullmatch(r"[A-Z][A-Za-z0-9]{1,49}#[a-fA-F0-9]{4,64}", run)
+    return len(digest) >= 4 and (bool(complete) or name in registry)
+
+
 def definition_links(card: dict, handle: str) -> list[str]:
     """Keep distinct pins, even when two aliases name the same handle."""
     groups = card.get("dependencies", {})
@@ -1024,16 +1038,12 @@ class RegistryManager:
             return None
         name, _, suffix = ref.partition("#")
         bare_stub = not name and re.fullmatch(r"[a-fA-F0-9]{4}", suffix)
-        if not bare_stub and "#" not in suffix and not suffix.lower().startswith("mh:"):
-            # Keep ordinary questions about an issue #42, a hashtag or C# searchable.
-            if (
-                not name
-                or name[-1].isspace()
-                or (name == "C" and (not suffix or suffix[0].isspace()))
-            ):
+        if not bare_stub:
+            runs = re.split(r"[^A-Za-z0-9_#:-]", ref)
+            if not any(_card_id(run, ref, self.registry) for run in runs):
                 return None
-        if "#" in suffix or any(c.isspace() for c in ref):
-            raise ValueError("Search one card ID by itself. Keep the original ID intact.")
+            if "#" in suffix or len(runs) > 1:
+                raise ValueError("Search one card ID by itself. Keep the original ID intact.")
         handle = name.removeprefix("sema:")
         registry = self.registry
         version = (

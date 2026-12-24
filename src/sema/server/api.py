@@ -461,7 +461,11 @@ def get_hosted_workspace(workspace_id: str):
 def search_hosted_workspace(workspace_id: str, q: str, semantic: bool = True):
     """Search patterns inside one registered workspace."""
 
-    return _resolve_hosted_workspace(workspace_id).search(q, use_semantic=semantic)
+    workspace = _resolve_hosted_workspace(workspace_id)
+    try:
+        return workspace.search(q, use_semantic=semantic)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/workspaces/{workspace_id}/patterns/{handle}")
@@ -567,7 +571,10 @@ def list_patterns(category: str | None = None, layer: str | None = None, q: str 
 
     # If search query provided, use search
     if q:
-        return registry.search(q)
+        try:
+            return registry.search(q)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     results = []
     for handle, raw_data in registry.registry.items():
