@@ -171,7 +171,7 @@ to check, before any real money moves.
 Rattle builds only for x86-64 Linux, so the payments above come from Python
 copies of the three programs. [The tests](test_exchange.py) compile the Rattle
 code as plain Rust and check that both give the same answers. They also try
-each program against its contract on about 3,000 inputs. Only a proof covers
+each program against its contract on 1,500 to 3,000 inputs. Only a proof covers
 all of them.
 
 The last line of the output says whether the Rattle compiler has checked

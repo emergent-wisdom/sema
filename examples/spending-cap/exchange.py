@@ -144,7 +144,10 @@ class Sema:
 
     def canonicalization(self):
         """Return the version of the rules that turn a card into an ID. Both agents need the same."""
-        return self.tool("sema_handshake", ref="SpendingCap")["canonicalization"]
+        answer = self.tool("sema_handshake", ref="SpendingCap")
+        if "canonicalization" not in answer:
+            raise RuntimeError("This Sema is too old. Run: pip install --upgrade 'semahash[mcp]'")
+        return answer["canonicalization"]
 
     def holds(self, full_id, canonicalization):
         """Ask this library whether it has exactly the card that another agent means."""

@@ -64,6 +64,12 @@ class Exchange(unittest.TestCase):
     def agent(self, program):
         return exchange.Agent(program, self.server())
 
+    def test_an_old_sema_is_named_as_the_reason(self):
+        """Sema 0.10.0 and earlier don't say which rules they turn a card into an ID with."""
+        old = mock.Mock(**{"tool.return_value": {"verdict": "PROVIDE_HASH"}})
+        with self.assertRaisesRegex(RuntimeError, "too old.*pip install --upgrade"):
+            exchange.Sema.canonicalization(old)
+
     def test_page_shows_what_the_script_prints(self):
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
