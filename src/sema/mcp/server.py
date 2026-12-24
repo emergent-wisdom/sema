@@ -726,9 +726,12 @@ def _sema_mint(pattern_json: str) -> str:
             - handle: PascalCase name (e.g., "MyPattern")
             - mechanism: How the pattern works
             - gloss: One-line summary
+            - _meta: path (layer and category), ring and tier
             Recommended: invariants, preconditions, postconditions,
-            failure_modes, dependencies, _meta.path (layer and category),
-            _meta.ring, and _meta.tier
+            failure_modes and dependencies
+
+    A card with a handle that exists here replaces that word. The answer then
+    names the ID it replaced.
 
     Returns:
         JSON with the minted pattern's sema_id, or validation errors.

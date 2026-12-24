@@ -277,6 +277,18 @@ def check_replaced_ids(binary, cwd, cards):
     print(f"Refused all {count} replaced IDs and named the current word for each.")
 
 
+def check_guide_handshake(tool):
+    """The agents' guide prints one strict handshake. Its ID and rule digest must be current."""
+    guide = (ROOT / "rust/README.md").read_text(encoding="utf-8")
+    message = json.loads(guide.split("./sema handshake '", 1)[1].split("'", 1)[0])
+    answer = tool("handshake", **message)
+    assert answer["verdict"] == "PROCEED" and answer["variant_checked"], answer
+    first = message["your_variant"][0]
+    assert f"initial `{first}` in the rule digest to `0`" in guide
+    message["your_variant"] = "0" + message["your_variant"][1:]
+    assert tool("handshake", **message)["verdict"] == "CONTRACT_MISMATCH"
+
+
 def check_alias_bindings(tool, cards):
     # Swapping targets under role aliases is invisible to v2 but changes v3.
     a, b = cards["Vote"]["sema_id"], cards["Quorum"]["sema_id"]
@@ -952,6 +964,7 @@ def main(binary):
             check_discovery(tool, cards)
             check_catalog(tool, cards, identities, roots)
             check_alias_bindings(tool, cards)
+            check_guide_handshake(tool)
             status = tool("use")
             assert status["source"] == "Bootstrap" and status["compiled"] == len(cards)
             variants = check_variants(tool, cards, RATTLE)

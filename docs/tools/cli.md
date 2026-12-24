@@ -661,7 +661,7 @@ Forward dependency violations: '{{tool_invoke}}' used in 'mechanism' but not dec
 ### Empty Field Violation
 
 ```
-EMPTY FIELD RULE VIOLATION: dependencies = {}
+Empty dependency category 'references'. Omit the field instead of using empty dict.
 ```
 
 **Fix:** Delete the field entirely. If a pattern has no dependencies, omit the `dependencies` block.

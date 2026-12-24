@@ -269,15 +269,15 @@ identifies the definition. The separate digest identifies the agreed rule.
 
 ```sh
 ./sema handshake '{
-  "ref": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-  "mode": "strict",
+  "ref": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+  "strict": true,
   "your_canonicalization": 3,
-  "your_variant": "25e6b4323fbae8a15dbad23ec0b25b8d04950ee3fc924c081d1c71f7202c3db0"
+  "your_variant": "d7d6559dcd1ee18e346cd945c6dad3bd9709279112af21d9c7d1a8f18729d911"
 }'
 ```
 
 Look for `"verdict":"PROCEED"` and `"variant_checked":true`. Change the
-initial `2` in the rule digest to `0` and repeat. The definition still matches,
+initial `d` in the rule digest to `0` and repeat. The definition still matches,
 but the verdict becomes `CONTRACT_MISMATCH`. In a real session, take both
 values from the incoming proposal. A locally constructed message like this
 one only tests the comparison. Neither digest authenticates the sender.
@@ -357,8 +357,8 @@ with this command.
 SEMA_DISABLE_MINT=true ./sema mcp
 ```
 
-The server uses newline-delimited JSON-RPC over stdio with an 8 MiB request
-limit. Call `tools/list` for the active tool schemas. CLI names omit the `sema_`
+The server uses newline-delimited JSON-RPC over stdio. A request longer than
+8 MiB ends it. Call `tools/list` for the active tool schemas. CLI names omit the `sema_`
 prefix. Use `Sema::open` or `Sema::agent_skills` in Rust, then `Sema::call`
 or `Sema::rpc`. `Sema::open(None)?.with_claims_tools()?` also offers the
 Claims tools over `rpc`.
@@ -366,7 +366,7 @@ Claims tools over `rpc`.
 | Agent task | How it works |
 | --- | --- |
 | Discover cards | `search` uses keywords. `lookup`, `resolve`, `tree`, `graph_skeleton`, `stats` and `root` inspect definitions, dependencies and identities. |
-| Agree on one rule | Supply a full `ref` received from the peer, `mode: "strict"`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
+| Agree on one rule | Supply a full `ref` received from the peer, `strict: true`, `your_canonicalization: 3` and the peer's `your_variant` digest to `handshake`. Require both `PROCEED` and `variant_checked: true`. A matching short reference alone cannot establish rule agreement. |
 | Agree on several rules | Pass the entire `propose_context` result as `context` to `verify_context`. Use `coordinate` with that proposal and one observation per handle. A legacy short context hash only detects drift. |
 | Evaluate evidence | `variant` exposes the predicate and its limits. `check` evaluates typed inputs. `payload` requires a card with a data schema. |
 | Ask a separate question | Started with `mcp --with-claims`, `claims` lists the optional questions linked to a word and `replay_claim` evaluates one pinned link on supplied values. |
@@ -383,7 +383,16 @@ workspace records. Keep the directory and matching binary together and use
 a fresh directory for a new edition. Additional cards have no compiled rule
 and cannot join a verified rule batch. They also leave the full library's
 `variant_catalog_sha256` unset. Agents can still agree on a subset of the
-built-in cards. Python SQLite stores remain separate.
+built-in cards. A context with one of your own words halts, also in the short
+form. Compare such words one by one with `handshake`. Python SQLite stores
+remain separate.
+
+The Python server differs in a few answers. It compares contexts by definition
+only, so they can contain your own words. A second definition under an existing
+handle replaces the word there and is refused here. Python accepts every
+Draft 7 schema and still tolerates `null` in optional fields. The
+[specification](../docs/specification/schema.md) says which Unicode data each
+agent uses.
 
 ## Where verification stops
 

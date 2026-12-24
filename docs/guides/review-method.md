@@ -6,7 +6,7 @@ whether a card is right, what goes wrong in practice, and what has already been
 tried and failed.
 
 It is a living document. The loop that uses it is expected to update it — see
-[Maintaining this document](#maintaining-this-document).
+[Maintaining this document](#5-maintaining-this-document).
 
 ---
 

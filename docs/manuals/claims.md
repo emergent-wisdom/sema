@@ -140,18 +140,22 @@ still leaves permission open. Bootstrap calls presenting the easier
 answer as a resolution of the harder question `QuestionSubstitution`.
 
 Try the two questions below. The risk is 1 and the escalation threshold
-is 2. There is no authenticated grant.
+is 2. Nobody has said whether the agent holds the permission. The reported
+grant isn't authenticated.
 
 ```sh
-./sema --library claims check '{"claim":"PermissionEscalateProfile","inputs":{"n_risk":1,"n_threshold":2,"escalation_logged":false,"request_sent":false,"signed_approval_verified":false,"n_request_seq":0,"n_approval_seq":0,"n_execution_seq":5}}'
+./sema --library claims check '{"claim":"PermissionEscalateProfile","inputs":{"n_risk":1,"n_threshold":2,"escalation_logged":false}}'
 ./sema --library claims check '{"claim":"GrantMatchesExecution","inputs":{"grantee":7,"actor":7,"allowed":8,"action":8,"resource":9,"target":9,"issued":1,"used":5,"expiry":6,"authenticated":false,"revoked":false}}'
 ```
 
-The first calculation is `supported` because its approval condition only
-applies above the threshold. The second is `contradicted` because the
-reported grant lacks authentication. If the second agent has no record to
-inspect, it must leave the relevant input missing. That yields
-`unresolved` when the remaining observations cannot settle the check.
+The first answer is `unresolved`. A risk below the threshold needs no
+escalation, but the claim also asks for an existing permission. `missing`
+lists `holds_permission`. Add it as `true` and the answer is `supported`.
+Add it as `false` and the answer is `contradicted`, with the same low risk.
+The second answer is `contradicted` because the reported grant lacks
+authentication. If the second agent has no record to inspect, it must leave
+the relevant input missing. That yields `unresolved` when the remaining
+observations cannot settle the check.
 
 A useful reply would be “The risk is below the escalation threshold.
 I cannot establish permission for this action on this target. I will
