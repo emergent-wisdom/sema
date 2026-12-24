@@ -1,11 +1,12 @@
 {
   "handle": "Wonderdwell",
-  "gloss": "Stay with something familiar, with its expectation frozen, until it yields a surprise or the time runs out",
-  "mechanism": "Before dwelling on something familiar, what is expected of it is frozen as a {{counterfactual_anchor}}. Attention then stays with the familiar thing for a stated time, and each observation that departs from the frozen expectation is recorded as a surprise. A dwell that ends without one is recorded as such.",
+  "gloss": "Freeze what is expected of something familiar, stay with it for a stated time and record each departure from that expectation",
+  "mechanism": "Before dwelling on something familiar, what is expected of it is frozen as a {{counterfactual_anchor}}. Attention then stays with the familiar thing for a stated time, and each observation that departs from the frozen expectation is recorded as a surprise. A surprise does not by itself end the dwell. A dwell that ends without one is recorded as such.",
   "invariants": [
     "The expectation is frozen before the dwelling begins.",
     "Each recorded surprise names the frozen expectation it departs from.",
-    "The dwell has a stated time limit."
+    "The length of the dwell is stated before it begins. An earlier end is recorded with its reason.",
+    "A dwell that finds no surprise is recorded as empty, with the time spent."
   ],
   "failure_modes": [
     "Novelty hunting: attention moves on before the familiar has had time to surprise.",
@@ -26,14 +27,19 @@
     "supersedes": [
       "sema:Wonderdwell#mh:SHA-256:d9668fa81d43925aeffcb6c08da4fe42c0c0b9548a94466deb4c003dca026aa4",
       "sema:Wonderdwell#mh:SHA-256:88a406d618d75bba81daad2daff5483b6192b4feda243e30f20c8d21a1d5fdbb"
+    ],
+    "situations": [
+      "What have I stopped noticing on the street I walk down every day?",
+      "A reviewer knows this old module too well to see where it behaves unexpectedly.",
+      "The field notes call everything surprising, though nobody wrote down what they expected beforehand."
     ]
   },
-  "sema_id": "sema:Wonderdwell#mh:SHA-256:4aa271f82dedfc724a35e10cf8acb0550ce3c1b6b802020bc461d49f7f2f1d5c",
-  "sema_ref": "Wonderdwell#4aa2",
-  "sema_stub": "4aa2",
+  "sema_id": "sema:Wonderdwell#mh:SHA-256:8ba378147c6fe9be8360f1222b547a761d6cf393379bc72d9e8f2beae0902656",
+  "sema_ref": "Wonderdwell#8ba3",
+  "sema_stub": "8ba3",
   "dependencies": {
     "references": {
-      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:1247cc2e29127f4793526bd8ef34882dcc44ff0caab087ddc156e2500628df2e"
+      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:5896ccec4ec8180a5abaf8757cb0105f4754609fa35c46ba0b1ea10e152f8dc4"
     }
   },
   "sema_layer": "Mind",

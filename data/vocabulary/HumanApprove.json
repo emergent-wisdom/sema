@@ -23,9 +23,9 @@
   ],
   "invariants": [
     "Presents the proposed {{task}}, its rationale and its risk assessment before asking.",
-    "Block execution pending the human reply or timeout. Proceed only on timely affirmative consent by the authorized human for the exact proposed action.",
+    "Block execution pending the human reply or timeout. Proceed only on timely affirmative consent by the authorized human for the exact proposed action. One approval permits one execution unless the approved proposal states otherwise.",
     "When challenge_required, proceeding also requires a matching challenge bound to this request.",
-    "Logs every approval and rejection with a timestamp and a rationale, in the {{audit}} trail.",
+    "Log every approval, rejection and timeout with a timestamp and the rationale presented, plus any reason the human gave, in the {{audit}} trail.",
     "On timeout the action does not proceed: silence is not consent."
   ],
   "_meta": {
@@ -41,18 +41,23 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The bank wants my explicit okay before sending this large transfer.",
+      "Does a person have to say yes before the agent can deploy?",
+      "Managers get so many sign-off requests that they click yes without reading."
     ]
   },
-  "sema_id": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
-  "sema_ref": "HumanApprove#3134",
-  "sema_stub": "3134",
+  "sema_id": "sema:HumanApprove#mh:SHA-256:bf9666f6f029b2ecf8ce97214057dad05c14674f6fec51e35f4304373082c143",
+  "sema_ref": "HumanApprove#bf96",
+  "sema_stub": "bf96",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

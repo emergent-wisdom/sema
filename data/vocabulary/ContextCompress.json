@@ -2,9 +2,9 @@
   "handle": "ContextCompress",
   "mechanism": "Use {{compress}} to reduce a {{context}} while preserving critical {{state}}, including active {{constraint}}s and unresolved goals. If no adequate reduction is found, report that and keep the original available.",
   "gloss": "Semantic compression for long-running contexts",
-  "sema_id": "sema:ContextCompress#mh:SHA-256:63b7f495c2975baaa0b39020f1795c81b8a37d883cc9724dd6b66d2ed9b74a90",
-  "sema_ref": "ContextCompress#63b7",
-  "sema_stub": "63b7",
+  "sema_id": "sema:ContextCompress#mh:SHA-256:7501f27206a9e6c952507e6af613c95137829f72794244274d9dd71fff3157d7",
+  "sema_ref": "ContextCompress#7501",
+  "sema_stub": "7501",
   "_meta": {
     "ring": 0,
     "tier": 1,
@@ -16,11 +16,16 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "This long project chat needs a shorter recap that keeps every open question.",
+      "The agent is running out of context window but still has unfinished goals.",
+      "After the conversation was summarized, the assistant forgot the user's no-dairy rule."
     ]
   },
   "invariants": [
     "A successful pass reduces the {{context}} token count by at least min_reduction as a fraction of the original, using the same counting method.",
-    "Retains every active {{constraint}} and every unresolved goal.",
+    "Retains every active {{constraint}} and every unresolved goal without changing what it requires.",
     "Re-evaluates which constraints are active and which goals unresolved on each pass."
   ],
   "parameters": [
@@ -32,15 +37,15 @@
     }
   ],
   "failure_modes": [
-    "Silent over-compression: a discarded {{constraint}} surfaces only when a later step violates it.",
+    "Silent over-compression: a discarded or weakened {{constraint}} surfaces only when a later step violates it.",
     "Stale activeness: a pass reuses an earlier pass's list of active constraints instead of recomputing it, so a lapsed constraint is preserved and a new one is dropped."
   ],
   "dependencies": {
     "references": {
-      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "compress": "sema:Compress#mh:SHA-256:7c93cb54d17f3af45322a2ecb42864de07b959c0935ef88b5ceceb3c9b5d1b2a",
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

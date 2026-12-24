@@ -17,6 +17,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "We have two ovens and five dishes that all need baking at once.",
+      "Several agents compete for a limited pool of database connections.",
+      "The same meeting room was promised to two teams at the same hour."
     ]
   },
   "data_schema": {
@@ -65,12 +70,12 @@
       }
     }
   },
-  "sema_ref": "Resource#9fe9",
-  "sema_id": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393",
-  "sema_stub": "9fe9",
+  "sema_ref": "Resource#26d5",
+  "sema_id": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3",
+  "sema_stub": "26d5",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e"
     }
   },
   "sema_layer": "Infrastructure",

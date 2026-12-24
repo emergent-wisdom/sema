@@ -1,11 +1,11 @@
 {
   "handle": "Trace",
-  "mechanism": "A primitive for Provenance and Lineage. Attaches a chronological history log to a target entity. Each recorded modification appends a new immutable record to its trace, enabling auditability, debugging, and causal reasoning. Coverage may be partial: a trace guarantees the ordering and immutability of the records it holds, not that every modification reached it.",
+  "mechanism": "An append-only log attached to an entity. Each recorded event, such as a change, decision, action or observation, adds an immutable entry. The entries preserve recording order. Coverage can be incomplete.",
   "gloss": "Record the lineage or provenance of a target",
   "failure_modes": [
     "Unattributable record: an entry cannot be tied to whoever produced it.",
     "Unbounded growth: an append-only log only grows. Expiry would contradict Immutability, so truncation or archival is a separate concern.",
-    "Silent gap: a modification occurs without a record, so the absence of an entry is not evidence that nothing happened."
+    "A gap in the log is mistaken for evidence that nothing happened."
   ],
   "invariants": [
     "Recording order: entries are appended in nondecreasing log sequence, independently of event time.",
@@ -23,11 +23,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Who owned this painting before, and what was done to it along the way?",
+      "Where did this dataset come from, and which changes has it been through?",
+      "Nothing was logged that day, so they concluded nothing had happened."
     ]
   },
-  "sema_id": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960",
-  "sema_ref": "Trace#eb7e",
-  "sema_stub": "eb7e",
+  "sema_id": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d",
+  "sema_ref": "Trace#b884",
+  "sema_stub": "b884",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

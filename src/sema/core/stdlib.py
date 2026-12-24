@@ -42,7 +42,7 @@ class SemaPattern:
 
 class SpectralTune(SemaPattern):
     """
-    Handle: SpectralTune#5720
+    Handle: SpectralTune#47d7
     Invariant: Receiver.context_hash == Sender.context_hash
     """
 
@@ -67,7 +67,7 @@ class SpectralTune(SemaPattern):
 
 class StateLock(SemaPattern):
     """
-    Handle: StateLock#e585
+    Handle: StateLock#fbdc
     Invariant: State S cannot be modified without Sign(A) + Sign(B)
     """
 
@@ -132,7 +132,7 @@ class GateParsimony(SemaPattern):
 
 class ProphetFanOut(SemaPattern):
     """
-    Handle: ProphetFanOut#8711
+    Handle: ProphetFanOut#92e9
     Invariant: generation obeys the declared breadth or stopping rule
     """
 

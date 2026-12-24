@@ -4,7 +4,9 @@
   "mechanism": "Record each active direction\u2019s result for the review period, including no result. Rank the directions, for example with {{prioritize}}, then decide how to allocate effort.",
   "invariants": [
     "Each active direction records the result its last period produced.",
-    "For each direction with no result, record one choice for the next period. Increase effort or pause it with a stated restart condition."
+    "For each direction with no result, record one choice for the next period. Increase effort, pause it with a stated restart condition, close it, or continue unchanged with a stated reason and a date by which a result is expected.",
+    "If the expected date passes without a result, reassess. Continue unchanged only with new grounds and a new date. Otherwise increase effort, pause or close.",
+    "Each review checks the restart conditions of paused directions."
   ],
   "failure_modes": [
     "Thin spread: every direction gets a little effort and none advances.",
@@ -25,14 +27,19 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:StalledDirectionReview#mh:SHA-256:aa6a91d4e7a3031157c0d131857f63e3b8b1c7c01560e71474e6da3f4d1dbef1"
+    ],
+    "situations": [
+      "I have seven side projects and none has moved in months.",
+      "An agent juggles ten research threads and reports no findings on most of them.",
+      "We paused that project last year and nobody has looked at it since."
     ]
   },
-  "sema_id": "sema:StalledDirectionReview#mh:SHA-256:568a7ea55dacf3384b45fccaae471cef7a878817c97576a77f23ff76db9410b7",
-  "sema_ref": "StalledDirectionReview#568a",
-  "sema_stub": "568a",
+  "sema_id": "sema:StalledDirectionReview#mh:SHA-256:4e42676e9fbd6ded130424508941a686db513361768d426d47140924cf8d294f",
+  "sema_ref": "StalledDirectionReview#4e42",
+  "sema_stub": "4e42",
   "dependencies": {
     "references": {
-      "prioritize": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3"
+      "prioritize": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc"
     }
   },
   "sema_layer": "Mind",

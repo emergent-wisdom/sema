@@ -1,11 +1,12 @@
 {
   "handle": "Twoledger",
   "gloss": "Adopt a perspective for what it opens, and check its claims on a separate ledger",
-  "mechanism": "When a perspective is chosen for the questions, options or moves it opens, that reason is recorded as its yield. Every claim the perspective makes is entered separately, at the assurance it has earned through its own {{check}}, graded as in {{epistemic_cascade}}. Adopting the perspective, working inside it, and the value of what it opened never raise the assurance of its claims. A perspective may be kept for its yield while some of its claims stand falsified.",
+  "mechanism": "When a perspective is chosen for the questions, options or moves it opens, that reason is recorded as its yield. Every claim the perspective makes is entered separately, at the assurance earned through a {{check}} of that claim or of the claims it rests on, graded as in {{epistemic_cascade}}. Adopting the perspective, working inside it, and the value of what it opened never raise the assurance of its claims. A perspective may be kept for its yield while some of its claims stand falsified.",
   "invariants": [
     "The record of adopting the perspective names what it opens.",
-    "Each claim of the perspective carries its own assurance, changed only by checks of that claim.",
-    "The perspective's yield is never counted as evidence for its claims."
+    "Each claim of the perspective carries its own assurance, changed only by checks of that claim or of claims it rests on.",
+    "The perspective's yield is never counted as evidence for its claims.",
+    "An option that works only if a claim holds is treated as no surer than that claim."
   ],
   "failure_modes": [
     "Fruitfulness laundering: claims are believed because the perspective that makes them has been productive.",
@@ -27,15 +28,20 @@
     "supersedes": [
       "sema:Twoledger#mh:SHA-256:a560e73281de99e69ebee03f6efd242925bc0acc238fdbb87fd8542666b56985",
       "sema:Twoledger#mh:SHA-256:cb8871a885b0896a22ca29774770cf90b0c8738ac5e050f6a897effeff6aee03"
+    ],
+    "situations": [
+      "Thinking of my marriage as a garden helps, but is any of it true?",
+      "This framework keeps generating good product ideas, though its claims about customers are untested.",
+      "We started believing the theory simply because it had given us so many ideas."
     ]
   },
-  "sema_id": "sema:Twoledger#mh:SHA-256:ed7d2ce5fa4b6366cd1dac6d9944e63537d1f3f0a7b2919b492cd77a4e384bf9",
-  "sema_ref": "Twoledger#ed7d",
-  "sema_stub": "ed7d",
+  "sema_id": "sema:Twoledger#mh:SHA-256:f500d9e5c5a6e610bf420b60b45f34de63d64e091eb071405ae89352cd92fe70",
+  "sema_ref": "Twoledger#f500",
+  "sema_stub": "f500",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "epistemic_cascade": "sema:EpistemicCascade#mh:SHA-256:d75e5bc5cfe3f60954b0a5971e19281396b8dbee897894ffff2848cd453e6809"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "epistemic_cascade": "sema:EpistemicCascade#mh:SHA-256:3fe1ab4a9c19e217c73618ce10522e15370a165a53ca063a1bb565cadb9afb03"
     }
   },
   "sema_layer": "Mind",

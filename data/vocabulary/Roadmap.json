@@ -17,15 +17,20 @@
     ],
     "related": [
       "HorizonReview"
+    ],
+    "situations": [
+      "We know our big goals but not which should land in which quarter.",
+      "A research team needs its major milestones laid out across the next three years.",
+      "The long-term timeline lists daily tasks but never shows when major goals should be reached."
     ]
   },
-  "sema_id": "sema:Roadmap#mh:SHA-256:1f23485c85d921322e29f5b58c1d314a1b7f9d40d70e53bfde274f92158daa5a",
-  "sema_ref": "Roadmap#1f23",
-  "sema_stub": "1f23",
+  "sema_id": "sema:Roadmap#mh:SHA-256:92b414ef73653f3536f32000860da0ccb34d1f27ebc18eecf231f0a6a9e44c0c",
+  "sema_ref": "Roadmap#92b4",
+  "sema_stub": "92b4",
   "dependencies": {
     "references": {
-      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

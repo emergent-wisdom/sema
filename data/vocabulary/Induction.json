@@ -1,9 +1,9 @@
 {
   "handle": "Induction",
   "mechanism": "Infer a rule from specific observations ({{datum}}) for a wider set of cases. Disclose the evidence, its range and the uncertainty of the extension.",
-  "gloss": "Specific to general logic",
+  "gloss": "Infer a provisional general rule from specific observations",
   "invariants": [
-    "State the observations, their range and the provisional character of the generalization.",
+    "State the observations used, any known observations that conflict with the rule, their range and the provisional character of the generalization.",
     "Generalization: the output rule covers more cases than the input {{datum}}."
   ],
   "_meta": {
@@ -16,18 +16,23 @@
     "supersedes": [
       "sema:Induction#mh:SHA-256:abe3ea1b875d069d84888fdcdf27d52e8ad3e974e42d97d1c5da39d80a162707",
       "sema:Induction#mh:SHA-256:1b39044c28c83bf79a7bfe108d0edaf616724b3cc0e9fec93086913101fc1530"
+    ],
+    "situations": [
+      "Every bakery I've tried here closes on Mondays, so probably they all do.",
+      "An agent saw twelve failed logins after updates and suspects updates generally cause them.",
+      "We only surveyed happy customers, then assumed everyone feels that way."
     ]
   },
-  "sema_id": "sema:Induction#mh:SHA-256:c4ff0ae3c21c87be3688df0667d08ef3719bbba958926cf287c9876f890adf41",
-  "sema_ref": "Induction#c4ff",
-  "sema_stub": "c4ff",
+  "sema_id": "sema:Induction#mh:SHA-256:2853d25501ad84d91c6405ccb9bade7725a3c4d8775590560835e9398a0bf3af",
+  "sema_ref": "Induction#2853",
+  "sema_stub": "2853",
   "failure_modes": [
     "Extrapolation beyond the observed range is reported as if it were directly supported throughout.",
-    "Unrepresentative sample: the rule is well supported and the range was never the right one."
+    "The examples fit the rule, but the way they were selected makes them a poor guide to other cases."
   ],
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Mind",

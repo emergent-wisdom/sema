@@ -1,7 +1,7 @@
 {
   "handle": "Mirrorbloom",
   "gloss": "A self-representation changes its maker, so the next self-representation concerns a subject partly shaped by the earlier one",
-  "mechanism": "A person or agent makes a representation of itself and responds to it in ways that change its conduct or self-understanding, and those changes become part of the subject of a later self-representation, linking successive representations through their effects on the represented self. The representation must take part in changing the self, and that change must enter a later representation; successive snapshots with no such influence are not an instance. The representation can be a portrait, a narrative or a classification.",
+  "mechanism": "A person, organisation or agent makes a representation of itself and responds to it in ways that change its conduct or self-understanding, and those changes become part of the subject of a later self-representation. The earlier representation must take part in changing the self, and that change must enter the later one. Successive snapshots with no such influence are not an instance. Neither is text copied from one self-description to the next while the self stays the same. The representation can be a portrait, a narrative or a classification.",
   "invariants": [
     "A self-representation takes part in changing the represented self.",
     "That change enters a later self-representation."
@@ -23,11 +23,19 @@
       "Reflexion"
     ],
     "minted": "2026-10-05T22:27:58+00:00",
-    "caution": "Steering surface \u2014 a tampered self-record shapes the conduct that later confirms it, so the integrity of self-descriptions must be enforced."
+    "caution": "Steering surface \u2014 a tampered self-record shapes the conduct that later confirms it, so the integrity of self-descriptions must be enforced.",
+    "supersedes": [
+      "sema:Mirrorbloom#mh:SHA-256:f79db8906e2e42bf4491784be7d2bb2bea248ff6fa5376a96d87c14b584f3c82"
+    ],
+    "situations": [
+      "After writing my memoir I began living differently, so the sequel describes someone else.",
+      "An agent's saved profile of itself shapes its behavior, which then shapes the next profile.",
+      "We called ourselves innovative, acted the part, then cited that as independent proof."
+    ]
   },
-  "sema_id": "sema:Mirrorbloom#mh:SHA-256:f79db8906e2e42bf4491784be7d2bb2bea248ff6fa5376a96d87c14b584f3c82",
-  "sema_ref": "Mirrorbloom#f79d",
-  "sema_stub": "f79d",
+  "sema_id": "sema:Mirrorbloom#mh:SHA-256:1beb290f2758243883549a10431ed5b24eed494ec4f979ffdcd6b71d38fc9a64",
+  "sema_ref": "Mirrorbloom#1beb",
+  "sema_stub": "1beb",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

@@ -23,7 +23,12 @@
       "Meaningthin",
       "Echoverturn"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "situations": [
+      "Our weekly family meeting still happens, but nothing anyone says changes anything anymore.",
+      "The nightly monitoring job still writes reports, though its output no longer reflects what it finds.",
+      "The inspection returns the same result every month, but is it stale or is everything fine?"
+    ]
   },
   "sema_id": "sema:Echohollow#mh:SHA-256:ad70b8bcaf7d340f453f0e9763c62a1a47470023514ce8f4a39fdf946aaa7938",
   "sema_ref": "Echohollow#ad70",

@@ -7,8 +7,8 @@
     "Necessary but not sufficient: avoiding every enumerated failure does not produce the goal, only the conditions it needs."
   ],
   "invariants": [
-    "Inversion is logical negation, not merely the opposite.",
-    "Every enumerated failure path is inverted, not just the first.",
+    "The inverted goal is the logical negation of the desired {{state}} and covers every case in which that state does not hold.",
+    "Every enumerated failure path receives a candidate way to block it or is reported as still open.",
     "For a two-valued goal, negating the goal statement twice restores its original truth conditions."
   ],
   "_meta": {
@@ -23,19 +23,24 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "What would guarantee this wedding goes wrong, and how could we prevent each thing?",
+      "Stuck on making the service reliable, an agent lists every way to make it crash.",
+      "We avoided every disaster we listed, yet the product still isn't good."
     ]
   },
-  "sema_id": "sema:Invert#mh:SHA-256:3b69dad93f17be50f29f53a9a6494594573cfccc2ff6ef3ccce735cbd1b19776",
-  "sema_ref": "Invert#3b69",
-  "sema_stub": "3b69",
+  "sema_id": "sema:Invert#mh:SHA-256:51a4643071712a05333e9c5378b26515a9f6b18214936140200bc4b655dbf107",
+  "sema_ref": "Invert#51a4",
+  "sema_stub": "51a4",
   "dependencies": {
     "accepts": {
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e"
     },
     "references": {
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

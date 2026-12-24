@@ -13,6 +13,10 @@
         "type": "string",
         "description": "Unique identifier for this break event"
       },
+      "interrupted_work": {
+        "type": "string",
+        "description": "The work or coordination interrupted. Include it when the channel does not already identify it."
+      },
       "severity": {
         "type": "string",
         "enum": [
@@ -20,7 +24,7 @@
           "permanent",
           "catastrophic"
         ],
-        "description": "How serious is the failure"
+        "description": "How serious is the interruption"
       },
       "reason": {
         "type": "string",
@@ -37,8 +41,8 @@
       }
     }
   },
-  "mechanism": "A failing {{agent}} announces a coordination interruption under a {{protocol}}. Send severity, reason and recoverability to each affected partner. Pause recoverable work or terminate it across the {{system}}. Escalate a missing acknowledgement to FAILED at the deadline.",
-  "gloss": "Failure-announcement signal {severity, reason, recoverable}, ACK-required",
+  "mechanism": "An {{agent}} announces an interruption under a {{protocol}}. Send severity, reason and recoverability to each affected partner. Pause recoverable work or terminate it. Mark any missing confirmation FAILED at the deadline and escalate it.",
+  "gloss": "Interruption signal {severity, reason, recoverable}, ACK-required",
   "failure_modes": [
     "BREAK {{message}} itself fails to deliver ({{meta}}-failure).",
     "Partners disagree on recovery action.",
@@ -47,15 +51,16 @@
     "Timeout too short/long for ACK collection."
   ],
   "invariants": [
-    "Partners must ACK the BREAK; an unacknowledged announcement is not delivered coordination state.",
-    "Escalates when an ACK does not arrive within `recovery_timeout`, rather than assuming receipt."
+    "Each affected partner must ACK the BREAK. Until it does, its receipt is unconfirmed. By itself an ACK confirms receipt only.",
+    "Escalates when an ACK does not arrive within `recovery_timeout`, rather than assuming receipt.",
+    "The announcement or its channel identifies the interrupted work. This BREAK applies only to that work within the {{system}}."
   ],
   "preconditions": [
-    "Interrupt signal",
-    "Running process"
+    "A failure or a decision to stop interrupts the coordination.",
+    "The interrupted coordination is in progress or paused."
   ],
   "postconditions": [
-    "The announcing process is paused or terminated.",
+    "The announcer's part in the interrupted work is paused or terminated.",
     "A recoverable pause records its resumption point."
   ],
   "parameters": [
@@ -94,18 +99,29 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The caterer had to stop midway, and every vendor depending on them must confirm they heard.",
+      "One worker is aborting a shared job and needs its partners to acknowledge before the deadline.",
+      "We announced the halt, one team never replied, and we assumed they had stopped."
+    ],
+    "see_also": [
+      {
+        "handle": "EffectBarrier",
+        "question": "Everyone got the message to lock up, but is every door actually locked before we leave?"
+      }
     ]
   },
-  "sema_id": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
-  "sema_ref": "Break#99d6",
-  "sema_stub": "99d6",
+  "sema_id": "sema:Break#mh:SHA-256:53a649e92bab122f8269933b722ef95fcd15d590e7650bd88d9dc334492d1759",
+  "sema_ref": "Break#53a6",
+  "sema_stub": "53a6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "meta": "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "meta": "sema:Meta#mh:SHA-256:3147698a418123e05503a1199b8822aca324cb30236bcf857485a15631818b98",
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

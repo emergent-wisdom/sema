@@ -8,7 +8,7 @@
     "Participation from different rounds is combined."
   ],
   "invariants": [
-    "K cannot decrease mid-vote."
+    "During a round, K cannot decrease. Do not relax the rules for eligibility or what counts as participation during that round."
   ],
   "preconditions": [
     "A roster of N eligible participants is defined for this round.",
@@ -48,14 +48,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can the club vote tonight with only six members present?",
+      "Have enough distinct nodes responded this round for the cluster to proceed?",
+      "The attendance count included duplicates and people who were not eligible to take part."
     ]
   },
-  "sema_id": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-  "sema_ref": "Quorum#9882",
-  "sema_stub": "9882",
+  "sema_id": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+  "sema_ref": "Quorum#ab99",
+  "sema_stub": "ab99",
   "dependencies": {
     "accepts": {
-      "ballot": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116"
+      "ballot": "sema:Ballot#mh:SHA-256:e7d8eaab4b4ff7fbf6cdf7e04ddda2de42682d488dfed847aa0e67d4249e0608"
     }
   },
   "sema_layer": "Infrastructure",

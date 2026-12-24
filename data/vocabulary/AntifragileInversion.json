@@ -1,13 +1,13 @@
 {
   "handle": "AntifragileInversion",
-  "mechanism": "An {{agent}} applies {{reframe}} to the causal path from a stressor {{variable}} to a {{system}} outcome. Redesign the path to use that stressor as an input. Compare its net effect in the original and revised designs under a stated exposure and utility measure.",
+  "mechanism": "An {{agent}} applies {{reframe}} to the causal path from a stressor {{variable}} to a {{system}} outcome. Redesign the path to use that stressor as an input. In each design, find the stressor's net effect by comparing outcomes with and without the exposure. Compare the two effects under the same stated exposure, period and utility measure.",
   "gloss": "Redesign a system to benefit from a previously harmful stressor",
   "failure_modes": [
     "Fragility to stability ({{system}} starves without shocks)."
   ],
   "invariants": [
     "The stressor is an input to the new benefit-producing mechanism.",
-    "For the claimed exposure, gains from the stressor exceed its costs on the same utility basis."
+    "For the claimed exposure, the revised design does better with the stressor than without it on the same utility basis, after counting the stressor's costs."
   ],
   "preconditions": [
     "The specified exposure has a negative net effect in the original design."
@@ -27,17 +27,22 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Could customer complaints that used to hurt us become what makes the service better?",
+      "Each attack on the model should leave it stronger than if never attacked.",
+      "We only learned to survive outages, yet called it benefiting from them."
     ]
   },
-  "sema_id": "sema:AntifragileInversion#mh:SHA-256:58d020942266a566fc7d5f36de974601fa7af49a014da27e3725258beb972441",
-  "sema_ref": "AntifragileInversion#58d0",
-  "sema_stub": "58d0",
+  "sema_id": "sema:AntifragileInversion#mh:SHA-256:0fef61066c5bc53e991dbd287304cd2af73b4d4be21bea7dd3434cd7d1cc98c2",
+  "sema_ref": "AntifragileInversion#0fef",
+  "sema_stub": "0fef",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "variable": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "variable": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18"
     }
   },
   "sema_layer": "Mind",

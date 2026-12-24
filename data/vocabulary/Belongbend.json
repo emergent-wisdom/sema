@@ -8,7 +8,8 @@
   ],
   "failure_modes": [
     "Preference falsification: members state the group view while privately holding another.",
-    "Exposed privacy: private records are not kept private, so members falsify them too."
+    "Exposed privacy: private records are not kept private, so members falsify them too.",
+    "A change of view supported by new evidence is treated as conformity, making people cling to their first judgment."
   ],
   "_meta": {
     "path": [
@@ -25,14 +26,19 @@
     "supersedes": [
       "sema:Belongbend#mh:SHA-256:31f206755fd53787a1669629c924af28e7f46353b02225f624e3580d33ff1047",
       "sema:Belongbend#mh:SHA-256:48696838f225f9215782dc459bc5b50a1749c7454b8675c5e3b92c13fa16f3e9"
+    ],
+    "situations": [
+      "Did the jurors really change their minds, or just go along with the room?",
+      "Agents voting in sequence drift toward the majority, and nobody saved their initial independent answers.",
+      "Someone changed position because of new evidence but gets accused of caving to peer pressure."
     ]
   },
-  "sema_id": "sema:Belongbend#mh:SHA-256:8cfeef618ff49ae9894f97984ca048a21b02b19fbb6ea2dbb4cd0ee7b69a3ce0",
-  "sema_ref": "Belongbend#8cfe",
-  "sema_stub": "8cfe",
+  "sema_id": "sema:Belongbend#mh:SHA-256:a2067964122ff05d182a745b4c2ac3ba58c9b4398fcdb519e32dc0c6af1b853a",
+  "sema_ref": "Belongbend#a206",
+  "sema_stub": "a206",
   "dependencies": {
     "references": {
-      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:1247cc2e29127f4793526bd8ef34882dcc44ff0caab087ddc156e2500628df2e"
+      "counterfactual_anchor": "sema:CounterfactualAnchor#mh:SHA-256:5896ccec4ec8180a5abaf8757cb0105f4754609fa35c46ba0b1ea10e152f8dc4"
     }
   },
   "sema_layer": "Society",

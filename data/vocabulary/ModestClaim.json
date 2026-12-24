@@ -1,20 +1,22 @@
 {
   "handle": "ModestClaim",
-  "mechanism": "Use {{reframe}} to replace a universal claim of shared meaning with a specific comparison. Report the observed difference under a declared test of {{equivalence}} and explain its bearing on coordination.",
-  "gloss": "Defensible over ambitious",
+  "mechanism": "Use {{reframe}} to replace a claim that outruns its evidence with one limited to what that evidence supports. Name the evidence, the conditions it covers and the conclusion it supports, and mark what remains open. For a claim about shared meaning, report the observed difference or agreement under a declared test of {{equivalence}} and explain its bearing on coordination.",
+  "gloss": "Claim no more than the evidence at hand supports",
   "failure_modes": [
-    "Ontological Trap: Claiming the hash solves the Symbol Grounding {{problem}} (it doesn't).",
-    "Brittle Authority: Making absolute claims that invite refutation by a single edge case."
+    "Ontological Trap: Claiming that a matching hash settles shared meaning and so solves the Symbol Grounding {{problem}}.",
+    "Brittle Authority: Making absolute claims that invite refutation by a single edge case.",
+    "Empty hedge: the claim is qualified until no observation could count against it, so it is safe and tells the reader nothing."
   ],
   "invariants": [
-    "Epistemic Priority: Claims must describe 'Evidence of Divergence', not 'Proof of Meaning'.",
-    "Pragmatic Grounding: The measure of success is Coordination Utility, not Semantic Truth."
+    "Names the evidence it rests on and the scope that evidence covers, such as the items compared, population, task or period.",
+    "Limit the assertion to what that evidence warrants, stating the basis of any generalization. Keep it specific enough for contrary evidence to count against it.",
+    "A difference under a declared {{equivalence}} test is reported as evidence of divergence. Agreement under that test is never reported as proof of shared meaning."
   ],
   "preconditions": [
-    "An {{agent}} or {{system}} can identify the items and the basis for comparison."
+    "An {{agent}} or {{system}} can identify the evidence and the conditions under which it was obtained."
   ],
   "postconditions": [
-    "The claim is limited to the inspected evidence and its coordination implications."
+    "The claim is limited to the inspected evidence and the implications it supports, with open questions marked."
   ],
   "_meta": {
     "tier": 2,
@@ -28,18 +30,23 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "It worked for my two tomato plants, so can I say it works for gardens?",
+      "An agent tested ten files and is about to say the whole codebase is safe.",
+      "The statement has so many caveats that nothing could ever prove it wrong."
     ]
   },
-  "sema_id": "sema:ModestClaim#mh:SHA-256:1c563d12a697dd2afe1a3821f786172d92b4ea85ab9034f3a586a8c5a53194c3",
-  "sema_ref": "ModestClaim#1c56",
-  "sema_stub": "1c56",
+  "sema_id": "sema:ModestClaim#mh:SHA-256:e76a398d3b9c877570180371d72241b47795e7947d42b54839d6a4c83c24f2ff",
+  "sema_ref": "ModestClaim#e76a",
+  "sema_stub": "e76a",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
       "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

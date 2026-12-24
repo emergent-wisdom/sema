@@ -10,7 +10,7 @@
     "properties": {
       "proposition": {
         "type": "string",
-        "description": "The tentative explanation",
+        "description": "The tentative proposition to be tested",
         "pattern": "\\S"
       },
       "confidence": {
@@ -40,7 +40,7 @@
     }
   },
   "mechanism": "A tentative proposition with an explicit commitment to test it against evidence. Identify observations that could count against it and revise its standing in light of the results.",
-  "gloss": "Testable prediction staged for falsification attempts \u2014 provisional, not asserted",
+  "gloss": "Tentative proposition held open to tests that could count against it",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -55,15 +55,20 @@
     ],
     "related": [
       "Callshort"
+    ],
+    "situations": [
+      "I suspect the cat is causing my sneezing, but what would show I am wrong?",
+      "The agent has a hunch about the bug's cause that it has not yet tested.",
+      "The idea survived a few checks, and now everyone treats it as proven."
     ]
   },
   "invariants": [
     "Names at least one observation that, if made, would tell against it.",
     "Corroboration records support. Never treat survival of attempted refutations alone as proof of the proposition."
   ],
-  "sema_id": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
-  "sema_ref": "Hypothesis#2b2e",
-  "sema_stub": "2b2e",
+  "sema_id": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+  "sema_ref": "Hypothesis#e2c8",
+  "sema_stub": "e2c8",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

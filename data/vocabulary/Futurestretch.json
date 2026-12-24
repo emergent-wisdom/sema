@@ -5,7 +5,7 @@
   "invariants": [
     "At selection the learner completes the task with support and cannot yet complete it alone.",
     "Record the outcomes of both supported and unsupported attempts, including failures.",
-    "When independent performance strictly exceeds the threshold, withdraw that support and select a harder task."
+    "When independent performance strictly exceeds the threshold, withdraw that support. Any further practice moves to a harder task."
   ],
   "failure_modes": [
     "Comfort practice: tasks stay within what is already mastered.",
@@ -25,11 +25,16 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:Futurestretch#mh:SHA-256:afacd75f641bb0046a1cabadfa1a78ced0e1a8766824f094edb5586a625372a7"
+    ],
+    "situations": [
+      "My daughter can ride with my hand on the seat, but not yet alone.",
+      "Which training tasks can the agent solve with hints but still fail unaided?",
+      "The exercises were so hard that the tutor ended up doing all the work."
     ]
   },
-  "sema_id": "sema:Futurestretch#mh:SHA-256:b91c7ea36ab73d534d4ec5463153e5083203b2df18951311b802c2107bd858a2",
-  "sema_ref": "Futurestretch#b91c",
-  "sema_stub": "b91c",
+  "sema_id": "sema:Futurestretch#mh:SHA-256:48c863efd44ab80ed061988c20aa30f50d32ca752efd1092aff3f6acbe8c410f",
+  "sema_ref": "Futurestretch#48c8",
+  "sema_stub": "48c8",
   "parameters": [
     {
       "name": "threshold",
@@ -40,7 +45,7 @@
   ],
   "dependencies": {
     "references": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Mind",

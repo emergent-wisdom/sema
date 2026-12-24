@@ -4,11 +4,11 @@
   "gloss": "Structured qualitative feedback",
   "invariants": [
     "Actionability: Must contain at least one specific recommendation.",
-    "Reference: every weakness and recommendation identifies what it applies to \u2014 a specific part of the target artifact or its declared whole."
+    "Every weakness and recommendation identifies what it applies to, either a specific part of the target or its declared whole. The target reference distinguishes the reviewed version or state from later ones."
   ],
-  "sema_id": "sema:Assessment#mh:SHA-256:d09cad1d51603cda8af21320282482fad4fa2861de91dfb64d396d0daf56b18a",
-  "sema_ref": "Assessment#d09c",
-  "sema_stub": "d09c",
+  "sema_id": "sema:Assessment#mh:SHA-256:ed7a0f25b71a31544884ae1712bb8e69ccd9113c9b3436a98f8d979ce38a5065",
+  "sema_ref": "Assessment#ed7a",
+  "sema_stub": "ed7a",
   "_meta": {
     "ring": 1,
     "tier": 1,
@@ -20,6 +20,11 @@
       "sema:Assessment#mh:SHA-256:39dfae5d2333055f4c1f9c45e64059d749aeff7f9c54af69f0b3dc45d6fbc60d",
       "sema:Assessment#mh:SHA-256:9b49ac10f27af91620b7f6d9feee2c39d4977a89c5da5b93f03c4e9a4a0aa664",
       "sema:Assessment#mh:SHA-256:167a9fa1717f905acbbabb8d5d64b19001b3684a4057f252ed67615ce022dba4"
+    ],
+    "situations": [
+      "My essay came back with a grade, but I need written comments I can act on.",
+      "A code reviewer agent should return specific recommendations tied to particular parts of the change.",
+      "The review said it felt weak without saying where or what to do."
     ]
   },
   "data_schema": {
@@ -31,7 +36,7 @@
     "properties": {
       "target_ref": {
         "type": "string",
-        "description": "Reference to artifact being assessed",
+        "description": "Reference to the artifact as reviewed, precise enough to tell it from later versions or states.",
         "pattern": "\\S"
       },
       "strengths": {

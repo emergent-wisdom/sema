@@ -3,8 +3,9 @@
   "mechanism": "Acquire exclusive access to a protected resource. Only its current holder may access it. Release ends that grant. Ownership must end before a different holder can acquire it.",
   "gloss": "Mutual exclusion enforcement",
   "failure_modes": [
-    "Deadlock: Holder crashes or hangs without releasing, blocking all other contenders indefinitely.",
-    "Priority Inversion: High-priority contender blocked by low-priority holder."
+    "A holder crashes or hangs without releasing the grant, blocking contenders until recovery.",
+    "Priority Inversion: High-priority contender blocked by low-priority holder.",
+    "Several holders each wait for a lock held by another in the same cycle. None releases."
   ],
   "invariants": [
     "Exclusivity: At most one holder at any time.",
@@ -29,11 +30,22 @@
     ],
     "supersedes": [
       "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb"
+    ],
+    "situations": [
+      "One bathroom, one key, and whoever has the key is the only one who gets in.",
+      "Two workers write to the same file at once and overwrite each other's changes.",
+      "The process crashed while holding the resource, and now everyone else is stuck waiting."
+    ],
+    "see_also": [
+      {
+        "handle": "UniqueHandle",
+        "question": "A new worker took over. Can an old worker still write with a stale grant?"
+      }
     ]
   },
-  "sema_ref": "Lock#429b",
-  "sema_id": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
-  "sema_stub": "429b",
+  "sema_ref": "Lock#f0aa",
+  "sema_id": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+  "sema_stub": "f0aa",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

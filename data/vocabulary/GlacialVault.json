@@ -3,10 +3,13 @@
   "mechanism": "Use a time-lock construction with a verifiable delay function. Bind the required work to the sealed item. Specify the assumptions under which opening requires the delay and record any target release time separately.",
   "gloss": "Sealed storage with a fixed sequential work requirement for release",
   "failure_modes": [
-    "The same amount of work finishes sooner than the target duration on different hardware."
+    "The same amount of work finishes sooner than the target duration on different hardware.",
+    "A retained key, trapdoor or unsealed copy reveals the contents before the work is done.",
+    "Nobody performs the work, so the item remains sealed after the target date."
   ],
   "invariants": [
-    "The work requirement is positive and fixed at sealing. No holder has a privileged early release path under the declared policy."
+    "The required sequential work is positive, bound to the sealed item and fixed at sealing.",
+    "No holder has a privileged early release path under the declared policy. Disclose the existence of any retained access or other copy that could expose the contents early."
   ],
   "_meta": {
     "tier": 2,
@@ -19,11 +22,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can I lock a message so that nobody, including me, can open it early?",
+      "Agents submit sealed bids that open only after lengthy computation, with no trusted keyholder.",
+      "Faster hardware finished the unlocking puzzle months before the intended opening date."
     ]
   },
-  "sema_id": "sema:GlacialVault#mh:SHA-256:23490deffa8ca3503b781035b25a9e0d6f9ee05bb559c0a0f4c20df76078a9e4",
-  "sema_ref": "GlacialVault#2349",
-  "sema_stub": "2349",
+  "sema_id": "sema:GlacialVault#mh:SHA-256:add5ef6f1e363badd858261645616e37fe607267925f25cd86a4c2adfd727a17",
+  "sema_ref": "GlacialVault#add5",
+  "sema_stub": "add5",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

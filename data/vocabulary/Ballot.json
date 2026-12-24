@@ -1,15 +1,15 @@
 {
   "handle": "Ballot",
-  "mechanism": "An immutable record of one voter\u2019s choice for a proposal. If revisions are allowed, issue a new ballot ID with the prior ballot ID and a strictly later {{monotonic_counter}} sequence. A vote counts at most one effective ballot per voter and proposal.",
+  "mechanism": "An immutable record of one voter\u2019s choice for a proposal. If revisions are allowed, issue a new ballot ID with the prior ballot ID and a strictly later {{monotonic_counter}} sequence. The voting rule determines which ballot is effective and counts at most one per voter and proposal.",
   "gloss": "Immutable record of one agent's cast choice",
   "failure_modes": [
     "Spoiled ballot: the choice cannot be matched to a permitted response.",
     "Double counting: multiple ballots for the same voter and proposal contribute as independent votes."
   ],
   "invariants": [
-    "Immutable once cast: a revision is a new Ballot, not an edit.",
-    "Names one voter and one choice drawn from the options of the decision it answers.",
-    "The choice must identify a permitted response under the proposal\u2019s decision rule."
+    "A cast ballot is immutable. A revision is a new ballot that names an earlier one by the same voter on the same proposal.",
+    "Name one proposal, one voter and one response permitted by the decision rule.",
+    "Only the weight authorized for this voter under that rule may be counted."
   ],
   "_meta": {
     "tier": 1,
@@ -23,6 +23,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "A club member changed her mind after voting, so which submitted choice counts?",
+      "Each agent's selection on a proposal needs a tamper-proof entry that cannot be edited.",
+      "The same person's choice was counted twice because the revised slip looked independent."
     ]
   },
   "data_schema": {
@@ -50,7 +55,8 @@
       },
       "weight": {
         "type": "number",
-        "default": 1.0
+        "default": 1.0,
+        "description": "Claimed voting weight. Counting uses only the weight the voting rule grants this voter."
       },
       "signature": {
         "type": "string",
@@ -77,12 +83,12 @@
       ]
     }
   },
-  "sema_ref": "Ballot#f60f",
-  "sema_id": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116",
-  "sema_stub": "f60f",
+  "sema_ref": "Ballot#e7d8",
+  "sema_id": "sema:Ballot#mh:SHA-256:e7d8eaab4b4ff7fbf6cdf7e04ddda2de42682d488dfed847aa0e67d4249e0608",
+  "sema_stub": "e7d8",
   "dependencies": {
     "references": {
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:2bf2d541178b0e81642f74bd9f3872e98161d3fa7ca3c6a7abf0816a85134d2e"
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:9bc17f03af1c0f72030fa80a16d8379eeb293c27c3968615100880a60850c486"
     }
   },
   "sema_layer": "Infrastructure",

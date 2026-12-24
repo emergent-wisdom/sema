@@ -25,14 +25,19 @@
     "supersedes": [
       "sema:WorldReversible#mh:SHA-256:a8e0699d7dcce24a267c2e8db351fbe4edc60323c458931e1071858c0c6c1acb",
       "sema:WorldReversible#mh:SHA-256:462e0937acf2ebdd37d4da4048487b92495b86cb663ec5badb91c747c3373566"
+    ],
+    "situations": [
+      "Can I undo every edit and get the document back exactly as it was?",
+      "Every action the agent takes in this sandbox needs a findable way back.",
+      "The refund cancelled the charge, but the account history is not what it was."
     ]
   },
-  "sema_id": "sema:WorldReversible#mh:SHA-256:64dfb1be953c4d84200ef734ef500a7f92a0862cc8181351ffbe9c96f3b8a84c",
-  "sema_ref": "WorldReversible#64df",
-  "sema_stub": "64df",
+  "sema_id": "sema:WorldReversible#mh:SHA-256:9689591bd99e938aebd331576ba7e1a06d520ff646b915e149420cfa52d357d8",
+  "sema_ref": "WorldReversible#9689",
+  "sema_stub": "9689",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

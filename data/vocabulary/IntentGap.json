@@ -4,10 +4,10 @@
   "gloss": "Analyzing intent-outcome divergence",
   "failure_modes": [
     "Hindsight Bias: Judging past decisions by outcomes rather than information available at decision time.",
-    "Attribution Error: Blaming external factors when internal errors caused the gap."
+    "A review blames circumstances for an internal error or a person for chance without evidence for that attribution."
   ],
   "invariants": [
-    "Analysis separates decision quality from outcome luck",
+    "Judge the {{decision}} by the intent stated and the information available when it was made. Assess the result separately.",
     "Support any attribution with relevant evidence and identify remaining causal uncertainty."
   ],
   "preconditions": [
@@ -33,15 +33,20 @@
     ],
     "related": [
       "Coursecandor"
+    ],
+    "situations": [
+      "The picnic got rained out despite a clear forecast. Was choosing that day a mistake?",
+      "The agent's rollout missed its goal. Was it the plan, execution or bad luck?",
+      "We're calling it a bad call only because it turned out badly."
     ]
   },
-  "sema_id": "sema:IntentGap#mh:SHA-256:ff435ae701ff7fa23ab315c3188f1ff01ff83f8792ca3496f587e5897e02544e",
-  "sema_ref": "IntentGap#ff43",
-  "sema_stub": "ff43",
+  "sema_id": "sema:IntentGap#mh:SHA-256:c9603639c3b634fef8ed7e78f495f24e939f06580e7734296a3b47ae0e612207",
+  "sema_ref": "IntentGap#c960",
+  "sema_stub": "c960",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
-      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3"
     }
   },
   "sema_layer": "Mind",

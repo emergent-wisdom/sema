@@ -1,7 +1,7 @@
 {
   "handle": "MalthusianTrap",
   "gloss": "Population grows until output per person falls back to where births and deaths balance, so better techniques raise numbers, not living standards",
-  "mechanism": "A population lives from land and a set of techniques that together fix how much it can produce. While output per person is above the level at which births and deaths balance, numbers grow, land per person shrinks and output per person falls, until births and deaths balance again at a stable {{equilibrium}}. A better technique, a new crop or new land raises output for a time, and the population grows into it, so the lasting gain is in numbers and density, not in output per person; a disaster that removes people raises output per person until numbers recover. Populations whose births fall as income rises, and economies where output per person grows faster than population for generations, are not instances.",
+  "mechanism": "In this model a population lives from land and techniques that fix its productive capacity. Above the output per person at which births balance deaths, numbers grow, land per person shrinks and output per person falls toward that stable {{equilibrium}}. More land or better techniques raise output per person temporarily. Over time the gain goes into a larger population. A population loss with productive capacity intact can raise output per person until numbers recover. This pattern does not describe a population whose output per person keeps rising across generations or whose birth rate falls as income rises.",
   "invariants": [
     "Output per person falls as the number of people sharing the same land and techniques rises.",
     "The population grows while output per person is above the level at which births and deaths balance, and shrinks while it is below.",
@@ -9,13 +9,13 @@
   ],
   "failure_modes": [
     "Fixed ceiling: the level is treated as a constant number of people, when techniques, institutions and trade move it.",
-    "Famine read as overshoot: every famine is taken for a population outgrowing its food, when war, policy and who can obtain food cause most famines.",
+    "Famine read as overshoot: every famine is taken for a population outgrowing its food, when war, policy and unequal access to food can cause one without overshoot.",
     "Applied past the transition: the trap is applied to a population whose births fall as income rises.",
     "Living standard read from numbers: output per person is inferred from population size, missing long periods when it stayed high after a population loss."
   ],
-  "sema_id": "sema:MalthusianTrap#mh:SHA-256:71f0701083b33390703cccb8d16ff01d2cd627b791e12447ddc7d80158f102f3",
-  "sema_ref": "MalthusianTrap#71f0",
-  "sema_stub": "71f0",
+  "sema_id": "sema:MalthusianTrap#mh:SHA-256:8ba92d24c744476ef65e1858b1a2f211679239f59e4e487ba9db13fe3ecd64ee",
+  "sema_ref": "MalthusianTrap#8ba9",
+  "sema_stub": "8ba9",
   "_meta": {
     "path": [
       "Society",
@@ -33,11 +33,16 @@
     "caution": "This model alone cannot explain a famine or justify withholding relief. Examine access, distribution, institutions and policy in the particular case.",
     "supersedes": [
       "sema:MalthusianTrap#mh:SHA-256:0f6b99da46aa40c7bc427c5af4545b269837f66722ccfbc34994ab50e2e951da"
+    ],
+    "situations": [
+      "Why did better ploughs give farming villages more people but not richer lives?",
+      "In a simulated farming society, wages rise after a plague, then sink as numbers recover.",
+      "Someone predicts overpopulation will cause poverty in a country where birth rates fall with income."
     ]
   },
   "dependencies": {
     "references": {
-      "equilibrium": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c"
+      "equilibrium": "sema:Equilibrium#mh:SHA-256:c669e01ebc05b986eef3ddb2cb8e857e5020b88494a61a4871d29755cafc30c4"
     }
   },
   "sema_layer": "Society",

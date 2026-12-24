@@ -17,8 +17,7 @@
     "A {{message}} or {{stream}} to evaluate"
   ],
   "postconditions": [
-    "Only messages that passed every required check on the forwarded version are delivered.",
-    "Blocked messages are logged (optional)"
+    "Only messages that passed every required check on the forwarded version are delivered."
   ],
   "parameters": [
     {
@@ -41,19 +40,24 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Outgoing emails containing patient details should be stopped before they leave the clinic.",
+      "Every request between agents must pass fixed rules at the boundary before delivery.",
+      "The rule checker timed out, and the unchecked message was delivered anyway."
     ]
   },
-  "sema_id": "sema:InvariantFilter#mh:SHA-256:9131b44b3d639185dce3626ebc67884f6f5e43efdd64a1a00602ba6cd3aa1b39",
-  "sema_ref": "InvariantFilter#9131",
-  "sema_stub": "9131",
+  "sema_id": "sema:InvariantFilter#mh:SHA-256:2201aed719aefa7ab47ef1a85b2da957fcd9cbb58d2d26e01265238f3a1a401c",
+  "sema_ref": "InvariantFilter#2201",
+  "sema_stub": "2201",
   "dependencies": {
     "accepts": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "predicates": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "predicates": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c"
     },
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "stream": "sema:Stream#mh:SHA-256:0f8a55888ad96482cd46defbe2070f9dfd5fc4aed3d1e0c336c8c437e3a12e21"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "stream": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4"
     }
   },
   "sema_layer": "Infrastructure",

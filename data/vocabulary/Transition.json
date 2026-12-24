@@ -37,18 +37,23 @@
     "supersedes": [
       "sema:Transition#mh:SHA-256:a7b4277599c68a617b43f1d0c52d807837717913731aec1463caccdcd568cfe3",
       "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+    ],
+    "situations": [
+      "Can an order go from shipped back to pending under our rules?",
+      "The workflow agent moved the ticket from draft to approved. Was that step allowed?",
+      "The account jumped from suspended to closed without passing through the required review."
     ]
   },
-  "sema_id": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c",
-  "sema_ref": "Transition#19c0",
-  "sema_stub": "19c0",
+  "sema_id": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645",
+  "sema_ref": "Transition#62b3",
+  "sema_stub": "62b3",
   "invariants": [
     "Legal under the governing rules: a progression the rules do not permit is not a Transition."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

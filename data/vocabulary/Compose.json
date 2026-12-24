@@ -8,8 +8,8 @@
   ],
   "invariants": [
     "Component outputs match downstream inputs.",
-    "The composition graph is acyclic.",
-    "Verified against the original problem, not only against its interfaces."
+    "The assembly order is acyclic. The finished whole may contain feedback between its parts.",
+    "The version reported as the solution has itself been checked against the original problem as well as its interfaces."
   ],
   "preconditions": [
     "Subproblem solutions available.",
@@ -36,16 +36,21 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The flat-pack panels are finished, and now they must join in the right order.",
+      "Subagents solved their pieces, and now the outputs must fit into one working answer.",
+      "Every module passes its own tests, yet the assembled system fails the original requirement."
     ]
   },
-  "sema_id": "sema:Compose#mh:SHA-256:865cd4adf5ce35372bcceb709823b329b5e607a3d7a89d07fb2bad69792ebf13",
-  "sema_ref": "Compose#865c",
-  "sema_stub": "865c",
+  "sema_id": "sema:Compose#mh:SHA-256:0a7a3704681f19dfaafcef93bbacaba397c526921fae887574be73a393f31b5c",
+  "sema_ref": "Compose#0a7a",
+  "sema_stub": "0a7a",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
       "combine": "sema:Combine#mh:SHA-256:cb238cca924e3a7b45eac320df959e9a53a27564ba634b79fa044c89e47a735d",
-      "prompt_chain": "sema:PromptChain#mh:SHA-256:093cf05e817fe056abf9174c488913e32231ab24d7143de7c2e813f8ab77c8d8"
+      "prompt_chain": "sema:PromptChain#mh:SHA-256:b1de4db5e9f223323f6d97cf9add6e40f89f55475009674f7e6acbdc0ea49132"
     }
   },
   "sema_layer": "Mind",

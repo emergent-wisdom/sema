@@ -1,20 +1,20 @@
 {
   "handle": "FailClosed",
-  "mechanism": "Guard an operation, including an {{output_guard}} or {{circuit_breaker}} check. Withhold permission on error, timeout, ambiguity or partial failure. For a timeout use timeout_action. Retry only within the configured limit when safe to repeat and require a definitive success before proceeding.",
+  "mechanism": "Guard an operation, including an {{output_guard}} or {{circuit_breaker}} check. Withhold permission on a missing decision, error, timeout, ambiguity or partial failure. For a timeout use timeout_action. Retry only within the configured limit when safe to repeat and require a definitive success before proceeding.",
   "gloss": "Default-deny policy for uncertain states",
   "failure_modes": [
     "Availability Hit: {{system}} shuts down during minor outages (False Positive Denial).",
     "Dependency Deadlock: a non-critical dependency fails and the system locks up; compounds along a chain of fail-closed dependencies."
   ],
   "invariants": [
-    "Reject a terminal error, timeout or unresolved outcome. No fallback may bypass the guard.",
+    "Reject a terminal error, timeout, missing decision or unresolved outcome. No fallback may bypass the guard.",
     "Treat partial failure as failure. Block further protected work on unresolved effects. Fulfil any required rollback before declaring cleanup complete."
   ],
   "preconditions": [
-    "Fallible operation initiated"
+    "An operation depends on a check or step that can fail."
   ],
   "postconditions": [
-    "The {{system}} has a definitive success or denies continuation. On rejection report any residual or uncertain effects and incomplete recovery."
+    "The {{system}} has a definitive success or denies continuation of the guarded operation. On rejection report any residual or uncertain effects and incomplete recovery."
   ],
   "parameters": [
     {
@@ -47,16 +47,27 @@
     ],
     "related": [
       "ErrorCostAsymmetry"
+    ],
+    "situations": [
+      "If the badge reader cannot confirm who I am, should the door stay locked?",
+      "The permission check timed out, so is the agent allowed to go ahead?",
+      "The payment went through because the fraud check crashed instead of returning a refusal."
+    ],
+    "see_also": [
+      {
+        "handle": "ContingencyPlan",
+        "question": "The check is down. Did we prepare a fallback for the rest of the service?"
+      }
     ]
   },
-  "sema_id": "sema:FailClosed#mh:SHA-256:1774cec9b5ed8fe1ac30cd5e38dd74ce9c49736073e1d0a556ad5347a5e0a9b0",
-  "sema_ref": "FailClosed#1774",
-  "sema_stub": "1774",
+  "sema_id": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+  "sema_ref": "FailClosed#11d5",
+  "sema_stub": "11d5",
   "dependencies": {
     "references": {
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
-      "output_guard": "sema:OutputGuard#mh:SHA-256:200046fef6483e27275bfe1f34ca78f48a4a767965cb7a8f51ee9987623a4ab1",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597",
+      "output_guard": "sema:OutputGuard#mh:SHA-256:f125bee2679a127b3b123e4dbc46756c2c4b1c61c2aab58b40a8ccc4dd75f98e",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

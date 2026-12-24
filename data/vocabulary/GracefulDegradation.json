@@ -1,18 +1,18 @@
 {
   "handle": "GracefulDegradation",
-  "mechanism": "When a local lookup misses, use a fallback {{strategy}} such as an inline definition or a remote request. Bound the candidate before admission. Verify it against the requested full identity and validate it before use. Apply {{fail_closed}} on failed verification.",
-  "gloss": "Recover a missing definition through a verified fallback",
+  "mechanism": "When a local lookup misses, use a fallback {{strategy}} such as an inline definition or a remote request. Enforce the size and depth limits while acquiring each candidate. Verify it against the requested full identity and validate it before use. Apply {{fail_closed}} to a candidate that exceeds a limit or fails either check.",
+  "gloss": "Recover a missing definition through another channel and verify its exact identity before use",
   "failure_modes": [
     "Hash Mismatch: Inline definition claims to be Pattern#X but hashes to Pattern#Y (Spoofing).",
     "DoS via Definition: Sender includes massive multi-megabyte 'definition' to exhaust receiver memory.",
-    "Dependency Hell: Inline definition references other unknown patterns, triggering recursive lookups."
+    "Each supplied definition references more missing patterns, exhausting the lookup budget."
   ],
   "invariants": [
     "A definition enters local storage only if it validates fully.",
     "An externally acquired definition is hashed and verified against the requested ID before loading.",
-    "Rejects definitions larger than `max_def_size`.",
-    "Expands inline definitions no deeper than `max_recursion_depth`.",
-    "Defaults to {{fail_closed}} when verification fails."
+    "Stops acquiring a candidate once it exceeds `max_def_size` and refuses it.",
+    "Follows missing definitions referenced by a candidate no deeper than `max_recursion_depth`, whichever channel supplies them.",
+    "Applies {{fail_closed}} to any candidate that exceeds a limit or fails verification or validation."
   ],
   "preconditions": [
     "An inline {{message}} or another resolution channel may supply the missing definition.",
@@ -31,8 +31,8 @@
     {
       "name": "max_recursion_depth",
       "type": "Integer",
-      "range": "[1, 5]",
-      "description": "Depth of inline-definition expansion permitted before the chain is refused."
+      "range": "[1, \u221e)",
+      "description": "Finite nesting depth chosen by the caller. The requested definition is depth one."
     }
   ],
   "_meta": {
@@ -49,16 +49,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "My copy of the referenced standard is missing, so can I trust one a colleague sends?",
+      "An agent meets an unknown term and must fetch its definition and check the hash.",
+      "The attached definition claimed the right identifier, but its contents did not match."
     ]
   },
-  "sema_id": "sema:GracefulDegradation#mh:SHA-256:2909a3a8ebbfae77a0cecd40bce731f299bf6b86ea6390dffab086e2c726b1df",
-  "sema_ref": "GracefulDegradation#2909",
-  "sema_stub": "2909",
+  "sema_id": "sema:GracefulDegradation#mh:SHA-256:05ee1f27a8817b44ee1df705adb58ea389b3ee8541d19dec6a245fff1bd9779a",
+  "sema_ref": "GracefulDegradation#05ee",
+  "sema_stub": "05ee",
   "dependencies": {
     "references": {
-      "fail_closed": "sema:FailClosed#mh:SHA-256:1774cec9b5ed8fe1ac30cd5e38dd74ce9c49736073e1d0a556ad5347a5e0a9b0",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53"
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea"
     }
   },
   "sema_layer": "Society",

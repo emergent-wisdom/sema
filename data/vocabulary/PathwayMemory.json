@@ -21,13 +21,20 @@
           ],
           "properties": {
             "problem_class": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "route_chosen": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "outcome_quality": {
               "type": "number"
+            },
+            "corrects": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a correction, the zero-based position of the earlier entry it corrects in this history."
             }
           }
         }
@@ -40,13 +47,16 @@
     }
   },
   "invariants": [
-    "Append-only within a session: historical records are not edited, only new entries added.",
-    "Scoped: each PathwayMemory belongs to exactly one dispatching node."
+    "Within a session, entries are only added and past entries are never edited. A correction is a new entry that identifies the entry it corrects.",
+    "Scoped: each PathwayMemory belongs to exactly one dispatching node.",
+    "Record scores for observed outcomes of routes actually taken. Keep a prediction or pending result separate from the outcome.",
+    "Compare scores on a common scale with the same direction of improvement."
   ],
   "failure_modes": [
-    "Poisoned entries (false outcome_quality from compromised writers) silently bias all downstream routing without triggering any failure mode.",
-    "Stale entries reflecting outdated problem distributions mislead current routing; no automatic aging.",
-    "Cross-node aggregation without provenance contaminates local routing with off-domain signal."
+    "False or mistaken outcome records bias later routing without any visible error.",
+    "Stale entries reflecting outdated problem distributions mislead current routing when they keep full weight.",
+    "Cross-node aggregation without provenance contaminates local routing with off-domain signal.",
+    "Only chosen routes gain outcomes, so an early success or failure can leave better alternatives untested."
   ],
   "_meta": {
     "tier": 1,
@@ -63,14 +73,19 @@
     ],
     "related": [
       "ArchiveServingFrontier"
+    ],
+    "situations": [
+      "Last time, this kind of plumbing problem went best with the small local firm.",
+      "Which solver has handled this class of request best when our dispatcher sent it there?",
+      "The router keeps choosing its first lucky success and never tries potentially better specialists."
     ]
   },
-  "sema_id": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-  "sema_ref": "PathwayMemory#835b",
-  "sema_stub": "835b",
+  "sema_id": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+  "sema_ref": "PathwayMemory#8b46",
+  "sema_stub": "8b46",
   "dependencies": {
     "references": {
-      "cache": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545"
+      "cache": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273"
     }
   },
   "sema_layer": "Mind",

@@ -3,7 +3,9 @@
   "mechanism": "Partition a finite candidate set with a binary question, aiming for equal parts. Keep the part consistent with the answer and repeat until one candidate remains or no valid split is available. Balanced splits give logarithmic search and can help {{recursive_root_cause}}.",
   "gloss": "Logarithmic search via binary splitting",
   "failure_modes": [
-    "A faulty question or answer eliminates the true target."
+    "A faulty question or answer eliminates the true target.",
+    "No starting candidate is the target, and the last one left is reported as the answer.",
+    "Several candidates are targets, and the one found is reported as the only one."
   ],
   "invariants": [
     "Each applied split keeps a nonempty proper subset consistent with the answer and preserves every still-possible target."
@@ -19,11 +21,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "One bulb in a long string is dead, and testing half at a time is faster.",
+      "Which of these thousand commits introduced the bug, without checking every one?",
+      "A flaky test gave a wrong answer and ruled out the half containing the culprit."
     ]
   },
-  "sema_id": "sema:Bisect#mh:SHA-256:422b504a0df93b2774fb4655f0ac697783d843537f473d980fa1a009094c3ae1",
-  "sema_ref": "Bisect#422b",
-  "sema_stub": "422b",
+  "sema_id": "sema:Bisect#mh:SHA-256:2b19caa871142ec09023a3889812aafe8b3baa947294cf9ac8c6c6fb9349b4b4",
+  "sema_ref": "Bisect#2b19",
+  "sema_stub": "2b19",
   "dependencies": {
     "references": {
       "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710"

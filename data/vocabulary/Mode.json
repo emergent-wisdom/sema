@@ -65,16 +65,21 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "On holiday I want to think differently than at work until I switch back.",
+      "Should the agent be brainstorming freely or sticking to proven options right now?",
+      "The assistant was set to cautious review but drifted back into casual drafting."
     ]
   },
-  "sema_id": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6",
-  "sema_ref": "Mode#57fe",
-  "sema_stub": "57fe",
+  "sema_id": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae",
+  "sema_ref": "Mode#5510",
+  "sema_stub": "5510",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Infrastructure",

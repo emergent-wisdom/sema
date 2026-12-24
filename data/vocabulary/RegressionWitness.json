@@ -5,7 +5,8 @@
   "invariants": [
     "The expected result is established independently of the proposed correction.",
     "The earlier run must fail for the specified reason. An unrelated error gives no evidence that the check detects the defect.",
-    "The versions face equivalent inputs and conditions for the behavior under test."
+    "The versions face equivalent inputs and conditions for the behavior under test.",
+    "Where the failure is intermittent, compare repeated runs of both versions. One pass after the change cannot establish the correction."
   ],
   "postconditions": [
     "Report whether the specified failure was observed before the change and the standard met afterward. Preserve both observations with the reusable check."
@@ -20,11 +21,16 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "The till once double-charged for coupons, and we need proof that exact mistake stays fixed.",
+      "Does this bug test actually fail on the old code and pass on the patch?",
+      "The old version failed only because setup crashed, so the test never caught the bug."
+    ]
   },
-  "sema_id": "sema:RegressionWitness#mh:SHA-256:4fd432e098e89d3db87d8f0b3d69bda6fc5a2797bbfaf38de65f09f8f2784ffc",
-  "sema_ref": "RegressionWitness#4fd4",
-  "sema_stub": "4fd4",
+  "sema_id": "sema:RegressionWitness#mh:SHA-256:382e77f7d65a1a1caa9df915f46d433424b06a0dbb4fa4b793b7503a482b0690",
+  "sema_ref": "RegressionWitness#382e",
+  "sema_stub": "382e",
   "sema_layer": "Infrastructure",
   "sema_category": "Verification"
 }

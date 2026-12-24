@@ -1,7 +1,7 @@
 {
   "handle": "MemeticSeed",
   "mechanism": "An {{agent}} broadcasts a semantic subset and offers peers favorable terms for adopting it. A common subset may reduce the need for a {{translation_proxy}}. Track the response and later costs.",
-  "gloss": "Viral propagation of semantic standards via economic subsidy",
+  "gloss": "Offer peers an incentive to adopt a shared semantic subset",
   "invariants": [
     "Preserve the meanings and relations of the offered subset through propagation. Distinguish local extensions.",
     "The offered incentive exceeds the estimated switching cost for the targeted peer on a stated common basis."
@@ -12,7 +12,8 @@
   ],
   "postconditions": [
     "Report the observed change in translation cost or state that it is unknown.",
-    "Record confirmed adoption, refusal or lack of a decision for each targeted peer."
+    "Record confirmed adoption, refusal or lack of a decision for each targeted peer.",
+    "Deliver the offered incentive to each peer that met its terms. Report any part still owed."
   ],
   "_meta": {
     "tier": 1,
@@ -27,15 +28,20 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "How could we reward neighbouring clubs for using the same booking labels as us?",
+      "An agent offers better rates to peers that switch to its common vocabulary.",
+      "The discount for adopting our shared vocabulary was smaller than the cost of switching."
     ]
   },
-  "sema_id": "sema:MemeticSeed#mh:SHA-256:bd6a15d9fe8e9141a01ff2a95ed682d054762eda0e7b747d6e96da23448b89c9",
-  "sema_ref": "MemeticSeed#bd6a",
-  "sema_stub": "bd6a",
+  "sema_id": "sema:MemeticSeed#mh:SHA-256:be84b436451943dfc575580225fbe1122f2a4d4435cc47bd19fff1a36dc2ef0b",
+  "sema_ref": "MemeticSeed#be84",
+  "sema_stub": "be84",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "translation_proxy": "sema:TranslationProxy#mh:SHA-256:c0394e6821e058c55ea08323fd75c4ea107c576f38440d6fedc35c5b645c774a"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "translation_proxy": "sema:TranslationProxy#mh:SHA-256:c79a488eec8ad5780427e2da30842f4712b678a43fea964fdc14cfca0bd14552"
     }
   },
   "sema_layer": "Society",

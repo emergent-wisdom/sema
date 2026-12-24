@@ -22,8 +22,8 @@
       }
     }
   },
-  "mechanism": "The substrate classification of an entity (e.g. Biological, Synthetic, or Institutional). It serves as the immutable input for downstream {{protocol}}s to determine alignment obligations, rights, and authentication requirements.",
-  "gloss": "Ontological origin classification",
+  "mechanism": "The substrate classification of an entity (Biological, Synthetic, Institutional, or Hybrid). Each assignment is an immutable input that downstream {{protocol}}s may use when determining alignment obligations, rights, or authentication requirements.",
+  "gloss": "Substrate classification of an entity",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -32,18 +32,24 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Nature#mh:SHA-256:4a310dd9a1eec556adf00b932a9f2abe6a7d33081845c29ff99544fef8f78f4a"
+      "sema:Nature#mh:SHA-256:4a310dd9a1eec556adf00b932a9f2abe6a7d33081845c29ff99544fef8f78f4a",
+      "sema:Nature#mh:SHA-256:9ac1fd9a3449747d2f605067023df9e13d7a60c15e556d376272266f95cfaf37"
+    ],
+    "situations": [
+      "Am I chatting with a human, a bot, or a company account?",
+      "Access rules differ depending on whether the participant is a person, software or an organization.",
+      "Knowing the caller is an AI was mistaken for knowing which AI it is."
     ]
   },
-  "sema_id": "sema:Nature#mh:SHA-256:9ac1fd9a3449747d2f605067023df9e13d7a60c15e556d376272266f95cfaf37",
-  "sema_ref": "Nature#9ac1",
-  "sema_stub": "9ac1",
+  "sema_id": "sema:Nature#mh:SHA-256:79e46531cf509c05f6ef62d66d3b1346cd4ee4e8180ad76924306521e3700711",
+  "sema_ref": "Nature#79e4",
+  "sema_stub": "79e4",
   "invariants": [
-    "A Nature assignment is not revisable: reclassification mints a new Nature rather than mutating the existing one."
+    "A Nature assignment is fixed once made. Reclassification creates a new assignment and leaves the earlier one unchanged."
   ],
   "dependencies": {
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Infrastructure",

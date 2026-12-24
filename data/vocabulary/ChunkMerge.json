@@ -7,7 +7,7 @@
   ],
   "invariants": [
     "The chunk's name states the criterion by which its items were grouped.",
-    "The merged chunk retains a retrieval hook for each part.",
+    "Each part has a retrieval hook in the merged chunk that reaches the part or a retained shorter form of it.",
     "The merged chunk fits within `max_chunk_size`."
   ],
   "preconditions": [
@@ -26,11 +26,16 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "My fifty loose notes need a few labelled groups I can reopen later.",
+      "The agent juggles too many small findings and needs them bundled under expandable headings.",
+      "We rolled the tickets into one topic and lost the individual ID numbers."
     ]
   },
-  "sema_id": "sema:ChunkMerge#mh:SHA-256:d72da8ec25366545a02d83bb56a3d383942bbb905e3d528c45e89d10cb69356e",
-  "sema_ref": "ChunkMerge#d72d",
-  "sema_stub": "d72d",
+  "sema_id": "sema:ChunkMerge#mh:SHA-256:a98abb4cb7652f0ede50ccf94a5d8a9e4def06e075e3f1ac531752e40a0cc7ae",
+  "sema_ref": "ChunkMerge#a98a",
+  "sema_stub": "a98a",
   "parameters": [
     {
       "name": "max_chunk_size",
@@ -41,8 +46,8 @@
   ],
   "dependencies": {
     "references": {
-      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:77a265ea219520db336627a97ace18d2f8f22edcbff257996f46d00e39dcf026"
+      "compress": "sema:Compress#mh:SHA-256:7c93cb54d17f3af45322a2ecb42864de07b959c0935ef88b5ceceb3c9b5d1b2a",
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7"
     }
   },
   "sema_layer": "Mind",

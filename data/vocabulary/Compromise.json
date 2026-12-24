@@ -18,11 +18,16 @@
     ],
     "related": [
       "Coflourish"
+    ],
+    "situations": [
+      "We both want different holidays, so how much is each of us willing to give up?",
+      "Two agents with conflicting demands soften them stepwise until the conflict is tolerable.",
+      "One side simply caved, and they reported it as meeting in the middle."
     ]
   },
-  "sema_id": "sema:Compromise#mh:SHA-256:3a1cb52cfbd8a696b382a0c25a3b3d0399088352d70b7cc18b9613913d2f0638",
-  "sema_ref": "Compromise#3a1c",
-  "sema_stub": "3a1c",
+  "sema_id": "sema:Compromise#mh:SHA-256:025c7c699ca607d95dddd3e8cf17c48af8c99f2e497b66e562265d4210eee8c6",
+  "sema_ref": "Compromise#025c",
+  "sema_stub": "025c",
   "parameters": [
     {
       "name": "threshold",
@@ -32,16 +37,17 @@
     }
   ],
   "invariants": [
-    "Report agreement only when the parties accept the result and dissonance is below threshold."
+    "Report agreement only when the parties accept the result and dissonance is below threshold.",
+    "A result reported as a compromise includes a reduced demand from at least two parties."
   ],
   "dependencies": {
     "composes_with": {
-      "dampen": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd"
+      "dampen": "sema:Dampen#mh:SHA-256:1250071b1b8942ea1c692f9d44adbd4c194e3cecacc182cc87dba77292902a25"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "yield": "sema:Yield#mh:SHA-256:f0477c050eed373fe83eaab0268a29766f8f632bdf2475c2b24695fb92628302"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "yield": "sema:Yield#mh:SHA-256:86d5cceed6a7a192da72e521c2007818edc04820cee82e7acb04478db78d272a"
     }
   },
   "sema_layer": "Society",

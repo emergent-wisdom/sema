@@ -3,7 +3,7 @@
   "gloss": "Before dismissing a distinction as too complicated, state what decision it would change",
   "mechanism": "For a distinction proposed for removal to simplify an account, name the intended scope. Compare the relevant {{decision}} or prediction with and without the distinction. Record what changes or that nothing changes.",
   "invariants": [
-    "When dropping a distinction for simplicity, record the scope and the comparison showing no relevant change.",
+    "When dropping a distinction for simplicity, record the scope and the comparison showing no relevant change. When several are dropped, make that comparison with all of them removed.",
     "Retain a distinction for that use if a relevant decision or prediction changes or the comparison remains unresolved."
   ],
   "failure_modes": [
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Complexitytax#mh:SHA-256:fb091fe7a20913cdbec3d4e3af7165ffac1731b750c8511a102e649dd714e6a0"
+    ],
+    "situations": [
+      "Does it matter which kind of flour, or can the recipe leave that out?",
+      "Can the summary merge these two error types without altering what the reader would do?",
+      "The simpler policy won because it was shorter, though it dropped an exception that mattered."
     ]
   },
-  "sema_id": "sema:Complexitytax#mh:SHA-256:1b3122d1c4e3ed06cb6364f7281bcb1e43c1af6f84ca598590cba81e7d689ed9",
-  "sema_ref": "Complexitytax#1b31",
-  "sema_stub": "1b31",
+  "sema_id": "sema:Complexitytax#mh:SHA-256:fca86aa1bc3b84763b6ba715b4e526b23ea9cb8301f3a121dc49fa1bd758ab2a",
+  "sema_ref": "Complexitytax#fca8",
+  "sema_stub": "fca8",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

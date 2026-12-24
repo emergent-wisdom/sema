@@ -1,13 +1,15 @@
 {
   "handle": "EbbFlowSync",
   "mechanism": "The {{system}} alternates between Ebb (High Tide, connected reconciliation) and Flow (Low Tide, asynchronous local work). Use {{hysteresis}} on one agreed measure of reconciliation demand normalized to [0,1] and averaged over measurement_window. A {{lock}} can protect updates to shared {{state}} in Ebb.",
-  "gloss": "Cyclical connectivity modes",
+  "gloss": "Alternate a group between shared reconciliation and independent local work as the need to reconcile rises and falls",
   "failure_modes": [
-    "Clock drift causes agents to miss the High Tide window."
+    "Clock drift causes agents to miss the High Tide window.",
+    "A participant that cannot finish reconciliation holds the whole group in Ebb.",
+    "Demand stays under high_watermark while a small but important difference goes unreconciled."
   ],
   "invariants": [
     "All participating agents share the same phase at each declared coordination boundary.",
-    "A {{transition}} from Flow to Ebb requires demand above high_watermark. Return to Flow only after reconciliation completes and demand falls below low_watermark. Otherwise retain the current phase.",
+    "At a declared coordination boundary, make the {{transition}} from Flow to Ebb when demand is above high_watermark. Return to Flow when reconciliation is complete and demand is below low_watermark. Otherwise retain the current phase.",
     "Use the same measurement and thresholds across participants. The high watermark strictly exceeds the low watermark."
   ],
   "preconditions": [
@@ -53,19 +55,24 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Housemates manage separately most weeks, then meet once enough shared bills and chores pile up.",
+      "Offline field devices work locally until accumulated conflicts are high enough to trigger a joint merge.",
+      "The team keeps flipping between solo work and merge meetings because one threshold controls both."
     ]
   },
-  "sema_id": "sema:EbbFlowSync#mh:SHA-256:efd792748ca0f8564f8ab5ba854ec72c14684af16ba844f4f458b60780385332",
-  "sema_ref": "EbbFlowSync#efd7",
-  "sema_stub": "efd7",
+  "sema_id": "sema:EbbFlowSync#mh:SHA-256:6a85c94d19117ae1a22f03e048cd56d8e59753bd2d9cebe7ed39b43f02ed2efa",
+  "sema_ref": "EbbFlowSync#6a85",
+  "sema_stub": "6a85",
   "dependencies": {
     "references": {
       "global": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d",
-      "hysteresis": "sema:Hysteresis#mh:SHA-256:e657b276f83f5bd331ad5e5634b66f99a3f2e2cf63800b2b71fdc45d5245096c",
-      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
+      "hysteresis": "sema:Hysteresis#mh:SHA-256:463ac1278a54cf304c69e6caca7b451e628057e705aab6eab14b56c34f7abfba",
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Society",

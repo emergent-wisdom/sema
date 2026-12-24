@@ -1,34 +1,28 @@
 {
   "handle": "FabricSharding",
   "mechanism": "Use {{shard}} to partition {{state}} along two or more orthogonal dimensions. Agents subscribe to relevant slices so work can {{parallelize}} across independent partitions.",
-  "gloss": "Interlocking state threads",
+  "gloss": "Partition shared state along independent dimensions and subscribe each agent to the slices it needs",
   "failure_modes": [
     "Cross-thread coordination latency grows with the number of dimensions a read spans.",
     "One dimension determines another and the second partition adds no useful separation."
   ],
   "invariants": [
-    "The dimensions sharded across are orthogonal: a key in one does not determine a key in another.",
-    "An agent subscribes only to the dimensions its function needs.",
-    "Each dimension's domain is orderable or partitionable."
+    "The dimensions sharded across are orthogonal, so a key in one does not determine a key in another.",
+    "Each agent subscribes to every slice its function needs and to no others.",
+    "A read that spans partitions meets the declared consistency_level."
   ],
   "parameters": [
     {
       "name": "consistency_level",
       "type": "Enum",
       "range": "{Eventual, Strong, Causal}",
-      "description": "Cross-shard guarantees"
+      "description": "Guarantee for reads that span partitions"
     },
     {
       "name": "partition_count",
       "type": "Integer",
-      "range": "[2, 256]",
+      "range": "[2, \u221e)",
       "description": "Number of fabric partitions"
-    },
-    {
-      "name": "rebalance_threshold",
-      "type": "Float",
-      "range": "[0.1, 0.5]",
-      "description": "Imbalance triggering reshard"
     }
   ],
   "_meta": {
@@ -44,16 +38,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Volunteers each need updates only for their own region and their own type of task.",
+      "Hundreds of agents share one state store, but each needs just certain customers and time ranges.",
+      "We split data by postcode and then by city, but the second split separated nothing new."
     ]
   },
-  "sema_id": "sema:FabricSharding#mh:SHA-256:83434f31dfc7bbe954eb41d0381047cdcc0bf02b6a2535ce35211b5c38d61f81",
-  "sema_ref": "FabricSharding#8343",
-  "sema_stub": "8343",
+  "sema_id": "sema:FabricSharding#mh:SHA-256:dcae66b81d50b5c78d8ef3d3e65693580ae2545431b40caa2104d4a628fc142e",
+  "sema_ref": "FabricSharding#dcae",
+  "sema_stub": "dcae",
   "dependencies": {
     "references": {
-      "parallelize": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
-      "shard": "sema:Shard#mh:SHA-256:074f4c75e30f43753c3296d51b4fa899d7dbd9155d23ca23817c5d3c691e3757",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "parallelize": "sema:Parallelize#mh:SHA-256:9353e208aee4cd200e5ecbd487ff76bf46be3031c93dc497c9aa2d1241035be6",
+      "shard": "sema:Shard#mh:SHA-256:3ce504cb981490c09cbba3ba6e81267623afc866539ab7f8813d8a5e39134483",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Society",

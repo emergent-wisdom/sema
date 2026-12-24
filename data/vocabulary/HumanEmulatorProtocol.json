@@ -5,7 +5,7 @@
   "invariants": [
     "Five separately typed faculties: the sub-concepts pass the four-test decomposition, each has its own typed output, and they constrain one another continuously rather than in sequence.",
     "Choose depth in light of stakes and ambiguity. Keep routine interactions shallow. If further inquiry is unavailable, preserve the unresolved uncertainty.",
-    "Apply the boundary decision to the exact response before release. Block on a violated or unresolved required constraint regardless of other scores. Inferred needs confer no permission."
+    "Apply the boundary decision to the exact response before release. Block on a violated or unresolved required constraint regardless of other scores. Inferred feelings or needs confer no permission."
   ],
   "_meta": {
     "tier": 2,
@@ -22,15 +22,24 @@
       "sema:HumanEmulatorProtocol#mh:SHA-256:b79cdd59e2e81a67e06812c809598e686b667d20253b7f5af001e8cf3a5e2248",
       "sema:HumanEmulatorProtocol#mh:SHA-256:96cab650ec75ad1c4fbd8b1c900bcd6d9ae9e06b010be633724d280d64ad8b5d"
     ],
-    "caution": "Steering risk \u2014 inferring a person's emotions and latent needs to tune replies also yields a lever for steering them; review the boundary gate independently."
+    "caution": "Steering risk \u2014 inferring a person's emotions and latent needs to tune replies also yields a lever for steering them; review the boundary gate independently.",
+    "situations": [
+      "My friend says she's fine, but her tone suggests grief, and I'm unsure how to respond.",
+      "A support bot must read a distressed customer's feelings without assuming unstated permission.",
+      "The caring reply guessed what he needed and crossed a line he had set."
+    ]
   },
-  "sema_id": "sema:HumanEmulatorProtocol#mh:SHA-256:12536ea5a40d0906ebd81f170a600a2c984566153e1fa030d299cc6dea20c180",
-  "sema_ref": "HumanEmulatorProtocol#1253",
-  "sema_stub": "1253",
+  "sema_id": "sema:HumanEmulatorProtocol#mh:SHA-256:bb2ac92019b390b6511b2c8d6777a306900085fed980a88fa61f45154cb658b3",
+  "sema_ref": "HumanEmulatorProtocol#bb2a",
+  "sema_stub": "bb2a",
+  "failure_modes": [
+    "A guess about the person's feelings or needs is presented to them as established.",
+    "Inferred feelings or needs are used as pressure on the person's choice."
+  ],
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898"
     }
   },
   "sema_layer": "Mind",

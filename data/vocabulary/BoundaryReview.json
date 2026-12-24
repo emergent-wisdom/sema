@@ -3,7 +3,7 @@
   "gloss": "Test stated limits against practice, and enforce or restate them where the two disagree",
   "mechanism": "Stated limits, such as a {{constraint}}, a policy boundary or a budget cap, are tested against practice on a schedule by sampling cases near the boundary. Where practice and statement disagree, the limit is either enforced as stated or restated to match what is intended.",
   "invariants": [
-    "Limits are tested against sampled cases near the boundary on a stated schedule.",
+    "Test limits on a stated schedule against cases sampled near the boundary, drawn from practice where a crossing could appear.",
     "Close each disagreement only after enforcing the stated limit or obtaining an authorized restatement. Keep the existing limit in force until a revision takes effect."
   ],
   "failure_modes": [
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:BoundaryReview#mh:SHA-256:aa3b720f37e8f1a6ff35f000ab5f93c06487e4e8f1d471ec5d6e6be9a02aae29"
+    ],
+    "situations": [
+      "The house rule says no phones at dinner, yet everyone brings one.",
+      "Does the documented rate limit match what borderline requests actually get away with?",
+      "The spending cap gets exceeded every month, and nobody ever decided to raise it."
     ]
   },
-  "sema_id": "sema:BoundaryReview#mh:SHA-256:e97aa9fad1a83b6467e30e6dd987bdf0a64b9162b131b11abad6b1f5cf3f1ef6",
-  "sema_ref": "BoundaryReview#e97a",
-  "sema_stub": "e97a",
+  "sema_id": "sema:BoundaryReview#mh:SHA-256:b3fd2a7bb0a62d188b27471a80122bd2fa42fedb44eac16d3c09db7ae0474c7e",
+  "sema_ref": "BoundaryReview#b3fd",
+  "sema_stub": "b3fd",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0"
     }
   },
   "sema_layer": "Mind",

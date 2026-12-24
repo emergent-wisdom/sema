@@ -13,6 +13,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The judges gave her dive an 8.5 out of 10.",
+      "An evaluator rates each answer's relevance from zero to one.",
+      "A reviewer gave 12 on a scale that stops at 10."
     ]
   },
   "data_schema": {
@@ -49,15 +54,15 @@
       }
     }
   },
-  "sema_ref": "Score#1ae0",
-  "sema_id": "sema:Score#mh:SHA-256:1ae0665ef2b3dee12d691dd3956d875c269c16d5983378b201036509dafad576",
-  "sema_stub": "1ae0",
+  "sema_ref": "Score#c3eb",
+  "sema_id": "sema:Score#mh:SHA-256:c3eb48260a884433a2058d95aafe3dcf23efc3f8c76848bf905fb8b06384a15b",
+  "sema_stub": "c3eb",
   "invariants": [
     "The reported value lies between the declared minimum and maximum, inclusive."
   ],
   "dependencies": {
     "composes_with": {
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

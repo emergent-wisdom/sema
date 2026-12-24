@@ -56,6 +56,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "How strongly do my coffee intake and bad sleep move together?",
+      "The feature rises and falls with the target, but how tightly are they linked?",
+      "Ice cream sales and drownings rise together, so someone blamed the ice cream."
     ]
   },
   "invariants": [
@@ -67,13 +72,13 @@
     "Source ambiguity: direct causation, reverse causation, confounding, and selection can produce similar coefficients, which correlation alone cannot distinguish.",
     "Method blindness: dependence outside the selected method's sensitivity yields a weak coefficient that is read as independence."
   ],
-  "sema_id": "sema:Correlation#mh:SHA-256:6b9970a5933f60fc92074d3e89caae926b2a11cf9c444259b55ebb83e15bbf02",
-  "sema_ref": "Correlation#6b99",
-  "sema_stub": "6b99",
+  "sema_id": "sema:Correlation#mh:SHA-256:22ad880509b3725e6b4b42f96e7496ffc04be307d555f793d84e364afcb22895",
+  "sema_ref": "Correlation#22ad",
+  "sema_stub": "22ad",
   "dependencies": {
     "references": {
-      "causation": "sema:Causation#mh:SHA-256:a49a20eef43422e7957171f0bdae7c1c69f737d5782f4bc6c4857084dc3bf753",
-      "variable": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4"
+      "causation": "sema:Causation#mh:SHA-256:5a7738ff2dc15d6c4a223f7d11c65c8ebfffe71b7ad06afdad007c9ef90da346",
+      "variable": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18"
     }
   },
   "sema_layer": "Infrastructure",

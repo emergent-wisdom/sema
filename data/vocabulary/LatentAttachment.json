@@ -1,14 +1,15 @@
 {
   "handle": "LatentAttachment",
-  "mechanism": "Bind a vector computed from a card to its {{concept_anchor}} as an external search aid. Record the producing model and version. Keep the vector outside the canonical content.",
+  "mechanism": "Bind a vector computed from a card to its {{concept_anchor}} as an external search aid. Record the producing model, its version and how the card content was prepared. Keep the vector outside the canonical content.",
   "gloss": "Vector embedding bound to a card without entering its hash",
   "failure_modes": [
-    "Query and stored vectors use incompatible models or preprocessing."
+    "Query and stored vectors use incompatible models or preprocessing.",
+    "A close vector match is taken as proof that two definitions agree."
   ],
   "invariants": [
     "The latent block is outside the canonical form: removing it leaves the hash unchanged.",
     "The embedding is derived from the card's own content.",
-    "Records which model produced it."
+    "Record the model, its version and the content preparation that produced the vector."
   ],
   "preconditions": [
     "Embedding model is fingerprinted/versioned"
@@ -27,14 +28,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "I want related recipe cards findable by meaning without altering the cards themselves.",
+      "Adding similarity search data to each definition must not change its content fingerprint.",
+      "Search results turned strange because stored vectors came from an older embedding model."
     ]
   },
-  "sema_id": "sema:LatentAttachment#mh:SHA-256:e78a5da982482b83b6a6f23fedf5765adf65f1ae0210c0442789a1af3ee4bf4e",
-  "sema_ref": "LatentAttachment#e78a",
-  "sema_stub": "e78a",
+  "sema_id": "sema:LatentAttachment#mh:SHA-256:85e6d9583764c4bab89119373f3c31ae33c1adc6806938f915ece0546084d7d4",
+  "sema_ref": "LatentAttachment#85e6",
+  "sema_stub": "85e6",
   "dependencies": {
     "references": {
-      "concept_anchor": "sema:ConceptAnchor#mh:SHA-256:471238f1fdfdeed70cd853ece68d7782f16e81b0b85ce21426fef462740a4c1f"
+      "concept_anchor": "sema:ConceptAnchor#mh:SHA-256:95e9f8e117fbde079665646c33fcbd5a2bd9895857439db022e406f0821e94f3"
     }
   },
   "sema_layer": "Infrastructure",

@@ -49,15 +49,20 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "After an injury break, how fast should I build back to full training?",
+      "The new server has empty caches, so its traffic should ramp up gradually.",
+      "The ramp timer finished, but the cache was still cold and requests timed out."
     ]
   },
-  "sema_id": "sema:Warmup#mh:SHA-256:f8e84589bd73070a47e2ff472d0b611c20d85e508f0dc595fac9a640f7cd9663",
-  "sema_ref": "Warmup#f8e8",
-  "sema_stub": "f8e8",
+  "sema_id": "sema:Warmup#mh:SHA-256:003df580336640c75c51c4986cabba546c172fad4d0a81847bf8c6c1427c8359",
+  "sema_ref": "Warmup#003d",
+  "sema_stub": "003d",
   "dependencies": {
     "references": {
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "throttle": "sema:Throttle#mh:SHA-256:37e118dd6aec3dff66c464b41b4bc88c1370d021c85624bad7f6ec5a554c365d"
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "throttle": "sema:Throttle#mh:SHA-256:a3ec77de55f8c9db99efd0fdb866f5659f03204a5dc90fbdda56189eba6fd8df"
     }
   },
   "sema_layer": "Infrastructure",

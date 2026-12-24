@@ -7,7 +7,7 @@
     "{{correlation}} Attack: Seemingly innocent minimized data points combined to reveal PII."
   ],
   "invariants": [
-    "Remove sensitive intermediate data from working {{context}} immediately after its required use.",
+    "Remove sensitive intermediate data from working {{context}} and from any other copy the {{agent}} controls immediately after its required use.",
     "Before ingestion, map each admitted item to a specific {{task}} requirement and exclude unnecessary content."
   ],
   "preconditions": [
@@ -16,7 +16,7 @@
   ],
   "postconditions": [
     "Retained working data is limited to the declared need.",
-    "Close access to the raw input or discard the temporary raw copy under the agent\u2019s control."
+    "Access to the raw input for this {{task}} is closed and any temporary raw copy under the {{agent}}\u2019s control is discarded."
   ],
   "_meta": {
     "tier": 2,
@@ -32,21 +32,26 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Why does a pizza delivery form ask for my date of birth?",
+      "The support agent only needs an order number but receives the customer's entire medical file.",
+      "Old passport scans are still sitting in memory just in case someone needs them later."
     ]
   },
-  "sema_id": "sema:DataMinimization#mh:SHA-256:b08ed3161a0fe5c55eed984695170ae09546c944f977362e93076961fbd4e0b9",
-  "sema_ref": "DataMinimization#b08e",
-  "sema_stub": "b08e",
+  "sema_id": "sema:DataMinimization#mh:SHA-256:88a923874d52ec877026ef62818c6af7a6ed969955a87404c23d39d76df21db1",
+  "sema_ref": "DataMinimization#88a9",
+  "sema_stub": "88a9",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "context_compress": "sema:ContextCompress#mh:SHA-256:63b7f495c2975baaa0b39020f1795c81b8a37d883cc9724dd6b66d2ed9b74a90",
-      "correlation": "sema:Correlation#mh:SHA-256:6b9970a5933f60fc92074d3e89caae926b2a11cf9c444259b55ebb83e15bbf02",
-      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "context_compress": "sema:ContextCompress#mh:SHA-256:7501f27206a9e6c952507e6af613c95137829f72794244274d9dd71fff3157d7",
+      "correlation": "sema:Correlation#mh:SHA-256:22ad880509b3725e6b4b42f96e7496ffc04be307d555f793d84e364afcb22895",
+      "input_guard": "sema:InputGuard#mh:SHA-256:3e958e855f10bf2108ab959d8b074b2ec6d30090c2c2235268aab283a6e0b42b",
       "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Mind",

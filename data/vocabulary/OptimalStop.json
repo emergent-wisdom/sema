@@ -17,6 +17,11 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Should I take this apartment or keep viewing, knowing it may be gone tomorrow?",
+      "An agent sees offers one at a time and can't go back to earlier ones.",
+      "With hindsight we should have accepted the third offer, but we couldn't know that then."
     ]
   },
   "sema_id": "sema:OptimalStop#mh:SHA-256:975a03119434e7abb3e4fb2e7176865203b46f9a6f282630c454303f8507157a",

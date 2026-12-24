@@ -5,7 +5,7 @@
   "invariants": [
     "Every party names its own gain from the exchange and identifies what is new to it.",
     "A concession received does not count as a party's only gain.",
-    "The record states the gain each party named."
+    "The record states the gain each party named, with any concession or loss that party reports beside it."
   ],
   "failure_modes": [
     "Polite inflation: trivial gains are named to hide that the exchange was one-sided.",
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Coflourish#mh:SHA-256:915ef65a742932d7f56db80544fbc5667fd4cdfc26550aa92770c3cbe420f835"
+    ],
+    "situations": [
+      "Both the mentor and the student came away having learned something they didn't expect.",
+      "Did both teams gain something new from the review, or did one just give in?",
+      "The deal was called win-win, but their only gain was what we gave up."
     ]
   },
-  "sema_id": "sema:Coflourish#mh:SHA-256:f971c39b9f61b8c50a78d116737e6e33abfc037abe35be157b72b19dc9ee213a",
-  "sema_ref": "Coflourish#f971",
-  "sema_stub": "f971",
+  "sema_id": "sema:Coflourish#mh:SHA-256:0bc12c8a959c85f2d47c45ff76ae0c327292907ec7b835df959f4d20fb7f2610",
+  "sema_ref": "Coflourish#0bc1",
+  "sema_stub": "0bc1",
   "dependencies": {
     "references": {
-      "compromise": "sema:Compromise#mh:SHA-256:3a1cb52cfbd8a696b382a0c25a3b3d0399088352d70b7cc18b9613913d2f0638"
+      "compromise": "sema:Compromise#mh:SHA-256:025c7c699ca607d95dddd3e8cf17c48af8c99f2e497b66e562265d4210eee8c6"
     }
   },
   "sema_layer": "Society",

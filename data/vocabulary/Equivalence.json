@@ -26,6 +26,11 @@
     ],
     "supersedes": [
       "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c"
+    ],
+    "situations": [
+      "Are these two recipes really the same once formatting and ingredient order are ignored?",
+      "Two agents' config files differ only in key order, so should their hashes match?",
+      "Both teams use the same term, but their definitions turn out to differ."
     ]
   },
   "sema_id": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",

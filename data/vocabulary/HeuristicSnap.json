@@ -28,13 +28,18 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "The mechanic recognizes that sound and knows the fix without a full inspection.",
+      "The agent has milliseconds to answer and has solved something very similar before.",
+      "It looked just like last time, so we reused the answer, and it was wrong."
     ]
   },
-  "sema_id": "sema:HeuristicSnap#mh:SHA-256:5e0feab4b0bb569947bdf6499b27ddd91e0e797ca7677b7f3da11b507ac0a125",
-  "sema_ref": "HeuristicSnap#5e0f",
-  "sema_stub": "5e0f",
+  "sema_id": "sema:HeuristicSnap#mh:SHA-256:43b6a012fa6789add21178347dd80f7576ffb9fef46ed2672ffddf04c353f1a8",
+  "sema_ref": "HeuristicSnap#43b6",
+  "sema_stub": "43b6",
   "failure_modes": [
-    "False recognition: a {{problem}} scores above the confidence floor while differing structurally from the cached case, so the cached {{decision}} is imported with assumptions that do not hold. Similarity is not {{equivalence}}."
+    "False recognition occurs when a {{problem}} meets similarity_floor while differing structurally from the cached case. The cached {{decision}} then imports assumptions that do not hold. Similarity is not {{equivalence}}, and its score gives no probability that the decision is right."
   ],
   "parameters": [
     {
@@ -52,11 +57,11 @@
   ],
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "cache": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545",
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "cache": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273",
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
       "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e"
     }
   },
   "sema_layer": "Mind",

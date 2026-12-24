@@ -32,13 +32,13 @@
   "mechanism": "A directed graph of {{step}}s in which completion or output from one {{solver}} can enable another. It defines the operation topology required to pursue a complex objective and can express branching, parallelism, conditional logic, or declared recursion. An edge may carry a typed {{artifact}} with an {{accept_spec}}, and a step may bind one or more {{role}}s without instantiating performers. Edge payloads, acceptance policy, and role bindings remain optional unless a descendant requires them.",
   "gloss": "Directed graph of operations",
   "failure_modes": [
-    "Unresolved Cycle: A dependency cycle has no declared recursion or daemon semantics and prevents progress.",
+    "A cycle with no initial activation stalls. A cycle without a declared stopping or continuation rule can run indefinitely.",
     "Cascade Failure: One node failure propagates to all dependents.",
     "An output required by a later step has no route to that step."
   ],
   "invariants": [
-    "A step may start only when its applicable incoming prerequisites have been met for this activation.",
-    "Cycle Declaration: A dependency cycle is permitted only when its recursion or daemon semantics are explicit; otherwise dependencies are acyclic.",
+    "A step may start only when its applicable incoming prerequisites have been met for this activation. A prerequisite edge with a declared {{accept_spec}} is met only when its {{artifact}} passes that specification.",
+    "A dependency cycle is permitted only when the graph declares how its first pass starts and either when it stops or that it runs indefinitely. Otherwise dependencies are acyclic.",
     "Declared Edge Data: When an edge carries data, it names a typed {{artifact}} rather than untyped raw data.",
     "Binding Separation: Any declared role binding names one or more {{role}}s without instantiating performers."
   ],
@@ -56,18 +56,23 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Which wedding tasks can happen in parallel, and which must wait for the venue booking?",
+      "Each agent's output feeds the next step, with branches, parallel work and acceptance checks between them.",
+      "The final step is stuck waiting for a file that no earlier step sends it."
     ]
   },
-  "sema_id": "sema:Workflow#mh:SHA-256:c62b11158123e6b8dd7f6a4f9bcf2d2054e18d60d87d8b8a59416d55366241c0",
-  "sema_ref": "Workflow#c62b",
-  "sema_stub": "c62b",
+  "sema_id": "sema:Workflow#mh:SHA-256:ec30ba293cec7f94268574de5e7c289012ee970c33fded4810bb3329ef5d1fdb",
+  "sema_ref": "Workflow#ec30",
+  "sema_stub": "ec30",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "role": "sema:Role#mh:SHA-256:92b173c8294206284e807031f73a3ab5c65dff37b6620543b49864963c83af7c",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-      "step": "sema:Step#mh:SHA-256:f08d54b62c071c570491bd6d77f4bccac13fb4ba85722881b7ee96e2f1774082"
+      "role": "sema:Role#mh:SHA-256:41a777ce7cea2fae492cce92e0a509f9d0335017e758959a5ec26d5c94b927b4",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "step": "sema:Step#mh:SHA-256:1b8b22dd665cf47a750de51d8017469ea0a7a2ecdd69e2868ea6aed7352fd5b5"
     }
   },
   "sema_layer": "Infrastructure",

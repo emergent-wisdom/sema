@@ -7,7 +7,7 @@
   ],
   "invariants": [
     "Use at least two factors whose units combine to the target unit.",
-    "Report the product of the stated factor estimates at the declared precision. State assumptions behind any interval or cancellation of errors."
+    "Report the product of the stated factor estimates at a declared precision no finer than those estimates support. State assumptions behind any interval or cancellation of errors."
   ],
   "parameters": [
     {
@@ -36,17 +36,22 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Roughly how many pizzas does our city eat each year, with no data available?",
+      "A back-of-envelope guess at yearly inference cost from users, requests and tokens per request.",
+      "Every rough factor was optimistic, so the multiplied guess came out wildly too high."
     ]
   },
-  "sema_id": "sema:Fermi#mh:SHA-256:5f1d7850da49e5e5a7b3e25563207a20f39bd573f92e19f0900b9eb4da8e2c96",
-  "sema_ref": "Fermi#5f1d",
-  "sema_stub": "5f1d",
+  "sema_id": "sema:Fermi#mh:SHA-256:f265009639a086e9a45688b98b19ef328291988f80ff5810718436043de6bc92",
+  "sema_ref": "Fermi#f265",
+  "sema_stub": "f265",
   "dependencies": {
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a"
     },
     "references": {
-      "estimate": "sema:Estimate#mh:SHA-256:c6348935ecfc2ceeec521acccec80d7c4df004f02daeefedbd7b0885b1d4f0a3"
+      "estimate": "sema:Estimate#mh:SHA-256:de163f1b2449a29cc9b36b01d1a8ae318da81d960da0278d4346c27c27197354"
     }
   },
   "sema_layer": "Mind",

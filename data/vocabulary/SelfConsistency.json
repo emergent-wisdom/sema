@@ -7,9 +7,9 @@
     "Sampling and tallying exceed the available resources."
   ],
   "invariants": [
-    "Apply a declared answer equivalence, counting rule and tie procedure. Report an unresolved tie when that procedure selects no answer.",
+    "Before sampling, declare the answer equivalence, counting rule, permitted exclusions, stopping rule and tie procedure. Apply them as declared. Report an unresolved tie when that procedure selects no answer.",
     "Generate each sample for the same query without access to the other samples or their results.",
-    "Collect at least three samples."
+    "Count at least three samples. Report each excluded sample and its reason under the declared rule."
   ],
   "_meta": {
     "tier": 2,
@@ -27,14 +27,19 @@
     ],
     "related": [
       "EvidenceDependence"
+    ],
+    "situations": [
+      "If I work the sum out five separate times, which answer comes up most?",
+      "Asking the model the same question repeatedly gives different answers, so which one wins?",
+      "All ten runs agreed on the same answer, and it was still wrong."
     ]
   },
-  "sema_id": "sema:SelfConsistency#mh:SHA-256:bd3cbc6e714af726a9c06692acdce1ff86e6df0e2e74366c25944e9ee9a903fb",
-  "sema_ref": "SelfConsistency#bd3c",
-  "sema_stub": "bd3c",
+  "sema_id": "sema:SelfConsistency#mh:SHA-256:49205cc905f1d74cfa09c6e921225d20e704fcf34efc5dd0191efc1e53963bce",
+  "sema_ref": "SelfConsistency#4920",
+  "sema_stub": "4920",
   "dependencies": {
     "references": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722"
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8"
     }
   },
   "sema_layer": "Mind",

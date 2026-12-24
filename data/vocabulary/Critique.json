@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Feedback must be descriptive, not just scalar.",
-    "Must reference specific criteria."
+    "Must reference specific criteria and identify what in the target, present or missing, supports each finding."
   ],
   "_meta": {
     "tier": 1,
@@ -26,18 +26,23 @@
     ],
     "related": [
       "Critiquedrift"
+    ],
+    "situations": [
+      "A score of six out of ten doesn't tell me how to improve my essay.",
+      "The review agent must explain which requirements the code misses and how to fix them.",
+      "The reviewer fussed over commas and missed that the argument had no evidence."
     ]
   },
-  "sema_id": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
-  "sema_ref": "Critique#f251",
-  "sema_stub": "f251",
+  "sema_id": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+  "sema_ref": "Critique#cf82",
+  "sema_stub": "cf82",
   "dependencies": {
     "accepts": {
-      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     },
     "yields": {
-      "assessment": "sema:Assessment#mh:SHA-256:d09cad1d51603cda8af21320282482fad4fa2861de91dfb64d396d0daf56b18a"
+      "assessment": "sema:Assessment#mh:SHA-256:ed7a0f25b71a31544884ae1712bb8e69ccd9113c9b3436a98f8d979ce38a5065"
     }
   },
   "sema_layer": "Mind",

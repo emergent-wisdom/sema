@@ -9,7 +9,8 @@
   "invariants": [
     "The pulse trigger fires exactly when more than pulse_threshold qualifying events occur within one window.",
     "Use a positive window duration and count each pulse at most once per window.",
-    "When acknowledgment is required, qualify only individually acknowledged pulses."
+    "When acknowledgment is required, qualify only individually acknowledged pulses.",
+    "Make the coordinated transition only when the pulse trigger has fired and any other declared requirement, such as a participant quorum, is met."
   ],
   "preconditions": [
     "Define the pulse source, qualification rule, local clock and window boundaries."
@@ -29,11 +30,16 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Once enough people start clapping within a few seconds, the whole room joins in.",
+      "Nodes without a shared clock need to switch modes when enough recent pings arrive.",
+      "One noisy sensor's repeated pings tipped the whole cluster into failover."
     ]
   },
-  "sema_id": "sema:QuorumPulse#mh:SHA-256:c62ae77deb9fac2ca1b98123db95fffc042fbe9b0b8fe6a8a73ff8fc4501e953",
-  "sema_ref": "QuorumPulse#c62a",
-  "sema_stub": "c62a",
+  "sema_id": "sema:QuorumPulse#mh:SHA-256:bd2329c0abf3549d2076e9c139f4f01284de16d034c5f09ba219ebcd9bdb9c67",
+  "sema_ref": "QuorumPulse#bd23",
+  "sema_stub": "bd23",
   "parameters": [
     {
       "name": "pulse_threshold",
@@ -50,10 +56,10 @@
   ],
   "dependencies": {
     "references": {
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:f1da71adaf1d9f6da40c38f66f2b6f4cfbf0c113dbd3ac3e70b163c1c9e81ac5",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Society",

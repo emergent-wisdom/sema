@@ -1,7 +1,7 @@
 {
   "handle": "Status",
-  "mechanism": "A check returns Verified when it passes, Falsified when it fails, or Unknown when it cannot decide. A reason may accompany the outcome. This result carries no routing instruction.",
-  "gloss": "Graded verification outcome: Verified, Falsified, or Unknown",
+  "mechanism": "A check returns Verified when it finds that its condition holds, Falsified when it finds that the condition does not hold, or Unknown when it cannot decide. A run that breaks off without a finding is Unknown. A reason may accompany the outcome. This result carries no routing instruction.",
+  "gloss": "Verification outcome of Verified, Falsified or Unknown",
   "data_schema": {
     "type": "object",
     "required": [
@@ -36,11 +36,16 @@
     ],
     "supersedes": [
       "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80"
+    ],
+    "situations": [
+      "The home test was inconclusive, so is that a negative?",
+      "A fact checker must say confirmed, refuted, or could not tell.",
+      "The check crashed midway, and the report marked the claim as false."
     ]
   },
-  "sema_id": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-  "sema_ref": "Status#7ad4",
-  "sema_stub": "7ad4",
+  "sema_id": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+  "sema_ref": "Status#583b",
+  "sema_stub": "583b",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

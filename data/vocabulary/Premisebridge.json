@@ -25,14 +25,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Premisebridge#mh:SHA-256:73eb4e6af98dcb9a30af4d1e5aab759621d22fe1e8122b9e986e6ce2cfa1d50a"
+    ],
+    "situations": [
+      "We disagree about the school choice, maybe because we're assuming different budgets.",
+      "Two agents reached opposite conclusions, so are they starting from different assumptions?",
+      "She called his design analysis lazy, but he was assuming a different traffic load."
     ]
   },
-  "sema_id": "sema:Premisebridge#mh:SHA-256:4b76ad53aaad0dd7fa082f15fcf73426e3b5d44f8870edd9768906fe359d5091",
-  "sema_ref": "Premisebridge#4b76",
-  "sema_stub": "4b76",
+  "sema_id": "sema:Premisebridge#mh:SHA-256:8af2d32e4e097a44aa5b31aa50dcfb667d3bf9c9dcedc0a4585a87cdff16dd26",
+  "sema_ref": "Premisebridge#8af2",
+  "sema_stub": "8af2",
   "dependencies": {
     "references": {
-      "callshort": "sema:Callshort#mh:SHA-256:93e64786696988b5472b361e35def4cb5b199cd8ef89a91963ba91d097e37cb5"
+      "callshort": "sema:Callshort#mh:SHA-256:441de3f2093f7d8d1e1d53259b7a6a1e908d157df1344a86b532f81746fc48a7"
     }
   },
   "sema_layer": "Society",

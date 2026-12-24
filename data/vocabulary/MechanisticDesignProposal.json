@@ -6,7 +6,8 @@
     "`why_it_fails` names specific conditions under which the mechanism breaks, not a generic caveat.",
     "`core_mechanism` states how A causes B, not that A and B move together.",
     "`what_is_new` names the solutions or practice it is compared with and the contribution they lack.",
-    "Carries both `medium_term` and `long_term_vision`."
+    "Carries both `medium_term` and `long_term_vision`, each stating the horizon it covers.",
+    "Identifies the {{problem}} it addresses and the {{system}} it acts on, in its text or by reference."
   ],
   "_meta": {
     "tier": 2,
@@ -21,6 +22,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "How exactly would this scheme cut school-run traffic, and what could break it?",
+      "An agent's redesign pitch needs causal logic, weak points, near-term rollout and long-term vision.",
+      "The policy pitch cites a trend but never says how the change causes the result."
     ]
   },
   "data_schema": {
@@ -84,9 +90,9 @@
       }
     }
   },
-  "sema_ref": "MechanisticDesignProposal#0f07",
-  "sema_id": "sema:MechanisticDesignProposal#mh:SHA-256:0f07902774366749ba12f58145e05670453b149f1789c603c68042d72e44da5a",
-  "sema_stub": "0f07",
+  "sema_ref": "MechanisticDesignProposal#b1b4",
+  "sema_id": "sema:MechanisticDesignProposal#mh:SHA-256:b1b488a5f21eb95329e8e1ac42d6a35a8fb8d70e72cf56d83124328c2a8fb927",
+  "sema_stub": "b1b4",
   "failure_modes": [
     "Pro-forma dialectic: `why_it_fails` is filled with a token caveat, so the attack side is nominal.",
     "Correlation as mechanism: `core_mechanism` names a co-movement rather than a causal chain, which makes the leverage point unactionable.",
@@ -95,12 +101,12 @@
   ],
   "dependencies": {
     "accepts": {
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     },
     "references": {
-      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "risk": "sema:Risk#mh:SHA-256:985d00033853d71e6c4ef98759e5dd6388fb410cbf59b4df7c46a7ccae3355d1",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Infrastructure",

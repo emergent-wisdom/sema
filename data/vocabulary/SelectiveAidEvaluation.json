@@ -3,7 +3,7 @@
   "mechanism": "Evaluate an aid offered on some occasions and withheld on others. Run a paired {{experiment}} with and without the aid to measure what using it changes. Separately test when the selection rule actually invokes it.",
   "gloss": "Measure the effect of using an aid separately from missed and unwanted activations",
   "invariants": [
-    "Fix the aid version, selection rule, outcome standard and test cases before observing results. Select comparison cases independently of activation.",
+    "Fix the aid version, selection rule, outcome standard and test cases before observing results. Select comparison cases independently of activation. Exclude cases used to develop the aid or report them separately.",
     "For every case in a nonempty comparison set, assess the same task with the aid applied and with it withheld under the same standard. Record other differences and keep failed attempts.",
     "On cases held out from tuning, record whether the rule activates the aid without intervention. Label each case in advance, with at least one requiring the aid and one excluding it."
   ],
@@ -20,14 +20,19 @@
       "Strategy"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Does the lane warning improve my driving, and does it sound when needed?",
+      "An agent's optional tool works well, but it rarely gets invoked on cases needing it.",
+      "The assistant popup fires more often now, and the team calls that an improvement."
+    ]
   },
-  "sema_id": "sema:SelectiveAidEvaluation#mh:SHA-256:0f6c48aafed90a52891ccb3ffd353a530e9e503741d513815fcf451f9f40a138",
-  "sema_ref": "SelectiveAidEvaluation#0f6c",
-  "sema_stub": "0f6c",
+  "sema_id": "sema:SelectiveAidEvaluation#mh:SHA-256:48192e806045334ba5f7d5969837b27ea6c6f6697c386f540d608c1fad031e21",
+  "sema_ref": "SelectiveAidEvaluation#4819",
+  "sema_stub": "4819",
   "dependencies": {
     "composes_with": {
-      "experiment": "sema:Experiment#mh:SHA-256:f979ef083a8bc8a959c0dbb2f339bc058c690a678123cd66d9f935293ac3a2e1"
+      "experiment": "sema:Experiment#mh:SHA-256:0ea3427ad2492051e1405d9f9cc718309c96995060e1e45876edfa2b38664e0e"
     }
   },
   "sema_layer": "Mind",

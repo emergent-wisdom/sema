@@ -1,7 +1,7 @@
 {
   "handle": "HindsightBlock",
   "mechanism": "Reconstruct the information available at the {{decision}}. As in a {{pre_mortem}}, consider possible consequences from that perspective. Assess decision quality under the stated criterion, using {{judge}} for a score if appropriate. Review the observed {{outcome}} separately for learning.",
-  "gloss": "Preventing results-oriented thinking",
+  "gloss": "Judge a past decision on the information available at the time, apart from how it turned out",
   "failure_modes": [
     "{{outcome}} Blindness: Ignoring outcomes entirely prevents learning from black swans or model errors."
   ],
@@ -32,17 +32,22 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "The surgery went badly, but was choosing it reasonable given what the doctors knew?",
+      "A trading agent is praised for a reckless bet that happened to pay off.",
+      "Reviewers call the warning signs obvious, though nobody had that data back then."
     ]
   },
-  "sema_id": "sema:HindsightBlock#mh:SHA-256:234f8a29279d59f41cf9bcc3aa4a67c04143f4a32904346d271f33ffbe77ea75",
-  "sema_ref": "HindsightBlock#234f",
-  "sema_stub": "234f",
+  "sema_id": "sema:HindsightBlock#mh:SHA-256:11f17aaf1b0297dc1bf5d322c60f56675d9507d53cfd35373662b679ea7b3788",
+  "sema_ref": "HindsightBlock#11f1",
+  "sema_stub": "11f1",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3",
-      "pre_mortem": "sema:PreMortem#mh:SHA-256:e4c24813f33aa41fdb183e380d05707fe1fd813c46b4127602449a8988f47964"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3",
+      "pre_mortem": "sema:PreMortem#mh:SHA-256:a025b53000083328d2aa0f658a5c293df6b4a1cf0df8a402967a2943a220667d"
     }
   },
   "sema_layer": "Mind",

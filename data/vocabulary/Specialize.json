@@ -29,16 +29,21 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "The general refund policy exists, but what does it say about this particular purchase?",
+      "An agent must fill a general template with these values and confirm every condition still holds.",
+      "A dosage rule meant only for adults was applied to a young child."
     ]
   },
-  "sema_id": "sema:Specialize#mh:SHA-256:7a26713fc3a3e0af8bc29f403f1f14973f6ab112059656a86aa3a3781ead9d83",
-  "sema_ref": "Specialize#7a26",
-  "sema_stub": "7a26",
+  "sema_id": "sema:Specialize#mh:SHA-256:e4ac76bcd5a0a5ec23fc974a39391729811c03370cf8ffb870cbea215fb81418",
+  "sema_ref": "Specialize#e4ac",
+  "sema_stub": "e4ac",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
       "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
-      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808"
+      "generalize": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574"
     }
   },
   "sema_layer": "Mind",

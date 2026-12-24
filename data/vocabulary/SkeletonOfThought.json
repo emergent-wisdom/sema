@@ -4,7 +4,7 @@
   "gloss": "Develop a flat outline in parallel and assemble the result",
   "invariants": [
     "The outline covers each stated requirement.",
-    "Each point is expanded without depending on another point\u2019s expansion.",
+    "Each point can be completed without another point's result and is expanded without using one.",
     "Assemble all expansions into one coherent response."
   ],
   "_meta": {
@@ -19,21 +19,26 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Four friends could each write one section of the travel guide at the same time.",
+      "Long answers are slow, so can the model draft headings and fill them in simultaneously?",
+      "The sections were written at once, but section three needed section two's result."
     ]
   },
-  "sema_id": "sema:SkeletonOfThought#mh:SHA-256:9479d2d0faafe0f3d20d8f3286850c1c0b2dd5de7d94cd710597a3980b3708ca",
-  "sema_ref": "SkeletonOfThought#9479",
-  "sema_stub": "9479",
+  "sema_id": "sema:SkeletonOfThought#mh:SHA-256:94628b895ff1b8f2f5ccbb64f5c8c930438767981292e379d023be954df41143",
+  "sema_ref": "SkeletonOfThought#9462",
+  "sema_stub": "9462",
   "signature": [
     "Think(Skeleton)"
   ],
   "dependencies": {
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "skeleton": "sema:Skeleton#mh:SHA-256:3a490dd0e7dbd7dcea32208de35d1cb14da80c0bff99866c488facd1c5c4490d"
+      "skeleton": "sema:Skeleton#mh:SHA-256:64d54c109183d76c555753b6cbcfbd5f4cb2533237cf9fcf17e4ca42f3a46712"
     }
   },
   "sema_layer": "Mind",

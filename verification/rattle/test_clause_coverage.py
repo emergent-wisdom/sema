@@ -42,9 +42,9 @@ class CoverageTest(unittest.TestCase):
                     verify.assemble()
 
     def test_definition_migration_is_exact_and_rejects_missing_or_duplicate_rows(self):
-        target = verify.RECORD["bootstrap"]["variants_sha256"]
+        target = definition_history.ORIGINAL_SHA256
         self.assertEqual(verify.sha(definition_history.compiler_catalog()), target)
-        current = (ROOT / "variants.jsonl").read_bytes()
+        current, _ = definition_history.prior_edition()
         changes = (ROOT / "definition-revisions.jsonl").read_bytes()
         first, rest = changes.split(b"\n", 1)
         for wrong in (rest, first + b"\n" + changes, changes + b" "):
@@ -58,8 +58,9 @@ class CoverageTest(unittest.TestCase):
 
     def test_reference_migration_cannot_hide_a_changed_rule(self):
         history = (ROOT / "definition-revisions.jsonl").read_bytes()
-        target = verify.RECORD["bootstrap"]["variants_sha256"]
-        rows = deepcopy(self.rules)
+        target = definition_history.ORIGINAL_SHA256
+        prior, _ = definition_history.prior_edition()
+        rows = list(definition_history.rows(prior))
         row = rows[0]
         row["variant"]["predicate"] = "true"
         row["variant_sha256"] = verify.sha(definition_history.compact(row["variant"]))
@@ -67,12 +68,60 @@ class CoverageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             definition_history.restore(wrong, history, target)
         with patch.object(verify, "compiler_catalog", return_value=wrong):
-            with self.assertRaisesRegex(SystemExit, "Changed verification inputs for bootstrap"):
+            with self.assertRaisesRegex(SystemExit, "Changed historical catalog"):
                 verify.reconstruct()
 
+    def test_profile_history_requires_exact_changes(self):
+        current = (ROOT / "variants.jsonl").read_bytes()
+        cases = (ROOT / "fixtures/predicates.jsonl").read_bytes()
+        edits = (ROOT / "profile-revisions.jsonl").read_bytes()
+        restore = definition_history.restore_profiles
+        prior, old_cases = restore(current, cases, edits)
+        self.assertEqual(verify.sha(prior), definition_history.PRIOR_SHA256)
+        self.assertEqual(verify.sha(old_cases), definition_history.PRIOR_CASES_SHA256)
+        first, rest = edits.split(b"\n", 1)
+        invalid = json.loads(first)
+        invalid["previous_fields"]["ref"] = "foreign"
+        for args in (
+            (current, cases, rest),
+            (current, cases, first + b"\n" + edits),
+            (current, cases, definition_history.compact(invalid) + b"\n" + rest),
+            (current.splitlines(keepends=True)[0] + current, cases, edits),
+            (current, cases.splitlines(keepends=True)[0] + cases, edits),
+        ):
+            with self.assertRaises(ValueError):
+                restore(*args)
+
+    def test_new_profile_requires_a_bound_marker_and_both_examples(self):
+        current = (ROOT / "variants.jsonl").read_bytes()
+        cases = (ROOT / "fixtures/predicates.jsonl").read_bytes()
+        edits = (ROOT / "profile-revisions.jsonl").read_bytes()
+        name = "ObjectionWindow"
+        (marker,) = [r for r in definition_history.rows(edits) if r["handle"] == name]
+        self.assertIsNone(marker["previous_fields"])
+        self.assertIsNone(marker["previous_cases"])
+        line = definition_history.compact(marker) + b"\n"
+        rest = edits.replace(line, b"")
+        for malformed in (
+            b"",
+            line + line,
+            line.replace(b"null", b"[]", 1),
+            line.replace(marker["variant_sha256"].encode(), b"0" * 64),
+        ):
+            with self.assertRaises(ValueError):
+                definition_history.restore_profiles(current, cases, rest + malformed)
+        for outcome in (True, False):
+            without = b"".join(
+                definition_history.compact(c) + b"\n"
+                for c in definition_history.rows(cases)
+                if (c["ref"], c["expected"]) != (name, outcome)
+            )
+            with self.assertRaisesRegex(ValueError, "incomplete new profile"):
+                definition_history.restore_profiles(current, without, edits)
+
     def test_complete_bootstrap(self):
-        self.assertEqual(len(self.rows), 642)
-        self.assertEqual(verify_coverage(self.data, self.cards, self.rules), (4436, 1556))
+        self.assertEqual(len(self.rows), 643)
+        self.assertEqual(verify_coverage(self.data, self.cards, self.rules), (4657, 1556))
 
     def test_offline_cli_rejects_omissions_and_unreviewed_promotions(self):
         examples = (

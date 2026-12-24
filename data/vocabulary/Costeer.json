@@ -1,9 +1,9 @@
 {
   "handle": "Costeer",
   "gloss": "Choose a direction together, with every party's reasons stated before the choice and answered by it",
-  "mechanism": "Parties choosing a direction together each state their reasons, attached to their {{proposal}}, before any choice is made. A direction is adopted only when it answers every party's stated reasons, either by meeting them or by saying why they are outweighed. The record shows whose reasons shaped the choice and how.",
+  "mechanism": "Parties choosing a direction together each state their reasons for or against a {{proposal}}, or say that they have none, before any choice is made. A direction is adopted only when it answers every party's stated reasons, either by meeting them or by saying why they are outweighed. The record shows whose reasons shaped the choice and how.",
   "invariants": [
-    "Every party's reasons are recorded before the choice is made.",
+    "Before the choice is made, each party records its reasons or expressly states that it has none. Silence counts as neither.",
     "The adopted direction states, for each party's reasons, whether it meets them or why they are outweighed.",
     "No direction is adopted on one party's authority alone."
   ],
@@ -26,14 +26,19 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Costeer#mh:SHA-256:eeda46af6559f397dbb387a7dcd6b0612bbea2c3d02cf3e6f8da7025955fc463"
+    ],
+    "situations": [
+      "We're choosing where to live, and both our reasons should count before we decide.",
+      "A person and an AI agent need to set project direction without either simply deciding.",
+      "I stopped objecting because I was tired, and they called it a joint decision."
     ]
   },
-  "sema_id": "sema:Costeer#mh:SHA-256:51cdfc840889ebf1c147f04dfe36999a6de0d2522dfdd10f4ac9025403fc5bda",
-  "sema_ref": "Costeer#51cd",
-  "sema_stub": "51cd",
+  "sema_id": "sema:Costeer#mh:SHA-256:21763dab019d25d5658ab896b993f13925e1e30fc1ef54f329e43cc0ec3cc258",
+  "sema_ref": "Costeer#2176",
+  "sema_stub": "2176",
   "dependencies": {
     "references": {
-      "proposal": "sema:Proposal#mh:SHA-256:daa28163aeec00af97782e6ce512b7cb4a0822b41e2516907c2253f7b3e8850d"
+      "proposal": "sema:Proposal#mh:SHA-256:813a02c9987d8dfcbf300dd10a9568cc24dbf58c87f830a73447dadcf7906a34"
     }
   },
   "sema_layer": "Society",

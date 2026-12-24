@@ -1,10 +1,10 @@
 {
   "handle": "Mandatune",
   "gloss": "Revisit a mandate when the circumstances it was granted under change",
-  "mechanism": "A mandate is a {{permission}} granted for a purpose under stated circumstances, and it records those circumstances. When one of them changes materially, the mandate is revisited with those who granted it before it is used again; the initial support is not treated as standing permission under the new conditions.",
+  "mechanism": "A mandate is a {{permission}} granted for a purpose under stated circumstances, and it records those circumstances. When one of them changes materially, the mandate is revisited with those who granted it, or with the recognised successors to their authority, before it is used again. The initial support is not treated as standing permission under the new conditions.",
   "invariants": [
     "The mandate records the circumstances it was granted under.",
-    "After a material change to a recorded circumstance, revisit the mandate with the grantors. Reuse it only under recorded current authority covering the proposed use in the changed circumstances."
+    "After a material change to a recorded circumstance, revisit the mandate with the grantors or the recognised successors to their authority. Reuse it only under recorded current authority covering the proposed use in the changed circumstances."
   ],
   "failure_modes": [
     "Stale mandate: authority granted under old conditions is used under new ones.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:54:54+02:00",
     "supersedes": [
       "sema:Mandatune#mh:SHA-256:7d34ae7d3f9b6c68f618a8090869c42d58cbe0e7596713ca54516a123446a004"
+    ],
+    "situations": [
+      "The committee approved this spending before the recession, so does that approval still hold?",
+      "An agent was authorised for routine trades, but the market has since become chaotic.",
+      "Leaders keep citing emergency powers granted for a crisis that ended long ago."
     ]
   },
-  "sema_id": "sema:Mandatune#mh:SHA-256:43bb4711e5f3001419d4bc1a5eaa04ba7ed834f1e7bab898534e4a9893789f30",
-  "sema_ref": "Mandatune#43bb",
-  "sema_stub": "43bb",
+  "sema_id": "sema:Mandatune#mh:SHA-256:ec4bd6946730824ae849b34d06ce69f5ef47f5b8d61813f263172a6a86aefe29",
+  "sema_ref": "Mandatune#ec4b",
+  "sema_stub": "ec4b",
   "dependencies": {
     "references": {
-      "permission": "sema:Permission#mh:SHA-256:f6cbbe41792098de17a98ec62748d2c7a53e6ddc5e38d0413ddd393ba15b9ce9"
+      "permission": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d"
     }
   },
   "sema_layer": "Society",

@@ -1,7 +1,7 @@
 {
   "handle": "EmpathySim",
-  "mechanism": "An {{agent}} loads an estimated target profile of priors, goals and constraints in an isolated {{agent_sandbox}}. Run inference in that temporary {{context}} to predict the target\u2019s next action.",
-  "gloss": "Predictive modeling of external agent states",
+  "mechanism": "An {{agent}} loads an estimated target profile of priors, goals and constraints in an isolated {{agent_sandbox}}. Run inference in that temporary {{context}} to predict the target's next action or response.",
+  "gloss": "Predict how another agent will act by reasoning from its estimated profile, kept apart from your own",
   "failure_modes": [
     "Projection {{cognitive_bias}}: Leaking Self-Knowledge into the simulation (Mirroring Error).",
     "Nested {{simulation}} escapes its depth limit.",
@@ -9,15 +9,16 @@
   ],
   "invariants": [
     "Isolation: Simulated context must have NO write access to Host memory.",
-    "Use the target profile\u2019s utility model throughout the simulation."
+    "Reason throughout from the estimated priors, goals and constraints of the target. Knowledge the target is not estimated to have plays no part in its simulated choices.",
+    "The prediction is never treated as the target's own statement, choice or consent."
   ],
   "preconditions": [
     "{{budget}} available for sub-simulation",
     "A target profile with estimated priors, goals and constraints is available."
   ],
   "postconditions": [
-    "Confidence_Score generated",
-    "Predicted_Action vector generated"
+    "Report the predicted action or response and the profile assumptions it depends on.",
+    "Report a confidence that allows for error in the estimated profile."
   ],
   "parameters": [
     {
@@ -46,20 +47,25 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "How will my landlord probably respond if I ask for lower rent, given what she wants?",
+      "What counteroffer would make sense from the buyer\u2019s point of view?",
+      "I assumed he knew what I knew, so my guess about his reaction was wrong."
     ]
   },
-  "sema_id": "sema:EmpathySim#mh:SHA-256:946d4cf83e8fdcfe3da3e6825e5237742c752f6dbbe16515e361a378d872e8c2",
-  "sema_ref": "EmpathySim#946d",
-  "sema_stub": "946d",
+  "sema_id": "sema:EmpathySim#mh:SHA-256:c1056401d42ccfeea511c35024a83fce6972f0bfe4fa9d3c70c556c2d98253c7",
+  "sema_ref": "EmpathySim#c105",
+  "sema_stub": "c105",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:6a7f8b4051ff76471f81c4e74ff859cf29e769b498babbf668828d295f55c1f6",
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:7785c11e9d476a06cb10ffad8e8027bddaba52d1b64cb189aee5300ab6e34c3f",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

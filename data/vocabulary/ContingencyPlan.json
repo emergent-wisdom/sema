@@ -7,7 +7,8 @@
   ],
   "invariants": [
     "Identify resources required by each response and reserve any that must be guaranteed in advance.",
-    "For each critical assumption, record the observable failure condition and response before it is needed. A trigger indicates failure of that assumption."
+    "For each critical assumption, record an observable trigger and a response before it is needed. A trigger indicates that the assumption has failed or is about to fail.",
+    "Each planned response must be feasible under the conditions expected from its trigger until it is complete."
   ],
   "preconditions": [
     "Identified failure modes",
@@ -30,15 +31,20 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "If the outdoor venue floods, what is our backup and who has the tent?",
+      "The check is down. Did we prepare a fallback for the rest of the service?",
+      "The backup plan relied on the same power supply that failed."
     ]
   },
-  "sema_id": "sema:ContingencyPlan#mh:SHA-256:937ab8f0cc422976d6ebaee1baea8fcf9c74752bc7efffa57dbb9a8ae68f4572",
-  "sema_ref": "ContingencyPlan#937a",
-  "sema_stub": "937a",
+  "sema_id": "sema:ContingencyPlan#mh:SHA-256:f42db40fdbb095dc10f8f8a7027a187a654cdff3cf725b93871eda4da71ef594",
+  "sema_ref": "ContingencyPlan#f42d",
+  "sema_stub": "f42d",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
-      "retry": "sema:Retry#mh:SHA-256:2dd6765165fe5933b52b9cdf3a89d1f678bb037eb4134cc640dbe47fd9bd7da9"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8",
+      "retry": "sema:Retry#mh:SHA-256:df4fce0df4d3105563d3989e4cad4fbc6d1550f67c5d4df247495c795d930ace"
     }
   },
   "sema_layer": "Mind",

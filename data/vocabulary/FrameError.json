@@ -1,13 +1,14 @@
 {
   "handle": "FrameError",
-  "mechanism": "A typed failure signaling that an acceptance gate rejection requires lateral reframing of the problem rather than retry. Produced by an {{accept_spec}} when a non-compensatory gate fails, the FrameError carries the specific gate that rejected and a reframing hint pointing the upstream planner toward a different frame. Distinct from transient failures (which warrant {{retry}}) and from compensable failures (which warrant {{compensate}}): a FrameError asserts that the current frame is wrong, not that execution went wrong.",
-  "gloss": "Typed failure signaling that lateral reframing, not retry, is required",
+  "mechanism": "Report a failure of a mandatory {{accept_spec}} gate attributed to the current framing of the problem. Name the rejected frame and the failed gate, and give a hint toward a different frame. A local defect alone does not establish a framing error. Use {{retry}} for eligible transient faults and {{compensate}} for effects that need undoing.",
+  "gloss": "A rejection that requires a change of approach",
   "invariants": [
-    "A FrameError from a child forces the parent to restructure its approach, not re-execute.",
-    "Must carry identification of the rejecting gate and a reframing hint \u2014 a bare FrameError without context is actionable only as 'halt'."
+    "No recipient re-executes under the rejected frame. A recipient with authority over that frame restructures the approach before any further attempt. A recipient without that authority escalates the FrameError to one that has it.",
+    "The error identifies the rejected frame, the gate that failed and a hint toward a different frame."
   ],
   "failure_modes": [
     "Receiving Solver treats FrameError as a generic failure and retries, wasting budget on the wrong frame.",
+    "A local or repairable defect is reported as a FrameError, so a sound frame is discarded.",
     "Missing reframing hint leaves the parent Solver unable to select a new approach \u2014 degenerates to halt.",
     "Cascaded FrameErrors without dampening cause thrash between frames."
   ],
@@ -23,16 +24,21 @@
       "sema:FrameError#mh:SHA-256:22e143610af8d9d6296b9497ad462eb71a3933aa6d77488f6a1e2226f81c45fc",
       "sema:FrameError#mh:SHA-256:53e33befdcaffe1885b8604f77b4a1b508db41bd80cbd440c5d1fe6452336e40",
       "sema:FrameError#mh:SHA-256:1d0ac501f011a053fde50bef6bc2a781c2f916014f4b2b74de955f6d84db9c5d"
+    ],
+    "situations": [
+      "Trying harder won't help, because we've been asking the wrong question about his behavior.",
+      "A child solver's result failed a hard gate, and the parent must rethink the approach.",
+      "The agent reran the same rejected approach five times when the premise was wrong."
     ]
   },
-  "sema_id": "sema:FrameError#mh:SHA-256:8bcc72444d908fb2bc004c6a4150eba32caf46dde28d65884c37fc0569d02bef",
-  "sema_ref": "FrameError#8bcc",
-  "sema_stub": "8bcc",
+  "sema_id": "sema:FrameError#mh:SHA-256:c9e1d49b5abee95172006fbc1315b0b2425284bfbb0bd846efd483277f4e9abf",
+  "sema_ref": "FrameError#c9e1",
+  "sema_stub": "c9e1",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "compensate": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08",
-      "retry": "sema:Retry#mh:SHA-256:2dd6765165fe5933b52b9cdf3a89d1f678bb037eb4134cc640dbe47fd9bd7da9"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "retry": "sema:Retry#mh:SHA-256:df4fce0df4d3105563d3989e4cad4fbc6d1550f67c5d4df247495c795d930ace"
     }
   },
   "sema_layer": "Mind",

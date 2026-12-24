@@ -7,11 +7,12 @@
     "The group dissolves when confirmed membership falls below min_participants at close."
   ],
   "invariants": [
-    "`2 <= min_participants <= max_participants <= 10000`.",
+    "`2 <= min_participants <= max_participants`.",
+    "The broadcast {{accept_spec}}, {{selection_criteria}}, deadline and participant bounds stay unchanged for the run.",
     "Exactly one {{outcome}} is yielded per Rally run, and its `outcome_id` identifies that run.",
     "outcome.value.confirmed_participants lists exactly once each selected responder who confirmed in this run by confirmation close.",
     "outcome.value.status is formed if and only if at least min_participants distinct selected responders confirmed by close. Otherwise it is dissolved.",
-    "A formed {{outcome}} carries exactly one `context_id`, fresh to that Rally run and shared with every confirmed participant; a dissolved outcome carries none."
+    "A formed {{outcome}} carries exactly one `context_id`, fresh to that Rally run and shared with every confirmed participant. A dissolved outcome carries none."
   ],
   "preconditions": [
     "Broadcast channel available",
@@ -31,7 +32,7 @@
     {
       "name": "max_participants",
       "type": "PositiveInteger",
-      "range": "[min_participants, 10000]",
+      "range": "[min_participants, unbounded)",
       "description": "Most responders that may be selected and confirmed",
       "default": 10
     },
@@ -56,24 +57,29 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "I need at least six volunteers confirmed by Friday or the cleanup is off.",
+      "An agent broadcasts a call for helpers and forms a team from whoever confirms.",
+      "Plenty of people signed up, but too few confirmed before the deadline."
     ]
   },
-  "sema_id": "sema:Rally#mh:SHA-256:8f568029b71a674832631d0af3317bd961cd54987c8429315b9ec9671b192583",
-  "sema_ref": "Rally#8f56",
-  "sema_stub": "8f56",
+  "sema_id": "sema:Rally#mh:SHA-256:035e41352d7ce95a49a9f7c6cdb5d0692af4720f7a19c296976ff3764c0e6be9",
+  "sema_ref": "Rally#035e",
+  "sema_stub": "035e",
   "dependencies": {
     "accepts": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "selection_criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "selection_criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688"
     },
     "composes_with": {
       "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba"
     },
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     },
     "yields": {
-      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3"
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3"
     }
   },
   "sema_layer": "Society",

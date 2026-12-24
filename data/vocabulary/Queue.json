@@ -1,10 +1,10 @@
 {
   "handle": "Queue",
-  "mechanism": "Buffer items such as {{task}}s or {{message}}s under one declared policy. Enqueue adds an item. A successful dequeue removes one item, the oldest under FIFO, the newest under LIFO or a highest-priority item under Priority. A {{stream}} can feed the buffer.",
+  "mechanism": "Buffer items such as {{task}}s or {{message}}s under one declared policy. A successful enqueue adds one item. A successful dequeue removes one item, the oldest under FIFO, the newest under LIFO or, under Priority, a highest-priority item by the declared priority rule. A {{stream}} can feed the buffer.",
   "gloss": "Ordered container with FIFO/LIFO/priority discipline and explicit dequeue semantics",
-  "sema_id": "sema:Queue#mh:SHA-256:246d65694ecf89494fd88a27c0ff018ba520a04d4527d307527f6c0e58a4ceb6",
-  "sema_ref": "Queue#246d",
-  "sema_stub": "246d",
+  "sema_id": "sema:Queue#mh:SHA-256:2a15af694453b3a4cc6fafe49e520aaa3b0905b1daf6c87f91943b20833d83f1",
+  "sema_ref": "Queue#2a15",
+  "sema_stub": "2a15",
   "_meta": {
     "ring": 0,
     "tier": 1,
@@ -16,6 +16,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Who gets served next at the clinic, the earliest arrival or the most urgent?",
+      "Jobs arrive faster than workers can take them, so they wait in a set order.",
+      "Urgent requests keep jumping ahead, and older tasks never get picked up."
     ]
   },
   "data_schema": {
@@ -32,6 +37,7 @@
       },
       "items": {
         "type": "array",
+        "description": "Queued items. Under FIFO or LIFO, list them from oldest to newest.",
         "items": {
           "description": "One queued item."
         }
@@ -45,9 +51,15 @@
         ],
         "default": "FIFO"
       },
+      "priority_rule": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "How two items compare in priority. Declare it when policy is Priority."
+      },
       "capacity": {
         "type": "integer",
-        "minimum": 0
+        "minimum": 0,
+        "description": "Most items the queue may hold. Omit when no bound is declared."
       },
       "metrics": {
         "type": "object",
@@ -66,9 +78,9 @@
   },
   "dependencies": {
     "references": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "stream": "sema:Stream#mh:SHA-256:0f8a55888ad96482cd46defbe2070f9dfd5fc4aed3d1e0c336c8c437e3a12e21",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "stream": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

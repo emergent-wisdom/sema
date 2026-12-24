@@ -16,7 +16,7 @@
     "The query states its criteria and stopping condition."
   ],
   "postconditions": [
-    "Return the {{agent}} IDs and advertised capabilities of matching respondents or report no match within the window."
+    "Return the {{agent}} IDs and advertised capabilities of the matches found, report no match within the window, or report that the registry or channel could not be searched."
   ],
   "_meta": {
     "tier": 2,
@@ -31,21 +31,26 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "New freelancers need a way to post their skills and be found by partners.",
+      "How can my agent find others that accept invoices and return structured data?",
+      "An agent listed skills it lacks, and we had no basis to trust it."
     ]
   },
-  "sema_id": "sema:AgentDiscover#mh:SHA-256:8f150f00936c5bdfa98c2b5971a0ddc75568ea3b6e4c7d575c428abe019b54ae",
-  "sema_ref": "AgentDiscover#8f15",
-  "sema_stub": "8f15",
+  "sema_id": "sema:AgentDiscover#mh:SHA-256:732169ad583e33aeed921932ec6d4f70b6dce936ef1901e653c347ef550986f2",
+  "sema_ref": "AgentDiscover#7321",
+  "sema_stub": "7321",
   "signature": [
     "Discover(Agent)"
   ],
   "dependencies": {
     "composes_with": {
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133"
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "card": "sema:Card#mh:SHA-256:f928d99fc955a30c57a508eb3a5019cf1738b29f17872a1e252ba9f76a0064bb"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "card": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba"
     }
   },
   "sema_layer": "Society",

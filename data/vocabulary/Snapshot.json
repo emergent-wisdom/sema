@@ -19,6 +19,11 @@
     ],
     "supersedes": [
       "sema:Snapshot#mh:SHA-256:390d2ec2934136d534f969b4039e6b899d2ed3956ddd8aa0ca4754068ed8d133"
+    ],
+    "situations": [
+      "What did the contract register look like at noon on the day of signing?",
+      "An agent needs a fixed copy of the system's state that later changes can't alter.",
+      "The report combined figures read at different times and presented them as one moment."
     ]
   },
   "data_schema": {
@@ -48,7 +53,7 @@
         "description": "Digest of the captured state under the named representation."
       },
       "data": {
-        "description": "Captured state, including any base reference needed to interpret a delta."
+        "description": "Captured state and the name of its representation, including any base reference needed to interpret a delta."
       },
       "meta": {
         "type": "object",
@@ -63,13 +68,17 @@
       }
     }
   },
-  "sema_id": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18",
-  "sema_ref": "Snapshot#4155",
-  "sema_stub": "4155",
+  "sema_id": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c",
+  "sema_ref": "Snapshot#db32",
+  "sema_stub": "db32",
+  "invariants": [
+    "The record does not change after capture, including when its source changes.",
+    "Values presented as one state were in effect together at the stated time. Values gathered at different times are marked as such."
+  ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

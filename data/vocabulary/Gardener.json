@@ -1,7 +1,7 @@
 {
   "handle": "Gardener",
   "mechanism": "Apply {{care}} to a shared environment through work such as organizing, repair and curation. Leave marks that guide other participants toward further work through {{stigmergy}}.",
-  "gloss": "Stewardship and maintenance",
+  "gloss": "Stewardship of a shared environment through upkeep that guides others toward further work",
   "invariants": [
     "Non-Transactional: Maintenance actions are not directly compensated per-task.",
     "Long-Termism: Optimizes for system longevity over short-term efficiency."
@@ -21,18 +21,27 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "Someone quietly tidies the community wiki, leaving stubs that show others what needs work.",
+      "An agent keeps the shared repository healthy and leaves notes pointing others to unfinished repairs.",
+      "An old to-do marker keeps sending volunteers to a job finished months ago."
     ]
   },
-  "sema_id": "sema:Gardener#mh:SHA-256:ada440965fca7862f413a84103470873895bf5bbe31b0ce53cd804cfe9521193",
-  "sema_ref": "Gardener#ada4",
-  "sema_stub": "ada4",
+  "sema_id": "sema:Gardener#mh:SHA-256:20af96cf7b245d9b2c0b9ee7197f83928a9ac17bc2139d01f589c301b4cfc322",
+  "sema_ref": "Gardener#20af",
+  "sema_stub": "20af",
   "signature": [
     "Stigmergy(Care)"
   ],
+  "failure_modes": [
+    "Curation removes or rearranges something that other participants still rely on.",
+    "An outdated mark keeps directing people toward work that is finished or no longer needed."
+  ],
   "dependencies": {
     "references": {
-      "care": "sema:Care#mh:SHA-256:c2827cc195e4f5eccb01537b38b77265772a1c3c887d2d8261d741240b3b6cff",
-      "stigmergy": "sema:Stigmergy#mh:SHA-256:1e18ff84194972da3f3bafb5b06208ee49ca4bb86d269c1af8f23ab1a14b16b0"
+      "care": "sema:Care#mh:SHA-256:26c8a382d62ee0113da1b461dc7a9bf3b5cbd56dd287f79b1f9f2ba5312b8254",
+      "stigmergy": "sema:Stigmergy#mh:SHA-256:cb0519bef6a27f622c1346dca5a1a66607559daf716fba6bee75aa10af96f248"
     }
   },
   "sema_layer": "Society",

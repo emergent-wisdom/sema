@@ -7,7 +7,7 @@
     "Perfectionism Spiral: Continuous refinement of the {{accept_spec}} prevents task completion."
   ],
   "invariants": [
-    "From the freeze through the end of this baseline, keep both the goal and acceptance specification unchanged.",
+    "From the freeze through the end of this baseline, keep both the goal and acceptance specification unchanged and judge completion against them. Record any later replacement as a separate baseline.",
     "Only create subtasks serving the frozen requirements. Introduce no new features under that baseline."
   ],
   "preconditions": [
@@ -16,7 +16,7 @@
   ],
   "postconditions": [
     "Reject new requirements or queue them outside the frozen scope. A pending cost analysis does not admit a requirement.",
-    "{{task}} marked as Frozen (Read-Only Requirements)"
+    "{{task}} is marked as Frozen and identifies the goal and acceptance specification in its baseline."
   ],
   "parameters": [
     {
@@ -44,21 +44,26 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The kitchen renovation keeps growing because we add new wishes every week.",
+      "An agent near the deadline keeps adding nice-to-have features nobody agreed to.",
+      "We keep changing what counts as done, so the project never finishes."
     ]
   },
-  "sema_id": "sema:ScopeFreeze#mh:SHA-256:5dfaa5f38dfa82c4f11e98f4e9f535af899e30df08a973bd73ae0abbcd6c9415",
-  "sema_ref": "ScopeFreeze#5dfa",
-  "sema_stub": "5dfa",
+  "sema_id": "sema:ScopeFreeze#mh:SHA-256:f9df0d2af25578b5ccb25603b4e045e29f346e084e278733d85bef523ae2336a",
+  "sema_ref": "ScopeFreeze#f9df",
+  "sema_stub": "f9df",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
-      "satisfice": "sema:Satisfice#mh:SHA-256:d2937cff2004a38d6bd73882fc7b82d9f6f09a13de54d82e2ae2edbda5b97bdd",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "timebox_think": "sema:TimeboxThink#mh:SHA-256:32653bc151a03c3766d631a7cce7e1f32ecc8f2ff61d75cb7e4d5bbe1a936b4d",
-      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "satisfice": "sema:Satisfice#mh:SHA-256:ddcf9abeb52e65f3ebb30b5321f9658ebe6e7828c5e255836d87b113b90438ad",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "timebox_think": "sema:TimeboxThink#mh:SHA-256:b4e197e812b2617893159d0e1b244e02999d15a05418883bbe6b2a35705a6ab4",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Mind",

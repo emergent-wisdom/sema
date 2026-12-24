@@ -4,7 +4,7 @@
   "mechanism": "Members of a group act together, and one of them, holding no assigned coordinating authority over the action, becomes the point the others organise around: they time their contributions by that member's moves, take up that member's framing, or keep their commitment because that member does. While this lasts, the joint action depends on that member in those respects, so it would falter or change if the member withdrew. The member need not intend to lead, and the others need not acknowledge it. A member whose focal position comes from assigned coordinating authority, a member who declared the action and is followed because of that declaration, and a merely visible member of a group whose action its members sustain among themselves, are not instances.",
   "invariants": [
     "A group acts jointly, and the member in question holds no assigned coordinating authority over that action.",
-    "The joint action depends on that member in a specified respect, such as timing, framing or commitment."
+    "Other members organise their own part around that member, so the joint action depends on the member in a specified respect, such as timing, framing or commitment."
   ],
   "failure_modes": [
     "Visibility read as leadership: the most visible or vocal member is taken to organise an action the members sustain among themselves.",
@@ -27,11 +27,19 @@
       "Responsibility"
     ],
     "minted": "2026-10-06T04:14:59+02:00",
-    "caution": "Targeting risk \u2014 finding the member a group's joint action depends on also finds a lever for steering the group or singling that member out."
+    "caution": "Targeting risk \u2014 finding the member a group's joint action depends on also finds a lever for steering the group or singling that member out.",
+    "supersedes": [
+      "sema:Focalpeer#mh:SHA-256:37241d8fff99ab61d022c5ce1ecc5ba0a6b576ee317176fef3774cacdc43cc1f"
+    ],
+    "situations": [
+      "Nobody put her in charge, yet the whole protest stalls when she stays home.",
+      "Several equal-ranked agents all wait for one particular agent's move before acting.",
+      "We called the team leaderless and missed that everyone was following one colleague's timing."
+    ]
   },
-  "sema_id": "sema:Focalpeer#mh:SHA-256:37241d8fff99ab61d022c5ce1ecc5ba0a6b576ee317176fef3774cacdc43cc1f",
-  "sema_ref": "Focalpeer#3724",
-  "sema_stub": "3724",
+  "sema_id": "sema:Focalpeer#mh:SHA-256:6564373c6bfca2a29a7f7a2699a3d4f61cf62ccf858f6d9a2bc42a3cdeded9c2",
+  "sema_ref": "Focalpeer#6564",
+  "sema_stub": "6564",
   "sema_layer": "Society",
   "sema_category": "Dynamics"
 }

@@ -38,7 +38,7 @@
     "A participant commits but does not reveal, leaving the intersection unknown."
   ],
   "invariants": [
-    "In each round both parties commit to their sets by hash before either reveals. Verify both reveals against that round\u2019s commitments.",
+    "In each round both parties commit to their acceptable sets before either reveals. Each commitment binds its party, set and round and keeps the set private until disclosure. Verify both reveals against that round\u2019s commitments.",
     "Selection is from the intersection only.",
     "Do not exceed expansion_limit. End without agreement if the intersection is still empty at that limit."
   ],
@@ -46,7 +46,7 @@
     "Two parties, each able to declare an accept-set"
   ],
   "postconditions": [
-    "Intersection identified"
+    "Report the selected shared outcome, an empty intersection at the agreed limit or an incomplete exchange with no authorized selection."
   ],
   "_meta": {
     "tier": 1,
@@ -59,11 +59,16 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "We each secretly list restaurants we'd accept, then see which ones match.",
+      "Two negotiating agents need a mutually acceptable deal without either revealing its limits first.",
+      "One side saw our acceptable terms first and then trimmed their own list."
     ]
   },
-  "sema_id": "sema:Overlap#mh:SHA-256:9458fe67b10c13923876ac5a94982af7be4d5c750265e450d64852c2e91e12a7",
-  "sema_ref": "Overlap#9458",
-  "sema_stub": "9458",
+  "sema_id": "sema:Overlap#mh:SHA-256:e4e727cad67148a87e71915ddef5d4c2313a3b700d0d3cb39ba2f3dd34acf625",
+  "sema_ref": "Overlap#e4e7",
+  "sema_stub": "e4e7",
   "sema_layer": "Society",
   "sema_category": "Protocols",
   "parameters": [

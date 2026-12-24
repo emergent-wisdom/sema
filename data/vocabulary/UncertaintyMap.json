@@ -6,7 +6,7 @@
     "False Precision: Treating a Known-Unknown (risk) as a Known-Known (fact) with a wide error bar."
   ],
   "invariants": [
-    "Assign every identified factor exactly once in the current inventory. Record newly discovered factors on revision."
+    "Assign every identified factor exactly once in the current inventory, as an established fact with its supporting evidence or as an open question. Record newly discovered factors on revision."
   ],
   "_meta": {
     "tier": 2,
@@ -22,16 +22,21 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Before buying the house, what is settled, what is open, and what might we miss?",
+      "Which open questions should the research agent tackle first, given cost and impact?",
+      "A guess with wide error bars was filed in the plan as settled fact."
     ]
   },
-  "sema_id": "sema:UncertaintyMap#mh:SHA-256:b5258132031ee24bb2c697e867ae5b1afdf0ee98dbb37007680dbb0991521d8f",
-  "sema_ref": "UncertaintyMap#b525",
-  "sema_stub": "b525",
+  "sema_id": "sema:UncertaintyMap#mh:SHA-256:aab03048a543a63a1d971e5688cb1210cbc268974b163bf7a3350c29e1499ec8",
+  "sema_ref": "UncertaintyMap#aab0",
+  "sema_stub": "aab0",
   "dependencies": {
     "references": {
-      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:cc491fdeea24a78ce9af3ca5f683a17f67038bae287b4f4acc8afc38f0927fa4",
-      "prioritize": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3",
-      "probe": "sema:Probe#mh:SHA-256:beff9054367afa93e66db71c6ca7eeb4a244b255948add4151c9949f9ef8e962"
+      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:ef9adb82574dc54ae091162a195a8fdc6e7277b7f8f9f8a25790bfe8909797fe",
+      "prioritize": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a"
     }
   },
   "sema_layer": "Mind",

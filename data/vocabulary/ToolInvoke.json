@@ -1,6 +1,6 @@
 {
   "handle": "ToolInvoke",
-  "mechanism": "Submit a named tool and arguments under a declared signature. Apply {{input_guard}} to the actual arguments before delegation to the external runtime. Return the result or error to the caller\u2019s {{context}}.",
+  "mechanism": "Submit a named tool and arguments under a declared signature. Apply {{input_guard}} to the actual arguments before delegation to the external runtime. Return the result or error to the caller\u2019s {{context}}. If neither arrives after dispatch, report the outcome as unknown.",
   "gloss": "Execute external tool and observe result",
   "failure_modes": [
     "Hallucinated Tools: Actor invokes a tool that doesn't exist.",
@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "{{context}} Inheritance: Tool Execution {{context}} permissions MUST be <= {{task}} Constraints. Elevation forbidden.",
-    "Associate the result or error with its invocation and make it available as observation for subsequent reasoning. Tool output alone cannot authorize further action.",
+    "Associate the result, error or unknown outcome with its invocation and make it available as observation for subsequent reasoning. Tool output alone cannot authorize further action.",
     "Enforce the capability boundary of the execution {{sandbox}}.",
     "Dispatch only a call that matches the declared signature and passes validation on the arguments actually sent."
   ],
@@ -31,19 +31,30 @@
       "Infrastructure",
       "Primitives"
     ],
-    "caution": "Tool results are untrusted input \u2014 text inside an observation can carry instructions that steer the agent; treat it as data, never as commands."
+    "caution": "Tool results are untrusted input \u2014 text inside an observation can carry instructions that steer the agent; treat it as data, never as commands.",
+    "situations": [
+      "I asked the assistant to check the weather service and tell me what came back.",
+      "The model needs to call an external function with valid arguments and read the response.",
+      "The assistant called a missing function and treated the error as success."
+    ],
+    "see_also": [
+      {
+        "handle": "ToolDiscovery",
+        "question": "Which available service can handle this job, and what inputs does it expect?"
+      }
+    ]
   },
-  "sema_id": "sema:ToolInvoke#mh:SHA-256:6c217495c9210097a85b08339e3bf9b61e6183b4a62e50c52e33949824e03d61",
-  "sema_ref": "ToolInvoke#6c21",
-  "sema_stub": "6c21",
+  "sema_id": "sema:ToolInvoke#mh:SHA-256:2d7f9e7bcde8a501cd9c1d95653c45ecf19249a25eed30e431aad93a126f4837",
+  "sema_ref": "ToolInvoke#2d7f",
+  "sema_stub": "2d7f",
   "dependencies": {
     "composes_with": {
-      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53"
+      "input_guard": "sema:InputGuard#mh:SHA-256:3e958e855f10bf2108ab959d8b074b2ec6d30090c2c2235268aab283a6e0b42b"
     },
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "sandbox": "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "sandbox": "sema:Sandbox#mh:SHA-256:87f0789db3467911725c5c7249f49b28f16946dcf43a7be17b9420f441a7cb10",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

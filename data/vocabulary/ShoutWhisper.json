@@ -1,7 +1,7 @@
 {
   "handle": "ShoutWhisper",
   "mechanism": "Broadcast a discovery notice across a declared {{global}} scope. After discovery, use an encrypted private channel with the intended peer to coordinate.",
-  "gloss": "Dual-mode communication",
+  "gloss": "Announce publicly to find a peer, then coordinate with it over an encrypted private channel",
   "failure_modes": [
     "Metadata leakage during the Shout phase."
   ],
@@ -30,11 +30,16 @@
       "Society",
       "Protocols"
     ],
-    "caution": "An encrypted reply can still reveal whom the discovery notice reached. Minimize identifying metadata and agree on the permitted audit scope."
+    "caution": "An encrypted reply can still reveal whom the discovery notice reached. Minimize identifying metadata and agree on the permitted audit scope.",
+    "situations": [
+      "I posted publicly for a flatmate, then want to discuss details in an encrypted chat.",
+      "How can agents find a partner on an open network without exposing the task details?",
+      "The open call for bidders gave away confidential terms meant for one partner."
+    ]
   },
-  "sema_id": "sema:ShoutWhisper#mh:SHA-256:ca746172e4942bc920babe0d668654e8c38ead7295412f27811b0a572fed92db",
-  "sema_ref": "ShoutWhisper#ca74",
-  "sema_stub": "ca74",
+  "sema_id": "sema:ShoutWhisper#mh:SHA-256:c1586b69b7043586e5d45023a43bb6fed5b9c383433d1f7a7f9866222ef43d00",
+  "sema_ref": "ShoutWhisper#c158",
+  "sema_stub": "c158",
   "parameters": [
     {
       "name": "reach_threshold",
@@ -45,7 +50,7 @@
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
       "global": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d"
     }
   },

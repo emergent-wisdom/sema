@@ -14,8 +14,9 @@ def load_workflow_module():
     return module
 
 
-def test_generated_check_reports_drift_and_restores_original(tmp_path):
+def test_generated_check_reports_drift_and_restores_original(tmp_path, monkeypatch):
     workflow = load_workflow_module()
+    monkeypatch.setattr(workflow, "REPO_ROOT", tmp_path)
     output = tmp_path / "generated.md"
     output.write_text("old")
     step = workflow.Step("fixture", ("generate",), (output,))
@@ -26,7 +27,7 @@ def test_generated_check_reports_drift_and_restores_original(tmp_path):
 
     failure = workflow.verify_generated_step(step, runner)
 
-    assert failure == f"fixture is stale: {output}"
+    assert failure == "fixture is stale: generated.md"
     assert output.read_text() == "old"
 
 

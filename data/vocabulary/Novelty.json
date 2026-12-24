@@ -3,7 +3,7 @@
   "mechanism": "Use {{judge}} to compare the candidate\u2019s structure against a named reference base. Distinguish renaming and incremental variation from a new mechanism. Express novelty as a graded {{value}} on a declared scale.",
   "invariants": [
     "Compares structure against the incumbent set, not surface tokens.",
-    "Names the reference knowledge base it judged against.",
+    "Name the reference knowledge base and a closest structural precedent found there, or report that the search found no comparable precedent.",
     "Distinguishes a new mechanism from a rename or an incremental variation.",
     "Yields a {{value}}-graded distinctness score, not a binary verdict."
   ],
@@ -23,11 +23,16 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Is this gadget genuinely original or just an old one with a new label?",
+      "How different is the agent's proposed algorithm from the closest existing method?",
+      "It was scored as original because the reference collection lacked the earlier invention."
     ]
   },
-  "sema_id": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-  "sema_ref": "Novelty#5c6b",
-  "sema_stub": "5c6b",
+  "sema_id": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+  "sema_ref": "Novelty#1e97",
+  "sema_stub": "1e97",
   "failure_modes": [
     "Surface novelty: renamed components read as new because their tokens differ.",
     "Coverage gap: the reference base omits the prior art, so a known mechanism scores as novel.",
@@ -35,8 +40,8 @@
   ],
   "dependencies": {
     "references": {
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

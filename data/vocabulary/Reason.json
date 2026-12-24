@@ -18,7 +18,7 @@
     "{{compute_budget}} is available"
   ],
   "postconditions": [
-    "Produce a conclusion, plan, decision or explicit finding that the evidence is insufficient.",
+    "Produce a conclusion, plan or decision. If none is reached, report what prevented it, such as insufficient evidence or an exhausted {{compute_budget}}.",
     "Record the result and its basis for review."
   ],
   "_meta": {
@@ -36,24 +36,29 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Should I think this through step by step or compare several branches first?",
+      "A model may spend limited thinking tokens exploring branches before reaching a conclusion.",
+      "My thinking went in circles and ended up assuming what it meant to show."
     ]
   },
-  "sema_id": "sema:Reason#mh:SHA-256:46167a07e25221e753a0582209ee13ffc818e81218b6c3055b83c83f94238135",
-  "sema_ref": "Reason#4616",
-  "sema_stub": "4616",
+  "sema_id": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+  "sema_ref": "Reason#feb6",
+  "sema_stub": "feb6",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
-      "chain": "sema:Chain#mh:SHA-256:75abc33a3705f98cb7e5df74498255befd6c19d687edfe99ae65b25ea04b9244",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

@@ -1,7 +1,7 @@
 {
   "handle": "Aesthetics",
   "mechanism": "Rate an {{artifact}} against the stated preferences of a human observer or audience using a scalar {{metric}} for an axis such as harmony, {{parsimony}} or style.",
-  "gloss": "Optimization for human subjective preference",
+  "gloss": "Subjective rating of an artifact against stated human preferences",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -14,11 +14,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "How pleasing would this living room look to someone who loves minimalism?",
+      "A model scores generated logos for visual harmony according to our audience's taste.",
+      "A high beauty score was mistaken for proof that the design works well."
     ]
   },
-  "sema_id": "sema:Aesthetics#mh:SHA-256:f7107cc65201658b633a73c0fd81c70da8d201296c6a80bb41cc7c8c3bbf33f0",
-  "sema_ref": "Aesthetics#f710",
-  "sema_stub": "f710",
+  "sema_id": "sema:Aesthetics#mh:SHA-256:ed5b9fdfd1f84c530f798a0615312be227f80518683f65873d7e76d5ed334b31",
+  "sema_ref": "Aesthetics#ed5b",
+  "sema_stub": "ed5b",
   "data_schema": {
     "type": "object",
     "description": "A subjective preference rating for a particular artifact, audience and axis.",
@@ -56,19 +61,28 @@
         "type": "string",
         "pattern": "\\S",
         "description": "The preferences or audience for this rating."
+      },
+      "better_end": {
+        "type": "string",
+        "enum": [
+          "min",
+          "max"
+        ],
+        "description": "End of the range that marks the closer fit to the stated preferences."
       }
     },
     "required": [
       "axis",
       "score",
       "normalized_range",
+      "better_end",
       "artifact_ref",
       "preference_ref"
     ]
   },
   "invariants": [
     "Names the `axis` it scores.",
-    "State the inclusive normalized_range with min below max. The score lies in that interval.",
+    "State the inclusive normalized_range with min below max, and which end marks the closer fit to the stated preferences. The score lies in that interval.",
     "Measures observer preference, not {{artifact}} quality."
   ],
   "failure_modes": [
@@ -79,7 +93,7 @@
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e"
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894"
     }
   },
   "sema_layer": "Infrastructure",

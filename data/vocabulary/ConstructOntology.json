@@ -6,7 +6,7 @@
     "Incoherence: Contradictory axioms or definitions."
   ],
   "invariants": [
-    "Resolve every referenced term to a definition within the graph or its declared imports.",
+    "Resolve every referenced term within the graph or its declared imports to a definition or to a primitive declared as undefined.",
     "Within each declared interpretation, do not assert mutually contradictory commitments.",
     "Ground the graph in stated premises under {{first_principles}}, including the assumptions imported with reused terms."
   ],
@@ -43,16 +43,21 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Our club needs a shared map of what its terms mean and how they relate.",
+      "Agents need a domain model defining patients, visits and diagnoses and how they connect.",
+      "Our knowledge graph has contradictory definitions and terms that point to nothing."
     ]
   },
-  "sema_id": "sema:ConstructOntology#mh:SHA-256:87d582ec4ddb704fc2114e4e3db2c6d798d22322b656f252f92c303c7bf5433c",
-  "sema_ref": "ConstructOntology#87d5",
-  "sema_stub": "87d5",
+  "sema_id": "sema:ConstructOntology#mh:SHA-256:1300959ce023c59cd9ccdaffd0d59000fb058e573b8a875f6c2ccb6b8bc14af2",
+  "sema_ref": "ConstructOntology#1300",
+  "sema_stub": "1300",
   "dependencies": {
     "references": {
-      "adversarial_steel": "sema:AdversarialSteel#mh:SHA-256:e9ad7b32e9bdbc6198f078de74b6897d5d3c21a54d193b986ab764c02d03e77b",
-      "first_principles": "sema:FirstPrinciples#mh:SHA-256:3b5949f1d580d306218f0b4eaa26afe08177ca31c895a452d921baeb3c73930d",
-      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:41f57b86d2deea53dbd3cf215fab523be8e0902dcf16665a6c419a6cafe430e5"
+      "adversarial_steel": "sema:AdversarialSteel#mh:SHA-256:5c19e5ccea6e734d2d72205089ccadd8c11538f90b3b7b4d1bd041c1bfc35ae4",
+      "first_principles": "sema:FirstPrinciples#mh:SHA-256:6e2afb4fbf4905ca279ce7b8dd13a5b05e912d8fc61a1fdc82898e390a8bf0d3",
+      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:58271098f122b1ed254f4fcd09122b16f6993b2d024a911d42ac09ca65ffbbf8"
     }
   },
   "sema_layer": "Mind",

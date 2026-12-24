@@ -5,12 +5,13 @@
   "failure_modes": [
     "Incomplete commitment: state is held outside the committed tree, so the proof is valid and practically meaningless.",
     "Stale commitment: the state changed between commitment and verification.",
+    "Substituted commitment: the prover supplies a commitment the verifier never agreed to rely on, so the proof is valid for the wrong set.",
     "The cost of producing or checking the required evidence exceeds the available resources."
   ],
   "invariants": [
     "Proves non-membership in the committed set only, never global non-possession.",
     "The non-membership proof covers the entire committed domain for the item in question.",
-    "Names the commitment it proves against, and when that commitment was made."
+    "Names the commitment it proves against, its source and when it was made."
   ],
   "preconditions": [
     "Closed world assumption (over the committed state, not globally)",
@@ -18,7 +19,7 @@
     "The commitment identifies the complete snapshot for the question and its time is suitable for the intended comparison."
   ],
   "postconditions": [
-    "Non-membership of that item in the specified snapshot was established."
+    "Non-membership of that item in the specified snapshot was established under the stated matching rule."
   ],
   "_meta": {
     "tier": 1,
@@ -32,14 +33,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "How can I prove my name isn't on the official list they published?",
+      "An agent must demonstrate that a key was missing from yesterday's published database root.",
+      "The absence evidence checks out, but some holdings were never recorded in that list."
     ]
   },
-  "sema_ref": "NegativeProof#7c0f",
-  "sema_id": "sema:NegativeProof#mh:SHA-256:7c0fc6b22fdd0c135020602b0cc237b130479fbddb67104213c41f24ca30756f",
-  "sema_stub": "7c0f",
+  "sema_ref": "NegativeProof#fd72",
+  "sema_id": "sema:NegativeProof#mh:SHA-256:fd72b988006d53fa48483242285e8e73ba181bff8a1203e8baef26cbaef32e81",
+  "sema_stub": "fd72",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68"
     }
   },
   "sema_layer": "Infrastructure",

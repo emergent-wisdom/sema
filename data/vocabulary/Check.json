@@ -1,15 +1,16 @@
 {
   "handle": "Check",
-  "mechanism": "Evaluate a {{condition}} on a target without changing it. Return a {{status}} of Verified, Falsified or Unknown when the evidence is inconclusive. A {{gate}} can use that finding to control execution.",
+  "mechanism": "Evaluate a {{condition}} on a target without changing it. Return a {{status}} of Verified or Falsified, or Unknown when the evidence is inconclusive. A {{gate}} can use that finding to control execution.",
   "gloss": "Observational verification yielding Verified, Falsified or Unknown",
   "failure_modes": [
-    "False Positive: Check returns Verified due to flawed logic or sensor noise.",
+    "Flawed logic, sensor noise or an insensitive method leads to a positive or negative finding without adequate evidence.",
     "Heisenbug: The act of checking alters the state being checked.",
     "Callers collapse Unknown into Falsified, losing the meaningful distinction."
   ],
   "invariants": [
     "Side-Effect Free: Running a check must not mutate the target state.",
-    "Determinism: Same input context yields same status."
+    "The same condition, target state, evidence and standard of evidence yield the same status.",
+    "Report Verified when the evidence settles that the condition holds, Falsified when it settles that the condition fails and Unknown when it settles neither."
   ],
   "_meta": {
     "tier": 1,
@@ -29,18 +30,23 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Is the stove off? I can't tell from this photo, so I can't say either way.",
+      "The health probe should report whether the service is up without altering it.",
+      "The test couldn't reach the server, yet the report listed the feature as broken."
     ]
   },
-  "sema_id": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-  "sema_ref": "Check#2387",
-  "sema_stub": "2387",
+  "sema_id": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+  "sema_ref": "Check#98c2",
+  "sema_stub": "98c2",
   "dependencies": {
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7"
     },
     "yields": {
-      "status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4"
+      "status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,15 +1,15 @@
 {
   "handle": "ExchangeRate",
-  "mechanism": "A definable ratio between two distinct {{value}} types or {{metric}}s at a specific point in time. It allows agents with orthogonal utility functions to transact.",
+  "mechanism": "A ratio of target units to source units for two distinct {{value}} types or {{metric}}s, valid at a stated time or over a stated interval.",
   "gloss": "Conversion ratio between value systems",
   "invariants": [
     "Name distinct source and target {{value}} types and a strictly positive ratio of target units per source unit.",
     "State the validity time or interval. Apply the rate only inside it, including any stated endpoints.",
-    "Invertible where there is no spread: Rate(A\u2192B) equals 1 / Rate(B\u2192A)."
+    "Where the quote or agreement states that there is no spread, Rate(B\u2192A) equals 1 / Rate(A\u2192B). Otherwise the reverse rate needs its own quote."
   ],
-  "sema_id": "sema:ExchangeRate#mh:SHA-256:14da16f26812b86d3cfe9a0e15dba774d4d25c97150de0f4c903261d356898df",
-  "sema_ref": "ExchangeRate#14da",
-  "sema_stub": "14da",
+  "sema_id": "sema:ExchangeRate#mh:SHA-256:0a04f871f7160d95faa09f90f710cc5dbf1579166519668a7e694b1ffdcfc716",
+  "sema_ref": "ExchangeRate#0a04",
+  "sema_stub": "0a04",
   "_meta": {
     "ring": 1,
     "tier": 1,
@@ -21,6 +21,11 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "How many euros do I get per dollar at today's price?",
+      "How many compute credits is one hour of human review worth this week?",
+      "We converted the invoice back using last month's figure and came up short."
     ]
   },
   "data_schema": {
@@ -49,7 +54,7 @@
       },
       "valid_until": {
         "type": "string",
-        "description": "End of the validity window, if bounded.",
+        "description": "End of the validity window. Equal to valid_from for a rate at one instant. Absent only when no end is set.",
         "pattern": "\\S"
       }
     },
@@ -62,12 +67,12 @@
   },
   "failure_modes": [
     "Stale rate: the window has expired and the ratio is applied anyway.",
-    "Assumed invertibility: a spread is present and the inverse rate is computed rather than quoted."
+    "An agent assumes that reversing a quote gives its reciprocal despite a spread or an unknown reverse rate."
   ],
   "dependencies": {
     "references": {
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Society",

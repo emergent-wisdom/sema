@@ -29,6 +29,11 @@
     ],
     "supersedes": [
       "sema:VirginSoilEpidemic#mh:SHA-256:d1fd811afceaea483fe483c103b1c668e86d518625f8735bfa6328923597e878"
+    ],
+    "situations": [
+      "Why did a new disease kill so many healthy adults in an isolated island community?",
+      "A history model must weigh lack of prior exposure against war and displacement.",
+      "The textbook blamed germs alone for the population collapse and ignored enslavement and famine."
     ]
   }
 }

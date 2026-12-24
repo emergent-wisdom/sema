@@ -1,11 +1,11 @@
 {
   "handle": "ConceptBlend",
-  "mechanism": "Fuse elements of two distinct concepts into a new one. An {{analogy_bridge}} can help identify correspondences. The blend adds a third concept to the source pair.",
+  "mechanism": "Fuse elements of two distinct concepts into a new one. An {{analogy_bridge}} can help identify correspondences. The blend adds a third concept to the source pair. Where the use needs a feasible result, a {{tri_gate}}({{realizable}}) check can assess it.",
   "gloss": "Atomic fusion of two unrelated concepts into a novel third",
   "invariants": [
     "Inputs are at least `min_distance` apart under {{distance}}.",
     "The output uses contributions from both inputs and differs from each.",
-    "The output passes a {{tri_gate}}({{realizable}}) check."
+    "The output has a coherent reading as one concept."
   ],
   "_meta": {
     "tier": 3,
@@ -19,11 +19,16 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "What new thing would you get by crossing a library with a gym?",
+      "An ideation agent needs to fuse two distant ideas into one coherent product.",
+      "Our hybrid is really just the original product with decorations from the other."
     ]
   },
-  "sema_id": "sema:ConceptBlend#mh:SHA-256:4de4ce3f31ed90a835140f89966da144dc318f24514b02911a825396766b8e90",
-  "sema_ref": "ConceptBlend#4de4",
-  "sema_stub": "4de4",
+  "sema_id": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701",
+  "sema_ref": "ConceptBlend#c8c8",
+  "sema_stub": "c8c8",
   "parameters": [
     {
       "name": "min_distance",
@@ -38,10 +43,10 @@
   ],
   "dependencies": {
     "references": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:fffce2c157c803346132cf46a364e861cfad1b45c03f6b8c661b3aadfed2db9d",
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
       "distance": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390",
-      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f",
-      "tri_gate": "sema:TriGate#mh:SHA-256:e728472f34547233115804c15585190f80d41f979b5da83a66e62beb2646b03c"
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b",
+      "tri_gate": "sema:TriGate#mh:SHA-256:ca3fcf04ae63a33f91743b0415b1bc2ec48d5e676826f57d0809bd12a4dbb780"
     }
   },
   "sema_layer": "Mind",

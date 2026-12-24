@@ -26,18 +26,23 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Can we really finish this kitchen remodel with our money, tools and skills?",
+      "An agent's plan looks sensible, but does every step use something it can actually do?",
+      "One innocent-looking step in the plan hides a problem nobody knows how to solve."
     ]
   },
-  "sema_ref": "Realizable#e161",
-  "sema_id": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f",
-  "sema_stub": "e161",
+  "sema_ref": "Realizable#1afa",
+  "sema_id": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b",
+  "sema_stub": "1afa",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
-      "step": "sema:Step#mh:SHA-256:f08d54b62c071c570491bd6d77f4bccac13fb4ba85722881b7ee96e2f1774082",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8",
+      "step": "sema:Step#mh:SHA-256:1b8b22dd665cf47a750de51d8017469ea0a7a2ecdd69e2868ea6aed7352fd5b5",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

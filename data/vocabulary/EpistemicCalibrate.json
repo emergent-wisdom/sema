@@ -1,21 +1,22 @@
 {
   "handle": "EpistemicCalibrate",
   "mechanism": "Apply {{decay}} to reported confidence as the prediction horizon increases. Stop at floor unless a declared reset event changes the starting confidence. Preserve the probability reserve throughout.",
-  "gloss": "Structural confidence degradation",
+  "gloss": "Lower reported confidence as the forecast horizon lengthens and hold back probability for the unmodeled",
   "failure_modes": [
     "Paralysis: confidence reaches `floor` so early that no horizon supports action.",
     "Reset abuse: frequent reset events restore confidence faster than the horizon erodes it, which defeats the decay."
   ],
   "invariants": [
-    "Absent a reset, confidence strictly decreases above floor and stays at floor once reached.",
-    "Confidence never falls below `floor`.",
-    "Reserves `unmodeled_mass` of the probability for events the model does not represent."
+    "Absent a reset, confidence strictly decreases above floor as the horizon lengthens and stays at floor once reached.",
+    "Decay stops at the floor or at a lower starting confidence. A value already below the floor stays where it is unless evidence supports a reset.",
+    "At every horizon and after any reset, `unmodeled_mass` of the probability stays reserved for events the model does not represent. Confidence never exceeds one minus that share.",
+    "A reset requires new evidence about the prediction."
   ],
   "preconditions": [
     "Base prediction available"
   ],
   "postconditions": [
-    "Report the adjusted confidence and identify any reset event."
+    "Report the adjusted confidence, any reset event and the evidence for it. Do not present the decay as proof of calibration."
   ],
   "_meta": {
     "tier": 1,
@@ -31,17 +32,22 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "I'm fairly sure about tomorrow's weather, but much less sure about the wedding in three weeks.",
+      "The forecasting agent reports ninety percent confidence for next week and for five years out.",
+      "Our ten-year plan left no probability for surprises nobody had thought of."
     ]
   },
-  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:67c6109459d41793f05d0ef1b297fd9db772e17ae523e2563216b5e3d2671093",
-  "sema_ref": "EpistemicCalibrate#67c6",
-  "sema_stub": "67c6",
+  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:9d789119ce369f290eb1086df70a2a1e8e50cb4143032a7b686b7415bbae3f2c",
+  "sema_ref": "EpistemicCalibrate#9d78",
+  "sema_stub": "9d78",
   "parameters": [
     {
       "name": "floor",
       "type": "Probability",
       "range": "(0.0, 0.5)",
-      "description": "Confidence level decay may approach but not cross."
+      "description": "Stop decaying at this level. Leave any lower starting confidence unchanged."
     },
     {
       "name": "unmodeled_mass",
@@ -52,7 +58,7 @@
   ],
   "dependencies": {
     "references": {
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8"
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5"
     }
   },
   "sema_layer": "Mind",

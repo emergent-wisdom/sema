@@ -20,7 +20,12 @@
       "Inference"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Do first-month gym visits really tell us who will still be a member next year?",
+      "Does early user behaviour separate later churners from stayers in fresh data?",
+      "The early warning score secretly included information recorded after customers had already left."
+    ]
   },
   "sema_id": "sema:LeadingIndicatorTest#mh:SHA-256:780bfdcf5d4846b2efe00c334b9755568e0a361b12ca323e85ae0fa559070586",
   "sema_ref": "LeadingIndicatorTest#780b",

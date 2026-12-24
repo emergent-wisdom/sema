@@ -11,7 +11,8 @@
   "invariants": [
     "Exactly one of Empty, Held, Released or Returned; no partial {{state}}.",
     "From Held, release only to the named recipient on a matching preimage accepted strictly before expiry.",
-    "At expiry after hold_duration without a timely accepted claim, return the value to the sender. Released and Returned are terminal and mutually exclusive."
+    "At expiry after hold_duration without a timely accepted claim, return the value to the sender. Released and Returned are terminal and mutually exclusive.",
+    "While Held, the deposited value, sender, recipient, commitment and expiry stay fixed. No party can remove value ahead of release or return."
   ],
   "parameters": [
     {
@@ -34,19 +35,24 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The buyer's money should sit in escrow until the secret code arrives, or come back.",
+      "Two agents want to swap tokens without either risking payment for nothing.",
+      "The seller lost the unlock secret, so the deposit went back when the deadline passed."
     ]
   },
-  "sema_id": "sema:HeldRelease#mh:SHA-256:836492dc86db82f83dec383b8cc3da68a2083b01abcef90a344437aef6bf9e29",
-  "sema_ref": "HeldRelease#8364",
-  "sema_stub": "8364",
+  "sema_id": "sema:HeldRelease#mh:SHA-256:15daba255d411bd6a909025b326057e7feeadb1813993ee4055e95718cc321f9",
+  "sema_ref": "HeldRelease#15da",
+  "sema_stub": "15da",
   "dependencies": {
     "accepts": {
-      "unique_handle": "sema:UniqueHandle#mh:SHA-256:e25de3fa15a25def4f606acf56cf03392e4e45a3f9373dca1bee4c350281dc43"
+      "unique_handle": "sema:UniqueHandle#mh:SHA-256:777e2d044467e869927f6150c4284feb0f62a4bc5df8a7d0a13021ef06423cd0"
     },
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Society",

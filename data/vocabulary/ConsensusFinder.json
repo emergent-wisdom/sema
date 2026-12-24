@@ -4,7 +4,8 @@
   "gloss": "Discovering existing agreement",
   "invariants": [
     "Do not initiate a round or solicit votes during discovery.",
-    "Return only agreement evidenced before the scan, for the matching question and group, or report none found in scope."
+    "Return only agreement evidenced before the scan, for the matching question and group, or report none found in scope.",
+    "State when the agreement was evidenced. Do not return it as existing if later evidence in scope shows that it no longer meets the criterion."
   ],
   "_meta": {
     "tier": 2,
@@ -20,20 +21,25 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Has our family already settled on a holiday destination somewhere in the group chat?",
+      "An agent searches past threads for whether maintainers already agreed on this naming question.",
+      "Asking everyone whether they agreed turned into a fresh vote instead of finding past agreement."
     ]
   },
-  "sema_id": "sema:ConsensusFinder#mh:SHA-256:a4534bd480df71b8e949bf9409b18d803c74fe98eb3f973c9a3ba8660839591f",
-  "sema_ref": "ConsensusFinder#a453",
-  "sema_stub": "a453",
+  "sema_id": "sema:ConsensusFinder#mh:SHA-256:3826df25b9bdcae14298f66d1a8f90d6c55ad6c9e1e6c738d325d0b8bf8a2121",
+  "sema_ref": "ConsensusFinder#3826",
+  "sema_stub": "3826",
   "signature": [
     "Discover(Consensus)"
   ],
   "dependencies": {
     "references": {
-      "consensus": "sema:Consensus#mh:SHA-256:e6196848c19df7e09103436d94c2d306a3d85477a0519466aedee0f001660f90",
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "resonate": "sema:Resonate#mh:SHA-256:ad275b25697cd5d01b4ca238d0fd01ee4d563a3fdd47729a63b48cef9af7b72f"
+      "consensus": "sema:Consensus#mh:SHA-256:05a67c6442fbd8ed3b6850e195d03f6c39465b76a22a905c8bb2afdbf1f194f2",
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "resonate": "sema:Resonate#mh:SHA-256:f7ec092f449e538a3b31e991933c36897c21b144f9e4730c7dc2734798a7b61e"
     }
   },
   "sema_layer": "Society",

@@ -3,7 +3,7 @@
   "mechanism": "Apply the declared function to a numeric {{vector}}. If supplied, use the aligned {{weights}}. Fix the function\u2019s domain, normalization and tie rules before reducing to one number.",
   "gloss": "Reduce numeric inputs to one scalar summary",
   "failure_modes": [
-    "Type Mismatch: Input list contains incomparable types (e.g., Integers mixed with Strings).",
+    "Mixing unconverted units, such as seconds and milliseconds in an average, distorts the summary.",
     "The selected statistic is undefined on the input or weights.",
     "Overflow: Sum of inputs exceeds maximum integer size (if strictly typed)."
   ],
@@ -12,7 +12,7 @@
     "Yield one scalar for every valid input, including a singleton when the function permits it."
   ],
   "preconditions": [
-    "The inputs and any weights satisfy the chosen reduction\u2019s domain.",
+    "Inputs and any weights satisfy the chosen reduction\u2019s domain. Put quantities on a common scale where that reduction requires it.",
     "Input list is non-empty"
   ],
   "postconditions": [
@@ -39,11 +39,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Five judges gave different scores and the scoreboard needs one number.",
+      "An ensemble returns ten numeric predictions that must be combined into a single average.",
+      "The weighted mean broke because the weights added up to zero."
     ]
   },
-  "sema_id": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
-  "sema_ref": "Aggregate#5076",
-  "sema_stub": "5076",
+  "sema_id": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+  "sema_ref": "Aggregate#c8fa",
+  "sema_stub": "c8fa",
   "dependencies": {
     "accepts": {
       "vector": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c",

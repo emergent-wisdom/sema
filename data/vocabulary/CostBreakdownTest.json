@@ -20,7 +20,12 @@
       "Strategy"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Which part of our morning routine actually makes us late, and would shortening it help?",
+      "Where does the request time go, and does speeding up that step cut total latency?",
+      "We made the slowest-looking step twice as fast, and overall time barely moved."
+    ]
   },
   "sema_id": "sema:CostBreakdownTest#mh:SHA-256:e81785242aac29b64ae0b857b22987e674e7f052b45f56d32d448f611f26b22a",
   "sema_ref": "CostBreakdownTest#e817",

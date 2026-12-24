@@ -9,7 +9,7 @@
     "The {{hypothesis}} names at least one observation that would tell against it.",
     "Disconfirming evidence is weighted on its merits, not discounted for being disconfirming.",
     "Evidence is independently verifiable.",
-    "Start the search before releasing. Release only after disconfirmations_required distinct findings or timeout. A timeout alone supplies no support for the hypothesis."
+    "Start the search before releasing. Release only after disconfirmations_required distinct findings against the {{hypothesis}} or timeout. Release ends the pause and supplies no support for the {{hypothesis}} by either route."
   ],
   "parameters": [
     {
@@ -40,14 +40,19 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "I'm sure this house is perfect, so what evidence would prove me wrong?",
+      "The debugging agent settled on a cause without looking for evidence against it.",
+      "We listed a few weak objections to our theory just to tick the box."
     ]
   },
-  "sema_id": "sema:ConfirmationBlock#mh:SHA-256:855740d08a4355472b53034c4e426b1571038c9a61dcecb8c9c5c5d8a540b06a",
-  "sema_ref": "ConfirmationBlock#8557",
-  "sema_stub": "8557",
+  "sema_id": "sema:ConfirmationBlock#mh:SHA-256:d73e08c2cefebab39a98d956fc2bd602ccfe646a03ad37963cbc248c51ef11c2",
+  "sema_ref": "ConfirmationBlock#d73e",
+  "sema_stub": "d73e",
   "dependencies": {
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
   "sema_layer": "Mind",

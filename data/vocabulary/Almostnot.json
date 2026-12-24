@@ -4,7 +4,7 @@
   "mechanism": "Compare examples of a pattern with near misses. Isolate a relevant difference for each miss. As in {{generalize}}, state what members share and include the distinguishing conditions in the definition.",
   "invariants": [
     "Provide at least one near miss. For each, identify a positive comparison and the one relevant difference that excludes the miss.",
-    "The definition names the features learned from the near misses."
+    "The definition names the features learned from the near misses. It admits each positive comparison and excludes each near miss on its stated difference."
   ],
   "failure_modes": [
     "Far misses: excluded cases differ in many features, so none is learned.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
       "sema:Almostnot#mh:SHA-256:4d077fbd29b813e8cada6cc2c1c8bdbb34b81766a9f3fef3351aa7ad24a0f11f"
+    ],
+    "situations": [
+      "My child calls every four-legged animal a dog, so which lookalikes would help?",
+      "The classifier needs examples that fail the definition by just one detail.",
+      "Our counterexamples were so different that nobody learned where the boundary lies."
     ]
   },
-  "sema_id": "sema:Almostnot#mh:SHA-256:7bd057831641d8ad7b8cf235596660e101ec3b1fbcf8703293e99b846a6bfe36",
-  "sema_ref": "Almostnot#7bd0",
-  "sema_stub": "7bd0",
+  "sema_id": "sema:Almostnot#mh:SHA-256:0dd3e642eb0ea579c220b65eaf55773d2e5d99d6886caec342e2fc58c73fde2a",
+  "sema_ref": "Almostnot#0dd3",
+  "sema_stub": "0dd3",
   "dependencies": {
     "references": {
-      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808"
+      "generalize": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574"
     }
   },
   "sema_layer": "Mind",

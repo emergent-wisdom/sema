@@ -7,7 +7,7 @@
     "Protocol Mismatch: Agents speak incompatible languages."
   ],
   "invariants": [
-    "Connect only after both parties have verified each other\u2019s {{identity}} and compatibility has been established.",
+    "Connect only after each party has verified that the peer on this connection controls its claimed {{identity}} and compatibility has been established.",
     "Drop the connection on any failed authentication or compatibility check."
   ],
   "_meta": {
@@ -22,18 +22,23 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "At first contact, both callers need to prove who they are and share a language.",
+      "Two agents meeting for the first time need verified identities and a compatible protocol version.",
+      "We connected to a service that checked us, but we never checked who it was."
     ]
   },
-  "sema_id": "sema:Greet#mh:SHA-256:a131e1e39e5ded8f00d9cbdf02ef23944aff78cf8c2e69dbbf6c4cdc1bef085d",
-  "sema_ref": "Greet#a131",
-  "sema_stub": "a131",
+  "sema_id": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+  "sema_ref": "Greet#575a",
+  "sema_stub": "575a",
   "dependencies": {
     "composes_with": {
-      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d"
+      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:f2693dd9b47c20afb8a2a4b467791bde56f0a3b70150a7525b7fda627e3776ae"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
   "sema_layer": "Society",

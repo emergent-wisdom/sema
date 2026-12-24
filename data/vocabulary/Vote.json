@@ -14,7 +14,8 @@
     "Votes immutable after cast.",
     "Count at most one valid vote per eligible agent for this proposal and round.",
     "Casts arriving after the deadline are not counted.",
-    "Declare the decision rule and treatment of ties before collecting votes.",
+    "Before collecting votes, declare the question, options, eligible roster, deadline, participation threshold and decision rule. The rule covers ties, abstentions and what any required share is measured against.",
+    "The declared terms stay fixed for the round. A change they do not already provide for starts a new round.",
     "For a positive eligible roster size N, set K to the ceiling of N times quorum_required. A valid decision requires at least K distinct eligible participants with timely valid ballots, regardless of choice."
   ],
   "parameters": [
@@ -55,23 +56,34 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "How should our housing co-op choose a contractor fairly, including ties and turnout?",
+      "Several agents must pick one plan by casting ballots before a deadline.",
+      "Too few people took part, yet the majority result was announced as binding."
+    ],
+    "see_also": [
+      {
+        "handle": "Silencevote",
+        "question": "Nobody replied to my dinner suggestion, so does that mean everyone agrees?"
+      }
     ]
   },
-  "sema_id": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2",
-  "sema_ref": "Vote#15bd",
-  "sema_stub": "15bd",
+  "sema_id": "sema:Vote#mh:SHA-256:78c8726742c36ed3e8ab35f24afa7a4ceddd5bd1f50fc784ca486ccc33ca195f",
+  "sema_ref": "Vote#78c8",
+  "sema_stub": "78c8",
   "dependencies": {
     "accepts": {
-      "ballot": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116"
+      "ballot": "sema:Ballot#mh:SHA-256:e7d8eaab4b4ff7fbf6cdf7e04ddda2de42682d488dfed847aa0e67d4249e0608"
     },
     "composes_with": {
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1"
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0"
     },
     "references": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
-      "break": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
-      "elect": "sema:Elect#mh:SHA-256:9de0bfee12bb4de00a666f660fa410b20cbd5b8a1c3a0070459d32ceceebc3d5",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+      "break": "sema:Break#mh:SHA-256:53a649e92bab122f8269933b722ef95fcd15d590e7650bd88d9dc334492d1759",
+      "elect": "sema:Elect#mh:SHA-256:f65e1830c8e425f8ac24e7bfd3965045802c6548ec9473daa68927a69d0ad32d",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

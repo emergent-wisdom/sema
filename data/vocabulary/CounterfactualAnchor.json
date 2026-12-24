@@ -8,16 +8,17 @@
     "Anchor Abandonment: {{agent}} ignores the Anchor when the delta is too large (denial)."
   ],
   "invariants": [
-    "Anchor Immutability: The Anchor cannot be modified once the Observation phase begins",
+    "The Anchor is the expectation and comparison rule together. It cannot be modified once observation begins.",
     "Compute the comparison {{signal}} from the pinned expectation and the observation alone under the predeclared rule.",
-    "Temporal Ordering: Creation(Anchor) < Time(Observation)"
+    "The Anchor is fixed before the {{agent}} observes or is told the outcome.",
+    "At least one possible observation would count as a discrepancy under the comparison rule."
   ],
   "preconditions": [
     "{{agent}} has a predictive model capable of generating specific expectations",
-    "Incoming observable event stream"
+    "An outcome the {{agent}} can later observe."
   ],
   "postconditions": [
-    "A quantified prediction discrepancy is recorded.",
+    "The comparison result under the predeclared rule is recorded, including a match.",
     "The record identifies the expectation and observation used."
   ],
   "parameters": [
@@ -53,18 +54,23 @@
     "related": [
       "Belongbend",
       "Wonderdwell"
+    ],
+    "situations": [
+      "I want my election guess written down before results, so I can't claim I knew.",
+      "The agent needs to record its predicted test result before running the experiment.",
+      "The prediction was so vague that no result could have counted as a surprise."
     ]
   },
-  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:1247cc2e29127f4793526bd8ef34882dcc44ff0caab087ddc156e2500628df2e",
-  "sema_ref": "CounterfactualAnchor#1247",
-  "sema_stub": "1247",
+  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:5896ccec4ec8180a5abaf8757cb0105f4754609fa35c46ba0b1ea10e152f8dc4",
+  "sema_ref": "CounterfactualAnchor#5896",
+  "sema_stub": "5896",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "observe": "sema:Observe#mh:SHA-256:ba494a109d1be75526c61ae323b12353ec40eb715fb22d8c3c61d8bed68c52a3",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d"
     }
   },
   "sema_layer": "Mind",

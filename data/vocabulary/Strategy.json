@@ -1,7 +1,7 @@
 {
   "handle": "Strategy",
   "mechanism": "Choose an adaptive approach to one or more goals under uncertainty. A {{plan}} can specify steps to execute it.",
-  "gloss": "Adaptive high-level planning",
+  "gloss": "Adaptive approach to goals under uncertainty",
   "_meta": {
     "tier": 1,
     "related": [
@@ -18,18 +18,23 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "How should we enter this market when we can't predict how competitors will react?",
+      "The agent needs an overall approach, plus a sign that would tell it to reconsider.",
+      "We kept following the same approach long after the evidence showed it wasn't working."
     ]
   },
   "invariants": [
-    "States what it optimises for, and what would count as having won.",
+    "State the goals it serves and how success or progress toward them will be judged.",
     "Identify an observation that would trigger reconsideration of the approach."
   ],
-  "sema_id": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
-  "sema_ref": "Strategy#c995",
-  "sema_stub": "c995",
+  "sema_id": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+  "sema_ref": "Strategy#7adc",
+  "sema_stub": "7adc",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

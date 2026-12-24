@@ -18,23 +18,29 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "When did I change my mind about this diagnosis, and what did I think before?",
+      "How did the agent's bug hypothesis evolve from first guess to current view?",
+      "The old estimate was overwritten, so nobody can see what we previously thought."
     ]
   },
-  "sema_id": "sema:TraceBelief#mh:SHA-256:b3cb43310bbfe76c4ec1c78f3bbcce2b12f4ff8f3975486767db6163e29bc9d5",
-  "sema_ref": "TraceBelief#b3cb",
-  "sema_stub": "b3cb",
+  "sema_id": "sema:TraceBelief#mh:SHA-256:9ad0b72ee2ecf8e15e9b94a682f6c4a533e96a08a6e92a8a2b85657977f635d3",
+  "sema_ref": "TraceBelief#9ad0",
+  "sema_stub": "9ad0",
   "signature": [
     "Trace(Belief)"
   ],
   "invariants": [
-    "Each recorded revision identifies its actual predecessor and has a fresh identifier in this history."
+    "Each recorded revision identifies its actual predecessor and has a fresh identifier in this history.",
+    "A recorded version keeps its content under its identifier. A change to that content is recorded as a new revision."
   ],
   "dependencies": {
     "references": {
-      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

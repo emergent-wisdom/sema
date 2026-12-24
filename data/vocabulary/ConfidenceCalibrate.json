@@ -4,11 +4,12 @@
   "gloss": "Aligning subjective confidence with objective frequency",
   "failure_modes": [
     "Over-correction: the {{agent}} becomes under-confident to avoid being wrong, refusing to act on strong signals.",
-    "Thin record: calibrating across `bin_count` bins on too few predictions fits noise, not bias."
+    "Thin record: calibrating across `bin_count` bins on too few predictions fits noise, not bias.",
+    "Mapping every forecast to the same overall success rate can meet the error target while erasing the difference between strong and weak forecasts."
   ],
   "invariants": [
     "Calibrates against a recorded track record of predictions and their outcomes.",
-    "Claim the error target is met only when expected calibration error on the declared nonempty evaluation set is at most calibration_target.",
+    "Claim the error target is met only when expected calibration error of the adjusted confidence on the declared nonempty evaluation set is at most calibration_target. State whether any of those records were used to fit the adjustment.",
     "Adjusted confidence is a nondecreasing function of input confidence."
   ],
   "parameters": [
@@ -41,16 +42,21 @@
     ],
     "related": [
       "Certaintyclap"
+    ],
+    "situations": [
+      "When I say I'm ninety percent sure, am I right nine times in ten?",
+      "The classifier reports high certainty, but its past accuracy is much lower.",
+      "After being corrected for overconfidence, the forecaster now hedges even on strong signals."
     ]
   },
-  "sema_id": "sema:ConfidenceCalibrate#mh:SHA-256:cc491fdeea24a78ce9af3ca5f683a17f67038bae287b4f4acc8afc38f0927fa4",
-  "sema_ref": "ConfidenceCalibrate#cc49",
-  "sema_stub": "cc49",
+  "sema_id": "sema:ConfidenceCalibrate#mh:SHA-256:ef9adb82574dc54ae091162a195a8fdc6e7277b7f8f9f8a25790bfe8909797fe",
+  "sema_ref": "ConfidenceCalibrate#ef9a",
+  "sema_stub": "ef9a",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:8cb587aa3c3df649fdb44c83097706e216d0c9c337b19183156f5c876546d2c5",
-      "bayes_update": "sema:BayesUpdate#mh:SHA-256:8525b1ba63481fc0f3b36ce3da2c214c81b397e362ee0c837af48dd32cd647c6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "bayes_update": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2"
     }
   },
   "sema_layer": "Mind",

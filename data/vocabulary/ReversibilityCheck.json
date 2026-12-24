@@ -18,24 +18,35 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Can I get these photos back if I wipe the old phone?",
+      "An agent is about to delete a production table and nobody has signed off.",
+      "The rollback looked fine on paper but failed because the data had changed since."
+    ],
+    "see_also": [
+      {
+        "handle": "HumanApprove",
+        "question": "Does a person have to say yes before the agent can deploy?"
+      }
     ]
   },
-  "sema_id": "sema:ReversibilityCheck#mh:SHA-256:cd019487a35b02ff05a90a3302b07249e198ccb2d78a07ecaf44655ec0e3ff53",
-  "sema_ref": "ReversibilityCheck#cd01",
-  "sema_stub": "cd01",
+  "sema_id": "sema:ReversibilityCheck#mh:SHA-256:e48def9264bbf5129e0db50e0a598e0dd8bd61c0c7748892f5589fa17383f97f",
+  "sema_ref": "ReversibilityCheck#e48d",
+  "sema_stub": "e48d",
   "signature": [
     "Check(Reversibility)"
   ],
   "invariants": [
-    "Keep execution blocked while the assessment is unresolved.",
+    "Keep execution blocked while the assessment is unresolved or no longer matches the action and the conditions its undo path relies on.",
     "For an irreversible action, require a successful {{human_approve}} for this action before execution. Preserve any stricter prohibition."
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "human_approve": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
-      "reversibility": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124",
-      "world_reversible": "sema:WorldReversible#mh:SHA-256:64dfb1be953c4d84200ef734ef500a7f92a0862cc8181351ffbe9c96f3b8a84c"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "human_approve": "sema:HumanApprove#mh:SHA-256:bf9666f6f029b2ecf8ce97214057dad05c14674f6fec51e35f4304373082c143",
+      "reversibility": "sema:Reversibility#mh:SHA-256:3ad865c6eef94121cbe93fbbb170c7a13d120ac40e78796f45845b3f0a300097",
+      "world_reversible": "sema:WorldReversible#mh:SHA-256:9689591bd99e938aebd331576ba7e1a06d520ff646b915e149420cfa52d357d8"
     }
   },
   "sema_layer": "Society",

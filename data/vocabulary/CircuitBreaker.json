@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Fail Fast: If {{state}} == 'OPEN', request MUST be rejected immediately with zero backend cost.",
-    "In HALF-OPEN, concurrent trials cannot exceed half_open_limit.",
+    "In HALF-OPEN, admit requests only as recovery probes, with at most half_open_limit running at once.",
     "Keep the failure count on entering OPEN or HALF-OPEN. Reset it on successful recovery to CLOSED. Within CLOSED, apply the declared counting policy."
   ],
   "preconditions": [
@@ -24,8 +24,8 @@
     {
       "name": "failure_threshold",
       "type": "Integer",
-      "range": "[1, 100]",
-      "description": "Default: 5"
+      "range": "[0, 100]",
+      "description": "Largest failure count that keeps the circuit CLOSED. At 0 the first failure opens it. Default: 5"
     },
     {
       "name": "half_open_limit",
@@ -37,7 +37,7 @@
       "name": "reset_timeout",
       "type": "Duration",
       "range": "unspecified",
-      "description": "Default: 60s"
+      "description": "Minimum time in OPEN before a recovery probe, measured from the latest entry to OPEN. Default: 60s"
     }
   ],
   "_meta": {
@@ -54,15 +54,20 @@
     ],
     "related": [
       "StopDrill"
+    ],
+    "situations": [
+      "The pharmacy's line keeps dropping, so I'll stop calling and try once in an hour.",
+      "The payment provider is down, and our waiting requests are dragging every other service down.",
+      "A brief network blip cut off all healthy traffic because the failure threshold was too sensitive."
     ]
   },
-  "sema_id": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
-  "sema_ref": "CircuitBreaker#c57e",
-  "sema_stub": "c57e",
+  "sema_id": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597",
+  "sema_ref": "CircuitBreaker#211b",
+  "sema_stub": "211b",
   "dependencies": {
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

@@ -4,7 +4,8 @@
   "gloss": "Input validation and sanitization",
   "failure_modes": [
     "Bypass via unexpected encoding or type coercion.",
-    "Overly permissive schema allows malformed input through."
+    "Overly permissive schema allows malformed input through.",
+    "Sanitization produces a conforming input that no longer means what the sender submitted."
   ],
   "_meta": {
     "tier": 2,
@@ -20,11 +21,16 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "The signup form accepts letters in the phone number field and breaks the database.",
+      "A web page with hidden instructions is about to be fed to our assistant.",
+      "Oddly encoded text slipped past the filter and reached the query engine."
     ]
   },
-  "sema_ref": "InputGuard#4e95",
-  "sema_id": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
-  "sema_stub": "4e95",
+  "sema_ref": "InputGuard#3e95",
+  "sema_id": "sema:InputGuard#mh:SHA-256:3e958e855f10bf2108ab959d8b074b2ec6d30090c2c2235268aab283a6e0b42b",
+  "sema_stub": "3e95",
   "invariants": [
     "Declares the schema or constraint it enforces.",
     "Names the component it guards.",
@@ -32,7 +38,7 @@
   ],
   "dependencies": {
     "references": {
-      "fail_closed": "sema:FailClosed#mh:SHA-256:1774cec9b5ed8fe1ac30cd5e38dd74ce9c49736073e1d0a556ad5347a5e0a9b0"
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6"
     }
   },
   "sema_layer": "Infrastructure",

@@ -8,9 +8,9 @@
     "Missing Constraint: Manifest omits a critical limitation."
   ],
   "invariants": [
-    "A capability declaration alone does not demonstrate that capability.",
+    "A capability declaration alone does not demonstrate that capability. An empty constraint list does not show that the solver has no limits.",
     "Lists the tools available to the solver, and its cost model.",
-    "Versioned: a change of capabilities is a new version, not an edit."
+    "Any change to the declared content creates a new version and leaves the earlier version unchanged."
   ],
   "_meta": {
     "tier": 1,
@@ -26,11 +26,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Before hiring a contractor, I want their skills, tools, rates and limits listed in one place.",
+      "Which agent can do this, with what tools, and at what expected cost?",
+      "The agent's profile still advertises a tool it lost two versions ago."
     ]
   },
-  "sema_id": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad",
-  "sema_ref": "SolverManifest#d412",
-  "sema_stub": "d412",
+  "sema_id": "sema:SolverManifest#mh:SHA-256:53de2f4682e78ff0b0abd761e754ef855e660491f4dec8ea70c8534539fe0d05",
+  "sema_ref": "SolverManifest#53de",
+  "sema_stub": "53de",
   "data_schema": {
     "type": "object",
     "description": "Typed solver identity + capabilities.",
@@ -50,7 +55,8 @@
       "capabilities": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         }
       },
       "input_types": {
@@ -103,8 +109,8 @@
   },
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7"
     }
   },
   "sema_layer": "Infrastructure",

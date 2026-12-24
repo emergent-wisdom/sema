@@ -8,7 +8,7 @@
     "Hallucinated {{context}}: Stack {{trace}} does not match environmental reality."
   ],
   "invariants": [
-    "Identify the current activation and its calling context, or establish that it is a root.",
+    "Identify the current activation, the task assigned to it and its calling context, or establish that it is a root with no caller. Flag work on a task that the execution record does not assign to this activation.",
     "For a nested activation, check that its recorded parent is the actual caller and remains live under the runtime\u2019s rules. Flag a missing or inconsistent parent.",
     "Recover the active stack from the execution record and compare the frames and depth with the current run. Flag discrepancies and report depth beyond max_recursion_depth."
   ],
@@ -38,19 +38,24 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Halfway through a chain of errands, I forgot which one I was doing and why.",
+      "The subagent lost track of which parent called it and how deep it is.",
+      "The agent spent the whole session on a task it was never assigned."
     ]
   },
-  "sema_id": "sema:Proprioception#mh:SHA-256:620ef87cd83aef5c0b6f2649c3b20b818f89e357867050e50a1f5ebb3c9347f0",
-  "sema_ref": "Proprioception#620e",
-  "sema_stub": "620e",
+  "sema_id": "sema:Proprioception#mh:SHA-256:6a7bf257a6f567cf3a1816d2d695c2a95ca2191b8c4fcc6ae79e0f42f07d1a6a",
+  "sema_ref": "Proprioception#6a7b",
+  "sema_stub": "6a7b",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "somatic_marker": "sema:SomaticMarker#mh:SHA-256:1b74c007e6d556e39d22bf15493376cc73e5b124c26a27d3d04e7a6bfcb97f26",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "somatic_marker": "sema:SomaticMarker#mh:SHA-256:2e891db39615173e73b38b4deb6da6450ac3fbf5b2d56a21f478cded59e96c97",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

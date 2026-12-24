@@ -12,14 +12,19 @@
     "supersedes": [
       "sema:Branch#mh:SHA-256:f46dda4eb763c7f60ed646fa3d0eee2c32e6a5decbb721e61412eb112dd90f29",
       "sema:Branch#mh:SHA-256:b4aa8694de2b0da0d33b87e2ad99d1d64741a8d67437ab400a829f566f2ce80d"
+    ],
+    "situations": [
+      "If it rains we go to the museum, otherwise we have the picnic.",
+      "An agent must follow one of two paths depending on whether the test passed.",
+      "Both the success path and the fallback path ran for the same yes-or-no condition."
     ]
   },
-  "sema_id": "sema:Branch#mh:SHA-256:9e2f5a94287cd644c9efacb9c4f26c995b727d316f279f0d5771f20f45fa94e5",
-  "sema_ref": "Branch#9e2f",
-  "sema_stub": "9e2f",
+  "sema_id": "sema:Branch#mh:SHA-256:a4d152443c13e6a2ebd89731cbbfcb0674e23924558fe4b6ffbe3c90d8c98768",
+  "sema_ref": "Branch#a4d1",
+  "sema_stub": "a4d1",
   "dependencies": {
     "references": {
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7"
     }
   },
   "sema_layer": "Infrastructure",

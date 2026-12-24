@@ -23,7 +23,12 @@
       "Spiralback",
       "Ruleflip"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "situations": [
+      "The more often he says not to worry, the more worried I become.",
+      "An assistant's repeated apologies started out soothing and now make users angrier.",
+      "The slogan stayed the same, so nobody noticed it had begun to repel people."
+    ]
   },
   "sema_id": "sema:Echoverturn#mh:SHA-256:ad14e07c41bc25f71765e81af3788c522cad219e9a2673875ea8e5edcba62ca5",
   "sema_ref": "Echoverturn#ad14",

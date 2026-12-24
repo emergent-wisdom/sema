@@ -1,14 +1,15 @@
 {
   "handle": "CausalBarrier",
   "mechanism": "Buffer each incoming event for the {{agent}} until all its causal predecessors have been processed. Allow unrelated events and missing predecessors to proceed when ready. Apply the declared timeout policy to a blocked event.",
-  "gloss": "Release events only after their causal predecessors",
+  "gloss": "Release events only after their causal predecessors are processed",
   "failure_modes": [
     "Buffer overflow if dependencies never arrive.",
-    "An omitted predecessor permits premature release. A cyclic dependency can block progress."
+    "An omitted predecessor permits premature release. A cyclic dependency can block progress.",
+    "A dropped event can leave its successors blocked unless it is recovered and processed."
   ],
   "invariants": [
     "Causal Ordering: Event E cannot be processed until all Dependencies(E) are processed",
-    "Timeout, drop and escalation never count as processing a missing predecessor.",
+    "An event counts as processed only once its processing has finished. Starting, timing out, dropping or escalating it does not count.",
     "Release respects every causal edge in the supplied dependency graph."
   ],
   "parameters": [
@@ -16,19 +17,13 @@
       "name": "on_undeliverable",
       "type": "Enum",
       "range": "{block, drop, escalate}",
-      "description": "What happens to a buffered message whose dependencies never arrive. The barrier never releases it out of order \u2014 that would breach causal ordering \u2014 so the choice is how long to hold it and what to do instead."
-    },
-    {
-      "name": "party_count",
-      "type": "Integer",
-      "range": "positive integers",
-      "description": "Participants tracked"
+      "description": "What happens to an event still blocked at the timeout. No choice permits release before its predecessors are processed."
     },
     {
       "name": "timeout",
       "type": "Duration",
       "range": "> 0",
-      "description": "How long a message waits before on_undeliverable applies"
+      "description": "How long an event waits before on_undeliverable applies"
     }
   ],
   "_meta": {
@@ -45,14 +40,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The reply showed up in the chat before the message it was answering.",
+      "An update refers to a record my replica hasn't received yet, so it should wait.",
+      "One lost message is holding up everything, even updates that never depended on it."
     ]
   },
-  "sema_id": "sema:CausalBarrier#mh:SHA-256:9ee0384ab7499283f5a8a428cd42c5e7bf5c2af96a868dc8a058b0b542edb0ea",
-  "sema_ref": "CausalBarrier#9ee0",
-  "sema_stub": "9ee0",
+  "sema_id": "sema:CausalBarrier#mh:SHA-256:fdac822c34483932f44f0a8d7f2317012e809fa5df0e504ec45cc057d38fc9df",
+  "sema_ref": "CausalBarrier#fdac",
+  "sema_stub": "fdac",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68"
     }
   },
   "sema_layer": "Infrastructure",

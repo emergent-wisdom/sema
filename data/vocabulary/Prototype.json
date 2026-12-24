@@ -51,6 +51,11 @@
     "supersedes": [
       "sema:Prototype#mh:SHA-256:f849be90ab4568d076b595b2edb408b2795a6aced9f82dac8510f53449f68a09",
       "sema:Prototype#mh:SHA-256:1c44945a19114ab1c2a5d380f3b7cdc9d4def36732496309e44c070214517d6b"
+    ],
+    "situations": [
+      "I want a cardboard mock-up to learn whether this desk height feels right.",
+      "A rough version of the tool could show whether users understand the workflow at all.",
+      "The quick throwaway demo somehow became our production system."
     ]
   },
   "sema_id": "sema:Prototype#mh:SHA-256:a2d25cad5c5e653ced45e049f6f669007ede9cc57813ff410673b45db7cf7552",

@@ -53,14 +53,19 @@
     ],
     "related": [
       "Absentseat"
+    ],
+    "situations": [
+      "The treasurer is leaving, and we need the job's duties described for whoever comes next.",
+      "Several agents take turns as reviewer, so the reviewer's duties need defining apart from any agent.",
+      "The position was only ever described as whatever one longtime employee happened to do."
     ]
   },
-  "sema_id": "sema:Role#mh:SHA-256:92b173c8294206284e807031f73a3ab5c65dff37b6620543b49864963c83af7c",
-  "sema_ref": "Role#92b1",
-  "sema_stub": "92b1",
+  "sema_id": "sema:Role#mh:SHA-256:41a777ce7cea2fae492cce92e0a509f9d0335017e758959a5ec26d5c94b927b4",
+  "sema_ref": "Role#41a7",
+  "sema_stub": "41a7",
   "dependencies": {
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
   "sema_layer": "Infrastructure",

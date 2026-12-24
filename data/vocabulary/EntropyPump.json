@@ -1,7 +1,7 @@
 {
   "handle": "EntropyPump",
   "mechanism": "Introduce {{noise}} into a named target under a standing policy that increases opportunities for exploration. Use a declared source of {{entropy}} and limit the share of state perturbed in each injection.",
-  "gloss": "Controlled randomization to escape convergence deadlocks",
+  "gloss": "Bounded recurring noise that keeps exploration open",
   "failure_modes": [
     "Over-injection destabilizing productive {{equilibrium}}.",
     "Insufficient injection failing to break persistent deadlocks."
@@ -17,13 +17,18 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Our family rotates through the same meals, so every week one dinner gets picked randomly.",
+      "The optimizer needs small regular random mutations even while it is still improving.",
+      "We shook things up so much that the parts already working fell apart."
     ]
   },
-  "sema_id": "sema:EntropyPump#mh:SHA-256:d95f67415aa68da920789363f14eadf228aa83a081ba415d8a6b51a5072349b1",
-  "sema_ref": "EntropyPump#d95f",
-  "sema_stub": "d95f",
+  "sema_id": "sema:EntropyPump#mh:SHA-256:3117b159c6ed9a29f441cbc7b9f5d468e514cf9d2a81725eb349c52b338336e9",
+  "sema_ref": "EntropyPump#3117",
+  "sema_stub": "3117",
   "invariants": [
-    "Names the target it injects {{noise}} into.",
+    "Names the target it injects {{noise}} into and states when injections occur.",
     "Each injection perturbs at most max_injection of the target state.",
     "Runs as a standing counterbalance to convergence, not on a detected stall."
   ],
@@ -37,9 +42,9 @@
   ],
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a",
-      "equilibrium": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a"
+      "entropy": "sema:Entropy#mh:SHA-256:95a239d176aeb947485725947d8158580f1d371fe227ee5ab23b487d5923c8e8",
+      "equilibrium": "sema:Equilibrium#mh:SHA-256:c669e01ebc05b986eef3ddb2cb8e857e5020b88494a61a4871d29755cafc30c4",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb"
     }
   },
   "sema_layer": "Infrastructure",

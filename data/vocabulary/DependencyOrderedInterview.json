@@ -5,7 +5,7 @@
   "invariants": [
     "Record each question's prerequisites. At the start of a round every question asked has its prerequisites settled and none depends on another in that round.",
     "Record each reply or absence of a reply. An unanswered question stays open while it applies.",
-    "After each reply, update the dependencies and set aside answers affected by a changed premise until the respondent confirms or replaces them."
+    "After each reply, update the dependencies and set aside answers affected by a changed premise until the respondent confirms or replaces them. An answer stays unsettled while any prerequisite it depends on is open or set aside."
   ],
   "postconditions": [
     "At the end, distinguish settled answers, open questions with any blockers, and questions retired with the reason they no longer apply."
@@ -21,11 +21,16 @@
       "Protocols"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Which questions should I ask guests first, since later ones depend on their dates?",
+      "An intake agent wants to batch clarifying questions without presuming answers it hasn't received.",
+      "The customer changed the platform, but her old answer about features was still used."
+    ]
   },
-  "sema_id": "sema:DependencyOrderedInterview#mh:SHA-256:692017d03ce09ce545d21d130362f9c82c44bbce2c98dfae7657a9a5e43b718b",
-  "sema_ref": "DependencyOrderedInterview#6920",
-  "sema_stub": "6920",
+  "sema_id": "sema:DependencyOrderedInterview#mh:SHA-256:67c333be02e8381b5aad0ac76778ecf33d4ec3cdc8d32fba350177de531c5787",
+  "sema_ref": "DependencyOrderedInterview#67c3",
+  "sema_stub": "67c3",
   "sema_layer": "Society",
   "sema_category": "Protocols"
 }

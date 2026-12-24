@@ -9,7 +9,7 @@
     "Too few sketches give an unstable estimate of variability."
   ],
   "invariants": [
-    "Use the planned number of comparable sketches, at least two, for one task.",
+    "Use the planned number of comparable sketches, at least two, for one task. Let something that could change the outcome differ between them, such as sampling, assumptions or method.",
     "Choose decomposition when the measured variance exceeds the threshold. Otherwise select the simplest candidate."
   ],
   "preconditions": [
@@ -17,7 +17,7 @@
     "Declare the sample count and threshold before observing outcomes."
   ],
   "postconditions": [
-    "Record the measured variance and the selected course."
+    "Record the measured variance, any attempted sketch that gave no usable outcome and the selected course."
   ],
   "_meta": {
     "tier": 1,
@@ -34,11 +34,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "My rough plans for this repair all disagree, so is it harder than it looks?",
+      "Should the agent split this problem up, given how much its quick draft answers differ?",
+      "All the quick trial runs agreed, so the task seemed easy, but all were wrong."
     ]
   },
-  "sema_id": "sema:CognitiveEcho#mh:SHA-256:f6e07a330ab0d600264c691e079fc691bc988eddc6aed882434c4b642ab3f39b",
-  "sema_ref": "CognitiveEcho#f6e0",
-  "sema_stub": "f6e0",
+  "sema_id": "sema:CognitiveEcho#mh:SHA-256:d833fd460db2d796af6d3c3d8196a2bef336a27378092543347c84d5c050842f",
+  "sema_ref": "CognitiveEcho#d833",
+  "sema_stub": "d833",
   "parameters": [
     {
       "name": "sample_count",
@@ -55,9 +60,9 @@
   ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f"
     }
   },
   "sema_layer": "Mind",

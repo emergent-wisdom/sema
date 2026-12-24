@@ -8,7 +8,7 @@
     "Stale seed: the parent goal moves and the inherited summary still describes the old one."
   ],
   "invariants": [
-    "Every shard carries parent_goal_hash, intent_summary and constraint_inheritance.",
+    "Every shard carries parent_goal_hash, intent_summary and constraint_inheritance. It marks each parent constraint known to apply to the subtask that was omitted or shortened.",
     "Check local actions against the supplied intent and constraints without querying the parent. Leave uncovered obligations unresolved.",
     "The shard stays smaller than the parent {{context}}. Its inherited seed fits within seed_budget of the subtask size in the same units."
   ],
@@ -36,14 +36,19 @@
     ],
     "related": [
       "Mosaicmap"
+    ],
+    "situations": [
+      "Each volunteer needs a short note on the event's purpose and limits to decide alone.",
+      "A subagent can't contact its parent but must still respect the overall goal and constraints.",
+      "The subtask followed an outdated summary because the main goal had since changed."
     ]
   },
-  "sema_id": "sema:HolographicShard#mh:SHA-256:be519f1de89575b7e06fc648b97bcb9b21be8890d01a4158b19e582871016c30",
-  "sema_ref": "HolographicShard#be51",
-  "sema_stub": "be51",
+  "sema_id": "sema:HolographicShard#mh:SHA-256:6dbf630c72911eed5fe15de65cd2c4a3b5f2288745ad69e2216ea329d5e0ae3a",
+  "sema_ref": "HolographicShard#6dbf",
+  "sema_stub": "6dbf",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Mind",

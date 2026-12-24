@@ -17,15 +17,26 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Which files in this archive mention the old supplier, and were any folders skipped?",
+      "An agent must find every record matching these conditions across a large database.",
+      "It reported no matches without mentioning that half the drives could not be read."
+    ],
+    "see_also": [
+      {
+        "handle": "AbsenceEvidence",
+        "question": "The search found nothing. Was it thorough enough to rule this out?"
+      }
     ]
   },
-  "sema_ref": "Search#af98",
-  "sema_id": "sema:Search#mh:SHA-256:af98eb0f4255a0a4ff75128e1eaa6c6a263614ec78a3917b3e1f4dc1a23dde58",
-  "sema_stub": "af98",
+  "sema_ref": "Search#cbd1",
+  "sema_id": "sema:Search#mh:SHA-256:cbd15e8bb0fdadb71f2867d96dcfbc2a6b77b4c8603c38081a5ccc0d5b299b35",
+  "sema_stub": "cbd1",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688"
     }
   },
   "sema_layer": "Infrastructure",

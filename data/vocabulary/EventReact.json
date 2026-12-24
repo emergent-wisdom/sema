@@ -30,11 +30,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "I keep checking the oven when a timer could simply alert me.",
+      "The agent wastes calls asking for new orders instead of waking when one arrives.",
+      "A burst of webhook notifications flooded the handlers and urgent alerts were answered late."
     ]
   },
-  "sema_id": "sema:EventReact#mh:SHA-256:b4a46b060152e951fa14d5c4771bc9113b2cfc23a99302a5a2ee14244254439c",
-  "sema_ref": "EventReact#b4a4",
-  "sema_stub": "b4a4",
+  "sema_id": "sema:EventReact#mh:SHA-256:870f7e363c731c7650ba205b500a536310e1a25e1dc72dd48a0c49ce1e2b5d0c",
+  "sema_ref": "EventReact#870f",
+  "sema_stub": "870f",
   "parameters": [
     {
       "name": "max_latency",
@@ -45,8 +50,8 @@
   ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "re_act": "sema:ReAct#mh:SHA-256:943102c722e660316afdf1c9509583ceb923780a7ee6f20253068e12e55eeaff"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "re_act": "sema:ReAct#mh:SHA-256:22fb719e8f658bff220f5917972bc90f45da6d60da79ebddd2bfa69805077959"
     }
   },
   "sema_layer": "Infrastructure",

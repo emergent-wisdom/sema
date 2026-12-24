@@ -1,14 +1,15 @@
 {
   "handle": "Reasonfade",
   "gloss": "Hold a retained judgment as an assumption while its reasons are missing, pending recovery or a fresh decision",
-  "mechanism": "A retained judgment is checked for its reasons. If the reasons cannot be recovered from the record, the judgment is marked as reason-faded and held as an {{assumption}} rather than a finding, until its reasons are restored or it is decided again.",
+  "mechanism": "A retained judgment is checked for its reasons. If the reasons cannot be recovered from the record, the judgment is marked as reason-faded and held as an {{assumption}} rather than a finding, until its reasons are restored or it is decided again on recorded reasons.",
   "invariants": [
     "A judgment whose reasons cannot be recovered is held as an assumption, not a finding.",
-    "The mark is cleared only by restoring the reasons or by deciding again."
+    "The mark is cleared only by restoring the reasons or by deciding again on recorded reasons."
   ],
   "failure_modes": [
     "Authority substitution: the judgment's age or source is offered in place of its reasons.",
-    "Compaction loss: a summary keeps the decision and drops why it was made."
+    "Compaction loss: a summary keeps the decision and drops why it was made.",
+    "Fade read as refutation: a judgment is dropped or reversed only because its reasons are missing."
   ],
   "_meta": {
     "path": [
@@ -24,14 +25,19 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Reasonfade#mh:SHA-256:3ac3e8afee958a451985a4e1abb4837e2271d7b05818a92119d4ed5a07c0816d"
+    ],
+    "situations": [
+      "We never use that cupboard, but nobody remembers why the family decided so.",
+      "The agent\u2019s summary kept the decision but lost its reasons. Can we still rely on it?",
+      "Someone scrapped an old coding convention merely because its original rationale was lost."
     ]
   },
-  "sema_id": "sema:Reasonfade#mh:SHA-256:982a88ea08c791f7f37c09af22aba49cf06246fc5612ca24bd1662f5ef63d7c5",
-  "sema_ref": "Reasonfade#982a",
-  "sema_stub": "982a",
+  "sema_id": "sema:Reasonfade#mh:SHA-256:aef9954e69c349f348f6a32f7858b82579cab08759b34aa054730de45448b989",
+  "sema_ref": "Reasonfade#aef9",
+  "sema_stub": "aef9",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541"
+      "assumption": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76"
     }
   },
   "sema_layer": "Mind",

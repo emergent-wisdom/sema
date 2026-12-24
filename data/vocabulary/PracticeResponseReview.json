@@ -1,14 +1,15 @@
 {
   "handle": "PracticeResponseReview",
   "gloss": "Guard against a recurring practice that keeps its form after it stops responding to anything",
-  "mechanism": "Record what a recurring practice changed in response to each observation. Review its responsiveness after unchanged_limit consecutive cycles without such a change. A {{loop}} can schedule the runs.",
+  "mechanism": "Record what a recurring practice observed and what it changed in response. After unchanged_limit consecutive cycles without such a change, review whether the observations in that streak called for one. A {{loop}} can schedule the runs.",
   "invariants": [
-    "Each run of the practice records what, if anything, it changed in response to what it observed.",
-    "Review the practice when its streak of cycles without a responsive change reaches unchanged_limit."
+    "Each run of the practice records what it observed and what, if anything, it changed in response.",
+    "Review the practice when its streak of cycles without a responsive change reaches unchanged_limit. Record whether those observations called for a response that was not made, or that the evidence leaves this open."
   ],
   "failure_modes": [
     "Ritual: the practice runs on schedule and responds to nothing.",
-    "Change for show: trivial changes are made to appear responsive."
+    "Change for show: trivial changes are made to appear responsive.",
+    "A working practice is dropped despite no observation calling for change."
   ],
   "_meta": {
     "path": [
@@ -25,11 +26,16 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:PracticeResponseReview#mh:SHA-256:a24f1acbcd640887c5d3bef0d6a5d1893d417c4426e6a47bbc6d260ac45bee92"
+    ],
+    "situations": [
+      "Our weekly family meeting raises the same complaints and nothing ever changes.",
+      "The agent's self-check runs every cycle but has never altered anything it does.",
+      "Should we drop the monthly safety audit just because it found nothing to fix?"
     ]
   },
-  "sema_id": "sema:PracticeResponseReview#mh:SHA-256:d2659643845d3d1921b060649ad8d93edbdbfdbeb4818f111caccd8b13ec7253",
-  "sema_ref": "PracticeResponseReview#d265",
-  "sema_stub": "d265",
+  "sema_id": "sema:PracticeResponseReview#mh:SHA-256:b2d6018f990ff3b9e5349d28a47063e0836693a8a01b3bb976d3d7eb9f0fd5e5",
+  "sema_ref": "PracticeResponseReview#b2d6",
+  "sema_stub": "b2d6",
   "parameters": [
     {
       "name": "unchanged_limit",
@@ -40,7 +46,7 @@
   ],
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1"
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553"
     }
   },
   "sema_layer": "Mind",

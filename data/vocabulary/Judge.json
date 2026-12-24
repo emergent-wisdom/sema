@@ -8,7 +8,8 @@
   ],
   "invariants": [
     "Scores on [0.0, 1.0]. An accepted {{scoring_function}} declaring a different range is normalised, and the normalisation is stated.",
-    "Determinism: the same input context yields the same score."
+    "Determinism: the same input context yields the same score.",
+    "A higher score means the {{subject}} meets the {{criteria}} more fully."
   ],
   "parameters": [
     {
@@ -30,24 +31,29 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "How good is this photo, on a scale from zero to one?",
+      "Generated answers need a repeatable quality rating against the same criteria.",
+      "The agent learned to barely clear the cutoff instead of producing better answers."
     ]
   },
-  "sema_id": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-  "sema_ref": "Judge#5808",
-  "sema_stub": "5808",
+  "sema_id": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+  "sema_ref": "Judge#def9",
+  "sema_stub": "def9",
   "dependencies": {
     "accepts": {
-      "scoring_function": "sema:ScoringFunction#mh:SHA-256:48cd623cf6bed4c93fab4c9a8908e2d214a96c9e0994670f0693a895d0efc4c9",
-      "subject": "sema:Subject#mh:SHA-256:68545f818ef993cabb864d4636cfbfff86239cb0a8b92c4e232eb7cb9eeadc95"
+      "scoring_function": "sema:ScoringFunction#mh:SHA-256:fcf1638b7fa020021dc0f9ecdecc549659da9563d7975bb819ba0b1ecd8f7709",
+      "subject": "sema:Subject#mh:SHA-256:87c43b869ade1663e789fb4c085c6d4a04c2ec21a50455bdb364e1188b59d151"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     },
     "yields": {
-      "score": "sema:Score#mh:SHA-256:1ae0665ef2b3dee12d691dd3956d875c269c16d5983378b201036509dafad576"
+      "score": "sema:Score#mh:SHA-256:c3eb48260a884433a2058d95aafe3dcf23efc3f8c76848bf905fb8b06384a15b"
     }
   },
   "sema_layer": "Infrastructure",

@@ -28,14 +28,19 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The car's odometer shows fewer miles than at its last inspection.",
+      "Replicas merge their version numbers, and the merged number must not go backwards.",
+      "After a restart the sequence number dropped, so old updates looked new."
     ]
   },
-  "sema_id": "sema:MonotonicCounter#mh:SHA-256:2bf2d541178b0e81642f74bd9f3872e98161d3fa7ca3c6a7abf0816a85134d2e",
-  "sema_ref": "MonotonicCounter#2bf2",
-  "sema_stub": "2bf2",
+  "sema_id": "sema:MonotonicCounter#mh:SHA-256:9bc17f03af1c0f72030fa80a16d8379eeb293c27c3968615100880a60850c486",
+  "sema_ref": "MonotonicCounter#9bc1",
+  "sema_stub": "9bc1",
   "dependencies": {
     "references": {
-      "state_lock": "sema:StateLock#mh:SHA-256:e585a3291f8dbbb5e4232385b1e9d6f7f9378500eeb212881854c033575f8900"
+      "state_lock": "sema:StateLock#mh:SHA-256:fbdc823d1d60a64104744d7cadd52b231ce1b843e70acb8541a7d04cdfd1bd2d"
     }
   },
   "sema_layer": "Society",

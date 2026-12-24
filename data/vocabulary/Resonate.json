@@ -47,18 +47,23 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "The audience's scattered clapping fell into one rhythm without anyone leading it.",
+      "Agents align by watching and echoing each other's actions, with no explicit agreement.",
+      "Everyone copied everyone else's cue, and the group amplified a mistake."
     ]
   },
-  "sema_id": "sema:Resonate#mh:SHA-256:ad275b25697cd5d01b4ca238d0fd01ee4d563a3fdd47729a63b48cef9af7b72f",
-  "sema_ref": "Resonate#ad27",
-  "sema_stub": "ad27",
+  "sema_id": "sema:Resonate#mh:SHA-256:f7ec092f449e538a3b31e991933c36897c21b144f9e4730c7dc2734798a7b61e",
+  "sema_ref": "Resonate#f7ec",
+  "sema_stub": "f7ec",
   "dependencies": {
     "references": {
-      "dampen": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "dampen": "sema:Dampen#mh:SHA-256:1250071b1b8942ea1c692f9d44adbd4c194e3cecacc182cc87dba77292902a25",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

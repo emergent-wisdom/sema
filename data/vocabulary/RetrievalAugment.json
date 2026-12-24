@@ -7,7 +7,8 @@
     "{{context}} Stuffing: Retrieved material exceeds the available {{context}} capacity, causing critical information to be omitted or truncated."
   ],
   "invariants": [
-    "Complete retrieval before generation starts and supply the selected retrieval result as context to that generation."
+    "Complete retrieval before generation starts and supply the selected retrieval result as context to that generation.",
+    "When the lookup fails or selects nothing, tell the consumer of the response. Do not present that response as grounded in retrieved material."
   ],
   "_meta": {
     "tier": 2,
@@ -25,16 +26,21 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Can the assistant look up our handbook before answering my leave question?",
+      "A chatbot searches case files first, then writes its answer from what it found.",
+      "The search found nothing, yet the answer was presented as backed by documents."
     ]
   },
-  "sema_id": "sema:RetrievalAugment#mh:SHA-256:0a832ca86ca044867f2a10e9f49d9c69f02ca55918093ec0d1ff1d407b7d841f",
-  "sema_ref": "RetrievalAugment#0a83",
-  "sema_stub": "0a83",
+  "sema_id": "sema:RetrievalAugment#mh:SHA-256:ad263a089d3990e8e63143c3c2ae07b3d6ddf6fc69011e95a497e28196dfe21c",
+  "sema_ref": "RetrievalAugment#ad26",
+  "sema_stub": "ad26",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "context_first": "sema:ContextFirst#mh:SHA-256:515f08ddbbb280153a9355f4548129b824e4e3a2b61be2172c5a43fdfd4cd9e8"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "context_first": "sema:ContextFirst#mh:SHA-256:b76c7ca19ee4bb0c57229510aaf809074b6bb9dc0cb3642d7ab1dd2369bf382c"
     }
   },
   "sema_layer": "Mind",

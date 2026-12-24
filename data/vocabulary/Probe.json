@@ -56,14 +56,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Is the server actually up right now, or just listed as running?",
+      "An agent sends a small test request to learn whether the tool really responds.",
+      "Testing the valve to see its condition accidentally opened it in production."
     ]
   },
-  "sema_id": "sema:Probe#mh:SHA-256:beff9054367afa93e66db71c6ca7eeb4a244b255948add4151c9949f9ef8e962",
-  "sema_ref": "Probe#beff",
-  "sema_stub": "beff",
+  "sema_id": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a",
+  "sema_ref": "Probe#98b0",
+  "sema_stub": "98b0",
   "dependencies": {
     "references": {
-      "sandbox": "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b"
+      "sandbox": "sema:Sandbox#mh:SHA-256:87f0789db3467911725c5c7249f49b28f16946dcf43a7be17b9420f441a7cb10"
     }
   },
   "sema_layer": "Infrastructure",

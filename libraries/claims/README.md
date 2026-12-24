@@ -5,10 +5,13 @@ The optional [mapping](bootstrap.jsonl) connects a particular statement to
 one or more exact [Bootstrap definitions](../../data/vocabulary/). The words
 remain usable without Claims.
 
-The first edition contains 815 claims. Of these, 642 express the scoped
-Bootstrap predicates and 173 address additional questions. There are 876
-reviewed links. 179 words have multiple claims and 44 claims are useful
-under more than one word. An independent claim requires no Rattle installation.
+The research catalog contains 816 claims. Of these, 643 express the scoped
+Bootstrap predicates and 173 address additional questions. There are 877
+reviewed links. 179 words have multiple claims and 44 claims link to more
+than one word. The catalog keeps all translations for reproducible comparisons.
+Select zero, one or several questions for a decision. A link alone says
+nothing about whether the question is useful in your workflow.
+An independent claim requires no Rattle installation.
 
 The [Rust](../../rust/README.md) and [Rattle](../../rattle/README.md)
 agents expose the same `sema_claims` and `sema_replay_claim` tools in
@@ -37,11 +40,28 @@ pins the [catalog](claims.jsonl) and the mapping separately. A `Profile`
 is a translation of a scoped rule. It can leave central aspects of the
 definition open.
 
+Read the [five tests](../../docs/manuals/claims.md#five-tests-for-a-useful-claim)
+for a specific claim with either agent or in the source checkout. The [reviews](reviews.jsonl)
+give example observations, possible misunderstandings and the evidence
+needed for each use. They are editorial guidance and do not change the
+identity of a rule or word.
+
+The [review report](../../docs/guides/claims-review.md) explains the changes
+in edition 0.2.0. Use the [revision list](revisions.jsonl) to locate a
+previous rule ID or binding. Resolve a fresh link before replaying. An
+old request can describe different units or a smaller population.
+
+```sh
+./sema --library claims review BeamSearchProfile
+python3 -B libraries/claims/verify.py --review BeamSearchProfile
+```
+
 ## Check the edition
 
-Run in the source checkout. The first command checks identities and clause
-paths. The second runs the examples over the native agent protocol. The
-last uses Lean to compare all 815 compiled formula trees to their AnTT specifications.
+Run in the source checkout. The first command checks identities, clause
+paths and review coverage. Build the native agent, then run both the
+compiler examples and the review cases over its protocol. The
+last uses Lean to compare all 816 compiled formula trees to their AnTT specifications.
 
 ```sh
 python3 -B libraries/claims/verify.py
@@ -50,8 +70,16 @@ python3 -B libraries/claims/tests/interop.py rust/target/release/sema
 python3 -B libraries/claims/equivalence.py
 ```
 
+[Input pairs](tests/input-pairs.jsonl) exercise each observation separately.
+Under each field name the first array gives a supporting observation in
+declaration order. Replace just that field with the following value to
+get a contradiction. Omit it and the same question must stay unresolved.
+The interop test repeats these checks on either agent. These are synthetic
+inputs for testing the calculation. Use the review for realistic examples
+and the source records needed in an actual decision.
+
 The [full Rattle build](../../rattle/README.md#rebuild-and-verify) checks
-642 existing predicates and 173 additional Claims functions. Its
+643 existing predicates and 173 additional Claims functions. Its
 [comparison suite](../../rattle/tests/claims.py) tests both agents across
-all 876 bindings. Neither a proof of a predicate nor a valid
+all 877 bindings. Neither a proof of a predicate nor a valid
 binding certifies a report about the outside world.

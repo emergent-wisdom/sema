@@ -16,7 +16,7 @@
       },
       "emitter_id": {
         "type": "string",
-        "description": "Source of the signal (optional)"
+        "description": "Reported source of the signal, if given. Establish the origin separately before relying on it."
       },
       "timestamp": {
         "type": "string",
@@ -28,7 +28,7 @@
   "mechanism": "Emission of information into environment. No guaranteed recipient. Fire-and-forget.",
   "gloss": "Raw information emission",
   "invariants": [
-    "Broadcast: Signal is available to any observer in the medium.",
+    "Observers within reach can access the emission without being named as recipients.",
     "Distinguishability: the emission is separable from the medium background by an observer. Relevance is the receiver's judgment, not the emitter's."
   ],
   "_meta": {
@@ -39,12 +39,18 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Signal#mh:SHA-256:2ac0768f06e77d96b5d0bf8204205f519a24d704d496ce59519c9e8ddd546ab2"
+      "sema:Signal#mh:SHA-256:2ac0768f06e77d96b5d0bf8204205f519a24d704d496ce59519c9e8ddd546ab2",
+      "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+    ],
+    "situations": [
+      "A stranded hiker fires a flare, hoping anyone nearby will see it.",
+      "A service announces it is online to whoever happens to be listening.",
+      "We broadcast the alert and assumed somebody had received it."
     ]
   },
-  "sema_id": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-  "sema_ref": "Signal#6eaf",
-  "sema_stub": "6eaf",
+  "sema_id": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+  "sema_ref": "Signal#58db",
+  "sema_stub": "58db",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

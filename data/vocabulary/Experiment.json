@@ -20,22 +20,27 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Did the fertilizer help, or did those tomato plants simply get more sun?",
+      "We want to compare two prompts with everything else about the agent kept the same.",
+      "The treatment group also got a newer app version, so what caused the improvement?"
     ]
   },
   "invariants": [
-    "Control and treatment differ in the variable under test; every other difference is eliminated or written down.",
-    "The design commits in advance to learning from either outcome."
+    "Control and treatment differ in the variable under test. Every other relevant difference is eliminated, balanced by the design or reported with the result as a possible cause.",
+    "Before outcomes are compared, the design names the outcome measured and how each result, including an inconclusive one, will be read."
   ],
   "failure_modes": [
-    "Undeclared difference: something varied that the design did not name, so no cause is established.",
+    "Undeclared difference. A relevant factor varied that the design neither balanced nor named, leaving the cause in doubt.",
     "Reporting a causal mechanism that the comparison did not test."
   ],
-  "sema_id": "sema:Experiment#mh:SHA-256:f979ef083a8bc8a959c0dbb2f339bc058c690a678123cd66d9f935293ac3a2e1",
-  "sema_ref": "Experiment#f979",
-  "sema_stub": "f979",
+  "sema_id": "sema:Experiment#mh:SHA-256:0ea3427ad2492051e1405d9f9cc718309c96995060e1e45876edfa2b38664e0e",
+  "sema_ref": "Experiment#0ea3",
+  "sema_stub": "0ea3",
   "dependencies": {
     "references": {
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

@@ -1,20 +1,20 @@
 {
   "handle": "Dialectic",
-  "mechanism": "Use a {{perspective_ensemble}} within one agent. One voice advances a thesis and a critic uses {{steelman_check}} to develop an antithesis. Seek a {{synthesis}} or a refutation within the round limit.",
+  "mechanism": "Use a {{perspective_ensemble}} within one agent. One voice advances a thesis and a critic uses {{steelman_check}} to develop an antithesis. Seek a {{synthesis}} or a refutation of either side within the round limit.",
   "gloss": "Internal challenge ending in synthesis or refutation",
   "failure_modes": [
-    "Budget exhausted: the `rounds` cap is reached with neither a synthesis nor a refutation.",
+    "Budget exhausted: the `rounds` cap is reached with neither a synthesis nor a refutation. The contradiction remains open.",
     "The critic misrepresents the claim or offers an objection too weak to test it."
   ],
   "invariants": [
-    "Terminates in a {{synthesis}} naming the contradiction it resolves, or a refutation naming the one that defeated the thesis.",
+    "Terminates in a {{synthesis}} naming the contradiction it resolves, or a refutation of the thesis or the antithesis naming the argument that defeated it.",
     "The antithesis identifies the specific claim of the thesis it contradicts."
   ],
   "preconditions": [
     "Initial Thesis generated"
   ],
   "postconditions": [
-    "Either a refined {{synthesis}} naming what it resolved, or a refutation naming what defeated the thesis"
+    "Either a refined {{synthesis}} naming what it resolved, or a refutation naming which side failed and what defeated it"
   ],
   "parameters": [
     {
@@ -47,18 +47,23 @@
     ],
     "related": [
       "Twinread"
+    ],
+    "situations": [
+      "I keep arguing both sides of quitting my job and need a resolution.",
+      "One agent needs to attack its own proposal, then reconcile or reject it.",
+      "The inner critic raised a feeble objection, so the original idea was never tested."
     ]
   },
-  "sema_id": "sema:Dialectic#mh:SHA-256:84853526fad54386cd14efd87c50fff65241a3ce7e9984c689dbf0c92c6e2ce5",
-  "sema_ref": "Dialectic#8485",
-  "sema_stub": "8485",
+  "sema_id": "sema:Dialectic#mh:SHA-256:cb14562a10a493d82467d8482e7f5e677f6e243d35779aa36306f758491a0f0d",
+  "sema_ref": "Dialectic#cb14",
+  "sema_stub": "cb14",
   "dependencies": {
     "composes_with": {
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571"
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1"
     },
     "references": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:a02d8343895a01a005de8f177a30a54ed91a80b06c088280377e3d29fc558741",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     }
   },
   "sema_layer": "Mind",

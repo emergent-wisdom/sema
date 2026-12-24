@@ -1,16 +1,16 @@
 {
   "handle": "WhyClimb",
-  "mechanism": "Ask why the {{problem}} matters and use {{reframe}} to propose a wider question that includes it. Compare possible {{solution}}s at each level. Contrast {{recursive_root_cause}}, which asks what caused the event.",
-  "gloss": "Recursive problem abstraction",
+  "mechanism": "Ask why the {{problem}} matters and use {{reframe}} to propose a wider question that includes it. Compare possible {{solution}}s at each level and repeat from the accepted question until a stopping point is reached. Contrast {{recursive_root_cause}}, which asks what caused the event.",
+  "gloss": "Ask repeatedly why a problem matters to find a wider question that can still be acted on",
   "failure_modes": [
     "Climbing too high (solving 'Entropy' instead of 'Fix Bug')."
   ],
   "invariants": [
-    "Each accepted step identifies a broader concern that includes the previous problem and at least one additional case.",
-    "Stop at a value judgment or physical constraint, or when no broader actionable frame is available under the declared stopping {{condition}}."
+    "Each accepted step names a broader concern that explains why the previous problem matters. The concern includes that problem and at least one additional case.",
+    "Stop at a value held for its own sake, at a physical constraint, or when no broader actionable frame is available under the declared stopping {{condition}}."
   ],
   "preconditions": [
-    "{{problem}} is well-formed"
+    "The starting {{problem}} and the stopping {{condition}} are stated before the climb begins."
   ],
   "postconditions": [
     "Report the last actionable frame reached and why the climb ended, or state that no actionable frame was found."
@@ -27,23 +27,28 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I keep rearranging the kitchen, but what am I really trying to make easier?",
+      "The client wants an export button, but what larger need sits behind that request?",
+      "Our questioning went from a broken form to human happiness, leaving nothing we can do."
     ]
   },
-  "sema_id": "sema:WhyClimb#mh:SHA-256:0f4a6072fef5eeab318a29f188da1603402c59ebd5d7b1de7d42b9bac4391954",
-  "sema_ref": "WhyClimb#0f4a",
-  "sema_stub": "0f4a",
+  "sema_id": "sema:WhyClimb#mh:SHA-256:c919e1db41010f2dd4c6d95c0bf0d0a670b36568fb4f305bd568b2809340244c",
+  "sema_ref": "WhyClimb#c919",
+  "sema_stub": "c919",
   "signature": [
     "Reframe(Problem)"
   ],
   "dependencies": {
     "composes_with": {
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2"
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96"
     },
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
       "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

@@ -21,24 +21,29 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Could two unrelated hobbies combine into a party idea that's both fresh and actually fun?",
+      "The agent merges distant concepts into product ideas, keeping only those both original and useful.",
+      "The mashup was certainly original, but nobody could find any use for it."
     ]
   },
-  "sema_ref": "CreativeBlend#d101",
-  "sema_id": "sema:CreativeBlend#mh:SHA-256:d1012af0aed34afe2ce877a043df0f1e7c36536d28c548de465087625f7347f6",
-  "sema_stub": "d101",
-  "extends": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
+  "sema_ref": "CreativeBlend#6d76",
+  "sema_id": "sema:CreativeBlend#mh:SHA-256:6d763ce16c47578a8818c91e5f818c0bd7fd7648f23fbedf1169c79bdaec059a",
+  "sema_stub": "6d76",
+  "extends": "sema:Creative#mh:SHA-256:67cb02386fbfa3edb366eb5ed4b0f22bd4588d48fd71362bf1d6550d43cba2d8",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     },
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4de4ce3f31ed90a835140f89966da144dc318f24514b02911a825396766b8e90"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "concept_blend": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701"
     },
     "references": {
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "yields": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"

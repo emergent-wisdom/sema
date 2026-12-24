@@ -5,6 +5,7 @@
   "invariants": [
     "Test the five named dimensions for necessity, independence and universality and their set for completeness under the stated production goal. Keep generation separate from observer evaluation.",
     "Each observer works concurrently with generation and records typed annotations for review without editing the draft.",
+    "During refinement, answer each annotation with a change or a recorded reason to leave the artifact as it is. Related annotations may share one answer.",
     "Apply {{marginal_value_rule}} when considering deeper decomposition of a dimension."
   ],
   "_meta": {
@@ -21,15 +22,20 @@
       "sema:CollaborativeWritingProtocol#mh:SHA-256:bcd19693f7eba15095707885d65067952d05ac03eed99bec2e5a40a8f54a6dd6",
       "sema:CollaborativeWritingProtocol#mh:SHA-256:99aff88137dabfb6703cd21c6e9f4e438324ad87637c344d4fd036ee2e5a6588",
       "sema:CollaborativeWritingProtocol#mh:SHA-256:b4f1605942df96d393c4d121541cc52d5810d6898bdc36c1d59023d7cd1f196a"
+    ],
+    "situations": [
+      "While I draft the speech, others could note repetition and tone without touching the text.",
+      "One agent writes the report while several reviewer agents flag contradictions alongside it.",
+      "Reviewers kept rewriting the draft mid-sentence, and their actual concerns were never recorded."
     ]
   },
-  "sema_id": "sema:CollaborativeWritingProtocol#mh:SHA-256:a2ac67be6c0d0899c562dc55042a7ad3a068f81cbd6402481593bca5a7c61968",
-  "sema_ref": "CollaborativeWritingProtocol#a2ac",
-  "sema_stub": "a2ac",
+  "sema_id": "sema:CollaborativeWritingProtocol#mh:SHA-256:c00e369aa8752eeb8502ea59c0576dcb8bd5a7a24e4dfaad57264d9161acd82c",
+  "sema_ref": "CollaborativeWritingProtocol#c00e",
+  "sema_stub": "c00e",
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898"
     }
   },
   "sema_layer": "Mind",

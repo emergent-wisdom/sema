@@ -1,6 +1,6 @@
 {
   "handle": "CurriculumReplay",
-  "mechanism": "An {{agent}} scores its own past examples, selects high-quality cases and replays them from easier to harder during idle cycles. Selection can use {{decay}} for recency or draw from a history organized by {{experience_sharding}}. Compare performance and retention before and after the trial.",
+  "mechanism": "An {{agent}} scores its own past examples, selects high-quality cases and replays them from easier to harder. Replay can use idle cycles or scheduled practice. Selection can use {{decay}} for recency or draw from a history organized by {{experience_sharding}}. Compare performance and retention before and after the trial.",
   "gloss": "Rehearse selected past successes in increasing order of difficulty",
   "failure_modes": [
     "Model Collapse: {{agent}} over-fits to its own outputs, drifting into a closed loop of hallucination."
@@ -11,10 +11,10 @@
   ],
   "preconditions": [
     "At least one past output of the learning agent is available for scoring and replay.",
-    "Learning agent"
+    "The {{agent}} can change its later behavior through replay."
   ],
   "postconditions": [
-    "Report the observed change on the target evaluation and the result of the retention check."
+    "Report the observed change on the target evaluation, the result of the retention check and any evaluation cases that were also replayed."
   ],
   "_meta": {
     "tier": 1,
@@ -30,16 +30,21 @@
       "Mind",
       "Memory"
     ],
-    "caution": "Unsupervised self-modification in idle cycles \u2014 replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed."
+    "caution": "Unsupervised self-modification in idle cycles \u2014 replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed.",
+    "situations": [
+      "A pianist revisits her best past performances, starting with simple pieces and building toward harder ones.",
+      "During idle time, a model retrains on its own top-scoring solutions, sorted from easy to hard.",
+      "Practising on its own old wins made the agent repetitive, and it forgot earlier lessons."
+    ]
   },
-  "sema_id": "sema:CurriculumReplay#mh:SHA-256:e3ea3df57651daebd858e4f56890c6212c2ce7de9e30a21cf08e83c95bc52395",
-  "sema_ref": "CurriculumReplay#e3ea",
-  "sema_stub": "e3ea",
+  "sema_id": "sema:CurriculumReplay#mh:SHA-256:635f0984a50b1c051f6f3115cb2e3d09d9a47555f77513eed1c20a7c2bc6d172",
+  "sema_ref": "CurriculumReplay#635f",
+  "sema_stub": "635f",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:79cfb572db8c964dab54ac5517f9181cf128f570d38450e854583539ae18a17b"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4"
     }
   },
   "sema_layer": "Mind",

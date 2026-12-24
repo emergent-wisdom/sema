@@ -5,7 +5,7 @@
   "invariants": [
     "Use at least two checkpoints with different training-data cutoffs. Keep each forecast within its declared information horizon.",
     "Consider all five perspectives at every checkpoint and record any that cannot be assessed.",
-    "Report convergence only for a driver supported across at least two distinct horizons. An average forecast alone cannot demonstrate that agreement."
+    "Report convergence only for a driver supported across at least two distinct horizons, and state which checkpoints support it, contradict it or leave it open. An average forecast alone cannot demonstrate that agreement."
   ],
   "_meta": {
     "tier": 2,
@@ -22,17 +22,22 @@
       "sema:TemporalEnsembleForecasting#mh:SHA-256:2cf5f889f4a1079972766321395c5ef538dc0962194aad84baa1d916ed181c5f",
       "sema:TemporalEnsembleForecasting#mh:SHA-256:7e79f4e620aeaf470911a7e6cc98d46d1a9ad3179c4ba0a35488ebcfe1143942",
       "sema:TemporalEnsembleForecasting#mh:SHA-256:810231b383308aceaf2a7629297262bc6ee4d812db4c05daf0f6549d0b5b5234"
+    ],
+    "situations": [
+      "Did older and newer predictions about house prices rely on the same underlying causes?",
+      "Do model versions with different knowledge cutoffs predict this election for the same reasons?",
+      "Three model snapshots agree on the forecast, but they learned from mostly the same data."
     ]
   },
-  "sema_id": "sema:TemporalEnsembleForecasting#mh:SHA-256:3d19eeffd80e4cd3e8c2c0a6e2ff3069d280fa709cbe116d69f9fca8f05a0cc8",
-  "sema_ref": "TemporalEnsembleForecasting#3d19",
-  "sema_stub": "3d19",
+  "sema_id": "sema:TemporalEnsembleForecasting#mh:SHA-256:99d38c9fcf71e3e6b3036e16bfdc7451332c13071530de7945ce18f20305c5b4",
+  "sema_ref": "TemporalEnsembleForecasting#99d3",
+  "sema_stub": "99d3",
   "failure_modes": [
     "Overlapping training records are counted as independent confirmation of a shared prediction."
   ],
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3"
     }
   },
   "sema_layer": "Mind",

@@ -1,17 +1,17 @@
 {
   "handle": "AnchorDrop",
-  "mechanism": "Pause new transactions. Establish the eligible roster for this recovery round. Seek {{consensus}} on the last state valid under the agreed selection rule. Check {{quorum}} for participation and verify the required signatures on that exact anchor before restarting.",
-  "gloss": "Emergency state checkpointing",
+  "mechanism": "Pause new transactions. Determine one eligible roster for this recovery round under the membership rule agreed before the disruption. Seek {{consensus}} on the last state valid under the agreed selection rule. Check {{quorum}} for participation and verify the required signatures on that exact anchor before restarting.",
+  "gloss": "Pause intake and restart shared state from an agreed, signed checkpoint",
   "failure_modes": [
     "Recovery cannot finish when too few eligible participants can agree and sign."
   ],
   "invariants": [
-    "For finalization, strictly more than two thirds of the fixed eligible roster must sign the same valid anchor for this round. Count each signer once. A participant signs at most one anchor per round.",
-    "Immutability: Anchor state cannot be modified once finalized",
+    "For finalization, strictly more than two thirds of the fixed eligible roster must sign the same valid anchor for this round. Count each signer once and keep unreachable members in the roster total. A participant signs at most one anchor per round.",
+    "A finalized anchor cannot be modified or replaced by another anchor for the same disruption. Start another round only after establishing that the earlier one has finalized no anchor and can no longer do so.",
     "Accept no new transactions from the pause until restart from the finalized anchor. Stay paused if finalization cannot be established."
   ],
   "preconditions": [
-    "A declared trigger for network disruption or disagreement has fired."
+    "A declared trigger for disruption or disagreement has fired."
   ],
   "postconditions": [
     "On successful recovery the {{system}} restarts from the finalized anchor."
@@ -34,16 +34,21 @@
       "Society",
       "Governance"
     ],
-    "caution": "Restarting at a finalized anchor can discard later transactions. Review the trigger, signer eligibility, exact anchor and potential loss before signing. Exactly two thirds is insufficient."
+    "caution": "Restarting at a finalized anchor can discard later transactions. Review the trigger, signer eligibility, exact anchor and potential loss before signing. Exactly two thirds is insufficient.",
+    "situations": [
+      "After the outage, members must agree which saved ledger to restart from.",
+      "Replicas diverged after a network split and need one signed restore point before accepting writes.",
+      "New transactions kept arriving while the nodes were still signing the recovery state."
+    ]
   },
-  "sema_id": "sema:AnchorDrop#mh:SHA-256:1c6cd85dc68774a17448a0c58998ff20a2623b61bfb078d4222cf5b0e5da7969",
-  "sema_ref": "AnchorDrop#1c6c",
-  "sema_stub": "1c6c",
+  "sema_id": "sema:AnchorDrop#mh:SHA-256:5d46995b845f400c6e0de4b31e5bfe7bea24779f5597b36fd8c994dbec2cf717",
+  "sema_ref": "AnchorDrop#5d46",
+  "sema_stub": "5d46",
   "dependencies": {
     "references": {
-      "consensus": "sema:Consensus#mh:SHA-256:e6196848c19df7e09103436d94c2d306a3d85477a0519466aedee0f001660f90",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "consensus": "sema:Consensus#mh:SHA-256:05a67c6442fbd8ed3b6850e195d03f6c39465b76a22a905c8bb2afdbf1f194f2",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

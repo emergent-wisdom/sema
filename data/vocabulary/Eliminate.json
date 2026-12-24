@@ -1,12 +1,12 @@
 {
   "handle": "Eliminate",
   "mechanism": "Enumerate the candidates for the stated scope. Use {{prioritize}} to order available {{falsification}} tests by increasing cost, with ties allowed. Apply {{deduction}} to remove falsified candidates until at most one remains or the tests run out.",
-  "gloss": "Sherlock Holmes deduction via falsification",
+  "gloss": "Rule out candidates with evidence, cheapest tests first, and report what survives",
   "failure_modes": [
     "An unsound test discards a viable option."
   ],
   "invariants": [
-    "Monotonic Reduction: {{option}} set size strictly decreases or stays the same across iterations \u2014 options are only eliminated, never added back.",
+    "The {{option}} set only shrinks or stays the same. No option is added or restored during a run.",
     "Evidence-Required Exclusion: Each eliminated option must have falsifying evidence; exclusion without evidence is not permitted."
   ],
   "preconditions": [
@@ -14,7 +14,7 @@
     "Falsification tests available."
   ],
   "postconditions": [
-    "Return the unfalsified candidates and evidence for each exclusion. If none remain, report the inconsistency."
+    "Return the unfalsified candidates, evidence for each exclusion and any survivor that faced no test. If none remain, report that the set was exhausted and review its coverage and the tests."
   ],
   "_meta": {
     "tier": 1,
@@ -27,17 +27,22 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "The lamp won't light, so I check the plug and bulb before suspecting the wiring.",
+      "Twelve possible root causes remain, and the cheapest checks should strike off suspects first.",
+      "A suspect was crossed off the list on a hunch, with nothing to disprove it."
     ]
   },
-  "sema_id": "sema:Eliminate#mh:SHA-256:5c2224be05c97b85d468a496092554a195355fc03bbf243b486ff7277ae24eb7",
-  "sema_ref": "Eliminate#5c22",
-  "sema_stub": "5c22",
+  "sema_id": "sema:Eliminate#mh:SHA-256:d727783dcf564e2aa67fbcbdaefcdaea26c610a8c024ae84e4a2dafdb31670de",
+  "sema_ref": "Eliminate#d727",
+  "sema_stub": "d727",
   "dependencies": {
     "references": {
       "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
-      "falsification": "sema:Falsification#mh:SHA-256:65122c644d6cabbc3d5fd958f77c006705e18823615aa43c48ff5e9ac322bfca",
-      "option": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0",
-      "prioritize": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3"
+      "falsification": "sema:Falsification#mh:SHA-256:20def08a730c83753764b6bd1b263bb0744cb5b7942549b6694d7d34b6585b92",
+      "option": "sema:Option#mh:SHA-256:a8a31784bae571325b5d0e9b70529b61159e62722d471550f5603401bd4d1a89",
+      "prioritize": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc"
     }
   },
   "sema_layer": "Mind",

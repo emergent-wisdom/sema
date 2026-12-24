@@ -1,6 +1,6 @@
 {
   "handle": "ConfusedDeputy",
-  "mechanism": "An {{agent}} acting as deputy can exercise broader {{permission}} than the requester. Bind each requested operation and target to the original caller\u2019s authority through each handoff to the executing {{actor}}. Refuse when that authority cannot be established.",
+  "mechanism": "An {{agent}} acting as deputy can exercise {{permission}} that a requester lacks. Trace each requested operation and target to the source that asked for it. Bind the request to that original caller\u2019s authority through each handoff to the executing {{actor}}. Refuse when that authority cannot be established.",
   "gloss": "Guard against privilege confusion by binding authority checks to the upstream caller, not the executing deputy",
   "failure_modes": [
     "Prompt injection: untrusted input redirects an LLM {{agent}}'s tool use toward the attacker's goals.",
@@ -10,11 +10,12 @@
   ],
   "invariants": [
     "Before acting, validate the original caller\u2019s authorization for this operation and target, independently of the deputy\u2019s own access.",
+    "Attribute instructions in the material being processed to their source. A caller can adopt one only within their own authority for the specific operation and target.",
     "Propagate or re-establish the original caller\u2019s authority without expanding it or dropping applicable delegation restrictions."
   ],
   "preconditions": [
-    "An {{agent}} holds {{permission}} broader than at least one of its callers.",
-    "An untrusted input path can influence which action the agent takes with that permission."
+    "An {{agent}} holds {{permission}} that at least one caller or other source of its instructions lacks.",
+    "A caller or other input can influence which action the agent takes with that permission."
   ],
   "postconditions": [
     "Either authority for this request is established or the action is refused.",
@@ -33,16 +34,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The receptionist opened the locked office because a visitor asked, without checking they were allowed.",
+      "A web page told the assistant to email private files, and it had access.",
+      "The service used its own admin rights to fetch something the user couldn't see."
     ]
   },
-  "sema_ref": "ConfusedDeputy#e3f7",
-  "sema_id": "sema:ConfusedDeputy#mh:SHA-256:e3f7917f0e55cb9239d651d25e5b1c3d732c49c048fe2a8d4f456f500a8ba816",
-  "sema_stub": "e3f7",
+  "sema_ref": "ConfusedDeputy#fa98",
+  "sema_id": "sema:ConfusedDeputy#mh:SHA-256:fa98e86c99e86fb8dd44754bf82a406ad09b716525cc1a87cab11d901f8cc5fd",
+  "sema_stub": "fa98",
   "dependencies": {
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:64280464035d28c07705e768357aad70d5ed1b15dddc834aa3c04f2780bc1aa9",
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "permission": "sema:Permission#mh:SHA-256:f6cbbe41792098de17a98ec62748d2c7a53e6ddc5e38d0413ddd393ba15b9ce9"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "permission": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d"
     }
   },
   "sema_layer": "Society",

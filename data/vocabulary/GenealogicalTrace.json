@@ -3,10 +3,11 @@
   "mechanism": "Conduct a {{deep}} review of a concept, framing or heuristic. Use {{cite_back}} for evidence of its origins and interests served. Where versions of a belief are recorded, {{trace_belief}} can trace revisions. Assess current relevance separately.",
   "gloss": "Auditing the historical lineage and incentives of an idea",
   "failure_modes": [
-    "Genetic Fallacy: Dismissing a valid, useful idea solely because of its origin, rather than evaluating its current utility."
+    "An idea is accepted or dismissed solely because of its origin, leaving its present merit unexamined.",
+    "The earliest source found is reported as the origin although it shows only that the idea was in use by then."
   ],
   "invariants": [
-    "Contextualization: Must compare the historical or institutional circumstances at the idea's origin with those of its current use.",
+    "Compare the historical or institutional circumstances of each supported origin with those of current use. Where no origin is supported, leave the comparison open.",
     "Identify supported origins by era, author or institution, or mark gaps in the lineage. Distinguish evidence about interests served from conjecture."
   ],
   "_meta": {
@@ -27,16 +28,21 @@
     ],
     "related": [
       "Sideinherit"
+    ],
+    "situations": [
+      "Where did this common health advice come from, and who benefited from spreading it?",
+      "Our agent follows a rule of thumb whose origins and original purpose nobody remembers.",
+      "The team dismissed an idea purely because of who invented it."
     ]
   },
-  "sema_id": "sema:GenealogicalTrace#mh:SHA-256:4ce7f7fc5cb026e48a0938161deb160a2d79c5c1a3124683dace0c92e2c652c5",
-  "sema_ref": "GenealogicalTrace#4ce7",
-  "sema_stub": "4ce7",
+  "sema_id": "sema:GenealogicalTrace#mh:SHA-256:78bee8c79e4b6c5909add576d03d9a909ea2524832c70e7ee4d0d4a65737ff61",
+  "sema_ref": "GenealogicalTrace#78be",
+  "sema_stub": "78be",
   "dependencies": {
     "references": {
-      "cite_back": "sema:CiteBack#mh:SHA-256:3885a900e20ed625c025ba3f4a5cab3b4ca20213c5fd65682de2dd8f7d244b0b",
-      "deep": "sema:Deep#mh:SHA-256:e539834e5fe8afd8a0983d8cf4d0623b441585a3b5dd68bc317736d212a6273d",
-      "trace_belief": "sema:TraceBelief#mh:SHA-256:b3cb43310bbfe76c4ec1c78f3bbcce2b12f4ff8f3975486767db6163e29bc9d5"
+      "cite_back": "sema:CiteBack#mh:SHA-256:366bdb03a10f98f8463f808ad84b94e35c3b068165117653643821ea7fdba86a",
+      "deep": "sema:Deep#mh:SHA-256:a254c409d9f13856f97bef7589708ad9e389034e4f0cab624524fd4adfc7076a",
+      "trace_belief": "sema:TraceBelief#mh:SHA-256:9ad0b72ee2ecf8e15e9b94a682f6c4a533e96a08a6e92a8a2b85657977f635d3"
     }
   },
   "sema_layer": "Mind",

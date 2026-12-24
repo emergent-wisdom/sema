@@ -1,13 +1,16 @@
 {
   "handle": "LatticeCommit",
   "mechanism": "Arrange agents in a lattice with a declared neighborhood relation. For a {{state_transition}}, require the initiating node and its immediate neighbors to sign the same proposal. This uses a local {{quorum}}.",
-  "gloss": "Geometric neighbor consensus",
+  "gloss": "Commit a local change only when the initiator and every immediate lattice neighbor sign it",
   "failure_modes": [
-    "Fracture of the lattice isolates clusters."
+    "Fracture of the lattice isolates clusters.",
+    "One unavailable neighbor blocks the commit.",
+    "Initiators with no shared signer commit different states under one version."
   ],
   "invariants": [
     "For this {{quorum}} require valid signatures from the initiator and every distinct immediate neighbor on the same transition, version and lattice. Require at least one neighbor.",
-    "The committed version cannot move backward or identify two different committed states.",
+    "Each proposal names the state whose version it advances. That version cannot move backward or identify two different committed states.",
+    "Initiators that can advance the same state share at least one required signer. A signer never approves two conflicting transitions that could both commit.",
     "Use {{check}} to compare the actual neighbor identities and degree with the declared {{topology}} for this node before commit."
   ],
   "preconditions": [
@@ -28,17 +31,22 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Moving a garden fence needs signatures from me and every adjoining plot holder.",
+      "A mesh node may update its state only after all adjacent nodes approve.",
+      "One adjacent node went offline, and now this local update cannot go through."
     ]
   },
-  "sema_id": "sema:LatticeCommit#mh:SHA-256:35e175c2f5c9f7a127b160406a4ca99bc5cde0ff6fef4ca37214b75bf3a16836",
-  "sema_ref": "LatticeCommit#35e1",
-  "sema_stub": "35e1",
+  "sema_id": "sema:LatticeCommit#mh:SHA-256:5d830dd8459a2b5dcccc4a8f6f3db8bce1f6f7e13587632af2f882bf18049a44",
+  "sema_ref": "LatticeCommit#5d83",
+  "sema_stub": "5d83",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "state_transition": "sema:StateTransition#mh:SHA-256:5f9f90222cf168959bcd0eb9fd23c8c3af128b4bc745f06fc80da96fd510b53a",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "state_transition": "sema:StateTransition#mh:SHA-256:f1279f37ccca78d02cb015a4185b3c810ebcab946f89b0c26e0add55a86b41a8",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Society",

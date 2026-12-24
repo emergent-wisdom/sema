@@ -8,8 +8,8 @@
     "Action {{cognitive_bias}}: Jumping to actions without sufficient reasoning."
   ],
   "invariants": [
-    "Action based on reasoning",
-    "In each completed cycle, reasoning precedes action and the observation of that action informs the next decision."
+    "The {{agent}} bases each action on prior reasoning. In each completed cycle, the observation of the action informs the next decision.",
+    "An observation reports what the environment returned after the action, or that nothing was returned. A predicted result cannot stand in for it."
   ],
   "preconditions": [
     "Environment access",
@@ -35,22 +35,27 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I try one fix, see what the faucet does, then decide what to try next.",
+      "An agent calls a tool, reads the result, and only then chooses its next move.",
+      "The bot kept following its original plan even though the tool returned an error."
     ]
   },
-  "sema_id": "sema:ReAct#mh:SHA-256:943102c722e660316afdf1c9509583ceb923780a7ee6f20253068e12e55eeaff",
-  "sema_ref": "ReAct#9431",
-  "sema_stub": "9431",
+  "sema_id": "sema:ReAct#mh:SHA-256:22fb719e8f658bff220f5917972bc90f45da6d60da79ebddd2bfa69805077959",
+  "sema_ref": "ReAct#22fb",
+  "sema_stub": "22fb",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:6c217495c9210097a85b08339e3bf9b61e6183b4a62e50c52e33949824e03d61"
+      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:2d7f9e7bcde8a501cd9c1d95653c45ecf19249a25eed30e431aad93a126f4837"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553"
     }
   },
   "sema_layer": "Mind",

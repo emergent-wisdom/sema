@@ -21,6 +21,11 @@
         "description": "Which partition this shard belongs to",
         "minimum": 0
       },
+      "configuration_id": {
+        "type": "string",
+        "description": "Partition configuration that gives partition_index its meaning. Include it when more than one configuration can be in use.",
+        "pattern": "\\S"
+      },
       "data": {
         "description": "The shard's contents"
       }
@@ -30,8 +35,8 @@
   "gloss": "Deterministic partitioning of state",
   "invariants": [
     "Apply {{conservation}} to the partitioned inventory. The logical partitions together contain all and only the input occurrences.",
-    "Each input occurrence belongs to exactly one logical partition.",
-    "For a fixed partition configuration and routing rule, the same key always maps to the same partition."
+    "Within one partition configuration, each input occurrence belongs to exactly one logical partition.",
+    "For a fixed partition configuration and routing rule, the same key always maps to the same partition. A partition index is used only with the configuration that produced it."
   ],
   "parameters": [
     {
@@ -58,11 +63,16 @@
       "sema:Shard#mh:SHA-256:328e51de920cace286a054e313321ff188e34a90d9e5dc8fca1eb2df24baded0",
       "sema:Shard#mh:SHA-256:0c7f0ca5c9169b77bacc5825c072dcb9eef3ff7ceee76a4a2bdbc9ebedaceaa3",
       "sema:Shard#mh:SHA-256:4d41232416e3d414c714e0892e8559c2180899b4c21c25af29984372220f8704"
+    ],
+    "situations": [
+      "Registration lines are split by surname so each guest goes to exactly one desk.",
+      "The user table is too big for one machine and must be divided by key.",
+      "One popular customer's data overloads a single server while the others sit idle."
     ]
   },
-  "sema_id": "sema:Shard#mh:SHA-256:074f4c75e30f43753c3296d51b4fa899d7dbd9155d23ca23817c5d3c691e3757",
-  "sema_ref": "Shard#074f",
-  "sema_stub": "074f",
+  "sema_id": "sema:Shard#mh:SHA-256:3ce504cb981490c09cbba3ba6e81267623afc866539ab7f8813d8a5e39134483",
+  "sema_ref": "Shard#3ce5",
+  "sema_stub": "3ce5",
   "failure_modes": [
     "Hot shard: skewed keys concentrate load on one partition \u2014 a consequence of Determinism.",
     "Changing the routing configuration can invalidate earlier decisions, including after a resize.",
@@ -70,10 +80,10 @@
   ],
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:af6e348fc5001093c521941a213f1d2bbb07f1f64eaf9af4331a14ce2be252c1",
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "resource": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
+      "conservation": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "resource": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
       "vector": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     }
   },

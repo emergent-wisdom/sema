@@ -25,18 +25,23 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Did anyone change the shared calendar since I last checked whether the room was free?",
+      "The coding agent edited a file without reading its current contents.",
+      "It relied on yesterday's cached stock count and sold items we no longer have."
     ]
   },
-  "sema_id": "sema:ContextFirst#mh:SHA-256:515f08ddbbb280153a9355f4548129b824e4e3a2b61be2172c5a43fdfd4cd9e8",
-  "sema_ref": "ContextFirst#515f",
-  "sema_stub": "515f",
+  "sema_id": "sema:ContextFirst#mh:SHA-256:b76c7ca19ee4bb0c57229510aaf809074b6bb9dc0cb3642d7ab1dd2369bf382c",
+  "sema_ref": "ContextFirst#b76c",
+  "sema_stub": "b76c",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "warmup": "sema:Warmup#mh:SHA-256:f8e84589bd73070a47e2ff472d0b611c20d85e508f0dc595fac9a640f7cd9663"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "warmup": "sema:Warmup#mh:SHA-256:003df580336640c75c51c4986cabba546c172fad4d0a81847bf8c6c1427c8359"
     }
   },
   "sema_layer": "Mind",

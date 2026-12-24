@@ -10,9 +10,9 @@
     "Return every input occurrence once unless a top K is requested. Then return exactly the first min(K, input count) occurrences of the complete ranking.",
     "Each score is at least the following score. Resolve ties deterministically for the same inputs and policy."
   ],
-  "sema_id": "sema:Rank#mh:SHA-256:3601765a5667175dcd23f4ed2e6a3208d9c19b9942483dfb14f0cca27e1f9721",
-  "sema_ref": "Rank#3601",
-  "sema_stub": "3601",
+  "sema_id": "sema:Rank#mh:SHA-256:134c5fdd527623f4f2af0dba32e746e6a8623f63da6cdfb68e38eb875553f7b8",
+  "sema_ref": "Rank#134c",
+  "sema_stub": "134c",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -24,11 +24,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "How should applicants be ordered from highest to lowest score when two are tied?",
+      "A search engine needs the ten best-scoring documents in order.",
+      "The top-five list changes every run because equal scores have no tiebreaker."
     ]
   },
   "dependencies": {
     "accepts": {
-      "scoring_function": "sema:ScoringFunction#mh:SHA-256:48cd623cf6bed4c93fab4c9a8908e2d214a96c9e0994670f0693a895d0efc4c9"
+      "scoring_function": "sema:ScoringFunction#mh:SHA-256:fcf1638b7fa020021dc0f9ecdecc549659da9563d7975bb819ba0b1ecd8f7709"
     },
     "composes_with": {
       "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba"

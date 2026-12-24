@@ -12,7 +12,8 @@
   ],
   "failure_modes": [
     "A click that starts a request also increments the completion counter.",
-    "Two notifications of one delivery fill the apparent gap left by a missing delivery."
+    "Two notifications of one delivery fill the apparent gap left by a missing delivery.",
+    "An attempt omitted from the initiation record never enters the total. The counts balance without it."
   ],
   "_meta": {
     "path": [
@@ -20,11 +21,16 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "I mailed forty invitations, so how many arrived, bounced or are still unknown?",
+      "We sent 500 requests. Which actually took effect and which are still unknown?",
+      "A duplicate delivery notice hid the parcel that never arrived."
+    ]
   },
-  "sema_id": "sema:AttemptOutcomeAccounting#mh:SHA-256:53a4aa719efde616cd0d11a616196eb3f74bcdde029421047828a02039acd620",
-  "sema_ref": "AttemptOutcomeAccounting#53a4",
-  "sema_stub": "53a4",
+  "sema_id": "sema:AttemptOutcomeAccounting#mh:SHA-256:b27b220b9d1052d91b47bfa321deaab33b3afdac15e1afb61b6c84af201c89f0",
+  "sema_ref": "AttemptOutcomeAccounting#b27b",
+  "sema_stub": "b27b",
   "sema_layer": "Infrastructure",
   "sema_category": "Verification"
 }

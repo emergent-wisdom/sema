@@ -1,9 +1,9 @@
 {
   "handle": "Stigmergy",
   "mechanism": "Agents mark a shared environment. Others sense marks in their local view and adjust their actions. Persistence can use {{decay}} with reinforcement, versioning or both. A {{trace}} can record the history of edits.",
-  "gloss": "Indirect coordination via environment modification (Ant Colony)",
+  "gloss": "Indirect coordination through marks left in a shared environment",
   "invariants": [
-    "Declare the applicable persistence scheme, including any reinforcement or versioning rules.",
+    "Marks remain in the medium after the act that made them. Identify the scheme that governs their persistence, including any reinforcement or versioning rules.",
     "Sensing stays within the agent\u2019s declared local view of the medium.",
     "Coordination for the declared interaction goes through the shared environment without direct messages."
   ],
@@ -22,11 +22,16 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Hikers leave stone piles that guide later walkers they will never meet.",
+      "Agents could coordinate by leaving notes in a shared workspace instead of messaging each other.",
+      "Old markers left on the shared board keep sending people to finished work."
     ]
   },
-  "sema_id": "sema:Stigmergy#mh:SHA-256:1e18ff84194972da3f3bafb5b06208ee49ca4bb86d269c1af8f23ab1a14b16b0",
-  "sema_ref": "Stigmergy#1e18",
-  "sema_stub": "1e18",
+  "sema_id": "sema:Stigmergy#mh:SHA-256:cb0519bef6a27f622c1346dca5a1a66607559daf716fba6bee75aa10af96f248",
+  "sema_ref": "Stigmergy#cb05",
+  "sema_stub": "cb05",
   "failure_modes": [
     "Trace pollution: too many traces, and the signal is lost among them.",
     "Namespace collision: unrelated agents mark the same medium and read each other's traces as their own.",
@@ -36,8 +41,8 @@
   ],
   "dependencies": {
     "references": {
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Society",

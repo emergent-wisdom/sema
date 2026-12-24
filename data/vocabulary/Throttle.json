@@ -6,11 +6,11 @@
     "Unbounded queue: `excess_policy` is queue or delay and arrivals stay above the limit, so latency grows without anything being dropped or refused."
   ],
   "invariants": [
-    "Rate limit: output rate \u2264 `rate_limit` within any `window`, sliding or fixed.",
+    "At most `rate_limit` {{task}}s are admitted in each `window` of the kind defined for the scope, fixed or sliding.",
     "Excess is handled by the declared `excess_policy` \u2014 rejected, queued, or delayed. Only rejection drops."
   ],
   "preconditions": [
-    "The counting scope, window boundaries and admission state are defined."
+    "The counting scope, window kind and boundaries, and admission state are defined."
   ],
   "parameters": [
     {
@@ -29,7 +29,7 @@
       "name": "burst_size",
       "type": "Integer",
       "range": "positive integers",
-      "description": "Maximum admitted together within the remaining window capacity."
+      "description": "Maximum tasks released in one admission step. It never raises the window cap, and a value equal to `rate_limit` adds no further bound."
     },
     {
       "name": "excess_policy",
@@ -50,14 +50,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The ride lets in only twenty people every ten minutes.",
+      "An agent is sending too many requests per minute and using up the shared allowance.",
+      "Requests over the limit just queue, and waiting times keep growing."
     ]
   },
-  "sema_id": "sema:Throttle#mh:SHA-256:37e118dd6aec3dff66c464b41b4bc88c1370d021c85624bad7f6ec5a554c365d",
-  "sema_ref": "Throttle#37e1",
-  "sema_stub": "37e1",
+  "sema_id": "sema:Throttle#mh:SHA-256:a3ec77de55f8c9db99efd0fdb866f5659f03204a5dc90fbdda56189eba6fd8df",
+  "sema_ref": "Throttle#a3ec",
+  "sema_stub": "a3ec",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72"

@@ -1,20 +1,21 @@
 {
   "handle": "CommitmentDevice",
-  "mechanism": "Anticipate a future incentive to deviate. Constrain the future choice now by agreeing to a penalty that another party can enforce. An {{oath_bind}} can automate this commitment.",
+  "mechanism": "Anticipate a future incentive to deviate. Constrain the future choice now by removing the option to deviate or by attaching a cost to it. Place the constraint beyond the committer's sole control. An {{oath_bind}} can automate this commitment.",
   "gloss": "Pre-commitment against a future incentive to deviate",
   "failure_modes": [
     "Over-commitment: Binding too early locks out legitimate pivots when new information arrives.",
-    "Silent lapse: the penalty was sufficient at binding time and is no longer \u2014 temptation grew, the penalty's value decayed, or the enforcing party stopped enforcing. Nothing in the device detects this, so a lapsed commitment continues to read as binding."
+    "Silent lapse: Temptation outgrows the cost, enforcement stops or a removed option becomes available again. The device does not report the change, so others keep relying on a commitment that no longer holds back deviation.",
+    "Unseen deviation. Whoever imposes the cost never learns of the breach, so the cost is not applied."
   ],
   "invariants": [
-    "The cost of deviation is stated in advance and enforceable by a party other than the committer.",
+    "The constraint is stated in advance. It makes deviation unavailable or gives it a cost that a party or mechanism outside the committer's control can impose.",
     "Irrevocability: {{agent}} cannot unilaterally remove the constraint."
   ],
   "preconditions": [
     "The {{agent}} anticipates a future incentive to deviate."
   ],
   "postconditions": [
-    "Future action set constrained"
+    "The option to deviate is unavailable or carries the stated cost."
   ],
   "_meta": {
     "tier": 1,
@@ -30,16 +31,32 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I gave a friend money they'll keep if I skip the gym.",
+      "An agent locks funds with a third party so it cannot back out later.",
+      "I can cancel my own penalty whenever temptation strikes, so it never holds me."
     ]
   },
-  "sema_id": "sema:CommitmentDevice#mh:SHA-256:d66235425ac3c1670856002344cd1cb58f130e0d152382aa5603f80d49959e75",
-  "sema_ref": "CommitmentDevice#d662",
-  "sema_stub": "d662",
+  "sema_id": "sema:CommitmentDevice#mh:SHA-256:c135e1c7e86a80aabefe36dc8fc58d4e9525fb2625224364f03edf78595024d4",
+  "sema_ref": "CommitmentDevice#c135",
+  "sema_stub": "c135",
   "data_schema": {
     "type": "object",
     "required": [
-      "commitment",
-      "penalty"
+      "commitment"
+    ],
+    "anyOf": [
+      {
+        "required": [
+          "penalty"
+        ]
+      },
+      {
+        "required": [
+          "removed_option"
+        ]
+      }
     ],
     "properties": {
       "commitment": {
@@ -52,6 +69,11 @@
         "description": "Cost incurred if commitment broken",
         "minProperties": 1
       },
+      "removed_option": {
+        "type": "string",
+        "description": "The option to deviate that is no longer available",
+        "pattern": "\\S"
+      },
       "irrevocable": {
         "type": "boolean",
         "const": true,
@@ -61,8 +83,8 @@
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "oath_bind": "sema:OathBind#mh:SHA-256:50ff7584d42217d0ebfc6ad3b2110eaeb9ccdd478c37894df86e00a8e83163c9"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "oath_bind": "sema:OathBind#mh:SHA-256:63f645f6f618c472c45342fcef1c2458d6c9711ac8cd8e9aa660d345ad2dc106"
     }
   },
   "sema_layer": "Mind",

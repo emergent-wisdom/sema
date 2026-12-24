@@ -1,14 +1,16 @@
 {
   "handle": "ManifestPlanning",
   "gloss": "Transform FrameSpec into ExecutionManifest via optimization",
-  "mechanism": "The architectural phase of workflow orchestration. It produces a structured {{plan}} by performing {{think}} to transform a {{frame_spec}} into a runnable {{execution_manifest}}. This process must {{optimize}} the step sequence for resource feasibility and generate a strict 'Definition of Done'.",
+  "mechanism": "The architectural phase of workflow orchestration. Use {{think}} to develop a {{plan}} from a {{frame_spec}} and express it as a runnable {{execution_manifest}}. Use {{optimize}} to choose a step sequence that is feasible within the stated resources. Define when the work is done. If no plan satisfies the frame and budget, report the conflict and withhold the manifest.",
   "signature": [
     "Think(ExecutionManifest)"
   ],
   "invariants": [
     "Each step follows all of its prerequisites. Independent steps may run concurrently.",
     "The planned cost fits the stated resource budget for this {{frame_spec}}.",
-    "State observable criteria for completion of the planned work."
+    "The plan observes every constraint stated in the {{frame_spec}}.",
+    "Each required tool or resource is confirmed available or marked as still to be obtained.",
+    "State observable completion criteria that cover any success criteria in the {{frame_spec}}."
   ],
   "failure_modes": [
     "Hallucinated Resources: Planning to use tools that do not exist.",
@@ -26,27 +28,32 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "We know what the renovation must achieve and cost, but not which steps come first.",
+      "The agent has clear requirements and a budget but no runnable sequence of steps.",
+      "The plan looked ready until step four needed a tool we never had."
     ]
   },
-  "sema_id": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
-  "sema_ref": "ManifestPlanning#c484",
-  "sema_stub": "c484",
+  "sema_id": "sema:ManifestPlanning#mh:SHA-256:542ed5c93969c5e22d99178333ffe8b2917b003f24025b15ebb21e5772d4a368",
+  "sema_ref": "ManifestPlanning#542e",
+  "sema_stub": "542e",
   "preconditions": [
     "The frame or its accompanying inputs specify a resource budget for the plan."
   ],
   "dependencies": {
     "accepts": {
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da"
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:3b4eeccd6fc50c6a37892ddd92556f1f01cdbe079ab62ace1a10c24458a188a1"
     },
     "composes_with": {
-      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     },
     "yields": {
-      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e"
+      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:7da5878b63f43298bdc3499cdb990d0d75f58d55dd8f3212c2dba012846565d1"
     }
   },
   "sema_layer": "Mind",

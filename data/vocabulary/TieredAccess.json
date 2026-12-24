@@ -1,7 +1,7 @@
 {
   "handle": "TieredAccess",
   "mechanism": "Define tiers by distance from a central agent under an agreed metric. Set interaction costs higher in more central tiers. A {{bearer_token}} can carry an access grant.",
-  "gloss": "Cost-distance indexing",
+  "gloss": "Charge more for access in tiers closer to a central agent",
   "failure_modes": [
     "Metric Divergence: Agents disagree on distance calculation, causing payment rejection.",
     "Center becomes economically inaccessible to low-resource agents."
@@ -14,7 +14,7 @@
     "{{agent}} has valid {{identity}}"
   ],
   "postconditions": [
-    "Access log updated"
+    "Report to the requester the distance, tier and price applied to the request."
   ],
   "parameters": [
     {
@@ -25,9 +25,9 @@
     },
     {
       "name": "distance_metric",
-      "type": "Enum",
-      "range": "{Hops, Latency, TrustScore}",
-      "description": "How to measure distance"
+      "type": "String",
+      "range": "Nonempty metric name",
+      "description": "Agreed measure of distance from the center and its orientation, for example hops, latency, stake or organizational level."
     }
   ],
   "_meta": {
@@ -43,16 +43,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Should the same question cost more when it goes to the founder instead of support?",
+      "Everyone messages the coordinating agent directly because reaching it costs the same as reaching helpers.",
+      "Small teams can no longer afford to reach the lead reviewer at all."
     ]
   },
-  "sema_id": "sema:TieredAccess#mh:SHA-256:e6d7b0d602125da85ef4fd21ccfa22292be4599029f47cd3696bbdb3168c9772",
-  "sema_ref": "TieredAccess#e6d7",
-  "sema_stub": "e6d7",
+  "sema_id": "sema:TieredAccess#mh:SHA-256:011a4cb0654a8c015e31262465b2a4304bc8570bd54e64bab00b5caf489a92de",
+  "sema_ref": "TieredAccess#011a",
+  "sema_stub": "011a",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "bearer_token": "sema:BearerToken#mh:SHA-256:d4c709e246e73da3135bcc1309a146c9e9d67717fcfbc6c7fce04fce38ca632f",
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "bearer_token": "sema:BearerToken#mh:SHA-256:b47aa189a74ca5afab5ff8adcb0c6d9be780db64046ca494d7498f3af8356c37",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
   "sema_layer": "Society",

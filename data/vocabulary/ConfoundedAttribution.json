@@ -28,6 +28,11 @@
     "minted": "2026-10-06T23:39:36+02:00",
     "supersedes": [
       "sema:ConfoundedAttribution#mh:SHA-256:18ab53212e93905d346996f9ad168cee8cde1ac1d23bac5447298372e2a5f9a0"
+    ],
+    "situations": [
+      "I started vitamins and slept more, so which one made me feel better?",
+      "Signups rose after the redesign, but a holiday campaign launched the same week.",
+      "The team credits its fix, though traffic also dropped before the errors stopped."
     ]
   },
   "sema_id": "sema:ConfoundedAttribution#mh:SHA-256:248a5161e28cf611f14fe0ef6f5af89933bd85035aad0f08b68e16955dce8011",

@@ -20,11 +20,16 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Is this caller really my bank, and what should I discuss with them?",
+      "An unknown agent connects, and its verified credentials determine whether it gets service or coordination.",
+      "An old login proof was replayed, and the system treated the stranger as trusted."
     ]
   },
-  "sema_id": "sema:IdentityHandshake#mh:SHA-256:aca4ad7fd2bb382da6ce5f552dba1ad2d4ec8f58ad34e1426a57935e36a20daa",
-  "sema_ref": "IdentityHandshake#aca4",
-  "sema_stub": "aca4",
+  "sema_id": "sema:IdentityHandshake#mh:SHA-256:319112a409105702b7bce7bc6c4c018d6e43a248f11ff45fa680a421ed877ae3",
+  "sema_ref": "IdentityHandshake#3191",
+  "sema_stub": "3191",
   "signature": [
     "Discover(Identity)"
   ],
@@ -34,13 +39,13 @@
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0",
-      "mode": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6",
-      "nature": "sema:Nature#mh:SHA-256:9ac1fd9a3449747d2f605067023df9e13d7a60c15e556d376272266f95cfaf37",
-      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:41f57b86d2deea53dbd3cf215fab523be8e0902dcf16665a6c419a6cafe430e5",
-      "spectral_tune": "sema:SpectralTune#mh:SHA-256:5720417fd427c1d319f9cc6ff4a24d1bba090db7d0890823eddb72a7a2f4f3b8"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "mode": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae",
+      "nature": "sema:Nature#mh:SHA-256:79e46531cf509c05f6ef62d66d3b1346cd4ee4e8180ad76924306521e3700711",
+      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:58271098f122b1ed254f4fcd09122b16f6993b2d024a911d42ac09ca65ffbbf8",
+      "spectral_tune": "sema:SpectralTune#mh:SHA-256:47d753a688e0d9ce068d901aade928e35930d82ff4cb50801dfa3c4fdc111c97"
     }
   },
   "sema_layer": "Society",

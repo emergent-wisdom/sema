@@ -12,7 +12,8 @@
   "preconditions": [
     "The prior is within the declared clamp bounds.",
     "New evidence observed.",
-    "The two conditional likelihoods are comparable, nonnegative and not both zero."
+    "The two conditional likelihoods are comparable, nonnegative and not both zero.",
+    "Account in the likelihoods for dependence on evidence already used in the prior. State any independence assumption."
   ],
   "postconditions": [
     "The stored posterior lies strictly between 0 and 1.",
@@ -40,16 +41,21 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "The test came back positive, so how likely is the illness now?",
+      "A spam filter recalculates its probability after seeing a suspicious word.",
+      "Someone was zero percent sure at the start, so no evidence could ever move them."
     ]
   },
-  "sema_id": "sema:BayesUpdate#mh:SHA-256:8525b1ba63481fc0f3b36ce3da2c214c81b397e362ee0c837af48dd32cd647c6",
-  "sema_ref": "BayesUpdate#8525",
-  "sema_stub": "8525",
+  "sema_id": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2",
+  "sema_ref": "BayesUpdate#24b4",
+  "sema_stub": "24b4",
   "dependencies": {
     "references": {
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:8cb587aa3c3df649fdb44c83097706e216d0c9c337b19183156f5c876546d2c5",
-      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c",
-      "observe": "sema:Observe#mh:SHA-256:ba494a109d1be75526c61ae323b12353ec40eb715fb22d8c3c61d8bed68c52a3"
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879"
     }
   },
   "sema_layer": "Mind",

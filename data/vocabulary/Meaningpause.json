@@ -3,7 +3,7 @@
   "gloss": "Postpone judging a claim until the speaker's meaning for its contested word is established",
   "mechanism": "When a claim turns on a contested word, use {{interpret}} and restate the intended meaning in other words. Wait for the speaker to confirm or correct it. Record the exchange and context.",
   "invariants": [
-    "Assess the claim only under the meaning the speaker confirmed or supplied in correction, after that meaning is established.",
+    "Assess the claim only under the meaning the speaker confirmed or supplied in correction, after that meaning is established. State that meaning with the assessment.",
     "The restatement does not use the contested word."
   ],
   "failure_modes": [
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Meaningpause#mh:SHA-256:421cdd1f70a30c57e4af6c2f78b8db4c051ffc6b204e9121444b19390caeecc7"
+    ],
+    "situations": [
+      "She said the plan was unfair, but what does she mean by unfair?",
+      "A user asks for a safer design, and the agent is unsure what safer means.",
+      "They argued for an hour about freedom before noticing they meant different things."
     ]
   },
-  "sema_id": "sema:Meaningpause#mh:SHA-256:a1c052c326369984a1c1f97101f1e0284932abcbf92a2914a4f2afc95351e37a",
-  "sema_ref": "Meaningpause#a1c0",
-  "sema_stub": "a1c0",
+  "sema_id": "sema:Meaningpause#mh:SHA-256:6b71351797449f4d8ae78b4cf4bbcc865b3ebfe8c2b3f7ee8fab7a299d87b61e",
+  "sema_ref": "Meaningpause#6b71",
+  "sema_stub": "6b71",
   "dependencies": {
     "references": {
-      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18"
+      "interpret": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c"
     }
   },
   "sema_layer": "Society",

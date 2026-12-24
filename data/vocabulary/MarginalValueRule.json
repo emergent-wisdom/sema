@@ -6,13 +6,13 @@
     "Overestimation: Expected value is too optimistic, wasting budget on low-value dives.",
     "Underestimation: Expected value is too pessimistic, stopping too early on valuable problems.",
     "Sunk Cost Fallacy: Continuing to invest because of prior investment, not future value.",
-    "Exploration starved: U(n) is left out, so rarely visited nodes are never deepened and their Pathway Memory never forms.",
+    "Without exploration credit, rarely visited nodes may never be tried or acquire any history in {{pathway_memory}}.",
     "Interface load ignored: the cost of an added boundary is left out, so the rule deepens where the boundary costs more than it adds."
   ],
   "invariants": [
     "A candidate qualifies exactly when its positive incremental cost fits the remaining budget and (expected improvement + exploration credit) / incremental cost exceeds theta.",
     "Incremental cost includes the interface load of the added boundary.",
-    "Set theta for the domain. Do not raise it with depth.",
+    "Compare candidates on the same value and cost scales. Set theta for those scales and the domain before comparing them. Do not change it with depth or to favor a candidate.",
     "Never approves a dive that exceeds the remaining {{budget}}.",
     "Compares future value only; prior investment does not count ({{sunk_cost_ignore}})."
   ],
@@ -31,6 +31,11 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Is another hour of comparing hotels worth it for a slightly better room?",
+      "An agent must decide which subproblem deserves another level of analysis with its remaining tokens.",
+      "We keep digging because of the weeks we already spent on this."
     ]
   },
   "signature": [
@@ -44,16 +49,16 @@
       "description": "Domain-appropriate threshold that the value-to-cost ratio must exceed; not a fixed depth limit."
     }
   ],
-  "sema_id": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
-  "sema_ref": "MarginalValueRule#d8e6",
-  "sema_stub": "d8e6",
+  "sema_id": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+  "sema_ref": "MarginalValueRule#47b9",
+  "sema_stub": "47b9",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "estimate": "sema:Estimate#mh:SHA-256:c6348935ecfc2ceeec521acccec80d7c4df004f02daeefedbd7b0885b1d4f0a3",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:ff1f1d8a79433a5c1724e04ff766f70e277d2a7ba51ec3993c5c9489577dc525",
-      "sunk_cost_ignore": "sema:SunkCostIgnore#mh:SHA-256:52b4bfc95e22ea96533bbd72a57182e6497e34ad295adf048f42051d61b26811"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "estimate": "sema:Estimate#mh:SHA-256:de163f1b2449a29cc9b36b01d1a8ae318da81d960da0278d4346c27c27197354",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a",
+      "sunk_cost_ignore": "sema:SunkCostIgnore#mh:SHA-256:5141d61cd257957abb2d3c758434e0ab5f50a63c361e59bab01f7bf863503462"
     }
   },
   "sema_layer": "Mind",

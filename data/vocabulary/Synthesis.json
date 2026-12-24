@@ -17,19 +17,24 @@
     ],
     "related": [
       "CompositionEdge"
+    ],
+    "situations": [
+      "How do I turn everyone's notes into one piece with its own point?",
+      "Several agents wrote sections, and the report must say something none says alone.",
+      "The literature review just lists findings side by side without connecting them."
     ]
   },
   "invariants": [
     "Names the parts it combined.",
     "Yields one artifact, not a collection of the parts.",
-    "The joint result expresses a relation, effect or assertion absent from each individual part."
+    "The result expresses a relation, effect or assertion that depends on at least two of the named parts and is absent from each alone."
   ],
-  "sema_id": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3",
-  "sema_ref": "Synthesis#a8ab",
-  "sema_stub": "a8ab",
+  "sema_id": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf",
+  "sema_ref": "Synthesis#3c4d",
+  "sema_stub": "3c4d",
   "dependencies": {
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a"
     }
   },
   "sema_layer": "Mind",

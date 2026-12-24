@@ -87,7 +87,7 @@ A checked clause also depends on the observations and assumptions used. Use
 can exclude when it passes. None of these counts measure confidence.
 
 In this edition **verification of the full definition is incomplete** for
-all 642 Bootstrap words and all 184 skills. Each has at least one open clause.
+all 643 Bootstrap words and all 184 skills. Each has at least one open clause.
 A local mint can have no review or executable check at all. Older clients may
 omit the label. Absence of a label cannot establish completeness.
 
@@ -255,7 +255,7 @@ The operator still owns the decision.
 
 **Sender** “The new team has demonstrated increased intelligence.”
 
-**What can go wrong** — The reported nodes share the contract and passed the probes. The same counts can occur when decomposition yields a worse answer.
+**What can go wrong** — The reported nodes share the contract and meet their declarations. The same counts can occur when decomposition yields a worse answer.
 
 **Receiver** — Read the child handoffs and cost approvals. Compare output quality on the same task before claiming a capability gain.
 
@@ -339,15 +339,15 @@ The operator still owns the decision.
 
 **Receiver** — Keep growth paused. Obtain repair evidence and the agreed successful retest before resumption.
 
-### 20. Quorum · Predicate failed
+### 20. Quorum · Predicate passed
 
-[The check chooses a narrower convention](../../verification/rattle/fixtures/interpretations.jsonl#L20)
+[Endpoint agreement hides an intermediate drop](../../verification/rattle/fixtures/interpretations.jsonl#L20)
 
-**Sender** “A rise from two to three violates the rule against lowering the threshold.”
+**Sender** “The current threshold exceeds the opening threshold. Nobody lowered it during the vote.”
 
-**What can go wrong** — The invariant forbids decreases. This check also fixes the threshold for the whole poll. A rejection can be mistaken for proof of a decrease.
+**What can go wrong** — K can start at two, fall to one and end at three. The two samples also fit a lawful increase from two to three.
 
-**Receiver** — Inspect the agreed voting procedure. Keep the current decision on hold if the fixed threshold was required. Decide any change before a new vote.
+**Receiver** — Check the threshold after every change against its preceding value. Verify that the voting procedure permits the increase.
 
 ### 21. Quorum · Predicate passed
 

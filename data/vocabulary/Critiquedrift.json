@@ -1,10 +1,10 @@
 {
   "handle": "Critiquedrift",
   "gloss": "Keep criticism of an action about the action and its effects, not the person's character",
-  "mechanism": "A {{critique}} of what someone did names the action and its effects and stays there. Any statement about the person is limited to this action; claims about their character, ability or motives are not drawn from it.",
+  "mechanism": "A {{critique}} of what someone did names the action and its actual or expected effects and stays there. Any statement about the person is limited to this action. The critique neither states nor implies conclusions from it about their character, ability or motives.",
   "invariants": [
-    "The critique names the action and its effects.",
-    "No claim about the person's character, ability or motives is drawn from the action."
+    "The critique names the action and its actual or expected effects.",
+    "The critique neither states nor implies a claim about the person's character, ability or motives drawn from the action."
   ],
   "failure_modes": [
     "Drift: criticism of an act becomes a verdict on the person.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Critiquedrift#mh:SHA-256:bd7c044fc9f6b5f9b18dcccc3916f6a56d0e876b4b87d8c2ea5cb4447ff6e36c"
+    ],
+    "situations": [
+      "My son left the gate open and I called him careless instead of discussing it.",
+      "A code review comment calls the author sloppy rather than explaining what the change broke.",
+      "Feedback so worried about sounding personal that nobody can tell which action caused trouble."
     ]
   },
-  "sema_id": "sema:Critiquedrift#mh:SHA-256:c719d74442ce759de8dce465229677fccce739779235f14c6961b05970247de6",
-  "sema_ref": "Critiquedrift#c719",
-  "sema_stub": "c719",
+  "sema_id": "sema:Critiquedrift#mh:SHA-256:202d21a696a4ec6c84052c6d34d55443805ed31662b8f59a78cc7feb633e757e",
+  "sema_ref": "Critiquedrift#202d",
+  "sema_stub": "202d",
   "dependencies": {
     "references": {
-      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a"
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9"
     }
   },
   "sema_layer": "Mind",

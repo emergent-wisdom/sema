@@ -5,14 +5,15 @@
   "invariants": [
     "Set the boundary and the equivalence rules before inspecting the result.",
     "Include properties inside the edited region that the edit must preserve.",
-    "Account for the protected remainder, including protected items missing from the result."
+    "Account for the whole protected remainder, including protected items missing from the result and additions outside the boundary."
   ],
   "postconditions": [
     "Report the requested change, unintended differences and unchecked properties separately. Confirm preservation only for the scope actually checked."
   ],
   "failure_modes": [
     "A spreadsheet displays the correct numbers after a save silently replaces its formulas with constants.",
-    "An editor verifies every surviving item and overlooks a deleted one."
+    "An editor verifies every surviving item and overlooks a deleted one.",
+    "A configuration edit keeps every original setting and slips in a new permission."
   ],
   "_meta": {
     "path": [
@@ -20,11 +21,16 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "I asked for one paragraph to be fixed, so did anything else in the letter change?",
+      "The agent updated one config setting, but a new permission also appeared in the file.",
+      "The spreadsheet numbers look right, but saving replaced the formulas with fixed values."
+    ]
   },
-  "sema_id": "sema:EditBoundaryCheck#mh:SHA-256:994dfb8541fa599510c57ebafa8a864d09e6fd34abff199a6c79096ab27a2b21",
-  "sema_ref": "EditBoundaryCheck#994d",
-  "sema_stub": "994d",
+  "sema_id": "sema:EditBoundaryCheck#mh:SHA-256:7c6216be6cba2d2cd04173b927f67ee4f52d25f18796b130443c554b2d75f0f8",
+  "sema_ref": "EditBoundaryCheck#7c62",
+  "sema_stub": "7c62",
   "sema_layer": "Infrastructure",
   "sema_category": "Verification"
 }

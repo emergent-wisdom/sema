@@ -20,6 +20,7 @@ def check(launcher, cwd):
         "agent-skills.jsonl",
         "claims.jsonl",
         "claim-links.jsonl",
+        "claim-reviews.jsonl",
         "bootstrap-examples.jsonl",
         "agent-skills-examples.jsonl",
         "coverage.jsonl",
@@ -45,12 +46,12 @@ def check(launcher, cwd):
     # Catalog lookup is relative to the installed agent. Workspaces belong to callers.
     (cwd / "mine").mkdir()
     assert invoke("--workspace", "mine", "use")["persistent"]
-    assert invoke("root")["pattern_count"] == 642
+    assert invoke("root")["pattern_count"] == 643
     assert invoke("--library", "agent-skills", "root")["pattern_count"] == 184
     assert invoke("--library", "claims", "stats")["counts"] == {
-        "bindings": 876,
-        "claims": 815,
-        "mapped_words": 642,
+        "bindings": 877,
+        "claims": 816,
+        "mapped_words": 643,
     }
     assert invoke("claims", "Brakefade")["definition_verification"] == "incomplete"
     # The independent agent can replay all rules without a launcher or any tools on PATH.
@@ -63,12 +64,13 @@ def check(launcher, cwd):
         timeout=60,
         check=True,
     )
-    for result in (b"642 rules, 1284 examples", b"184 rules, 368 examples"):
+    for result in (b"643 rules, 1286 examples", b"184 rules, 368 examples"):
         assert result in demo.stdout, demo.stdout[:500]
     for name, args in (
         ("bootstrap.jsonl", ("root",)),
         ("claims.jsonl", ("claims", "Brakefade")),
         ("claim-links.jsonl", ("--library", "claims", "stats")),
+        ("claim-reviews.jsonl", ("--library", "claims", "review", "BeamSearchProfile")),
         ("agent-skills.jsonl", ("--library", "agent-skills", "root")),
         ("coverage.jsonl", ("coverage", "Think")),
         (

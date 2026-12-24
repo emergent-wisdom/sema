@@ -3,12 +3,13 @@
   "gloss": "Keep at least one item beyond the immediate horizon in every planning cycle",
   "mechanism": "Each planning cycle reviews at least one item on the {{roadmap}} beyond the current horizon. If a plan has held only near-horizon items for a stated number of cycles, the contraction is recorded and the horizon is reconsidered.",
   "invariants": [
-    "Each planning cycle reviews at least one item beyond the current horizon.",
-    "Flag the plan when it has contained only near-horizon items for at least near_only_limit consecutive cycles."
+    "Each planning cycle states its horizon, reviews at least one item beyond it and decides whether that item changes the present plan.",
+    "Flag the plan when it has contained only near-horizon items for at least near_only_limit consecutive cycles.",
+    "Shortening the horizon is recorded as a contraction."
   ],
   "failure_modes": [
     "Horizon collapse: urgent work crowds out everything distant.",
-    "Distant theatre: long-range items are reviewed in name and never acted on."
+    "The review lists distant items without asking whether they call for any change."
   ],
   "_meta": {
     "path": [
@@ -25,11 +26,16 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:HorizonReview#mh:SHA-256:9fd6a9d3ff0fbc2b0f1548965dd5de72d54a2533e70213027d6c7b608f6ef30a"
+    ],
+    "situations": [
+      "Every week we handle urgent repairs and never discuss the roof due in ten years.",
+      "The agent's task queue has held nothing past this sprint for months.",
+      "Long-term goals appear on the agenda, but nobody asks if they change today's plan."
     ]
   },
-  "sema_id": "sema:HorizonReview#mh:SHA-256:1e35eb189c839761a90ed02b0500ddd55b4ffd4a0acd9a18a627aff288513b61",
-  "sema_ref": "HorizonReview#1e35",
-  "sema_stub": "1e35",
+  "sema_id": "sema:HorizonReview#mh:SHA-256:737296d1856a6fa3db3a9c47c86232368fe8fe977891ed1ad607429826419185",
+  "sema_ref": "HorizonReview#7372",
+  "sema_stub": "7372",
   "parameters": [
     {
       "name": "near_only_limit",
@@ -40,7 +46,7 @@
   ],
   "dependencies": {
     "references": {
-      "roadmap": "sema:Roadmap#mh:SHA-256:1f23485c85d921322e29f5b58c1d314a1b7f9d40d70e53bfde274f92158daa5a"
+      "roadmap": "sema:Roadmap#mh:SHA-256:92b414ef73653f3536f32000860da0ccb34d1f27ebc18eecf231f0a6a9e44c0c"
     }
   },
   "sema_layer": "Mind",

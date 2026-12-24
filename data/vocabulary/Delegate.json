@@ -12,8 +12,8 @@
   ],
   "invariants": [
     "Delegation is a request, not a command: it is accepted or refused.",
-    "Ownership remains with the delegator until ACCEPT. REFUSE transfers no ownership.",
-    "After acceptance, report task progress. A heartbeat without progress information does not count as a progress report.",
+    "Ownership remains with the delegator until the candidate returns ACCEPT for the stated scope of a request that is still open. REFUSE, silence and an ACCEPT after the request closes transfer no ownership.",
+    "After acceptance, report what changed in the {{task}} or say that no change is visible. A heartbeat alone does not establish progress.",
     "A failed accepted {{task}} invokes {{break}} and returns ownership to the delegator before the next disposition.",
     "Exactly one owner per task."
   ],
@@ -23,7 +23,7 @@
     "Scope of delegation defined."
   ],
   "postconditions": [
-    "On ACCEPT, ownership transfers to exactly one delegatee; completion returns a result, while failure invokes {{break}} and returns ownership to the delegator.",
+    "On ACCEPT of a request that is still open, ownership transfers to exactly one delegatee. Completion returns a result, while failure invokes {{break}} and returns ownership to the delegator.",
     "On REFUSE, the delegator retains ownership and records the next disposition under the applicable policy."
   ],
   "_meta": {
@@ -42,21 +42,26 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "I asked a colleague to take this over, but has she actually agreed?",
+      "A parent agent needs subagents to accept or decline jobs and report progress.",
+      "The worker still responds, but is the work getting anywhere?"
     ]
   },
-  "sema_id": "sema:Delegate#mh:SHA-256:c82e46d21d2894ea07ebf8b32bd928e17127bdf356f64305f257b60620ce723c",
-  "sema_ref": "Delegate#c82e",
-  "sema_stub": "c82e",
+  "sema_id": "sema:Delegate#mh:SHA-256:fff01bdaf143408ff5eb6eef9312e8c4c6834146fe59f367547422fe17ed1a59",
+  "sema_ref": "Delegate#fff0",
+  "sema_stub": "fff0",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "break": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7"
+      "break": "sema:Break#mh:SHA-256:53a649e92bab122f8269933b722ef95fcd15d590e7650bd88d9dc334492d1759",
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:f1da71adaf1d9f6da40c38f66f2b6f4cfbf0c113dbd3ac3e70b163c1c9e81ac5"
     },
     "references": {
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Society",

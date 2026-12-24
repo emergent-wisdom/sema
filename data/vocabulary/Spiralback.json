@@ -3,8 +3,8 @@
   "gloss": "Return to an earlier idea naming what is new since the last visit, or record the return as a repetition",
   "mechanism": "When revisiting an idea, name the tool, knowledge or question that is new since the previous visit and explain its effect on the reading. Record a return with no new input as repetition. A {{loop}} can schedule the visits.",
   "invariants": [
-    "Each return names what is new since the previous visit, or states that nothing is new.",
-    "A return that names nothing new is recorded as a repetition."
+    "On each return, name what is new since the previous visit and its effect on the reading, including no effect, or state that nothing is new. If comparison is impossible, say so.",
+    "Record repetition when the comparison establishes that there was no new input. Leave an unknown comparison open."
   ],
   "failure_modes": [
     "Echo loop: an idea is revisited again and again with nothing new.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
       "sema:Spiralback#mh:SHA-256:f9b7d63ffeecdc7a9ba56ae26022bab1b40cffc08b7bb2be2e03b31423eb1e10"
+    ],
+    "situations": [
+      "I'm rereading this book ten years later, and what do I bring that's different?",
+      "An agent reopens an old hypothesis and should say whether any fresh evidence prompted it.",
+      "We discuss this same idea every month, and nothing about it ever changes."
     ]
   },
-  "sema_id": "sema:Spiralback#mh:SHA-256:7ad3478b43630641e837cda65ba34f59fc93929b8acb2a5878a2d79c6c962b58",
-  "sema_ref": "Spiralback#7ad3",
-  "sema_stub": "7ad3",
+  "sema_id": "sema:Spiralback#mh:SHA-256:8443f32a4b874c65960b5c57a3a8f0039906711afa0240cee032a31133343a8a",
+  "sema_ref": "Spiralback#8443",
+  "sema_stub": "8443",
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1"
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553"
     }
   },
   "sema_layer": "Mind",

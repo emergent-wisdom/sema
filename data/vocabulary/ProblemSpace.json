@@ -18,6 +18,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "What budget, dates and starting point limit which holidays we could even consider?",
+      "A scheduling solver needs its variables, limits and starting state spelled out before searching.",
+      "The search wandered through options that were never allowed because nobody set the boundaries."
     ]
   },
   "data_schema": {
@@ -63,14 +68,14 @@
       }
     }
   },
-  "sema_ref": "ProblemSpace#c994",
-  "sema_id": "sema:ProblemSpace#mh:SHA-256:c9946a3b0e37a4792c3ba696926e7f765aae212fa5cccddce43683f59fd78403",
-  "sema_stub": "c994",
+  "sema_ref": "ProblemSpace#cdab",
+  "sema_id": "sema:ProblemSpace#mh:SHA-256:cdabebb95e523821507b7e1aa396e6cfbc5e20fd8118f3ad674dd33f537fec61",
+  "sema_stub": "cdab",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

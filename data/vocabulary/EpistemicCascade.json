@@ -6,7 +6,7 @@
     "Assurance(conclusion) never exceeds min(Assurance(premise)) over its load-bearing premises.",
     "A premise checked only by the process that produced it carries Self assurance at most; Independent requires a method that did not produce it.",
     "Increase a grade only with new verification evidence. Repetition and restatement cannot raise it.",
-    "A falsified premise cannot support the assertion. State any reliance on an unresolved premise explicitly."
+    "A falsified premise cannot support the assertion. An unresolved check earns no assurance for its premise, and any reliance on an unresolved premise is stated explicitly."
   ],
   "preconditions": [
     "At least one required premise exists and the dependency set can be enumerated.",
@@ -36,18 +36,23 @@
     ],
     "related": [
       "Twoledger"
+    ],
+    "situations": [
+      "My whole argument rests on one fact I never actually checked.",
+      "An agent sounds certain, yet nobody else has checked its weakest premise.",
+      "The claim was repeated through three reports until everyone treated a guess as established."
     ]
   },
-  "sema_id": "sema:EpistemicCascade#mh:SHA-256:d75e5bc5cfe3f60954b0a5971e19281396b8dbee897894ffff2848cd453e6809",
-  "sema_ref": "EpistemicCascade#d75e",
-  "sema_stub": "d75e",
+  "sema_id": "sema:EpistemicCascade#mh:SHA-256:3fe1ab4a9c19e217c73618ce10522e15370a165a53ca063a1bb565cadb9afb03",
+  "sema_ref": "EpistemicCascade#3fe1",
+  "sema_stub": "3fe1",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541",
-      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:827b917f736bd05557016a5557833bd2288f0ecf1eefad0ec52ed334e753f0fd",
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "assumption": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76",
+      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:60130ce90b764daff3c84e29e0d92e71cfc243618d8c4ffd016b8e33ffd85617",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

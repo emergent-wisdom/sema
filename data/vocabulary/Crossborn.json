@@ -25,14 +25,19 @@
     "supersedes": [
       "sema:Crossborn#mh:SHA-256:814f8269f79aa796377517db26fbbba3c8be6ea694581b2e07549bd5704f671b",
       "sema:Crossborn#mh:SHA-256:8304b2ce74fe2c07cacc140bd927ae04113a50afe520572540a71d733e65308c"
+    ],
+    "situations": [
+      "Did this insight come from our joint discussion, or did one of us already have it?",
+      "Several agents debated a question and drew a line none had drawn when working alone.",
+      "The workshop claimed a new idea that one participant's earlier notes already contained under another name."
     ]
   },
-  "sema_id": "sema:Crossborn#mh:SHA-256:61a343b3c7bf6bce9248e43f6119d82465eb8b51a118f51febd66850b4317d67",
-  "sema_ref": "Crossborn#61a3",
-  "sema_stub": "61a3",
+  "sema_id": "sema:Crossborn#mh:SHA-256:c2e1ffbf54ba702c618857b670f5b98ad289bd7177aaaf345449e5eef714e14e",
+  "sema_ref": "Crossborn#c2e1",
+  "sema_stub": "c2e1",
   "dependencies": {
     "references": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:a02d8343895a01a005de8f177a30a54ed91a80b06c088280377e3d29fc558741"
     }
   },
   "sema_layer": "Mind",

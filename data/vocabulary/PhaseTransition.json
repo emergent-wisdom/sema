@@ -1,7 +1,7 @@
 {
   "handle": "PhaseTransition",
   "mechanism": "A qualitative reorganization of a system\u2019s {{state}} as a control parameter crosses a critical value. Macroscopic behavior changes non-smoothly between structurally distinct regimes.",
-  "gloss": "Sudden, qualitative reorganization of a system when a control parameter crosses a threshold",
+  "gloss": "Qualitative reorganization of a system at a critical value of a control parameter",
   "invariants": [
     "Threshold: the transition is associated with a critical value of a control parameter.",
     "Qualitative change: the regimes above and below the threshold are structurally distinct, not merely quantitatively different.",
@@ -16,14 +16,19 @@
     ],
     "supersedes": [
       "sema:PhaseTransition#mh:SHA-256:b7752342dcc7b20033400fc4ec1befd4bc3a31532493d6acdce763293e81c1d7"
+    ],
+    "situations": [
+      "Traffic flowed fine until one more increase in density suddenly produced gridlock.",
+      "Small increases in model size changed nothing, then behavior abruptly became different in kind.",
+      "We extrapolated a smooth trend and missed the tipping point where everything reorganized."
     ]
   },
-  "sema_id": "sema:PhaseTransition#mh:SHA-256:03e805de2eda06471da2beeb4de51c5eae8050c116b650d85049ab44c60a3c4b",
-  "sema_ref": "PhaseTransition#03e8",
-  "sema_stub": "03e8",
+  "sema_id": "sema:PhaseTransition#mh:SHA-256:f23943619c67a6af6a697717a86c33c5015ecdbcf872de3130f4fe2f0dd4002a",
+  "sema_ref": "PhaseTransition#f239",
+  "sema_stub": "f239",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Physics",

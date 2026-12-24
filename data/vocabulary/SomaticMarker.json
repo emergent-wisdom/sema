@@ -5,7 +5,7 @@
   "invariants": [
     "Define the stress measure and the criterion for high stress.",
     "For a comparable opportunity to act, a high-stress marker reduces the propensity to initiate relative to the unmarked case, before any override.",
-    "Use observations meeting the declared freshness criterion."
+    "Use observations meeting the declared freshness criterion. When none is available, mark stress as unknown."
   ],
   "_meta": {
     "tier": 1,
@@ -21,15 +21,23 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I'm exhausted, and that feeling should make me hesitate before taking on another commitment.",
+      "With memory nearly full and errors climbing, the agent should be reluctant to start new work.",
+      "The overloaded server refused the cleanup job that would have relieved the overload."
     ]
   },
-  "sema_id": "sema:SomaticMarker#mh:SHA-256:1b74c007e6d556e39d22bf15493376cc73e5b124c26a27d3d04e7a6bfcb97f26",
-  "sema_ref": "SomaticMarker#1b74",
-  "sema_stub": "1b74",
+  "sema_id": "sema:SomaticMarker#mh:SHA-256:2e891db39615173e73b38b4deb6da6450ac3fbf5b2d56a21f478cded59e96c97",
+  "sema_ref": "SomaticMarker#2e89",
+  "sema_stub": "2e89",
+  "failure_modes": [
+    "The marker inhibits a task that would relieve the stress, so the high-stress state persists."
+  ],
   "dependencies": {
     "references": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Mind",

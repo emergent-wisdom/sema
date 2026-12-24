@@ -7,7 +7,8 @@
     "The concept is located among broader kinds before it is carved.",
     "Only candidates that pass the {{decomposition_gate}} tests become dimensions.",
     "The carve declares the {{synthesis}} by which its dimensions make the whole; a concept with no available synthesis is not carved.",
-    "Each accepted dimension can be carved again by the same procedure."
+    "Any further carve of an accepted dimension follows the same procedure.",
+    "The carve is kept only after a bounded search for missing dimensions and a {{routing_sanity_check}} on concrete cases."
   ],
   "failure_modes": [
     "Procedural carve: the concept is split into the steps of one way of doing it rather than the dimensions it needs, so the carve fits one workflow and not the concept.",
@@ -35,23 +36,28 @@
     "related": [
       "MandatoryAbstraction",
       "SolverDecomposition"
+    ],
+    "situations": [
+      "What is trust made of, in every relationship rather than just mine?",
+      "The planner needs the essential dimensions of good teaching, tested against real cases.",
+      "Our breakdown of leadership only lists the steps of one manager's routine."
     ]
   },
-  "sema_id": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
-  "sema_ref": "ConceptualDecomposition#362f",
-  "sema_stub": "362f",
+  "sema_id": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+  "sema_ref": "ConceptualDecomposition#c243",
+  "sema_stub": "c243",
   "dependencies": {
     "composes_with": {
-      "decomposition_gate": "sema:DecompositionGate#mh:SHA-256:089d6b20a104a94052cd3e5ba39b23bbb4ae8fcfffc5da67811aeee7cc3460fb",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "decomposition_gate": "sema:DecompositionGate#mh:SHA-256:2972a2cb08c80c19ef44bddd9594b8497add4f795f3af53fcb142fb7e1a25387",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:6e9bd3d74c0bdb9e1455593d9c336ea64d4dfc030ce1f00ebabe21ae220d32c5",
-      "composition_edge": "sema:CompositionEdge#mh:SHA-256:6cf231ebdf5277c9fbf847ecd19006caf4c0c9b308e696fd3fd5cd5a47fcde93",
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
-      "routing_sanity_check": "sema:RoutingSanityCheck#mh:SHA-256:a5efd114a5121910a836290798826fc9f27a657b841fc3357ec9398a2fde8478",
-      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:20fac4f6b0027bd7d0b3b9b536e335983d737d315926559e06ceb96ee88c78ea"
+      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:8c13232ff22dd104d7d005ae6dcc2bfd8275e839d3ba8d9b60ab54b3fd0cd66c",
+      "composition_edge": "sema:CompositionEdge#mh:SHA-256:aa5f9a7c961b3c9e7061e49dc6e5a1c08e43d5454316e2be9e6fb4bd07cdc925",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "routing_sanity_check": "sema:RoutingSanityCheck#mh:SHA-256:b9043ed1332ba475a42923df7a728d2b3e17ef1c81ddcf2028f66a7d25fd0afa",
+      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:51015668db94f94a3f91d7c19ac41bac70bcc27fcb7a3f8cefb4ddb23196241b"
     }
   },
   "sema_layer": "Mind",

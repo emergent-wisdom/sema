@@ -1,33 +1,33 @@
 {
   "handle": "SimulationTrace",
   "mechanism": "Before an irreversible action, record an immutable {{trace}} of a {{mental_sim}}. Retain the initial state, steps, inputs needed for replay and predicted end state. Assess the outcome against declared criteria, confidence and model fidelity.",
-  "gloss": "Pre-execution mental model",
+  "gloss": "Replayable rehearsal record before irreversible action",
   "failure_modes": [
     "{{simulation}} inaccuracy (the map is not the territory)."
   ],
   "invariants": [
-    "Causality: Every step T+1 is derived from T",
-    "Replayability: {{trace}}(Start) == End",
+    "Each step follows from the preceding step and the inputs recorded for it.",
+    "Replaying the {{trace}} from its initial state with the retained inputs yields the predicted end state.",
     "{{trace}} immutable after creation.",
-    "Do not proceed on this trace when the prediction is adverse, a required assessment is missing, or confidence or fidelity falls below its declared minimum."
+    "Do not proceed on this trace when the prediction is adverse, a required assessment is missing, confidence or fidelity falls below its declared minimum, or the action or starting conditions have changed in a way that could alter the assessment."
   ],
   "preconditions": [
-    "{{simulation}} engine initialized"
+    "The proposed action, initial state, outcome criteria and minimum confidence and fidelity are declared before the {{simulation}} runs."
   ],
   "postconditions": [
-    "Verifiable trace artifact generated"
+    "The replayable trace and its assessment are on record before any action that relies on them."
   ],
   "parameters": [
     {
       "name": "confidence_floor",
       "type": "Probability",
-      "range": "[0.5, 1.0]",
+      "range": "(0.0, 1.0]",
       "description": "Minimum accepted confidence in the prediction."
     },
     {
       "name": "simulation_fidelity",
       "type": "Percentage",
-      "range": "[70%, 100%]",
+      "range": "(0%, 100%]",
       "description": "Minimum accepted model fidelity on the declared evaluation."
     }
   ],
@@ -45,16 +45,21 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Before an operation that can't be undone, the surgeon wants each rehearsed step and predicted result recorded.",
+      "An agent about to delete production data needs a replayable walkthrough of the expected outcome.",
+      "Conditions changed after the dry run, yet the irreversible step went ahead on the old prediction."
     ]
   },
-  "sema_id": "sema:SimulationTrace#mh:SHA-256:4b08ffb293eb45100d86c64856927b25619830948a5ec0e198d435c1e215c66d",
-  "sema_ref": "SimulationTrace#4b08",
-  "sema_stub": "4b08",
+  "sema_id": "sema:SimulationTrace#mh:SHA-256:47ae89b89b84162358321194b83a3f8ff61e9c41ecacd52e70f1a9b26432634a",
+  "sema_ref": "SimulationTrace#47ae",
+  "sema_stub": "47ae",
   "dependencies": {
     "references": {
-      "mental_sim": "sema:MentalSim#mh:SHA-256:a8ce7e5b0ffcf1e69a80565762c76ae62dfa7d7e0d23371d203bcdf5b59e8147",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "mental_sim": "sema:MentalSim#mh:SHA-256:faef52faa29b06a169dd3c4ce613583de15b4af80eca14bed93d24a5b903602c",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

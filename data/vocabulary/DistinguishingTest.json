@@ -4,8 +4,8 @@
   "mechanism": "When {{evidence_underdetermination}} leaves rival explanations open, find an observation on which at least two predictions differ. Before observing, record each prediction and the outcomes favoring each explanation. Report any remaining ambiguity. For example, distinguish a rejected request from one that never arrived.",
   "invariants": [
     "Two or more explanations are named, each with its predicted outcome for the chosen observation.",
-    "The predicted outcomes differ, and they are recorded, with what each would favour, before the observation is made.",
-    "An inconclusive result is recorded as inconclusive."
+    "At least two predicted outcomes differ. All are recorded, with what each would favour, before the observation is made.",
+    "Record a result fitting none of the predictions as unexplained. Otherwise, record a result that separates none of the explanations as inconclusive."
   ],
   "failure_modes": [
     "Confirming test: an observation every explanation predicts is gathered and read as support for the favoured one.",
@@ -31,14 +31,19 @@
     "minted": "2026-10-06T21:57:08+02:00",
     "supersedes": [
       "sema:DistinguishingTest#mh:SHA-256:0439ea3afff1b4c2272771a447e76b0a02807f40bcbb0be92fa39ff598c7ec0f"
+    ],
+    "situations": [
+      "Is the plant dying from too much water or too little, and what would tell them apart?",
+      "The request may have been rejected or never arrived, and the timeout looks the same either way.",
+      "We keep collecting evidence that fits both theories and calling it support for our favourite."
     ]
   },
-  "sema_id": "sema:DistinguishingTest#mh:SHA-256:aaec3c37fa3d064c17abd7dbe43fb34261cf7502a66b8044f8d617cae63b9d89",
-  "sema_ref": "DistinguishingTest#aaec",
-  "sema_stub": "aaec",
+  "sema_id": "sema:DistinguishingTest#mh:SHA-256:41ee9ee8a1879152623032c5b11414f5fa50d0429fe7f7074975c984900d1140",
+  "sema_ref": "DistinguishingTest#41ee",
+  "sema_stub": "41ee",
   "dependencies": {
     "references": {
-      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:8727dc5e42b587190c79d5d93511eda81b3bfab4aa2816738c3728adae7f21da"
+      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:d6d010304cdd8651937b06045146899e867222b75542819aa2f65b12710186ea"
     }
   },
   "sema_layer": "Mind",

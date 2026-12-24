@@ -3,10 +3,10 @@
   "mechanism": "Compare continuing and stopping from the current state. Keep usable assets, information, recoverable amounts and future obligations in the comparison. Exclude irrecoverable past costs and consider {{opportunity_cost}}.",
   "gloss": "Rationality over historical investment",
   "failure_modes": [
-    "Loss Aversion {{loop}}: The agent re-frames stopping as a loss rather than a saving, preventing the fresh slate evaluation."
+    "A loss aversion {{loop}} begins when the agent repeatedly treats stopping as a new loss and avoids the forward comparison."
   ],
   "invariants": [
-    "The {{decision}} is based only on future utility."
+    "The {{decision}} would be the same if the irrecoverable past cost were different and every future consequence stayed the same."
   ],
   "preconditions": [
     "{{decision}} point",
@@ -26,16 +26,21 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I've already paid for the course and hate it. Should I keep going?",
+      "The agent keeps retrying a failing approach because it has spent hours on it.",
+      "We can't cancel now after spending two million, someone argued in the meeting."
     ]
   },
-  "sema_id": "sema:SunkCostIgnore#mh:SHA-256:52b4bfc95e22ea96533bbd72a57182e6497e34ad295adf048f42051d61b26811",
-  "sema_ref": "SunkCostIgnore#52b4",
-  "sema_stub": "52b4",
+  "sema_id": "sema:SunkCostIgnore#mh:SHA-256:5141d61cd257957abb2d3c758434e0ab5f50a63c361e59bab01f7bf863503462",
+  "sema_ref": "SunkCostIgnore#5141",
+  "sema_stub": "5141",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
-      "opportunity_cost": "sema:OpportunityCost#mh:SHA-256:b9305bda5422bd3eff95eb62b2cf1ba8c5d3b81f8b658f547314e7e53cb0975f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "opportunity_cost": "sema:OpportunityCost#mh:SHA-256:f60746f5e8a50cc512cf444ac7d31cedb52e80fb680835df903d4c774f69820e"
     }
   },
   "sema_layer": "Mind",

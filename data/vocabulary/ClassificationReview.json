@@ -4,6 +4,7 @@
   "mechanism": "When a {{category}} is applied to agents who can learn how they were classified, such as people, teams or models, the classification states when and how its fit will be re-checked against the members' current behaviour. A re-check that finds members changed toward or away from the label records that the label itself may have caused the change.",
   "invariants": [
     "A classification of agents who can learn of it states when and how its fit is re-checked.",
+    "Carry out each re-check when it falls due and record whether the label still fits. Mark the label overdue while a due re-check is outstanding.",
     "Assess current behaviour against the stated criteria. Use earlier behaviour to assess change toward or away from the label. Record any such change as a possible label effect."
   ],
   "failure_modes": [
@@ -25,14 +26,19 @@
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
       "sema:ClassificationReview#mh:SHA-256:78a54c404f13858297b6a948f4e141036307dad7a3e0ec5070be2bcf2c1350e6"
+    ],
+    "situations": [
+      "A child placed in the low reading group has started acting like a weak reader.",
+      "Accounts flagged as spammers changed their behaviour, so does the flag still fit?",
+      "Staff rated low performers stopped trying, and managers took that as proof."
     ]
   },
-  "sema_id": "sema:ClassificationReview#mh:SHA-256:75ae795c1acb690cf9f6331ed539a0ff6b3b32ea2d850272ecab87983a34c34d",
-  "sema_ref": "ClassificationReview#75ae",
-  "sema_stub": "75ae",
+  "sema_id": "sema:ClassificationReview#mh:SHA-256:79c25f71fc671fb052a8bcb06ecc53867e4a62553afb6b8af02e4f5d87cc28d8",
+  "sema_ref": "ClassificationReview#79c2",
+  "sema_stub": "79c2",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Mind",

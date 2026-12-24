@@ -5,7 +5,7 @@
   "invariants": [
     "The deeper treatment answers the question the shallower one answered. It may raise new questions; answering a different one is a sideways move.",
     "The deeper treatment costs more compute or context than the one it supersedes.",
-    "The deeper treatment is more specific than the one it supersedes."
+    "The deeper treatment gives a more specific answer or more specific support for its answer, which may correct the shallower one. Added detail states what supports it."
   ],
   "_meta": {
     "tier": 1,
@@ -17,14 +17,19 @@
     "supersedes": [
       "sema:Deep#mh:SHA-256:12d38ea71c013360157896fb4bcd9ff94ea07e3f49fe2164b35e14754f400824",
       "sema:Deep#mh:SHA-256:16b0cb8d6aa42a890215fb7a44e480c27360165de2249d205ee6c1b2d01896bb"
+    ],
+    "situations": [
+      "I know roughly why my knee hurts, but want a more detailed answer.",
+      "The agent's rough estimate needs a formal proof of the same result.",
+      "We asked for more rigour and got ten new topics instead."
     ]
   },
-  "sema_id": "sema:Deep#mh:SHA-256:e539834e5fe8afd8a0983d8cf4d0623b441585a3b5dd68bc317736d212a6273d",
-  "sema_ref": "Deep#e539",
-  "sema_stub": "e539",
+  "sema_id": "sema:Deep#mh:SHA-256:a254c409d9f13856f97bef7589708ad9e389034e4f0cab624524fd4adfc7076a",
+  "sema_ref": "Deep#a254",
+  "sema_stub": "a254",
   "dependencies": {
     "references": {
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133"
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2"
     }
   },
   "sema_layer": "Mind",

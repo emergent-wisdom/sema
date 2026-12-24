@@ -9,13 +9,8 @@
     "properties": {
       "constraint_type": {
         "type": "string",
-        "enum": [
-          "resource",
-          "safety",
-          "legal",
-          "physical"
-        ],
-        "description": "Category of constraint"
+        "description": "Category of constraint, such as resource, safety, legal, physical or format",
+        "minLength": 1
       },
       "expression": {
         "type": "string",
@@ -23,7 +18,7 @@
       },
       "priority": {
         "type": "integer",
-        "description": "Enforcement order when multiple constraints apply"
+        "description": "Order in which constraints are checked. Every applicable constraint still binds."
       },
       "source": {
         "type": "string",
@@ -31,7 +26,7 @@
       }
     }
   },
-  "mechanism": "A boundary condition that must be satisfied by any valid solution. Constraints are non-compensatory: violating one constraint cannot be offset by exceeding another. They come in types: Resource (budget, time), Safety (harm prevention), Legal (compliance), Physical (laws of nature). Constraints propagate via Holographic Inheritance: child tasks inherit parent constraints.",
+  "mechanism": "A boundary condition that must be satisfied by any valid solution. Constraints are non-compensatory, so violating one constraint cannot be offset by exceeding another. Common types are Resource (budget, time), Safety (harm prevention), Legal (compliance) and Physical (laws of nature). A constraint of another kind, such as a required format, names its own type. Constraints propagate via Holographic Inheritance, in which child tasks inherit parent constraints.",
   "gloss": "Non-negotiable boundary condition",
   "failure_modes": [
     "Constraint Relaxation: Silently loosening a constraint to fit a preferred solution.",
@@ -40,7 +35,7 @@
   ],
   "invariants": [
     "Non-Compensatory: Violation of any constraint = rejection.",
-    "Inheritance: Child constraints must include all parent constraints.",
+    "Children inherit all parent constraints. Those constraints still bind their combined result.",
     "Explicitness: All constraints must be stated, not implied."
   ],
   "_meta": {
@@ -52,11 +47,19 @@
     ],
     "related": [
       "BoundaryReview"
+    ],
+    "supersedes": [
+      "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+    ],
+    "situations": [
+      "She has a severe nut allergy, so no recipe is tasty enough to excuse nuts.",
+      "The delegated subtask must still obey the parent project's privacy limits.",
+      "The planner quietly exceeded the weight limit because the design was otherwise excellent."
     ]
   },
-  "sema_id": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-  "sema_ref": "Constraint#7013",
-  "sema_stub": "7013",
+  "sema_id": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+  "sema_ref": "Constraint#b934",
+  "sema_stub": "b934",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

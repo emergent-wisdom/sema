@@ -1,6 +1,6 @@
 {
   "handle": "Reflexion",
-  "mechanism": "A self-improvement loop where after completing a {{task}} attempt, the agent generates linguistic self-critique analyzing what went wrong with the {{plan}} regarding the {{goal}}, then uses this reflection as context for a retry. Unlike fine-tuning, the model is frozen\u2014improvement comes from explicit textual feedback stored in an episodic memory buffer. It writes self-critique to a {{scratchpad}} memory buffer, using this feedback to improve the next attempt.",
+  "mechanism": "After a failed attempt at a {{task}}, the agent writes a self-critique of the {{plan}} in light of the {{goal}} and observed {{outcome}}. It keeps that critique in a {{scratchpad}} and uses it as context for a retry without changing the model weights.",
   "gloss": "Self-critique and retry after failure",
   "failure_modes": [
     "Shallow Reflection: {{critique}} is generic ('try harder') without actionable insight.",
@@ -9,7 +9,8 @@
   ],
   "invariants": [
     "Keep a record of the failure and its critique through the next attempt.",
-    "Use that critique to guide the next attempt without updating model weights."
+    "Use that critique to guide the next attempt without updating model weights.",
+    "The retry pursues the same {{goal}} as the failed attempt. A change of goal needs a separate decision."
   ],
   "preconditions": [
     "Failed trial",
@@ -33,21 +34,26 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I failed the driving test, so I'm noting what went wrong before trying again.",
+      "After failing a coding task, an agent writes lessons to itself and tries again.",
+      "The bot's note after failing just said try harder, and it failed the same way."
     ]
   },
-  "sema_id": "sema:Reflexion#mh:SHA-256:9df83c27bc56edaaf4018369f76bd9b94e5122c880de9b5d19872ac7506762e7",
-  "sema_ref": "Reflexion#9df8",
-  "sema_stub": "9df8",
+  "sema_id": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42",
+  "sema_ref": "Reflexion#e73a",
+  "sema_stub": "e73a",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
-      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
-      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3",
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
-      "scratchpad": "sema:Scratchpad#mh:SHA-256:a4af54d870455f6478235bbfd7a04f444a4415f8238724b5fd865667148ab684"
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8",
+      "scratchpad": "sema:Scratchpad#mh:SHA-256:0ca57b98cf18a7c879334ea87d6c2a5e4ea7b5efef7e08ad079fba2751b48aeb"
     }
   },
   "sema_layer": "Mind",

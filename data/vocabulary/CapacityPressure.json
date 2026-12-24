@@ -10,7 +10,7 @@
   "invariants": [
     "Set the resource cap to compression_ratio times a positive baseline requirement in the same unit.",
     "A successful result fits the cap and omits detail beyond a lossless change in encoding.",
-    "Claim success only if the result meets the target task\u2019s declared utility criterion."
+    "Claim success only if the result meets the utility criterion declared for the target task before the attempt."
   ],
   "preconditions": [
     "A mechanism to enforce hard limits (e.g., context window, dimensions, token count)",
@@ -29,8 +29,8 @@
     },
     {
       "name": "resource_type",
-      "type": "Enum",
-      "range": "{Compute, Memory, Attention, Budget, Bandwidth, Time}",
+      "type": "String",
+      "range": "any resource with a stated unit, such as tokens, words, dimensions, compute, memory, bandwidth, money or time",
       "description": "Resource measured in the baseline and in the enforced cap."
     }
   ],
@@ -46,19 +46,24 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Explaining the whole book in one page forced me to find its central idea.",
+      "Would a much smaller memory allowance make the agent learn patterns instead of copying details?",
+      "The word limit was so tight that the summary lost the point entirely."
     ]
   },
-  "sema_id": "sema:CapacityPressure#mh:SHA-256:fccd9fc840c351960155dbe245138cbf11bd3794ae085cd39d1d93e2305e2267",
-  "sema_ref": "CapacityPressure#fccd",
-  "sema_stub": "fccd",
+  "sema_id": "sema:CapacityPressure#mh:SHA-256:b304961f5fd307cbef11db6ea04c50a91351a9bc0c4e691a9c1550624b565000",
+  "sema_ref": "CapacityPressure#b304",
+  "sema_stub": "b304",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4de4ce3f31ed90a835140f89966da144dc318f24514b02911a825396766b8e90",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context_compress": "sema:ContextCompress#mh:SHA-256:63b7f495c2975baaa0b39020f1795c81b8a37d883cc9724dd6b66d2ed9b74a90",
-      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "concept_blend": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701",
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "context_compress": "sema:ContextCompress#mh:SHA-256:7501f27206a9e6c952507e6af613c95137829f72794244274d9dd71fff3157d7",
+      "generalize": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574"
     }
   },
   "sema_layer": "Mind",

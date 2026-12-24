@@ -18,6 +18,11 @@
       "EffectDelayCheck",
       "Ripplelag",
       "ConfoundedAttribution"
+    ],
+    "situations": [
+      "Would drinking less coffee actually make me sleep better?",
+      "If we change the prompt length, will error rates really drop because of it?",
+      "Ice cream sales and drownings rise together, but summer heat drives both."
     ]
   },
   "invariants": [
@@ -25,12 +30,13 @@
     "Influence along the asserted path runs from cause to effect. Reverse influence requires another path."
   ],
   "failure_modes": [
-    "Asserted without intervention: where no intervention is possible, the definitional property is claimed rather than tested.",
-    "Confounded: a third variable drives both, so intervening on the named cause would not move the effect."
+    "A causal claim is treated as tested when neither an intervention nor comparable evidence bears on the contrast.",
+    "A third variable drives both, so their co-movement misstates what intervening on the named cause would do.",
+    "An intervention produces no visible change and causation is ruled out while a second cause, an opposing path or a delay could be hiding the effect."
   ],
-  "sema_id": "sema:Causation#mh:SHA-256:a49a20eef43422e7957171f0bdae7c1c69f737d5782f4bc6c4857084dc3bf753",
-  "sema_ref": "Causation#a49a",
-  "sema_stub": "a49a",
+  "sema_id": "sema:Causation#mh:SHA-256:5a7738ff2dc15d6c4a223f7d11c65c8ebfffe71b7ad06afdad007c9ef90da346",
+  "sema_ref": "Causation#5a77",
+  "sema_stub": "5a77",
   "sema_layer": "Physics",
   "sema_category": "Primitives"
 }

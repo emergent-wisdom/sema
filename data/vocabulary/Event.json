@@ -10,7 +10,7 @@
     "properties": {
       "event_id": {
         "type": "string",
-        "description": "Unique identifier"
+        "description": "Unique identifier of the occurrence"
       },
       "type": {
         "type": "string",
@@ -22,11 +22,12 @@
       },
       "timestamp": {
         "type": "string",
-        "format": "date-time"
+        "format": "date-time",
+        "description": "Time of the change. If only a recording time is known, say so in the payload."
       }
     }
   },
-  "mechanism": "A discrete occurrence involving a change in {{state}} at a specific point in time. Events are the atomic units of causality and history, distinct from continuous {{stream}}s.",
+  "mechanism": "A discrete occurrence involving a change in {{state}} at a specific point in time. It counts as one unit at the chosen level of detail. A {{stream}} can carry ordered messages that report events.",
   "gloss": "Discrete temporal occurrence",
   "_meta": {
     "ring": 0,
@@ -38,15 +39,20 @@
     "supersedes": [
       "sema:Event#mh:SHA-256:035497ae50cbbc61e245e1116f6e9b4a6e3c73aa41252052e8dd74a4dde35b96",
       "sema:Event#mh:SHA-256:36757bd8344e1fd7161bd2f23d6588180fbaaf9cff5ef8be8a205effbf4438b6"
+    ],
+    "situations": [
+      "At what time did the front door open last night?",
+      "The system should record the moment an order goes from paid to shipped.",
+      "The log shows when the failure was reported but not when it happened."
     ]
   },
-  "sema_id": "sema:Event#mh:SHA-256:4dcc0d65075ff6b97fd79324401deb7e70176110bb0ff72f144bd66050f71975",
-  "sema_ref": "Event#4dcc",
-  "sema_stub": "4dcc",
+  "sema_id": "sema:Event#mh:SHA-256:45cda2543b736bb503a6dd60086b8997437fe1948b4d698894da5eb0c2ac38d7",
+  "sema_ref": "Event#45cd",
+  "sema_stub": "45cd",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "stream": "sema:Stream#mh:SHA-256:0f8a55888ad96482cd46defbe2070f9dfd5fc4aed3d1e0c336c8c437e3a12e21"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "stream": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4"
     }
   },
   "sema_layer": "Infrastructure",

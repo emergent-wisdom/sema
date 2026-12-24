@@ -4,18 +4,19 @@
   "gloss": "Restructuring categories to fit data",
   "failure_modes": [
     "{{category}} explosion: a new {{category}} per {{noise}} point.",
-    "Orphaned classifications: data under the old roots is not revisited after a restructure."
+    "Orphaned classifications: data classified under the old structure is not revisited after a restructure.",
+    "Catch-all {{category}}: a residual class admits the datum only because it would admit anything."
   ],
   "invariants": [
     "Preserve each {{anomaly}} and its content throughout the reclassification.",
     "A restructure fires only for a datum that both falls below `fit_threshold` and has survived validation.",
-    "Accommodation creates {{category}}s admitting the {{anomaly}}; reshaping it to fit is assimilation."
+    "Accommodation changes the {{category}} system so that it admits the {{anomaly}} as recorded. Reshaping the {{anomaly}} to fit is assimilation."
   ],
   "preconditions": [
     "The observation has passed the stated validation and scores below fit_threshold in the original classification."
   ],
   "postconditions": [
-    "At least one new category admits the original observation."
+    "The revised classification admits the original observation at or above fit_threshold."
   ],
   "_meta": {
     "tier": 1,
@@ -32,6 +33,11 @@
     ],
     "related": [
       "MandatoryAbstraction"
+    ],
+    "situations": [
+      "My filing folders don't suit these new documents, so the folders need rethinking.",
+      "A confirmed odd case fits none of the agent's labels, so the labels must change.",
+      "We added a new category for every outlier, and now the taxonomy is useless."
     ]
   },
   "parameters": [
@@ -42,16 +48,16 @@
       "description": "Classification confidence below which a validated datum counts as unclassifiable."
     }
   ],
-  "sema_id": "sema:OntologyAdapt#mh:SHA-256:059f6238bc28a01e080143e75924b295ad10f1003fd5060368204b8e3cc38842",
-  "sema_ref": "OntologyAdapt#059f",
-  "sema_stub": "059f",
+  "sema_id": "sema:OntologyAdapt#mh:SHA-256:6e746d0445b2c198d2a7b0c77e8eb42d6977bc17ee64ad401a6bf09a3a07497e",
+  "sema_ref": "OntologyAdapt#6e74",
+  "sema_stub": "6e74",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "anomaly": "sema:Anomaly#mh:SHA-256:b57cb12eb8ddd02d40f16420b4fcc2c120fa5a14bfc13f3f0259cf9e9dc90140",
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:41f57b86d2deea53dbd3cf215fab523be8e0902dcf16665a6c419a6cafe430e5"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "anomaly": "sema:Anomaly#mh:SHA-256:156e7d1a4c03c60c29d5ca73f8391172547336166cca09cd8487ba0f26f6a990",
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:58271098f122b1ed254f4fcd09122b16f6993b2d024a911d42ac09ca65ffbbf8"
     }
   },
   "sema_layer": "Mind",

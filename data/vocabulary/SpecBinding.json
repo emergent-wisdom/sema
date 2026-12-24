@@ -6,7 +6,7 @@
     "Exactly one source is authoritative for each rule, and its version is pinned.",
     "For each rule, identify implementation and tests where present. Record missing implementation, choices left open and departures in the ledger. A test alone never establishes implementation.",
     "Every part of the implementation that the binding's stated criterion marks as consequential maps to a rule or to a recorded implementation choice.",
-    "A change to the pin or to a mapped part of the implementation triggers the map check before the change is accepted."
+    "Run the map check before accepting a change to the pin, to the criterion for consequential parts, to a mapped part or to any added or altered part that the criterion marks as consequential."
   ],
   "failure_modes": [
     "Floating pin: the implementation cites the specification without a version, so a later edit silently changes what it claims to implement.",
@@ -27,16 +27,21 @@
     ],
     "supersedes": [
       "sema:SpecBinding#mh:SHA-256:16e5d03844bf2b95629b6fedc9f9067d2611a701431dc6f933395e7f0911f2e5"
+    ],
+    "situations": [
+      "Which revision of the drawing was this cabinet built from, and where does it differ?",
+      "Our protocol code has behaviour no clause in the standard explains.",
+      "The code claims to follow the standard, but the standard was edited after we wrote it."
     ]
   },
-  "sema_id": "sema:SpecBinding#mh:SHA-256:fb6b08f6d6cb6bb6f281bd087b35ed2e50584c414af4850f5e5ca755c34ee58e",
-  "sema_ref": "SpecBinding#fb6b",
-  "sema_stub": "fb6b",
+  "sema_id": "sema:SpecBinding#mh:SHA-256:12cae8cf16483eb887ec1fdbbf0db655c3c600214a5327fbeab84d9834ef9dcd",
+  "sema_ref": "SpecBinding#12ca",
+  "sema_stub": "12ca",
   "dependencies": {
     "references": {
-      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:c88cacb82947d75c5bdb8e813a46324e9bb462c8a8351289952b786e8d7c60fa",
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6",
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:67520b8f6f2c2d42c20dedb705d8408192b1891914199b14d2c3706520b217c4",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52",
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

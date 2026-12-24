@@ -24,14 +24,22 @@
       "Sunsetkind",
       "Mirrorbloom"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Labelloop#mh:SHA-256:1bb27d04737c867a07deebc0e5bcc15a79a20b3e6ab94d20bc8ae8685e651d48"
+    ],
+    "situations": [
+      "Called a troublemaker early, the boy was watched constantly and began acting out.",
+      "A credit model marks people risky, raising their costs and making default likelier.",
+      "Teachers cite the gifted group's results as proof the original selection was accurate."
+    ]
   },
-  "sema_id": "sema:Labelloop#mh:SHA-256:1bb27d04737c867a07deebc0e5bcc15a79a20b3e6ab94d20bc8ae8685e651d48",
-  "sema_ref": "Labelloop#1bb2",
-  "sema_stub": "1bb2",
+  "sema_id": "sema:Labelloop#mh:SHA-256:513c1e20ab429200bc886c24b048e5e164140ada6e9f74408d929635f6177693",
+  "sema_ref": "Labelloop#513c",
+  "sema_stub": "513c",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Mind",

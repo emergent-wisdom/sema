@@ -9,7 +9,7 @@
   "invariants": [
     "Defer only if some plausible outcome changes the action and the expected value of the information exceeds the cost of waiting.",
     "{{state}} preservation: {{context}} is saved for resumption.",
-    "Specify both a monitored wake condition and a deadline for resuming the decision."
+    "Specify both a monitored wake condition and a deadline that resumes the decision while it can still be acted on."
   ],
   "preconditions": [
     "{{task}} is not urgent"
@@ -29,19 +29,24 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Should I book the venue now or wait until Friday when guest numbers are confirmed?",
+      "The agent lacks test results, so it parks the choice with a trigger and a cutoff.",
+      "We said we'd decide later, but nobody set a date and the offer expired."
     ]
   },
-  "sema_id": "sema:Defer#mh:SHA-256:a76632d18a665925e473805a4d0cca7c4b184acde7b397e1676e2e6611c62e36",
-  "sema_ref": "Defer#a766",
-  "sema_stub": "a766",
+  "sema_id": "sema:Defer#mh:SHA-256:5cb0a0e21bcb800a5ef4380e00b071d24df050a165491ecbbc6a14dad43e178f",
+  "sema_ref": "Defer#5cb0",
+  "sema_stub": "5cb0",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
-      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:e4c5a305bc920e1773c89f962fc97c46485bb9ea66e7534d3dc5420db9693e41",
-      "prioritize": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:29e030af8492e194018e3ea035a047048c4ac13745d9f6ce5b572d079e2d9155",
+      "prioritize": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Mind",

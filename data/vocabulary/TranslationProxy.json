@@ -3,10 +3,10 @@
   "mechanism": "Bridge two interfaces. Use {{translate}} to convert a request {{message}} to the target {{protocol}} and map the response back. Use {{compare}} on corresponding fields and {{ontology_handshake}} where shared mappings need agreement.",
   "gloss": "Protocol adaptation wrapper",
   "failure_modes": [
-    "Lossy translation."
+    "An unmapped or inexactly mapped field changes the meaning of a request or reply that still passes its type checks."
   ],
   "invariants": [
-    "Preserve the intended meaning in both directions. Report unmappable content without silently replacing or omitting it.",
+    "Preserve the intended meaning in both directions. Report unmappable content without silently replacing or omitting it. Withhold a request when unmapped content would change what it asks the target to do.",
     "Use the declared types in both directions. Bind responses to the originating request."
   ],
   "preconditions": [
@@ -14,7 +14,7 @@
     "Target {{protocol}} B"
   ],
   "postconditions": [
-    "Deliver the converted request and return its corresponding translated response, or report a mapping or exchange failure."
+    "Deliver the converted request and return its corresponding translated response, or report a mapping or exchange failure. A failure report says whether the request may have reached the target."
   ],
   "_meta": {
     "tier": 1,
@@ -28,23 +28,28 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "An interpreter sits between two callers who speak different languages, relaying both ways.",
+      "Our new agent must talk to a legacy service through an adapter in between.",
+      "The gateway dropped an unsupported field, and the request still passed type checks."
     ]
   },
-  "sema_id": "sema:TranslationProxy#mh:SHA-256:c0394e6821e058c55ea08323fd75c4ea107c576f38440d6fedc35c5b645c774a",
-  "sema_ref": "TranslationProxy#c039",
-  "sema_stub": "c039",
+  "sema_id": "sema:TranslationProxy#mh:SHA-256:c79a488eec8ad5780427e2da30842f4712b678a43fea964fdc14cfca0bd14552",
+  "sema_ref": "TranslationProxy#c79a",
+  "sema_stub": "c79a",
   "signature": [
     "Translate(Protocol)"
   ],
   "dependencies": {
     "composes_with": {
-      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25"
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf"
     },
     "references": {
-      "compare": "sema:Compare#mh:SHA-256:15a079e73bd3c280efbe2b35ab4b082b2302ab65e5dd5eb1c4fba1a5f554cebe",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:41f57b86d2deea53dbd3cf215fab523be8e0902dcf16665a6c419a6cafe430e5",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "compare": "sema:Compare#mh:SHA-256:5ce79c32e85f316115cd36578755e3dc52effa37b65ae6f4b4880a500a37bdaa",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:58271098f122b1ed254f4fcd09122b16f6993b2d024a911d42ac09ca65ffbbf8",
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Society",

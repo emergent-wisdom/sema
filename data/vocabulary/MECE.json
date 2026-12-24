@@ -27,6 +27,11 @@
         "type": "string",
         "description": "The single dimension this level partitions along.",
         "pattern": "\\S"
+      },
+      "share_measure": {
+        "type": "string",
+        "description": "How the share assigned to Other is measured, such as probability or revenue. Member count applies when absent.",
+        "pattern": "\\S"
       }
     }
   },
@@ -39,7 +44,7 @@
   ],
   "invariants": [
     "At a given level, every pair of distinct subsets has empty intersection.",
-    "The union of the subsets equals the declared universe. The share assigned to Other is at most misc_tolerance, with zero share for an empty universe.",
+    "The union of the subsets equals the declared universe. The share of that universe assigned to Other is at most misc_tolerance, measured by member count or by another declared measure, with zero share for an empty universe.",
     "The subsets at a level partition along a single stated dimension."
   ],
   "parameters": [
@@ -53,7 +58,7 @@
       "name": "misc_tolerance",
       "type": "Float",
       "range": "[0.0, 0.1]",
-      "description": "Maximum fraction of members assigned to the Other subset at this level."
+      "description": "Maximum share of the universe assigned to the Other subset at this level, by member count unless another measure is declared."
     }
   ],
   "_meta": {
@@ -70,11 +75,16 @@
     "supersedes": [
       "sema:MECE#mh:SHA-256:da19e78dcf447f07e12eca8703f1992fe96f3b0d9b06d42dc349e11dad4ad23f",
       "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78"
+    ],
+    "situations": [
+      "Our household budget categories overlap, and some expenses fit nowhere.",
+      "Every support ticket should land in exactly one bucket, with none left over.",
+      "Half the survey answers ended up under miscellaneous, so the categories explain little."
     ]
   },
-  "sema_id": "sema:MECE#mh:SHA-256:197b8bdeeb8281c6d175136c20368a347768135717d2c0e828c035d1085afb61",
-  "sema_ref": "MECE#197b",
-  "sema_stub": "197b",
+  "sema_id": "sema:MECE#mh:SHA-256:df36ded9a936be73e19bbaf2e40257580300d447bfe661cdded206bc39eaad1d",
+  "sema_ref": "MECE#df36",
+  "sema_stub": "df36",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

@@ -1,6 +1,6 @@
 {
   "handle": "Yield",
-  "mechanism": "When {{overlap}} fails, both parties declare Flex (permitted concession) and Weight (importance). The {{system}} computes the agreed Yield-Ratio. Apply a feasible concession by the lower-weight party and record the debt owed to it in the {{ledger}}.",
+  "mechanism": "When {{overlap}} fails, both parties agree a common weight scale and a ratio rule, then declare Flex (permitted concession) and Weight (importance). The {{system}} computes the Yield-Ratio under that rule. Apply a feasible concession by the lower-weight party and record what was conceded and the debt owed to that party in the {{ledger}}.",
   "gloss": "Weighted negotiation concession with deferred debt ledger",
   "failure_modes": [
     "Weight inflation: a party overstates importance to win the ratio.",
@@ -8,9 +8,9 @@
     "Hard constraints genuinely indistinguishable from strategic intransigence."
   ],
   "invariants": [
-    "Both sides declare Flex and Weight before the Yield-Ratio is computed.",
+    "Both sides agree a common weight scale and a ratio rule, then declare Flex and Weight before the Yield-Ratio is computed.",
     "Only a strictly lower-weighted preference may cede and only within its declared Flex. Report no yield on a tie or when no such concession is feasible.",
-    "For every concession, record the beneficiary as debtor and the conceding party as creditor in the {{ledger}}.",
+    "For every concession, record in the {{ledger}} what was conceded, with the beneficiary as debtor and the conceding party as creditor.",
     "The concession is final for this negotiation; reciprocity runs through the {{ledger}}, not retraction."
   ],
   "_meta": {
@@ -26,19 +26,24 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "You care more about this holiday, so I'll give in, but you owe me.",
+      "Two agents want the same server slot, so who backs down and gets future credit?",
+      "Every department rates its request as critical, so nobody gives ground in budget talks."
     ]
   },
-  "sema_id": "sema:Yield#mh:SHA-256:f0477c050eed373fe83eaab0268a29766f8f632bdf2475c2b24695fb92628302",
-  "sema_ref": "Yield#f047",
-  "sema_stub": "f047",
+  "sema_id": "sema:Yield#mh:SHA-256:86d5cceed6a7a192da72e521c2007818edc04820cee82e7acb04478db78d272a",
+  "sema_ref": "Yield#86d5",
+  "sema_stub": "86d5",
   "preconditions": [
     "A durable {{ledger}} is available to record the debt"
   ],
   "dependencies": {
     "references": {
-      "ledger": "sema:Ledger#mh:SHA-256:0194b1d31783d912d2fe100cae83adf10d215e0548c6a22787b005ab02365713",
-      "overlap": "sema:Overlap#mh:SHA-256:9458fe67b10c13923876ac5a94982af7be4d5c750265e450d64852c2e91e12a7",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "ledger": "sema:Ledger#mh:SHA-256:96a37c02f01bb6270f685a1d7eddfe2fd3f7478f3fcb227bea7b5fc0d880d5f0",
+      "overlap": "sema:Overlap#mh:SHA-256:e4e727cad67148a87e71915ddef5d4c2313a3b700d0d3cb39ba2f3dd34acf625",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

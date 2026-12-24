@@ -100,17 +100,23 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(args[j], f"a[{j}]" + (" != 0" if kind == "bool" else ""))
                 names.append(fn)
         self.assertEqual(len(cases), len(set(names)))
-        self.assertEqual(len(cases), 642 + 184 + 173)
+        self.assertEqual(len(cases), 643 + 184 + 173)
 
     def test_claim_data_and_routing(self):
         catalog = list(map(json.loads, self.data["claims.jsonl"].splitlines()))
         words = list(map(json.loads, self.data["bootstrap.jsonl"].splitlines()))
         links = list(map(json.loads, self.data["claim-links.jsonl"].splitlines()))
-        self.assertEqual(len(catalog), 815)
-        self.assertEqual(len(links), 876)
-        self.assertEqual(sorted(row["route"] for row in catalog), list(range(815)))
+        self.assertEqual(len(catalog), 816)
+        self.assertEqual(len(links), 877)
+        self.assertEqual(sorted(row["route"] for row in catalog), list(range(816)))
         self.assertIn(build.sha(self.data["claims.jsonl"]), self.dispatch)
         self.assertIn(build.sha(self.data["claim-links.jsonl"]), self.dispatch)
+        reviews = self.data["claim-reviews.jsonl"]
+        self.assertIn(build.sha(reviews), self.dispatch)
+        self.assertEqual(
+            [json.loads(line)["claim"] for line in reviews.splitlines()],
+            [item["rule"]["id"] for item in catalog],
+        )
         profiles = {link["claim"]: link for link in links if "variant_sha256" in link}
         extra = build.claim_rules.edition()[2]
         for entry in catalog:

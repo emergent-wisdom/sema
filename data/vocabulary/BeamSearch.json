@@ -11,7 +11,7 @@
       "name": "beam_width",
       "type": "Integer",
       "range": "positive integers",
-      "description": "Number of parallel paths to keep"
+      "description": "Maximum number of active candidates kept after each selection"
     }
   ],
   "_meta": {
@@ -29,17 +29,25 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "There are too many possible routes, so only the best five stay alive each round.",
+      "A decoder keeps several top-scoring partial sentences instead of committing to just one.",
+      "The winning option looked weak early and got pruned before it could prove itself."
     ]
   },
-  "sema_id": "sema:BeamSearch#mh:SHA-256:fed2bfd27f564a0d717200f6f9861c3a72329fbde7a7442bcec687b1562a303a",
-  "sema_ref": "BeamSearch#fed2",
-  "sema_stub": "fed2",
+  "sema_id": "sema:BeamSearch#mh:SHA-256:d76ae9648e0bfb493b07b1b3ce70bfb056c9e29c0b0496e932d0b66bf4e7ec6f",
+  "sema_ref": "BeamSearch#d76a",
+  "sema_stub": "d76a",
+  "failure_modes": [
+    "Pruning can discard the best or only solution. An empty frontier after pruning cannot by itself rule out a solution."
+  ],
   "dependencies": {
     "references": {
-      "queue": "sema:Queue#mh:SHA-256:246d65694ecf89494fd88a27c0ff018ba520a04d4527d307527f6c0e58a4ceb6",
-      "rank": "sema:Rank#mh:SHA-256:3601765a5667175dcd23f4ed2e6a3208d9c19b9942483dfb14f0cca27e1f9721",
+      "queue": "sema:Queue#mh:SHA-256:2a15af694453b3a4cc6fafe49e520aaa3b0905b1daf6c87f91943b20833d83f1",
+      "rank": "sema:Rank#mh:SHA-256:134c5fdd527623f4f2af0dba32e746e6a8623f63da6cdfb68e38eb875553f7b8",
       "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515"
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c"
     }
   },
   "sema_layer": "Mind",

@@ -18,6 +18,11 @@
     ],
     "related": [
       "Ruleflip"
+    ],
+    "situations": [
+      "Halfway through the board game, someone wants to change how winning works.",
+      "Which exact version of the firewall policy was this traffic checked against?",
+      "The contest conditions were quietly edited after entries had already been judged."
     ]
   },
   "data_schema": {
@@ -43,12 +48,12 @@
   "invariants": [
     "Immutable once bound: a change is a new RuleSet, not an edit to the one already committed to."
   ],
-  "sema_id": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01",
-  "sema_ref": "RuleSet#e54f",
-  "sema_stub": "e54f",
+  "sema_id": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c",
+  "sema_ref": "RuleSet#bde2",
+  "sema_stub": "bde2",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0"
     }
   },
   "sema_layer": "Infrastructure",

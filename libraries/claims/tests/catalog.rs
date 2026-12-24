@@ -3,6 +3,31 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[test]
+fn review_cases_match_the_recorded_interpretations() {
+    let library = Library::bundled().unwrap();
+    let mut reviewed = BTreeSet::new();
+    for line in include_str!("../reviews.jsonl").lines() {
+        let item: Value = serde_json::from_str(line).unwrap();
+        let id = item["claim"].as_str().unwrap();
+        assert!(reviewed.insert(id.to_owned()));
+        for (case, expected) in [("accept", true), ("reject", false)] {
+            let query = json!({"claim":id,"inputs":item[case]["inputs"]});
+            let result = library.check(&query.to_string(), false).unwrap();
+            assert_eq!(result["predicate_result"], expected, "{id} {case}");
+            assert_eq!(result["missing"], json!([]));
+        }
+    }
+    assert_eq!(reviewed.len(), library.claims().count());
+    for line in include_str!("regressions.jsonl").lines() {
+        let case: Value = serde_json::from_str(line).unwrap();
+        let query = json!({"claim":case["claim"],"inputs":case["inputs"]});
+        let result = library.check(&query.to_string(), false).unwrap();
+        assert_eq!(result["predicate_result"], case["expected"], "{case}");
+        assert_eq!(result["missing"], json!([]));
+    }
+}
+
+#[test]
 fn positive_and_negative_evidence_for_every_claim() {
     let library = Library::bundled().unwrap();
     let mut cases: BTreeMap<String, BTreeSet<bool>> = BTreeMap::new();

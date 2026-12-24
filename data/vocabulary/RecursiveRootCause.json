@@ -25,6 +25,11 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "The basement flooded because the pump died, but why did the pump die?",
+      "An outage investigation keeps asking why until it reaches something the team can fix.",
+      "We blamed one chain of events when several causes had combined."
     ]
   },
   "sema_id": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710",

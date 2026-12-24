@@ -18,11 +18,17 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "A person, a script or a model could handle this job through the same interface.",
+      "A dispatcher needs interchangeable workers that declare their abilities and accept subtasks identically.",
+      "The worker advertised self-checking, but that function fails whenever anyone calls it."
     ]
   },
   "invariants": [
     "Expose callable Manifest and Execute through the common interface. Support every advertised optional surface and report unavailability explicitly.",
-    "Recursion: Solver must accept sub-tasks via the same Interface it exposes."
+    "Recursion: Solver must accept sub-tasks via the same Interface it exposes.",
+    "Execute returns a {{solution}} only on success. A failed, partial or stopped attempt returns an explicit result saying so."
   ],
   "failure_modes": [
     "Interface Non-Compliance: Solver omits Manifest or Execute, or advertises an optional Consult, Verify, or Feedback surface it cannot provide.",
@@ -31,29 +37,29 @@
   "signature": [
     "Solver(Task)"
   ],
-  "sema_id": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
-  "sema_ref": "PolymorphicSolver#6293",
-  "sema_stub": "6293",
+  "sema_id": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+  "sema_ref": "PolymorphicSolver#a7cd",
+  "sema_stub": "a7cd",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "card": "sema:Card#mh:SHA-256:f928d99fc955a30c57a508eb3a5019cf1738b29f17872a1e252ba9f76a0064bb",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:e4bd059fc28ba1debf94d85929ca57b43f1ce1e270d495ef1f1e6e61e2a8a2ec",
-      "reason": "sema:Reason#mh:SHA-256:46167a07e25221e753a0582209ee13ffc818e81218b6c3055b83c83f94238135",
-      "reflexion": "sema:Reflexion#mh:SHA-256:9df83c27bc56edaaf4018369f76bd9b94e5122c880de9b5d19872ac7506762e7",
-      "socratic_loop": "sema:SocraticLoop#mh:SHA-256:d6a1f798c9a993cc37783a27044ee473f84c20bf86f28cbe526d3c97cbb667e0",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:6c217495c9210097a85b08339e3bf9b61e6183b4a62e50c52e33949824e03d61",
-      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:d43e3202326b8872bd9c7426a61d05af95ae9e99b99be090411d34755b32d515",
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "card": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:e990965d7cbe4a126ec29a88f4b198a8744bac98abab27ce04337691257067bf",
+      "reason": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42",
+      "socratic_loop": "sema:SocraticLoop#mh:SHA-256:0ac53f3f3c4c2bbbe455bb977891fef337b958f721ef9770cb7288daaccf6cf6",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:2d7f9e7bcde8a501cd9c1d95653c45ecf19249a25eed30e431aad93a126f4837",
+      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:dd7c7d25ee82ce3fefb45529e9d84777952f63d7e51cb9d9acc35c7ae8df7c14",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     },
     "yields": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Infrastructure",

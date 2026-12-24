@@ -1,7 +1,7 @@
 {
   "handle": "Solution",
-  "mechanism": "A recursive {{work}} unit that contains an output {{artifact}}, provenance identifying its creator and creation time, and a reference to its originating {{task}}. Composite solutions also record a component {{tree}} of the sub-solutions used to generate them; omission of that tree denotes a leaf. It is the verifiable output container validated against the task's acceptance criteria.",
-  "gloss": "The fractal unit of completed work",
+  "mechanism": "The attributed output of {{work}} on a {{task}}. It contains an {{artifact}}, its creator, the creation time and a reference to the task. A composite solution records a {{tree}} of its components. A leaf omits the tree. A candidate may await assessment against the task\u2019s acceptance criteria.",
+  "gloss": "Attributed output produced for a task",
   "failure_modes": [
     "Orphaned {{artifact}}: Solution does not reference a valid {{task}} ID.",
     "Broken Lineage: a composite Solution references a sub-solution whose verification fails.",
@@ -17,7 +17,7 @@
     "{{task}} ID is valid"
   ],
   "postconditions": [
-    "Solution sealed and ready for transport"
+    "When finalized, the Solution is sealed and ready for transport."
   ],
   "_meta": {
     "tier": 1,
@@ -31,6 +31,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Whose homework is this, which assignment does it answer, and when was it done?",
+      "Several agents submit candidate patches, each needing an author and a link to its ticket.",
+      "A finished design turned up with nothing linking it to any request."
     ]
   },
   "data_schema": {
@@ -86,17 +91,17 @@
       }
     }
   },
-  "sema_id": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-  "sema_ref": "Solution#60dd",
-  "sema_stub": "60dd",
+  "sema_id": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+  "sema_ref": "Solution#235f",
+  "sema_stub": "235f",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c",
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Infrastructure",

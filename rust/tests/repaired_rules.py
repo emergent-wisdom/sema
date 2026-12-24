@@ -13,7 +13,7 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
-from interop import RATTLE, compact_json, compiler_catalog, peer
+from interop import RATTLE, compact_json, compiler_catalog, peer, prior_edition
 
 MAX = (1 << 32) - 1
 # Hashes from the parent and the earlier private review candidate. Rebuild
@@ -44,18 +44,47 @@ LIBRARIES = {
 def check_rebindings(tool, rules, passing):
     """Check all former Bootstrap definitions and rule IDs at the live protocol."""
     compiled = {r["handle"]: r for r in map(json.loads, compiler_catalog().splitlines())}
-    assert compiled.keys() == rules.keys()
-    moved = 0
-    for name, row in rules.items():
+    before = {r["handle"]: r for r in map(json.loads, prior_edition()[0].splitlines())}
+    assert compiled.keys() == before.keys()
+    assert rules.keys() == before.keys() | {"ObjectionWindow"}
+    assert "ObjectionWindow" not in before
+    moved = updated = repinned = 0
+    for name in before:
+        row = rules[name]
         historical = compiled[name]
         ref = row["variant"]["ref"]
+        previous = before[name]
+        prior_ref = previous["variant"]["ref"]
+        if prior_ref != ref:
+            repinned += 1
+            previous_id = previous["variant_sha256"]
+            former = tool(
+                "handshake",
+                ref=prior_ref,
+                mode="strict",
+                your_canonicalization=3,
+                your_variant=previous_id,
+            )
+            assert former["verdict"] == "HALT", name
+            tool("check", ref=prior_ref, inputs=passing[name], your_variant=previous_id, error=True)
+        if row != previous:
+            updated += 1
+            earlier = previous["variant_sha256"]
+            stale = tool(
+                "handshake", ref=ref, mode="strict", your_canonicalization=3, your_variant=earlier
+            )
+            assert stale["verdict"] == "CONTRACT_MISMATCH" and not stale["variant_checked"], name
+            tool("check", ref=ref, inputs=passing[name], your_variant=earlier, error=True)
         prior = historical["variant"]["ref"]
-        if prior == ref:
-            assert row == historical
+        if prior == prior_ref:
+            assert previous == historical
             continue
         moved += 1
         old_id = historical["variant_sha256"]
-        assert row["variant"] == {**historical["variant"], "ref": ref}
+        assert previous["variant"] == {**historical["variant"], "ref": prior_ref}
+        if prior == ref:
+            # A restored definition may carry a different rule, checked above.
+            continue
         strict = dict(mode="strict", your_canonicalization=3, your_variant=old_id)
         stale = tool("handshake", ref=prior, **strict)
         assert stale["verdict"] == "HALT", name
@@ -75,7 +104,20 @@ def check_rebindings(tool, rules, passing):
         your_variant="482cc561795ac13aaedc0972e654e1ef17f0d8cdc4d1d538fd2a714694ac4047",
     )
     assert former["verdict"] == "CONTRACT_MISMATCH" and not former["variant_checked"]
-    print(f"Rejected {moved} obsolete Bootstrap definitions and stale rule bindings.")
+    before_review = tool(
+        "handshake",
+        ref="catalog",
+        mode="strict",
+        your_hash=root["catalog_root"],
+        your_scheme=root["catalog_root_scheme"],
+        your_canonicalization=3,
+        your_variant="e53138d0c7c2cd0943f2bd4fe518354c14830ca06bb3078c06b35d86ed6eb61b",
+    )
+    assert before_review["verdict"] == "CONTRACT_MISMATCH" and not before_review["variant_checked"]
+    print(
+        f"Checked {moved} historical migrations. Refused {repinned} superseded definitions "
+        f"and {updated} pre-review profile bindings."
+    )
     return compiled
 
 
@@ -88,16 +130,16 @@ def check_migration(tool, library, rules, passing, changes):
         prior = []
         refused = set()
         schemas = set()
-        for h, row in rules.items():
+        for h, checkpoint in compiled.items():
+            row = rules[h]
             ref = row["variant"]["ref"]
             new = row["variant_sha256"]
-            checkpoint = compiled[h]
             original = checkpoint["variant_sha256"]
             compiled_ref = checkpoint["variant"]["ref"]
             delta = revised.get(h)
             if delta:
                 assert delta["ref"] == compiled_ref and delta["review"].strip()
-                assert row["variant"]["inputs"] == delta["inputs"]
+                assert checkpoint["variant"]["inputs"] == delta["inputs"]
                 assert original == delta["variant_sha256"] != delta["previous_variant_sha256"]
                 old = delta.get(f"{edition}_variant_sha256", delta["previous_variant_sha256"])
                 old_inputs = delta.get(f"{edition}_inputs", delta["previous_inputs"])
@@ -189,7 +231,7 @@ def check_arithmetic(check):
                 n_denominator=b,
                 n_reverse_numerator=c,
                 n_reverse_denominator=d,
-                spread=False,
+                no_spread_agreed=True,
                 reverse_quoted=False,
             )
     for n in (1, 2, 3, 4, 33, 3000001, MAX - 1, MAX):
@@ -222,7 +264,8 @@ def check_decisions(check):
                 "TruthseekingProtocol",
                 reuse == all(flags) and escalate != reuse,
                 record_present=hit,
-                n_request_id=5,
+                n_requested_claim=5,
+                n_valid_from=50,
                 n_cached_claim=5 if claim else 6,
                 n_scope=2,
                 n_cached_scope=2 if scope else 3,
@@ -236,24 +279,26 @@ def check_decisions(check):
 
 
 def check_gates(check):
-    # Independently enumerate the allowed final states, including a clean
-    # rejection for a reason outside the four named fault signals.
-    for flags in product((False, True), repeat=6):
-        error, timeout, ambiguous, partial, rejected, succeeded = flags
-        for effects in (0, 1):
-            allowed = {(True, False, 0)}
-            if not any(flags[:4]):
-                allowed.update({(False, True, 0), (False, True, 1)})
+    # Denial can be correct even when earlier effects are still uncertain.
+    # It must report their status. No missing decision can authorize success.
+    for flags in product((False, True), repeat=5):
+        error, timeout, ambiguous, partial, missing = flags
+        allowed = {(True, False, True)}
+        if not any(flags):
+            allowed.update({(False, True, False), (False, True, True)})
+        for outcome in product((False, True), repeat=3):
+            rejected, succeeded, reported = outcome
             check(
                 "FailClosed",
-                (rejected, succeeded, effects) in allowed,
-                error_seen=error,
-                timed_out=timeout,
-                ambiguous=ambiguous,
-                partial_failure=partial,
+                outcome in allowed,
+                terminal_error=error,
+                terminal_timeout=timeout,
+                terminal_ambiguity=ambiguous,
+                terminal_partial_failure=partial,
+                decision_missing=missing,
                 rejected=rejected,
                 succeeded=succeeded,
-                n_residual_effects=effects,
+                residual_status_reported=reported,
                 n_attempts=1,
                 bounded_retry=False,
             )
@@ -264,11 +309,12 @@ def check_gates(check):
             if acted:
                 valid = valid and approved and (not challenge or (matched and bound))
         else:
-            valid = timeout and not acted and not approved
+            # A reply arriving after the recorded timeout cannot authorize action.
+            valid = timeout and not acted
         check(
             "HumanApprove",
             valid,
-            answered=answered,
+            timely_reply=answered,
             timed_out=timeout,
             affirmative_reply=approved,
             proceeded=acted,
@@ -277,8 +323,8 @@ def check_gates(check):
             challenge_bound_to_request=bound,
             n_wait_ms=1000,
             n_timeout_ms=1000,
-            decision_logged=answered,
-            timestamp_and_rationale_logged=answered,
+            outcome_logged=True,
+            timestamp_and_rationale_logged=True,
         )
 
     # Reconstruct a three-node trace. Each condition concerns actual named
@@ -294,7 +340,7 @@ def check_gates(check):
             all(flags),
             n_nodes=len(roles),
             n_nodes_on_root_contract=len(roles),
-            n_nodes_passing_all_five_probes=len(tested),
+            n_nodes_meeting_declared_contract=len(tested),
             n_expansions=len(steps),
             n_expansions_with_prior_marginal_approval=len(approved),
             n_specializations=len(steps),
@@ -327,11 +373,15 @@ def check_ratios(check):
                 "MentalSim",
                 capped,
                 n_cost_fraction_bps=bps,
-                n_real_cost=base,
+                n_declared_stake=base,
                 n_simulation_cost=value,
             )
             check(
-                "Build", capped, n_cost_fraction_bps=bps, n_full_commitment_cost=base, n_cost=value
+                "Build",
+                0 < ratio < 1 and cost <= ratio,
+                n_cost_fraction_bps=bps,
+                n_full_commitment_cost=base,
+                n_cost=value,
             )
             check(
                 "ComputeBudget",
@@ -355,6 +405,43 @@ def check_ratios(check):
                 n_tokens_after=value,
                 n_min_reduction_bps=bps,
             )
+
+
+def check_topology(check):
+    """Derive genuine summaries from all directed graphs on up to four vertices."""
+    summaries = set()
+    for size in range(1, 5):
+        vertices = range(size)
+        mask = (1 << size) - 1
+        for bits in range(1 << (size * size)):
+            edges = [(bits >> (i * size)) & mask for i in vertices]
+            reach = edges.copy()
+            for k in vertices:
+                for i in vertices:
+                    if reach[i] & (1 << k):
+                        reach[i] |= reach[k]
+            cyclic = any(reach[i] & (1 << i) for i in vertices)
+            degree = max(row.bit_count() for row in edges)
+            incoming = max(sum((row >> i) & 1 for row in edges) for i in vertices)
+            # Relabeling covers every choice of start. Include the start itself.
+            count = (reach[0] | 1).bit_count()
+            summaries.add((size, bits.bit_count(), degree, incoming, count, cyclic))
+
+    for size, edges, degree, incoming, count, cyclic in sorted(summaries):
+        values = dict(
+            n_nodes=size,
+            n_edges=edges,
+            n_max_forward_degree=degree,
+            n_max_in_degree=incoming,
+            n_reachable=count,
+            cyclic=cyclic,
+        )
+        check("Topology", True, n_shape=4, **values)
+        check("Topology", True, n_shape=3 if cyclic else 2, **values)
+        if not cyclic and count == size and incoming <= 1:
+            check("Topology", True, n_shape=1, **values)
+            if degree <= 1:
+                check("Topology", True, n_shape=0, **values)
 
 
 def check_skill_reports(check):
@@ -544,6 +631,7 @@ def check_library(binary, library, directory, count, regression_count):
             check_decisions(check)
             check_gates(check)
             check_ratios(check)
+            check_topology(check)
         else:
             assert covered == rules.keys()
             check_skill_reports(check)
@@ -556,5 +644,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so assertions are active.")
     binary = Path(sys.argv[1]).resolve()
-    check_library(binary, "bootstrap", RATTLE, 642, 668)
+    check_library(binary, "bootstrap", RATTLE, 643, 1240)
     check_library(binary, "agent-skills", RATTLE / "skills", 184, 250)

@@ -13,7 +13,7 @@
       },
       "relationships": {
         "type": "object",
-        "description": "Parent-Child map"
+        "description": "Map from each parent to its direct children"
       },
       "root_id": {
         "type": "string",
@@ -37,18 +37,24 @@
     ],
     "related": [
       "Localhinge"
+    ],
+    "situations": [
+      "Who is above whom in this organization, and does anyone report in a circle?",
+      "Our categories need levels, with broader ones on top and narrower ones underneath.",
+      "The chart shows two departments each sitting above the other, which makes no sense."
     ]
   },
   "invariants": [
-    "Acyclicity: no node is above itself, directly or transitively \u2014 a cycle leaves the ranking undefined.",
-    "Antisymmetry: if A is Upper to B then B is not Upper to A."
+    "No node is above itself, directly or transitively.",
+    "Antisymmetry: if A is Upper to B then B is not Upper to A.",
+    "Every upper node is at a higher level than each node below it in the relation."
   ],
-  "sema_id": "sema:Hierarchy#mh:SHA-256:77a265ea219520db336627a97ace18d2f8f22edcbff257996f46d00e39dcf026",
-  "sema_ref": "Hierarchy#77a2",
-  "sema_stub": "77a2",
+  "sema_id": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7",
+  "sema_ref": "Hierarchy#367f",
+  "sema_stub": "367f",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Infrastructure",

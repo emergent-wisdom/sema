@@ -34,14 +34,19 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Incoming customer calls need to reach billing, repairs or sales depending on the request.",
+      "Which model should handle this query, the coding one, the legal one or the general one?",
+      "The request matched no department and quietly disappeared instead of being reported as undeliverable."
     ]
   },
-  "sema_id": "sema:Route#mh:SHA-256:d8fa17784a71d34da5ac782114d07298718afbab2cf47a283574d1038925150f",
-  "sema_ref": "Route#d8fa",
-  "sema_stub": "d8fa",
+  "sema_id": "sema:Route#mh:SHA-256:28458215996f29a944a169f1ec81dab4dcb626f1f96bd729b0880d885101944d",
+  "sema_ref": "Route#2845",
+  "sema_stub": "2845",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

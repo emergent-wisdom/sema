@@ -1,14 +1,14 @@
 {
   "handle": "PatternSketch",
   "mechanism": "An {{agent}} cites an exact base, marks uncertainty about the fit and states the differences. Identify what would settle the open points.",
-  "gloss": "Progressive formalization of meaning",
+  "gloss": "Cite an exact base as an approximation, with its known differences and uncertainty stated",
   "failure_modes": [
-    "Drift.",
+    "The sketch or its use changes while the listed differences stay the same.",
     "An approximation is silently promoted to full conformance."
   ],
   "invariants": [
     "Treat uncertain tests of fit as advisory for that approximation. Keep unaffected requirements and independent gates in force.",
-    "Explicit Delta: Must list exactly what differs from the canonical base"
+    "List every known difference from the base and name the parts whose fit was not checked. An unmentioned part is claimed to match the base."
   ],
   "preconditions": [
     "Canonical pattern exists"
@@ -28,14 +28,19 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "My curry is roughly grandma's recipe, except for the changes I know about.",
+      "Our protocol mostly follows the published standard, but some parts remain unchecked.",
+      "A rough match to the standard quietly became a claim of full compliance."
     ]
   },
-  "sema_id": "sema:PatternSketch#mh:SHA-256:e2cb7fdc3691eaf790d3e3272ba6d0718d31d7dafb76d207aeee0dc1282d550f",
-  "sema_ref": "PatternSketch#e2cb",
-  "sema_stub": "e2cb",
+  "sema_id": "sema:PatternSketch#mh:SHA-256:4ba8c28350a2b08550858af2d5081ebf68c91ddfb23e5c97917d12dcec86e71c",
+  "sema_ref": "PatternSketch#4ba8",
+  "sema_stub": "4ba8",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68"
     }
   },
   "sema_layer": "Society",

@@ -3,9 +3,10 @@
   "mechanism": "The four-test operator applied as a gate over candidate decompositions. The tests are judged against a provisional claim frame: the outward capability being promised, the purpose of the decomposition, and the range of instances it claims. The frame may be revised, and several frames or carves may coexist for comparison. Each candidate dimension is tested for Necessity (relative to the claimed capability, removing it collapses the parent's promise, as {{parsimony}}'s ablation applied to the split), Independence (it can change or be reimplemented without forcing the same revision in the others; lower coupling, not zero interaction, shown by change propagation, routing overlap and recurrent joint failures) and Universality (every instance in the claimed range contains it; a dimension limited to some implementations may still be a specialization under a narrower claim). The accepted set is then tested for Completeness: addressing all of it yields a functioning instance of the parent for the current promise, and a gap points to a missing axis, interaction or framing assumption. A candidate is accepted only if all three of its tests hold, so strength on one does not offset failure on another; a failed or uncertain candidate may be reframed, tried under a narrower claim, or kept with its verdict and rationale as a labelled alternative in the frontier of the {{archive_serving_frontier}}. Yields a {{decision}}. The tests structure a judgment rather than certify it, so a passing carve is the best-supported current hypothesis, and leakage that later surfaces as downstream failure raises a {{frame_error}} that reopens the carve.",
   "gloss": "Four tests of a decomposition against a stated claim frame: each candidate dimension must pass Necessity, Independence and Universality, and the accepted set must pass Completeness",
   "invariants": [
-    "Every verdict is judged against a stated claim frame: the outward capability promised, the purpose of the decomposition and the range of instances it claims.",
-    "Non-compensatory: a candidate dimension is accepted only if Necessity, Independence and Universality all hold for it.",
-    "Completeness is judged for the accepted set against the current outward promise."
+    "Judge every verdict against a stated frame naming the promise, purpose and range of cases.",
+    "Accept a dimension only when Necessity, Independence and Universality all hold for it.",
+    "Use one version of the frame for the accepted set. Necessity and Independence must hold within that set.",
+    "Accept the carve only when Completeness holds for the entire set against the current promise."
   ],
   "failure_modes": [
     "Frame drift: the claim frame shifts during the carve without being restated, so verdicts judged against different frames are combined.",
@@ -29,19 +30,24 @@
     ],
     "related": [
       "RoutingSanityCheck"
+    ],
+    "situations": [
+      "Are these five parts of good teaching truly essential, separate and present in every case?",
+      "An agent proposes splitting a capability into modules, but two always change together.",
+      "We called the breakdown complete without ever looking for a missing dimension."
     ]
   },
-  "sema_id": "sema:DecompositionGate#mh:SHA-256:089d6b20a104a94052cd3e5ba39b23bbb4ae8fcfffc5da67811aeee7cc3460fb",
-  "sema_ref": "DecompositionGate#089d",
-  "sema_stub": "089d",
+  "sema_id": "sema:DecompositionGate#mh:SHA-256:2972a2cb08c80c19ef44bddd9594b8497add4f795f3af53fcb142fb7e1a25387",
+  "sema_ref": "DecompositionGate#2972",
+  "sema_stub": "2972",
   "dependencies": {
     "references": {
-      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:6e9bd3d74c0bdb9e1455593d9c336ea64d4dfc030ce1f00ebabe21ae220d32c5",
-      "frame_error": "sema:FrameError#mh:SHA-256:8bcc72444d908fb2bc004c6a4150eba32caf46dde28d65884c37fc0569d02bef",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e"
+      "archive_serving_frontier": "sema:ArchiveServingFrontier#mh:SHA-256:8c13232ff22dd104d7d005ae6dcc2bfd8275e839d3ba8d9b60ab54b3fd0cd66c",
+      "frame_error": "sema:FrameError#mh:SHA-256:c9e1d49b5abee95172006fbc1315b0b2425284bfbb0bd846efd483277f4e9abf",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

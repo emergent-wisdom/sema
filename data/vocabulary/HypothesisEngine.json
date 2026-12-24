@@ -19,23 +19,32 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Can software propose explanations, predict results and test them in a repeating loop?",
+      "A debugging agent guesses causes, forecasts what logs should show, then compares.",
+      "The automated research pipeline only publishes experiments that supported its favourite theory."
     ]
   },
-  "sema_id": "sema:HypothesisEngine#mh:SHA-256:dd63f2d893a95cda7d00c538e34008dcbe241e7824d7151fb536c77b677e77e8",
-  "sema_ref": "HypothesisEngine#dd63",
-  "sema_stub": "dd63",
+  "sema_id": "sema:HypothesisEngine#mh:SHA-256:839731f3f37cf87888c8207b60c117ce7eca3b7f50ecc4be601c23ed1c405b7f",
+  "sema_ref": "HypothesisEngine#8397",
+  "sema_stub": "8397",
   "postconditions": [
     "Report the consistency result separately from observed support, contradiction or missing evidence."
   ],
+  "invariants": [
+    "Fix the prediction and the result that would count against it before comparing it with observations.",
+    "Report unfavorable and inconclusive comparisons along with favorable ones. Identify observations used to form the hypothesis and do not present their fit as an independent test."
+  ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "stigmergy": "sema:Stigmergy#mh:SHA-256:1e18ff84194972da3f3bafb5b06208ee49ca4bb86d269c1af8f23ab1a14b16b0",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960",
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "stigmergy": "sema:Stigmergy#mh:SHA-256:cb0519bef6a27f622c1346dca5a1a66607559daf716fba6bee75aa10af96f248",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

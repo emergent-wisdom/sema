@@ -1,17 +1,18 @@
 {
   "handle": "Elect",
-  "mechanism": "Nominate eligible members for an office. Check the {{accept_spec}} for eligibility and obtain each nominee\u2019s consent. Count each valid {{ballot}} under the stated voting rules. When those rules yield a winner, invest that member. Record the holder, powers, term and succession plan in the election {{solution}}. At term end, resignation or authorized recall, follow that plan.",
+  "mechanism": "Nominate eligible members for one or more seats. Check the {{accept_spec}} for eligibility and obtain each nominee\u2019s consent. Count each valid {{ballot}} under the voting rules fixed before voting. Invest each winner those rules yield. Record the holder, powers, term and succession plan of each filled seat in the election {{solution}}. At term end, resignation or authorized recall, follow that plan.",
   "gloss": "Leader nomination \u2192 vote \u2192 succession with term and authority bounds",
   "failure_modes": [
     "No eligible candidate consents to stand.",
-    "Election deadlock (no majority\u2014use runoff or plurality fallback).",
+    "The voting rules yield no winner and provide no runoff or other fallback.",
     "An announcement grants a different term or powers from those voted on.",
     "Succession failure (successor also unavailable\u2014chain or re-elect).",
     "Recall wars (constant removal attempts\u2014raise threshold or cooldown).",
     "Power creep: authorities exercised beyond the powers[] recorded in the Election Result {{solution}}."
   ],
   "invariants": [
-    "Each filled seat has one holder during its term. Elect each seat of a multi-seat body separately.",
+    "A seat has at most one holder at any time. An election that fills several seats records the holder and term of each.",
+    "Fix the voting rules, powers and term of each seat before the first {{ballot}} is cast.",
     "Any member can confirm the announced outcome follows from the {{ballot}}s counted.",
     "Invest only a consenting eligible winner, after meeting the voting rules and any required quorum.",
     "Authority is limited to the powers and active term recorded for that seat."
@@ -21,7 +22,7 @@
     "Voting mechanism"
   ],
   "postconditions": [
-    "Leader identified",
+    "Each filled seat has an identified holder.",
     "The term and succession plan are recorded."
   ],
   "_meta": {
@@ -40,18 +41,23 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Our club must choose a new chair and agree the term and powers first.",
+      "Several agents need one coordinator, and a successor if that leader drops out.",
+      "The winning candidate is now using powers nobody voted to give them."
     ]
   },
-  "sema_id": "sema:Elect#mh:SHA-256:9de0bfee12bb4de00a666f660fa410b20cbd5b8a1c3a0070459d32ceceebc3d5",
-  "sema_ref": "Elect#9de0",
-  "sema_stub": "9de0",
+  "sema_id": "sema:Elect#mh:SHA-256:f65e1830c8e425f8ac24e7bfd3965045802c6548ec9473daa68927a69d0ad32d",
+  "sema_ref": "Elect#f65e",
+  "sema_stub": "f65e",
   "dependencies": {
     "accepts": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "ballot": "sema:Ballot#mh:SHA-256:f60fbe2333c5ee6d77e08e190ff0b8d969501675fa69bc73892dcb7d7837a116"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "ballot": "sema:Ballot#mh:SHA-256:e7d8eaab4b4ff7fbf6cdf7e04ddda2de42682d488dfed847aa0e67d4249e0608"
     },
     "yields": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Society",

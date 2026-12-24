@@ -1,13 +1,13 @@
 {
   "handle": "Award",
   "mechanism": "Prepare a {{contract}} for the exact {{bid}}. Have the parties {{sign}} its terms and place the agreed {{value}} under {{held_release}}. The accepting {{act}} commits the award and changes the {{state}} from negotiation to execution for the appointed {{solver}}.",
-  "gloss": "Acceptance of bid and contract creation",
+  "gloss": "Accept an open bid by committing a signed contract with its agreed value on hold",
   "signature": [
     "Act(Contract)"
   ],
   "invariants": [
     "Commit bid acceptance and contract creation atomically. Authorize execution only on successful finalization of that commit.",
-    "Before finalization, verify every designated party signature on these terms and establish the agreed hold for this award. The hold must still be active at finalization."
+    "Before finalization, verify every designated party signature on these terms and establish the agreed hold for this award. At finalization the bid must still be open and not already accepted, and the hold must still be active."
   ],
   "_meta": {
     "tier": 1,
@@ -23,27 +23,32 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "We picked a contractor's quote, so how do we sign and set the money aside?",
+      "An agent won the job auction, and payment must be in escrow before work starts.",
+      "Work began on the winning offer before signatures and funds were secured."
     ]
   },
-  "sema_ref": "Award#419c",
-  "sema_id": "sema:Award#mh:SHA-256:419cc1efc39e1abd8d5c40a339bf79abeba930cc9f89667232387b9d6db89b06",
-  "sema_stub": "419c",
+  "sema_ref": "Award#43db",
+  "sema_id": "sema:Award#mh:SHA-256:43db8360386417a52a25dab042df4a016b4df5f70f72088734a10d0b1f23c4f8",
+  "sema_stub": "43db",
   "dependencies": {
     "accepts": {
-      "bid": "sema:Bid#mh:SHA-256:30eb1f7dc2d9ca4605692ce5db627864cfe00ff88dde54fc559f9c6c57313551"
+      "bid": "sema:Bid#mh:SHA-256:77de079cf90471d2df2b1994abefbeba6fc597079e7c6d981a58ba3b1d2aba50"
     },
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
-      "held_release": "sema:HeldRelease#mh:SHA-256:836492dc86db82f83dec383b8cc3da68a2083b01abcef90a344437aef6bf9e29",
-      "sign": "sema:Sign#mh:SHA-256:dfddcc3a42d45c38530091e2828d6d9f688766eae18a7ff4be4b26dd5546c798"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "held_release": "sema:HeldRelease#mh:SHA-256:15daba255d411bd6a909025b326057e7feeadb1813993ee4055e95718cc321f9",
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd"
     },
     "references": {
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "yields": {
-      "contract": "sema:Contract#mh:SHA-256:0ac9b8d01e3cda83e152b04c86a7431d0b789acebe9ffeb38c2dfc742944a767"
+      "contract": "sema:Contract#mh:SHA-256:281fcd59a874bc681cc01474c868b611537987bd9de3065493b914c51499e325"
     }
   },
   "sema_layer": "Society",

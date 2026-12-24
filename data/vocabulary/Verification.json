@@ -22,24 +22,35 @@
     ],
     "related": [
       "Leapsettle"
+    ],
+    "situations": [
+      "The seller says the car passed inspection, so does the certificate bear that out?",
+      "An agent claims the build meets the spec. Has anyone tested that claim?",
+      "The report says checked, but not which statement or against what standard."
+    ],
+    "see_also": [
+      {
+        "handle": "SpecIntentCheck",
+        "question": "Our code passes every requirement, but are the requirements what the client wanted?"
+      }
     ]
   },
   "invariants": [
-    "A verification states what it was checked against \u2014 which {{spec}}, or which observation.",
+    "A verification states which assertion was checked, which {{artifact}} it concerns if any, and which {{spec}} or observation it was checked against.",
     "Report the actual {{check}} result unchanged, including Verified, Falsified or Unknown.",
     "The assertion under verification exists before the verification runs."
   ],
-  "sema_id": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb",
-  "sema_ref": "Verification#4160",
-  "sema_stub": "4160",
+  "sema_id": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe",
+  "sema_ref": "Verification#a3be",
+  "sema_stub": "a3be",
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
     },
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6",
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

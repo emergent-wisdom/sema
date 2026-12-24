@@ -15,15 +15,20 @@
       "Mind",
       "Strategy"
     ],
-    "caution": "Built to get critique past the recipient's defensive filtering \u2014 keep it to honest feedback, never to slip content past consent or a safety filter."
+    "caution": "Built to get critique past the recipient's defensive filtering \u2014 keep it to honest feedback, never to slip content past consent or a safety filter.",
+    "situations": [
+      "How can I joke about my boss's endless meetings so the point lands kindly?",
+      "An assistant uses a playful absurd comparison to point out a plan's flaw.",
+      "Everyone laughed at the skit, but nobody realised what it was criticising."
+    ]
   },
-  "sema_id": "sema:Jester#mh:SHA-256:b17c700ddda4fd5dfc4d2c7d22ee0a6245f8aeb9fe6ce6ff76e3e5cf83bf4f65",
-  "sema_ref": "Jester#b17c",
-  "sema_stub": "b17c",
+  "sema_id": "sema:Jester#mh:SHA-256:e2167f87e279bb69830cc6ccc7b52691462cf6d769b2207f1cf1d91ffd60617d",
+  "sema_ref": "Jester#e216",
+  "sema_stub": "e216",
   "dependencies": {
     "references": {
-      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
-      "incongruity": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab"
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290"
     }
   },
   "sema_layer": "Mind",

@@ -13,16 +13,21 @@
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "situations": [
+      "I can't follow the conversation over the clatter and music in this caf\u00e9.",
+      "The agent's context is full of irrelevant logs that bury the one useful error.",
+      "We filtered out the odd readings as irrelevant, but they mattered for this question."
     ]
   },
-  "sema_id": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-  "sema_ref": "Noise#ae14",
-  "sema_stub": "ae14",
+  "sema_id": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+  "sema_ref": "Noise#ae47",
+  "sema_stub": "ae47",
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Physics",

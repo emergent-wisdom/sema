@@ -5,13 +5,14 @@
   "invariants": [
     "Each relation is derived from a stated property of the correct output, from the specification or the domain, and recorded before execution together with how a violation is decided.",
     "A violation is reported with the source inputs, the transformations and every output the relation involves.",
-    "A pass is reported as consistency under the named relations, never as correctness."
+    "A pass is reported as consistency under the named relations on the inputs tried, never as correctness."
   ],
   "failure_modes": [
     "Weak relation: the relation also holds for wrong implementations, for example one any constant output satisfies, so passing proves little.",
     "Relation read off the code: the relation is derived from the implementation's behaviour, so the test cannot disagree with it.",
     "Shared error: the defect changes every related output in the same way, so the relation holds.",
-    "Tolerance creep: numeric relations get tolerances wide enough to hide real violations."
+    "Tolerance creep: numeric relations get tolerances wide enough to hide real violations.",
+    "Vacuous follow-up: the transformation leaves the chosen input effectively unchanged, such as permuting a single row, so the relation holds without testing anything."
   ],
   "_meta": {
     "path": [
@@ -28,15 +29,20 @@
     ],
     "supersedes": [
       "sema:MetamorphicTesting#mh:SHA-256:7129619c60f2d3773b9a985ae4365bf2dbdba782131b9c804e079142656dae9c"
+    ],
+    "situations": [
+      "I can't verify the shortest route, but adding a detour shouldn't make the trip shorter.",
+      "Nobody knows the right simulation output, but shuffling the input rows shouldn't change it.",
+      "The doubled-input check passed, though a function always returning zero would pass too."
     ]
   },
-  "sema_id": "sema:MetamorphicTesting#mh:SHA-256:a63a3cda3a7c5a468b3efcd3ae20989122547509dd98a9d61d172de10664e7a5",
-  "sema_ref": "MetamorphicTesting#a63a",
-  "sema_stub": "a63a",
+  "sema_id": "sema:MetamorphicTesting#mh:SHA-256:777eeb4d433d14bc8e518965506d7a1dd4fedece7b8a7d501ec0ff2ec7aa88fd",
+  "sema_ref": "MetamorphicTesting#777e",
+  "sema_stub": "777e",
   "dependencies": {
     "references": {
-      "empirical_test": "sema:EmpiricalTest#mh:SHA-256:5b76b0ed17c66f5041701506c6c07119cbbd68d760863589e80ec034863f4863",
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
+      "empirical_test": "sema:EmpiricalTest#mh:SHA-256:1bcf1c430bbaed294ae0783baa06b0dc0563900dfba3e12a8ee85490ee62d297",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52"
     }
   },
   "sema_layer": "Infrastructure",

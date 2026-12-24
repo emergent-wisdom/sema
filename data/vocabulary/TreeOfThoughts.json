@@ -1,7 +1,7 @@
 {
   "handle": "TreeOfThoughts",
-  "mechanism": "Apply {{think}} at nodes of a {{tree}} of candidate continuations. Evaluate alternatives to decide what to expand, prune or revisit. An individual path can use {{chain_of_thought}}.",
-  "gloss": "Branching exploration (Macro for Think(Tree))",
+  "mechanism": "Apply {{think}} at nodes of a {{tree}} of candidate continuations. Evaluate alternatives to decide what to expand, prune or revisit. An individual path can use {{chain_of_thought}}. With the outcome, state whether pruning or a limit left continuations unexamined.",
+  "gloss": "Explore branching lines of thought and evaluate which to expand, prune or revisit",
   "parameters": [
     {
       "name": "breadth",
@@ -11,8 +11,8 @@
     },
     {
       "name": "depth",
-      "type": "Integer",
-      "range": "[1, 20]",
+      "type": "PositiveInteger",
+      "range": "unspecified",
       "description": "Maximum path depth in edges from the root for this search."
     }
   ],
@@ -31,21 +31,26 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Several routes could solve this puzzle, and I may need to back up and switch.",
+      "Which of the agent's partial solutions deserve expanding, and which are dead ends?",
+      "The solver committed to its first idea and never went back to alternatives."
     ]
   },
-  "sema_id": "sema:TreeOfThoughts#mh:SHA-256:6b4ce04a4b6f43d3d6d166d3b60fe19eafbe8fb8bddb1a3060dbd975493272e7",
-  "sema_ref": "TreeOfThoughts#6b4c",
-  "sema_stub": "6b4c",
+  "sema_id": "sema:TreeOfThoughts#mh:SHA-256:004a8b6dae081c78aa58544fedb656634feb1af6910e1d16fea1773f6bed73ba",
+  "sema_ref": "TreeOfThoughts#004a",
+  "sema_stub": "004a",
   "signature": [
     "Think(Tree)"
   ],
   "dependencies": {
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:d2a428fe624370880228d83d0dd1cdf10e3515a6d80ab9ae02e09e7a086c2f4a",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
+      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:2990d2897dd2db2db3f3d2d4df5edb53e55ef2bf66794bde5cb7153d1978af0c",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

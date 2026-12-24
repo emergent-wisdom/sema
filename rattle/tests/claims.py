@@ -43,8 +43,8 @@ def cli(binaries, cwd):
         if not error:
             return compare(replies, args)
 
-    assert run("stats")[0]["counts"] == {"bindings": 876, "claims": 815, "mapped_words": 642}
-    assert len(run("list")[0]) == len(run("trees")) == 815
+    assert run("stats")[0]["counts"] == {"bindings": 877, "claims": 816, "mapped_words": 643}
+    assert len(run("list")[0]) == len(run("trees")) == 816
     assert [r["result"]["state"] for r in run("demo")[0]["results"]] == [
         "supported",
         "contradicted",
@@ -54,6 +54,15 @@ def cli(binaries, cwd):
     assert link in [r["link"] for r in run("for", "EffectBarrier")[0]["claims"]]
     assert run("for", link["definition"]) == run("for", "EffectBarrier")
     assert run("lookup", link["claim"]) == run("lookup", "EffectsCountedOnce")
+    for name in ("BeamSearchProfile", "UnanimousInputPreserved", "RollbackSlower"):
+        entry = run("lookup", name)[0]
+        review = run("review", name)[0]
+        assert review == run("review", entry["rule"]["id"])[0]
+        assert review["scope"] == entry["rule"]["scope"]
+        assert {v["binding"] for v in review["links"].values()} == {
+            v["binding"] for v in entry["bindings"]
+        }
+    run("review", link["claim"] + "0", error=True)
     query = {"claim": "EffectsCountedOnce", "inputs": {"required": 0}}
     payload = canonical(query).encode()
     answer = run("check", "-", data=payload)[0]
@@ -77,8 +86,14 @@ def cli(binaries, cwd):
 def exercise(tools):
     fixtures = defaultdict(list)
     path = ROOT / "libraries/claims/tests/examples.jsonl"
-    for case in map(json.loads, path.read_bytes().splitlines()):
-        fixtures[case["claim"]].append(case)
+    for source in (path, path.with_name("regressions.jsonl")):
+        for case in map(json.loads, source.read_bytes().splitlines()):
+            fixtures[case["claim"]].append(case)
+    for review in map(json.loads, (path.parents[1] / "reviews.jsonl").read_bytes().splitlines()):
+        for key, expected in (("accept", True), ("reject", False)):
+            fixtures[review["claim"]].append(
+                {"inputs": review[key]["inputs"], "expected": expected}
+            )
     states = Counter()
     links = set()
     covered = set()
@@ -127,7 +142,7 @@ def exercise(tools):
                         for f in row["inputs"]
                     }
                 )
-    assert len(links) == 876 and covered == fixtures.keys() and len(covered) == 815
+    assert len(links) == 877 and covered == fixtures.keys() and len(covered) == 816
     assert set(states) == {"supported", "contradicted", "unresolved"}
     print(f"Matched {sum(states.values())} replays across {len(links)} bindings. {dict(states)}")
 

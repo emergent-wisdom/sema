@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Declares whether it can be rolled back, and how. A step that cannot be undone says so.",
-    "Causal closure: preconditions are satisfiable by prior steps or the initial state."
+    "Each precondition has a source in the initial state, an earlier step or a named external event. It must hold when execution of the step begins."
   ],
   "_meta": {
     "tier": 1,
@@ -24,11 +24,16 @@
     "supersedes": [
       "sema:Step#mh:SHA-256:aa73ad96f51e2c5fe3a5a42d251855eea9c8a75c93a50539f4d6c6635c8dd7d7",
       "sema:Step#mh:SHA-256:fa207e6f70e14a67e3baa7e4ad4df9ece59ba4d07083fbbcc992332959e1520a"
+    ],
+    "situations": [
+      "Before draining the boiler, what must be true, and can it be undone?",
+      "An agent's migration plan includes a delete action with no note that it is irreversible.",
+      "The technician started the next action before its prerequisites were in place."
     ]
   },
-  "sema_id": "sema:Step#mh:SHA-256:f08d54b62c071c570491bd6d77f4bccac13fb4ba85722881b7ee96e2f1774082",
-  "sema_ref": "Step#f08d",
-  "sema_stub": "f08d",
+  "sema_id": "sema:Step#mh:SHA-256:1b8b22dd665cf47a750de51d8017469ea0a7a2ecdd69e2868ea6aed7352fd5b5",
+  "sema_ref": "Step#1b8b",
+  "sema_stub": "1b8b",
   "data_schema": {
     "type": "object",
     "required": [

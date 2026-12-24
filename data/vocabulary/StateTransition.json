@@ -2,9 +2,9 @@
   "handle": "StateTransition",
   "mechanism": "A finite-state machine declares a relation between origin {{state}}, event and destination {{state}}. Each permitted move is a {{transition}} in that relation.",
   "gloss": "Explicit finite-state machine governance",
-  "sema_id": "sema:StateTransition#mh:SHA-256:5f9f90222cf168959bcd0eb9fd23c8c3af128b4bc745f06fc80da96fd510b53a",
-  "sema_ref": "StateTransition#5f9f",
-  "sema_stub": "5f9f",
+  "sema_id": "sema:StateTransition#mh:SHA-256:f1279f37ccca78d02cb015a4185b3c810ebcab946f89b0c26e0add55a86b41a8",
+  "sema_ref": "StateTransition#f127",
+  "sema_stub": "f127",
   "_meta": {
     "ring": 0,
     "tier": 1,
@@ -16,11 +16,16 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can an order go straight from unpaid to shipped, or must payment come first?",
+      "The workflow agent should refuse any status change not listed for the current stage.",
+      "A cancelled ticket was somehow reopened because nobody defined which moves were allowed."
     ]
   },
   "invariants": [
-    "Only declared transitions are permitted; an event with no transition from the current {{state}} is refused, not improvised.",
-    "The available actions are a function of the current {{state}} alone."
+    "Only declared transitions are permitted. An event with no declared transition from the current {{state}} is refused and leaves that {{state}} unchanged.",
+    "The current {{state}} determines which declared transitions start there. Any history that affects whether a move is allowed is part of that {{state}}."
   ],
   "failure_modes": [
     "A legitimate event is missing from the model. The caller treats its refusal as proof that the event was invalid.",
@@ -28,8 +33,8 @@
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Infrastructure",

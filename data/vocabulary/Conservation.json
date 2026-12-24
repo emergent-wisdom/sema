@@ -5,7 +5,7 @@
   "invariants": [
     "Invariance: the conserved quantity's total value is unchanged by any transformation confined to the system.",
     "Closure scope: conservation is defined relative to a boundary; the invariant holds strictly within the enclosed system, not across the boundary.",
-    "Redistribution only: transformations can move the quantity between parts of the system, never create or destroy it."
+    "Internal changes can move the quantity between parts or convert it between forms. They cannot create or destroy it."
   ],
   "_meta": {
     "tier": 1,
@@ -16,11 +16,16 @@
     ],
     "supersedes": [
       "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2"
+    ],
+    "situations": [
+      "Moving money between my own accounts doesn't change how much I have overall.",
+      "Tokens transferred between wallets should never change the total supply.",
+      "The total shrank and we suspected a bug, but some had left through an outside transfer."
     ]
   },
-  "sema_id": "sema:Conservation#mh:SHA-256:af6e348fc5001093c521941a213f1d2bbb07f1f64eaf9af4331a14ce2be252c1",
-  "sema_ref": "Conservation#af6e",
-  "sema_stub": "af6e",
+  "sema_id": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab",
+  "sema_ref": "Conservation#165c",
+  "sema_stub": "165c",
   "sema_layer": "Physics",
   "sema_category": "Primitives"
 }

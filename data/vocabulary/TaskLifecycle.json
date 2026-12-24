@@ -18,13 +18,14 @@
   "failure_modes": [
     "Heartbeat timeout (agent dies silently \u2014 task stuck in RUNNING without timeout enforcement).",
     "State desync (two agents believe they own the same task due to network partition).",
-    "Zombie tasks (FAILED tasks never retried or escalated \u2014 accumulate in queue)."
+    "Zombie tasks (FAILED tasks never retried or escalated \u2014 accumulate in queue).",
+    "An assigned agent never starts. Heartbeats apply only in RUNNING, so the attempt stays ASSIGNED until it is failed or cancelled."
   ],
   "parameters": [
     {
       "name": "heartbeat_interval_seconds",
       "type": "Integer",
-      "range": "[5, 300]",
+      "range": "[1, \u221e)",
       "description": "Maximum seconds between heartbeats before RUNNING task is marked FAILED"
     }
   ],
@@ -46,25 +47,40 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Is this repair job waiting, assigned, underway, finished or abandoned?",
+      "A worker crashed silently and its job has shown as running for days.",
+      "Two agents both think they own the same ticket after a network outage."
+    ],
+    "see_also": [
+      {
+        "handle": "Delegate",
+        "question": "The worker still responds, but is the work getting anywhere?"
+      },
+      {
+        "handle": "UniqueHandle",
+        "question": "A new worker took over. Can an old worker still write with a stale grant?"
+      }
     ]
   },
-  "sema_ref": "TaskLifecycle#31cb",
-  "sema_id": "sema:TaskLifecycle#mh:SHA-256:31cb1927d9180455e295a226feeba3224931638aeb52a59c267ca2f466dd83e9",
-  "sema_stub": "31cb",
+  "sema_ref": "TaskLifecycle#3e31",
+  "sema_id": "sema:TaskLifecycle#mh:SHA-256:3e312d5c815ba653b9889a43d4d298004ab8ce9323f69b93b7819f3b5f7c17f5",
+  "sema_stub": "3e31",
   "dependencies": {
     "composes_with": {
-      "state_transition": "sema:StateTransition#mh:SHA-256:5f9f90222cf168959bcd0eb9fd23c8c3af128b4bc745f06fc80da96fd510b53a"
+      "state_transition": "sema:StateTransition#mh:SHA-256:f1279f37ccca78d02cb015a4185b3c810ebcab946f89b0c26e0add55a86b41a8"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "event": "sema:Event#mh:SHA-256:4dcc0d65075ff6b97fd79324401deb7e70176110bb0ff72f144bd66050f71975",
-      "exception": "sema:Exception#mh:SHA-256:abd8454b3acadb52c28c47af266ffd2db1af6d27497f1c752687835c1d6a29f9",
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
-      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "event": "sema:Event#mh:SHA-256:45cda2543b736bb503a6dd60086b8997437fe1948b4d698894da5eb0c2ac38d7",
+      "exception": "sema:Exception#mh:SHA-256:ac38964551a94dc6216db07f3afe309fdd67c2d4a35b6d39070cc1d0e708d545",
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:f1da71adaf1d9f6da40c38f66f2b6f4cfbf0c113dbd3ac3e70b163c1c9e81ac5",
+      "risk": "sema:Risk#mh:SHA-256:985d00033853d71e6c4ef98759e5dd6388fb410cbf59b4df7c46a7ccae3355d1",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "yields": {
-      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c"
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071"
     }
   },
   "sema_layer": "Infrastructure",

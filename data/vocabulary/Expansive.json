@@ -3,7 +3,7 @@
   "gloss": "Evaluates generalization potential",
   "mechanism": "Use {{judge}} to assess transfer beyond the origin domain. Compare a stated prediction with an outside-domain test and express the breadth rating as a graded {{value}} on a declared scale.",
   "invariants": [
-    "Tested outside its origin domain, not demonstrated within it.",
+    "Tested in a named domain outside its origin. At least one condition relevant to the candidate differs there and is stated.",
     "Names what the candidate already proves in its incumbent domain.",
     "States the transfer hypothesis being tested.",
     "Yields a {{value}}-graded breadth score, not a binary verdict."
@@ -23,19 +23,24 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Would this classroom teaching method also work for training hospital staff?",
+      "The routing technique works for web traffic, but how widely does it carry over?",
+      "They claim it works everywhere, but every example comes from the field it started in."
     ]
   },
-  "sema_id": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
-  "sema_ref": "Expansive#88ee",
-  "sema_stub": "88ee",
+  "sema_id": "sema:Expansive#mh:SHA-256:e3e5d48b45d77c3d16b307ba75ea199c57f6a936116657385065b0b14845ab9e",
+  "sema_ref": "Expansive#e3e5",
+  "sema_stub": "e3e5",
   "failure_modes": [
     "Familiar-case demonstration: breadth is argued from examples inside the origin domain.",
     "Unfalsifiable transfer: no hypothesis is stated, so no result can disconfirm the breadth claim."
   ],
   "dependencies": {
     "references": {
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

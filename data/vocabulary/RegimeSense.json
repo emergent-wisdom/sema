@@ -9,15 +9,15 @@
   ],
   "invariants": [
     "Signal a possible regime shift exactly when the full window\u2019s RSS is strictly below stability_threshold.",
-    "The RSS window is `window_size` observations, fixed in advance rather than chosen per evaluation."
+    "Fix window_size and the scoring rule in advance. Set stability_threshold for each window before observing its newest outcome. Compute each RSS over window_size observations."
   ],
   "preconditions": [
     "{{agent}} has a predictive model generating expectations",
-    "Observations are timestamped and comparable to predictions"
+    "Observations are timestamped and comparable to predictions made without access to them"
   ],
   "postconditions": [
-    "Report the alert decision for the current window.",
-    "RSS score computed for current window"
+    "Report the alert decision for the current window, or report that the window is not yet full.",
+    "RSS score computed when the current window is full"
   ],
   "parameters": [
     {
@@ -29,7 +29,7 @@
     {
       "name": "window_size",
       "type": "Integer",
-      "range": "[10, 1000]",
+      "range": "[2, \u221e)",
       "description": "Number of observations in the rolling average window"
     }
   ],
@@ -50,17 +50,22 @@
     ],
     "related": [
       "Edgehold"
+    ],
+    "situations": [
+      "My usual guesses about sales have been wrong lately, has the market changed?",
+      "A forecasting model's recent accuracy fell below its limit, suggesting the world has shifted.",
+      "A brief noisy spell set off the alarm, though nothing fundamental had changed."
     ]
   },
-  "sema_id": "sema:RegimeSense#mh:SHA-256:94b15a67dba5d4c40c1a8217ffc546a26bedd85cf32257acdff14fd22bcd8328",
-  "sema_ref": "RegimeSense#94b1",
-  "sema_stub": "94b1",
+  "sema_id": "sema:RegimeSense#mh:SHA-256:5ec60c2b8c73caad9a169ca4bd452ab56d34f70026d2909f99c087db7bc31d92",
+  "sema_ref": "RegimeSense#5ec6",
+  "sema_stub": "5ec6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "drift_watch": "sema:DriftWatch#mh:SHA-256:f490aac83d1b2915a7df755b6e48fd5c667510d9feb2151838695dec255971fc",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "ontology_adapt": "sema:OntologyAdapt#mh:SHA-256:059f6238bc28a01e080143e75924b295ad10f1003fd5060368204b8e3cc38842"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "drift_watch": "sema:DriftWatch#mh:SHA-256:a1eb8f493414b8d6fbf05d7cfcf8dae6aaf8b1da10761854e80f06052a51b7a2",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "ontology_adapt": "sema:OntologyAdapt#mh:SHA-256:6e746d0445b2c198d2a7b0c77e8eb42d6977bc17ee64ad401a6bf09a3a07497e"
     }
   },
   "sema_layer": "Mind",

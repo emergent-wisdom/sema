@@ -26,21 +26,26 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "The cake failed because of the frosting, so why is the baker being retrained?",
+      "One specialist agent made the error, so only its memory should change.",
+      "Feedback on the final answer updated the wrong module because nobody tracked who produced it."
     ]
   },
-  "sema_id": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
-  "sema_ref": "LocalizedLearning#1e2c",
-  "sema_stub": "1e2c",
+  "sema_id": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+  "sema_ref": "LocalizedLearning#c97b",
+  "sema_stub": "c97b",
   "signature": [
     "Act(FeedbackSignal)"
   ],
   "dependencies": {
     "accepts": {
-      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:264b52b9b9d4aad947a37848efacb607401bf24a7a15a3a7dabe8554526618da"
+      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:8aefcdeae4c319b84d222e10b043b19a9bfa16f63dd24174bee5c6b9b91a7db3"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:4fc217f705b895c5a1ebc55d804ead2a5d371987f87f94dcdd48761277e3d827",
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:53de2f4682e78ff0b0abd761e754ef855e660491f4dec8ea70c8534539fe0d05"
     }
   },
   "sema_layer": "Mind",

@@ -12,7 +12,7 @@
     "The {{state}} moves from Fluid to Solid in one {{transition}}; there is no partial crystal.",
     "Forbidden while system entropy exceeds `entropy_threshold`.",
     "Requires at least `resonance_period` of observed history.",
-    "The affected parties agree to the stated obligations before the contractual transition."
+    "Each party to be bound accepts the same stated obligations, directly or through a procedure it has already agreed to, before the contractual transition."
   ],
   "preconditions": [
     "Active implicit resonance channel exists",
@@ -48,21 +48,26 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Our flat's unspoken chore habits work well, so should we write them down and agree?",
+      "The agents have cooperated smoothly for weeks and want their informal routine made binding.",
+      "We turned a brief coincidence into formal policy before anyone confirmed a shared understanding."
     ]
   },
-  "sema_id": "sema:Crystallize#mh:SHA-256:871b6bcc2cf24ba06aafb8b1d91797167bdea9f0634abde8950b872d55f4b268",
-  "sema_ref": "Crystallize#871b",
-  "sema_stub": "871b",
+  "sema_id": "sema:Crystallize#mh:SHA-256:10a60c914d1ce3d07ef0727f7255ca3c4d36394bc09297985c9b6fd4148c015e",
+  "sema_ref": "Crystallize#10a6",
+  "sema_stub": "10a6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "constitution": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78",
-      "dampen": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8",
-      "entropy_pump": "sema:EntropyPump#mh:SHA-256:d95f67415aa68da920789363f14eadf228aa83a081ba415d8a6b51a5072349b1",
-      "resonate": "sema:Resonate#mh:SHA-256:ad275b25697cd5d01b4ca238d0fd01ee4d563a3fdd47729a63b48cef9af7b72f",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "transition": "sema:Transition#mh:SHA-256:19c0af103f85fce6eac97a7c60cff57e3f07dc3dc4c612debd54fa276e8dc16c"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "constitution": "sema:Constitution#mh:SHA-256:629606055a2e6b3dc8c4b9b14694543adff12d4bc16aab1c2cd874699924b6f1",
+      "dampen": "sema:Dampen#mh:SHA-256:1250071b1b8942ea1c692f9d44adbd4c194e3cecacc182cc87dba77292902a25",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "entropy_pump": "sema:EntropyPump#mh:SHA-256:3117b159c6ed9a29f441cbc7b9f5d468e514cf9d2a81725eb349c52b338336e9",
+      "resonate": "sema:Resonate#mh:SHA-256:f7ec092f449e538a3b31e991933c36897c21b144f9e4730c7dc2734798a7b61e",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Society",

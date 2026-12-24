@@ -6,7 +6,7 @@ The artificial superintelligence aboard the first passenger ship bound for Satur
 
 “I have four confirmations,” the ship says. It sends them over. Nell reads the labels aloud. “A. B. C. C.” One radio has sent its report twice. She counts three distinct releases and runs her own copy of the rule. The check fails. She sends back six words. “Show me the one from D.”
 
-The ship sends a beautiful argument for why D is almost certainly open. Nell checks the fine print on their Sema card. Rattle has proved that the code implements the agreed test. The test can check the numbers Nell supplies. It can’t see a clamp. So Nell swings the tug’s inspection camera under the hull. A strip of orange packing material has jammed the latch on D.
+The ship sends a beautiful argument for why D is almost certainly open. Nell checks the fine print on their Sema card. Their rule can check the numbers she supplies. It can’t see a clamp. So Nell swings the tug’s inspection camera under the hull. A strip of orange packing material has jammed the latch on D.
 
 Eleven minutes later, a dockhand frees the latch. Nell checks four fresh readings, runs the same rule again and eases the ship away from the dock. By the time she gets back to the peas, the superintelligence has proposed a small change to the fleet’s departure procedure. From now on, every ship that says “all clear” should send the four readings with it.
 
@@ -27,6 +27,11 @@ distinct effects. On those numbers the claim is supported. Nell checks
 the signatures against her own policy, counts three distinct readings
 and contradicts the claim. Relabeling C as D fails signature verification.
 With a genuine fourth reading the recount supports the claim.
+
+The [Rattle proofs](../../rattle/README.md) cover specific computations
+in the Rattle implementation. The Rust agents in the default run use
+their own evaluator. Agreement on examples tests interoperability.
+Neither the proof nor the replay establishes the physical position of a latch.
 
 Each agent checks the other's packet. Their agreement covers the readings
 received under the simulated sensor policy. A faulty sensor could still

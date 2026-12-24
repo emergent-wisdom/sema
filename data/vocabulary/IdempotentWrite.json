@@ -4,7 +4,8 @@
   "gloss": "Safe retries via unique keys",
   "failure_modes": [
     "Key collision (two different requests use same key).",
-    "An effect commits before its outcome is recorded and a retry repeats the effect."
+    "An effect commits before its outcome is recorded and a retry repeats the effect.",
+    "A retry arrives after the retention window ends and executes as a new write."
   ],
   "invariants": [
     "A retained key requires request {{equivalence}} before replay. Reject reuse with different content. A matching completed request returns its recorded outcome.",
@@ -33,16 +34,21 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The checkout page froze, so I clicked pay again. Will I be charged twice?",
+      "An agent's order request timed out, and resending it might place a duplicate.",
+      "The same request ID came back with a different amount attached."
     ]
   },
-  "sema_id": "sema:IdempotentWrite#mh:SHA-256:91fe88268767c84609ef0497e90d8048be842de99dd4543d75de96ba5a550c82",
-  "sema_ref": "IdempotentWrite#91fe",
-  "sema_stub": "91fe",
+  "sema_id": "sema:IdempotentWrite#mh:SHA-256:f7165eb6a348bbc1073a965b88a0ea8ec5a3c1895361569a214fd34afd824e58",
+  "sema_ref": "IdempotentWrite#f716",
+  "sema_stub": "f716",
   "dependencies": {
     "references": {
-      "cache": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545",
+      "cache": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273",
       "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
-      "state_lock": "sema:StateLock#mh:SHA-256:e585a3291f8dbbb5e4232385b1e9d6f7f9378500eeb212881854c033575f8900"
+      "state_lock": "sema:StateLock#mh:SHA-256:fbdc823d1d60a64104744d7cadd52b231ce1b843e70acb8541a7d04cdfd1bd2d"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,7 +1,7 @@
 {
   "handle": "Incongruity",
-  "mechanism": "A misalignment between expectation and reality. The difference between the predicted {{state}} and the observed {{state}}, often serving as a {{signal}} for learning, humor, or paradox.",
-  "gloss": "Mismatch between predicted and observed state",
+  "mechanism": "A mismatch between an expected {{state}} and the observed {{state}}. The expectation may be a forecast, a goal or what the situation calls for. The mismatch can serve as a {{signal}} for learning, humor or paradox.",
+  "gloss": "Mismatch between expected and observed state",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -15,18 +15,23 @@
     ],
     "related": [
       "Callshort"
+    ],
+    "situations": [
+      "The invitation said formal, and everyone showed up in pajamas.",
+      "The assistant predicted the file would be there, but the folder is empty.",
+      "We called the results surprising without ever saying what we thought we would see."
     ]
   },
   "invariants": [
-    "Identify the predicted and observed {{state}} for the same subject and frame, and the respect in which they differ."
+    "Identify the expected and observed {{state}} for the same subject and frame, and the respect in which they differ."
   ],
-  "sema_id": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab",
-  "sema_ref": "Incongruity#59ca",
-  "sema_stub": "59ca",
+  "sema_id": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290",
+  "sema_ref": "Incongruity#e710",
+  "sema_stub": "e710",
   "dependencies": {
     "references": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

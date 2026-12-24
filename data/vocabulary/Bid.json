@@ -105,7 +105,7 @@
       }
     }
   },
-  "mechanism": "A signed offer {{artifact}} from a {{solver}} for a specified {{task}}. State the cost limit and unit, estimated confidence of success and scope of capability. The offer supplies a cost {{value}} to {{compute_budget}}. Acceptance binds the solver. A {{commitment_device}} can add penalties.",
+  "mechanism": "A signed offer {{artifact}} from a {{solver}} for a specified {{task}}. State the cost limit and unit, estimated confidence of success and scope of capability. The offer can supply a cost {{value}} to {{compute_budget}}. Acceptance binds the solver to the terms offered. A {{commitment_device}} can add penalties.",
   "gloss": "Binding offer from solver to execute task",
   "signature": [
     "Artifact(Value)"
@@ -117,7 +117,7 @@
     "Confidence Theater: Stated confidence doesn't reflect actual uncertainty."
   ],
   "invariants": [
-    "Before exceeding an accepted limit, obtain explicit approval of a revised {{budget}} for this bid.",
+    "Before exceeding an accepted limit, obtain explicit approval of a revised {{budget}} for this bid from the party entitled to raise it.",
     "Pre-Execution: Must be generated before work begins.",
     "Record cost in the agreed unit and identify which offered work was delivered for later comparison."
   ],
@@ -135,20 +135,25 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "The builder quoted a maximum price, and accepting it commits him to the job.",
+      "Several agents submit signed offers with cost limits and confidence before one is chosen.",
+      "The contractor won with a low quote, then ran over without asking for approval."
     ]
   },
-  "sema_ref": "Bid#30eb",
-  "sema_id": "sema:Bid#mh:SHA-256:30eb1f7dc2d9ca4605692ce5db627864cfe00ff88dde54fc559f9c6c57313551",
-  "sema_stub": "30eb",
+  "sema_ref": "Bid#77de",
+  "sema_id": "sema:Bid#mh:SHA-256:77de079cf90471d2df2b1994abefbeba6fc597079e7c6d981a58ba3b1d2aba50",
+  "sema_stub": "77de",
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "commitment_device": "sema:CommitmentDevice#mh:SHA-256:d66235425ac3c1670856002344cd1cb58f130e0d152382aa5603f80d49959e75",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "commitment_device": "sema:CommitmentDevice#mh:SHA-256:c135e1c7e86a80aabefe36dc8fc58d4e9525fb2625224364f03edf78595024d4",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Society",

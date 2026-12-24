@@ -7,7 +7,7 @@
   ],
   "invariants": [
     "Retains the original {{problem}} statement alongside the transformed one.",
-    "Names which transformation was applied \u2014 inverting the goal, changing the subject, shifting the horizon, altering constraints."
+    "Names which transformation was applied, such as a change of perspective, scope, goal, subject, horizon or constraints."
   ],
   "preconditions": [
     "An original problem statement is available."
@@ -30,14 +30,19 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Maybe the question isn't how to commute faster but whether to commute at all.",
+      "Stuck agents restate the task from the customer's viewpoint to find another way in.",
+      "Our fresh way of seeing the problem brought blind spots of its own."
     ]
   },
-  "sema_id": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-  "sema_ref": "Reframe#3c0a",
-  "sema_stub": "3c0a",
+  "sema_id": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+  "sema_ref": "Reframe#b680",
+  "sema_stub": "b680",
   "dependencies": {
     "references": {
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e"
     }
   },
   "sema_layer": "Mind",

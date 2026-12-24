@@ -1,4 +1,4 @@
-# Bootstrap after the 642-word review
+# Bootstrap after the manual review
 
 Two agents ask whether they can undo a release. One has a receipt showing
 that deployment stopped. The other needs evidence that the earlier state
@@ -18,7 +18,44 @@ original log before relying on any reported count.
 
 ## What changed
 
-We reviewed every definition in the 642-word candidate, including the 25
+We revisited all 642 words in the prior candidate and admitted one new
+word through the [design manual](../manuals/vocabulary-design.md).
+The latest assessment used Opus 5.6 on Extra for a separate reading.
+Each decision considered broad uses, variation between contexts, ways
+the definition could fail, neighbouring words and dependent definitions.
+An executable profile can cover one useful aspect of a broad idea.
+
+| Decision on an existing word | Words | Example of what the decision addresses |
+|---|---:|---|
+| Revised definition | 524 | Correct the conditions under which the word applies. |
+| Manual commentary only | 62 | Clarify when to use a sound definition. |
+| Retained | 56 | Leave the definition and commentary as they were. |
+
+These are editorial decisions. A further 78 IDs changed because of
+dependency updates, giving **602 changed IDs and 40 stable IDs** relative
+to the previous candidate. Ten specializations needed an updated parent
+reference. The [profile history](../../verification/rattle/profile-revisions.jsonl)
+records previous reference fields for these changes. Search examples
+and questions pointing to nearby words are navigation metadata. They
+leave the definition ID intact.
+
+* **Care** includes paid companionship, prevention and maintenance. Ask
+  what the recipient needs and respond to feedback. A useful outcome
+  cannot be inferred just from the effort spent.
+* **PerspectiveEnsemble** asks for distinct viewpoints and an independent
+  first round. A fixed number of personas or a similarity cutoff cannot
+  establish that diversity.
+* **ObjectionWindow** asks when a prior rule can permit a particular
+  action after notice. A timely objection still counts if read late.
+  Silence gives no vote. An affirmative approval required by a different
+  rule remains necessary.
+
+The [Claims review](claims-review.md) covers the related changes to
+calculations, bindings and tests. The two libraries can evolve separately.
+
+### Earlier 642-word review
+
+The preceding review examined every definition in the candidate, including the 25
 additions since 0.11.0. No words were added or retired in this review.
 We read each word against its intended contexts, tried cases that could
 break it, checked the roles of the referenced words and compared the
@@ -52,12 +89,12 @@ were reviewed against exact new parents.
 
 The review also corrected category placement and navigation links.
 Navigation metadata and commentary live outside the definition hash.
-The [packaged graph](../../data/graph.json) now follows the same exports.
+The [packaged graph](../../data/graph.json) follows the current exports.
 Its 1,556 directed links include 13 exact specializations. A child can
 also reference its parent in a separate role. Use the edge's `relation` to
 distinguish them.
 Use [the revision table](../../verification/rattle/definition-revisions.jsonl)
-to compare the full earlier and current definition and variant IDs.
+to compare the compiler edition with the end of that earlier review.
 `change` distinguishes a direct revision from a dependency update.
 The pre-review snapshot is `e2df747b`.
 
@@ -74,7 +111,7 @@ believe that repeating an operation with side effects is safe.
 | Word | What the receiver needs to distinguish |
 |---|---|
 | `Brakefade` | A decline in control needs a comparable objective. Control cost can rise while capacity and availability hold. Its unchanged definition now has five questions, including `RollbackSlower`. A true warning is a reason to investigate. |
-| `FractalIntelligence` | Each node must expose Manifest and Execute and declare support for Consult, Verify and Feedback. The expanded-run profile requires five successful probes per node. A solver with only the required operations can fail that profile. Check `SolverProfile` per node and inspect global constraints through each handoff. |
+| `FractalIntelligence` | Each node must expose working Manifest and Execute operations and declare which of Consult, Verify and Feedback it supports. Use `SolverProfile` per node, inspect the probes and outages, and count only nodes meeting their declarations. Trace global constraints through each handoff. |
 | `Quorum` | Three eligible participants meet a threshold of three, even if all vote against the motion. The word prohibits lowering the threshold. The fixed-threshold profile can also reject a rise. Establish which policy applies before voting. |
 | `Budget` | A ledger can balance even when spending violates local policy. `NetBalanceWithOverdraft` addresses accounting. `DebitAdmissible` addresses a strict policy. Reconcile all inflows and outflows in one unit. |
 | `FailClosed` | A guard can correctly deny further work while an earlier attempt still has unresolved effects. Record them. Check required recovery before declaring cleanup complete. |
@@ -88,8 +125,8 @@ valid use. A failed required check keeps the dependent action on hold.
 ## Move an existing integration
 
 1. Keep the previous checkout, catalog and messages for historical replay.
-   Of the 617 words published in 0.11.0, **549 changed IDs**. Five of the
-   later additions changed too. `_meta.supersedes` records a replacement.
+   Of the 617 words published in 0.11.0, **599 changed IDs**.
+   `_meta.supersedes` records a replacement.
    It neither stores the earlier content nor grants permission to use a
    later definition for an earlier message.
 2. Resolve the exact words used by the task, including their dependencies.
@@ -103,10 +140,51 @@ valid use. A failed required check keeps the dependent action on hold.
 4. For a Claims exchange, pin the definition, claim and binding together.
    Verify evidence independently, then replay on the receiver. A new review
    of a relationship can change its binding while preserving both endpoints.
-   The 815 claim identities survived this migration. Future claims can be
-   added without changing any Bootstrap definition.
+   In this edition 447 of the previous 815 Claim IDs changed. Future
+   Claims can be added without changing any Bootstrap definition.
+
+### Recover a decision made with 0.11.0
+
+An old record says three people voted yes and cites `Quorum` with K set
+to three. A new agent finds a rule that says “at least K”. Can it
+close the old decision? First compare the full ID in the record.
+
+The current Rust agent stopped on all 599 changed IDs from 0.11.0 and
+recognized the other 18. When given the original JSON for each changed
+word, it validated 85 against the current library. For 514, at least
+one direct reference was no longer present at its original ID.
+For example, the old `Quorum` refers to an earlier `Ballot`.
+Keep the original collection as well as the message.
+
+Here is the recorded ID in this example. With the candidate Python CLI
+installed and the trusted `v0.11.0` tag available, run this from the
+repository root. The command keeps a separate snapshot and selects it
+for one lookup. The active database stays in place.
+
+```sh
+agreed_id='sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744'
+git check-ignore -q .local-work/history/snapshot.db &&
+  mkdir -p .local-work &&
+  history_dir=$(mktemp -d .local-work/history-XXXXXX) &&
+  git show v0.11.0:data/taxonomy.db > "$history_dir/snapshot.db" &&
+  SEMA_DB_PATH="$PWD/$history_dir/snapshot.db" sema show --json "$agreed_id"
+```
+
+The old mechanism says the count must exceed K. Its parameter describes
+one affirmative vote as enough when K is one. Those readings disagree at
+the boundary. Recovering the original text exposes the conflict. Keep
+the decision open and ask the policy owner which reading applied to that
+round. Record their answer alongside the old ID. The current definition
+counts participation regardless of vote and cannot settle that question.
 
 ### Upgrade from 0.11.0
+
+Earlier Python handshakes let a separate `your_hash` override the digest
+in `ref`. A conflict now halts the exchange. If your integration passes
+both, send the ID you actually agreed on. Python also checks the stored
+definition before offering its ID and honors the references in a group
+comparison. That comparison still uses a short catalog prefix. Check
+the full IDs and required rules separately.
 
 After installing the new Python package, the bundled read-only snapshot
 already contains the new words. For a named read-only library, run
@@ -121,8 +199,8 @@ sema root
 ```
 
 On a copy of the bundled 0.11.0 database with no local edits, the preview
-adds 25 words, updates 567 and skips 50. Of the 567, 549 change identity
-and 18 change only metadata. A second pull has no work. `sema pull --undo`
+adds 26 words and updates all 617. Of those, 599 change identity and
+18 change only metadata. A second pull has no work. `sema pull --undo`
 restores the last snapshot that changed the workspace. It does not roll
 back the Python package. Local edits or exclusions can change these counts.
 
@@ -149,26 +227,29 @@ a new archive with an old version does not give it this treatment.
 ## What was verified
 
 * The database, exports and manual agree. A deterministic rebuild reproduces
-  the 642 IDs. Rust and Python compare the same 120 instance schemas on
+  the 643 IDs. Rust and Python compare the same 120 instance schemas on
   accepting and rejecting examples. A valid payload still needs a review
   of what its values mean.
 * The [Rattle clause index](../../verification/rattle/coverage.jsonl)
-  records 4,436 paths across the 642 rules. On the declared observations
-  456 paths are checked, 2,512 partly checked and 1,468 unchecked. All 642
+  records 4,657 paths across the 643 rules. The
+  [Claims review](claims-review.md) gives the counts by status. All 643
   definitions retain the label `incomplete`. The 1,556 dependency links
   identify further questions. Following a link never executes a check.
-* The earlier [full compiler run](../../verification/rattle/README.md)
-  applies to the unchanged Rattle programs and AnTT specifications.
+* The earlier review kept Rattle programs and AnTT specifications fixed.
+  This candidate revises 278 existing Bootstrap predicates and adds one.
   An [offline check](../../verification/rattle/definition_history.py)
-  restores the exact earlier catalog and checks its digest. This review
-  changed references and recalculated variant digests. It made no new
-  compiler run and confers no proof of the revised English definitions.
-* [Claims](../../libraries/claims/README.md) contains 642 translations of
-  those scoped calculations and 173 further questions. The 876 links cover
-  all 642 words. 179 words have multiple claims and 44 claims occur under
-  multiple words. Lean checks the correspondence of the 642 translated
-  expressions with their AnTT counterparts. The additional claims have
-  typed programs and examples. No Rattle proof is asserted for them.
+  reconstructs the earlier catalogs from the revision records. See the
+  [compiler workflow](../../verification/rattle/README.md) for the scope
+  and limits of a separate proof run.
+* [Claims](../../libraries/claims/README.md) contains 643 translations of
+  those scoped calculations and 173 further questions. The 877 links cover
+  all 643 words. 179 words have multiple claims and 44 claims occur under
+  multiple words. Lean checks all 816 expressions against their AnTT
+  counterparts under complete and partial observations. The
+  [Rattle agent build](../../rattle/README.md#rebuild-and-verify)
+  reuses the 643 Bootstrap predicates and generates functions and
+  contracts for the other 173 questions.
+  A compiler result concerns the stated calculation on supplied values.
 
 To reproduce the checks, run the vocabulary workflow from a development
 checkout, then follow the [Claims checks](../../libraries/claims/README.md#check-the-edition).

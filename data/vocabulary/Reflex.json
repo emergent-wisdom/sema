@@ -3,7 +3,7 @@
   "mechanism": "Apply a pre-established mapping directly when the stimulus is recognized. A separate interlock may govern the resulting action.",
   "gloss": "Trigger a fixed response without deliberation",
   "failure_modes": [
-    "Reflex Hijack: Adversary triggers reflex to override deliberate reasoning."
+    "A spurious, look-alike or planted stimulus selects the response and no judgment questions it."
   ],
   "invariants": [
     "Stimulus-response mapping immutable at runtime.",
@@ -21,11 +21,16 @@
     ],
     "supersedes": [
       "sema:Reflex#mh:SHA-256:c1f28a51e99b52c8c0596e8b11ad307874780ab663847369e2333ee667e20893"
+    ],
+    "situations": [
+      "My hand jerks off the hot stove before I think about it.",
+      "The robot must stop instantly when a person enters, with no time for reasoning.",
+      "A lookalike sensor signal set off the automatic shutdown and nothing questioned it."
     ]
   },
-  "sema_id": "sema:Reflex#mh:SHA-256:2e6379f79bb363f5a4b5a8f6f0678d63987b4a9886b7b3d8e05866f0e89066c8",
-  "sema_ref": "Reflex#2e63",
-  "sema_stub": "2e63",
+  "sema_id": "sema:Reflex#mh:SHA-256:d2e0527c37cf528439828ce08705d901632a8003d589fb537aad8f548a0628e8",
+  "sema_ref": "Reflex#d2e0",
+  "sema_stub": "d2e0",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

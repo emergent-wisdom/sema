@@ -1,10 +1,10 @@
 {
   "handle": "Coursecandor",
   "gloss": "Admit a mistaken direction, say what showed it, and set a check others can use on the correction",
-  "mechanism": "When a direction turns out to be mistaken, the party responsible says so, states what showed it, as an {{intent_gap}} analysis would, and says what changes. It then sets an observable check by which others can judge whether the correction worked.",
+  "mechanism": "When a direction turns out to be mistaken, the party responsible says so, states what showed it, as an {{intent_gap}} analysis would, and says what changes. Before the result is known, it sets an observable check by which others can judge whether the correction worked or failed.",
   "invariants": [
-    "The responsible party names the mistaken direction, supporting evidence and what will change.",
-    "The correction comes with an observable check that others can apply."
+    "The responsible party identifies the direction, says that it was mistaken, and states the supporting evidence and what will change.",
+    "Before the result is known, the responsible party sets an observable check that others can apply and states what would show that the correction failed."
   ],
   "failure_modes": [
     "Silent pivot: the direction changes without admitting the old one was wrong.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:54:54+02:00",
     "supersedes": [
       "sema:Coursecandor#mh:SHA-256:639ef9c0c8ad7928ce5c1db6ac5f05bd618fe2c59771cf8d8bdd361fcfe1aa87"
+    ],
+    "situations": [
+      "We picked the wrong school plan and owe the family an honest explanation.",
+      "How can a team announce a failed product pivot so outsiders can verify the fix?",
+      "Leadership quietly changed strategy and never acknowledged that the old one was wrong."
     ]
   },
-  "sema_id": "sema:Coursecandor#mh:SHA-256:72e115fe343f1ec460f14a8a201a3e50047e1bdfb67d13be9990ecde2176e65c",
-  "sema_ref": "Coursecandor#72e1",
-  "sema_stub": "72e1",
+  "sema_id": "sema:Coursecandor#mh:SHA-256:9d5b1710d34d0fcc078a8f5db7c30845af3639d82d77916723169f217546ca65",
+  "sema_ref": "Coursecandor#9d5b",
+  "sema_stub": "9d5b",
   "dependencies": {
     "references": {
-      "intent_gap": "sema:IntentGap#mh:SHA-256:ff435ae701ff7fa23ab315c3188f1ff01ff83f8792ca3496f587e5897e02544e"
+      "intent_gap": "sema:IntentGap#mh:SHA-256:c9603639c3b634fef8ed7e78f495f24e939f06580e7734296a3b47ae0e612207"
     }
   },
   "sema_layer": "Society",

@@ -3,23 +3,22 @@
   "mechanism": "Create an isolated trial with fixed participants, a positive lifetime and an optional parent. Use {{constraint_first}} to set isolation rules. Tentative {{work}} uses copy-on-write {{state}}, soft reservations and queued outbound messages. Prepare for a joint decision. On commit merge changes and reservation decisions atomically into the enclosing context. Only an outermost commit releases messages for delivery.",
   "gloss": "Sandboxed coordination trial with rollback on commit refusal",
   "failure_modes": [
-    "Participant crashes after READY but before COMMIT (blocking\u2014use timeout and recovery).",
+    "After sending READY a participant loses contact and assumes rollback on its own timeout despite a recorded commit.",
     "A long trial leaves intended resources unavailable by the time binding acquisition is attempted.",
-    "{{state}} snapshot becomes stale (external world changed during bubble).",
-    "Nested bubble complexity (multiple isolation levels, commit ordering).",
-    "Commit overhead (2PC protocol is expensive).",
-    "Bubble escape (agent accidentally affects real world from inside bubble\u2014discipline required)."
+    "Outside changes leave the {{state}} snapshot stale.",
+    "Changes from an inner commit survive the rollback of its parent.",
+    "A participant affects live state or an outside party during the isolated trial."
   ],
   "invariants": [
     "Until outermost commit, keep trial data and messages inside the authorized context and make no live writes or binding acquisitions.",
-    "Preserve internal consistency. Commit only before expiry with READY from every distinct participant after validation. Abort or expiry before commit forces rollback. A recorded decision is final."
+    "Preserve internal consistency. Commit only before expiry with READY from every distinct participant after validation. Abort or expiry before commit forces rollback. Each trial's recorded decision is final and binds every participant, including one out of contact when it was recorded."
   ],
   "preconditions": [
     "At least two participants are identified.",
     "Shared context"
   ],
   "postconditions": [
-    "A committed trial merges once into the enclosing context. A rolled-back trial discards all tentative changes, reservations and queued messages.",
+    "A committed trial merges once into the enclosing context. A rolled-back trial discards all tentative changes, reservations and queued messages, including those merged from committed nested trials.",
     "Recover the same decision after interruption. Never release a nested result externally while its parent is tentative."
   ],
   "_meta": {
@@ -33,16 +32,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Can we rehearse the whole seating swap and undo it if anyone objects?",
+      "Several agents want to try joint changes privately before anything touches live data.",
+      "A message leaked out of the trial run before everyone had agreed to go ahead."
     ]
   },
-  "sema_id": "sema:Bubble#mh:SHA-256:dc00d9db5141271bcb28a08bc7427fdf1c2cfe9c26b0ea545a6844797a2a36e8",
-  "sema_ref": "Bubble#dc00",
-  "sema_stub": "dc00",
+  "sema_id": "sema:Bubble#mh:SHA-256:e86fe0b22215146d0cd49b2e83f340b8a682099f8e31633869b9e29320fce736",
+  "sema_ref": "Bubble#e86f",
+  "sema_stub": "e86f",
   "dependencies": {
     "references": {
-      "constraint_first": "sema:ConstraintFirst#mh:SHA-256:9a6656df5c21b062edce63710e2a6dc48ba4e4fd4c3c0e35ecd9f0bf650be74c",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "constraint_first": "sema:ConstraintFirst#mh:SHA-256:9f2b18d4e54b0e0d5d23dbf0ff236aaf083fd0ec17be7df97d146a97117268ea",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Society",

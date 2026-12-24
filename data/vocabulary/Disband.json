@@ -1,7 +1,7 @@
 {
   "handle": "Disband",
-  "mechanism": "An {{agent}} announces a member departure or a group dissolution. For a departure notify the remaining members, adjust shared {{state}} and check the remaining {{quorum}}. For dissolution broadcast to the group, carry out the agreed state disposition and make a {{snapshot}} when required. An authorized {{ejection_seat}} stop is independent of graceful completion.",
-  "gloss": "Graceful group dissolution with state disposition and resource release",
+  "mechanism": "An {{agent}} announces a member departure or a group dissolution. For a departure notify the remaining members, adjust shared {{state}} and check the remaining {{quorum}}. For dissolution broadcast to the group, make any required {{snapshot}} and then carry out the agreed state disposition. An authorized {{ejection_seat}} stop is independent of graceful completion.",
+  "gloss": "Graceful exit of a member or dissolution of a group with state disposition and resource release",
   "failure_modes": [
     "An absent acknowledgment blocks completed group dissolution.",
     "{{state}} disposition fails (can't archive, transfer target unavailable).",
@@ -12,12 +12,12 @@
   ],
   "invariants": [
     "Release resources of the departing scope. A member departure leaves other members\u2019 resources intact.",
-    "Settle or explicitly transfer every commitment in the departing scope before marking completion.",
+    "Settle every commitment in the departing scope, or transfer it to a party that has accepted it, before marking completion.",
     "Complete group dissolution only after state disposition, release of all shared resources and acknowledgment from every member of the dissolution roster."
   ],
   "preconditions": [
     "Active group/swarm",
-    "For group dissolution the mission has ended or been aborted. A member can leave a continuing group."
+    "For group dissolution the mission has ended or been aborted and the group's rules authorize the dissolution. A member can leave a continuing group."
   ],
   "postconditions": [
     "Report the scope ended or the cleanup still outstanding."
@@ -36,20 +36,25 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Our band is splitting up and we must settle the shared van, money and bookings.",
+      "One agent is leaving the cluster, so its resources need freeing without disrupting the others.",
+      "The project team dissolved months ago, but its servers are still running and billing."
     ]
   },
-  "sema_id": "sema:Disband#mh:SHA-256:73d8c7bc5ace5280b39c23a18ba61ba4b435ee877db39547de75246a0739acd2",
-  "sema_ref": "Disband#73d8",
-  "sema_stub": "73d8",
+  "sema_id": "sema:Disband#mh:SHA-256:20b02a24061206b788947b9ec47579147cf4951dd032cb546b7872e42af9147c",
+  "sema_ref": "Disband#20b0",
+  "sema_stub": "20b0",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:e175774ca1bada225518f03b5367e17f5b0c80972c904c896cd2a3ea556b508c",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:a21e5231a7e48a4bc784ab9425c5787de9314f8bc7725137bb7984d94e8aa767",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     },
     "yields": {
-      "snapshot": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18"
+      "snapshot": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c"
     }
   },
   "sema_layer": "Society",

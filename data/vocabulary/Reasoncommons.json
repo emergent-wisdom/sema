@@ -3,12 +3,12 @@
   "gloss": "Keep the reasons behind a shared decision readable by everyone it binds",
   "mechanism": "Each shared {{decision}} is recorded with its reasons, the alternatives rejected and why, and who decided, in a place everyone the decision binds can read. People who were not in the room can then follow, question or revisit it.",
   "invariants": [
-    "Record who decided, the reasons for the shared decision, and each rejected alternative with its reason for rejection.",
+    "Record who decided, the reasons the deciders relied on, and each rejected alternative with its reason for rejection. Mark any reason first offered after the decision as a later addition.",
     "The record is readable by everyone the decision binds."
   ],
   "failure_modes": [
     "Reasons in the room: only the deciders know why the decision was made.",
-    "Post-hoc reasons: reasons are written after the fact to fit the decision."
+    "Reasons first offered after the decision are passed off as the ones it rested on."
   ],
   "_meta": {
     "path": [
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Reasoncommons#mh:SHA-256:0f525b57f046ea35d5343b68ccf33191b41ede5422f33c4d5da8c40f2ab5d1b6"
+    ],
+    "situations": [
+      "New tenants cannot find out why the house rules were chosen or what was rejected.",
+      "Several agents must follow an architecture choice made in a session they never saw.",
+      "Only the people in the meeting know why we dropped the other option."
     ]
   },
-  "sema_id": "sema:Reasoncommons#mh:SHA-256:50f642b63b8bec75d62c1e74f84ea74de4c2d3802f78a676d387a0d5f07605b3",
-  "sema_ref": "Reasoncommons#50f6",
-  "sema_stub": "50f6",
+  "sema_id": "sema:Reasoncommons#mh:SHA-256:ab7b6ca3722c9b22628df444d375741686307a589e427467c9d1929d0a4da13a",
+  "sema_ref": "Reasoncommons#ab7b",
+  "sema_stub": "ab7b",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Society",

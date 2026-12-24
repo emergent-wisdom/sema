@@ -62,7 +62,7 @@ def test_review_pins_are_independent(monkeypatch):
     monkeypatch.setattr(coverage, "SKILL_COVERAGE_SHA256", "0" * 64)
     with pytest.raises(ValueError, match="Agent Skills clause review digest mismatch"):
         coverage._reviews(skills=True)
-    assert len(coverage._reviews()) == 642
+    assert len(coverage._reviews()) == 643
 
 
 def test_depth_and_distinct_targets(bootstrap):

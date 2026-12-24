@@ -10,21 +10,21 @@
     "properties": {
       "nodes": {
         "type": "array",
-        "description": "List of task nodes",
+        "description": "Nodes with distinct identifiers",
         "minItems": 1
       },
       "edges": {
         "type": "array",
-        "description": "Dependency arrows (Task A -> Task B)"
+        "description": "Directed dependency edges between listed nodes"
       },
       "root_id": {
         "type": "string",
-        "description": "Identifier of the unique node with no predecessor.",
+        "description": "Identifier of the only node with no incoming edge.",
         "pattern": "\\S"
       }
     }
   },
-  "mechanism": "A directed acyclic graph {{topology}} that allows branching ({{parallelize}}) and merging, but forbids cycles. It models complex dependency chains where tasks can run concurrently but must respect precedence.",
+  "mechanism": "A rooted directed acyclic {{topology}} for dependencies between nodes such as claims, tasks or reasoning steps. It allows branching and merging. A scheduler can {{parallelize}} unordered tasks where other constraints permit.",
   "gloss": "Rooted directed acyclic dependency graph",
   "_meta": {
     "ring": 2,
@@ -39,25 +39,32 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "After booking the venue, which wedding tasks depend on others and which can overlap?",
+      "One setup step launches many build jobs that branch, merge and never loop back.",
+      "Task A waits for B, which is waiting for A, so nothing starts."
     ]
   },
   "invariants": [
     "Acyclic: no path leads from a node back to itself.",
-    "Edges are directed.",
-    "Rooted: exactly one node has no predecessor, named by `root_id`.",
-    "Nodes without a directed path in either direction have no precedence constraint between them from this graph."
+    "Edges are directed, and one declared reading of direction says which endpoint depends on the other throughout the graph.",
+    "Rooted: exactly one node has no incoming edge, named by `root_id`.",
+    "Nodes without a directed path in either direction have no precedence constraint between them from this graph.",
+    "Node identifiers are distinct, and every edge joins two listed nodes."
   ],
-  "sema_id": "sema:DAG#mh:SHA-256:925b56e62fd33c9bd53ef7b6eee5edccb1c58c9b115968b5e3546ba5aaed694e",
-  "sema_ref": "DAG#925b",
-  "sema_stub": "925b",
+  "sema_id": "sema:DAG#mh:SHA-256:7c9723b9e9d28e78dd5054f2cab2f3fef98868e7bedf758fe41ac7cd658ad638",
+  "sema_ref": "DAG#7c97",
+  "sema_stub": "7c97",
   "failure_modes": [
-    "Cycle on insert: an added edge closes a loop, which the acyclicity invariant forbids and which must be detected at insertion rather than at traversal.",
-    "False precedence: an edge asserts a dependency that does not exist, serialising work that could have run concurrently."
+    "Cycle on insert: an added edge closes a loop and is not caught before the graph is used.",
+    "False precedence: an edge asserts a dependency that does not exist, serialising work that could have run concurrently.",
+    "Missing edge: an unrecorded dependency lets a node proceed before what it needs."
   ],
   "dependencies": {
     "references": {
-      "parallelize": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
+      "parallelize": "sema:Parallelize#mh:SHA-256:9353e208aee4cd200e5ecbd487ff76bf46be3031c93dc497c9aa2d1241035be6",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Infrastructure",

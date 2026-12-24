@@ -17,6 +17,11 @@
     "supersedes": [
       "sema:Combine#mh:SHA-256:c465eb2ec32d4de2329827dbd943672f5f0b675716af0aca501ce9d157e309b9",
       "sema:Combine#mh:SHA-256:5f8bc7d0ef143d4edeeea1ed81c4864a9cde7ded3b3eec2be25db3e9c3f51dc6"
+    ],
+    "situations": [
+      "Joining shopping lists in any grouping should give the same final list.",
+      "Workers fold partial results pairwise, and an empty batch must change nothing.",
+      "Averaging pairs of averages gives different answers depending on how we group them."
     ]
   },
   "sema_id": "sema:Combine#mh:SHA-256:cb238cca924e3a7b45eac320df959e9a53a27564ba634b79fa044c89e47a735d",

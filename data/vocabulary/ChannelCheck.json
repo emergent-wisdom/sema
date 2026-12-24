@@ -25,14 +25,19 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:ChannelCheck#mh:SHA-256:3cebec10bded1ac4d90449f6f204dceec6f6ba3070a67ba0647c8bfe36adef64"
+    ],
+    "situations": [
+      "My friend hasn't replied in weeks, so are we fine or drifting apart?",
+      "A remote agent stopped sending messages, and its lack of objection was logged as approval.",
+      "We thought the client was happy, but our emails had been bouncing for a month."
     ]
   },
-  "sema_id": "sema:ChannelCheck#mh:SHA-256:d3196623b53adb008cb8d8e70ccbe39cf14697cf1af8b124d754f27697320848",
-  "sema_ref": "ChannelCheck#d319",
-  "sema_stub": "d319",
+  "sema_id": "sema:ChannelCheck#mh:SHA-256:60aa34942319c899bac50da1dace51d27dbfd68696346b2b6de15e54b29be1d0",
+  "sema_ref": "ChannelCheck#60aa",
+  "sema_stub": "60aa",
   "dependencies": {
     "references": {
-      "silence": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d"
+      "silence": "sema:Silence#mh:SHA-256:9cc2dd436d9e53c3b7a0190f8965ac21a5fc08ac40ade854e9af339d4a444100"
     }
   },
   "sema_layer": "Society",

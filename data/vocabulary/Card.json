@@ -102,25 +102,16 @@
   },
   "mechanism": "An {{agent}} publishes its identity, endpoints, protocols, claimed capabilities, constraints and issue metadata. Peers {{select}} compatible candidates, optionally using {{latent_attachment}} for semantic matching. They can {{greet}} a candidate and {{probe}} its claims. Maintain uninterrupted visibility for an expiring advertisement by issuing a replacement before expiry.",
   "gloss": "Structured capability advertisement: agent_id, endpoint, protocols, capabilities, metadata",
-  "parameters": [
-    {
-      "name": "verification_tier",
-      "type": "Enum",
-      "range": "{SelfReported, Verified, Bonded}",
-      "description": "Default: SelfReported"
-    }
-  ],
   "failure_modes": [
-    "Stale CARDs (agent changed capabilities, CARD not updated\u2014TTL mitigates).",
-    "False claims (CARD says X, agent cannot X\u2014PROBE mitigates).",
-    "Registry unavailable (discovery fails\u2014use multiple publication methods).",
-    "CARD spam (fake CARDs pollute discovery\u2014use reputation/filtering).",
-    "Privacy leak (CARD reveals too much about agent\u2014include only necessary info).",
-    "Version skew (CARD protocol version differs from actual\u2014GREET catches this)."
+    "Capabilities change and no replacement version is issued, so peers rely on a stale card.",
+    "The agent cannot do what the card claims.",
+    "Fake cards crowd out genuine candidates during discovery.",
+    "The card reveals more about the agent than discovery needs.",
+    "The protocol version on the card differs from the one the agent runs."
   ],
   "invariants": [
     "An issued card is immutable. Publish a new version for any change.",
-    "Advertisement alone does not demonstrate capability. A peer can {{probe}} a capability after {{greet}} establishes contact."
+    "Advertisement alone proves neither the publisher's identity nor its capabilities. A peer can {{probe}} a capability after {{greet}} establishes contact."
   ],
   "_meta": {
     "tier": 2,
@@ -135,20 +126,25 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Where can I see what this contractor offers, how to reach them and their limits?",
+      "How does an agent publish its endpoint, protocols and skills so others can find it?",
+      "The listing still claims translation support that the service dropped months ago."
     ]
   },
-  "sema_id": "sema:Card#mh:SHA-256:f928d99fc955a30c57a508eb3a5019cf1738b29f17872a1e252ba9f76a0064bb",
-  "sema_ref": "Card#f928",
-  "sema_stub": "f928",
+  "sema_id": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba",
+  "sema_ref": "Card#b62d",
+  "sema_stub": "b62d",
   "dependencies": {
     "composes_with": {
       "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "greet": "sema:Greet#mh:SHA-256:a131e1e39e5ded8f00d9cbdf02ef23944aff78cf8c2e69dbbf6c4cdc1bef085d",
-      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:e78a5da982482b83b6a6f23fedf5765adf65f1ae0210c0442789a1af3ee4bf4e",
-      "probe": "sema:Probe#mh:SHA-256:beff9054367afa93e66db71c6ca7eeb4a244b255948add4151c9949f9ef8e962"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "greet": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:85e6d9583764c4bab89119373f3c31ae33c1adc6806938f915ece0546084d7d4",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a"
     }
   },
   "sema_layer": "Infrastructure",

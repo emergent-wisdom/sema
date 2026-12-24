@@ -4,7 +4,7 @@
   "gloss": "Lossy compression preserving salience",
   "invariants": [
     "Return a nonempty summary smaller than the source on the same stated size measure.",
-    "Preserve the salient information and qualifications under the stated criterion.",
+    "Preserve the salient information under the stated criterion. Keep any qualification whose omission would change the meaning of a retained claim.",
     "Every factual statement in the summary is supported by its source."
   ],
   "_meta": {
@@ -22,23 +22,28 @@
     ],
     "related": [
       "Lucence"
+    ],
+    "situations": [
+      "I need this forty-page report boiled down to one page for the board.",
+      "The conversation is too long, so the agent must condense it without losing key decisions.",
+      "Shortening the study dropped a key caveat, so its finding now sounds certain."
     ]
   },
-  "sema_id": "sema:Summarize#mh:SHA-256:ce45ef90edfd6ecb5b06212ba787e3435acf3d0d65ab1386733dbc7e77688d79",
-  "sema_ref": "Summarize#ce45",
-  "sema_stub": "ce45",
+  "sema_id": "sema:Summarize#mh:SHA-256:387d6f954c5b67cd828cff831c0aafd726bfd6988af5ada2ec60c7a2473e9409",
+  "sema_ref": "Summarize#387d",
+  "sema_stub": "387d",
   "dependencies": {
     "accepts": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     },
     "references": {
-      "compress": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
-      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "compress": "sema:Compress#mh:SHA-256:7c93cb54d17f3af45322a2ecb42864de07b959c0935ef88b5ceceb3c9b5d1b2a",
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "yields": {
-      "summary": "sema:Summary#mh:SHA-256:714a0a7fe198ef62f00fcafb4465251d3dbed75a27f160308b75aea2e91d4744"
+      "summary": "sema:Summary#mh:SHA-256:a370149bbf03bea80d15a76e5617ecb681582ee8e24b9a777f113eee8759fab0"
     }
   },
   "sema_layer": "Mind",

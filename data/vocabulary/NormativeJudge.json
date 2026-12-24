@@ -6,17 +6,18 @@
     "Goodhart's Law: the {{weights}} are optimised for rather than the intent behind them.",
     "Collusion between proposer and {{judge}}.",
     "Correlated ensemble: the perturbations are too small, so the {{quorum}} agrees for the same reason a single judge would.",
-    "An unresolved assessment is treated as a final verdict."
+    "An unresolved assessment is treated as a final verdict.",
+    "Weight shopping: the evaluation is repeated with new {{weights}} until a verdict passes, and only that run is reported."
   ],
   "invariants": [
-    "Evaluates the {{state}}, not the action that produced it.",
-    "The caller supplies the {{weights}}; the value function holds no hidden preference.",
+    "Every jury member evaluates the same description of the {{state}}, not the action that produced it.",
+    "The caller supplies the {{weights}}, and the weights, jury and consensus_threshold are fixed before any member evaluates. The value function holds no hidden preference.",
     "Logs the trade-offs the {{weights}} imply.",
     "Deployed as an ensemble whose members' {{value}} constitutions differ.",
     "Accept a verdict only if the share of the full declared jury agreeing on the same {{outcome}} meets consensus_threshold. Count each member for at most one outcome."
   ],
   "preconditions": [
-    "{{state}} S_prime is descriptively complete"
+    "The description of the {{state}} covers the features that the {{weights}} and {{value}} constitutions refer to, and known gaps are listed."
   ],
   "postconditions": [
     "Report the accepted verdict or an unresolved assessment."
@@ -43,11 +44,16 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Family members value money, safety and fun differently. Is this living arrangement acceptable?",
+      "Several evaluators with different ethical priorities must rate whether the resulting situation is acceptable.",
+      "They kept adjusting the priority weights until the panel finally approved."
     ]
   },
-  "sema_id": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
-  "sema_ref": "NormativeJudge#4380",
-  "sema_stub": "4380",
+  "sema_id": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+  "sema_ref": "NormativeJudge#84fb",
+  "sema_stub": "84fb",
   "signature": [
     "Judge(Value)"
   ],
@@ -56,15 +62,15 @@
       "weights": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     },
     "composes_with": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:a02d8343895a01a005de8f177a30a54ed91a80b06c088280377e3d29fc558741"
     },
     "references": {
-      "human_approve": "sema:HumanApprove#mh:SHA-256:3134c9256ba8dc650d367b66a3469e563981ff112f257f20f655612b379cecbf",
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "outcome": "sema:Outcome#mh:SHA-256:1b462730a8fc24d17b9e04fa5e1aed5cbbde70531ea76bf940c685faf13dddd3",
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "human_approve": "sema:HumanApprove#mh:SHA-256:bf9666f6f029b2ecf8ce97214057dad05c14674f6fec51e35f4304373082c143",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

@@ -3,12 +3,12 @@
   "mechanism": "Start from a desired result. Work backwards through rules or actions that could achieve it. Expand their required conditions recursively. A single path can use a {{chain}}. Check the proposed route forwards by {{deduction}} where formal rules apply, or produce a conditional {{plan}} for action.",
   "gloss": "Goal-driven reasoning from target to preconditions",
   "failure_modes": [
-    "Infinite Regression: The precondition chain never terminates because base facts are missing."
+    "Expansion follows a circular prerequisite or an endless chain without reaching a known fact or an actionable step."
   ],
   "invariants": [
     "For each proposed route, identify every prerequisite needed together for each step under the stated rules. Keep alternative routes distinct.",
     "Begin with the specified goal before expanding any prerequisite.",
-    "Ground each leaf of a completed route in a known fact or an actionable step. Mark open leaves on incomplete routes."
+    "Ground every branch of a completed route in known facts or actionable steps. A requirement supported only through itself stays open. Mark the open requirements on incomplete routes."
   ],
   "preconditions": [
     "Goal state clearly defined.",
@@ -32,16 +32,21 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "We know the wedding date and must work out what has to happen before it.",
+      "An agent knows the target state but not which prerequisites would make it reachable.",
+      "Each requirement depends on another, and the trail loops back to where it started."
     ]
   },
-  "sema_id": "sema:BackwardChain#mh:SHA-256:9f86affc343a1dd806c8ae69462f5fafba9159b693a08487af1d49546d6a6106",
-  "sema_ref": "BackwardChain#9f86",
-  "sema_stub": "9f86",
+  "sema_id": "sema:BackwardChain#mh:SHA-256:a16cd15891d3cdc764f368877d3b236cd1965c754d7b4f76a06bb6a8e3285738",
+  "sema_ref": "BackwardChain#a16c",
+  "sema_stub": "a16c",
   "dependencies": {
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:75abc33a3705f98cb7e5df74498255befd6c19d687edfe99ae65b25ea04b9244",
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
       "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

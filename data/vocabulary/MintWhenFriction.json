@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Prior Art: {{pattern_discovery}} must yield proceed before this gate yields proceed.",
-    "Grounded Demand: Every approval cites friction observed before the proposal.",
+    "Every approval cites prior friction observed before the proposal and explains how the proposed pattern would relieve it.",
     "Fix the evidence type and sufficiency rule before evaluating the evidence. Approve only when the cited evidence meets that rule."
   ],
   "preconditions": [
@@ -32,18 +32,23 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "We keep misunderstanding each other about this, so maybe it finally deserves its own word.",
+      "An agent wants to add a library entry, but has anyone actually struggled without it?",
+      "The glossary is bloated with terms somebody thought might be useful someday."
     ]
   },
-  "sema_id": "sema:MintWhenFriction#mh:SHA-256:515340485ef52f33ed7fdd91a1c07aa728e05de9648cef64273bdaad5d3e710e",
-  "sema_ref": "MintWhenFriction#5153",
-  "sema_stub": "5153",
+  "sema_id": "sema:MintWhenFriction#mh:SHA-256:2a31e26bc72ab0b9b7ea5276e1dcb38538186c31f0d24940661644706c513c53",
+  "sema_ref": "MintWhenFriction#2a31",
+  "sema_stub": "2a31",
   "dependencies": {
     "composes_with": {
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434",
-      "pattern_discovery": "sema:PatternDiscovery#mh:SHA-256:c6c1c3f220a8a588fcbc27a4ab51f7dcc8939b583ccab1150f7de584a84925bc"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "pattern_discovery": "sema:PatternDiscovery#mh:SHA-256:521b44b6a00c86afd226f380377abfb0761565639fc599a0d6ff32af4265a6db"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

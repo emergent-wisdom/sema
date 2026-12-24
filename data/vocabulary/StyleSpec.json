@@ -1,7 +1,7 @@
 {
   "handle": "StyleSpec",
   "mechanism": "Define a fixed version of a presentation {{spec}}. State testable formatting or style requirements as rules or as a test against examples. A requirement can name an {{aesthetics}} rating and its scale. A {{phased_refinement}} pass can use this standard.",
-  "gloss": "Codified aesthetic standards",
+  "gloss": "Codified aesthetic and formatting standards",
   "signature": [
     "Spec(Aesthetics)"
   ],
@@ -18,6 +18,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Every newsletter contributor capitalizes headings differently and uses a different date format.",
+      "The model's reports keep changing tone, heading levels and layout between runs.",
+      "Reviewers keep saying it looks off-brand, but nobody can point to a written rule."
     ]
   },
   "data_schema": {
@@ -29,7 +34,8 @@
     "properties": {
       "style_id": {
         "type": "string",
-        "pattern": "\\S"
+        "pattern": "\\S",
+        "description": "Identifies one fixed version. A change to its rules, examples or example test requires a new style_id."
       },
       "rules": {
         "type": "array",
@@ -62,14 +68,14 @@
       }
     ]
   },
-  "sema_ref": "StyleSpec#b396",
-  "sema_id": "sema:StyleSpec#mh:SHA-256:b396e4ab3c9a7cbb7bb641e3e543976f0768919ed2001e817269a481c944ccb9",
-  "sema_stub": "b396",
+  "sema_ref": "StyleSpec#0279",
+  "sema_id": "sema:StyleSpec#mh:SHA-256:0279448f9a5544847fab5dd24091c547f36f5768a715c00588ac614f6fa0c320",
+  "sema_stub": "0279",
   "dependencies": {
     "references": {
-      "aesthetics": "sema:Aesthetics#mh:SHA-256:f7107cc65201658b633a73c0fd81c70da8d201296c6a80bb41cc7c8c3bbf33f0",
-      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:a5982c3f3705d070456f25bdeaae1f7fee2cb866dd1c35f44cddebc8928f1d3d",
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
+      "aesthetics": "sema:Aesthetics#mh:SHA-256:ed5b9fdfd1f84c530f798a0615312be227f80518683f65873d7e76d5ed334b31",
+      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:ca9fdaf548d1246d9af99d38942c691621b497594fe96d8c7af49e6f11ff345f",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,7 +1,7 @@
 {
   "handle": "ExtendedThinking",
   "mechanism": "Allocate additional reasoning effort to a {{task}} before answering. Set the budget for the run by caller choice or task complexity. Record run boundaries and resource use with the answer.",
-  "gloss": "Scale inference compute via extended reasoning",
+  "gloss": "Budget additional reasoning on a task before answering",
   "failure_modes": [
     "Confabulation Chains: Long reasoning traces that sound plausible but contain errors.",
     "Overthinking: Spending compute on simple problems that don't benefit.",
@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Set the budget before the run and stay within it.",
-    "Each answer has a corresponding logged execution record.",
+    "Each answer has a logged execution record with its budget, the amount spent and whether the run ended at its limit.",
     "Distinguish a record of effort from evidence for the answer."
   ],
   "preconditions": [
@@ -30,11 +30,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I need an hour to think through this question before I reply.",
+      "How many reasoning tokens should the model get before answering a hard proof?",
+      "The answer was trusted because the model thought for ages, yet it was wrong."
     ]
   },
-  "sema_id": "sema:ExtendedThinking#mh:SHA-256:b04e8c8629e1f94b16801d6f1a9010c2e2e8b86b27d10b19a7659d5ba7cee1de",
-  "sema_ref": "ExtendedThinking#b04e",
-  "sema_stub": "b04e",
+  "sema_id": "sema:ExtendedThinking#mh:SHA-256:651256eeaa5a6ce5c5fbb66929b49121fca7467f70d8ab2b6a84e7f1194d3187",
+  "sema_ref": "ExtendedThinking#6512",
+  "sema_stub": "6512",
   "parameters": [
     {
       "name": "budget_mode",
@@ -45,7 +50,7 @@
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Mind",

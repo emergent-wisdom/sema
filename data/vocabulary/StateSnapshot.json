@@ -4,14 +4,14 @@
   "gloss": "Durable persistence of volatile state",
   "invariants": [
     "Atomicity: {{snapshot}} is either fully written or discarded (no partial corruption)",
-    "For a published checkpoint, reconstructing the captured state with its required base and decoder reproduces the original state."
+    "For a published checkpoint, reconstruction with its required base and decoder reproduces the {{state}} held at one capture point within the stated scope."
   ],
   "preconditions": [
     "Serializable {{state}}",
     "Write access to durable storage"
   ],
   "postconditions": [
-    "Establish a new resume point on successful publication. Report a discarded attempt without advertising a new resume point."
+    "Successful publication leaves the checkpoint and any base it needs on durable storage and establishes a new resume point. A discarded attempt is reported without advertising a new resume point."
   ],
   "_meta": {
     "tier": 1,
@@ -28,22 +28,27 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "I want to save my game so a power cut doesn't lose my progress.",
+      "The agent's working memory should survive a crash so it can pick up where it stopped.",
+      "The process crashed mid-save and left a half-written file that couldn't be restored."
     ]
   },
   "signature": [
     "Snapshot(State)"
   ],
-  "sema_id": "sema:StateSnapshot#mh:SHA-256:d3886a204d95f684f4a5dd5fc49f73f728cf4877a053dddea835864f64f0ac19",
-  "sema_ref": "StateSnapshot#d388",
-  "sema_stub": "d388",
+  "sema_id": "sema:StateSnapshot#mh:SHA-256:cf3eafa1b28c0e5e8bb458bc9856d2a1c1d38196f158a9544ab1fc8a640eeade",
+  "sema_ref": "StateSnapshot#cf3e",
+  "sema_stub": "cf3e",
   "dependencies": {
     "references": {
-      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:91fe88268767c84609ef0497e90d8048be842de99dd4543d75de96ba5a550c82",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:f7165eb6a348bbc1073a965b88a0ea8ec5a3c1895361569a214fd34afd824e58",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     },
     "yields": {
-      "snapshot": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18"
+      "snapshot": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c"
     }
   },
   "sema_layer": "Infrastructure",

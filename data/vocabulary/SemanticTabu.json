@@ -7,13 +7,13 @@
   ],
   "invariants": [
     "{{constraint}} Satisfaction: the output uses no listed mechanism, where sameness is {{equivalence}} under a stated canonical form.",
-    "Identify the excluded mechanisms in an inspectable record of the check."
+    "Identify the excluded mechanisms in an inspectable record of the check. Exclusions may be added during the search. Removing one or changing the canonical form starts a new attempt."
   ],
   "preconditions": [
-    "Known solutions exist"
+    "At least one mechanism to exclude is identified."
   ],
   "postconditions": [
-    "{{solution}} avoids the listed mechanisms only; distinctness from unlisted known solutions is not established."
+    "Either {{solution}} avoids every listed mechanism or the search reports that no candidate passed. Distinctness from unlisted known solutions is not established."
   ],
   "_meta": {
     "tier": 1,
@@ -28,17 +28,22 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "What could we cook for guests without using the oven or anything fried?",
+      "The agent keeps proposing caching, so what solution works with caching off the table?",
+      "The supposedly different idea was the same banned approach under a new name."
     ]
   },
-  "sema_id": "sema:SemanticTabu#mh:SHA-256:4616cc8ccc7a7530aded9c228a4c553511ba611df1423fba6d78b62cb22398cf",
-  "sema_ref": "SemanticTabu#4616",
-  "sema_stub": "4616",
+  "sema_id": "sema:SemanticTabu#mh:SHA-256:b8e7eac30c9a8359b979b30a64004a5052f32de5fa1e498981cd01ce628fe643",
+  "sema_ref": "SemanticTabu#b8e7",
+  "sema_stub": "b8e7",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
       "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

@@ -4,7 +4,7 @@
   "gloss": "Deployment execution log",
   "invariants": [
     "Preserve committed entries. After closure preserve the complete frozen record without further writes.",
-    "Record every deployment change on normal closure. An interrupted prefix or an unresolved outcome carries no guarantee of complete effect coverage."
+    "At closure mark the log closed. Record every attempted action, action prepared for possible execution, known deployment change and observed outcome up to that point. Treat a log without the mark as open or interrupted. Such a log, or any unresolved outcome, carries no guarantee of complete effect coverage."
   ],
   "_meta": {
     "ring": 0,
@@ -20,11 +20,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "What exactly changed in last night's release, and what happened after each change?",
+      "An agent needs a record of deployed settings and flags to compare against current behaviour.",
+      "Someone toggled a feature flag during the release, and the deployment history never mentioned it."
     ]
   },
-  "sema_id": "sema:RolloutManifest#mh:SHA-256:916f40418a0728736d1d7328fc26882e728e0c0c258be7a9519cb2aa5b39efda",
-  "sema_ref": "RolloutManifest#916f",
-  "sema_stub": "916f",
+  "sema_id": "sema:RolloutManifest#mh:SHA-256:1dfa11c9da651c548a970abf30b7ef79b6453cb7f012075853391e792edc7fcc",
+  "sema_ref": "RolloutManifest#1dfa",
+  "sema_stub": "1dfa",
   "data_schema": {
     "type": "object",
     "description": "Deployment log, immutable after closure.",
@@ -39,6 +44,10 @@
       },
       "actions": {
         "type": "array"
+      },
+      "closed": {
+        "type": "boolean",
+        "description": "Closure mark, added as true when the log is closed. Treat its absence as open or interrupted."
       },
       "feature_flag_state": {
         "type": "object"

@@ -775,9 +775,9 @@ while the tension named only "transitivity".
 
 ### Counting passes cannot measure coverage of a word
 
-The [review of 642 words](bootstrap-review.md) left every full definition
-incomplete under its recorded check. Counting words with an executable
-rule would have reported 642 out of 642. Dividing checked clauses by total
+In the [review of Bootstrap](bootstrap-review.md), every word had an
+executable rule and every word still had an open clause. Counting words
+with a rule would have reported 100% coverage. Dividing checked clauses by total
 clauses also fails. That fraction can change when a reviewer splits one
 sentence in two. More importantly, a single open clause can block the action.
 `Think` can have one output and no external writes while the proposed

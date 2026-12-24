@@ -1,9 +1,9 @@
 {
   "handle": "MeaningChangeSweep",
   "gloss": "When a value's meaning changes, find and recheck every reader of the old meaning",
-  "mechanism": "When the meaning of a value changes while its name, type or position stays, every reader of that value is enumerated before the change is declared done: code paths, tests that compute with it, documents, configuration comments, dashboards, other repositories and hand-copied interfaces. Each reader is updated, rechecked against the new meaning, or recorded as unaffected with a reason. A passing test suite is not evidence of completeness: a test relied on to tell the meanings apart is checked for what it now asserts, for example by running it against the old reading, as in {{detector_self_test}}. The sweep is recorded with its search scope, and readers outside that scope are listed as unchecked.",
+  "mechanism": "When the meaning of a value changes while its name, type or position stays, every reader of that value is enumerated before the change is declared done, including code paths, tests that compute with it, documents, configuration comments, dashboards, other repositories and hand-copied interfaces. Each reader is updated, confirmed correct under the new meaning by a recheck, or recorded as unaffected with a reason. A reader found to rely on the old meaning stays open until it is corrected or retired, and the change is not declared done while one is open. A passing test suite is not evidence of completeness. A test relied on to tell the meanings apart is checked for what it now asserts, for example by running it against the old reading, as in {{detector_self_test}}. The sweep is recorded with its search scope, and readers outside that scope are listed as unchecked.",
   "invariants": [
-    "Every reader found is updated, rechecked or recorded as unaffected, with a reason.",
+    "For every reader found, record the reason for its disposition. Update or retire affected readers, confirm correctness under the new meaning, or document why the reader is unaffected. Keep unresolved readers open and leave the change unfinished while any are open.",
     "The search scope is recorded, and readers outside it are reported as unchecked.",
     "A test relied on to distinguish the old meaning from the new counts as checking it only once it has been shown to fail under the old meaning."
   ],
@@ -11,7 +11,8 @@
     "Green suite read as complete: tests that still assert the old meaning pass, so stale readers survive.",
     "Repository boundary: readers in another repository, indexer or client copy are not searched.",
     "Prose readers missed: documents, configuration comments and runbooks keep the old formula.",
-    "Name search only: readers that receive the value through a renamed variable or a tuple position are not found."
+    "Name search only: readers that receive the value through a renamed variable or a tuple position are not found.",
+    "Old values read as new: stored or in-flight values written under the old meaning reach an updated reader, which interprets them under the new one."
   ],
   "_meta": {
     "path": [
@@ -29,14 +30,19 @@
     ],
     "supersedes": [
       "sema:MeaningChangeSweep#mh:SHA-256:b1e06b26420768c8bb55aa8d13a1f3b8a719111364f28c4c6b2175f4f50f2369"
+    ],
+    "situations": [
+      "Red on the family calendar now means optional, but grandma still reads it as urgent.",
+      "A field switched from dollars to cents. What else still assumes dollars?",
+      "All tests pass after redefining active user, yet an old dashboard uses the former formula."
     ]
   },
-  "sema_id": "sema:MeaningChangeSweep#mh:SHA-256:c88cacb82947d75c5bdb8e813a46324e9bb462c8a8351289952b786e8d7c60fa",
-  "sema_ref": "MeaningChangeSweep#c88c",
-  "sema_stub": "c88c",
+  "sema_id": "sema:MeaningChangeSweep#mh:SHA-256:67520b8f6f2c2d42c20dedb705d8408192b1891914199b14d2c3706520b217c4",
+  "sema_ref": "MeaningChangeSweep#6752",
+  "sema_stub": "6752",
   "dependencies": {
     "references": {
-      "detector_self_test": "sema:DetectorSelfTest#mh:SHA-256:97ec779fa4f4b162d37ff2f164902d073ff00c623a2df7e9f8f2a59509edc10a"
+      "detector_self_test": "sema:DetectorSelfTest#mh:SHA-256:f2d6349dd08cb34d833a77f03c5f59a11697453c5fc2f7df9596939b4be8d687"
     }
   },
   "sema_layer": "Mind",

@@ -86,6 +86,7 @@ def assemble(packages, claims=None):
         "agent-skills-coverage.jsonl": proof.SKILL_COVERAGE.read_bytes(),
         "claims.jsonl": "".join(claim_rules.compact(x) + "\n" for x in programs).encode(),
         "claim-links.jsonl": "".join(claim_rules.compact(x) + "\n" for x in links).encode(),
+        "claim-reviews.jsonl": (claim_rules.ROOT / "reviews.jsonl").read_bytes(),
     }
     dispatch = [
         "#![dialect(Rust)]",
@@ -94,6 +95,7 @@ def assemble(packages, claims=None):
         f'pub const SKILL_COVERAGE_DIGEST: &str = "{sha(data["agent-skills-coverage.jsonl"])}";',
         f'pub const CLAIMS_DIGEST: &str = "{sha(data["claims.jsonl"])}";',
         f'pub const CLAIM_LINKS_DIGEST: &str = "{sha(data["claim-links.jsonl"])}";',
+        f'pub const CLAIM_REVIEWS_DIGEST: &str = "{sha(data["claim-reviews.jsonl"])}";',
         f"pub const CLAIM_COUNT: usize = {len(programs)};",
         f"pub const LINK_COUNT: usize = {len(links)};",
         f'pub const CLAIM_EDITION: &str = r#"{claim_rules.compact(edition)}"#;',
@@ -313,7 +315,7 @@ def main():
     parser.add_argument(
         "--negative",
         action="store_true",
-        help="Also reject 999 negated rules and three broken effect functions",
+        help="Also reject 1000 negated rules and three broken effect functions",
     )
     parser.add_argument(
         "--record", action="store_true", help="Produce a candidate receipt for review"

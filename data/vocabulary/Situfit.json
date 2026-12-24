@@ -3,7 +3,7 @@
   "gloss": "Check that a moment really fits the category it is about to be handled as",
   "mechanism": "Before a moment is handled as an instance of a {{category}}, such as a familiar argument, a known kind of request or a recognised failure, a {{check}} lists the features the intended handling depends on and marks each as present, absent or unknown in this moment. The fit is Verified when every listed feature is present, Falsified when any is absent, and Unknown otherwise.",
   "invariants": [
-    "Identify a nonempty set of features required by the intended handling. Judge each as present, absent or unknown.",
+    "List every feature of the moment that the intended handling is known to depend on, with at least one listed. Judge each as present, absent or unknown.",
     "An absence falsifies the fit. Otherwise verify only when all required features are present and report Unknown if any remain unknown."
   ],
   "failure_modes": [
@@ -26,15 +26,20 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Situfit#mh:SHA-256:74e56492432fc6fc7dafcdd9304e0654998b47f336371c5e665a49e35f605369"
+    ],
+    "situations": [
+      "Is this really the same old argument about dishes, or something different this time?",
+      "A support ticket looks like a password reset, but does it meet the conditions for one?",
+      "We ran the usual outage playbook because it felt familiar, and key signs were missing."
     ]
   },
-  "sema_id": "sema:Situfit#mh:SHA-256:026b3988b0c6853988a513fc91ab73690d82419cbee736011411c3b5e4271f3e",
-  "sema_ref": "Situfit#026b",
-  "sema_stub": "026b",
+  "sema_id": "sema:Situfit#mh:SHA-256:28bb50f93dc405ed6356533ee9a1816f66db104ec7d284189154a1dc6f0a1d86",
+  "sema_ref": "Situfit#28bb",
+  "sema_stub": "28bb",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696",
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
     }
   },
   "sema_layer": "Mind",

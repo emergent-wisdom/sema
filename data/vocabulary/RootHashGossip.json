@@ -3,7 +3,8 @@
   "mechanism": "An origin signs a message. Each relay uses {{sign}} to append an authenticated forwarding record. Receivers verify the origin and relay sequence before assessing the path under a local trust policy.",
   "gloss": "Path-verified information spreading",
   "failure_modes": [
-    "Path explosion (metadata overhead)."
+    "Path explosion (metadata overhead).",
+    "A receiver treats an incomplete record of forwarding as the full route and bases trust on the absence of an intermediary."
   ],
   "invariants": [
     "An accepted path contains no repeated agent identity, including the origin.",
@@ -26,14 +27,19 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "This rumor passed through five people, and I want proof of who relayed it.",
+      "An agent receives a forwarded report and must verify every signed hop before trusting it.",
+      "Forwarding signatures pile up until the chain of relayers outweighs the message itself."
     ]
   },
-  "sema_id": "sema:RootHashGossip#mh:SHA-256:926a420f790cd9fed91a4f59e2781e04490657f0988de01be5be21ae0a0fc3e0",
-  "sema_ref": "RootHashGossip#926a",
-  "sema_stub": "926a",
+  "sema_id": "sema:RootHashGossip#mh:SHA-256:7a103f3ccfcd8dad0011a8d216ef0e311f07a85ece8b72b3b37a1d234449b539",
+  "sema_ref": "RootHashGossip#7a10",
+  "sema_stub": "7a10",
   "dependencies": {
     "references": {
-      "sign": "sema:Sign#mh:SHA-256:dfddcc3a42d45c38530091e2828d6d9f688766eae18a7ff4be4b26dd5546c798"
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd"
     }
   },
   "sema_layer": "Society",

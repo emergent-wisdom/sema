@@ -18,6 +18,11 @@
     ],
     "related": [
       "Normance"
+    ],
+    "situations": [
+      "I'm about seventy percent sure the shop closes early, based on last week's visit.",
+      "What does this agent currently think the user wants, how confidently, and why?",
+      "The report says the claim is likely but not who thinks so or on what grounds."
     ]
   },
   "data_schema": {
@@ -31,14 +36,14 @@
     "properties": {
       "proposition": {
         "type": "string",
-        "description": "The claim held by the agent",
+        "description": "The claim the confidence applies to. A low confidence means the holder doubts it.",
         "pattern": "\\S"
       },
       "confidence": {
         "type": "number",
         "minimum": 0.0,
         "maximum": 1.0,
-        "description": "Subjective probability (Bayesian Prior)"
+        "description": "The holder's current subjective probability that the proposition is true."
       },
       "supporting_evidence": {
         "type": "array",
@@ -63,13 +68,13 @@
     "Names the {{agent}} holding it; a claim with no holder is an assertion, not a Belief.",
     "Carries a pointer to its supporting evidence, or records that it has none."
   ],
-  "sema_id": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c",
-  "sema_ref": "Belief#dcd9",
-  "sema_stub": "dcd9",
+  "sema_id": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+  "sema_ref": "Belief#00de",
+  "sema_stub": "00de",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

@@ -2,7 +2,7 @@
   "handle": "SecurityDilemma",
   "gloss": "Each side's defensive build-up reads as a threat to the other, so both arm and both end less secure",
   "extends": "sema:Recifluence#mh:SHA-256:4fba0e2a7234f81a910b220abaedd7890ba08700646aeaa090a11f0c313dcf11",
-  "mechanism": "Without an effective common guarantee, parties read one another\u2019s defensive increases as threats. Each responds by increasing its own capacity. The responses provoke further increases and leave the parties less secure. Establish each party\u2019s defensive purpose separately from the capabilities observed.",
+  "mechanism": "Without an effective common guarantee, parties read one another\u2019s defensive increases as threats. Each responds by increasing its own capacity. The responses provoke further increases and leave the parties less secure.",
   "invariants": [
     "The parties have no common authority able to guarantee their security.",
     "Each party raises its capacity to secure itself, not to attack the others.",
@@ -15,9 +15,9 @@
     "Every war a spiral: wars that one side sought on purpose are explained as spirals no one wanted.",
     "Restraint read as weakness: one side's attempt to limit or signal its capacity is dismissed as a trick or exploited."
   ],
-  "sema_id": "sema:SecurityDilemma#mh:SHA-256:fc1d1f6bfefdea7600458391815c004c8c847a0cd58af1b9a70204a592f106e3",
-  "sema_ref": "SecurityDilemma#fc1d",
-  "sema_stub": "fc1d",
+  "sema_id": "sema:SecurityDilemma#mh:SHA-256:6277694f5901fd637bfb8cb6774b808cd6819846ed8db5df424c7b70986b1599",
+  "sema_ref": "SecurityDilemma#6277",
+  "sema_stub": "6277",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -33,6 +33,11 @@
     ],
     "supersedes": [
       "sema:SecurityDilemma#mh:SHA-256:a61b1b133e69e9ccd9ce5ccecfc552ceea464e553d2eece3060ec2a02544e93d"
+    ],
+    "situations": [
+      "Two neighbours keep adding cameras and fences against each other, and both feel less safe.",
+      "Two rival states' defensive cyber programmes keep alarming each other into further build-up.",
+      "Their new missile shield was taken as proof they plan to attack."
     ]
   }
 }

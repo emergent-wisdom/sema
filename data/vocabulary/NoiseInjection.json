@@ -1,23 +1,23 @@
 {
   "handle": "NoiseInjection",
-  "mechanism": "If the {{agent}} detects it is looping or repeating text, it deliberately injects high-temperature {{noise}} or a random oblique {{strategy}} {{card}} into its {{context}} to force a trajectory change.",
-  "gloss": "Breaking local optima",
+  "mechanism": "When the {{agent}} detects that its trajectory is looping, repeating or stalled, it injects bounded {{noise}} or a random oblique {{strategy}} {{card}} into its {{context}} to force a change of trajectory. It then checks whether coherent progress has resumed.",
+  "gloss": "Try to break a detected loop or stall with a bounded perturbation",
   "failure_modes": [
     "Derailment into nonsense: the injection is large enough that the {{signal}} does not return.",
     "False positive: legitimate repetition is read as a loop, and a working trajectory is perturbed."
   ],
   "invariants": [
-    "Fires on a detected loop or repetition, not as a standing perturbation.",
-    "Injects at most `temperature` worth of {{noise}}, leaving the {{signal}} recoverable.",
-    "Returns to a coherent trajectory after the injection.",
+    "Fires only on a detected loop, repetition or stall.",
+    "Injects at most `temperature` worth of {{noise}}. Either kind of injection leaves the {{signal}} recoverable.",
+    "After each injection, checks whether a coherent trajectory has resumed. If it has not, recovers the earlier {{signal}} before any further injection.",
     "Waits `cooldown` before injecting again."
   ],
   "preconditions": [
-    "Clean signal/process",
-    "Need for exploration/robustness"
+    "A loop, repetition or stall has been detected.",
+    "The {{signal}} that must remain recoverable is identified."
   ],
   "postconditions": [
-    "Perturbed output"
+    "The perturbed output is returned with a report of whether the stall was broken and whether a coherent trajectory resumed."
   ],
   "_meta": {
     "tier": 1,
@@ -32,11 +32,16 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I keep rewriting the same paragraph and need a random prompt to jolt me loose.",
+      "The model is repeating itself, so a brief temperature spike might break the loop.",
+      "The random shake-up was so strong that the conversation never became coherent again."
     ]
   },
-  "sema_id": "sema:NoiseInjection#mh:SHA-256:ba2b792cb970997033b78de4a4dbeaa99c78148b6b41f95b582f5a572badc4a4",
-  "sema_ref": "NoiseInjection#ba2b",
-  "sema_stub": "ba2b",
+  "sema_id": "sema:NoiseInjection#mh:SHA-256:ae9808d157bb6afc028f7a8aa02943272edc0798cf7eb75297d48de6c5231e35",
+  "sema_ref": "NoiseInjection#ae98",
+  "sema_stub": "ae98",
   "parameters": [
     {
       "name": "temperature",
@@ -48,7 +53,7 @@
       "name": "detection_threshold",
       "type": "Ratio",
       "range": "(0.0, 1.0)",
-      "description": "Similarity between successive outputs that counts as looping."
+      "description": "Similarity among recent outputs or states that counts as a loop or stall."
     },
     {
       "name": "cooldown",
@@ -59,12 +64,12 @@
   ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "card": "sema:Card#mh:SHA-256:f928d99fc955a30c57a508eb3a5019cf1738b29f17872a1e252ba9f76a0064bb",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "card": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea"
     }
   },
   "sema_layer": "Mind",

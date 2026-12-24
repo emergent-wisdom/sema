@@ -3,7 +3,7 @@
   "gloss": "Record how far a judgment rests on social default rather than on reasons its holder can state and check",
   "mechanism": "For one {{belief}}, separate reasons the holder can check independently from reliance on prevailing views or testimony. Name each social default. Record uncertain or otherwise unclassified support separately.",
   "invariants": [
-    "Every listed reason can be stated and checked without appeal to what others hold.",
+    "Each listed independent reason can be stated and checked without appeal to what others hold and actually contributes to the belief.",
     "The social defaults the belief leans on are named.",
     "Mark classified support examined for independent reasons alone, default for social reliance alone and mixed for both. If neither source can be identified, report unresolved. Preserve any gaps with the result."
   ],
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Normance#mh:SHA-256:6844deac889c8b9a75173e065de56b6833a2f8a6db372108b467c23e76b0c496"
+    ],
+    "situations": [
+      "Do I actually have reasons for wanting homeownership, or does everyone just expect it?",
+      "Is the model's answer backed by checkable reasons, or just repeating the consensus view?",
+      "Asked why the policy is right, he could only say that everybody knows it."
     ]
   },
-  "sema_id": "sema:Normance#mh:SHA-256:793204ec9844abd527acdf466924390d317754dc641e2a657666910b9bf95691",
-  "sema_ref": "Normance#7932",
-  "sema_stub": "7932",
+  "sema_id": "sema:Normance#mh:SHA-256:cea7c2fe81988744a12e31a30864697772b42db7d5b95a49aae68848024563fc",
+  "sema_ref": "Normance#cea7",
+  "sema_stub": "cea7",
   "dependencies": {
     "references": {
-      "belief": "sema:Belief#mh:SHA-256:dcd91d13fc1d167d83b3427323cdacfea239dd739b0f55d19b4e277b9d5ddd9c"
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d"
     }
   },
   "sema_layer": "Mind",

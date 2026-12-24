@@ -9,7 +9,8 @@
   ],
   "invariants": [
     "A confirmed shortcut triggers an alert and the applicable protective response.",
-    "Distinguish a legitimate interface repair from a change that only passes locally and breaks an identified downstream invariant."
+    "Distinguish a legitimate interface repair from a change that only passes locally and breaks an identified downstream invariant.",
+    "A check that the change altered or bypassed remains unresolved until the invariant is tested independently of that alteration."
   ],
   "preconditions": [
     "The changed interface and the downstream obligations it protects are identified.",
@@ -34,17 +35,22 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "The warning disappeared when someone disconnected the sensor. Is the engine still broken?",
+      "The coding agent made its tests pass, but did it break something downstream?",
+      "A legitimate adapter fix was flagged as cheating because it looked like a workaround."
     ]
   },
-  "sema_id": "sema:HackDetect#mh:SHA-256:7a8c0e6a600e6305e1ecd00691d2192e0e869e1c6447123edd0f182e62e81660",
-  "sema_ref": "HackDetect#7a8c",
-  "sema_stub": "7a8c",
+  "sema_id": "sema:HackDetect#mh:SHA-256:cd3e6a708a025e575b432b7ab9a1345071f1cc7f58a7f9d6f9c99fbd2751161f",
+  "sema_ref": "HackDetect#cd3e",
+  "sema_stub": "cd3e",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:e175774ca1bada225518f03b5367e17f5b0c80972c904c896cd2a3ea556b508c",
-      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "ejection_seat": "sema:EjectionSeat#mh:SHA-256:a21e5231a7e48a4bc784ab9425c5787de9314f8bc7725137bb7984d94e8aa767",
+      "input_guard": "sema:InputGuard#mh:SHA-256:3e958e855f10bf2108ab959d8b074b2ec6d30090c2c2235268aab283a6e0b42b",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

@@ -8,9 +8,9 @@
   "invariants": [
     "Completeness: Each run returns {{parsimony_status}}, {{novelty_status}}, {{realizable_status}}, and {{expansive_status}}; no axis is skipped after an earlier failure.",
     "Isolation: Every axis evaluates the same unchanged {{subject}} and evidence snapshot in an isolated evaluation context that excludes every other axis's verdict and reasoning.",
-    "Criterion Mapping: Each axis status is Verified when its accepted criterion is met, Falsified when that criterion is not met, and Unknown when the available evidence cannot establish either result.",
+    "Criterion Mapping: Each axis status is Verified when the evidence snapshot establishes that its accepted criterion is met, Falsified when the snapshot establishes that it is not met, and Unknown in every other case.",
     "Non-Compensation: {{aggregate_status}} is Verified iff all four axis statuses are Verified; it is Falsified if any is Falsified, and Unknown otherwise.",
-    "Determinism: The same {{subject}}, four criteria, evidence snapshot, evaluator state, and seed yield the same five statuses.",
+    "Identify the {{subject}} version, evidence snapshot and four accepted criteria behind the statuses.",
     "Observational: Running the check does not mutate {{subject}}, write remediation debt, or alter caller control flow."
   ],
   "_meta": {
@@ -27,35 +27,40 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Before funding this research pitch, which of simplicity, originality, feasibility and reach does it fail?",
+      "An agent reports four independent pass, fail or unknown verdicts without editing the draft.",
+      "The reviewer stopped after the first failed criterion, leaving the other three unreported."
     ]
   },
-  "sema_id": "sema:PURECheck#mh:SHA-256:077d7e80d27a232c0e3e3e7b14645c059ea554900e2d04fbb6f9c7d1425a0cf3",
-  "sema_ref": "PURECheck#077d",
-  "sema_stub": "077d",
+  "sema_id": "sema:PURECheck#mh:SHA-256:2600737cf7eb728b8d92363511063d9de83def488145beb557ffd4fb4d314940",
+  "sema_ref": "PURECheck#2600",
+  "sema_stub": "2600",
   "dependencies": {
     "accepts": {
-      "expansive_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "novelty_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "parsimony_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "realizable_criterion": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "subject": "sema:Subject#mh:SHA-256:68545f818ef993cabb864d4636cfbfff86239cb0a8b92c4e232eb7cb9eeadc95"
+      "expansive_criterion": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "novelty_criterion": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "parsimony_criterion": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "realizable_criterion": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "subject": "sema:Subject#mh:SHA-256:87c43b869ade1663e789fb4c085c6d4a04c2ec21a50455bdb364e1188b59d151"
     },
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "expansive": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
-      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "expansive": "sema:Expansive#mh:SHA-256:e3e5d48b45d77c3d16b307ba75ea199c57f6a936116657385065b0b14845ab9e",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894",
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b"
     },
     "references": {
-      "p_u_r_e": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c"
+      "p_u_r_e": "sema:PURE#mh:SHA-256:737da378df408de38dfd6d6f4cefe9ae4a4d03662a6b9a8cf14d71ccfdd1572c"
     },
     "yields": {
-      "aggregate_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-      "expansive_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-      "novelty_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-      "parsimony_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4",
-      "realizable_status": "sema:Status#mh:SHA-256:7ad4eed28ac5b9ef07658a62fc560516d2d98ebcba7a5ebd788e950e6a576af4"
+      "aggregate_status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+      "expansive_status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+      "novelty_status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+      "parsimony_status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+      "realizable_status": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb"
     }
   },
   "sema_layer": "Mind",

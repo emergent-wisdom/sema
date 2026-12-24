@@ -1,10 +1,10 @@
 {
   "handle": "Askwiden",
   "gloss": "Record when another perspective changes which questions can be asked, not just which answers are given",
-  "mechanism": "Write down open questions before consulting another perspective. Compare the questions available afterwards with that list. Record each new question enabled by a term or distinction previously absent. The new questions are candidates for a {{reframe}}.",
+  "mechanism": "Write down open questions before consulting another perspective. Compare the questions available afterwards with that list. Record each new question with the previously absent term or distinction from the consultation that enabled it. The result may be empty. Any new questions are candidates for a {{reframe}}.",
   "invariants": [
     "The question list is written before the other perspective is consulted.",
-    "Count only a substantively new question enabled by a term or distinction absent from the earlier list. Exclude rewordings and new answers to existing questions."
+    "Count only a substantively new question enabled by a term or distinction that the consultation introduced and the earlier list lacked. Exclude rewordings and new answers to existing questions."
   ],
   "failure_modes": [
     "Answer taken for question: a new answer to an old question is recorded as a new question.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Askwiden#mh:SHA-256:819d9a81e9e27f91531d3194b8aad264cb3526d1db1fa14aa8dbe07f9568bedc"
+    ],
+    "situations": [
+      "After talking with a nurse, I'm asking things I couldn't have thought to ask before.",
+      "Did consulting a second model open new questions or just give different answers?",
+      "The expert's new answer to our old question was logged as a fresh question."
     ]
   },
-  "sema_id": "sema:Askwiden#mh:SHA-256:0dc817cbb579c924e9674c6bebd82b34968190f1a063993e60301d26929c4f7b",
-  "sema_ref": "Askwiden#0dc8",
-  "sema_stub": "0dc8",
+  "sema_id": "sema:Askwiden#mh:SHA-256:d8b57bc981332eb61b3fa7cff19296c498f3018ffafa8130b923a3b292c2257c",
+  "sema_ref": "Askwiden#d8b5",
+  "sema_stub": "d8b5",
   "dependencies": {
     "references": {
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2"
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96"
     }
   },
   "sema_layer": "Mind",

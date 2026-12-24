@@ -4,8 +4,9 @@
   "mechanism": "Identify the earlier result, the conditions material to it and the test for agreement before rerunning. Record the actual conditions and outputs. Establish comparability before judging agreement.",
   "invariants": [
     "Keep the reference case separate from the new observations.",
+    "Account for every attempted rerun, including failed and discarded ones.",
     "Identify material deviations and missing evidence for both runs.",
-    "Compare results only under the stated comparability and agreement rules."
+    "Report the comparison under the rules stated before the rerun. Identify any added or changed criterion and report its effect separately."
   ],
   "postconditions": [
     "Report incomplete execution, unresolved comparability, incomparable conditions, comparable disagreement or comparable agreement, with the evidence for that classification."
@@ -20,11 +21,22 @@
       "Strategy"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "My second loaf matched the first, but I used a different oven and flour.",
+      "Does our benchmark rerun count if the dataset version and settings differed?",
+      "We got the same headline score, but on a different group of patients."
+    ],
+    "see_also": [
+      {
+        "handle": "EvidenceDependence",
+        "question": "Are these three reports independent, or do they all rely on the same source?"
+      }
+    ]
   },
-  "sema_id": "sema:ReproductionCheck#mh:SHA-256:da4b32bb68f20b2a8c3a2381e88c1988d49a3228d9969707365f2d12485609f6",
-  "sema_ref": "ReproductionCheck#da4b",
-  "sema_stub": "da4b",
+  "sema_id": "sema:ReproductionCheck#mh:SHA-256:da353376859565e1ec7c4f454abc67a26d3ed87a7a6528bd2806fe51128d8154",
+  "sema_ref": "ReproductionCheck#da35",
+  "sema_stub": "da35",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

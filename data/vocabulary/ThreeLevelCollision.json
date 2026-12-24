@@ -3,7 +3,7 @@
   "mechanism": "Use a short identifier for lookup only. Resolve the expected full reference and compare the content under the agreed canonicalization. Distinguish an ambiguous abbreviation, different canonical content under the same full digest and similar names with different meanings. Apply {{fail_closed}} on an unresolved discrepancy.",
   "gloss": "Resolve ambiguous short references, conflicting content and misleading names separately",
   "failure_modes": [
-    "Stub Confusion: Relying on 4-char stub (#a1b2) for security instead of convenience.",
+    "Relying on an abbreviated reference of any length as verification.",
     "Homograph Attack: Malicious actor mints a pattern with a trusted Handle but malicious Definition (social engineering).",
     "An unresolved disagreement in canonical content is ignored because a reference matched."
   ],
@@ -15,8 +15,8 @@
     "The expected reference, digest procedure and canonicalization version are identified for the exchange."
   ],
   "postconditions": [
-    "Appropriate verification logic applied",
-    "Threat level identified"
+    "Report which of the three discrepancies was found or that none was found.",
+    "Rely on the content only after the full reference and canonical content checks succeed. Leave it unused while a discrepancy is unresolved."
   ],
   "_meta": {
     "tier": 1,
@@ -32,15 +32,20 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Two parcels share the same last four tracking digits, so which one is mine?",
+      "The short hash matched, so the agent assumed the contents were identical.",
+      "Someone published a package under a trusted name with completely different contents."
     ]
   },
-  "sema_id": "sema:ThreeLevelCollision#mh:SHA-256:d20ad9babc3b4bffc9fb5d1ee85f60c16a839e817da428efccfb6fbfea3587f8",
-  "sema_ref": "ThreeLevelCollision#d20a",
-  "sema_stub": "d20a",
+  "sema_id": "sema:ThreeLevelCollision#mh:SHA-256:7bbcd87dcf2a222b3c263185da98e80fdb5e956a3ea5ff4c9d512d8ad103bc75",
+  "sema_ref": "ThreeLevelCollision#7bbc",
+  "sema_stub": "7bbc",
   "dependencies": {
     "references": {
       "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
-      "fail_closed": "sema:FailClosed#mh:SHA-256:1774cec9b5ed8fe1ac30cd5e38dd74ce9c49736073e1d0a556ad5347a5e0a9b0"
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6"
     }
   },
   "sema_layer": "Society",

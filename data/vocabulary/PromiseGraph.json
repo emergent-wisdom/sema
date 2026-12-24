@@ -8,7 +8,8 @@
   "invariants": [
     "Promise dependencies are acyclic.",
     "Identify each promise uniquely. Every edge joins listed promises and every node is reachable from the stated root.",
-    "For acceptance, verify an evidence anchor for each distinct leaf against that leaf\u2019s promise."
+    "For acceptance, verify an evidence anchor for each distinct leaf against that leaf\u2019s promise.",
+    "Before acceptance, check each promise for missing dependencies, including any promise presented as a leaf. Report any omission and leave the promise and those that depend on it unsupported until the gap is closed."
   ],
   "_meta": {
     "tier": 2,
@@ -22,11 +23,16 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The caterer's delivery date depends on a supplier, who depends on someone else's word.",
+      "This package is trusted because others vouch for it, but who vouches for them?",
+      "Everyone trusted the vendor's guarantee until an unlisted subcontractor failed to deliver."
     ]
   },
-  "sema_id": "sema:PromiseGraph#mh:SHA-256:a57c307a0bfeaec1c1da7864017099739c158f529150c72ba7955da1ffdb0991",
-  "sema_ref": "PromiseGraph#a57c",
-  "sema_stub": "a57c",
+  "sema_id": "sema:PromiseGraph#mh:SHA-256:0f27561d177bc7294ba7d842889ce1b0081588c37c2eed56737c4a7c8cda0551",
+  "sema_ref": "PromiseGraph#0f27",
+  "sema_stub": "0f27",
   "data_schema": {
     "type": "object",
     "required": [
@@ -109,9 +115,9 @@
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "dag": "sema:DAG#mh:SHA-256:925b56e62fd33c9bd53ef7b6eee5edccb1c58c9b115968b5e3546ba5aaed694e",
-      "spot_audit": "sema:SpotAudit#mh:SHA-256:3f2764f42216b1d8592dd3ab8baabb112c774c97ee0fc2b193202506a88a01d2"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "dag": "sema:DAG#mh:SHA-256:7c9723b9e9d28e78dd5054f2cab2f3fef98868e7bedf758fe41ac7cd658ad638",
+      "spot_audit": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5"
     }
   },
   "sema_layer": "Society",

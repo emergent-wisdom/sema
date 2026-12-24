@@ -14,27 +14,33 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "For the next ten minutes we're role-playing, then normal conversation rules resume.",
+      "How do agents signal that this channel now uses negotiation rules until someone reverts?",
+      "Nobody ended the emergency procedure, so routine messages were still treated as urgent orders."
     ]
   },
-  "sema_id": "sema:ContextSwitch#mh:SHA-256:79af2d10f1a466841da0d284bfeb90042cefca0b1ad681d352871fcf9afe4ac3",
-  "sema_ref": "ContextSwitch#79af",
-  "sema_stub": "79af",
+  "sema_id": "sema:ContextSwitch#mh:SHA-256:b224f453f1795d454286b85563fae6eed6b10c84eda83208715ac57b8b5df3e2",
+  "sema_ref": "ContextSwitch#b224",
+  "sema_stub": "b224",
   "invariants": [
-    "The switch is signalled explicitly; it is never inferred from content.",
+    "The switch is signalled explicitly and the signal identifies the ruleset being entered. It is never inferred from content.",
     "Revert pops the most recent switch, not an arbitrary one.",
     "Scoped to one conversation or channel, unlike an ambient {{mode}} change."
   ],
   "failure_modes": [
     "Unbalanced stack: a switch is never reverted, so the ruleset outlives the exchange it was for.",
-    "Scope leak: messages outside the switched channel are interpreted under the new ruleset."
+    "Scope leak: messages outside the switched channel are interpreted under the new ruleset.",
+    "Participants apply different rulesets when a switch or revert signal is lost or crosses a message already in transit."
   ],
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "mode": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "mode": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae"
     }
   },
   "sema_layer": "Society",

@@ -3,12 +3,14 @@
   "mechanism": "Identify inherited {{assumption}}s. State the {{axiom}}s accepted within the current frame and rebuild the argument from them under its inference rules.",
   "gloss": "Rebuild an argument from stated starting premises",
   "failure_modes": [
-    "Infinite Regress: Wasting resources proving 1+1=2 instead of solving the actual logistics problem."
+    "Infinite regress keeps questioning each premise without fixing a starting set, so the reconstruction never begins.",
+    "Circular rebuilding admits the inherited conclusion as an {{axiom}} in other words and then derives it."
   ],
   "invariants": [
     "Identify the frame in which each {{axiom}} is accepted as a starting premise.",
     "Stripping stops at a stated axiom set, not at whatever feels self-evident.",
-    "Every premise used in the reconstruction must be a stated {{axiom}} or derived from the stated set."
+    "Every premise used in the reconstruction must be a stated {{axiom}} or derived from the stated set.",
+    "A conclusion that appears among the starting premises, even reworded, is reported as assumed and does not count as rebuilt."
   ],
   "_meta": {
     "tier": 2,
@@ -22,14 +24,19 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Everyone says houses must cost this much, but what follows from materials and labor alone?",
+      "The agent inherited an architecture, and nobody knows which basic requirements actually lead to it.",
+      "We claimed to start from scratch, but slipped the old conclusion into our assumptions."
     ]
   },
-  "sema_id": "sema:FirstPrinciples#mh:SHA-256:3b5949f1d580d306218f0b4eaa26afe08177ca31c895a452d921baeb3c73930d",
-  "sema_ref": "FirstPrinciples#3b59",
-  "sema_stub": "3b59",
+  "sema_id": "sema:FirstPrinciples#mh:SHA-256:6e2afb4fbf4905ca279ce7b8dd13a5b05e912d8fc61a1fdc82898e390a8bf0d3",
+  "sema_ref": "FirstPrinciples#6e2a",
+  "sema_stub": "6e2a",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541",
+      "assumption": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76",
       "axiom": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c"
     }
   },

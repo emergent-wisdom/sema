@@ -1,15 +1,15 @@
 {
   "handle": "Robustness",
-  "mechanism": "The capacity of a system or argument to maintain its validity and function under stress, perturbation, or attack. Unlike Antifragility (which gains from disorder), Robustness merely resists it. It acts as a stability criterion for all checks and structures.",
+  "mechanism": "The capacity of a {{system}} or argument to keep meeting a named criterion of validity or function throughout a declared range of stress, perturbation or attack. Resisting the stress is sufficient. Antifragility makes the further claim of gaining from it.",
   "gloss": "Resistance to failure under stress",
   "failure_modes": [
     "Rigidity: {{system}} becomes too stiff to adapt",
-    "False Robustness: Valid only under known stressors, fragile to black swans"
+    "False Robustness: the claim reaches beyond the stressors its evidence covers."
   ],
   "invariants": [
     "Names the stress envelope it holds under.",
     "Names the validity criterion the {{system}} preserves within that envelope.",
-    "Function is preserved under stress, not improved by it."
+    "The named criterion holds throughout the declared envelope. A gain under stress is a separate claim and does not count against robustness."
   ],
   "_meta": {
     "tier": 1,
@@ -19,15 +19,21 @@
       "Inference"
     ],
     "supersedes": [
-      "sema:Robustness#mh:SHA-256:1fa393f9475d2418957334a1802dd65a159d3e680673a0d10874a97e915da7bf"
+      "sema:Robustness#mh:SHA-256:1fa393f9475d2418957334a1802dd65a159d3e680673a0d10874a97e915da7bf",
+      "sema:Robustness#mh:SHA-256:5304c7824b76c6f308bb1a33ba6171d41fd061a5b104f21710bbb6c7a7c85b43"
+    ],
+    "situations": [
+      "Will this bridge keep carrying traffic through the strongest winds we expect?",
+      "The agent must keep answering correctly when inputs are noisy, malformed or hostile.",
+      "They called it unbreakable after testing only mild load, then a traffic spike broke it."
     ]
   },
-  "sema_id": "sema:Robustness#mh:SHA-256:5304c7824b76c6f308bb1a33ba6171d41fd061a5b104f21710bbb6c7a7c85b43",
-  "sema_ref": "Robustness#5304",
-  "sema_stub": "5304",
+  "sema_id": "sema:Robustness#mh:SHA-256:11a04c31ccd76537adab19b91c3c4fcb882ff1277d35427d711bf035525d88ff",
+  "sema_ref": "Robustness#11a0",
+  "sema_stub": "11a0",
   "dependencies": {
     "references": {
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

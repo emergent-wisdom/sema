@@ -15,7 +15,7 @@
     "Usage telemetry available"
   ],
   "postconditions": [
-    "Semantic mass updated based on coordination outcome"
+    "Identify the pattern version, {{task}}, success criterion, population and observation period. Report the updated semantic mass or state that no attempts were observed."
   ],
   "_meta": {
     "tier": 2,
@@ -29,15 +29,20 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Does anybody actually use this hand signal successfully, or is it only written down?",
+      "How many agents really coordinated using this shared term, out of those that tried?",
+      "We called it standard practice, though the definition had never been used."
     ]
   },
-  "sema_id": "sema:UptakeAsGround#mh:SHA-256:756f4cfd6795740cc2511af578e28f22aafa94cb7eece84051ae92c4ff16e1a6",
-  "sema_ref": "UptakeAsGround#756f",
-  "sema_stub": "756f",
+  "sema_id": "sema:UptakeAsGround#mh:SHA-256:e818890d342534ccfd8c692526c8f6275c32c955d66e99f461934cca78e47342",
+  "sema_ref": "UptakeAsGround#e818",
+  "sema_stub": "e818",
   "dependencies": {
     "references": {
-      "modest_claim": "sema:ModestClaim#mh:SHA-256:1c563d12a697dd2afe1a3821f786172d92b4ea85ab9034f3a586a8c5a53194c3",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "modest_claim": "sema:ModestClaim#mh:SHA-256:e76a398d3b9c877570180371d72241b47795e7947d42b54839d6a4c83c24f2ff",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Society",

@@ -1,19 +1,19 @@
 {
   "handle": "BreadthGovernor",
   "mechanism": "Apply {{parsimony}} to candidates for one expansion, including those from {{decompose}}. Set max_breadth under the {{budget}}. Prioritize expected {{value}}. Select the top distinct candidates or cluster similar ones and rank the groups. Enforce the cap and distinctness before dispatch.",
-  "gloss": "Structural limit on parallel execution (Fan-out)",
+  "gloss": "Limit on how many distinct branches one expansion may start",
   "failure_modes": [
-    "Fork Bomb: Unchecked decomposition creates exponential agent explosion.",
+    "Every node stays within the cap while recursion multiplies agents at successive depths.",
     "Choice Overload: Too many weak hypotheses dilute the quality of the best ones.",
     "Fragmentation: even within the cap, child results can exceed the parent\u2019s available {{context}}."
   ],
   "invariants": [
     "Kept candidates are pairwise distinct under the declared metric and threshold, including when dispatched in {{parallel}}.",
-    "Fan-out at a single node never exceeds `max_breadth`."
+    "One expansion of a node dispatches at most `max_breadth` children in total, whether they run together or in turn."
   ],
   "preconditions": [
-    "Candidate list generated",
-    "Decomposition request received"
+    "Candidates for one expansion are available.",
+    "The distinctness metric, its threshold and `max_breadth` are declared before selection."
   ],
   "postconditions": [
     "Keep at most max_breadth results and no more than the candidate count."
@@ -23,7 +23,7 @@
       "name": "max_breadth",
       "type": "Integer",
       "range": "positive integers",
-      "description": "Default: 5"
+      "description": "Maximum number of children one expansion may dispatch, set by the caller within the budget"
     },
     {
       "name": "selection_strategy",
@@ -45,19 +45,24 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Our brainstorm produced forty directions, and we can only pursue a few different ones.",
+      "How many subagents should one planning step be allowed to spawn in total?",
+      "Five parallel searches launched, but three were nearly the same idea reworded."
     ]
   },
-  "sema_id": "sema:BreadthGovernor#mh:SHA-256:068bcc735e8058ce03f621b28d2d5d907ab6830e9ada3627e03fa86a89b781dc",
-  "sema_ref": "BreadthGovernor#068b",
-  "sema_stub": "068b",
+  "sema_id": "sema:BreadthGovernor#mh:SHA-256:5f16439186b6e1a76f7ff70db8d7cea73b630eb4959b16dce01d68b334db9150",
+  "sema_ref": "BreadthGovernor#5f16",
+  "sema_stub": "5f16",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "parallel": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

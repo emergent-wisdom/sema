@@ -3,11 +3,11 @@
   "mechanism": "An {{agent}} designs a small trial in a {{system}} so an anticipated failure reveals information before a larger commitment. A {{probe}} can query the result. A broadcast {{signal}} can carry an observation.",
   "gloss": "Learning via cheap, instructive failure",
   "failure_modes": [
-    "Probe too expensive: breaks the Cost Asymmetry invariant, making the sacrifice unaffordable.",
+    "Running the trial or absorbing its failure costs more than the stated bound.",
     "The trial fails silently and supplies no usable evidence."
   ],
   "invariants": [
-    "Bound the trial cost by cost_ratio times a positive planned cost of the main effort in the same units.",
+    "Before the trial set cost_ratio to a small fraction justified for the task. Bound the total cost, including anticipated losses to anyone if it fails, by that fraction of a positive planned cost for the main effort in the same units.",
     "Count a failure as instructive only when its measured information gain exceeds gain_threshold.",
     "Use the observed result to update the {{strategy}} for the main effort, including whether to proceed."
   ],
@@ -21,8 +21,8 @@
     {
       "name": "cost_ratio",
       "type": "Float",
-      "range": "[0.0, 0.1]",
-      "description": "Maximum allowed fraction of the planned main cost."
+      "range": "[0.0, 1.0)",
+      "description": "Small maximum fraction of the planned main cost, set and justified before the trial."
     },
     {
       "name": "gain_threshold",
@@ -44,18 +44,23 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I'll paint a hidden patch first, expecting it to peel and show me why.",
+      "A cheap prototype built to break could show whether the full project is worth funding.",
+      "Our throwaway pilot failed, but we had measured nothing and learned nothing."
     ]
   },
-  "sema_id": "sema:SacrificialProbe#mh:SHA-256:13f5ee40774ca2f040fb5230cc8a5956472f97102a46d44f711d968c73722b7f",
-  "sema_ref": "SacrificialProbe#13f5",
-  "sema_stub": "13f5",
+  "sema_id": "sema:SacrificialProbe#mh:SHA-256:581917da8400b6bf463a687ee86a01662d4fc657ac8cbb2d629f8b9faae7f8d0",
+  "sema_ref": "SacrificialProbe#5819",
+  "sema_stub": "5819",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "probe": "sema:Probe#mh:SHA-256:beff9054367afa93e66db71c6ca7eeb4a244b255948add4151c9949f9ef8e962",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

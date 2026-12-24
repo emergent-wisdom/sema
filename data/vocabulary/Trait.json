@@ -1,14 +1,14 @@
 {
   "handle": "Trait",
   "gloss": "Named surface set that implementers must provide",
-  "mechanism": "A marker interface: a named set of surfaces a pattern requires of anything claiming it, so a caller can invoke across implementations without knowing which one it holds. A Trait has no instances of its own \u2014 it is claimed by other patterns, which supply the surfaces it names. Distinct from {{protocol}}, which is a Trait whose exchange must hold between two or more parties, and from {{contract}}, which is a signed agreement rather than a type claim.",
+  "mechanism": "An interface given as a named set of surfaces, some or all of which are mandatory. A pattern, program, agent or other implementer claims the Trait and supplies its surfaces. A caller can use the mandatory surfaces of any conforming claimant without knowing which implementation it holds, and checks that an optional surface is provided before using it. A Trait has no instances of its own. A {{protocol}} governs an exchange between two or more parties, and a {{contract}} is a signed agreement. Claiming a Trait requires neither a second party nor a signature.",
   "invariants": [
-    "Declare the set of surfaces and a subset of mandatory surfaces. Each claimant must provide every mandatory surface.",
-    "Non-instantiable: a Trait is claimed by another pattern and has no standalone instance.",
-    "Says nothing about how the surfaces are implemented."
+    "Declare the set of surfaces and a subset of mandatory surfaces. Each claimant must provide every mandatory surface as declared, and any optional surface it offers must also match its declaration.",
+    "A Trait has no standalone instance. A claimant supplies its surfaces.",
+    "Conformance does not depend on how a claimant implements a surface."
   ],
   "failure_modes": [
-    "Claimed without provision: a pattern declares the Trait and omits a mandatory surface, so callers dispatch to something that cannot answer.",
+    "An implementer claims the Trait and omits a mandatory surface, so callers dispatch to something that cannot answer.",
     "Widening the mandatory set can break existing claimants."
   ],
   "_meta": {
@@ -22,6 +22,11 @@
       "sema:Trait#mh:SHA-256:13adbfa9f48babf1c2de572b4eb72454879cbb1d76404fd65aee70400a72e2b7",
       "sema:Trait#mh:SHA-256:14c7e4c3545c4dbe5d22a17eba23ce4a4f521cfcc29bd46561149be740b4a808",
       "sema:Trait#mh:SHA-256:e415fe6619857f831d831228b5532ea64d4a6a222773c828098f30d36f450b20"
+    ],
+    "situations": [
+      "Any charger with this plug should work, whoever made it.",
+      "Can callers swap storage backends if each one offers the same required methods?",
+      "The plugin claims to support the interface but is missing a mandatory method."
     ]
   },
   "data_schema": {
@@ -54,17 +59,17 @@
         "items": {
           "type": "string"
         },
-        "description": "Patterns declaring this Trait, where the library tracks them."
+        "description": "Known implementers claiming this Trait, where they are tracked."
       }
     }
   },
-  "sema_id": "sema:Trait#mh:SHA-256:fc0324e3fa90806ab781c45d4cd1f566bf311ee1cf15eb21b3dfa61eacfe607a",
-  "sema_ref": "Trait#fc03",
-  "sema_stub": "fc03",
+  "sema_id": "sema:Trait#mh:SHA-256:37fce55c2f6459edad3f2399fafa7eef9d681d32c56368ac0ea688e1b3b60ac9",
+  "sema_ref": "Trait#37fc",
+  "sema_stub": "37fc",
   "dependencies": {
     "references": {
-      "contract": "sema:Contract#mh:SHA-256:0ac9b8d01e3cda83e152b04c86a7431d0b789acebe9ffeb38c2dfc742944a767",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "contract": "sema:Contract#mh:SHA-256:281fcd59a874bc681cc01474c868b611537987bd9de3065493b914c51499e325",
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Infrastructure",

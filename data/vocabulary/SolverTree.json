@@ -8,7 +8,7 @@
     "Blame Diffusion: Failures cannot be attributed to specific nodes."
   ],
   "invariants": [
-    "Budget flows down; results flow up.",
+    "Budget flows down and results flow up. Charge each node\u2019s spending once. A delegated node is charged through its allocating parent however many callers share its result.",
     "All nodes are traceable back to the {{root_solver}}.",
     "Delegation is acyclic in both phases. It forms a {{tree}} at decomposition and permits shared nodes in a directed acyclic graph at execution."
   ],
@@ -30,6 +30,11 @@
     "path": [
       "Society",
       "Governance"
+    ],
+    "situations": [
+      "The lead researcher delegates to teams, who delegate further, and findings must travel back up.",
+      "Subagents spawn more subagents, and every expense and failure should trace back to the top.",
+      "Two branches shared one helper's result, and its cost was counted twice."
     ]
   },
   "data_schema": {
@@ -64,20 +69,20 @@
       }
     }
   },
-  "sema_ref": "SolverTree#8388",
-  "sema_id": "sema:SolverTree#mh:SHA-256:8388ba2a0fe7206860e403cadb26b6a4f4248bdfaab81c26dd7d4abad1cc0f16",
-  "sema_stub": "8388",
+  "sema_ref": "SolverTree#8ea1",
+  "sema_id": "sema:SolverTree#mh:SHA-256:8ea144033b99447b27a09613fd801f0b82c87e214572b1a57c84ec1c4ef30599",
+  "sema_stub": "8ea1",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
-      "root_solver": "sema:RootSolver#mh:SHA-256:01cf50b1f05763f4f58143593dd4ada76a1cc557773f26a1777562fa8791b9df",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+      "root_solver": "sema:RootSolver#mh:SHA-256:b1983e41843af8232c09b1112ef0bb2f76977fde9e82dfe8a2da6060df85766c",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Society",

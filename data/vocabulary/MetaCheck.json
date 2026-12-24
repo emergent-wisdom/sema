@@ -3,17 +3,18 @@
   "mechanism": "Pause the underlying work for an {{audit}} of progress, assumptions and method. Apply {{check}} to the checking process at a {{meta}} level. Assess agreement across levels under a declared rule. Correct course or report the result. A failure can trigger {{reflexion}}.",
   "gloss": "Recursive self-verification of reasoning",
   "failure_modes": [
-    "Infinite {{meta}}-Regress: Checking the checker that checks the checker, never terminating."
+    "Infinite {{meta}}-Regress: Checking the checker that checks the checker, never terminating.",
+    "Shared blind spot: the same assumption or error is repeated at every level, so agreement is high while the work is wrong."
   ],
   "invariants": [
     "Pauses object-level work; the {{audit}} does not run alongside it.",
     "The {{check}} is applied to the checking process itself, not only to the object-level work.",
     "Recurses no deeper than `recursion_depth`.",
-    "Report an unresolved conflict when agreement across levels is below consistency_required."
+    "Report an unresolved conflict when agreement across levels is below consistency_required. Report agreement that meets it as consistency between the checks, never as proof that the underlying work is correct."
   ],
   "preconditions": [
-    "{{audit}} logic",
-    "Verification result"
+    "The {{audit}} questions and the rule for agreement across levels are declared before the levels are compared.",
+    "A checking process, or a result it produced, is available to examine."
   ],
   "postconditions": [
     "Report the assessment, any correction and any unresolved conflict."
@@ -44,20 +45,25 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I proofread it three times, but is my way of proofreading any good?",
+      "An agent stops mid-task to question whether its own verification steps are sound.",
+      "Every review layer agreed because they all shared the same wrong assumption."
     ]
   },
-  "sema_id": "sema:MetaCheck#mh:SHA-256:c7fe875e63e679a7ee70239ddcf6fd9c35be9a0d9deefe9e44b17b967cb9ab9c",
-  "sema_ref": "MetaCheck#c7fe",
-  "sema_stub": "c7fe",
+  "sema_id": "sema:MetaCheck#mh:SHA-256:6921b55efa6c2426fe61974a4801badbe4efc59fa46330ded153d25325e01b91",
+  "sema_ref": "MetaCheck#6921",
+  "sema_stub": "6921",
   "signature": [
     "Meta(Check)"
   ],
   "dependencies": {
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "meta": "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079",
-      "reflexion": "sema:Reflexion#mh:SHA-256:9df83c27bc56edaaf4018369f76bd9b94e5122c880de9b5d19872ac7506762e7"
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "meta": "sema:Meta#mh:SHA-256:3147698a418123e05503a1199b8822aca324cb30236bcf857485a15631818b98",
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42"
     }
   },
   "sema_layer": "Mind",

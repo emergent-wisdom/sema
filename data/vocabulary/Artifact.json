@@ -22,6 +22,11 @@
     ],
     "related": [
       "Blindmark"
+    ],
+    "situations": [
+      "How can I find the exact version of the contract we signed?",
+      "Each pipeline stage should hand over a finished file identified by its hash.",
+      "Someone overwrote the published build under the same version number, and now results don't match."
     ]
   },
   "data_schema": {

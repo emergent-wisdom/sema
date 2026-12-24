@@ -20,19 +20,24 @@
       "sema:MetaProtocols#mh:SHA-256:1af2f5cac4a74c7d4760619f6c86555d779d142d196eae03c62c08bb00f38619",
       "sema:MetaProtocols#mh:SHA-256:d028aef387e2180c367783ca6b4bd0ac3bc0b95d5e88aca617894a492c6a804f",
       "sema:MetaProtocols#mh:SHA-256:8107714dd982f737d80cbd8bb574489ed5a4e784349c5f2375131c7ddbebdf0a"
+    ],
+    "situations": [
+      "Three teams split the project differently, so whose final result best meets the request?",
+      "Subagents keep redoing each other's subtasks, and the overall breakdown is getting stale.",
+      "We keep adding supervisors over supervisors without checking whether the extra layer helps."
     ]
   },
-  "sema_id": "sema:MetaProtocols#mh:SHA-256:5dfc0bcae605272ceb2d8b7be9e2962203339e81e37525b66bf5524501a1ec94",
-  "sema_ref": "MetaProtocols#5dfc",
-  "sema_stub": "5dfc",
+  "sema_id": "sema:MetaProtocols#mh:SHA-256:9a8aa07a14877a958edb02471b8cf5e4c1690522fb92af1880e2aee268f960ac",
+  "sema_ref": "MetaProtocols#9a8a",
+  "sema_stub": "9a8a",
   "dependencies": {
     "composes_with": {
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf"
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898"
     },
     "references": {
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b"
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7"
     }
   },
   "sema_layer": "Mind",

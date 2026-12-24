@@ -34,6 +34,11 @@
     ],
     "related": [
       "MandatoryAbstraction"
+    ],
+    "situations": [
+      "I've been stuck on this bug for hours and may be missing the underlying principle.",
+      "The agent keeps retrying details when a broader question about the problem type might help.",
+      "We zoomed out so far that the discussion no longer helped with the original problem."
     ]
   },
   "signature": [
@@ -47,14 +52,14 @@
       "description": "Levels of abstraction this may climb before descent is forced."
     }
   ],
-  "sema_id": "sema:StepBack#mh:SHA-256:46a7071b70a39d0c891a627d79bab0698b47d5fa4a268882bc90f6cf89ed72f4",
-  "sema_ref": "StepBack#46a7",
-  "sema_stub": "46a7",
+  "sema_id": "sema:StepBack#mh:SHA-256:b9ebdf4e2e40efe13bea549385653569b908f9eb1f810c94a74318364d96f1d7",
+  "sema_ref": "StepBack#b9eb",
+  "sema_stub": "b9eb",
   "dependencies": {
     "references": {
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

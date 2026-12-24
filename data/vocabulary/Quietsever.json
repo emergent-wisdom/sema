@@ -24,7 +24,12 @@
       "Silencevote",
       "Linkfade"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "situations": [
+      "My old friend replies less each month, and we feel further apart.",
+      "The partner team's replies are thinning out as they lose interest in the integration.",
+      "We took the client's silence as satisfaction, but the relationship was fading."
+    ]
   },
   "sema_id": "sema:Quietsever#mh:SHA-256:894894fe56268528007068b62be7863888f69a1e6bd3ef1c48a685822a5301f8",
   "sema_ref": "Quietsever#8948",

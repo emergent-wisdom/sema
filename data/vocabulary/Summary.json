@@ -13,6 +13,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Is there a one-page version of this report I can read before the meeting?",
+      "The agent receives a short digest of earlier work instead of the full transcript.",
+      "The abstract claims a result that appears nowhere in the paper itself."
     ]
   },
   "data_schema": {
@@ -24,6 +29,11 @@
       "source_ref": {
         "type": "string",
         "description": "Reference identifying the source version.",
+        "pattern": "\\S"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "Purpose used to decide what information to retain.",
         "pattern": "\\S"
       },
       "compression_ratio": {
@@ -69,14 +79,17 @@
       }
     ]
   },
-  "sema_ref": "Summary#714a",
-  "sema_id": "sema:Summary#mh:SHA-256:714a0a7fe198ef62f00fcafb4465251d3dbed75a27f160308b75aea2e91d4744",
-  "sema_stub": "714a",
+  "sema_ref": "Summary#a370",
+  "sema_id": "sema:Summary#mh:SHA-256:a370149bbf03bea80d15a76e5617ecb681582ee8e24b9a777f113eee8759fab0",
+  "sema_stub": "a370",
+  "invariants": [
+    "A statement presented as the source's content is supported by the identified source version."
+  ],
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

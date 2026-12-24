@@ -12,7 +12,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 // This mapping from observations to six inputs is specific to this revision.
 // A new definition or rule needs an explicit review of the mapping.
 const REF: &str = "sema:EffectBarrier#mh:SHA-256:5a303e4ed54f87b7e8c4193f8a91624e49969de8a2843b2ba3032bbbf8111db7";
-const RULE: &str = "4c8e0ac2ef3baa73ce90dddf88296d1597b11b56f9e515dc8999e402d42410a1";
+// This policy has no conflict resolution procedure. A signed contradiction
+// stays unresolved for this run, even if a later reading agrees.
+const RULE: &str = "03315c488ec18a0931e57e860eafd5d508a28af07c903c5cc26e308eac607ba6";
 const SCHEMA: &str = "sema-effect-claim-v1";
 const MAX_TIME: u64 = (1 << 53) - 1; // Exact integer milliseconds in JSON clients.
 

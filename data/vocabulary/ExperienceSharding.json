@@ -8,7 +8,7 @@
   "invariants": [
     "Splits when context reaches `split_threshold`, rather than forgetting.",
     "Splits into an active agent and an archival one; both retain their history.",
-    "Every experience has exactly one owning shard; access copies create no second owner.",
+    "Every experience has exactly one owning shard that can be identified later. Access copies create no second owner.",
     "Recombining the authoritative shards reconstructs the original history."
   ],
   "preconditions": [
@@ -34,7 +34,7 @@
     {
       "name": "routing_key",
       "type": "Enum",
-      "range": "{AgentId, TaskType, Random}",
+      "range": "{AgentId, TaskType, Time, Random}",
       "description": "What decides which shard an experience is assigned to."
     },
     {
@@ -60,15 +60,20 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Our caseworker is overloaded, so a second person could keep the complete old case history.",
+      "My agent's context window is nearly full, but I cannot afford to lose its history.",
+      "After splitting the agent's memory, nobody knows which half holds a particular past conversation."
     ]
   },
-  "sema_id": "sema:ExperienceSharding#mh:SHA-256:79cfb572db8c964dab54ac5517f9181cf128f570d38450e854583539ae18a17b",
-  "sema_ref": "ExperienceSharding#79cf",
-  "sema_stub": "79cf",
+  "sema_id": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4",
+  "sema_ref": "ExperienceSharding#ed38",
+  "sema_stub": "ed38",
   "dependencies": {
     "references": {
-      "chunk_merge": "sema:ChunkMerge#mh:SHA-256:d72da8ec25366545a02d83bb56a3d383942bbb905e3d528c45e89d10cb69356e",
-      "shard": "sema:Shard#mh:SHA-256:074f4c75e30f43753c3296d51b4fa899d7dbd9155d23ca23817c5d3c691e3757"
+      "chunk_merge": "sema:ChunkMerge#mh:SHA-256:a98abb4cb7652f0ede50ccf94a5d8a9e4def06e075e3f1ac531752e40a0cc7ae",
+      "shard": "sema:Shard#mh:SHA-256:3ce504cb981490c09cbba3ba6e81267623afc866539ab7f8813d8a5e39134483"
     }
   },
   "sema_layer": "Mind",

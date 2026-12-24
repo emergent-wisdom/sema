@@ -1,9 +1,10 @@
 {
   "handle": "ReleaseArtifactVerification",
   "gloss": "Test the exact artifact consumers receive, and bind the evidence to its digest",
-  "mechanism": "Before a release is declared verified, the artifact that will actually be distributed or deployed, such as a package, image, bundle, compiled bytecode, document or dataset, is identified by a content digest, installed, deployed or opened the way a consumer receives it, and exercised there. Each piece of evidence records the digest it ran against, as {{verification}} states what it was checked against. Evidence gathered on a source tree, a development build or another digest counts for the artifact only for a property the build is stated to preserve, with that assumption recorded, as when a proof about source is carried to bytecode built by a pinned compiler; a reproducible build shows that builds match, not that a property survives the build. Packaging and installation, or opening for a document or dataset, are always checked on the artifact itself, and a changed digest invalidates the evidence until it is rerun or its assumption is restated. Tests that replace production components with stand-ins state which components they replaced.",
+  "mechanism": "Before a release is declared verified, identify by content digest each artifact that will be distributed or deployed, such as a package, image, bundle, compiled bytecode, document or dataset. Install, deploy or open it the way a consumer receives it and exercise it there. Each piece of evidence records the digest it ran against, as {{verification}} states what it was checked against. Evidence from a source tree, a development build or another digest counts only for a property the build is stated to preserve, with that assumption recorded. A changed digest invalidates the evidence until it is rerun or its assumption is restated. Tests that replace production components with stand-ins state which components they replaced.",
   "invariants": [
     "Every verification claim names the digest it ran against.",
+    "A release claim covers only artifacts that were themselves installed, deployed or opened and checked. Identify every released artifact left unchecked.",
     "Evidence gathered on anything other than the released digest counts only for a property the build is stated to preserve, with that assumption recorded.",
     "Packaging and installation, or opening for a document or dataset, are checked on the released artifact itself.",
     "Evidence that ran with stand-ins for production components names the substitutions."
@@ -29,14 +30,19 @@
     ],
     "supersedes": [
       "sema:ReleaseArtifactVerification#mh:SHA-256:c4668a479ba21c1d2a8bc1f4475bcb1084eebf9125ea220110a3015f3fcf5d75"
+    ],
+    "situations": [
+      "The proofs looked right, but did anyone open the final file readers will download?",
+      "Tests passed on the repository, yet the published package is missing files when installed.",
+      "We rebuilt the container image after testing, so is the deployed one actually tested?"
     ]
   },
-  "sema_id": "sema:ReleaseArtifactVerification#mh:SHA-256:875303ed53f4f57e1dfda501bd990c46cbd38d87e729a7fcf1db5d4b1e230232",
-  "sema_ref": "ReleaseArtifactVerification#8753",
-  "sema_stub": "8753",
+  "sema_id": "sema:ReleaseArtifactVerification#mh:SHA-256:970be87fe7f5ca6987b3b531058c4e6c635f25f0b281b2ba2ac5a52a2c215b09",
+  "sema_ref": "ReleaseArtifactVerification#970b",
+  "sema_stub": "970b",
   "dependencies": {
     "references": {
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Infrastructure",

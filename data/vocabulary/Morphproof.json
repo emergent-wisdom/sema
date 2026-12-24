@@ -1,10 +1,10 @@
 {
   "handle": "Morphproof",
-  "extends": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696",
+  "extends": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8",
   "gloss": "A category defined partly by the transformations its members keep their identity under",
-  "mechanism": "A {{category}} whose definition includes a list of transformations its members survive, such as paraphrase for an argument, translation for a claim or refactoring for a program. An item belongs only if it keeps the category's defining features under each listed transformation.",
+  "mechanism": "A {{category}} whose definition names its defining features and lists the transformations its members survive, such as paraphrase for an argument, translation for a claim or refactoring for a program. An item belongs only if it keeps the defining features under each listed transformation.",
   "invariants": [
-    "Lists the transformations under which members keep their identity.",
+    "Names the defining features and lists the transformations under which members keep them.",
     "An item that loses the defining features under a listed transformation is not a member."
   ],
   "failure_modes": [
@@ -15,6 +15,7 @@
     "type": "object",
     "required": [
       "label",
+      "defining_features",
       "survives"
     ],
     "properties": {
@@ -33,6 +34,16 @@
           "type": "string"
         },
         "description": "IDs of items belonging to this category"
+      },
+      "defining_features": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1,
+        "description": "Features every member must keep under each listed transformation",
+        "uniqueItems": true
       },
       "survives": {
         "type": "array",
@@ -60,14 +71,19 @@
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
       "sema:Morphproof#mh:SHA-256:f5bbc6c7c8ae65bf21aa537fb5979279cbdd03c4be713d2a16f8b602d99c72ff"
+    ],
+    "situations": [
+      "Is it still the same recipe after swapping ingredients, scaling up and translating it?",
+      "Which rewrites can this function go through and still count as the same algorithm?",
+      "Our deduplication rule treats paraphrases as one claim, but that was never tested."
     ]
   },
-  "sema_id": "sema:Morphproof#mh:SHA-256:bbb2006c6c68771701627271a5b9b0ad91fbcae5d6e1f08124e0bc0b03c7c316",
-  "sema_ref": "Morphproof#bbb2",
-  "sema_stub": "bbb2",
+  "sema_id": "sema:Morphproof#mh:SHA-256:7ba3fbd37c8e7fbd43b14462338d9c385a1bb3ff412a5389fb8b8f2e1db73ff5",
+  "sema_ref": "Morphproof#7ba3",
+  "sema_stub": "7ba3",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Infrastructure",

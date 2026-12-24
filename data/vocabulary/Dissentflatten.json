@@ -1,10 +1,10 @@
 {
   "handle": "Dissentflatten",
   "gloss": "Record distinct objections separately instead of answering them as one opposing position",
-  "mechanism": "When several objections are raised, as {{dissent_seek}} invites, each is recorded with its own reason before any is answered, and each answer names the objection it answers. Objections are merged only when their reasons are the same.",
+  "mechanism": "When several objections are raised, as {{dissent_seek}} invites, each is recorded with its own reason before any is answered. Each answer names the objection it answers and responds to that objection's reason. Objections are merged only when their reasons are the same.",
   "invariants": [
     "Record every objection in the current group with its own reason before answering any of them.",
-    "Each answer names the objection it answers.",
+    "Each answer names every objection it answers and responds to the recorded reason of each.",
     "Objections are merged only when their reasons are the same."
   ],
   "failure_modes": [
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Dissentflatten#mh:SHA-256:1c1307702a64f27859a578589a7ec473796c4b5bf9a3ff153516452008076129"
+    ],
+    "situations": [
+      "Neighbours oppose the new road for noise, safety and cost, but got one generic reply.",
+      "Three critic agents rejected the plan for different reasons, and each reason needs its own answer.",
+      "The weakest complaint was rebutted and everyone else on that side was considered answered."
     ]
   },
-  "sema_id": "sema:Dissentflatten#mh:SHA-256:62cc8cefc67068626bdd3c071125b9f23e9d00105e83ed376fb287b8bf962388",
-  "sema_ref": "Dissentflatten#62cc",
-  "sema_stub": "62cc",
+  "sema_id": "sema:Dissentflatten#mh:SHA-256:d4d1ea94133e1e3d7af81c1ea318bde76f1fe1afbc232907b2718039f64796a6",
+  "sema_ref": "Dissentflatten#d4d1",
+  "sema_stub": "d4d1",
   "dependencies": {
     "references": {
-      "dissent_seek": "sema:DissentSeek#mh:SHA-256:01ff050761ee0bacaf7dc4b651c6f601f05856bf4e66ed3a1111ace65a5eb011"
+      "dissent_seek": "sema:DissentSeek#mh:SHA-256:d2faa581d858a96bc582352de0ddd75d43ec4ce1fc9569bf1ed55171930f1622"
     }
   },
   "sema_layer": "Society",

@@ -20,17 +20,22 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "How many swap-club points should one evening of my babysitting be worth?",
+      "Two agents score benefits on different private scales and need a common unit to bargain.",
+      "Our agreed conversion kept changing mid-deal, so nobody knew what their credits were worth."
     ]
   },
-  "sema_id": "sema:ValuePeg#mh:SHA-256:a14e403da529e9fc9306443d50b1ca3ff68e65610871fdc449d3c5752a9731ba",
-  "sema_ref": "ValuePeg#a14e",
-  "sema_stub": "a14e",
+  "sema_id": "sema:ValuePeg#mh:SHA-256:62d8507bff6802ee303fba1bf50ae5602c7a71b075f736531ceda8e404ff2570",
+  "sema_ref": "ValuePeg#62d8",
+  "sema_stub": "62d8",
   "dependencies": {
     "references": {
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "yields": {
-      "exchange_rate": "sema:ExchangeRate#mh:SHA-256:14da16f26812b86d3cfe9a0e15dba774d4d25c97150de0f4c903261d356898df"
+      "exchange_rate": "sema:ExchangeRate#mh:SHA-256:0a04f871f7160d95faa09f90f710cc5dbf1579166519668a7e694b1ffdcfc716"
     }
   },
   "sema_layer": "Society",

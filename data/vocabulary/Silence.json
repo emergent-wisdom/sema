@@ -3,6 +3,7 @@
   "mechanism": "Intentionally withhold a specified {{signal}} until a chosen duration elapses or a trigger occurs. Declare a maximum wait.",
   "gloss": "Active withholding of signal",
   "invariants": [
+    "Until the chosen duration elapses, the trigger occurs or the maximum wait is reached, do not emit the specified {{signal}}. Signals outside that scope are unaffected.",
     "If the silent interval exceeds the stated maximum, report failure or take the agreed default action."
   ],
   "_meta": {
@@ -19,14 +20,19 @@
     "related": [
       "ChannelCheck",
       "Silencevote"
+    ],
+    "situations": [
+      "After naming my price, I want to say nothing until the other side responds.",
+      "An agent should hold back its alert until maintenance ends, but never beyond an hour.",
+      "We agreed to stay quiet until the announcement, but nobody set how long to wait."
     ]
   },
-  "sema_id": "sema:Silence#mh:SHA-256:d7d42c265d936a537446808588c362a4bdeacb320a10e1510a8f897f8dfd953d",
-  "sema_ref": "Silence#d7d4",
-  "sema_stub": "d7d4",
+  "sema_id": "sema:Silence#mh:SHA-256:9cc2dd436d9e53c3b7a0190f8965ac21a5fc08ac40ade854e9af339d4a444100",
+  "sema_ref": "Silence#9cc2",
+  "sema_stub": "9cc2",
   "dependencies": {
     "references": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Mind",

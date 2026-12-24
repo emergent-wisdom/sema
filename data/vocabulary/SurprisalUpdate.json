@@ -52,16 +52,21 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "I was ninety percent sure and wrong, so this should change my mind a lot.",
+      "A forecasting model should adjust more after an outcome it considered nearly impossible.",
+      "One freak event shifted the model so hard that it forgot what it knew."
     ]
   },
-  "sema_id": "sema:SurprisalUpdate#mh:SHA-256:b2335fdd9bfd6da912006d00ff81c791ea4dd66bf208576a2b107ab39e6b7603",
-  "sema_ref": "SurprisalUpdate#b233",
-  "sema_stub": "b233",
+  "sema_id": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d",
+  "sema_ref": "SurprisalUpdate#bc72",
+  "sema_stub": "bc72",
   "dependencies": {
     "references": {
-      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:e4c5a305bc920e1773c89f962fc97c46485bb9ea66e7534d3dc5420db9693e41",
-      "gradient": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
-      "regime_sense": "sema:RegimeSense#mh:SHA-256:94b15a67dba5d4c40c1a8217ffc546a26bedd85cf32257acdff14fd22bcd8328"
+      "epistemic_roi": "sema:EpistemicROI#mh:SHA-256:29e030af8492e194018e3ea035a047048c4ac13745d9f6ce5b572d079e2d9155",
+      "gradient": "sema:Gradient#mh:SHA-256:f2870b36da0e0d487b95f6ebf635e1eaf3dc18214bf8b6fa59b288c97e3387e9",
+      "regime_sense": "sema:RegimeSense#mh:SHA-256:5ec60c2b8c73caad9a169ca4bd452ab56d34f70026d2909f99c087db7bc31d92"
     }
   },
   "sema_layer": "Mind",

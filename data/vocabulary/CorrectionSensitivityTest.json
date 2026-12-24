@@ -20,7 +20,12 @@
       "Strategy"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Does my student accept real corrections, or just change any answer when I look doubtful?",
+      "The model abandons correct answers whenever a user insists it is wrong.",
+      "Our evaluation only offered true corrections, so a model that always agrees scored perfectly."
+    ]
   },
   "sema_id": "sema:CorrectionSensitivityTest#mh:SHA-256:7d4d8dddad731ed2187acd9d7697819939051376420388d6a24847bf703a7983",
   "sema_ref": "CorrectionSensitivityTest#7d4d",

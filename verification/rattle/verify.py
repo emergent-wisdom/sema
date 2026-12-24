@@ -20,7 +20,7 @@ if sys.version_info < (3, 10):  # noqa: UP036 - direct use bypasses the package'
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parents[1]))
 from verification.rattle.clause_coverage import read_cards, verify_coverage
-from verification.rattle.definition_history import CURRENT_SHA256, compiler_catalog
+from verification.rattle.definition_history import ORIGINAL_SHA256, compiler_catalog
 
 COVERAGE = ROOT / "coverage.jsonl"
 SKILL_COVERAGE = ROOT / "skills/coverage.jsonl"
@@ -128,7 +128,7 @@ def assemble():
     try:
         cards = read_cards(repo / "data/vocabulary")
         ids = {name: card["sema_id"] for name, card in cards.items()}
-        bootstrap, cases, bootstrap_pins = catalog(ROOT, 642, ids)
+        bootstrap, cases, bootstrap_pins = catalog(ROOT, 643, ids)
         clauses, edges = verify_coverage(COVERAGE.read_bytes(), cards, bootstrap)
     except (OSError, ValueError) as error:
         raise SystemExit(f"Invalid Bootstrap coverage: {error}") from error
@@ -211,15 +211,13 @@ def assemble():
 
 def reconstruct():
     packages, mutants, names, pins = assemble()
-    # The current bindings must match the reviewed cards. The original bindings
-    # must reproduce the catalog recorded by the compiler. No program, input,
-    # fixture, generated file, output or mutation digest is translated.
-    require(pins["bootstrap"]["variants_sha256"] == CURRENT_SHA256, "Changed current catalog")
+    # Verify the historical chain independently. Never substitute historical
+    # pins for the current inputs when checking the new compiler receipt.
     try:
         recorded_catalog = compiler_catalog()
     except (OSError, ValueError) as error:
         raise SystemExit(f"Invalid Bootstrap migration: {error}") from error
-    pins["bootstrap"]["variants_sha256"] = sha(recorded_catalog)
+    require(sha(recorded_catalog) == ORIGINAL_SHA256, "Changed historical catalog")
     for key, value in pins.items():
         require(value == RECORD[key], f"Changed verification inputs for {key}")
     paths, _ = output_paths(packages)
@@ -236,7 +234,7 @@ def reconstruct():
         "Changed set of rejected functions",
     )
     print(f"Offline match for {len(names)} rules, both catalogs, examples, pilot and mutations.")
-    print("Current definition bindings reproduce the compiler catalog. No compiler ran here.")
+    print("Current inputs match the compiler receipt directly. No compiler ran here.")
     return packages, mutants, names
 
 
@@ -274,20 +272,32 @@ def output_paths(packages):
     return paths, binaries
 
 
-def check_outputs(work, packages):
+def collect_outputs(work, packages):
+    """Collect all nonempty outputs and check executable/verdict equality."""
     paths, binaries = output_paths(packages)
     outputs = {path: (work / path).read_bytes() for path in paths}
     require(
-        len(outputs) == RECORD["output_count"] and all(outputs.values()), "Missing proof output"
+        len(outputs) == len(paths) == RECORD["output_count"] and all(outputs.values()),
+        "Missing proof output",
     )
+    for exe in binaries:
+        require(outputs[exe] == outputs[exe + ".verdict"], f"Verdict mismatch for {exe}")
+    return outputs, binaries
+
+
+def run_examples(work, binaries):
+    for exe in binaries:
+        subprocess.run([work / exe], check=True, timeout=30)
+
+
+def check_outputs(work, packages):
+    outputs, binaries = collect_outputs(work, packages)
     require(
         manifest(outputs) == (ROOT / "outputs.sha256").read_bytes(),
         "Proof outputs differ from recorded run",
     )
-    for exe in binaries:
-        require(outputs[exe] == outputs[exe + ".verdict"], f"Verdict mismatch for {exe}")
-        subprocess.run([work / exe], check=True, timeout=30)
-    print(f"All {len(paths)} outputs matched and {len(binaries)} executables passed.")
+    run_examples(work, binaries)
+    print(f"All {len(outputs)} outputs matched and {len(binaries)} executables passed.")
 
 
 def replay(args, work, packages, mutants, names):

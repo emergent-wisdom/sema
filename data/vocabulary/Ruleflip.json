@@ -1,11 +1,11 @@
 {
   "handle": "Ruleflip",
   "gloss": "Before applying a rule at scale, state how it could be satisfied while defeating its purpose, and watch for it",
-  "mechanism": "Before a {{rule_set}} is applied at scale, its authors state how the people or agents it governs could satisfy it while defeating its purpose, and set observable signs of that happening. After rollout the signs are watched, and a rule whose application reverses its purpose is revised.",
+  "mechanism": "Before a {{rule_set}} is applied at scale, its authors state how the people or agents it governs could satisfy it while defeating its purpose, and set observable signs of that happening. After rollout the signs are watched, and a rule whose application reverses its purpose is revised or withdrawn.",
   "invariants": [
     "Before rollout, the ways the rule could be satisfied while defeating its purpose are stated.",
     "Observable signs of each are watched after rollout.",
-    "A rule whose application reverses its purpose is revised."
+    "A rule whose application reverses its purpose is revised or withdrawn."
   ],
   "failure_modes": [
     "Cobra effect: the rule rewards the very thing it was meant to reduce.",
@@ -26,14 +26,19 @@
     "caution": "The recorded ways to game the rule and the signs watched for them are an evasion guide \u2014 keep both with those who enforce it.",
     "supersedes": [
       "sema:Ruleflip#mh:SHA-256:ba935e998951b0be35fb5f203eb40eba5d5efc6bb863043f0ab7f84e943dd79a"
+    ],
+    "situations": [
+      "Paying kids per chore could get them making messes to clean up.",
+      "How might an agent game this reward and score well without doing the real job?",
+      "The bounty on pests led people to start breeding them."
     ]
   },
-  "sema_id": "sema:Ruleflip#mh:SHA-256:413958f32b350b743ccea7f6691f2617fc2ccd342bc4db3fd32057501f8a9cd2",
-  "sema_ref": "Ruleflip#4139",
-  "sema_stub": "4139",
+  "sema_id": "sema:Ruleflip#mh:SHA-256:1d4968b9732a94888d4dca8a3e5cdff7add72a4ff79e17dca2964e87ee3dfabb",
+  "sema_ref": "Ruleflip#1d49",
+  "sema_stub": "1d49",
   "dependencies": {
     "references": {
-      "rule_set": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01"
+      "rule_set": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c"
     }
   },
   "sema_layer": "Society",

@@ -11,7 +11,8 @@
     "Record the bid before issuing the tool call in the same response.",
     "Do not wait for additional orchestrator approval on an eligible task. Withhold this execution path for tasks requiring prior approval.",
     "Expose Manifest and Execute. Support the advertised optional surfaces, report unavailability explicitly and accept subtasks through the same interface.",
-    "Keep the cost within the assigned budget."
+    "Keep the cost within the assigned budget.",
+    "After the action, check its observed result against the task before reporting success. Use {{compensate}} where recovery is needed and possible, and report any effect that remains."
   ],
   "failure_modes": [
     "Over-Eager Execution: Solving the wrong problem efficiently because feedback was skipped.",
@@ -34,24 +35,29 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Can I claim the small chore and finish it now, then fix any mistakes afterward?",
+      "Waiting for the coordinator's go-ahead on every low-risk task is slowing our agents down.",
+      "The agent claimed and ran the job instantly, but solved the wrong problem."
     ]
   },
-  "extends": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
-  "sema_id": "sema:OptimisticSolver#mh:SHA-256:c3815729188d5ab760eeafb9390ede90ecc2b3f679c059cd54ffda2c74cb9d71",
-  "sema_ref": "OptimisticSolver#c381",
-  "sema_stub": "c381",
+  "extends": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+  "sema_id": "sema:OptimisticSolver#mh:SHA-256:8e5fddbda0f3230b200d824b48ee72af10e7ba83cfd6c36b8028a5e107c1a6b8",
+  "sema_ref": "OptimisticSolver#8e5f",
+  "sema_stub": "8e5f",
   "dependencies": {
     "composes_with": {
-      "atomic_bid": "sema:AtomicBid#mh:SHA-256:a78b1c29bf7bc030124fc713f121d4316403dfb2f8e6a25d15f8f05fde5d39eb",
-      "compensate": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-      "reflexion": "sema:Reflexion#mh:SHA-256:9df83c27bc56edaaf4018369f76bd9b94e5122c880de9b5d19872ac7506762e7"
+      "atomic_bid": "sema:AtomicBid#mh:SHA-256:f0d790ca01824150cd119a5ab54cdbffca80134b697fd9bc92e396d5783096ef",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42"
     },
     "references": {
-      "parallel": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
-      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:037f71ace9b62a3f09f710acbf5a0a04e0d75ccc2d29fab698fb7e84230a0900"
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:20059e62c200c10fa148a6b2791eb9cc1790fffc7d02d3797bd464305b01d805"
     }
   },
   "sema_layer": "Society",

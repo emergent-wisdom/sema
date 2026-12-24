@@ -1,6 +1,6 @@
 {
   "handle": "WorkerMode",
-  "mechanism": "Acquire a {{lock}} for one {{task}}. Reset the task {{context}} and enter the assigned role in an explicit {{context_switch}} on the task channel. Report the result to the {{solver_node}}, revert and release the claim.",
+  "mechanism": "Acquire a {{lock}} for one {{task}}. Reset or isolate the task {{context}} and enter the assigned role in an explicit {{context_switch}} on the task channel. Report the result to the {{solver_node}}, revert and release the claim.",
   "gloss": "Claim a task and take its assigned role within a dedicated context",
   "failure_modes": [
     "Persona Drift: {{agent}} slowly reverts to default behaviors during long tasks ({{context}} Window exhaustion).",
@@ -9,16 +9,16 @@
   ],
   "invariants": [
     "While the {{mode}} is active, bind the task role to the assigned manifest persona. Preserve the {{agent}}\u2019s {{identity}}, governing instructions and authority limits.",
-    "Reset or isolate task memory before entry. The worker holds exactly one task claim while active.",
+    "Reset or isolate task memory before entry. The worker holds exactly one task claim while active. Losing that claim ends the role, and later output cannot be reported under it.",
     "Emit a {{solution}} or an error for this task before a normal exit."
   ],
   "preconditions": [
     "The authorized {{solver_manifest}} version assigned to this task specifies a persona compatible with the governing instructions.",
-    "{{task}} available in queue"
+    "The {{task}} is available to claim."
   ],
   "postconditions": [
     "On normal exit the worker returns to the idle {{state}} with the claim released.",
-    "The queue records completion or failure for this claim, respecting any existing terminal decision."
+    "The assigner's record of the task shows completion or failure for this claim, respecting any existing terminal decision."
   ],
   "_meta": {
     "tier": 1,
@@ -36,28 +36,33 @@
       "Society",
       "Protocols"
     ],
-    "caution": "Apply the assigned role only in the task context. Check the authorized manifest version and preserve governing instructions, identity and permission limits."
+    "caution": "Apply the assigned role only in the task context. Check the authorized manifest version and preserve governing instructions, identity and permission limits.",
+    "situations": [
+      "A volunteer takes one job card, fills that role, reports back, then returns it.",
+      "An agent picks up a queued review as security specialist, without carrying over earlier conversations.",
+      "The subagent grabbed a job, hung halfway, and nobody else can pick it up."
+    ]
   },
-  "sema_id": "sema:WorkerMode#mh:SHA-256:39dcbd03937b384cc485db2c7758be1ff368a2bc5ebd6d4e0bdd77148efd2c01",
-  "sema_ref": "WorkerMode#39dc",
-  "sema_stub": "39dc",
+  "sema_id": "sema:WorkerMode#mh:SHA-256:bcbe21e9ccc9222c3a76dcbdc70b774ce0192fb42bd10ee00d5839cb6755b442",
+  "sema_ref": "WorkerMode#bcbe",
+  "sema_stub": "bcbe",
   "dependencies": {
     "accepts": {
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:d412fd51e8b3615086016fc4a4a1541c8318b8381aea52bd0891dd56c8475aad"
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:53de2f4682e78ff0b0abd761e754ef855e660491f4dec8ea70c8534539fe0d05"
     },
     "composes_with": {
-      "context_switch": "sema:ContextSwitch#mh:SHA-256:79af2d10f1a466841da0d284bfeb90042cefca0b1ad681d352871fcf9afe4ac3",
-      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a"
+      "context_switch": "sema:ContextSwitch#mh:SHA-256:b224f453f1795d454286b85563fae6eed6b10c84eda83208715ac57b8b5df3e2",
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0",
-      "mode": "sema:Mode#mh:SHA-256:57fea17ee24783767cdf70268dc68cc2f6a71680bc21170dcdeea6bbdc0e45b6",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "mode": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Society",

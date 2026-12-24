@@ -3,12 +3,12 @@
   "mechanism": "Bind a {{bearer_token}} to a fixed expiry and a non-increasing capability schedule. Resolve its current grant under that schedule and the authority\u2019s validation rules.",
   "gloss": "Time-decaying privileges",
   "failure_modes": [
-    "Clock synchronization issues."
+    "Clock error: the checking clock is wrong, so a valid token is refused or an expired one is honored."
   ],
   "invariants": [
     "Expired tokens cannot be revived.",
     "Under {{decay}}, each later capability set is a subset of every earlier set for the same token.",
-    "Reject the token after its stated last valid instant."
+    "Check the current grant at each use of a capability. Reject the token after its stated last valid instant."
   ],
   "_meta": {
     "tier": 1,
@@ -25,15 +25,20 @@
     ],
     "related": [
       "Powerreturn"
+    ],
+    "situations": [
+      "The contractor's access pass should open fewer doors each week, then stop working.",
+      "An agent needs temporary admin access that steps down to read-only before running out.",
+      "Someone's old access link still works because the server clock is wrong."
     ]
   },
-  "sema_id": "sema:ExpiringToken#mh:SHA-256:606644ec00a4aa02bb854d73ef8d017c52441e90d7b5ad2f94545254773db559",
-  "sema_ref": "ExpiringToken#6066",
-  "sema_stub": "6066",
+  "sema_id": "sema:ExpiringToken#mh:SHA-256:4b57e8e65a4750069533c92119680a964f70c065984a1e2ba1a24c305673b6ac",
+  "sema_ref": "ExpiringToken#4b57",
+  "sema_stub": "4b57",
   "dependencies": {
     "references": {
-      "bearer_token": "sema:BearerToken#mh:SHA-256:d4c709e246e73da3135bcc1309a146c9e9d67717fcfbc6c7fce04fce38ca632f",
-      "decay": "sema:Decay#mh:SHA-256:f30c23724f72c58fa69cff2a2259bf0f043b4eb8ef489a6b24800089e19b9ef8"
+      "bearer_token": "sema:BearerToken#mh:SHA-256:b47aa189a74ca5afab5ff8adcb0c6d9be780db64046ca494d7498f3af8356c37",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5"
     }
   },
   "sema_layer": "Society",

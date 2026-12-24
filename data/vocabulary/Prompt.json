@@ -13,6 +13,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "What exact wording should I give the image generator to get a watercolor fox?",
+      "The system text tells the language model to answer as a patient tutor.",
+      "The chatbot gave vague answers because the text I typed in was vague."
     ]
   },
   "data_schema": {

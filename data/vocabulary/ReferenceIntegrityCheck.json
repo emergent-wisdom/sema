@@ -20,7 +20,12 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "The printed manual points to an appendix that was never included.",
+      "Do all links, imports and figure citations in this released package lead to the right thing?",
+      "Everything opened on my laptop, but the recipient's copy has broken links and missing files."
+    ]
   },
   "sema_id": "sema:ReferenceIntegrityCheck#mh:SHA-256:92eecf90356c29637eac693008ce44f9b40a3f923676c230aa2dc22473cb0a60",
   "sema_ref": "ReferenceIntegrityCheck#92ee",

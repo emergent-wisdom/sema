@@ -1,7 +1,7 @@
 {
   "handle": "Anomaly",
-  "mechanism": "A {{datum}} whose observed value falls outside the expected baseline by a measurable deviation score. Anomalies carry the (observed, expected, deviation) triple as first-class structure, so they can be routed, ranked, and triaged. Serves as the trigger artifact for investigation, learning, and diagnostic workflows.",
-  "gloss": "Datum whose observed value deviates from the expected baseline, triggering investigation",
+  "mechanism": "A {{datum}} that departs from its expected baseline. Record the observation and the baseline together. A departure can prompt investigation without establishing a fault or its cause.",
+  "gloss": "Datum whose observed value departs from the expected baseline",
   "_meta": {
     "ring": 1,
     "tier": 1,
@@ -12,25 +12,33 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "My resting heart rate is usually 60, and this morning it read 85.",
+      "Login traffic is triple the usual weekday level, though nothing is known to be broken.",
+      "An outlier reading was reported as a malfunction before anyone looked into it."
     ]
   },
   "data_schema": {
     "type": "object",
     "required": [
       "observed_value",
-      "expected_baseline",
-      "deviation_score"
+      "expected_baseline"
     ],
     "properties": {
       "observed_value": {
         "description": "The data point that triggered detection (any type)"
       },
       "expected_baseline": {
-        "description": "The prediction or mean value (any type)"
+        "description": "The value, range, rule or other reference expected for this observation (any type)"
       },
       "deviation_score": {
         "type": "number",
-        "description": "Standard deviations (sigma) or distance metric"
+        "description": "Size of the departure under the named metric, such as standard deviations or a distance"
+      },
+      "deviation_metric": {
+        "type": "string",
+        "description": "Metric used for the score. Scores under different metrics are not directly comparable."
       },
       "detected_at": {
         "type": "string",
@@ -38,12 +46,16 @@
       }
     }
   },
-  "sema_id": "sema:Anomaly#mh:SHA-256:b57cb12eb8ddd02d40f16420b4fcc2c120fa5a14bfc13f3f0259cf9e9dc90140",
-  "sema_ref": "Anomaly#b57c",
-  "sema_stub": "b57c",
+  "sema_id": "sema:Anomaly#mh:SHA-256:156e7d1a4c03c60c29d5ca73f8391172547336166cca09cd8487ba0f26f6a990",
+  "sema_ref": "Anomaly#156e",
+  "sema_stub": "156e",
+  "invariants": [
+    "The observation differs from the baseline under the applicable comparison.",
+    "Before ranking departures by score, establish that the metrics and scales are comparable."
+  ],
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Infrastructure",

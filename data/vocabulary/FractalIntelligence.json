@@ -1,11 +1,11 @@
 {
   "handle": "FractalIntelligence",
   "mechanism": "One or more {{agent}}s use {{solver_decomposition}} to split concepts into independently callable roles. A {{problem_framer}} sets the {{strategy}} for a {{task}}. A {{polymorphic_solver}} can {{reason}} within the {{system}} and use {{recursion_dive}} to create children in the {{universal_solver_tree}}. Children {{specialize}}. Use {{synthesis}} to combine results, {{reframe}} on a framing failure and {{localized_learning}} for attributable feedback. A persistent tree can use {{experience_sharding}} and {{state_snapshot}}. A temporary tree may finish with the task.",
-  "gloss": "Expansion of cognitive capability through recursive decomposition of concepts into contract-bounded sub-concepts",
+  "gloss": "A way to expand capability by recursively dividing concepts into sub-concepts handled by solvers that share a contract",
   "invariants": [
     "Every node, including root and leaves, obeys the same five-surface {{solver}} contract. Expose Manifest and Execute, declare support for Consult, Verify and Feedback and honor each supported surface.",
     "Apply {{marginal_value_rule}} before each expansion. Expand only an eligible branch within the remaining budget.",
-    "Keep the global task context recoverable across every specialization and available for synthesis. Preserve its constraints on the delegated work."
+    "Keep the global task context recoverable across every specialization and available for synthesis. Preserve its constraints on delegated work and on any combined result offered as a solution."
   ],
   "signature": [
     "System(Reason)"
@@ -27,33 +27,41 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Planning the wedding splits into smaller plans, each splitting again, and all must fit together.",
+      "An assistant hands subproblems to helpers that can split them further and merge the answers.",
+      "Two sub-teams each solved their part correctly, but both spent the same money."
     ]
   },
-  "sema_id": "sema:FractalIntelligence#mh:SHA-256:e6685295d605fa56ea61dcc3b44aa3d74d7712382c06bd10bbe3762f2d619fbe",
-  "sema_ref": "FractalIntelligence#e668",
-  "sema_stub": "e668",
+  "sema_id": "sema:FractalIntelligence#mh:SHA-256:e4eac7b43459d52560f891b6224b93f716a9f1983e8725c43973c4404b6266d5",
+  "sema_ref": "FractalIntelligence#e4ea",
+  "sema_stub": "e4ea",
+  "failure_modes": [
+    "Two locally valid results conflict when combined, for example by spending the same resource twice."
+  ],
   "dependencies": {
     "composes_with": {
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:1e2ce7dc892ed74a63c6f3c0461e3de67b4cc1ec45195f5a00e25c529e666ccd",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
-      "problem_framer": "sema:ProblemFramer#mh:SHA-256:6f1621fa142d69d48a3fa88dd6515d68c5b94218c62c3616570481c0667a2a98",
-      "reason": "sema:Reason#mh:SHA-256:46167a07e25221e753a0582209ee13ffc818e81218b6c3055b83c83f94238135",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:ff1f1d8a79433a5c1724e04ff766f70e277d2a7ba51ec3993c5c9489577dc525",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:ae1fceab3d2ef1b785d25d90bfe4670cf227c477e90c3be5791ce2413a703e1b",
-      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:d3886a204d95f684f4a5dd5fc49f73f728cf4877a053dddea835864f64f0ac19",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "problem_framer": "sema:ProblemFramer#mh:SHA-256:101e698d8a02f0e6b72362e6ed7a9d3b148e98c8a39c9719645a6fa9898a72b2",
+      "reason": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:1067380b04c86bc5884787941ddfc00ecdce9e47c8081432b202047d6b8645ee",
+      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:cf3eafa1b28c0e5e8bb458bc9856d2a1c1d38196f158a9544ab1fc8a640eeade",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:79cfb572db8c964dab54ac5517f9181cf128f570d38450e854583539ae18a17b",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-      "specialize": "sema:Specialize#mh:SHA-256:7a26713fc3a3e0af8bc29f403f1f14973f6ab112059656a86aa3a3781ead9d83",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:d43e3202326b8872bd9c7426a61d05af95ae9e99b99be090411d34755b32d515"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "specialize": "sema:Specialize#mh:SHA-256:e4ac76bcd5a0a5ec23fc974a39391729811c03370cf8ffb870cbea215fb81418",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:dd7c7d25ee82ce3fefb45529e9d84777952f63d7e51cb9d9acc35c7ae8df7c14"
     }
   },
   "sema_layer": "Mind",

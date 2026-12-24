@@ -3,10 +3,11 @@
   "mechanism": "The sender issues a {{signal}} with challenges for an ordered representation of the shared context, including its version. The receiver compares the agreed digests with its local context and sends Tune_ACK for this exchange only on a complete match.",
   "gloss": "Compare declared context before payload processing",
   "failure_modes": [
-    "Over-strict halt: a benign version skew or encoding difference produces a hash mismatch and halts a channel whose parties would have understood each other. Hash equality admits no partial match, so any difference is total."
+    "Over-strict halt: a benign version skew or encoding difference produces a hash mismatch and halts a channel whose parties would have understood each other. Hash equality admits no partial match, so any difference is total.",
+    "Matching digests are read as shared interpretation although the parties apply the same context differently."
   ],
   "invariants": [
-    "Process payload only after Tune_ACK for the matching challenges of this exchange.",
+    "Process payload only after Tune_ACK for the matching challenges of this exchange and only under the context version that was compared.",
     "On hash mismatch, halt and escalate rather than retry."
   ],
   "preconditions": [
@@ -26,7 +27,7 @@
       "name": "hash_algo",
       "type": "String",
       "range": "{BLAKE3, SHA256}",
-      "description": "Hash algorithm for semantic context verification"
+      "description": "Hash algorithm both parties use to compare the encoded context."
     }
   ],
   "_meta": {
@@ -43,14 +44,19 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Before discussing changes, are we both looking at the same version of the contract?",
+      "Two agents should confirm their shared definitions match exactly before any message content is processed.",
+      "The receiver acted on the message using an outdated version of the shared glossary."
     ]
   },
-  "sema_id": "sema:SpectralTune#mh:SHA-256:5720417fd427c1d319f9cc6ff4a24d1bba090db7d0890823eddb72a7a2f4f3b8",
-  "sema_ref": "SpectralTune#5720",
-  "sema_stub": "5720",
+  "sema_id": "sema:SpectralTune#mh:SHA-256:47d753a688e0d9ce068d901aade928e35930d82ff4cb50801dfa3c4fdc111c97",
+  "sema_ref": "SpectralTune#47d7",
+  "sema_stub": "47d7",
   "dependencies": {
     "accepts": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

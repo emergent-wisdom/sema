@@ -4,7 +4,8 @@
   "gloss": "Binding of Design and Procedure",
   "invariants": [
     "Include a target design and a nonempty sequence of operations.",
-    "State the expected consumption of the operations in declared units."
+    "State the expected consumption of the operations in declared units.",
+    "A change to the design, constraints, operations, their order or the projected cost makes a new manifest."
   ],
   "_meta": {
     "ring": 0,
@@ -22,11 +23,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The blueprint, the building steps and the projected cost are in three separate files.",
+      "An agent needs the target design, ordered operations and expected compute packaged as one candidate.",
+      "The steps were edited after review, yet the plan still carries its old version number."
     ]
   },
-  "sema_id": "sema:ExecutionManifest#mh:SHA-256:486a49f33adc2318aec70dd22930d4505c326b5059fd4bcf9098d93614fcb73e",
-  "sema_ref": "ExecutionManifest#486a",
-  "sema_stub": "486a",
+  "sema_id": "sema:ExecutionManifest#mh:SHA-256:7da5878b63f43298bdc3499cdb990d0d75f58d55dd8f3212c2dba012846565d1",
+  "sema_ref": "ExecutionManifest#7da5",
+  "sema_stub": "7da5",
   "data_schema": {
     "type": "object",
     "description": "Binds design with operation sequence.",

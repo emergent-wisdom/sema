@@ -4,11 +4,13 @@
   "gloss": "Liveness detection via periodic signals",
   "failure_modes": [
     "False failure detection: the node is alive and its heartbeat was delayed, so absence of signal was read as absence of the emitter.",
-    "Heartbeat outlives usefulness: the emitter is alive and the work it was doing is not, so liveness is reported while progress has stopped."
+    "Heartbeat outlives usefulness: the emitter is alive and the work it was doing is not, so liveness is reported while progress has stopped.",
+    "Beats delivered after the emitter has stopped make it look alive."
   ],
   "invariants": [
     "Missing `timeout_multiplier` consecutive intervals triggers failure DETECTION, which is a suspicion and not a fact about the emitter.",
-    "Emission interval stays within `interval`."
+    "Emission interval stays within `interval`.",
+    "A valid beat is a new emission from an emitter the receiver can identify. A repeated or cached copy of an earlier beat does not reset the miss count."
   ],
   "preconditions": [
     "A sender and receiver have agreed on the interval and miss threshold.",
@@ -43,20 +45,31 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Grandma texts every morning, so two silent days would make us worry.",
+      "How can a coordinator tell that a remote worker process is still alive?",
+      "The server keeps pinging on schedule, but its actual work stalled hours ago."
+    ],
+    "see_also": [
+      {
+        "handle": "Delegate",
+        "question": "The worker still responds, but is the work getting anywhere?"
+      }
     ]
   },
-  "sema_id": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
-  "sema_ref": "Heartbeat#c980",
-  "sema_stub": "c980",
+  "sema_id": "sema:Heartbeat#mh:SHA-256:f1da71adaf1d9f6da40c38f66f2b6f4cfbf0c113dbd3ac3e70b163c1c9e81ac5",
+  "sema_ref": "Heartbeat#f1da",
+  "sema_stub": "f1da",
   "dependencies": {
     "accepts": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     },
     "composes_with": {
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1"
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0"
     },
     "references": {
-      "monitor": "sema:Monitor#mh:SHA-256:639cb5d78e449efaa50a5d343c2b3b362634da266ad33b7d03e1354d240627ee"
+      "monitor": "sema:Monitor#mh:SHA-256:7e452ace5c8ff509afc2b26d526f810188839aa02da719af890a288199db147a"
     }
   },
   "sema_layer": "Infrastructure",

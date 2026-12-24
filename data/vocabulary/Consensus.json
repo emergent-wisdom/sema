@@ -37,18 +37,23 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Our housing co-op needs one decision everyone will stand by, even with some members unreachable.",
+      "Replicas must settle on the same value even if some nodes crash or lie.",
+      "The network split, and each half committed a different final answer."
     ]
   },
-  "sema_id": "sema:Consensus#mh:SHA-256:e6196848c19df7e09103436d94c2d306a3d85477a0519466aedee0f001660f90",
-  "sema_ref": "Consensus#e619",
-  "sema_stub": "e619",
+  "sema_id": "sema:Consensus#mh:SHA-256:05a67c6442fbd8ed3b6850e195d03f6c39465b76a22a905c8bb2afdbf1f194f2",
+  "sema_ref": "Consensus#05a6",
+  "sema_stub": "05a6",
   "dependencies": {
     "accepts": {
-      "proposal": "sema:Proposal#mh:SHA-256:daa28163aeec00af97782e6ce512b7cb4a0822b41e2516907c2253f7b3e8850d"
+      "proposal": "sema:Proposal#mh:SHA-256:813a02c9987d8dfcbf300dd10a9568cc24dbf58c87f830a73447dadcf7906a34"
     },
     "composes_with": {
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "vote": "sema:Vote#mh:SHA-256:78c8726742c36ed3e8ab35f24afa7a4ceddd5bd1f50fc784ca486ccc33ca195f"
     }
   },
   "sema_layer": "Society",

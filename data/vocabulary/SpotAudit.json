@@ -1,19 +1,21 @@
 {
   "handle": "SpotAudit",
-  "mechanism": "Choose an unpredictable random sample from previously committed state or logs. For every requested slice verify the returned Merkle proof against that slice and the prior commitment. Compare the slice with the expected value or rule and record the result in an {{audit}}.",
-  "gloss": "Random sampling of internal state",
+  "mechanism": "Choose an unpredictable random sample from previously committed state or logs. For every requested slice verify the returned proof, such as a Merkle proof, against that slice and the prior commitment. Compare the slice with the expected value or rule. Keep a slice with a missing, late or invalid proof in the sample and mark it unverified. Record the result for every selected slice in an {{audit}}.",
+  "gloss": "Random sample checked against a prior commitment",
   "failure_modes": [
-    "Privacy leakage from the sample."
+    "Privacy leakage from the sample.",
+    "A deviation outside the sample, or an event left out of the committed state, goes undetected."
   ],
   "invariants": [
     "The sample is unpredictable to the auditee before selection.",
-    "Return a proof for each selected slice within response_deadline."
+    "A pass requires every originally selected slice to have a valid proof against the prior commitment within response_deadline and to meet the expected value or rule.",
+    "Record a result for each selected slice, including any missing, late or invalid response."
   ],
   "preconditions": [
     "The auditor has authority to request the sample and a trusted prior commitment."
   ],
   "postconditions": [
-    "Record the {{audit}} verdict for the selected sample in the authorized ledger."
+    "The {{audit}} records the verdict for the selected sample."
   ],
   "_meta": {
     "tier": 1,
@@ -26,11 +28,16 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "The treasurer submitted sealed records, so which receipts should be pulled without warning?",
+      "Checking every stored record is too costly, so random ones must prove they are unchanged.",
+      "One randomly chosen entry had no valid proof, so they swapped in another."
     ]
   },
-  "sema_id": "sema:SpotAudit#mh:SHA-256:3f2764f42216b1d8592dd3ab8baabb112c774c97ee0fc2b193202506a88a01d2",
-  "sema_ref": "SpotAudit#3f27",
-  "sema_stub": "3f27",
+  "sema_id": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5",
+  "sema_ref": "SpotAudit#ef7e",
+  "sema_stub": "ef7e",
   "parameters": [
     {
       "name": "response_deadline",
@@ -47,7 +54,7 @@
   ],
   "dependencies": {
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395"
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6"
     }
   },
   "sema_layer": "Infrastructure",

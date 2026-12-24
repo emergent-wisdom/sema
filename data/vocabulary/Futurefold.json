@@ -3,7 +3,7 @@
   "gloss": "Planning contracts toward immediate demands, leaving fewer distant possibilities in view",
   "mechanism": "Immediate demands increasingly occupy planning, while possibilities and consequences farther ahead receive less consideration or drop from the effective horizon. The future held in view narrows even though more distant possibilities remain available. The contraction is relative to an earlier or otherwise relevant horizon, concerns what is actively considered rather than what is possible, and can be deliberate, temporarily appropriate or harmful.",
   "invariants": [
-    "Planning considers a narrower horizon than an earlier or otherwise relevant one.",
+    "Planning considers a narrower horizon than an earlier or otherwise relevant one, although possibilities or consequences beyond it remain.",
     "Immediate demands take part in the narrowing."
   ],
   "failure_modes": [
@@ -23,11 +23,19 @@
       "Futureclaim",
       "Roadmap"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Futurefold#mh:SHA-256:221d100b9f047ff1f14ab3e47f0e6fec075d4bfe45f18a7344a72f3819bd2a6e"
+    ],
+    "situations": [
+      "We are so busy with this week's emergencies that nobody mentions next year anymore.",
+      "As its queue fills, the agent plans only the next ticket and drops longer-term goals.",
+      "A deliberate short-term focus during the crisis was wrongly criticized as a planning mistake."
+    ]
   },
-  "sema_id": "sema:Futurefold#mh:SHA-256:221d100b9f047ff1f14ab3e47f0e6fec075d4bfe45f18a7344a72f3819bd2a6e",
-  "sema_ref": "Futurefold#221d",
-  "sema_stub": "221d",
+  "sema_id": "sema:Futurefold#mh:SHA-256:6b09e6cfe1abc14bd4eb521c8552aaab99ea4b2b1050398a16104957a9af2a6f",
+  "sema_ref": "Futurefold#6b09",
+  "sema_stub": "6b09",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

@@ -13,15 +13,20 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Approval goes from finance to legal to management and then back to finance again.",
+      "Can a state machine have transitions that lead back to a state already visited?",
+      "The dependency graph will not sort because one module eventually depends on itself through others."
     ]
   },
   "invariants": [
     "Successive listed nodes are connected by directed edges, including the last back to the first. A supplied period equals the edge count of one listed traversal.",
     "When executed repeatedly, specify an exit condition or declare persistent operation."
   ],
-  "sema_ref": "Cyclic#e43a",
-  "sema_id": "sema:Cyclic#mh:SHA-256:e43ae8f0cc036c93d105b2892046b46fad795d02270b7ac632da9a518fe75885",
-  "sema_stub": "e43a",
+  "sema_ref": "Cyclic#e415",
+  "sema_id": "sema:Cyclic#mh:SHA-256:e415785b49e35e1f68954f3a0be47d7b6d3bccb1b88f967cca8c51f46b502cd6",
+  "sema_stub": "e415",
   "data_schema": {
     "type": "object",
     "description": "A cyclic topology \u2014 nodes connected in a closed loop where traversal returns to origin.",
@@ -54,8 +59,8 @@
   },
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Infrastructure",

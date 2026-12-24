@@ -4,7 +4,7 @@
   "mechanism": "A {{spec}} is checked as an artifact in its own right, separately from {{verification}} of an implementation against it. Its claims are made checkable where possible, through exact computation, worked examples, proofs or simulation. Its consequences are derived and shown to whoever holds the intent it encodes, in a form they can judge, such as a chart of what each party would receive under it. A consequence they did not expect is resolved by changing the specification or by recording that it is accepted; until then, or if they reject the specification, validation is withheld. Validation evidence is pinned to the specification version it checked.",
   "invariants": [
     "Validation of the specification is reported separately from verification of an implementation against it.",
-    "Each validation result names the specification version it checked.",
+    "Each validation result names the specification version, the intent holder and the consequences they judged.",
     "Validate only after the intent holder judges the presented consequences for this version, does not reject it and has explicitly accepted or resolved each surprise. Recheck a changed version before validating it.",
     "Conformance to an unvalidated specification is reported as conformance only."
   ],
@@ -28,15 +28,20 @@
     ],
     "supersedes": [
       "sema:SpecIntentCheck#mh:SHA-256:29a260fbf62ec221bd2c12f0394f457ef5362687773a6f00ca9f51616d3bc2c5"
+    ],
+    "situations": [
+      "The contract was followed exactly, yet nobody expected who ended up paying.",
+      "Our code passes every requirement, but are the requirements what the client wanted?",
+      "Tests derived from the finished program keep confirming the same mistaken requirement."
     ]
   },
-  "sema_id": "sema:SpecIntentCheck#mh:SHA-256:9cfa6cad1d9494a2d6da8d6f892f79bca677b91c191292fd72d2ca579f5badd0",
-  "sema_ref": "SpecIntentCheck#9cfa",
-  "sema_stub": "9cfa",
+  "sema_id": "sema:SpecIntentCheck#mh:SHA-256:33d333086811ea09aaa8d96bcd40164e31e03d1be45526fb79ada7cae412e630",
+  "sema_ref": "SpecIntentCheck#33d3",
+  "sema_stub": "33d3",
   "dependencies": {
     "references": {
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6",
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52",
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

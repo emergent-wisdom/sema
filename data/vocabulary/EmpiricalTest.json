@@ -21,14 +21,22 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The argument sounds convincing, but what would we actually see if it were true?",
+      "The agent concluded that caching caused the slowdown, but never checked against real measurements.",
+      "We wrote the prediction after seeing the data, then claimed the data confirmed it."
     ]
   },
-  "sema_id": "sema:EmpiricalTest#mh:SHA-256:5b76b0ed17c66f5041701506c6c07119cbbd68d760863589e80ec034863f4863",
-  "sema_ref": "EmpiricalTest#5b76",
-  "sema_stub": "5b76",
+  "sema_id": "sema:EmpiricalTest#mh:SHA-256:1bcf1c430bbaed294ae0783baa06b0dc0563900dfba3e12a8ee85490ee62d297",
+  "sema_ref": "EmpiricalTest#1bcf",
+  "sema_stub": "1bcf",
+  "invariants": [
+    "State each prediction and what would contradict it without drawing on the observations used to test it."
+  ],
   "dependencies": {
     "references": {
-      "falsification": "sema:Falsification#mh:SHA-256:65122c644d6cabbc3d5fd958f77c006705e18823615aa43c48ff5e9ac322bfca"
+      "falsification": "sema:Falsification#mh:SHA-256:20def08a730c83753764b6bd1b263bb0744cb5b7942549b6694d7d34b6585b92"
     }
   },
   "sema_layer": "Mind",

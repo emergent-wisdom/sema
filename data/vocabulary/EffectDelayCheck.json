@@ -1,13 +1,13 @@
 {
   "handle": "EffectDelayCheck",
-  "gloss": "Wait out the expected propagation delay before judging a change's effect on connected systems",
-  "mechanism": "Before the effects of a change are judged, the expected delay for each affected system is stated, along the {{causation}} paths by which the change reaches it. A system is judged unaffected only after its stated delay has passed.",
+  "gloss": "Wait out the expected propagation delay, then look, before judging a connected system unaffected by a change",
+  "mechanism": "Before any system is judged unaffected by a change, the expected delay is stated for each system the change could reach, along the {{causation}} paths by which it would arrive. A system is judged unaffected only on an observation made after its stated delay has passed. An effect that appears sooner can be judged at once.",
   "invariants": [
-    "The expected delay is stated for each affected system before effects are judged.",
-    "No system is judged unaffected before its stated delay has passed."
+    "The expected delay is stated for each system the change could reach before any of them is judged unaffected.",
+    "No system is judged unaffected without an observation made after its stated delay has passed."
   ],
   "failure_modes": [
-    "Premature all-clear: a change is declared harmless before its effects could have arrived.",
+    "Premature all-clear declares a change harmless before its effects could have arrived, or from readings taken before then.",
     "Endless waiting: delays are stated so long that no judgment is ever made."
   ],
   "_meta": {
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:EffectDelayCheck#mh:SHA-256:bfff89c2238280b53860243ccc25c76dbb14b1a7cec9d5a20f29ba7e5e121f1d"
+    ],
+    "situations": [
+      "I changed my diet three days ago and see no difference, so does it not work?",
+      "How long after a config change can we say downstream services were not affected?",
+      "We declared the release harmless an hour later, but the weekly billing job broke on Sunday."
     ]
   },
-  "sema_id": "sema:EffectDelayCheck#mh:SHA-256:f01196c0e40c54fc1d18a967381f805b8b84e0073033000b3bb5fd9215d25261",
-  "sema_ref": "EffectDelayCheck#f011",
-  "sema_stub": "f011",
+  "sema_id": "sema:EffectDelayCheck#mh:SHA-256:c4dc2150b01c0fefa8772a3926443c753711f746e43a9d9099d57f2d2e7d8a5f",
+  "sema_ref": "EffectDelayCheck#c4dc",
+  "sema_stub": "c4dc",
   "dependencies": {
     "references": {
-      "causation": "sema:Causation#mh:SHA-256:a49a20eef43422e7957171f0bdae7c1c69f737d5782f4bc6c4857084dc3bf753"
+      "causation": "sema:Causation#mh:SHA-256:5a7738ff2dc15d6c4a223f7d11c65c8ebfffe71b7ad06afdad007c9ef90da346"
     }
   },
   "sema_layer": "Mind",

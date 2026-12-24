@@ -3,11 +3,11 @@
   "gloss": "Learn from the exact point where an analogy stops working",
   "mechanism": "Take an analogy's correspondence relation by relation, as an {{analogy_bridge}} writes it down. Find the first relation that does not carry over to the target, and state what that failure reveals about the target. The breakdown is read as information, not only as the limit of the analogy.",
   "invariants": [
-    "Name the first failing relation in a stated order of examination. Verify that every earlier relation carries over.",
-    "States what the failure reveals about the target, not only that the analogy fails."
+    "Examine the relations in a stated order. Name the first observed failure after verifying that every earlier relation carries over. If all are checked and none fails, report that no break was found.",
+    "When a relation fails, state what the failure reveals about the target."
   ],
   "failure_modes": [
-    "Overreach: the analogy is used past the point where it fails.",
+    "Overreach relies on the failed relation or on later relations that were never checked.",
     "Dismissal: the analogy is dropped at its first failure without reading what the failure shows."
   ],
   "_meta": {
@@ -23,14 +23,19 @@
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
       "sema:Analogysnap#mh:SHA-256:7e954a2014d38ecc3517a0253633cb522cc81afa3885243332c308a470998d1e"
+    ],
+    "situations": [
+      "Electricity is like water in pipes, until a cut wire doesn't leak. What does that teach?",
+      "Where exactly does comparing our product to a library first break down, and why?",
+      "We threw out the metaphor when it failed instead of asking what the failure showed."
     ]
   },
-  "sema_id": "sema:Analogysnap#mh:SHA-256:3b32769f31848bf279fbca98d08c0d930c2499809b727d473ebd00926c485b60",
-  "sema_ref": "Analogysnap#3b32",
-  "sema_stub": "3b32",
+  "sema_id": "sema:Analogysnap#mh:SHA-256:e011ac57f68d689eda0c539091cb8454039d65f67aa7997907234983d9679f31",
+  "sema_ref": "Analogysnap#e011",
+  "sema_stub": "e011",
   "dependencies": {
     "references": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:fffce2c157c803346132cf46a364e861cfad1b45c03f6b8c661b3aadfed2db9d"
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185"
     }
   },
   "sema_layer": "Mind",

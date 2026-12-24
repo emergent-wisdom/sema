@@ -20,14 +20,14 @@
       }
     }
   },
-  "mechanism": "Finalize an immutable definition under a content identifier and make it resolvable by the intended parties. Resolve the identifier or check supplied content against it. Give a revised definition a new identifier.",
+  "mechanism": "Finalize an immutable definition under a content identifier and make it resolvable by the intended parties. Check resolved or supplied content against the identifier. Give a revised definition a new identifier.",
   "gloss": "Pinning meaning to immutable references",
   "failure_modes": [
     "Link rot (if anchors disappear)."
   ],
   "invariants": [
     "Immutability: The definition pointed to by the Anchor Hash cannot change.",
-    "Resolution: The Anchor must resolve to a valid schema or content."
+    "The anchor resolves to a valid schema or content that matches its identifier under the agreed scheme."
   ],
   "_meta": {
     "tier": 1,
@@ -39,11 +39,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Which exact definition of overtime did we agree on before the handbook changed?",
+      "Two agents use the same word and need proof they mean the identical version.",
+      "The glossary entry was quietly edited, so old agreements now point to a different meaning."
     ]
   },
-  "sema_id": "sema:ConceptAnchor#mh:SHA-256:471238f1fdfdeed70cd853ece68d7782f16e81b0b85ce21426fef462740a4c1f",
-  "sema_ref": "ConceptAnchor#4712",
-  "sema_stub": "4712",
+  "sema_id": "sema:ConceptAnchor#mh:SHA-256:95e9f8e117fbde079665646c33fcbd5a2bd9895857439db022e406f0821e94f3",
+  "sema_ref": "ConceptAnchor#95e9",
+  "sema_stub": "95e9",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

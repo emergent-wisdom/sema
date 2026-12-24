@@ -1,10 +1,10 @@
 {
   "handle": "PUREBrainstorming",
-  "mechanism": "The PURE-filtered ideation specialization of the {{p_u_r_e}} framework: a rigorous ideation protocol. Unlike standard brainstorming (which prioritizes quantity), PUREBrainstorming enforces immediate quality filtering. It generates candidate concepts and subjects them to {{pure_check}}. Surviving concepts undergo {{pure_optimization}} to maximize their scores. The process converges only when a concept can be fully articulated as a {{mechanistic_design_proposal}}, ensuring that every idea is backed by a causal mechanism.",
-  "gloss": "Generate -> Check -> Optimize -> Propose",
+  "mechanism": "Within the {{p_u_r_e}} framework, generate candidate concepts and subject each one to {{pure_check}} as it arises. Drop or revise a candidate that fails. Improve surviving concepts through {{pure_optimization}} and check the improved version again. Propose a concept once that version passes and can be stated as a {{mechanistic_design_proposal}}. A session may end with no proposal.",
+  "gloss": "Generate ideas, check and improve them, then propose only a version that passes PURE",
   "invariants": [
     "The version submitted for proposal must have a Verified aggregate from {{pure_check}} before submission.",
-    "Mechanistic Rigor: The final output must match the MechanisticDesignProposal schema."
+    "Every submitted proposal must match the {{mechanistic_design_proposal}} schema."
   ],
   "_meta": {
     "tier": 2,
@@ -23,21 +23,26 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Can we assess ideas as they arise and recheck the best ones after revisions?",
+      "The research agent pitches every invention it dreams up without testing or refining any.",
+      "We polished the concept after it passed review, then pitched the untested version."
     ]
   },
-  "sema_id": "sema:PUREBrainstorming#mh:SHA-256:aacad48041147e467fcb346abf89dd6739ea82f5036916c28c4059527f9fd30e",
-  "sema_ref": "PUREBrainstorming#aaca",
-  "sema_stub": "aaca",
+  "sema_id": "sema:PUREBrainstorming#mh:SHA-256:b952cc8e5978bc06fe45b6afeda5ffc07b2910d29080f360a2cb02ac20d82ead",
+  "sema_ref": "PUREBrainstorming#b952",
+  "sema_stub": "b952",
   "dependencies": {
     "composes_with": {
-      "pure_check": "sema:PURECheck#mh:SHA-256:077d7e80d27a232c0e3e3e7b14645c059ea554900e2d04fbb6f9c7d1425a0cf3",
-      "pure_optimization": "sema:PUREOptimization#mh:SHA-256:20ca5d498626214a66feeb2443bb24784bc68151142e7dff84cf9dc206215ff9"
+      "pure_check": "sema:PURECheck#mh:SHA-256:2600737cf7eb728b8d92363511063d9de83def488145beb557ffd4fb4d314940",
+      "pure_optimization": "sema:PUREOptimization#mh:SHA-256:943e8cb44c1ba52680aea48ba440985a75e1dcae41a73554a822093edfd71c63"
     },
     "references": {
-      "p_u_r_e": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c"
+      "p_u_r_e": "sema:PURE#mh:SHA-256:737da378df408de38dfd6d6f4cefe9ae4a4d03662a6b9a8cf14d71ccfdd1572c"
     },
     "yields": {
-      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:0f07902774366749ba12f58145e05670453b149f1789c603c68042d72e44da5a"
+      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:b1b488a5f21eb95329e8e1ac42d6a35a8fb8d70e72cf56d83124328c2a8fb927"
     }
   },
   "sema_layer": "Mind",

@@ -9,7 +9,8 @@
   ],
   "invariants": [
     "Introduce no semantic content unsupported by the source under the declared conversion.",
-    "Do not deliberately omit source meaning by selecting what to keep."
+    "Do not deliberately omit source meaning by selecting what to keep.",
+    "Report a known loss of source meaning when the target cannot carry it."
   ],
   "preconditions": [
     "Source data matches Source Schema",
@@ -33,19 +34,24 @@
     ],
     "related": [
       "Gainmark"
+    ],
+    "situations": [
+      "How do I put this letter into another language without changing what it says?",
+      "The agent must turn this XML record into JSON without dropping or inventing facts.",
+      "The converted contract lost a nuance, and nobody mentioned the target had no equivalent."
     ]
   },
-  "sema_id": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25",
-  "sema_ref": "Translate#3b9e",
-  "sema_stub": "3b9e",
+  "sema_id": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf",
+  "sema_ref": "Translate#154a",
+  "sema_stub": "154a",
   "dependencies": {
     "accepts": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     },
     "references": {
-      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "reversibility": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124"
+      "interpret": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c",
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e",
+      "reversibility": "sema:Reversibility#mh:SHA-256:3ad865c6eef94121cbe93fbbb170c7a13d120ac40e78796f45845b3f0a300097"
     }
   },
   "sema_layer": "Mind",

@@ -4,7 +4,8 @@
   "mechanism": "In an explanation, argument or plan, each key term's meaning at first use is recorded, and later uses are checked against it, each use being an {{interpret}}ation in its own context. Where the meaning shifts, the shift is flagged and either made explicit or the term is split into two.",
   "invariants": [
     "Each key term's first meaning is recorded.",
-    "A later use with a different meaning is flagged and either made explicit or given a separate term."
+    "A later use with a different meaning is flagged and either made explicit or given a separate term.",
+    "A conclusion that relies on both meanings is marked open until it is rechecked."
   ],
   "failure_modes": [
     "Equivocation: a conclusion depends on a term meaning one thing in a premise and another in the conclusion.",
@@ -24,14 +25,19 @@
     "minted": "2026-10-05T22:01:01+02:00",
     "supersedes": [
       "sema:Termdrift#mh:SHA-256:18efdce0460f0047859b5fe8ac23c3da6c03a245cfb3710245c4affc036cc5f0"
+    ],
+    "situations": [
+      "The lease says resident on page one but seems to mean someone else later.",
+      "Halfway through its long report, the agent changed what it meant by active user.",
+      "The argument only works because fair means two different things in it."
     ]
   },
-  "sema_id": "sema:Termdrift#mh:SHA-256:f9ce8cc408e3065772f6949b6b92ea10d172379ad11d8b79879943c7cacf47ea",
-  "sema_ref": "Termdrift#f9ce",
-  "sema_stub": "f9ce",
+  "sema_id": "sema:Termdrift#mh:SHA-256:12dc47c8fd8f4b897598358126c001c7f2e8c10ac690b6fe36705839aab317b9",
+  "sema_ref": "Termdrift#12dc",
+  "sema_stub": "12dc",
   "dependencies": {
     "references": {
-      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18"
+      "interpret": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c"
     }
   },
   "sema_layer": "Mind",

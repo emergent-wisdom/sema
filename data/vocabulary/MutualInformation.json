@@ -19,17 +19,22 @@
       "sema:MutualInformation#mh:SHA-256:03a0a79a3c3433e42aa63a97157c7b376adf0aa3d06c28103b63229a458dcb07",
       "sema:MutualInformation#mh:SHA-256:40369b10e6cf188b12f1922452d4ebc9184b8e398a765dd857bb4efd0a13589b",
       "sema:MutualInformation#mh:SHA-256:e714024fcd78de043d4d86021d907157d7f44f7a9c719b1d760f5810dd762a8b"
+    ],
+    "situations": [
+      "How much does knowing the weather reduce my uncertainty about whether the bus is late?",
+      "Correlation is near zero, but this feature clearly tells us something about the label.",
+      "A small sample showed zero shared bits, so someone declared the variables independent."
     ]
   },
-  "sema_id": "sema:MutualInformation#mh:SHA-256:b382dbd29b959782caecd9cb63040eb9b5568f8b0253834a64464e6bbb897def",
-  "sema_ref": "MutualInformation#b382",
-  "sema_stub": "b382",
+  "sema_id": "sema:MutualInformation#mh:SHA-256:4e92d0fe9463f41b7442f98f6e1a21ae1b4a537df78d072a56cf77e005840475",
+  "sema_ref": "MutualInformation#4e92",
+  "sema_stub": "4e92",
   "failure_modes": [
     "Estimator conflation: reading a finite-sample estimate of zero as proof of independence. Zero-iff-independent is a property of the population quantity, not of an estimate."
   ],
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a"
+      "entropy": "sema:Entropy#mh:SHA-256:95a239d176aeb947485725947d8158580f1d371fe227ee5ab23b487d5923c8e8"
     }
   },
   "sema_layer": "Physics",

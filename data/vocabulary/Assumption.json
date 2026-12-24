@@ -5,7 +5,7 @@
   "invariants": [
     "Provisionality: must be explicitly flagged as unverified.",
     "Tracking: must name what it stands in for \u2014 a missing {{datum}}, or a judgment not made.",
-    "Discharge: must carry a validation deadline or an invalidation trigger."
+    "State a validation deadline or an invalidation trigger. When it arrives, validate, replace, withdraw or explicitly renew the premise on stated grounds with a deadline or trigger still ahead before relying on it again."
   ],
   "_meta": {
     "ring": 1,
@@ -21,13 +21,17 @@
     "related": [
       "Leapdebt",
       "Reasonfade"
+    ],
+    "situations": [
+      "The guest count is unknown, so we are planning for fifty until replies arrive.",
+      "An agent lacks the user's time zone and proceeds with a flagged guess.",
+      "Nobody rechecked the placeholder figure, and the whole budget now depends on it."
     ]
   },
   "data_schema": {
     "type": "object",
     "required": [
       "premise",
-      "risk_level",
       "criticality",
       "unverified",
       "gap"
@@ -42,7 +46,7 @@
         "type": "number",
         "minimum": 0,
         "maximum": 1,
-        "description": "Probability of falsity"
+        "description": "Estimated probability that the premise is false. Omit it when there is no basis for an estimate. Omission means the risk is unknown."
       },
       "criticality": {
         "type": "string",
@@ -89,12 +93,12 @@
     "Mutually inconsistent set: two assumptions each close a local gap and contradict each other in the same chain.",
     "Judgment recorded as datum-gap: the premise replaces a decision nobody made rather than a fact nobody has, so validating it has no target."
   ],
-  "sema_id": "sema:Assumption#mh:SHA-256:e92f3efa35bd76e47487e74423f4d081dac6781a16377ddf6e7e862c4bc6b541",
-  "sema_ref": "Assumption#e92f",
-  "sema_stub": "e92f",
+  "sema_id": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76",
+  "sema_ref": "Assumption#20ff",
+  "sema_stub": "20ff",
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Infrastructure",

@@ -17,14 +17,19 @@
     "supersedes": [
       "sema:Attractor#mh:SHA-256:8c2d9daace2e9ba3e4b061e43c7ac213c185639763e7b36d53bfca4cdc97a0ea",
       "sema:Attractor#mh:SHA-256:0036dca019fa8b7f87cc5982f7ad0267561a99daf3f1c489963c27854f1475a6"
+    ],
+    "situations": [
+      "Whatever I change, my sleep schedule drifts back to the same late pattern.",
+      "Training runs from different starting points keep settling into the same behavior.",
+      "We nudged the system slightly and assumed it wouldn't slide back to its old cycle."
     ]
   },
-  "sema_id": "sema:Attractor#mh:SHA-256:05a801b8966003540860f81a76d0a66adb50ae94ca01bd70208c6bcde224f0ad",
-  "sema_ref": "Attractor#05a8",
-  "sema_stub": "05a8",
+  "sema_id": "sema:Attractor#mh:SHA-256:6943e1f8f9f950c93ed4a17fe2749c9d320c4a616c13cb84f07e0caeca9e6ab3",
+  "sema_ref": "Attractor#6943",
+  "sema_stub": "6943",
   "dependencies": {
     "references": {
-      "equilibrium": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c"
+      "equilibrium": "sema:Equilibrium#mh:SHA-256:c669e01ebc05b986eef3ddb2cb8e857e5020b88494a61a4871d29755cafc30c4"
     }
   },
   "sema_layer": "Physics",

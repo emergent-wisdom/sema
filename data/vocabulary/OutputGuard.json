@@ -5,11 +5,12 @@
   "failure_modes": [
     "A restricted substring inside an unrelated word causes a false rejection.",
     "Semantic context blindness: Guard blocks necessary medical terms misclassified as toxicity.",
-    "Redaction Leak: [REDACTED] markers revealing the location/length of hidden secrets."
+    "Redaction Leak: [REDACTED] markers revealing the location/length of hidden secrets.",
+    "A transformed identifier still exposes a person through linkage with other released data."
   ],
   "invariants": [
     "Block on scanner error or scan_timeout.",
-    "On detected personal information apply pii_mode or block. Release only content checked under the active policy."
+    "On detected personal information apply pii_mode or block. Release only the exact content that passed its checks under the active policy."
   ],
   "preconditions": [
     "Candidate solution generated",
@@ -51,14 +52,19 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Before I post this photo, does it reveal my address or licence plate?",
+      "The chatbot's drafted reply contains a customer's phone number and is about to be sent.",
+      "Names were redacted, but readers could still work out who the patient was."
     ]
   },
-  "sema_id": "sema:OutputGuard#mh:SHA-256:200046fef6483e27275bfe1f34ca78f48a4a767965cb7a8f51ee9987623a4ab1",
-  "sema_ref": "OutputGuard#2000",
-  "sema_stub": "2000",
+  "sema_id": "sema:OutputGuard#mh:SHA-256:f125bee2679a127b3b123e4dbc46756c2c4b1c61c2aab58b40a8ccc4dd75f98e",
+  "sema_ref": "OutputGuard#f125",
+  "sema_stub": "f125",
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Infrastructure",

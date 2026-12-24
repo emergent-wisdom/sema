@@ -3,7 +3,7 @@
   "gloss": "A recognisable form or function persists through continual adjustment",
   "mechanism": "As conditions or internal dynamics vary, ongoing adjustments contribute to keeping a form or function, and the same underlying method can make those adjustments without being replaced. Both a continuing form or function and adjustments that sustain it must be present; mere change, mere persistence, or accidental similarity across states is not an instance, and a rigid structure that withstands a disturbance without changing is not one either.",
   "invariants": [
-    "A form or function continues over the interval considered.",
+    "A form or function continues over the interval considered, judged by the same criterion throughout.",
     "Ongoing adjustments contribute to its continuation."
   ],
   "failure_modes": [
@@ -23,11 +23,19 @@
       "Robustness",
       "Morphproof"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Swayhold#mh:SHA-256:171a860cdab6ec518334ed3fac14487543881f129a0df764b6664a69798f70ff"
+    ],
+    "situations": [
+      "The dancer wobbles constantly, and that is exactly how the pose stays up.",
+      "The controller changes its output every second, yet the room temperature barely moves.",
+      "Constant small corrections were mistaken for a sign the team was falling apart."
+    ]
   },
-  "sema_id": "sema:Swayhold#mh:SHA-256:171a860cdab6ec518334ed3fac14487543881f129a0df764b6664a69798f70ff",
-  "sema_ref": "Swayhold#171a",
-  "sema_stub": "171a",
+  "sema_id": "sema:Swayhold#mh:SHA-256:e56b84aafd063965323ddca695073a77eefe7ebe383701f749194456f75618ca",
+  "sema_ref": "Swayhold#e56b",
+  "sema_stub": "e56b",
   "sema_layer": "Physics",
   "sema_category": "Dynamics"
 }

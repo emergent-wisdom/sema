@@ -5,10 +5,11 @@
   "failure_modes": [
     "Merge Conflicts: {{parallel}} outputs are incompatible and can't be combined.",
     "Unanimous Wrong: All parallel paths make the same error.",
-    "Aggregation {{cognitive_bias}}: Merge {{strategy}} systematically favors certain outputs."
+    "Aggregation {{cognitive_bias}}: Merge {{strategy}} systematically favors certain outputs.",
+    "Repeated Effects: replicating a {{task}} that changes the outside world makes the change once per attempt."
   ],
   "invariants": [
-    "Independence: no subtask reads another subtask's output.",
+    "Independence: no subtask reads another subtask's output or alters its inputs or results.",
     "Aggregation is chosen before fan-out, and subtasks are shaped to produce outputs it accepts."
   ],
   "preconditions": [
@@ -16,7 +17,7 @@
     "The executor supports concurrent attempts."
   ],
   "postconditions": [
-    "All results aggregated, or the unaggregatable ones reported as such"
+    "The combined {{result}} accounts for every subtask and names any whose output is missing or could not be combined."
   ],
   "_meta": {
     "tier": 1,
@@ -31,26 +32,31 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Four friends each research one city, then we combine notes into one itinerary.",
+      "This large document could be split among several agents and their summaries merged.",
+      "The workers finished separately, but their outputs came back in formats that don't fit together."
     ]
   },
-  "sema_id": "sema:Parallelize#mh:SHA-256:6eb982b23108de23523758f949140a9abc3b39baee4dbf378fe29fdad3874ef3",
-  "sema_ref": "Parallelize#6eb9",
-  "sema_stub": "6eb9",
+  "sema_id": "sema:Parallelize#mh:SHA-256:9353e208aee4cd200e5ecbd487ff76bf46be3031c93dc497c9aa2d1241035be6",
+  "sema_ref": "Parallelize#9353",
+  "sema_stub": "9353",
   "signature": [
     "Parallel(Task)"
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "parallel": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963"
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf"
     },
     "references": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
-      "strategy": "sema:Strategy#mh:SHA-256:c995c5d06cb2220d930db9d86e4fb71e058c37ee31041a3598c388ad76ba3b53"
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea"
     }
   },
   "sema_layer": "Mind",

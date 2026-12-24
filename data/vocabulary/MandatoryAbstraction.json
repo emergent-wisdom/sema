@@ -4,7 +4,7 @@
   "mechanism": "A concrete problem is located before it is decomposed. The ascent starts at the most specific reusable capability that frames the problem and follows adjacent {{specialization_edge}} links upward until it reaches the {{root_solver}}. At every proposed attachment, existing and plausible siblings are searched, without any claim to have found them all, and the record states the parent's genus, the child's differentia, how the higher frame changes the later carve, whether the contracts fit, and whether an informative intermediate parent was omitted. An intermediate is inserted or reused only when it changes routing, exposes a reusable invariant or changes the dimensions visible below. The route is then traversed in exact reverse order, and only after it reaches the specific subject is that capability carved by {{solver_decomposition}} into children bound by {{composition_edge}} links. The ascent is mandatory for every case, while further downward depth stays governed by the {{marginal_value_rule}}. Locating a case on an existing route is distinct from adding a new higher parent, which needs evidence such as sibling comparison, recurrence or a frame error.",
   "invariants": [
     "Every case is located by an ascent of specialization links from its most specific reusable capability to the root before it is decomposed.",
-    "Each attachment records the parent's genus, the child's differentia, the sibling search, the effect on the later carve, contract fit and the search for an omitted intermediate.",
+    "Each attachment records the parent's genus, the child's differentia, the sibling search, the effect on the later carve, contract fit and the search for an omitted intermediate. An attachment recorded as a contract misfit is not used in the route.",
     "The descent before the carve retraces the ascent's route in exact reverse order.",
     "The ascent is mandatory for locating a case; downward depth after the carve is set by {{marginal_value_rule}}."
   ],
@@ -32,18 +32,23 @@
     "supersedes": [
       "sema:MandatoryAbstraction#mh:SHA-256:e1726e448efa1a6f74c76dcf11156068995de6eb2661bff59b2ac1c3c7575acc",
       "sema:MandatoryAbstraction#mh:SHA-256:ac445b08b6e335a966b8ac1e72d2481daaf3078c92295ebed1c66f864935ef04"
+    ],
+    "situations": [
+      "Before breaking down this course, what broader kind of teaching challenge does it belong to?",
+      "An agent should place a case in the capability taxonomy before splitting it into subproblems.",
+      "We split the problem exactly as it was worded and inherited its narrow framing."
     ]
   },
-  "sema_id": "sema:MandatoryAbstraction#mh:SHA-256:ffe04e2a4e24f2144f0d375e11ba006e776c694ba0bc7b52cd66113f66d326b4",
-  "sema_ref": "MandatoryAbstraction#ffe0",
-  "sema_stub": "ffe0",
+  "sema_id": "sema:MandatoryAbstraction#mh:SHA-256:83642ec87d4f7e515d181e01623847edbae98250670b6e0a5a11f7d0097508bf",
+  "sema_ref": "MandatoryAbstraction#8364",
+  "sema_stub": "8364",
   "dependencies": {
     "references": {
-      "composition_edge": "sema:CompositionEdge#mh:SHA-256:6cf231ebdf5277c9fbf847ecd19006caf4c0c9b308e696fd3fd5cd5a47fcde93",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
-      "root_solver": "sema:RootSolver#mh:SHA-256:01cf50b1f05763f4f58143593dd4ada76a1cc557773f26a1777562fa8791b9df",
-      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:ae1fceab3d2ef1b785d25d90bfe4670cf227c477e90c3be5791ce2413a703e1b",
-      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:20fac4f6b0027bd7d0b3b9b536e335983d737d315926559e06ceb96ee88c78ea"
+      "composition_edge": "sema:CompositionEdge#mh:SHA-256:aa5f9a7c961b3c9e7061e49dc6e5a1c08e43d5454316e2be9e6fb4bd07cdc925",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "root_solver": "sema:RootSolver#mh:SHA-256:b1983e41843af8232c09b1112ef0bb2f76977fde9e82dfe8a2da6060df85766c",
+      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:1067380b04c86bc5884787941ddfc00ecdce9e47c8081432b202047d6b8645ee",
+      "specialization_edge": "sema:SpecializationEdge#mh:SHA-256:51015668db94f94a3f91d7c19ac41bac70bcc27fcb7a3f8cefb4ddb23196241b"
     }
   },
   "sema_layer": "Mind",

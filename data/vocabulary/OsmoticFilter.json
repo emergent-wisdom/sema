@@ -1,14 +1,15 @@
 {
   "handle": "OsmoticFilter",
-  "mechanism": "Admit inbound messages by comparing normalized pressure with current tension. Convert stake, reputation or relevance at defined rates under {{accepted_solvents}}. An adaptive gate can use {{hysteresis}} and a {{canary}} agent can probe it.",
+  "mechanism": "Admit inbound messages by comparing normalized pressure with current tension. Convert stake, reputation or relevance at defined rates under {{accepted_solvents}}. An adaptive gate raises and lowers tension on declared triggers. It can use {{hysteresis}}, and a {{canary}} agent can probe it.",
   "gloss": "Spam prevention via pressure thresholds",
   "failure_modes": [
     "Important messages with little pressure can starve."
   ],
   "invariants": [
-    "An admitted message must have weighted total pressure strictly above the tension at admission.",
+    "An admitted message must have weighted total pressure strictly above the tension at admission. Count only pressure the gate has measured or verified. A sender's own claim is not enough.",
     "Under queue relaxation, reduce positive tension toward zero while the queue stays below capacity.",
-    "When snapback is enabled, reset tension to zero immediately on the declared drop condition. For a depth trigger, reset when the queue falls to or below snapback_threshold times capacity."
+    "When snapback is enabled, reset tension to zero immediately on the declared drop condition. For a depth trigger, reset when the queue falls to or below snapback_threshold times capacity.",
+    "A gate that relaxes or resets its tension must declare when tension rises again and apply that rule as load returns."
   ],
   "parameters": [
     {
@@ -38,18 +39,23 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "When my inbox is overloaded, only messages with real stakes behind them should get through.",
+      "Our agent's queue is flooded, so can the entry bar rise and fall with load?",
+      "An urgent note from an unknown sender never got in because it lacked reputation."
     ]
   },
-  "sema_id": "sema:OsmoticFilter#mh:SHA-256:1df7be0c8eeb0750555d37c0c238b171bc26feed8e9644de1d1a488e5173ebc4",
-  "sema_ref": "OsmoticFilter#1df7",
-  "sema_stub": "1df7",
+  "sema_id": "sema:OsmoticFilter#mh:SHA-256:2db6b1438c87a144488dd32c04576feaa4974c9007607c3fcc2bb4d3a5a983de",
+  "sema_ref": "OsmoticFilter#2db6",
+  "sema_stub": "2db6",
   "dependencies": {
     "accepts": {
-      "accepted_solvents": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4"
+      "accepted_solvents": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688"
     },
     "references": {
-      "canary": "sema:Canary#mh:SHA-256:cf9932e96e397dcaefc7231fc77e5b89f01893fbc2de747b4b5c48ecfaf98411",
-      "hysteresis": "sema:Hysteresis#mh:SHA-256:e657b276f83f5bd331ad5e5634b66f99a3f2e2cf63800b2b71fdc45d5245096c"
+      "canary": "sema:Canary#mh:SHA-256:c37ccd4e2081bcd3a946d1da588384eb3b64f2855dcb8154ede43d2555c8d223",
+      "hysteresis": "sema:Hysteresis#mh:SHA-256:463ac1278a54cf304c69e6caca7b451e628057e705aab6eab14b56c34f7abfba"
     }
   },
   "sema_layer": "Society",

@@ -3,8 +3,8 @@
   "mechanism": "Give the text to a new reader from its intended audience. Ask what it tells them and, where it calls for action, what they would do next. Compare their unaided answers with what the audience must be able to recover.",
   "gloss": "Test what a new reader can recover from a text without coaching",
   "invariants": [
-    "Before the reading, record the version, intended audience, assumed background and at least one required question with its answer standard. Include the next action when the text calls for one.",
-    "The reader fits the stated audience, took no part in drafting and has seen no drafting discussion, prior answers or answer key. Supply only the text and questions that leave the answers open.",
+    "Before the reading, record the version, intended audience, assumed background and at least one required question with its answer standard. If the text calls for action, require a question about the next step.",
+    "The reader fits the stated audience, took no part in drafting and has seen no drafting discussion, prior answers or answer key. The reader has seen no earlier version unless the assumed background includes it. Supply only the text and questions that leave the answers open.",
     "Credit an answer only when the reader can ground it in the text given the assumed background, before any hint or correction."
   ],
   "postconditions": [
@@ -20,11 +20,16 @@
       "Protocols"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Could someone who has never seen these instructions work out what to do next?",
+      "Before the handover note goes out, we want someone outside the drafting team to read it cold.",
+      "The reviewer understood the document only because we had explained it to her last week."
+    ]
   },
-  "sema_id": "sema:FreshReaderTest#mh:SHA-256:42627f98fe49f2ca220cb98b5969148b628b6fa6a8c68aec9c90e6989b852fda",
-  "sema_ref": "FreshReaderTest#4262",
-  "sema_stub": "4262",
+  "sema_id": "sema:FreshReaderTest#mh:SHA-256:48303bb6234f24270626d4b61e973e348faa8ae4665f4b15ffc37a069ac27169",
+  "sema_ref": "FreshReaderTest#4830",
+  "sema_stub": "4830",
   "sema_layer": "Society",
   "sema_category": "Protocols"
 }

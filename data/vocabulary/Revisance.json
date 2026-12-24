@@ -1,10 +1,10 @@
 {
   "handle": "Revisance",
   "gloss": "Change your mind while naming and keeping what the old view got right",
-  "mechanism": "When a view is revised, the revision names what the old view got right and states how the new view keeps it, or states that nothing survives. The old view is superseded rather than erased, as in {{belief_tracking}}, so each kept part can be traced to where it came from.",
+  "mechanism": "When revising a view, name what the old view got right, what still supports it and how the new view keeps it, or state that nothing survives. Keep the superseded view on record, as in {{belief_tracking}}, so each retained part can be traced to its source.",
   "invariants": [
     "Names at least one thing the old view got right, or states that nothing survives.",
-    "Each kept part is restated in the terms of the new view.",
+    "Each kept part is restated in the terms of the new view, with what still supports it.",
     "The old view remains recorded."
   ],
   "failure_modes": [
@@ -27,14 +27,19 @@
     "supersedes": [
       "sema:Revisance#mh:SHA-256:73f113382fbaced95b63a99861b8ea1d5fae76ff2920857fdb6e187e4cb6aebc",
       "sema:Revisance#mh:SHA-256:4fd542de3042702fa5835443a662bcc8f374b1dd6344f219a9f90405dc19f7be"
+    ],
+    "situations": [
+      "I was wrong about strict bedtimes, but part of my old reasoning still holds.",
+      "The agent's theory of the outage changed, so which earlier findings still stand?",
+      "After switching methods we threw out everything from the old approach, including what worked."
     ]
   },
-  "sema_id": "sema:Revisance#mh:SHA-256:7d84922d61c6a7acab607d353441fa6e7175960fb105f9d0c1f298c089699a90",
-  "sema_ref": "Revisance#7d84",
-  "sema_stub": "7d84",
+  "sema_id": "sema:Revisance#mh:SHA-256:2dfa681d15507c5f79c06732d6463e01d5173106650c58b488e561dfe48f6a87",
+  "sema_ref": "Revisance#2dfa",
+  "sema_stub": "2dfa",
   "dependencies": {
     "references": {
-      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:827b917f736bd05557016a5557833bd2288f0ecf1eefad0ec52ed334e753f0fd"
+      "belief_tracking": "sema:BeliefTracking#mh:SHA-256:60130ce90b764daff3c84e29e0d92e71cfc243618d8c4ffd016b8e33ffd85617"
     }
   },
   "sema_layer": "Mind",

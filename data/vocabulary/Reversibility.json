@@ -4,7 +4,7 @@
   "gloss": "Condition: Can this action be undone?",
   "invariants": [
     "Loss of information required for restoration within tolerance yields false regardless of the budget.",
-    "The verdict names the cost limit and information-loss tolerance it was judged against, both {{constraint}}s supplied by the caller."
+    "The verdict names the effects it covers, any known effects it leaves out, and the cost limit and information-loss tolerance it was judged against. The limit and tolerance are {{constraint}}s supplied by the caller."
   ],
   "parameters": [
     {
@@ -29,18 +29,23 @@
     "related": [
       "Trialhaven",
       "ErrorCostAsymmetry"
+    ],
+    "situations": [
+      "If I sell the house and regret it, could I realistically get it back?",
+      "An agent wants to know whether a database migration can be rolled back affordably.",
+      "We thought we could undo it, but the emails had already gone out."
     ]
   },
   "failure_modes": [
     "False reversibility: the action created externalities the pre-action analysis omitted.",
     "The restoration cost or applicable limits change between assessment and attempted reversal."
   ],
-  "sema_id": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124",
-  "sema_ref": "Reversibility#dfd9",
-  "sema_stub": "dfd9",
+  "sema_id": "sema:Reversibility#mh:SHA-256:3ad865c6eef94121cbe93fbbb170c7a13d120ac40e78796f45845b3f0a300097",
+  "sema_ref": "Reversibility#3ad8",
+  "sema_stub": "3ad8",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0"
     }
   },
   "sema_layer": "Mind",

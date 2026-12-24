@@ -1,6 +1,14 @@
 # Rule revisions and migration
 
-Two revisions answer different questions. This table compares the
+For the current edition start with the [Bootstrap review](../../docs/guides/bootstrap-review.md)
+and [Claims review](../../docs/guides/claims-review.md). The latest
+[profile revisions](profile-revisions.jsonl) preserve the earlier fields
+needed to recover old bindings and examples. Recheck the new scope before
+reusing any evidence. The linked regression files now include later cases.
+
+## Earlier compiler edition
+
+This table compares the
 compiler edition with the original rules. At that step the definitions
 and their roots stayed fixed. The later [Bootstrap review](../../docs/guides/bootstrap-review.md)
 changed the definitions behind 554 bindings. Use
@@ -21,7 +29,7 @@ where it differs from the original. The skill revisions are all new.
 A missing or incompatible input leaves a case undecided.
 
 Read [the failure guide](../../docs/guides/verification-gaps.md) alongside
-each repair. All 826 reviews mark verification of the full definition as
+each repair. All 826 reviews at that stage marked verification of the full definition as
 incomplete. The [30 interpretation cases](fixtures/interpretations.jsonl)
 include one input outside the declared domain. Its rejection gives no
 arithmetic decision.
@@ -72,12 +80,10 @@ only when the declared units, representation and assumptions fit the case.
 * **FractalIntelligence** requires the same Solver contract at each node.
   Manifest and Execute are mandatory. The solver declares whether it
   supports Consult, Verify and Feedback and must honor that declaration.
-  The expanded-run rule asks for five successful probes per node. A solver
-  with two required operations can satisfy its declared interface and fail
-  this test. Conversely, correct probe counts alone cannot show that the
-  child received the parent's constraints. Inspect each node, expansion
-  decision and inherited context. Four clauses are partial and one is
-  unchecked.
+  The expanded-run rule counts nodes meeting their declarations. Inspect
+  the probe results and outage records for each node. A matching total
+  cannot show that a child received the parent's constraints. Check each
+  expansion decision and the context the child actually received.
 * **Brakefade** returns a warning when a control action costs more or
   loses capacity at the same objective while the activity continues.
   A cost increase can trigger it even if capacity also increased. Holding
@@ -163,10 +169,11 @@ evidence for each link separately.
 4. Include every rule the decision relies on in the proposed context.
    The current coverage index names 1,556 direct Bootstrap links.
    Links identify independent checks. Reading a link never executes one.
-5. Keep review status separate from execution. Of 4,436 clause entries,
-   456 are checked under the stated assumptions, 2,512 partial and 1,468
-   unchecked. These are editorial judgments. A new review can change the
-   counts without changing the executable rule or its definition.
+5. Keep review status separate from execution. The later word review
+   classified 456 of 4,436 clause entries as checked, 2,512 as partial and
+   1,468 as unchecked. See the [Claims review](../../docs/guides/claims-review.md)
+   for current counts. A reviewer can change a classification without
+   changing the executable rule or its definition.
 
 ## Reproduce
 

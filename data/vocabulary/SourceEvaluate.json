@@ -1,12 +1,13 @@
 {
   "handle": "SourceEvaluate",
-  "mechanism": "Identify the source of a claim, which can be an {{agent}} or a record. Use {{judge}} to assess relevant track record, incentives, expertise and access, marking unknowns. Adjust the weight given to the claim. Use {{cite_back}} when reporting factual assertions from available passages.",
-  "gloss": "Incentive-aware evidence weighting",
+  "mechanism": "Identify the source of a claim, which can be an {{agent}} or a record. Use {{judge}} to assess relevant track record, incentives, expertise and access, marking unknowns. Adjust the weight of whatever must be taken on trust from the source. Use {{cite_back}} when reporting factual assertions from available passages.",
+  "gloss": "Source-aware weighting of claims taken on trust",
   "failure_modes": [
-    "Genetic Fallacy: Dismissing valid claims solely due to the source, ignoring the evidence itself."
+    "Genetic Fallacy: Dismissing valid claims solely due to the source, ignoring the evidence itself.",
+    "Deference to a well regarded source when the checked evidence contradicts the claim or fails to support it."
   ],
   "invariants": [
-    "Assess evidence separately from source reputation. Disclose what could not be independently checked."
+    "Assess evidence separately from source reputation. The source assessment does not change the result of evidence that was checked directly. Disclose what could not be independently checked."
   ],
   "_meta": {
     "tier": 2,
@@ -27,16 +28,21 @@
       "Prestigeloan",
       "Statuslens",
       "EvidenceDependence"
+    ],
+    "situations": [
+      "How much should I trust this review if the writer was paid by the manufacturer?",
+      "Two retrieved documents disagree, and the agent must consider who wrote each and what they could know.",
+      "A sound argument was thrown out simply because of who made it."
     ]
   },
-  "sema_id": "sema:SourceEvaluate#mh:SHA-256:9d571de25c969ba91b52cd4623fe33348d0b20778e7242209dc553ade2933b5c",
-  "sema_ref": "SourceEvaluate#9d57",
-  "sema_stub": "9d57",
+  "sema_id": "sema:SourceEvaluate#mh:SHA-256:45f0428912176670f0d24b157279e0985da2d7974af0b65d023f11ecf0bfb683",
+  "sema_ref": "SourceEvaluate#45f0",
+  "sema_stub": "45f0",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "cite_back": "sema:CiteBack#mh:SHA-256:3885a900e20ed625c025ba3f4a5cab3b4ca20213c5fd65682de2dd8f7d244b0b",
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cite_back": "sema:CiteBack#mh:SHA-256:366bdb03a10f98f8463f808ad84b94e35c3b068165117653643821ea7fdba86a",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1"
     }
   },
   "sema_layer": "Mind",

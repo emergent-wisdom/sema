@@ -1,14 +1,14 @@
 {
   "handle": "ContrastClass",
   "gloss": "A why-question asks why an outcome happened rather than an alternative, and the alternative decides which explanation answers it",
-  "mechanism": "An explanatory question asks why something happened rather than an alternative, its foil, whether the foil is stated or only implied. An answer explains the contrast by citing a difference between the causal histories of the outcome and the foil; a cause present in both does not explain why one happened rather than the other, however important it is. Changing the foil can change the answer. For example, why a build fails on Windows rather than Linux points to what differs between the platforms, while why it fails today rather than yesterday points to what changed. Two parties can give conflicting answers to what sounds like one question when each holds a different foil, and both can be right.",
+  "mechanism": "An explanatory question contrasts an outcome with a stated or implied alternative called its foil. An answer must identify a causal difference that helps explain why this outcome occurred in place of that foil. A cause that acts equally in both histories leaves the contrast open. Different foils can make different answers to the same words appropriate.",
   "invariants": [
     "An explanatory question has a foil, stated or implied: the alternative its outcome is contrasted with.",
-    "An answer explains the contrast only by citing a difference between the causal histories of the outcome and the foil."
+    "The answer cites a difference between the two causal histories that helps explain why the outcome occurred in place of its foil."
   ],
   "failure_modes": [
     "Unstated foil: parties answer one why-question against different alternatives and take their answers to conflict.",
-    "Shared cause cited: a cause present in both the outcome and the foil is offered as the reason one happened rather than the other.",
+    "A cause that acts the same way in both histories is offered to explain the difference.",
     "Foil drift: the alternative changes during an inquiry without notice, so evidence gathered for one contrast is applied to another."
   ],
   "_meta": {
@@ -27,11 +27,16 @@
     "minted": "2026-10-06T21:57:08+02:00",
     "supersedes": [
       "sema:ContrastClass#mh:SHA-256:7398dcd341662f9a871586de9037c08c6a825113c47694f18d764e353ba55a77"
+    ],
+    "situations": [
+      "Why did you take the bus, rather than drive, or rather than stay home?",
+      "Is the user asking why it failed today, or why this server and not others?",
+      "We disagreed on why sales fell because I compared years and you compared rivals."
     ]
   },
-  "sema_id": "sema:ContrastClass#mh:SHA-256:b3fe0a6a2b913a6c4e479ddf3584ffd3e03fa8409e5bd1f9eea07c7361c57e9b",
-  "sema_ref": "ContrastClass#b3fe",
-  "sema_stub": "b3fe",
+  "sema_id": "sema:ContrastClass#mh:SHA-256:18c5db367df5280a5d337153a6e0043582a59ce0f2292e0db8633fad07aabb09",
+  "sema_ref": "ContrastClass#18c5",
+  "sema_stub": "18c5",
   "sema_layer": "Mind",
   "sema_category": "Reasoning"
 }

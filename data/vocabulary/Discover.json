@@ -13,11 +13,16 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Does anyone in the neighbourhood have a ladder I could borrow this weekend?",
+      "The agent must ask around the network for a service that can translate audio.",
+      "Nobody replied before the deadline, so we assumed no such supplier exists."
     ]
   },
-  "sema_id": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
-  "sema_ref": "Discover#bdae",
-  "sema_stub": "bdae",
+  "sema_id": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+  "sema_ref": "Discover#7f51",
+  "sema_stub": "7f51",
   "invariants": [
     "State when to stop waiting and which response {{signal}}s fall inside the window.",
     "Responses pass {{check}} against the {{criteria}} before counting as matches."
@@ -28,10 +33,10 @@
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "search": "sema:Search#mh:SHA-256:af98eb0f4255a0a4ff75128e1eaa6c6a263614ec78a3917b3e1f4dc1a23dde58",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "search": "sema:Search#mh:SHA-256:cbd15e8bb0fdadb71f2867d96dcfbc2a6b77b4c8603c38081a5ccc0d5b299b35",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

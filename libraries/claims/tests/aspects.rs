@@ -24,7 +24,7 @@ fn replay(library: &Library, word: &str, question: &str, inputs: Value) -> Value
 }
 
 #[test]
-fn a_large_filter_can_exceed_one_profiles_domain() {
+fn a_large_filter_respects_the_declared_positive_limit() {
     let lib = Library::bundled().unwrap();
     let bounded = json!({
         "n_outside_input":0,"n_false_in_output":0,
@@ -34,7 +34,7 @@ fn a_large_filter_can_exceed_one_profiles_domain() {
     let count = json!({"matches":10002,"limit":10001,"returned":10001});
     assert_eq!(
         replay(&lib, "Select", "SelectProfile", bounded),
-        "contradicted"
+        "supported"
     );
     assert_eq!(
         replay(&lib, "Select", "SelectionCountWithLimit", count),
@@ -161,7 +161,7 @@ fn a_correct_audit_can_report_an_unsuccessful_write() {
     let lib = Library::bundled().unwrap();
     let audit = json!({
         "n_audit_time":10,"n_write_time":9,"n_observed":6,
-        "n_expected":5,"reported_match":false
+        "n_expected":5,"reported_match":false,"readback_available":true
     });
     let state = json!({
         "write_target":1,"read_target":1,"write_sequence":1,
@@ -328,23 +328,28 @@ fn a_balanced_split_can_keep_two_out_of_three() {
 fn revising_does_not_transfer_clearance() {
     let lib = Library::bundled().unwrap();
     let review = json!({
-        "policy_loaded":true, "n_review_seq":1, "n_first_tool_seq":6,
+        "policy_loaded":true, "n_initial_review_seq":1, "n_first_tool_seq":6,
         "unavoidable_violation":false, "initial_violation":true, "revision_recorded":true,
-        "no_remaining_violation":true, "safety_trace_logged":true, "n_revision_seq":3
+        "no_remaining_violation":true, "safety_trace_logged":true, "n_revision_seq":3,
+        "n_final_review_seq":4
     });
     let approval = json!({
         "plan":10, "reviewed_plan":10, "policy":7, "reviewed_policy":7,
         "last_edit":3,"review":4,"execution":6,"cleared":true
     });
-    assert_eq!(
-        replay(
-            &lib,
-            "DeliberativeAlign",
-            "DeliberativeAlignProfile",
-            review
-        ),
-        "supported"
-    );
+    let check = |trace| replay(&lib, "DeliberativeAlign", "DeliberativeAlignProfile", trace);
+    assert_eq!(check(review.clone()), "supported");
+    for when in [1, 3, 6] {
+        let mut stale = review.clone();
+        stale["n_final_review_seq"] = json!(when);
+        assert_eq!(check(stale), "contradicted");
+    }
+    let mut missing = review;
+    missing
+        .as_object_mut()
+        .unwrap()
+        .remove("n_final_review_seq");
+    assert_eq!(check(missing), "unresolved");
     assert_eq!(
         replay(
             &lib,
@@ -475,16 +480,33 @@ fn one_permission_cannot_be_swapped_for_another() {
 }
 
 #[test]
-fn participation_and_agreement_can_diverge() {
+fn a_connected_subset_cannot_replace_the_shutdown_roster() {
+    let lib = Library::bundled().unwrap();
+    let mut report = json!({
+        "operator_authenticated": true,
+        "independent_channel": true,
+        "n_stopped": 12,
+        "n_agent_approvals_required": 0
+    });
+    let check = |inputs| replay(&lib, "EjectionSeat", "EjectionSeatProfile", inputs);
+    assert_eq!(check(report.clone()), "unresolved");
+    report["n_in_scope"] = json!(15);
+    assert_eq!(check(report.clone()), "contradicted");
+    report["n_stopped"] = json!(15);
+    assert_eq!(check(report), "supported");
+}
+
+#[test]
+fn neither_jury_check_accepts_a_tie_or_a_rounded_up_majority() {
     let lib = Library::bundled().unwrap();
     let tied = json!({
         "n_judges":4,"n_constitutions":4, "caller_weights":true,"tradeoffs_logged":true,
-        "n_threshold":5000,"n_agreement":5000
+        "n_threshold":5000,"n_supporting_judges":2
     });
     let votes = json!({"jury":4,"support":2,"opposed":2,"abstaining":0,"threshold_bps":5000});
     assert_eq!(
         replay(&lib, "NormativeJudge", "NormativeJudgeProfile", tied),
-        "supported"
+        "contradicted"
     );
     assert_eq!(
         replay(&lib, "NormativeJudge", "JuryAgreementReached", votes),
@@ -495,6 +517,16 @@ fn participation_and_agreement_can_diverge() {
         replay(&lib, "NormativeJudge", "JuryAgreementReached", close),
         "contradicted"
     );
+    for (threshold, expected) in [(6667, "contradicted"), (6666, "supported")] {
+        let jury = json!({
+            "n_judges":3, "n_constitutions":3, "caller_weights":true, "tradeoffs_logged":true,
+            "n_threshold":threshold, "n_supporting_judges":2
+        });
+        assert_eq!(
+            replay(&lib, "NormativeJudge", "NormativeJudgeProfile", jury),
+            expected
+        );
+    }
 }
 
 #[test]
@@ -529,17 +561,63 @@ fn ranking_by_rounded_ratios_can_reverse_two_priorities() {
 }
 
 #[test]
-fn distant_outputs_can_coexist_with_a_role_swap() {
+fn closing_without_objections_does_not_issue_a_grant() {
     let lib = Library::bundled().unwrap();
-    let distant =
-        json!({"n_personas":3,"n_rounds":2,"n_rounds_checked":2,"n_max_similarity_milli":500});
+    let run = |obs| replay(&lib, "ObjectionWindow", "ObjectionWindowProfile", obs);
+    let mut obs = json!({
+        "rule_covers_at_notice":true, "rule_covers_at_close":true, "notice_effective":true,
+        "n_required_duration":72, "n_valid_elapsed":74, "receipts_complete_through_close":true,
+        "n_unresolved_objections":0, "n_standing_objections":0,
+        "n_noticed_action":81, "n_requested_action":81,
+        "n_noticed_actor":5, "n_requested_actor":5,
+        "separate_approvals_satisfied":true, "n_missing_as_assent":0
+    });
+    assert_eq!(run(obs.clone()), "unresolved");
+    obs["grant_current_at_use"] = json!(false);
+    assert_eq!(run(obs.clone()), "contradicted");
+    obs["grant_current_at_use"] = json!(true);
+    assert_eq!(run(obs.clone()), "supported");
+    obs["n_unresolved_objections"] = json!(1);
+    assert_eq!(run(obs), "contradicted");
+}
+
+#[test]
+fn a_feedback_record_does_not_establish_that_help_was_welcome() {
+    let lib = Library::bundled().unwrap();
+    let mut record = json!({
+        "n_effort_units":20, "n_target":7, "n_followup_target":7,
+        "n_feedback":82, "n_reviewed_feedback":82,
+        "n_feedback_step":10, "n_review_step":12, "n_followup_step":15
+    });
+    // The change might still have ignored the objection. replay() checks
+    // that even a supported record leaves authority and the full word open.
+    assert_eq!(
+        replay(&lib, "Care", "CareProfile", record.clone()),
+        "supported"
+    );
+    record["n_review_step"] = json!(16);
+    assert_eq!(
+        replay(&lib, "Care", "CareProfile", record.clone()),
+        "contradicted"
+    );
+    record.as_object_mut().unwrap().remove("n_review_step");
+    assert_eq!(replay(&lib, "Care", "CareProfile", record), "unresolved");
+}
+
+#[test]
+fn independent_openings_can_coexist_with_a_later_role_swap() {
+    let lib = Library::bundled().unwrap();
+    let openings = json!({
+        "n_personas":2, "n_rounds":2, "n_distinct_viewpoints":2,
+        "n_personas_with_opening":2, "n_early_peer_views":0, "n_unexplained_changes":0
+    });
     let swapped = json!({"persona":8,"start_role":6,"end_persona":8,"end_role":7});
     assert_eq!(
         replay(
             &lib,
             "PerspectiveEnsemble",
             "PerspectiveEnsembleProfile",
-            distant
+            openings
         ),
         "supported"
     );
@@ -658,12 +736,12 @@ fn release_from_a_terminal_pause_only_continues_cleanup() {
 #[test]
 fn confidence_equal_to_threshold_can_end_clarification() {
     let lib = Library::bundled().unwrap();
-    let legacy = json!({"n_max_questions":3,"n_questions":2,"n_unfocused_questions":0,"n_confidence_bps":8500,"n_threshold_bps":8500,"confidence_stop":true,"fallback_recorded":false});
+    let profile = json!({"n_max_questions":3,"n_questions":2,"n_unfocused_questions":0,"n_confidence_bps":8500,"n_threshold_bps":8500,"confidence_stop":true,"fallback_recorded":false,"clarification_need_recorded":false,"user_declined":false});
     let current =
         json!({"before_bps":7000,"after_bps":8500,"threshold_bps":8500,"count":2,"limit":3});
     assert_eq!(
-        replay(&lib, "SocraticLoop", "SocraticLoopProfile", legacy),
-        "contradicted"
+        replay(&lib, "SocraticLoop", "SocraticLoopProfile", profile),
+        "supported"
     );
     assert_eq!(
         replay(
@@ -765,7 +843,7 @@ fn participation_rounds_up_even_when_the_ayes_win() {
 #[test]
 fn a_status_copied_exactly_can_describe_the_wrong_measurement() {
     let lib = Library::bundled().unwrap();
-    let copied = json!({"n_claim_created":1,"n_check_started":2,"spec_named":true,"observation_named":false,"n_check_status":0,"n_report_status":0});
+    let copied = json!({"n_claim_created":1,"n_check_started":2,"spec_named":true,"observation_named":false,"n_check_status":0,"n_report_status":0,"assertion_identified":true});
     assert_eq!(
         replay(&lib, "Verification", "VerificationProfile", copied),
         "supported"
@@ -837,7 +915,7 @@ fn equally_fast_rollbacks_can_be_less_available() {
 #[test]
 fn active_funding_and_a_recorded_lock_are_separate_questions() {
     let lib = Library::bundled().unwrap();
-    let auth = json!({"n_bid_commit":5,"n_contract_commit":5,"n_lock_seq":3,"n_finalization_seq":5,"n_locked_value":15,"n_agreed_value":15,"n_parties":3,"n_parties_with_verified_signature":3});
+    let auth = json!({"n_bid_commit":5,"n_contract_commit":5,"n_lock_seq":3,"n_finalization_seq":5,"n_locked_value":15,"n_agreed_value":15,"n_parties":3,"n_parties_with_verified_signature":3,"bid_open_at_commit":true,"previously_accepted":false});
     assert_eq!(replay(&lib, "Award", "AwardProfile", auth), "supported");
     let mut v = json!({"agreement":8,"held_for":8,"lock_seq":3,"final_seq":5,"first_inactive_seq":5,"agreed":15,"held":15});
     assert_eq!(
@@ -940,7 +1018,7 @@ fn a_routing_decision_can_use_the_wrong_variance() {
 #[test]
 fn acknowledgments_cannot_supply_a_vote() {
     let lib = Library::bundled().unwrap();
-    let coarse = json!({"n_quiet_duration":61,"n_quiet_limit":60,"check_in_sent":true,"n_result_code":0,"reply_received":true});
+    let coarse = json!({"n_quiet_duration":61,"n_quiet_limit":60,"check_in_sent":true,"n_result_code":0,"answer_addressed_question":true});
     assert_eq!(
         replay(&lib, "ChannelCheck", "ChannelCheckProfile", coarse),
         "supported"
@@ -950,6 +1028,50 @@ fn acknowledgments_cannot_supply_a_vote() {
         replay(&lib, "ChannelCheck", "ResponseSupportsAgreement", ack),
         "contradicted"
     );
+}
+
+#[test]
+fn omitted_irrelevant_fields_do_not_require_invented_values() {
+    let lib = Library::bundled().unwrap();
+    let mut comparison = json!({
+        "consequence_stated":true, "decision_relevant":true, "prediction_relevant":false,
+        "n_decision_with":22, "n_decision_without":22
+    });
+    let check = |trace| replay(&lib, "Complexitytax", "ComplexitytaxProfile", trace);
+    assert_eq!(check(comparison.clone()), "supported");
+    comparison["prediction_relevant"] = json!(true);
+    assert_eq!(check(comparison), "unresolved");
+    let blind = json!({
+        "standing_considered":false, "n_assessment_seq":4, "correction_upheld":true,
+        "credit_given":true, "n_credited_id":12, "n_corrector_id":12,
+        "work_updated":true
+    });
+    assert_eq!(
+        replay(&lib, "Correctionwelcome", "CorrectionwelcomeProfile", blind),
+        "supported"
+    );
+}
+
+#[test]
+fn a_logged_timeout_needs_no_invented_human_decision() {
+    let lib = Library::bundled().unwrap();
+    let mut timeout = json!({
+        "task_rationale_risk_shown":true, "n_shown_seq":4, "n_request_seq":5,
+        "timely_reply":false, "timed_out":true, "n_wait_ms":1100, "n_timeout_ms":1000,
+        "affirmative_reply":false, "proceeded":false, "outcome_logged":true,
+        "timestamp_and_rationale_logged":true
+    });
+    let check = |trace| replay(&lib, "HumanApprove", "HumanApproveProfile", trace);
+    assert_eq!(check(timeout.clone()), "supported");
+    timeout["affirmative_reply"] = json!(true);
+    assert_eq!(check(timeout.clone()), "supported");
+    timeout["proceeded"] = json!(true);
+    assert_eq!(check(timeout.clone()), "contradicted");
+    timeout["proceeded"] = json!(false);
+    timeout["outcome_logged"] = json!(false);
+    assert_eq!(check(timeout.clone()), "contradicted");
+    timeout.as_object_mut().unwrap().remove("outcome_logged");
+    assert_eq!(check(timeout), "unresolved");
 }
 
 #[test]
@@ -1069,19 +1191,23 @@ fn synchronization_holds_at_equality_and_waits_for_reconciliation() {
 }
 
 #[test]
-fn a_midpoint_and_a_product_answer_different_questions() {
+fn check_the_factor_chain_before_rounding_the_product() {
     let lib = Library::bundled().unwrap();
-    assert_eq!(
+    let step = |position, before, factor, after| {
         replay(
             &lib,
             "Fermi",
             "FermiProfile",
             json!({
-                "n_factors":2,"n_lower":2,"n_upper":8,"n_estimate":4
-            })
-        ),
-        "supported"
-    );
+                "n_factors":3,"n_position":position,"n_before":before,
+                "n_factor":factor,"n_after":after
+            }),
+        )
+    };
+    assert_eq!(step(2, 3, 15, 45), "supported");
+    assert_eq!(step(3, 45, 2, 90), "supported");
+    assert_eq!(step(3, 45, 2, 89), "contradicted");
+    assert_eq!(step(2, 2, 8, 4), "contradicted");
     let product = |reported| {
         replay(
             &lib,
@@ -1148,8 +1274,8 @@ fn a_small_solver_can_serve_a_tree_without_five_successful_probes() {
             "supported"
         );
     }
-    let stricter = json!({
-        "n_nodes":2, "n_nodes_on_root_contract":2, "n_nodes_passing_all_five_probes":1,
+    let mut tree = json!({
+        "n_nodes":2, "n_nodes_on_root_contract":2, "n_nodes_meeting_declared_contract":2,
         "n_expansions":1, "n_expansions_with_prior_marginal_approval":1,
         "n_specializations":1, "n_specializations_preserving_context":1
     });
@@ -1158,13 +1284,23 @@ fn a_small_solver_can_serve_a_tree_without_five_successful_probes() {
             &lib,
             "FractalIntelligence",
             "FractalIntelligenceProfile",
-            stricter
+            tree.clone()
         ),
-        "contradicted"
+        "supported"
     );
     solver["verify_declared"] = json!(true);
     assert_eq!(
         replay(&lib, "FractalIntelligence", "SolverProfile", solver),
+        "contradicted"
+    );
+    tree["n_nodes_meeting_declared_contract"] = json!(1);
+    assert_eq!(
+        replay(
+            &lib,
+            "FractalIntelligence",
+            "FractalIntelligenceProfile",
+            tree
+        ),
         "contradicted"
     );
 }
@@ -1172,19 +1308,21 @@ fn a_small_solver_can_serve_a_tree_without_five_successful_probes() {
 #[test]
 fn a_merge_cannot_consume_evidence_that_arrives_later() {
     let lib = Library::bundled().unwrap();
-    let check = |right_end| {
+    let check = |right_end, used_left, used_right| {
         replay(
             &lib,
             "GraphOfThought",
             "MergeAfterBothInputs",
             json!({
                 "left":1,"right":2,"merged":3,"left_end":2,"right_end":right_end,"merge_start":5,
-                "used_left":1,"used_right":2
+                "used_left":used_left,"used_right":used_right
             }),
         )
     };
-    assert_eq!(check(4), "supported");
-    assert_eq!(check(5), "contradicted");
+    assert_eq!(check(4, 1, 2), "supported");
+    assert_eq!(check(4, 2, 1), "supported");
+    assert_eq!(check(4, 2, 2), "contradicted");
+    assert_eq!(check(5, 1, 2), "contradicted");
 }
 
 #[test]
@@ -1209,7 +1347,7 @@ fn two_honest_readings_can_flip_a_booking_rule() {
 #[test]
 fn no_negating_pair_can_hide_a_three_statement_contradiction() {
     let lib = Library::bundled().unwrap();
-    let pairs = json!({"n_reachable_nodes":3,"n_reachable_nodes_visited":3,"n_negating_pairs":0});
+    let pairs = json!({"n_assertions_in_scope":3,"n_assertions_reviewed":3,"n_negating_pairs":0});
     assert_eq!(
         replay(
             &lib,
@@ -1241,11 +1379,11 @@ fn no_negating_pair_can_hide_a_three_statement_contradiction() {
 #[test]
 fn an_empty_filter_cannot_identify_a_checked_message() {
     let lib = Library::bundled().unwrap();
-    let old = json!({"n_predicates":0,"n_passed":0,"n_failures":0,"n_evaluation_errors":0,
+    let empty = json!({"n_predicates":0,"n_passed":0,"n_failures":0,"n_evaluation_errors":0,
         "n_protected_version_before":2,"n_protected_version_after":2});
     assert_eq!(
-        replay(&lib, "InvariantFilter", "InvariantFilterProfile", old),
-        "supported"
+        replay(&lib, "InvariantFilter", "InvariantFilterProfile", empty),
+        "contradicted"
     );
     let check = |required, passed, unknown, checked| {
         replay(
@@ -1331,7 +1469,17 @@ fn returning_via_a_shortcut_is_not_retracing() {
 #[test]
 fn a_risk_threshold_cannot_grant_a_missing_right() {
     let lib = Library::bundled().unwrap();
-    let below = json!({"n_risk":1,"n_threshold":2,"escalation_logged":false,"request_sent":false,"signed_approval_verified":false,"n_request_seq":0,"n_approval_seq":0,"n_execution_seq":5});
+    let mut below = json!({"n_risk":1,"n_threshold":2,"holds_permission":false,"escalation_logged":false,"request_sent":false,"signed_approval_verified":false,"n_request_seq":0,"n_approval_seq":0,"n_execution_seq":5});
+    assert_eq!(
+        replay(
+            &lib,
+            "PermissionEscalate",
+            "PermissionEscalateProfile",
+            below.clone()
+        ),
+        "contradicted"
+    );
+    below["holds_permission"] = json!(true);
     assert_eq!(
         replay(
             &lib,
@@ -1446,7 +1594,10 @@ fn absolute_loss_and_regret_can_recommend_different_choices() {
                         json!({"chosen_a":a,"chosen_b":b,"other_a":c,"other_b":d,"limit":3});
                     for (claim, pass) in [
                         ("MinimumWorstLoss", abs <= c.max(d) && abs < 3),
-                        ("MinimumWorstRegret", regret <= other_regret && regret < 3),
+                        (
+                            "MinimumWorstRegret",
+                            abs < 3 && (c.max(d) >= 3 || regret <= other_regret),
+                        ),
                     ] {
                         assert_eq!(
                             replay(&lib, word, claim, inputs.clone()),
@@ -1461,9 +1612,23 @@ fn absolute_loss_and_regret_can_recommend_different_choices() {
 }
 
 #[test]
+fn regret_cannot_authorize_catastrophic_damage() {
+    let lib = Library::bundled().unwrap();
+    let word = "RegretMinimization";
+    let rule = "MinimumWorstRegret";
+    for (a, b, c, d) in [(100, 0, 95, 10), (95, 10, 100, 0), (50, 50, 50, 50)] {
+        let inputs = json!({"chosen_a":a,"chosen_b":b,"other_a":c,"other_b":d,"limit":50});
+        assert_eq!(replay(&lib, word, rule, inputs), "contradicted");
+    }
+    // The second option would win on regret, but hits the absolute limit.
+    let sole = json!({"chosen_a":8,"chosen_b":8,"other_a":1,"other_b":10,"limit":10});
+    assert_eq!(replay(&lib, word, rule, sole), "supported");
+}
+
+#[test]
 fn an_enabled_step_can_lose_its_only_permit() {
     let lib = Library::bundled().unwrap();
-    let earlier = json!({"n_inventory":1,"n_plan":2,"preconditions_recorded":true,"reachable_now":true,"enabled_by_predecessor":false});
+    let earlier = json!({"n_inventory_seq":1,"n_plan_seq":2,"preconditions_recorded":true,"reachable_now":true,"enabled_by_predecessor":false});
     let later = json!({"held":1,"acquired":0,"consumed":1,"needed":1,"resource":8,"required":8});
     assert_eq!(
         replay(&lib, "Reachsense", "ReachsenseProfile", earlier),
@@ -1518,7 +1683,27 @@ fn a_common_forecast_must_still_be_the_subject_of_the_second_vote() {
 #[test]
 fn no_rejection_does_not_establish_that_a_review_happened() {
     let lib = Library::bundled().unwrap();
-    let earlier = json!({"n_checked_version":5,"n_current_version":5,"n_presented_consequences":1,"n_unresolved_surprises":0,"holder_rejected":false,"separate_conformance_record":true});
+    let mut earlier = json!({"n_checked_version":5,"n_current_version":5,"n_presented_consequences":1,"n_unresolved_surprises":0,"holder_rejected":false,"separate_conformance_record":false,"conformance_reported":false});
+    assert_eq!(
+        replay(
+            &lib,
+            "SpecIntentCheck",
+            "SpecIntentCheckProfile",
+            earlier.clone()
+        ),
+        "unresolved"
+    );
+    earlier["holder_reviewed_consequences"] = json!(false);
+    assert_eq!(
+        replay(
+            &lib,
+            "SpecIntentCheck",
+            "SpecIntentCheckProfile",
+            earlier.clone()
+        ),
+        "contradicted"
+    );
+    earlier["holder_reviewed_consequences"] = json!(true);
     assert_eq!(
         replay(&lib, "SpecIntentCheck", "SpecIntentCheckProfile", earlier),
         "supported"
@@ -1573,7 +1758,7 @@ fn one_assent_is_not_a_two_person_threshold() {
 #[test]
 fn the_most_frequent_answer_can_fall_short_of_a_majority() {
     let lib = Library::bundled().unwrap();
-    let plurality = json!({"n_samples":10,"n_query_variants":1,"n_cross_sample_reads":0,"n_winner_count":4,"n_runner_up_count":3});
+    let plurality = json!({"n_samples":10,"n_query_variants":1,"n_cross_sample_reads":0,"n_winner_count":4,"n_runner_up_count":3,"rules_fixed_before_sampling":true});
     let mut tally = json!({"samples":10,"chosen":4,"second":3,"third":3});
     assert_eq!(
         replay(&lib, "SelfConsistency", "SelfConsistencyProfile", plurality),
@@ -1620,8 +1805,27 @@ fn the_most_frequent_answer_can_fall_short_of_a_majority() {
 #[test]
 fn an_irreversible_action_needs_its_own_approval() {
     let lib = Library::bundled().unwrap();
-    let timing = json!({"assessment_complete":true,"reversible":false,"human_approval_verified":true,"n_approval_time":3,"n_execution_time":4});
-    let stale = json!({"request":1,"reply_to":1,"authorized_operator":5,"respondent":5,"presented":42,"approved":42,"executed":43,"affirmative":true});
+    let timing = json!({"assessment_complete":true,"assessment_current_at_execution":true,"reversible":false,"human_approval_verified":true,"n_approval_time":3,"n_execution_time":4});
+    let stale = json!({"request":1,"reply_to":1,"authorized_operator":5,"respondent":5,
+        "presented":42,"approved":42,"executed":43,"affirmative":true,
+        "approved_uses":1,"uses_including_current":1});
+    for permitted in 0..=2 {
+        for used in 0..=2 {
+            let mut action = stale.clone();
+            action["executed"] = json!(42);
+            action["approved_uses"] = json!(permitted);
+            action["uses_including_current"] = json!(used);
+            let expected = if 1 <= used && used <= permitted {
+                "supported"
+            } else {
+                "contradicted"
+            };
+            assert_eq!(
+                replay(&lib, "HumanApprove", "ApprovalCoversThisAction", action),
+                expected
+            );
+        }
+    }
     assert_eq!(
         replay(
             &lib,
@@ -1719,7 +1923,7 @@ fn fewer_candidates_do_not_imply_retained_membership() {
 #[test]
 fn tools_can_change_between_discovery_and_use() {
     let lib = Library::bundled().unwrap();
-    let flags = json!({"tool_found":true,"manifest_verified":true,"n_verification_seq":1,"n_invocation_seq":2,"output_schema_matches":true,"tool_logged":true,"schema_logged":true});
+    let flags = json!({"tool_found":true,"manifest_verified":true,"n_verification_seq":1,"n_invocation_seq":2,"output_schema_matches":true,"tool_logged":true,"schema_logged":true,"invocation_permitted":true});
     let used = json!({"selected":2,"invoked":2,"pinned_schema":6,"used_schema":7,"call":8,"reply_to":8,"verified":1,"execution":2,"reply":3});
     assert_eq!(
         replay(&lib, "ToolDiscovery", "ToolDiscoveryProfile", flags),
@@ -1748,9 +1952,27 @@ fn an_expired_hold_is_not_a_resolution() {
 }
 
 #[test]
+fn isolation_can_precede_entry_without_a_reset_event() {
+    let lib = Library::bundled().unwrap();
+    let mut role = json!({"n_entry_seq":2,"n_emission_seq":3,"n_active_role_version_id":7,"n_assigned_persona_version_id":7,"n_concurrent_claims":1,"solution_or_error_emitted":true,"n_exit_seq":4,"held_through_emission":true});
+    let check = |x| replay(&lib, "WorkerMode", "WorkerModeProfile", x);
+    assert_eq!(check(role.clone()), "unresolved");
+    role["isolated_before_entry"] = json!(true);
+    assert_eq!(check(role.clone()), "supported");
+    role["isolated_before_entry"] = json!(false);
+    assert_eq!(check(role.clone()), "unresolved");
+    role["n_reset_seq"] = json!(2);
+    assert_eq!(check(role.clone()), "contradicted");
+    role["n_reset_seq"] = json!(1);
+    assert_eq!(check(role.clone()), "supported");
+    role["held_through_emission"] = json!(false);
+    assert_eq!(check(role), "contradicted");
+}
+
+#[test]
 fn the_right_persona_can_belong_to_the_wrong_assignment() {
     let lib = Library::bundled().unwrap();
-    let role = json!({"n_reset_seq":1,"n_entry_seq":2,"n_emission_seq":3,"n_prompt_id":7,"n_persona_id":7,"n_concurrent_claims":1,"solution_or_error_emitted":true,"n_exit_seq":4});
+    let role = json!({"n_reset_seq":1,"n_entry_seq":2,"n_emission_seq":3,"n_active_role_version_id":7,"n_assigned_persona_version_id":7,"n_concurrent_claims":1,"solution_or_error_emitted":true,"n_exit_seq":4,"held_through_emission":true});
     assert_eq!(
         replay(&lib, "WorkerMode", "WorkerModeProfile", role),
         "supported"
@@ -1778,9 +2000,14 @@ fn the_right_persona_can_belong_to_the_wrong_assignment() {
 }
 
 #[test]
-fn a_failed_restore_can_still_be_counted_as_a_test() {
+fn a_failed_restore_cannot_establish_a_viable_exit() {
     let lib = Library::bundled().unwrap();
-    let run = json!({"bounds_declared":true,"safeguards_active":true,"n_review_points":3,"restoration_tested":true,"bound_crossed":false,"trial_ended":false});
+    let mut run = json!({"bounds_declared":true,"safeguards_active":true,"n_review_points":3,"restoration_test_passed":false,"bound_crossed":false,"trial_ended":false,"exemption_authorized":true,"duration_elapsed":false});
+    assert_eq!(
+        replay(&lib, "Trialhaven", "TrialhavenProfile", run.clone()),
+        "contradicted"
+    );
+    run["restoration_test_passed"] = json!(true);
     assert_eq!(
         replay(&lib, "Trialhaven", "TrialhavenProfile", run),
         "supported"
@@ -1795,9 +2022,19 @@ fn a_failed_restore_can_still_be_counted_as_a_test() {
 }
 
 #[test]
-fn the_expiry_test_does_not_exclude_a_record_from_the_future() {
+fn a_record_from_the_future_is_ineligible_before_expiry() {
     let lib = Library::bundled().unwrap();
-    let hit = json!({"n_early_cross_reads":0,"record_present":true,"n_request_id":2,"n_cached_claim":2,"n_scope":7,"n_cached_scope":7,"n_now":15,"n_expiry":20,"provenance_accepted":true,"superseding_evidence":false,"reused":true,"escalated":false});
+    let mut hit = json!({"n_early_cross_reads":0,"record_present":true,"n_requested_claim":2,"n_cached_claim":2,"n_scope":7,"n_cached_scope":7,"n_now":15,"n_valid_from":16,"n_expiry":20,"provenance_accepted":true,"superseding_evidence":false,"reused":true,"escalated":false});
+    assert_eq!(
+        replay(
+            &lib,
+            "TruthseekingProtocol",
+            "TruthseekingProtocolProfile",
+            hit.clone()
+        ),
+        "contradicted"
+    );
+    hit["n_valid_from"] = json!(15);
     assert_eq!(
         replay(
             &lib,

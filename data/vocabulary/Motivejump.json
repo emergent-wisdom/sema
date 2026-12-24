@@ -4,7 +4,7 @@
   "mechanism": "When an argument is disputed, its reasoning is examined before the motives of the person making it are raised. Motives may weigh on testimony, the claims taken on someone's word, through {{source_evaluate}}, but never on whether checkable reasoning holds.",
   "invariants": [
     "The argument is examined before any motive is raised.",
-    "A motive is never offered as a refutation of checkable reasoning."
+    "A motive is never offered as support for checkable reasoning or as a refutation of it."
   ],
   "failure_modes": [
     "Bulverism: an argument is assumed wrong and then explained by the speaker's motives.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:38:21+02:00",
     "supersedes": [
       "sema:Motivejump#mh:SHA-256:1820067b431c8fb5a0ff6014b7b19182c47fc9e9ed8de61b841b856465cb21f0"
+    ],
+    "situations": [
+      "My brother says I only want the house sold for money, ignoring my numbers.",
+      "A reviewer agent dismissed a valid proof because a competitor's model wrote it.",
+      "Do the salesperson's incentives matter when I can check the calculation myself?"
     ]
   },
-  "sema_id": "sema:Motivejump#mh:SHA-256:318d455e41a5d5001569a2c3a6353511bf74c974c92cc0731dca81761f426282",
-  "sema_ref": "Motivejump#318d",
-  "sema_stub": "318d",
+  "sema_id": "sema:Motivejump#mh:SHA-256:4f42faa445ee5e768b1503a4fe0377845289c4030f3bdfe3fd4fa42edc2ec054",
+  "sema_ref": "Motivejump#4f42",
+  "sema_stub": "4f42",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:9d571de25c969ba91b52cd4623fe33348d0b20778e7242209dc553ade2933b5c"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:45f0428912176670f0d24b157279e0985da2d7974af0b65d023f11ecf0bfb683"
     }
   },
   "sema_layer": "Mind",

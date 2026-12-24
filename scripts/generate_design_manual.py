@@ -274,6 +274,25 @@ The discipline prevents two failure modes simultaneously: a mechanism overfit
 to the author's first use case (too specific, breaks legitimate variants) and
 a mechanism so generic it has no teeth (too vague, underconstrains the concept).
 
+A familiar name can hide a narrower meaning. State the distinguishing limit
+in the gloss. For example, Sema uses `DAG` for a **rooted** dependency graph
+and `GracefulDegradation` for recovery of missing definitions. Test the
+ordinary reading against the mechanism before borrowing the name.
+
+### Helping another agent find a word
+
+Describe a situation the agent would recognize before it knows the name.
+Try a second context and a case that a neighboring word handles better.
+Keep the question short, in the language of the person facing the decision.
+Use `_meta.situations` for search examples. In `_meta.see_also`, point to
+a neighbor with a question from that neighbor’s own situations. Keep a link
+only if answering that question changes which word the reader should open.
+
+Try `./sema search "retry without charging twice"` and inspect the match.
+Read the candidate and check the boundary against the neighboring case.
+Search examples and cross-references sit outside the hash. They create no
+dependency, establish no fact and grant no permission.
+
 ### The constraint-placement test (what belongs in the hash)
 
 Breadth is required of the reusable ancestry spine, not of every leaf. A

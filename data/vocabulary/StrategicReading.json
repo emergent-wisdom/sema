@@ -8,7 +8,7 @@
     "Fragmented {{context}}: Jumping too aggressively leads to missing critical connective logic."
   ],
   "invariants": [
-    "Before reading a fraction at or above read_threshold, obtain approval for a deeper read. Count unique body units and measure the total on the same basis.",
+    "Before reading a fraction at or above read_threshold, obtain approval for a deeper read from the authority over the reading budget. A reader solely responsible for that budget records the decision and its reason. Count unique body units and measure the total on the same basis.",
     "Consult or build a structural map before the first targeted body read."
   ],
   "preconditions": [
@@ -36,7 +36,7 @@
       "name": "read_threshold",
       "type": "Probability",
       "range": "(0, 1]",
-      "description": "Fraction of the body at which deeper reading requires approval. Default 0.1."
+      "description": "Fraction of the body at which a deeper read needs approval or, for a reader working on its own account, a recorded decision. Default 0.1."
     }
   ],
   "_meta": {
@@ -51,18 +51,23 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I have one hour and a six-hundred-page report, so which chapters matter?",
+      "The agent loaded the whole codebase and forgot its original instructions.",
+      "I read every introduction and missed the key result buried in an appendix."
     ]
   },
-  "sema_ref": "StrategicReading#b35c",
-  "sema_id": "sema:StrategicReading#mh:SHA-256:b35c2d3513be6c71acd844b3ebb775558f09e980f50c68b2a0f0a843207923dc",
-  "sema_stub": "b35c",
+  "sema_ref": "StrategicReading#1a60",
+  "sema_id": "sema:StrategicReading#mh:SHA-256:1a60438bb1148ba0656d20ae39a5c74c3b33235ce60253401e8cca4a21890ec7",
+  "sema_stub": "1a60",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:f440add1d4ce177a97773f91a39f177995c21f45aafa8cc1a6170747493bfbe6",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

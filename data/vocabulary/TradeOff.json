@@ -20,14 +20,19 @@
     ],
     "related": [
       "Burdenlight"
+    ],
+    "situations": [
+      "The cheaper flat means a longer commute. Am I willing to accept that?",
+      "A smaller model answers faster, but how much accuracy are we giving up?",
+      "The proposal lists the speed gains and never mentions what they cost us."
     ]
   },
-  "sema_id": "sema:TradeOff#mh:SHA-256:2426aa8ea2b529a37bc9438cc69d124998e055450bbc689185709fbdc2ddc121",
-  "sema_ref": "TradeOff#2426",
-  "sema_stub": "2426",
+  "sema_id": "sema:TradeOff#mh:SHA-256:21df6974ab2994be8ed19e02f054918b6913237a9fe0beef0fde647946c39621",
+  "sema_ref": "TradeOff#21df",
+  "sema_stub": "21df",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

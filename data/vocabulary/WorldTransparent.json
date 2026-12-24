@@ -7,8 +7,8 @@
     "Visibility is mistaken for prevention or authority to act."
   ],
   "invariants": [
-    "A guarantee claimed to survive visibility cannot depend on hiding an in-scope action or record.",
-    "Describe how an independent observer can inspect the critical actions. The visibility assumption grants no permission to disclose protected information."
+    "A guarantee claimed to survive visibility cannot depend on hiding an in-scope action or record. A claim that relies on information left out of the assumption, such as a private key, names what must stay secret.",
+    "For each critical action, describe how an independent observer can inspect it or record that no route was found. The visibility assumption grants no permission to disclose protected information."
   ],
   "preconditions": [
     "Identify the scope of the thought experiment, the required guarantees and the information that must remain private."
@@ -29,15 +29,20 @@
     "path": [
       "Society",
       "Governance"
+    ],
+    "situations": [
+      "Would our sealed-bid charity auction still be fair if everyone could see every bid?",
+      "Which protections in this payment contract break if attackers can read every transaction and record?",
+      "The team assumed public logs would stop misuse, but everyone just watched it happen."
     ]
   },
-  "sema_id": "sema:WorldTransparent#mh:SHA-256:65e3d906aa1cbd895013e66c7e501cebc64eecddf62f651d4644e0b35d9ccde0",
-  "sema_ref": "WorldTransparent#65e3",
-  "sema_stub": "65e3",
+  "sema_id": "sema:WorldTransparent#mh:SHA-256:405b969feb1ab5d2304b431e3a5e7e17359dca7b8992d092f2fc03a9c29960ea",
+  "sema_ref": "WorldTransparent#405b",
+  "sema_stub": "405b",
   "dependencies": {
     "references": {
-      "explain_beacon": "sema:ExplainBeacon#mh:SHA-256:78b5dba386264f8e42a5d0ce5ef3a14b4040b2975f11d7ca9c51204ec148a76c",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "explain_beacon": "sema:ExplainBeacon#mh:SHA-256:01a0642d83826ae69e5ebfef6d660cd5357a9ac04c92bc41383c768cff8dcd2b",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

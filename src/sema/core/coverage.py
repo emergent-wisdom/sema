@@ -10,7 +10,7 @@ from pathlib import Path
 from .hashing import CANONICALIZATION_V3, generate_sema_hash
 
 # Independent of both the canonical definition and the executable rule.
-COVERAGE_SHA256 = "04ae800225af9a8279b48982bcebea02012bd210a187eb421b08654b4608bbd6"
+COVERAGE_SHA256 = "d76fc8d70e8fba19b1a7e7ddb91f749faa03a5ad1b71abc4ea0e4ff5f2680eeb"
 SKILL_COVERAGE_SHA256 = "b8780b1a3e02c8d83e453d2b3c9c4934da8fbc4f82d56b75772c68d70e6bbd2b"
 
 

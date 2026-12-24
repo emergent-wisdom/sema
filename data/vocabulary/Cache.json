@@ -4,22 +4,22 @@
   "gloss": "Keyed storage for reusing previously obtained values",
   "failure_modes": [
     "Staleness: Serving outdated data after the source has changed.",
-    "Thrashing: Frequent evictions due to insufficient size."
+    "Thrashing: Frequent evictions due to insufficient size.",
+    "The value depends on an input the key omits, so a hit returns an answer meant for a different request."
   ],
   "invariants": [
-    "Consistency: Cache(Key) == Source(Key) if valid.",
-    "Freshness: Expired items must not be returned."
+    "On a hit, return the value for that key from the observation used to store or validate the entry.",
+    "Never return an expired or invalidated entry."
   ],
   "preconditions": [
-    "Key is hashable",
-    "Value is serializable"
+    "Key is hashable"
   ],
   "postconditions": [
     "On a cache hit, the stored value for the requested key is returned without requiring recomputation."
   ],
-  "sema_id": "sema:Cache#mh:SHA-256:362146272c8fba41d2cea5626078d315657c168c941978c3fec4b6e5469d6545",
-  "sema_ref": "Cache#3621",
-  "sema_stub": "3621",
+  "sema_id": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273",
+  "sema_ref": "Cache#d2e4",
+  "sema_stub": "d2e4",
   "_meta": {
     "ring": 0,
     "tier": 1,
@@ -32,6 +32,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "I keep looking up the same phone number, so I wrote it by the phone.",
+      "An agent keeps recomputing the same embeddings for identical documents.",
+      "The page still shows yesterday's price because an old saved copy was served."
     ]
   },
   "data_schema": {
@@ -57,8 +62,8 @@
   },
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

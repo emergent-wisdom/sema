@@ -31,14 +31,19 @@
     ],
     "supersedes": [
       "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387"
+    ],
+    "situations": [
+      "The first price I heard keeps pulling every later estimate towards it.",
+      "The model reviewer consistently favours whichever answer appears first, regardless of quality.",
+      "One bad guess was labelled a systematic thinking error without any repeated pattern."
     ]
   },
-  "sema_id": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-  "sema_ref": "CognitiveBias#2948",
-  "sema_stub": "2948",
+  "sema_id": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+  "sema_ref": "CognitiveBias#3d9a",
+  "sema_stub": "3d9a",
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Infrastructure",

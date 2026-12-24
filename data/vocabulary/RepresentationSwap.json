@@ -25,14 +25,19 @@
     "related": [
       "Lossprint",
       "Roundtrace"
+    ],
+    "situations": [
+      "Drawing the written procedure as a flowchart showed a step that leads nowhere.",
+      "An agent turns code into plain English to spot logic that doesn't add up.",
+      "The diagram looked clean because the converter silently filled gaps in the original text."
     ]
   },
-  "sema_id": "sema:RepresentationSwap#mh:SHA-256:0f43df56763a6d335ac134ccf937ebf9c0fba1841f883a60871844c2ef016d8e",
-  "sema_ref": "RepresentationSwap#0f43",
-  "sema_stub": "0f43",
+  "sema_id": "sema:RepresentationSwap#mh:SHA-256:5dccbf65cdd401674ea5ccfe27db183bd9bf623eb8d2a3d071b3780803daebe8",
+  "sema_ref": "RepresentationSwap#5dcc",
+  "sema_stub": "5dcc",
   "dependencies": {
     "references": {
-      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4de4ce3f31ed90a835140f89966da144dc318f24514b02911a825396766b8e90"
+      "concept_blend": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701"
     }
   },
   "sema_layer": "Mind",

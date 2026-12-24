@@ -15,7 +15,7 @@
   ],
   "postconditions": [
     "FrameSpec artifact created",
-    "Constraints explicit"
+    "Constraints and success criteria are explicit. Any that neither the message nor the recorded context states are listed as assumptions."
   ],
   "failure_modes": [
     "Misinterpretation: The agent clarifies the wrong ambiguity.",
@@ -40,27 +40,32 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "My client asked for something modern, but what do they actually want and need?",
+      "Before planning, an assistant pins down an ambiguous request's goal, limits and assumptions.",
+      "We built exactly what we thought they asked for, and it was wrong."
     ]
   },
-  "sema_id": "sema:RequestFraming#mh:SHA-256:1c3adcd5d6fba85e5786fe7fe14dd62fac29edc13b15b77c0a6329a97140b748",
-  "sema_ref": "RequestFraming#1c3a",
-  "sema_stub": "1c3a",
-  "extends": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18",
+  "sema_id": "sema:RequestFraming#mh:SHA-256:bcdc37122a7d3c356c177b335d9b1745495a357815df911beed6acacc877e3fc",
+  "sema_ref": "RequestFraming#bcdc",
+  "sema_stub": "bcdc",
+  "extends": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c",
   "dependencies": {
     "accepts": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445",
-      "understand": "sema:Understand#mh:SHA-256:3545058d1f6155956d79c9fb9761ca7ce7a56283d41fee3812bf5481d163e294"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10",
+      "understand": "sema:Understand#mh:SHA-256:e48275da2857240aa055accd3599b554c1b04ef5f19b7d3674ee9b53f96b8423"
     },
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "context_first": "sema:ContextFirst#mh:SHA-256:515f08ddbbb280153a9355f4548129b824e4e3a2b61be2172c5a43fdfd4cd9e8",
-      "interpret": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "context_first": "sema:ContextFirst#mh:SHA-256:b76c7ca19ee4bb0c57229510aaf809074b6bb9dc0cb3642d7ab1dd2369bf382c",
+      "interpret": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c"
     },
     "yields": {
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da"
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:3b4eeccd6fc50c6a37892ddd92556f1f01cdbe079ab62ace1a10c24458a188a1"
     }
   },
   "sema_layer": "Mind",

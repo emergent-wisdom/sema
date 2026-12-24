@@ -1,6 +1,6 @@
 {
   "handle": "LeastToMost",
-  "mechanism": "Split a {{task}} into linked subproblems and record prerequisites. Among the remaining subproblems whose prerequisites are solved, choose a least difficult one, allowing ties. Carry its result forward. Report a blockage if none is ready.",
+  "mechanism": "Split a {{task}} into linked subproblems and record prerequisites. Among the remaining subproblems whose prerequisites are solved, choose a least difficult one, allowing ties. Carry its result forward. Set aside a subproblem whose attempt fails and continue with other ready ones. Report a blockage when no ready subproblem is left to try.",
   "gloss": "Solve the easiest ready subproblem and carry its result into later work",
   "failure_modes": [
     "Subproblem Coupling: Later subproblems depend on earlier errors.",
@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Pass each completed {{solution}} into the context of the next step when one remains.",
-    "Solve prerequisites first. Apply the declared difficulty order among ready subproblems."
+    "Solve prerequisites first. Apply the declared difficulty order among ready subproblems that have not been set aside."
   ],
   "preconditions": [
     "Complex problem",
@@ -33,17 +33,22 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "This puzzle feels overwhelming, but a few small parts can be solved right now.",
+      "A model answers simple subquestions first and uses those answers for harder ones.",
+      "An early mistake in the simple part quietly ruined every later step."
     ]
   },
-  "sema_id": "sema:LeastToMost#mh:SHA-256:50d498a39273a7a1a7d141e21eb3f5b0a02758ca2130c9d9c2017f7599c19827",
-  "sema_ref": "LeastToMost#50d4",
-  "sema_stub": "50d4",
+  "sema_id": "sema:LeastToMost#mh:SHA-256:5d64c393dbd7a6d9dbde06fff5eaa62e4df8f1a38bcd83d21a8649b59a314b65",
+  "sema_ref": "LeastToMost#5d64",
+  "sema_stub": "5d64",
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

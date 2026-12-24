@@ -21,6 +21,11 @@
     ],
     "supersedes": [
       "sema:Deduction#mh:SHA-256:b9a034741d2b404c84277fed48ce23edb262b9a9f3166ae27fdb431d006dd6ec"
+    ],
+    "situations": [
+      "If all tickets expire Friday and this is a ticket, what must be true?",
+      "Does the conclusion necessarily follow from the rules the agent started with?",
+      "Both premises were true, yet the conclusion didn't logically follow from them."
     ]
   },
   "sema_id": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",

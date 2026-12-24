@@ -1,10 +1,10 @@
 {
   "handle": "Badgeread",
-  "gloss": "Recognition of a category's members comes to rest on a salient mark that co-occurs with them rather than on what makes them members",
+  "gloss": "Recognizing a category by a familiar mark that can come apart from membership",
   "mechanism": "A recogniser, such as a person, a classifier or an institution, comes to identify members of a {{category}} by a mark, salient to it, that co-occurred with membership where it learned, rather than by the features that make something a member. While mark and membership stay together the recognition works; where they come apart, lookalikes bearing the mark are admitted and members without it are missed. The mark need not be false, only insufficient. A mark that defines membership, or a recogniser that checks the defining features and uses the mark only as a first cue, is not an instance.",
   "invariants": [
     "A recogniser identifies members of a category.",
-    "Its recognition rests on a mark that co-occurs with membership but does not define it."
+    "Its recognition rests on a mark that co-occurred with membership where it learned but does not define membership."
   ],
   "failure_modes": [
     "Mark read as membership: a lookalike bearing the mark is taken to be a member.",
@@ -24,14 +24,22 @@
       "Morphproof",
       "ClassificationReview"
     ],
-    "minted": "2026-10-06T04:14:59+02:00"
+    "minted": "2026-10-06T04:14:59+02:00",
+    "supersedes": [
+      "sema:Badgeread#mh:SHA-256:ae4ae58ed4a71e44f2bde478eebc84285d1ea4d281a37354cb410e91c540f6f2"
+    ],
+    "situations": [
+      "He wore a white coat, so everyone assumed he was a doctor.",
+      "The image classifier spots wolves by the snow in the background.",
+      "A skilled applicant was overlooked because her r\u00e9sum\u00e9 lacked the usual degree."
+    ]
   },
-  "sema_id": "sema:Badgeread#mh:SHA-256:ae4ae58ed4a71e44f2bde478eebc84285d1ea4d281a37354cb410e91c540f6f2",
-  "sema_ref": "Badgeread#ae4a",
-  "sema_stub": "ae4a",
+  "sema_id": "sema:Badgeread#mh:SHA-256:1d91292c7f29c3005bc6306dc9cdaab421f3456dbef020ab10f5534e6ed1d77c",
+  "sema_ref": "Badgeread#1d91",
+  "sema_stub": "1d91",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Mind",

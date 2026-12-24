@@ -23,7 +23,12 @@
       "Leapsettle",
       "PhaseTransition"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "situations": [
+      "After months of flat piano practice, she suddenly played the whole piece fluently.",
+      "The model's abrupt jump in ability rested on skills built up during earlier training.",
+      "Everyone credited the last workshop, ignoring years of groundwork behind the team's breakthrough."
+    ]
   },
   "sema_id": "sema:Readyrise#mh:SHA-256:a9d27d01d191edf21f5f704bb148c7d6fe5e9e790fd9cfcd155cf3334719869b",
   "sema_ref": "Readyrise#a9d2",

@@ -3,8 +3,8 @@
   "gloss": "Make a sudden advance reliable under varied conditions before building on it",
   "mechanism": "State the reliability criterion for a new capability, then repeat the trial under varied conditions. Record the {{verification}} result for each trial. If trials end before the criterion is met, report the unsettled result.",
   "invariants": [
-    "Repeat under conditions different from the first success. Count only verified successes toward the stated criterion.",
-    "Release dependent work only after the recorded trials meet the predeclared reliability criterion."
+    "Repeat under conditions different from the first success. State in advance which trials the criterion covers. Count only verified successes toward it and keep every failed or unverified trial it covers in the assessment.",
+    "Release dependent work only after the recorded trials meet the predeclared reliability criterion, and name the conditions those trials covered."
   ],
   "failure_modes": [
     "One-off foundation: work is built on a success that happened once.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:Leapsettle#mh:SHA-256:3f9f6e4231fc21451792cbafb45c3e0455b87cc3f6a357fc3d58ae5f4f375416"
+    ],
+    "situations": [
+      "I finally baked perfect bread once, but would it work in another oven?",
+      "The model solved a new task type yesterday, so can we depend on it?",
+      "A whole product was planned around a prototype that worked in one demo."
     ]
   },
-  "sema_id": "sema:Leapsettle#mh:SHA-256:1a5635730ebb72788c384f76d066442293afdb630f2592620fbf8e0830613950",
-  "sema_ref": "Leapsettle#1a56",
-  "sema_stub": "1a56",
+  "sema_id": "sema:Leapsettle#mh:SHA-256:47f1bac1443ae0767a9256c6ca22583beee109f93d5f2cabeafc995892dc4fe2",
+  "sema_ref": "Leapsettle#47f1",
+  "sema_stub": "47f1",
   "dependencies": {
     "references": {
-      "verification": "sema:Verification#mh:SHA-256:41604c91b1396edab727914ae612c962ff16df30c5c2725230c6cbef9200b4cb"
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

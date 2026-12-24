@@ -1,20 +1,21 @@
 {
   "handle": "ReceptivityGate",
-  "mechanism": "A Gate that guards a Solver's Feedback surface against malformed and unattributable evaluation. When a downstream orchestrator rejects an artifact, it must submit a typed {{failure_trace}} naming the violated {{accept_spec}} clause. The upstream Solver's ReceptivityGate runs {{validate}} before accepting it: it checks that the cited clause exists, that the cited evidence is present in the artifact, and that `trace_signature` verifies under `evaluator_ref` for this exact FailureTrace payload. Invalid traces are dropped rather than absorbed into {{pathway_memory}}. What the gate establishes is citation and attribution integrity \u2014 that a rejection refers to real things and that this evaluator signed this unaltered trace. It does not adjudicate whether the cited evidence actually violates the cited clause; that requires a judge and belongs to a descendant.",
+  "mechanism": "A Gate that guards a Solver's Feedback surface against malformed and unattributable evaluation. When a downstream orchestrator rejects an artifact, it must submit a typed {{failure_trace}} naming the violated {{accept_spec}} clause. The upstream Solver's ReceptivityGate runs {{validate}} before accepting it. The gate checks that the cited clause exists, that the cited evidence checks out for the exact artifact version, and that `trace_signature` verifies under `evaluator_ref` for this exact FailureTrace payload. Invalid traces are dropped rather than absorbed into {{pathway_memory}}. A pass establishes citation and attribution integrity, meaning that the rejection refers to real things and that this evaluator signed this unaltered trace. It does not adjudicate whether the cited evidence actually violates the cited clause. That requires a judge and belongs to a descendant.",
   "gloss": "Verification gate for signed, clause-specific rejection records",
   "invariants": [
     "Trace-required: no rejection is accepted without a well-formed {{failure_trace}}.",
     "The signed specification reference must match the one applied, and its cited clause must exist.",
-    "The signed artifact reference must match the rejected version, and that artifact must contain the cited evidence.",
+    "The signed artifact reference must match the rejected version, and the cited evidence must check out for that version. Quoted content must be present, a part reported absent must be absent, and an observation record must be retrievable and identify that version.",
     "Content-signature-verified: `trace_signature` must verify under `evaluator_ref` for this exact {{failure_trace}} payload; identity-only proof is insufficient.",
-    "Drop-on-fail: invalid traces produce no update to {{pathway_memory}} rather than partial absorption."
+    "An invalid trace causes no update to {{pathway_memory}}. Dropping it does not establish that the artifact meets its {{accept_spec}}."
   ],
   "failure_modes": [
     "Valid-but-false rejection: a well-formed trace cites a real clause and real evidence under a valid signature while asserting a violation that does not hold. Every check passes, because the gate verifies that citations resolve and not that they entail.",
     "Over-strict: legitimate but imperfect traces are dropped, starving the Solver of real learning signal.",
-    "Under-strict: malformed traces that pass checks still corrupt pathway memory.",
+    "Under-strict checking admits a trace whose clause, evidence or signature does not hold up, and it corrupts pathway memory.",
     "Bypass by privileged peer: a downstream orchestrator with elevated trust skips the gate and injects raw feedback.",
-    "DoS via trace flood: malicious actors swamp the gate with valid-looking traces to exhaust verification budget."
+    "DoS via trace flood: malicious actors swamp the gate with valid-looking traces to exhaust verification budget.",
+    "An unchanged valid trace is submitted again and counted in pathway memory as a second rejection."
   ],
   "_meta": {
     "tier": 1,
@@ -29,19 +30,24 @@
       "sema:ReceptivityGate#mh:SHA-256:8e7475b2e900e202bc7c509092b69889445c217a526e2bf692a70629ac2bfcdf",
       "sema:ReceptivityGate#mh:SHA-256:56672e19478b968dacc6ffdaaf69627f85e5fedf06ee1256993b641a4380b571",
       "sema:ReceptivityGate#mh:SHA-256:0db58374b9595734af888df1f152aa802e6da20fb24e2786e44f1837f2a4f4fa"
+    ],
+    "situations": [
+      "Before a complaint affects my record, someone checks the cited rule and signature are real.",
+      "Should an agent learn from this rejection if its signature and evidence cannot be verified?",
+      "Forged bad reviews from rivals are corrupting what our solver learns."
     ]
   },
-  "sema_id": "sema:ReceptivityGate#mh:SHA-256:f3c99250a1b2818cf1e3c90d922be60bbc6bbe876a7350d410fc1d3625b1eaa6",
-  "sema_ref": "ReceptivityGate#f3c9",
-  "sema_stub": "f3c9",
+  "sema_id": "sema:ReceptivityGate#mh:SHA-256:602cb45107528ef6e9db4ab0028bcda99f239b933caff3c8f44e26fe1bd3fce5",
+  "sema_ref": "ReceptivityGate#602c",
+  "sema_stub": "602c",
   "dependencies": {
     "composes_with": {
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     },
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "failure_trace": "sema:FailureTrace#mh:SHA-256:37f16ce7d7156066d0f7c74e5b0eaf3d850db9f097eb2cc3a3c0394bbb4cb72e",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "failure_trace": "sema:FailureTrace#mh:SHA-256:b23b9aece90fb6bd55cf56feca52f543ba49e6c074f53004c7e208245e4ce27c",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d"
     }
   },
   "sema_layer": "Society",

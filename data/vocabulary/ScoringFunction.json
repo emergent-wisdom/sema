@@ -26,35 +26,31 @@
             "type": "number"
           }
         },
-        "description": "Declare at least one numeric endpoint. A missing endpoint is unbounded on that side.",
-        "anyOf": [
-          {
-            "required": [
-              "min"
-            ]
-          },
-          {
-            "required": [
-              "max"
-            ]
-          }
-        ]
+        "description": "Inclusive numeric endpoints of the output. A missing endpoint declares the output unbounded on that side. An empty object declares it unbounded in both directions."
       },
       "logic": {
         "type": "string",
         "description": "Description or reference to scoring logic"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "higher_preferred",
+          "lower_preferred"
+        ],
+        "description": "Which end of the output is preferred. Omission means the function declares no preference."
       }
     }
   },
-  "mechanism": "A deterministic logical unit that maps an input artifact to a scalar {{value}} (Score). Encapsulates ranking and evaluation criteria as a first-class Noun, so callers can pass the scoring logic as an input rather than embed it inline in their own mechanism.",
+  "mechanism": "A deterministic unit that encapsulates ranking or evaluation criteria and maps an input artifact to a scalar {{value}}. Callers can pass it as an input to another mechanism.",
   "gloss": "Deterministic valuation logic",
   "invariants": [
     "Determinism: same input always yields the same score.",
     "Output satisfies every declared inclusive bound in output_range. If both are present the minimum is at most the maximum."
   ],
-  "sema_id": "sema:ScoringFunction#mh:SHA-256:48cd623cf6bed4c93fab4c9a8908e2d214a96c9e0994670f0693a895d0efc4c9",
-  "sema_ref": "ScoringFunction#48cd",
-  "sema_stub": "48cd",
+  "sema_id": "sema:ScoringFunction#mh:SHA-256:fcf1638b7fa020021dc0f9ecdecc549659da9563d7975bb819ba0b1ecd8f7709",
+  "sema_ref": "ScoringFunction#fcf1",
+  "sema_stub": "fcf1",
   "_meta": {
     "ring": 1,
     "tier": 1,
@@ -66,11 +62,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The baking contest needs a fixed formula that turns each cake into one number.",
+      "A search pipeline needs a swappable, repeatable way to put a number on each result.",
+      "The same submission got a different number when we ran the evaluator again."
     ]
   },
   "dependencies": {
     "references": {
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

@@ -20,7 +20,12 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Everyone got the message to lock up, but is every door actually locked before we leave?",
+      "All storage sites must show the data actually written before the original copy is deleted.",
+      "Every device acknowledged the shutdown command, so maintenance began while one was still running."
+    ]
   },
   "sema_id": "sema:EffectBarrier#mh:SHA-256:5a303e4ed54f87b7e8c4193f8a91624e49969de8a2843b2ba3032bbbf8111db7",
   "sema_ref": "EffectBarrier#5a30",

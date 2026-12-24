@@ -1,6 +1,6 @@
 {
   "handle": "Refine",
-  "mechanism": "Iteratively revises an {{artifact}} under a declared {{condition}}. Each pass applies {{critique}} to the current version and uses its actionable assessment to produce a {{successor_artifact}}. Evaluate the condition on the successor: return it when the condition holds; otherwise use it as the current version for the next pass.",
+  "mechanism": "Iteratively revises an {{artifact}} under a declared {{condition}}. Each pass applies {{critique}} to the current version and uses its actionable assessment to produce a {{successor_artifact}}, which becomes the current version. Evaluate the condition after each pass. Return the current version when the condition holds. Otherwise begin the next pass.",
   "gloss": "Critique-guided artifact revision loop",
   "_meta": {
     "ring": 1,
@@ -19,18 +19,23 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Each draft of my cover letter gets feedback, then a rewrite, until it's good enough.",
+      "An agent critiques its current code and revises it repeatedly until a stopping condition holds.",
+      "We kept rewriting the report without any specific criticism guiding the changes."
     ]
   },
-  "sema_id": "sema:Refine#mh:SHA-256:d7b81836ba0545f18aac30b1006a0b141947aed674cee39fe0a876b46d23fa10",
-  "sema_ref": "Refine#d7b8",
-  "sema_stub": "d7b8",
+  "sema_id": "sema:Refine#mh:SHA-256:0200e7d7b4659b6dece15f8bef6550de9791e227aedb504f7b32eb159d3dd3d7",
+  "sema_ref": "Refine#0200",
+  "sema_stub": "0200",
   "dependencies": {
     "accepts": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4"
     },
     "composes_with": {
-      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a"
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9"
     },
     "yields": {
       "successor_artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"

@@ -1,10 +1,10 @@
 {
   "handle": "Disputelift",
   "gloss": "A disagreement that leaves the parties disagreeing better, whether or not it is resolved",
-  "mechanism": "When a disagreement ends or pauses, the parties record what changed in the {{protocol}} they disagree under: a test both now accept, a term both now define the same way, a question both agree would settle the matter, or a move both agree not to make. The disagreement is a disputelift when all parties adopt at least one and the same change. The original issue is recorded as resolved or as open, and either outcome is allowed.",
+  "mechanism": "When a disagreement ends or pauses, the parties record what changed in the {{protocol}} they disagree under, such as a test all now accept, a term all now define the same way, a question all agree would settle the matter, or a move all agree not to make. The disagreement is a disputelift when all parties adopt at least one and the same change. The original issue is recorded as resolved or as open, and either outcome is allowed.",
   "invariants": [
     "Every party adopts the recorded change, not only the party that proposed it.",
-    "The change concerns how the parties disagree, not which side of the issue is right.",
+    "Adopt a change to how the parties disagree that can be used in a later disagreement. Conceding the issue or agreeing to drop it alone does not qualify.",
     "The original issue is recorded as resolved or open."
   ],
   "failure_modes": [
@@ -27,14 +27,19 @@
     "minted": "2026-10-05T20:03:20+02:00",
     "supersedes": [
       "sema:Disputelift#mh:SHA-256:b5151ae3762b5071110d6ae827728e84549e8ce5bbd77740cf5d34d792ea2aef"
+    ],
+    "situations": [
+      "We still disagree about money, but now we agree on what would settle it.",
+      "Two reviewers remain split on the design, yet both accept the same benchmark for next time.",
+      "One side simply gave in, and we called it learning to argue better."
     ]
   },
-  "sema_id": "sema:Disputelift#mh:SHA-256:4954b06a4232fe4f87b681f1e281daac2611e580d5549287c3cb1ddff2966c34",
-  "sema_ref": "Disputelift#4954",
-  "sema_stub": "4954",
+  "sema_id": "sema:Disputelift#mh:SHA-256:ff38efd50a668a842bcfa0e1844dc3f64fcf1aae42001ee07528c77dfa2a6d6e",
+  "sema_ref": "Disputelift#ff38",
+  "sema_stub": "ff38",
   "dependencies": {
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Society",

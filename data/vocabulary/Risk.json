@@ -11,7 +11,7 @@
   "invariants": [
     "Quantification: probability and severity are estimated, not just named.",
     "Every risk names its disposition \u2014 a mitigation, or an explicit acceptance.",
-    "Monitoring: triggers are observable during execution."
+    "The trigger is observable during the period of exposure."
   ],
   "_meta": {
     "tier": 1,
@@ -27,12 +27,18 @@
     ],
     "related": [
       "Brakegrow"
+    ],
+    "situations": [
+      "The basement might flood this spring, so how bad, how likely, and what then?",
+      "A deployment plan lists possible data loss without odds, severity or a warning sign.",
+      "Everyone named the danger, but nobody chose to reduce it or knowingly accept it."
     ]
   },
   "data_schema": {
     "type": "object",
     "required": [
       "risk_id",
+      "adverse_outcome",
       "probability",
       "severity",
       "mitigation",
@@ -64,18 +70,28 @@
       },
       "trigger": {
         "type": "string",
-        "description": "Observable condition indicating materialization",
+        "description": "Observable warning of the adverse outcome or a sign that it has occurred",
         "minLength": 1
+      },
+      "adverse_outcome": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The harm that could occur and that the probability refers to"
+      },
+      "severity_scale": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Metric or scale used for severity. It may be omitted when the containing record declares one scale for all its risks."
       }
     }
   },
-  "sema_id": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
-  "sema_ref": "Risk#053a",
-  "sema_stub": "053a",
+  "sema_id": "sema:Risk#mh:SHA-256:985d00033853d71e6c4ef98759e5dd6388fb410cbf59b4df7c46a7ccae3355d1",
+  "sema_ref": "Risk#985d",
+  "sema_stub": "985d",
   "dependencies": {
     "references": {
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "probability": "sema:Probability#mh:SHA-256:fea1ef248029032c8f538d9f4723e88365297327575fb3432ef0d6f40d452650"
+      "probability": "sema:Probability#mh:SHA-256:b2daeabc52675863b014ad90f92516d85b76ff268cd046b05d2abd4e41770696"
     }
   },
   "sema_layer": "Infrastructure",

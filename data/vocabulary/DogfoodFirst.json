@@ -3,19 +3,19 @@
   "mechanism": "Before release, use the creation in the creator\u2019s own workflow on a nontrivial problem for at least duration. Produce a friction log for the release {{gate}}, including an explicit empty record if no hurdles occurred.",
   "gloss": "Use your own tool before shipping",
   "failure_modes": [
-    "Hello World Fallacy: Validating only on trivial 'demo' cases instead of production loads.",
+    "Hello World Fallacy. A trivial demonstration can conceal friction encountered in real work.",
     "Creator {{cognitive_bias}}: Creator unconsciously avoids edge cases they know will fail."
   ],
   "invariants": [
-    "Friction Documentation: All UX hurdles encountered must be logged.",
+    "Log each hurdle the creator encounters in the trial.",
     "Skin in the Game: Validation must involve real risk or real work (not a simulation)."
   ],
   "preconditions": [
     "Real-world use case identified",
-    "Tool/Pattern is functionally complete"
+    "The part on trial can perform the chosen work."
   ],
   "postconditions": [
-    "Friction Log generated",
+    "The friction log is complete and identifies the version tried.",
     "The trial result is available for the release decision."
   ],
   "parameters": [
@@ -39,15 +39,20 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The chef wants to live on the meal kit for a week before selling it.",
+      "Our team built an agent toolkit but still does its own work without it.",
+      "The demo went smoothly because the developers steered around the parts they knew were broken."
     ]
   },
-  "sema_id": "sema:DogfoodFirst#mh:SHA-256:1f728aeb6b7f265028869bfce502d76e76daabcd2c1e8d4e9524b5a27d9a1f3f",
-  "sema_ref": "DogfoodFirst#1f72",
-  "sema_stub": "1f72",
+  "sema_id": "sema:DogfoodFirst#mh:SHA-256:bf6e6c56dc26d18504f1ed536ddc5a0cfec4f47d28ba250c91cf9dd1f5faa527",
+  "sema_ref": "DogfoodFirst#bf6e",
+  "sema_stub": "bf6e",
   "dependencies": {
     "references": {
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434"
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7"
     }
   },
   "sema_layer": "Mind",

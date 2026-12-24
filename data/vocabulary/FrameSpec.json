@@ -4,7 +4,8 @@
   "gloss": "Structured problem definition artifact",
   "invariants": [
     "Contains explicit, testable {{constraint}}s.",
-    "States success criteria that are testable \u2014 an observation that would show the work succeeded."
+    "States success criteria that are testable \u2014 an observation that would show the work succeeded.",
+    "Records the interpretive assumption behind each {{constraint}} or success criterion that the request did not state."
   ],
   "_meta": {
     "ring": 0,
@@ -18,6 +19,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "My client said make the garden nicer, but what exactly would count as done?",
+      "The agent got a vague request and needs agreed limits and success criteria before starting.",
+      "The request changed last week, but the team is still working to the old requirements."
     ]
   },
   "data_schema": {
@@ -26,7 +32,8 @@
     "required": [
       "problem_statement",
       "constraints",
-      "success_criteria"
+      "success_criteria",
+      "hidden_assumptions"
     ],
     "properties": {
       "problem_statement": {
@@ -52,26 +59,28 @@
       "hidden_assumptions": {
         "type": "array",
         "items": {
-          "type": "string"
-        }
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": "Interpretive assumptions the request did not state. An empty list reports that none were needed."
       }
     }
   },
   "signature": [
     "Artifact(Constraint)"
   ],
-  "sema_id": "sema:FrameSpec#mh:SHA-256:40114278549e5ca0ee96f3acbcb1fbe7a7cfca55e6a7ffdd0f430c8179e289da",
-  "sema_ref": "FrameSpec#4011",
-  "sema_stub": "4011",
+  "sema_id": "sema:FrameSpec#mh:SHA-256:3b4eeccd6fc50c6a37892ddd92556f1f01cdbe079ab62ace1a10c24458a188a1",
+  "sema_ref": "FrameSpec#3b4e",
+  "sema_stub": "3b4e",
   "failure_modes": [
     "Frozen contract, moved request: the request changed, the spec was not re-derived, and its {{constraint}}s stay authoritative."
   ],
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "spec": "sema:Spec#mh:SHA-256:ac9001a4b3ae9229c894bef2d91d3121fd7ed0186cea608f3814e45c10c586a6"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52"
     }
   },
   "sema_layer": "Infrastructure",

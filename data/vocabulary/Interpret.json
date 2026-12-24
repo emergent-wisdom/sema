@@ -22,24 +22,30 @@
     "related": [
       "Meaningpause",
       "Termdrift"
+    ],
+    "situations": [
+      "My friend replied with one word. Is she upset or just busy?",
+      "An agent must work out what a vague log message means for this service.",
+      "The contract clause reads two ways, but the summary mentions only one."
     ]
   },
   "failure_modes": [
-    "Context drift makes a stored interpretation appear current after its assumptions change."
+    "Context drift makes a stored interpretation appear current after its assumptions change.",
+    "One reading is reported as the only one when the named context leaves others open."
   ],
-  "sema_id": "sema:Interpret#mh:SHA-256:a1665feac08aaa893587486ad4827d79cb4b6cbdcecdb74d5ecf092856ab0a18",
-  "sema_ref": "Interpret#a166",
-  "sema_stub": "a166",
+  "sema_id": "sema:Interpret#mh:SHA-256:935d001247860bdccd026d82aed2bc2a0e2d1c27816030985242c6af0882eb8c",
+  "sema_ref": "Interpret#935d",
+  "sema_stub": "935d",
   "dependencies": {
     "accepts": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

@@ -1,9 +1,10 @@
 {
   "handle": "SignalReflection",
-  "mechanism": "The sending {{agent}} supplies a fresh challenge with the {{message}}. The recipient returns a verifiable transformation under an agreed work requirement. A {{spectral_tune}} exchange can establish the context separately.",
+  "mechanism": "The sending {{agent}} supplies a fresh challenge with the {{message}}. The recipient returns an agreed transformation of both that the sender can verify. The parties may also set a work requirement. A {{spectral_tune}} exchange can establish the context separately.",
   "gloss": "Acknowledge a message through a challenge-bound transformation",
   "failure_modes": [
-    "Asymmetry (too expensive for receiver)."
+    "Asymmetry (too expensive for receiver).",
+    "A verified acknowledgment is taken as proof that the recipient understood or accepted the message."
   ],
   "invariants": [
     "For acceptance, verify the agreed transformation on this message and its unused challenge in this exchange. An echo or a bare digest is insufficient.",
@@ -27,16 +28,21 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "How do I know this reply confirms today's message and is not an old one?",
+      "How can we check whether this particular agent received our exact message?",
+      "The receipt checked out, so we wrongly assumed they had understood and agreed."
     ]
   },
-  "sema_id": "sema:SignalReflection#mh:SHA-256:32088b8d2cc8a3d9278eb2f4e78652c3aa825769f35c09a9bbc5f353cc0805bb",
-  "sema_ref": "SignalReflection#3208",
-  "sema_stub": "3208",
+  "sema_id": "sema:SignalReflection#mh:SHA-256:53226665cddfc386d9166d7978765566215e1e79f73ab81d69900b366160d92e",
+  "sema_ref": "SignalReflection#5322",
+  "sema_stub": "5322",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "spectral_tune": "sema:SpectralTune#mh:SHA-256:5720417fd427c1d319f9cc6ff4a24d1bba090db7d0890823eddb72a7a2f4f3b8"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "spectral_tune": "sema:SpectralTune#mh:SHA-256:47d753a688e0d9ce068d901aade928e35930d82ff4cb50801dfa3c4fdc111c97"
     }
   },
   "sema_layer": "Society",

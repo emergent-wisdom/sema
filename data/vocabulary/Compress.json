@@ -3,7 +3,7 @@
   "mechanism": "Reducing the size of information while preserving the meaning that matters to its consumer. Which meaning matters is the caller's to state; whether the reduction can be undone is the compressor's to declare. No coder shrinks every input.",
   "gloss": "Lossy or lossless reduction",
   "invariants": [
-    "States whether exact reconstruction of its input is available.",
+    "States whether exact reconstruction of its input is available and names anything beyond the output that reconstruction requires.",
     "Where reconstruction is declared available, Inverse(Output) == Input bit-for-bit.",
     "A compressor that cannot reduce an input reports that rather than emitting an expanded output as compressed.",
     "A reported reduction is smaller on the agreed size measure and preserves the information the caller identified as essential."
@@ -18,11 +18,16 @@
     "supersedes": [
       "sema:Compress#mh:SHA-256:b50f42b2837d2df77577a11ff9b068f1d06ea32bcde75d0d2751351d62d82627",
       "sema:Compress#mh:SHA-256:b585b8c462691d24d55deee575c5ade6d6510d9f99f9c59c38d2ff025ad3721c"
+    ],
+    "situations": [
+      "The video is too big to email, but the picture must stay clear.",
+      "Prompts need fewer tokens while keeping the details the next model depends on.",
+      "Zipping the already zipped file made it bigger, and nobody was told."
     ]
   },
-  "sema_id": "sema:Compress#mh:SHA-256:247a681d8d443812e49bcbae6ea92b3e59a90bf90a2690ccbc18c1d92eafa6d8",
-  "sema_ref": "Compress#247a",
-  "sema_stub": "247a",
+  "sema_id": "sema:Compress#mh:SHA-256:7c93cb54d17f3af45322a2ecb42864de07b959c0935ef88b5ceceb3c9b5d1b2a",
+  "sema_ref": "Compress#7c93",
+  "sema_stub": "7c93",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

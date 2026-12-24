@@ -1,7 +1,7 @@
 {
   "handle": "ContinuousResourceAuction",
   "mechanism": "Run an ongoing market {{protocol}} for a rival resource. Accept bids expressed in comparable {{value}} units. Resolve competing bids under the declared pricing model, allocate or reset each cycle and charge for continued holding.",
-  "gloss": "Algorithmic pricing for rivalrous resources",
+  "gloss": "Recurring auction for a rivalrous resource with a cost for holding it",
   "signature": [
     "Protocol(Value)"
   ],
@@ -12,7 +12,8 @@
   "invariants": [
     "Holding the resource costs more than nothing, at `holding_cost_rate`.",
     "Price adjusts to demand or to time.",
-    "Resolves to a winner or resets within `cycle_time`."
+    "Resolves to a winner or resets within `cycle_time`.",
+    "The pricing model and `holding_cost_rate` for a cycle are set before that cycle begins."
   ],
   "parameters": [
     {
@@ -72,17 +73,22 @@
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "Could the one shared parking space be re-bid weekly, with rent while you keep it?",
+      "Agents bid each hour for scarce GPU time and pay while they hold it.",
+      "Keeping the slot is so cheap that the richest bidder never lets go."
     ]
   },
-  "sema_ref": "ContinuousResourceAuction#de0b",
-  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:de0b38afae48e0f5205abae8eba0af93c6b0afcac7e76dd4cd404c7b586f5dca",
-  "sema_stub": "de0b",
+  "sema_ref": "ContinuousResourceAuction#62d7",
+  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:62d7a69876f1a3c88d445cc2c22216f1e1650524ffa4bdf82728188f93815854",
+  "sema_stub": "62d7",
   "dependencies": {
     "accepts": {
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Society",

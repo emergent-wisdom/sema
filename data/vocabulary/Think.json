@@ -1,20 +1,20 @@
 {
   "handle": "Think",
-  "mechanism": "One inference, connection or realization from the input {{context}}, yielding one {{datum}} without external actions.",
+  "mechanism": "One internal reasoning step that draws on the input {{context}} and yields one {{datum}} without external action. It can form a connection, conjecture, question or conclusion.",
   "gloss": "Atomic cognitive step",
   "failure_modes": [
-    "Hallucination: Generating a conclusion that does not follow from the {{context}}.",
-    "Premature Closure: Stopping at the first plausible insight without considering alternatives."
+    "A conjecture is presented as established by the {{context}}.",
+    "A plausible idea is treated as settled while relevant alternatives remain unexamined."
   ],
   "invariants": [
     "Side-Effect Free: Thinking does not change the external world.",
-    "Context-Bound: Output must be derivable from input {{context}}."
+    "Draw on the input {{context}}. Claim no more support for the output than its premises provide."
   ],
   "preconditions": [
     "{{context}} is available"
   ],
   "postconditions": [
-    "An insight or intermediate conclusion is produced"
+    "The step produces a connection, question, conjecture or conclusion."
   ],
   "_meta": {
     "tier": 0,
@@ -27,17 +27,22 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Wet umbrella by the door, so it is probably raining outside.",
+      "An agent draws one inference from its notes before calling any tool.",
+      "A passing hunch got written down as if the facts had proven it."
     ]
   },
-  "sema_id": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445",
-  "sema_ref": "Think#7b7e",
-  "sema_stub": "7b7e",
+  "sema_id": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10",
+  "sema_ref": "Think#2c93",
+  "sema_stub": "2c93",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     },
     "yields": {
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Mind",

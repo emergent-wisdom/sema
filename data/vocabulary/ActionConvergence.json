@@ -28,14 +28,19 @@
     "caution": "That every open explanation calls for a step shows only that diagnosis need not come first, not that the step is safe, reversible or authorised; check those separately, and keep the evidence the step would erase.",
     "supersedes": [
       "sema:ActionConvergence#mh:SHA-256:89d11d41ffb14eb534d5afd67c8705340eaea1c35ca7cc7f9aa69220127b1e1e"
+    ],
+    "situations": [
+      "Whether it's a gas leak or a faulty detector, we should leave the house now.",
+      "Bad code or bad config, pausing the rollout makes sense before we know which.",
+      "Both theories called for a restart, so everyone wrongly assumed the root cause was settled."
     ]
   },
-  "sema_id": "sema:ActionConvergence#mh:SHA-256:080f1717cd7075bcfb9bc2cccfc5c4184f830a3ce77f10d3e3a6db31f0bad50e",
-  "sema_ref": "ActionConvergence#080f",
-  "sema_stub": "080f",
+  "sema_id": "sema:ActionConvergence#mh:SHA-256:58029fb9f5af6d7e8a1fbcedf4e9d10333ae7cf8b887d51fc030e2164c322657",
+  "sema_ref": "ActionConvergence#5802",
+  "sema_stub": "5802",
   "dependencies": {
     "references": {
-      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:8727dc5e42b587190c79d5d93511eda81b3bfab4aa2816738c3728adae7f21da"
+      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:d6d010304cdd8651937b06045146899e867222b75542819aa2f65b12710186ea"
     }
   },
   "sema_layer": "Mind",

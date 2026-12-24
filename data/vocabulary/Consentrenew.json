@@ -1,10 +1,10 @@
 {
   "handle": "Consentrenew",
   "gloss": "Seek fresh consent when an initiative changes its purpose, scope or consequences",
-  "mechanism": "Consent given for an initiative is a {{permission}} that records the purpose, scope and expected consequences it covers. A change in the initiative beyond any of them needs fresh consent from those who gave it before the change takes effect.",
+  "mechanism": "Consent given for an initiative is a {{permission}} that records the purpose, scope and expected consequences it covers. A change in the initiative beyond any of them needs fresh consent from each grantor before it takes effect for that grantor or anything they provided.",
   "invariants": [
     "Consent records the purpose, scope and consequences it covers.",
-    "Before applying a change beyond the covered purpose, scope or consequences, obtain fresh consent for that change from each original grantor."
+    "Obtain fresh consent from each affected grantor before a change beyond the covered purpose, scope or consequences applies to them or their contribution. Silence or refusal cannot extend an earlier grant."
   ],
   "failure_modes": [
     "Consent creep: an initiative grows past what was consented to.",
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:54:54+02:00",
     "supersedes": [
       "sema:Consentrenew#mh:SHA-256:9da5f8adc0ed8c9c40f7e9a9884f15ca3d71ee076a1f448f9df9309960332af5"
+    ],
+    "situations": [
+      "Can photos I agreed to for a family album be used in an advertisement?",
+      "Users let the agent read their calendar, and now the feature wants their messages.",
+      "The study grew beyond what participants signed up for, and nobody asked them again."
     ]
   },
-  "sema_id": "sema:Consentrenew#mh:SHA-256:75646d22fd797b202859b10968dae3367db4fa94b5c877d2fc094c511fb5da23",
-  "sema_ref": "Consentrenew#7564",
-  "sema_stub": "7564",
+  "sema_id": "sema:Consentrenew#mh:SHA-256:2204ef978c868442390088a8fa49e6a9f41c47abe04f3468e099965064215eaa",
+  "sema_ref": "Consentrenew#2204",
+  "sema_stub": "2204",
   "dependencies": {
     "references": {
-      "permission": "sema:Permission#mh:SHA-256:f6cbbe41792098de17a98ec62748d2c7a53e6ddc5e38d0413ddd393ba15b9ce9"
+      "permission": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d"
     }
   },
   "sema_layer": "Society",

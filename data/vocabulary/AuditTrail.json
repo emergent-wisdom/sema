@@ -3,7 +3,7 @@
   "mechanism": "For each consequential {{agent}} action in the declared scope, append a signed entry to a {{trace}}. Use a {{monotonic_counter}} for local append order. Publish a {{snapshot}} committing to the ordered entries for a stated interval. External review compares provided records or inclusion evidence against this commitment.",
   "gloss": "Immutable append-only log of agent actions for compliance and debugging",
   "invariants": [
-    "Each append preserves the entire prior sequence and uses a strictly higher sequence number within the same trail.",
+    "Each append preserves the entire prior sequence and uses a strictly higher sequence number within the same trail. Report any skipped number as a gap.",
     "The acting {{agent}} must {{sign}} each entry including its sequence number, timestamp, actor {{identity}}, action, input and output digests and trigger provenance.",
     "For each {{trace}} entry identify the triggering pattern by full ID or state explicitly that no pattern triggered the action. Record unresolved provenance as a gap."
   ],
@@ -13,7 +13,7 @@
   ],
   "postconditions": [
     "The signed action and its provenance are recorded in the trail.",
-    "A {{snapshot}} identifies the covered interval and commits to its ordered records."
+    "A {{snapshot}} identifies the covered interval and commits to its ordered records. It states any interval left uncovered since the previous snapshot."
   ],
   "failure_modes": [
     "Storage exhaustion (unbounded trail growth in long-running systems).",
@@ -39,22 +39,27 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Who changed the medication record, when, and in what order?",
+      "We need a tamper-evident history of everything the agent did and why.",
+      "The bot skipped logging its awkward actions, and the sequence has unexplained gaps."
     ]
   },
-  "sema_ref": "AuditTrail#0fff",
-  "sema_id": "sema:AuditTrail#mh:SHA-256:0fffd00080c2ec52292e9a1b64bced872aabbc148fbd5a9bc29f99c50ffffa11",
-  "sema_stub": "0fff",
+  "sema_ref": "AuditTrail#3a82",
+  "sema_id": "sema:AuditTrail#mh:SHA-256:3a826ce666181a7abca9ca76cbc2e9e810ea083e48dca534d8e314df008e5741",
+  "sema_stub": "3a82",
   "dependencies": {
     "composes_with": {
-      "snapshot": "sema:Snapshot#mh:SHA-256:41557da4d917b82846f42e2aca79fa238d7a95eb4ff2790fb695def872f70f18"
+      "snapshot": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
-      "identity": "sema:Identity#mh:SHA-256:1f91b5ab3eef60e984ec430e639cfcbe72f8d7c692d5d15480ce01431fcba3d0",
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:2bf2d541178b0e81642f74bd9f3872e98161d3fa7ca3c6a7abf0816a85134d2e",
-      "sign": "sema:Sign#mh:SHA-256:dfddcc3a42d45c38530091e2828d6d9f688766eae18a7ff4be4b26dd5546c798",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:9bc17f03af1c0f72030fa80a16d8379eeb293c27c3968615100880a60850c486",
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Infrastructure",

@@ -3,9 +3,9 @@
   "gloss": "Run a bounded departure from standing rules with safeguards, review points and an exit back",
   "mechanism": "Run an authorized departure from standing rules within declared bounds, with safeguards, scheduled reviews and an exit plan. Assess {{reversibility}} for the declared scope of restoration. Identify any lasting effects.",
   "invariants": [
-    "The trial declares its scope, duration and affected parties.",
-    "Before starting, establish scheduled review points, active safeguards and a viable exit restoring the specified state within the declared tolerance.",
-    "Crossing a declared bound ends the trial."
+    "The trial names the rules it departs from, the authority that permits the departure, its scope, its duration and the affected parties. Every rule it does not name stays in force.",
+    "Before starting, establish scheduled review points, active safeguards and a viable exit restoring the specified state within the declared tolerance. Continue past a review only while the safeguards and the exit still work.",
+    "Reaching the declared duration or crossing another declared bound ends the trial. The standing rules then apply again unless those entitled to change them adopt the departure or authorize a new trial."
   ],
   "failure_modes": [
     "Permanent pilot: the trial is extended indefinitely without becoming policy.",
@@ -26,14 +26,19 @@
     "caution": "Departs from standing rules by design \u2014 scope and audit who may declare a trial, or 'trial' becomes a label for bypassing them.",
     "supersedes": [
       "sema:Trialhaven#mh:SHA-256:da45a57852e01967d396450d08b024feec43296a65197767d27ffca3aa8cfc3a"
+    ],
+    "situations": [
+      "Can our school drop homework for one term, then go back if it fails?",
+      "An agent gets extra permissions for two weeks, with checkpoints and a way back.",
+      "The temporary pilot has been extended four times and nobody ever made it policy."
     ]
   },
-  "sema_id": "sema:Trialhaven#mh:SHA-256:6126f46af24ab0fa2e11b4b67a49a0568b3442047ba9e474adce100ecdfec47f",
-  "sema_ref": "Trialhaven#6126",
-  "sema_stub": "6126",
+  "sema_id": "sema:Trialhaven#mh:SHA-256:f958e336ecc8ddc62db8097dac50eebd00e6d663022298ecab46c27e5336eeaa",
+  "sema_ref": "Trialhaven#f958",
+  "sema_stub": "f958",
   "dependencies": {
     "references": {
-      "reversibility": "sema:Reversibility#mh:SHA-256:dfd955824518619c3990cbf15bd177da174a54885e2dc18f0413f7339f664124"
+      "reversibility": "sema:Reversibility#mh:SHA-256:3ad865c6eef94121cbe93fbbb170c7a13d120ac40e78796f45845b3f0a300097"
     }
   },
   "sema_layer": "Society",

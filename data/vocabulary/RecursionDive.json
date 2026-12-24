@@ -17,11 +17,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Each big chore keeps splitting into smaller ones until every piece is doable.",
+      "A planning agent expands a node into subproblems, going deeper until nothing needs splitting.",
+      "The breakdown kept going deeper forever because nobody set a depth limit."
     ]
   },
-  "sema_id": "sema:RecursionDive#mh:SHA-256:ff1f1d8a79433a5c1724e04ff766f70e277d2a7ba51ec3993c5c9489577dc525",
-  "sema_ref": "RecursionDive#ff1f",
-  "sema_stub": "ff1f",
+  "sema_id": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a",
+  "sema_ref": "RecursionDive#02f4",
+  "sema_stub": "02f4",
   "postconditions": [
     "An atomic node has no children. A decomposed node has at least two child {{solver_node}}s corresponding to its subproblems."
   ],
@@ -31,11 +36,11 @@
   ],
   "dependencies": {
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a"
     },
     "references": {
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "solver_tree": "sema:SolverTree#mh:SHA-256:8388ba2a0fe7206860e403cadb26b6a4f4248bdfaab81c26dd7d4abad1cc0f16"
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "solver_tree": "sema:SolverTree#mh:SHA-256:8ea144033b99447b27a09613fd801f0b82c87e214572b1a57c84ec1c4ef30599"
     }
   },
   "sema_layer": "Mind",

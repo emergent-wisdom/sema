@@ -1,16 +1,16 @@
 {
   "handle": "Feedback",
-  "mechanism": "Information returned to a system about the effects of its actions, used to adjust future behavior. It closes the loop between output and input, enabling learning and error correction. The feedback {{signal}} contains a {{result}} and a {{metric_reading}} indicating deviation ({{incongruity}}) from the expected outcome.",
-  "gloss": "Error correction signal",
+  "mechanism": "Information returned to a system about the effects of its actions, used to guide future behavior. It closes the loop between output and input, enabling learning and error correction. The feedback {{signal}} concerns a {{result}} and reports how it compares with the expected outcome, including any deviation ({{incongruity}}). A {{metric_reading}} can quantify the comparison. A critique can describe it in words.",
+  "gloss": "Information about an action's effects returned to guide later action",
   "failure_modes": [
     "Signal Noise: Feedback is too noisy to extract actionable information.",
     "Delayed Feedback: Signal arrives too late to correct the error.",
-    "Misattribution: Feedback is routed to the wrong solver."
+    "An effect is credited to the wrong action, or the feedback reaches the wrong recipient."
   ],
   "invariants": [
-    "Directionality: indicates the direction of error, not just magnitude.",
-    "Attribution: traceable to a specific action.",
-    "Connect the reported error to the decision or adjustment it can inform."
+    "A reported deviation states which way or in what respect the result differs from what was expected. Magnitude alone is insufficient.",
+    "The signal identifies the action, output or course of action it concerns.",
+    "Connect the report to a decision or adjustment it can inform, including a decision to continue unchanged."
   ],
   "_meta": {
     "tier": 1,
@@ -28,22 +28,27 @@
     "related": [
       "Correctionwelcome",
       "Doubleloop"
+    ],
+    "situations": [
+      "I changed the soup recipe and want to know whether it came out too salty.",
+      "The agent sent its reply, and now learns how it missed so it can adjust.",
+      "Customer reactions reached us too late to change the next version."
     ]
   },
   "signature": [
-    "Signal(Incongruity)"
+    "Signal(Result)"
   ],
-  "sema_id": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
-  "sema_ref": "Feedback#b2c0",
-  "sema_stub": "b2c0",
+  "sema_id": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+  "sema_ref": "Feedback#d526",
+  "sema_stub": "d526",
   "dependencies": {
     "composes_with": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     },
     "references": {
-      "incongruity": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab",
-      "metric_reading": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26",
-      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c"
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290",
+      "metric_reading": "sema:MetricReading#mh:SHA-256:72d2da468ff070dca387940d57db9081c3ae94671b39312f7846f39ef42c0585",
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071"
     }
   },
   "sema_layer": "Infrastructure",

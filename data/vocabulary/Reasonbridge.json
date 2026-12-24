@@ -1,14 +1,14 @@
 {
   "handle": "Reasonbridge",
   "gloss": "Explain a decision in the terms of each value set it affects, without pretending they share one justification",
-  "mechanism": "A {{decision}} that affects parties with different values is explained once for each value set, giving the reasons that hold within it in its own terms. Where a value set finds no reason to support the decision, the explanation says so.",
+  "mechanism": "A {{decision}} that affects parties with different values is explained once for each value set, giving the reasons for and against it that hold within that set in its own terms. The account of what was decided and on what grounds stays the same for everyone. Where a value set finds no reason to support the decision, the explanation says so.",
   "invariants": [
-    "Explain the same decision to each affected value set in its own terms. Preserve the facts of the decision across explanations.",
-    "State the reasons that support the decision under that value set, or explicitly say when there are none."
+    "Explain the same decision to each affected value set in its own terms. Preserve the facts of the decision across explanations, including the grounds on which it was made.",
+    "State the known reasons for and against the decision under that value set, and explicitly say when none support it."
   ],
   "failure_modes": [
     "False consensus: one justification is presented as everyone's.",
-    "Pandering: different groups are told contradictory things about what the decision does."
+    "Different groups are told contradictory things about what the decision does or why it was made."
   ],
   "_meta": {
     "path": [
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T21:54:54+02:00",
     "supersedes": [
       "sema:Reasonbridge#mh:SHA-256:f8d2cf63276ff812d41e9344739dd65f7ac4dbe9f111db17a1b1698ee7e6b6e7"
+    ],
+    "situations": [
+      "How do I explain our move to grandparents and teenagers who care about different things?",
+      "One product change must be justified separately to privacy advocates, advertisers and casual users.",
+      "Leaders gave everyone the same cost-saving rationale, though some groups' values offer no support for it."
     ]
   },
-  "sema_id": "sema:Reasonbridge#mh:SHA-256:c6bc0faf4da08b6ff41b01233cbf7e2a955aea3f2088d95edb091ff19196424d",
-  "sema_ref": "Reasonbridge#c6bc",
-  "sema_stub": "c6bc",
+  "sema_id": "sema:Reasonbridge#mh:SHA-256:4149df4864f26ebe5e28e20981bb35acbe8a8f48db716284c72de00047584f92",
+  "sema_ref": "Reasonbridge#4149",
+  "sema_stub": "4149",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Society",

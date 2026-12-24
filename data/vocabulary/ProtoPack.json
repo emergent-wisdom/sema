@@ -70,6 +70,11 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "I built a cardboard model of the shelf, but what does it actually prove?",
+      "Investors want documented evidence from the trial build before funding the hard part.",
+      "The demo worked on clean data, and people now assume it is production ready."
     ]
   },
   "sema_id": "sema:ProtoPack#mh:SHA-256:1cb7c561644fd773c9e528e991f166c573e48dcee1f892d65e5679fa2319d5a8",

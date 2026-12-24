@@ -1,10 +1,10 @@
 {
   "handle": "Falsification",
-  "mechanism": "Derive a necessary prediction from a {{hypothesis}}. Use {{observe}} to establish an {{incongruity}} incompatible with that prediction. Reject the hypothesis by modus tollens.",
+  "mechanism": "Derive a necessary prediction from a {{hypothesis}} and any auxiliary assumptions it needs. Use {{observe}} to establish an {{incongruity}} incompatible with that prediction. Reject the hypothesis by modus tollens once those assumptions are independently established.",
   "gloss": "Refutation by an observed counterexample",
   "invariants": [
-    "The {{hypothesis}} entails the prediction. The observation contradicts that prediction. Therefore the hypothesis is false.",
-    "The prediction follows from the {{hypothesis}} alone, not from auxiliary assumptions.",
+    "The {{hypothesis}}, together with any named auxiliary assumptions, entails the prediction. The observation contradicts that prediction.",
+    "Reject the {{hypothesis}} only when each auxiliary assumption is established on grounds other than this test. Otherwise report that the combination failed.",
     "Establish the {{incongruity}} by observation."
   ],
   "_meta": {
@@ -21,20 +21,25 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "He says the shop never opens Sundays, but I was served there last Sunday.",
+      "Does one failing input sink the claim that this function always returns sorted output?",
+      "The prediction failed, but maybe the broken sensor was wrong rather than the theory."
     ]
   },
-  "sema_id": "sema:Falsification#mh:SHA-256:65122c644d6cabbc3d5fd958f77c006705e18823615aa43c48ff5e9ac322bfca",
-  "sema_ref": "Falsification#6512",
-  "sema_stub": "6512",
+  "sema_id": "sema:Falsification#mh:SHA-256:20def08a730c83753764b6bd1b263bb0744cb5b7942549b6694d7d34b6585b92",
+  "sema_ref": "Falsification#20de",
+  "sema_stub": "20de",
   "failure_modes": [
-    "Auxiliary blame: the prediction rested on a background assumption, so the failed observation falsifies the bundle rather than the hypothesis.",
+    "Auxiliary blame: the prediction rested on an unnamed or unsupported background assumption, so the observation refutes the bundle and a sound hypothesis may be discarded.",
     "Bad observation: the measurement was wrong, and a sound hypothesis is discarded."
   ],
   "dependencies": {
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
-      "incongruity": "sema:Incongruity#mh:SHA-256:59cadf13d6e8526dfba14c740d96dc68ba6d333ae64789a8caf44c44be575aab",
-      "observe": "sema:Observe#mh:SHA-256:ba494a109d1be75526c61ae323b12353ec40eb715fb22d8c3c61d8bed68c52a3"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879"
     }
   },
   "sema_layer": "Mind",

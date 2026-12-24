@@ -8,13 +8,14 @@
     "Evaluator Capture: Generator learns to game the evaluator's criteria."
   ],
   "invariants": [
-    "Evaluate each proposal and stop at first approval or after max_iterations evaluations, whichever comes first.",
-    "Keep the best observed candidate including the baseline under fixed scoring criteria and direction."
+    "Evaluate each proposal and stop at first approval or after max_iterations proposals have been evaluated, whichever comes first.",
+    "Before each proposal after the first, give the generator the evaluator's feedback on an earlier candidate.",
+    "Fix the scoring criteria, their direction and the approval rule for the run, and keep the best observed candidate including the baseline."
   ],
   "preconditions": [
     "Initial solution",
     "Modification operator",
-    "Scoring function"
+    "Scoring function and approval rule"
   ],
   "postconditions": [
     "Report the best candidate and identify any approved candidate. If the limit is reached without approval, report that outcome explicitly."
@@ -31,11 +32,16 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "My editor scores each draft against a fixed rubric, and I revise until it passes.",
+      "One model writes code while another grades it and sends feedback for the next attempt.",
+      "Each revision scores higher, but the writer is just learning to please the grader."
     ]
   },
-  "sema_id": "sema:EvaluatorOptimizer#mh:SHA-256:71b79751bc565b883f787991a3cc2d201856de0d4a4777a8e6fe91060d0697c1",
-  "sema_ref": "EvaluatorOptimizer#71b7",
-  "sema_stub": "71b7",
+  "sema_id": "sema:EvaluatorOptimizer#mh:SHA-256:94624579a1d98fc51d191deed10d05cb431bc88fa7d3409ede1143050a5bff07",
+  "sema_ref": "EvaluatorOptimizer#9462",
+  "sema_stub": "9462",
   "signature": [
     "Optimize(Solution)"
   ],
@@ -44,17 +50,17 @@
       "name": "max_iterations",
       "type": "Integer",
       "range": "[1, \u221e)",
-      "description": "Maximum number of evaluations in this run."
+      "description": "Maximum number of proposals evaluated in this run. Scoring the baseline does not count."
     }
   ],
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "criteria": "sema:Criteria#mh:SHA-256:70198d8c516022c2a3b6ed51cb945dd642ad7e665b75ab65ecf454723857dde4",
-      "loop": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
-      "meta_check": "sema:MetaCheck#mh:SHA-256:c7fe875e63e679a7ee70239ddcf6fd9c35be9a0d9deefe9e44b17b967cb9ab9c",
-      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "meta_check": "sema:MetaCheck#mh:SHA-256:6921b55efa6c2426fe61974a4801badbe4efc59fa46330ded153d25325e01b91",
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

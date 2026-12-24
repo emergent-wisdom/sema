@@ -1,7 +1,7 @@
 {
   "handle": "Result",
   "mechanism": "An operation outcome recording status, stop reason, any outputs such as a {{solution}}, and any {{metric_reading}} records. A failed operation can yield no output.",
-  "gloss": "The output of agentic transformation",
+  "gloss": "The recorded outcome of an operation",
   "failure_modes": [
     "Partial Result: Output is incomplete but presented as complete.",
     "Hallucinated Result: Output claims to solve the task but doesn't.",
@@ -24,11 +24,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The repair shop returned my laptop without saying whether the fix worked.",
+      "A job stopped early, and I need its status, stop reason and any output.",
+      "The agent handed over half the data as if the run had completed."
     ]
   },
-  "sema_id": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
-  "sema_ref": "Result#593c",
-  "sema_stub": "593c",
+  "sema_id": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071",
+  "sema_ref": "Result#f6bd",
+  "sema_stub": "f6bd",
   "data_schema": {
     "type": "object",
     "required": [
@@ -41,8 +46,10 @@
         "enum": [
           "Success",
           "Partial",
-          "Failure"
-        ]
+          "Failure",
+          "Unknown"
+        ],
+        "description": "Unknown means the recorder could not establish whether the operation took effect."
       },
       "stop_reason": {
         "type": "string",
@@ -51,9 +58,11 @@
           "Budget",
           "Quality",
           "Error",
-          "Timeout"
+          "Timeout",
+          "Cancelled",
+          "Refused"
         ],
-        "description": "Why execution terminated"
+        "description": "Why the operation stopped or never ran"
       },
       "outputs": {
         "description": "Produced artifacts \u2014 optional; a failed Result may yield none"
@@ -82,8 +91,8 @@
   },
   "dependencies": {
     "references": {
-      "metric_reading": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "metric_reading": "sema:MetricReading#mh:SHA-256:72d2da468ff070dca387940d57db9081c3ae94671b39312f7846f39ef42c0585",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Infrastructure",

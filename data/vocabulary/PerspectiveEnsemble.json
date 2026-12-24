@@ -1,30 +1,32 @@
 {
   "handle": "PerspectiveEnsemble",
-  "mechanism": "An {{agent}} simulates distinct personas debating a {{problem}} from predefined viewpoints. Give each an independent first round. Use {{steelman_check}} on opposing arguments and form a {{synthesis}} from their interaction. For comparable ratings the agent can use {{aggregate}}.",
-  "gloss": "Simulating diverse experts",
+  "mechanism": "An {{agent}} simulates distinct personas debating a {{problem}} from predefined viewpoints. Give each an independent first round. In later rounds personas can answer one another and change their conclusions. Use {{steelman_check}} on opposing arguments and form a {{synthesis}} from their contributions. For comparable ratings the agent can use {{aggregate}}.",
+  "gloss": "Examine a problem through several distinct simulated viewpoints",
   "failure_modes": [
-    "Strawman Waltz: Personas agree too easily (Fabricated consensus).",
-    "Role Drift: Personas lose their specific stance over long {{context}} windows."
+    "Personas agree after weak opposition, with no argument or evidence to explain the change.",
+    "Personas lose or exchange their assigned viewpoints as the {{context}} grows.",
+    "Restatements of one view are counted as separate perspectives.",
+    "Agreement among personas simulated by one {{agent}} is reported as confirmation from independent experts."
   ],
   "invariants": [
-    "In every round, cosine similarity between the outputs of each distinct pair of personas is below 0.6 under the declared representation.",
-    "Independence: Personas cannot see peer outputs in Round 1"
+    "Each persona argues from its assigned viewpoint. A changed conclusion names the argument or evidence behind it.",
+    "Each persona makes its first contribution before seeing peer outputs. Keep those contributions distinguishable for comparison."
   ],
   "preconditions": [
-    "A persona set with pre-defined, mutually distinct viewpoints"
+    "Each predefined viewpoint brings a distinct concern, assumption or value relevant to the {{problem}}."
   ],
   "parameters": [
     {
       "name": "personas",
       "type": "List[String]",
-      "range": "[3, 7]",
+      "range": "at least 2 distinct viewpoints",
       "description": "Distinct viewpoints"
     },
     {
       "name": "rounds",
       "type": "Integer",
-      "range": "[1, 5]",
-      "description": "Debate turns"
+      "range": "positive integers",
+      "description": "Rounds of contribution, including the independent first round"
     }
   ],
   "_meta": {
@@ -44,19 +46,27 @@
     ],
     "related": [
       "Crossborn"
+    ],
+    "situations": [
+      "How would a tenant, a landlord and a neighbor each see this dispute?",
+      "One model plays security, finance and customer roles to argue over a launch plan.",
+      "The imaginary expert panel all agreed immediately, and we treated it as independent confirmation."
     ]
   },
-  "sema_id": "sema:PerspectiveEnsemble#mh:SHA-256:0c29697aa4987012752a9efc262a7cf5bea180518dc5357c63477425a4e05272",
-  "sema_ref": "PerspectiveEnsemble#0c29",
-  "sema_stub": "0c29",
+  "sema_id": "sema:PerspectiveEnsemble#mh:SHA-256:a02d8343895a01a005de8f177a30a54ed91a80b06c088280377e3d29fc558741",
+  "sema_ref": "PerspectiveEnsemble#a02d",
+  "sema_stub": "a02d",
+  "postconditions": [
+    "The result identifies substantive agreements and any remaining differences."
+  ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     }
   },
   "sema_layer": "Mind",

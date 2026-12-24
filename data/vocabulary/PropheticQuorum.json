@@ -11,7 +11,7 @@
     "The fraction of distinct prediction participants reporting the chosen outcome must reach prediction_threshold. Confidence weights cannot replace this headcount."
   ],
   "preconditions": [
-    "At least two participants share the proposal, forecast horizon and a declared test for matching outcomes."
+    "At least two participants share the proposal, forecast horizon and a declared test for matching outcomes. The test distinguishes the consequences that the desirability vote will weigh."
   ],
   "parameters": [
     {
@@ -46,20 +46,25 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "We're fighting over the new curfew but don't even agree what it would cause.",
+      "Do the agents expect the same outcome before voting on whether they want it?",
+      "The committee approved the investment, though members each pictured a completely different result."
     ]
   },
-  "sema_id": "sema:PropheticQuorum#mh:SHA-256:9dd09fa11bfe77cb48f5bd2da1238332e7c29fa57e612aac584ef1cafca248a4",
-  "sema_ref": "PropheticQuorum#9dd0",
-  "sema_stub": "9dd0",
+  "sema_id": "sema:PropheticQuorum#mh:SHA-256:2793ec3eb63cf834a37c1d5c15cb34fb43c93150f1bb037048f2f914feba14c7",
+  "sema_ref": "PropheticQuorum#2793",
+  "sema_stub": "2793",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:4b08ffb293eb45100d86c64856927b25619830948a5ec0e198d435c1e215c66d",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6",
-      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:47ae89b89b84162358321194b83a3f8ff61e9c41ecacd52e70f1a9b26432634a",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "vote": "sema:Vote#mh:SHA-256:78c8726742c36ed3e8ab35f24afa7a4ceddd5bd1f50fc784ca486ccc33ca195f"
     }
   },
   "sema_layer": "Society",

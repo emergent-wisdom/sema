@@ -5,10 +5,10 @@
   "invariants": [
     "Identify the requested object independently of the default used to route the operation.",
     "Proceed only on a unique resolution on both sides and agreement on scope and identity.",
-    "A reference valid only in a particular view expires when that view changes. If the binding can change, verify it at the point of use or withhold the operation."
+    "A reference valid only in a particular view expires when that view changes. If the binding can change, hold it fixed through the operation or verify it at each use. Withhold or stop the operation when neither is possible."
   ],
   "postconditions": [
-    "Report the bound target or the reason the operation was withheld."
+    "Report the bound target or the reason the operation was withheld or stopped."
   ],
   "failure_modes": [
     "An operator confirms the destination by reading back the same default that selected it.",
@@ -20,11 +20,16 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "Am I about to delete the right file, or one with a similar name?",
+      "The agent's migration may run against production because the default connection points there.",
+      "The list reordered after I looked, so item three is now someone else's record."
+    ]
   },
-  "sema_id": "sema:TargetBinding#mh:SHA-256:11c216841ef5cb119b2bbd181da835a7b59775327b9665220441208d258734db",
-  "sema_ref": "TargetBinding#11c2",
-  "sema_stub": "11c2",
+  "sema_id": "sema:TargetBinding#mh:SHA-256:3f5e91c22449c2c0e5b86af3942177b16ca79c32f953ec997457f36ee1e33951",
+  "sema_ref": "TargetBinding#3f5e",
+  "sema_stub": "3f5e",
   "sema_layer": "Infrastructure",
   "sema_category": "Verification"
 }

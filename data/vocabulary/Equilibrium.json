@@ -17,18 +17,23 @@
     "supersedes": [
       "sema:Equilibrium#mh:SHA-256:bc8538ba0df944bb075946160a4b75f60a3a74b434090952b23ee718805ce88c",
       "sema:Equilibrium#mh:SHA-256:4f036318bc81500ad159994d9ab7efbec87883eccecb18e64ede15cde3e099d2"
+    ],
+    "situations": [
+      "The tea has reached room temperature and will stay there unless something disturbs it.",
+      "The agents' bids have settled at prices where nobody's next update changes anything.",
+      "The numbers barely moved this week, so we wrongly assumed they had settled for good."
     ]
   },
-  "sema_id": "sema:Equilibrium#mh:SHA-256:2e2af6f07751b4c8bfc0cebdb7a8435d256c0df5d98a173fb10602a61715151c",
-  "sema_ref": "Equilibrium#2e2a",
-  "sema_stub": "2e2a",
+  "sema_id": "sema:Equilibrium#mh:SHA-256:c669e01ebc05b986eef3ddb2cb8e857e5020b88494a61a4871d29755cafc30c4",
+  "sema_ref": "Equilibrium#c669",
+  "sema_stub": "c669",
   "failure_modes": [
     "Transient mistaken for equilibrium: a slow-moving state is read as settled.",
     "Stability inferred from occupancy: the system sits here, so it is assumed to return here."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Physics",

@@ -4,7 +4,7 @@
   "gloss": "Recorded commitment to one available option",
   "invariants": [
     "Selection: Must choose exactly one option from the available set.",
-    "Revision: a changed commitment requires a new Decision."
+    "A changed commitment is recorded in a new Decision that names the one it replaces. The earlier record stays as written."
   ],
   "_meta": {
     "ring": 1,
@@ -24,6 +24,11 @@
       "Hearshift",
       "Reasonbridge",
       "Reasoncommons"
+    ],
+    "situations": [
+      "We've compared three schools, and now we need to settle on one and note when.",
+      "The log should show which deployment option was chosen and at what time.",
+      "Someone switched vendors by editing the old minutes, so the original choice vanished."
     ]
   },
   "data_schema": {
@@ -46,15 +51,20 @@
       },
       "reviewer": {
         "type": "string"
+      },
+      "supersedes": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Reference to the Decision this one replaces. Required when a commitment is changed."
       }
     }
   },
-  "sema_id": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f",
-  "sema_ref": "Decision#cf4a",
-  "sema_stub": "cf4a",
+  "sema_id": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+  "sema_ref": "Decision#ff05",
+  "sema_stub": "ff05",
   "dependencies": {
     "references": {
-      "option": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0"
+      "option": "sema:Option#mh:SHA-256:a8a31784bae571325b5d0e9b70529b61159e62722d471550f5603401bd4d1a89"
     }
   },
   "sema_layer": "Infrastructure",

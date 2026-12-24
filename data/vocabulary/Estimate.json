@@ -9,12 +9,12 @@
     "Overconfidence: intervals narrower than the evidence supports.",
     "Anchoring: estimates biased by irrelevant prior information.",
     "Planning Fallacy: systematic underestimation of time and cost.",
-    "Allowance exhausted: returns a wide interval a caller may read as a point estimate."
+    "Allowance exhausted: an interval from unfinished estimation is read as a finished forecast or collapsed to a point."
   ],
   "invariants": [
     "The interval has ordered endpoints in the same cost unit and states the coverage it claims.",
     "The estimate names its reference class, or records that it had none.",
-    "The estimator is given its allowance from {{budget}} before starting, and returns on reaching it."
+    "The estimator is given its allowance from {{budget}} before starting, and stops and returns on reaching it. An estimate cut short by the allowance says so."
   ],
   "_meta": {
     "tier": 1,
@@ -29,11 +29,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "How much will the kitchen renovation cost, and how wide should the range be?",
+      "Before bidding, the agent needs a forecast of tokens and hours the job will take.",
+      "We always think projects will finish sooner and cheaper than similar ones actually did."
     ]
   },
-  "sema_ref": "Estimate#c634",
-  "sema_id": "sema:Estimate#mh:SHA-256:c6348935ecfc2ceeec521acccec80d7c4df004f02daeefedbd7b0885b1d4f0a3",
-  "sema_stub": "c634",
+  "sema_ref": "Estimate#de16",
+  "sema_id": "sema:Estimate#mh:SHA-256:de163f1b2449a29cc9b36b01d1a8ae318da81d960da0278d4346c27c27197354",
+  "sema_stub": "de16",
   "parameters": [
     {
       "name": "estimation_allowance",
@@ -50,17 +55,17 @@
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "bid": "sema:Bid#mh:SHA-256:30eb1f7dc2d9ca4605692ce5db627864cfe00ff88dde54fc559f9c6c57313551",
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "heuristic_snap": "sema:HeuristicSnap#mh:SHA-256:5e0feab4b0bb569947bdf6499b27ddd91e0e797ca7677b7f3da11b507ac0a125",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "bid": "sema:Bid#mh:SHA-256:77de079cf90471d2df2b1994abefbeba6fc597079e7c6d981a58ba3b1d2aba50",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "heuristic_snap": "sema:HeuristicSnap#mh:SHA-256:43b6a012fa6789add21178347dd80f7576ffb9fef46ed2672ffddf04c353f1a8",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

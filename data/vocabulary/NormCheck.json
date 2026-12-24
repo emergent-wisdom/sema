@@ -1,19 +1,19 @@
 {
   "handle": "NormCheck",
-  "mechanism": "Apply {{check}} to a descriptive {{datum}}, for example text from {{prophet_fan_out}}. Identify normative adjectives under the declared sensitivity. Apply action_on_detect to findings. Keep a {{value}} judgment by a {{normative_judge}} separate.",
+  "mechanism": "Apply {{check}} to a descriptive {{datum}}, for example text from {{prophet_fan_out}}. Identify normative language that the text uses in its own voice, under the declared sensitivity. Apply action_on_detect to findings. Keep a {{value}} judgment by a {{normative_judge}} separate.",
   "gloss": "Check descriptive text for detected normative language",
   "failure_modes": [
     "Strips relevant safety warnings that were actually factual."
   ],
   "invariants": [
-    "Fact Preservation: under Rewrite, the rewritten text preserves every causal claim of the input.",
-    "Neutral Tone: no text passes as certified descriptive while carrying a detected normative adjective."
+    "A rewrite preserves each factual claim of the input, including causal claims and warnings, and adds none.",
+    "Do not certify text as descriptive while it carries detected normative language in its own voice. An identified attribution reports someone else\u2019s judgment. Clearing such a report does not establish that the attribution is accurate."
   ],
   "preconditions": [
     "Text claims to be descriptive"
   ],
   "postconditions": [
-    "Report the disposition as marked, rejected or cleared for the detected language. Identify any rewritten version that was checked."
+    "Report the disposition as marked, rejected or cleared and state which kinds of language were checked. Identify any rewritten version that was checked."
   ],
   "parameters": [
     {
@@ -43,21 +43,26 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "My news report was meant to be neutral, but words like reckless slipped in.",
+      "A forecasting agent's scenario summaries keep hinting at which outcome is preferable.",
+      "The neutrality edit removed a factual safety warning because it sounded judgmental."
     ]
   },
-  "sema_id": "sema:NormCheck#mh:SHA-256:eb4c02b8ac47e2ea7b1930f0ed923c600648dfea96c2c24743215477164ea7b8",
-  "sema_ref": "NormCheck#eb4c",
-  "sema_stub": "eb4c",
+  "sema_id": "sema:NormCheck#mh:SHA-256:d47ba26cc3ca3d01cf15b91b38c729cdd0bc2f477300a22f5e202d921f703d4b",
+  "sema_ref": "NormCheck#d47b",
+  "sema_stub": "d47b",
   "signature": [
     "Check(Datum)"
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:2387acae31b4ccaaeb2d8d5412e65233b01ee99659eec399d91c21eda3df49c8",
-      "datum": "sema:Datum#mh:SHA-256:f2c13f5f68cf05a7bf909a645e323470c169b04147f8b3cfa6aef8a2f73858e4",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:438049f2cb2cafa403090c31a677570996f7cb355ed0f91532cb632addd9ada2",
-      "prophet_fan_out": "sema:ProphetFanOut#mh:SHA-256:8711a210c6c58ed39519c2b470b5dde7b20dc5175dd903764105ba37360776cc",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+      "prophet_fan_out": "sema:ProphetFanOut#mh:SHA-256:92e9ce0b998072d17b70ec6987bd969785108febfe84dbaa516fea0a0c4a5332",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

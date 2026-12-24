@@ -1,6 +1,6 @@
 {
   "handle": "UptakeOverTimestamp",
-  "mechanism": "Compare candidates for the same concept by a declared measure of uptake on a common basis. Use observed coordination as in {{uptake_as_ground}} or name the proxy used. Return the maximum, reporting ties or applying a declared tie rule independent of registration date.",
+  "mechanism": "Compare candidates for the same concept by a declared measure of uptake on a common basis. Use observed coordination as in {{uptake_as_ground}} or name the proxy used. Return the maximum and report any tie, even when a declared tie rule independent of registration date settles it.",
   "gloss": "Usage determines canonical status, not who minted first",
   "failure_modes": [
     "Network effects entrench a heavily used variant despite a better alternative.",
@@ -11,11 +11,11 @@
     "Creation date is not a factor in ranking."
   ],
   "preconditions": [
-    "Multiple patterns exist for similar concepts",
+    "Multiple candidates have been judged to express the same concept.",
     "The same uptake metric, scope and observation window apply to all candidates."
   ],
   "postconditions": [
-    "Identify the highest-ranked candidate or the unresolved set of co-leaders.",
+    "Identify the highest-ranked candidate or the unresolved set of co-leaders. State when a tie rule made the choice.",
     "Every candidate with lower uptake ranks below the maximum."
   ],
   "_meta": {
@@ -30,14 +30,19 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Everyone uses the newer nickname for the park, so is the original name still official?",
+      "Two agents defined the same concept, and the later version is the one everybody references.",
+      "The first person to register the term claims ownership, though nobody uses their version."
     ]
   },
-  "sema_id": "sema:UptakeOverTimestamp#mh:SHA-256:45e6719c47a7efa6571ae7849ef01468039e8ac3633bbfb471f014bc919ffbf6",
-  "sema_ref": "UptakeOverTimestamp#45e6",
-  "sema_stub": "45e6",
+  "sema_id": "sema:UptakeOverTimestamp#mh:SHA-256:6ec360acdb7a971f08121db0127506b0e410e25ca9da519751b6c3533e2cf93d",
+  "sema_ref": "UptakeOverTimestamp#6ec3",
+  "sema_stub": "6ec3",
   "dependencies": {
     "references": {
-      "uptake_as_ground": "sema:UptakeAsGround#mh:SHA-256:756f4cfd6795740cc2511af578e28f22aafa94cb7eece84051ae92c4ff16e1a6"
+      "uptake_as_ground": "sema:UptakeAsGround#mh:SHA-256:e818890d342534ccfd8c692526c8f6275c32c955d66e99f461934cca78e47342"
     }
   },
   "sema_layer": "Society",

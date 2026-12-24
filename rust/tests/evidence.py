@@ -168,6 +168,11 @@ def exercise(binary, cwd):
                 reject(readings=[a, b, c, d, {**d, field: altered}])
             reject(readings=[a, b, c, observe("D", at_ms=policy["deadline_ms"])])
             reject(variant_sha256="0" * 64)
+            # The previous scope used the same six inputs and predicate. A
+            # peer still has to agree to the exact reviewed interpretation.
+            reject(
+                variant_sha256="4c8e0ac2ef3baa73ce90dddf88296d1597b11b56f9e515dc8999e402d42410a1"
+            )
             reject(ref="EffectBarrier")
             reject(run="old")
             reject(target="other-dock")

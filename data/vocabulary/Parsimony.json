@@ -1,8 +1,9 @@
 {
   "handle": "Parsimony",
-  "mechanism": "Use {{judge}} to assess the {{topology}} of a candidate against a stated function. Establish that the baseline performs it. Remove a component and reassess that same function under comparable conditions.",
+  "mechanism": "Use {{judge}} to assess the {{topology}} of a candidate against a stated function. Establish that the baseline performs it. Remove a component or a group of components and reassess that same function under comparable conditions.",
   "invariants": [
-    "Claim individual necessity only when the baseline performs the stated function and removing that component alone prevents it."
+    "Claim individual necessity only when the baseline performs the stated function and removing that component alone prevents it.",
+    "Claim that a component or group can be removed only when the baseline performs the stated function and it survives removal of exactly that component or group. Limit the claim to the conditions tested."
   ],
   "signature": [
     "Judge(Topology)"
@@ -19,11 +20,16 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Does this recipe still work if I leave out three of the ingredients?",
+      "Which agents in this pipeline could be dropped without losing what it does?",
+      "Each backup seemed unnecessary alone, but removing both broke the system."
     ]
   },
-  "sema_id": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
-  "sema_ref": "Parsimony#42ac",
-  "sema_stub": "42ac",
+  "sema_id": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894",
+  "sema_ref": "Parsimony#19a4",
+  "sema_stub": "19a4",
   "gloss": "Assess structural necessity by removing components",
   "failure_modes": [
     "Joint necessity missed: a set individually redundant and jointly required passes component-wise ablation.",
@@ -31,8 +37,8 @@
   ],
   "dependencies": {
     "references": {
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Mind",

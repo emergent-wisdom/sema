@@ -76,20 +76,25 @@
     ],
     "related": [
       "Reachsense"
+    ],
+    "situations": [
+      "We're renovating the kitchen and need to know what happens first, next and last.",
+      "An agent must lay out dependent deployment steps before touching anything.",
+      "The painters were scheduled before the plasterers, so everything had to be redone."
     ]
   },
-  "sema_id": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b",
-  "sema_ref": "Plan#0915",
-  "sema_stub": "0915",
+  "sema_id": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8",
+  "sema_ref": "Plan#17a9",
+  "sema_stub": "17a9",
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "goal": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
-      "risk": "sema:Risk#mh:SHA-256:053a8258618c0384c2d01bc7590be81d502b4e06c763c8473d1bddb81941f5c0",
-      "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "step": "sema:Step#mh:SHA-256:f08d54b62c071c570491bd6d77f4bccac13fb4ba85722881b7ee96e2f1774082",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "risk": "sema:Risk#mh:SHA-256:985d00033853d71e6c4ef98759e5dd6388fb410cbf59b4df7c46a7ccae3355d1",
+      "sequence": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "step": "sema:Step#mh:SHA-256:1b8b22dd665cf47a750de51d8017469ea0a7a2ecdd69e2868ea6aed7352fd5b5",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

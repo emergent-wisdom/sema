@@ -27,6 +27,11 @@
     ],
     "supersedes": [
       "sema:Boolean#mh:SHA-256:981efb73fe1629d491f83db8c4b9bbc05284d7ddb76e71222d83be8d2176d9be"
+    ],
+    "situations": [
+      "Is the door locked, yes or no, with nothing in between?",
+      "The schema validator should answer only valid or invalid for each payload.",
+      "Our yes-or-no field has nowhere to record 'we don't know yet'."
     ]
   },
   "sema_id": "sema:Boolean#mh:SHA-256:c6c06a0c39aa25693da5632cdccba62051fad67009b89bd210d4a56ba0d82a26",

@@ -1,6 +1,6 @@
 """Lower the pinned Claims edition to a data-only tree and total Rattle questions.
 
-The 642 existing profiles call their original compiled predicates. Additional
+The 643 existing profiles call their original compiled predicates. Additional
 claims get separate crates, AnTT contracts, both examples and negative tests.
 No part of a remote message is compiled. CI compares every tree to the Rust
 compiler's export and checks the AnTT expressions independently in Lean.
@@ -172,7 +172,7 @@ def edition():
             extra.append(variant(rule, program, len(extra)))
         programs.append(dict(rule=rule, program=program, route=route))
     require(
-        len(programs) == 815 and len(links) == 876 and len(extra) == 173, "Wrong edition counts"
+        len(programs) == 816 and len(links) == 877 and len(extra) == 173, "Wrong edition counts"
     )
     require(len({x["variant"]["function"] for x in extra}) == len(extra), "Duplicate function")
     for link, raw in zip(links, (ROOT / "bootstrap.jsonl").read_bytes().splitlines(), strict=True):

@@ -170,6 +170,23 @@ impl Library {
         Err("Unknown claim".to_string())
     }
 
+    // Editorial examples and limits are read only on request. They never
+    // supply a predicate, determine a result or authorize an action.
+    fn review(&self, reference: &str) -> Answer {
+        let entry = self.get(reference)?;
+        let reviews = table("claim-reviews.jsonl", dispatch::CLAIM_REVIEWS_DIGEST)?;
+        for line in reviews.lines() {
+            let item = parse(line).ok_or("Malformed claim review")?;
+            if field(&item, "claim") == field(&entry.rule, "id") {
+                if let Value::Obj(mut fields) = item {
+                    fields.push(("scope".to_string(), string(field(&entry.rule, "scope"))));
+                    return Ok(Value::Obj(fields).encode());
+                }
+            }
+        }
+        Err("Missing claim review".to_string())
+    }
+
     fn lookup(&self, reference: &str) -> Answer {
         let entry = self.get(reference)?;
         let mut links = Vec::new();
@@ -304,7 +321,7 @@ impl Library {
 
 pub fn cli(args: &[String]) -> Result<(), String> {
     if args.is_empty() || (args.len() == 1 && matches!(args[0].as_str(), "help" | "--help" | "-h")) {
-        println!("Sema Claims · demo | stats | list | for WORD | lookup CLAIM | check JSON | replay JSON");
+        println!("Sema Claims · demo | stats | list | for WORD | lookup CLAIM | review CLAIM | check JSON | replay JSON");
         println!("Use - for JSON on stdin. The claim alone never authenticates inputs or authorizes actions.");
         return Ok(());
     }
@@ -345,6 +362,7 @@ pub fn cli(args: &[String]) -> Result<(), String> {
         match cmd {
             "for" => library.for_word(arg)?,
             "lookup" => library.lookup(arg)?,
+            "review" => library.review(arg)?,
             "check" | "replay" => {
                 let mut buf = String::new();
                 if arg == "-" {

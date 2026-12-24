@@ -8,12 +8,11 @@
     "Complexity Overhead: The cost of mapping outweighs the gain in solution quality."
   ],
   "invariants": [
-    "Analogy Coherence: The mapping between domains must be structurally consistent.",
-    "Accept a {{solution}} only after rechecking every original constraint and finding them all satisfied."
+    "Name the relations the transfer preserves and check them again on return to the original domain.",
+    "Accept a {{solution}} only after rechecking every original constraint and finding them all satisfied. Score it by the original objective."
   ],
   "preconditions": [
-    "Hard problem (Local Optimum reached)",
-    "Available Analogy/Frame"
+    "The original objective and constraints are stated before the transfer begins."
   ],
   "postconditions": [
     "Report the transferred candidate and its evaluation or state that no valid transfer was found.",
@@ -35,25 +34,30 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Could the way ants find food help us plan better delivery routes?",
+      "An agent recasts scheduling as heat flow, solves that, then maps the answer back.",
+      "The nature-inspired design was elegant but broke a requirement of the actual building."
     ]
   },
-  "sema_id": "sema:LateralOptimization#mh:SHA-256:6723e8d1ea03736c7f26ad2e486714d361feda2bd8000f0e59a01441f15d9465",
-  "sema_ref": "LateralOptimization#6723",
-  "sema_stub": "6723",
+  "sema_id": "sema:LateralOptimization#mh:SHA-256:1101d95962c2cdf92f368adef2c1e35a8e91ca728e11efd8f9742dbb19787597",
+  "sema_ref": "LateralOptimization#1101",
+  "sema_stub": "1101",
   "signature": [
     "Optimize(Solution)"
   ],
   "dependencies": {
     "composes_with": {
-      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
-      "reframe": "sema:Reframe#mh:SHA-256:3c0a3d88538916bb3e358b51e55455ad84766a5e9db2fee9853d0af1a40878e2",
-      "translate": "sema:Translate#mh:SHA-256:3b9e1727fcd8841dc89b31c11b854406519441b0dd263199b1cc5e3bc0564f25"
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf"
     },
     "references": {
-      "creative": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "creative": "sema:Creative#mh:SHA-256:67cb02386fbfa3edb366eb5ed4b0f22bd4588d48fd71362bf1d6550d43cba2d8",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

@@ -3,9 +3,9 @@
   "mechanism": "At layer 0 check reusable records. On a miss examine coherence with prior findings, then use {{conceptual_decomposition}} to separate testable statements, provenance, internal consistency, external correspondence and counterevidence. Further layers consult specialists and gather primary evidence. Use {{marginal_value_rule}} to choose depth and {{validate}} at each typed boundary. Store qualified findings as records distinct from reusable checking procedures.",
   "gloss": "Check factual claims in layers and reuse applicable evidence records",
   "invariants": [
-    "Layer-blind composition: Solvers within a layer do not see each other's outputs until they compose at a typed boundary \u2014 no suppression of scrutiny by a strong signal on a parallel axis.",
-    "Accretion: a claim that survives deep verification enters the Layer-0 cache as a content-addressed record of the claim, its verification provenance and its boundary conditions. A record whose verdict no longer qualifies stays as history and is not reused.",
-    "Reuse a verdict only for the same proposition, under compatible conditions, scope, validity period and accepted provenance with no known superseding evidence. Reassess any ineligible case.",
+    "Solvers within a layer do not see each other's outputs until they compose at a typed boundary.",
+    "A finding that completes deep verification, whether it supports or refutes the claim, enters the Layer-0 cache as a content-addressed record of the claim, the verdict, its verification provenance and its boundary conditions. A record whose verdict no longer qualifies stays as history and is not reused.",
+    "Reuse a verdict only for the same proposition, under compatible conditions, scope, validity period and accepted provenance with no known superseding evidence. Reassess any ineligible case. Reuse adds no new support for the claim.",
     "Resolve an eligible match at layer 0. Otherwise route to further review under {{marginal_value_rule}}, reporting any shortfall if review cannot proceed.",
     "Typed outcome: a check may stop without a verdict, and its typed output then reports the warrant deficit, the support still missing, not proof that the claim is false."
   ],
@@ -24,16 +24,25 @@
       "sema:TruthseekingProtocol#mh:SHA-256:9f5ad2c0f22e1e623e5f289f0ff8bb1b909d7cc3ee0a758feb6e5ee408ad044b",
       "sema:TruthseekingProtocol#mh:SHA-256:8e4f01c73a2bb4e0989ceb100c74c4703a99437fbc55fc1d5cb4238bcd257c30"
     ],
-    "caution": "Reusing an inapplicable or outdated verdict can spread an error. Recheck the proposition, validity period, scope and provenance of each match."
+    "caution": "Reusing an inapplicable or outdated verdict can spread an error. Recheck the proposition, validity period, scope and provenance of each match.",
+    "situations": [
+      "Has someone already fact-checked this viral claim, and does that verdict still apply?",
+      "How deeply should an agent investigate this claim after finding no earlier verdict?",
+      "Three fact-checkers agreed, but all of them relied on the same article."
+    ]
   },
-  "sema_id": "sema:TruthseekingProtocol#mh:SHA-256:74d513f373bdb3037d624328c55984f8bec0e1b8983e04ad0844bc14f1f419e4",
-  "sema_ref": "TruthseekingProtocol#74d5",
-  "sema_stub": "74d5",
+  "sema_id": "sema:TruthseekingProtocol#mh:SHA-256:8ba18bd714d7cb73f3051cd4166ed281b5d0ce48881722bf7706cf58d138ecd4",
+  "sema_ref": "TruthseekingProtocol#8ba1",
+  "sema_stub": "8ba1",
+  "failure_modes": [
+    "A wrong verdict stays eligible within its recorded scope and settles every later check of the same claim until superseding evidence is found.",
+    "Separate solvers rely on the same record or source and their agreement is counted as independent support."
+  ],
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:d8e633cf6de5c71df2d5176fdcaaa5a964dd0895b55e50258b135e99e68c27bf",
-      "validate": "sema:Validate#mh:SHA-256:3baa4caaf0d6ea86b170fc4cff6ec2a9982fadb62b425b11e57f1a5e5bbbebb4"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

@@ -4,12 +4,14 @@
   "mechanism": "Several directions keep drawing on a shared supply of effort or attention, and the allocation becomes too fragmented to sustain the progress each requires. Activity can continue in every direction while advancement stalls across the set. Switching and restarting can deepen the shortage but are not essential: even perfectly efficient allocation can be spread too thin. A single stalled direction, a short gap in visible output, or broad exploration that yields comparative learning is not an instance.",
   "invariants": [
     "Several directions compete for a shared capacity.",
-    "Over the interval considered, none of them receives enough of it to advance."
+    "Over the interval considered, none of them receives enough of it to advance.",
+    "Concentrated on fewer of them, the same capacity could advance at least one."
   ],
   "failure_modes": [
     "Latency read as dispersal: directions waiting on an external dependency, or developing out of sight, are taken to be starved.",
     "Exploration read as dispersal: a broad portfolio that is producing comparative learning is taken to be scattered.",
-    "Person read as cause: dispersal is taken to show low ability or motivation."
+    "Person read as cause: dispersal is taken to show low ability or motivation.",
+    "Shortage is read as dispersal when the shared capacity could not advance even one direction."
   ],
   "_meta": {
     "path": [
@@ -23,11 +25,19 @@
       "Prioritize",
       "ComputeBudget"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Aimscatter#mh:SHA-256:ded33011881ccc15c376a842d8b9d6627ae76264cf1a80517bb3ef1fe5ec66fa"
+    ],
+    "situations": [
+      "I'm learning guitar, coding and pottery at once and getting nowhere in any of them.",
+      "An agent splits its compute across ten goals, and none gets enough to progress.",
+      "The team has too many simultaneous priorities, yet people blame their motivation."
+    ]
   },
-  "sema_id": "sema:Aimscatter#mh:SHA-256:ded33011881ccc15c376a842d8b9d6627ae76264cf1a80517bb3ef1fe5ec66fa",
-  "sema_ref": "Aimscatter#ded3",
-  "sema_stub": "ded3",
+  "sema_id": "sema:Aimscatter#mh:SHA-256:3320e2ace10346da711759f540da075713809308b667255921c4db363a7c7557",
+  "sema_ref": "Aimscatter#3320",
+  "sema_stub": "3320",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

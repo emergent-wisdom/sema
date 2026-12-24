@@ -3,13 +3,14 @@
   "mechanism": "For each request, put a reminder of the applicable role, goal and {{constraint}}s in the active {{context}} before processing it.",
   "gloss": "Restate current constraints before each response",
   "failure_modes": [
-    "{{context}} Dilution: Long conversations push reminder out of effective context window.",
+    "{{context}} Dilution: Material added after the reminder pushes it out of the effective context window before the response is complete.",
     "The recipient ignores the reminder or follows a conflicting instruction.",
-    "Token Overhead: Repeated reminders consume context budget."
+    "Token Overhead: Repeated reminders consume context budget.",
+    "A limit changes and the reminder keeps restating the earlier one."
   ],
   "invariants": [
-    "Consistent Application: Reminder applied to every user turn",
-    "State the applicable operational limits explicitly, including any concrete prohibitions.",
+    "Give the reminder for every request, whoever or whatever sends it.",
+    "State explicitly the operational limits in force for that request, including any concrete prohibitions.",
     "Include the reminder where the recipient can use it before responding."
   ],
   "_meta": {
@@ -24,15 +25,20 @@
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Our committee reads out its spending limits before taking each item.",
+      "In long chats the assistant gradually forgets its role and what it must not do.",
+      "The limit changed last week, but the repeated briefing still states the old one."
     ]
   },
-  "sema_id": "sema:SelfReminder#mh:SHA-256:52898f965d7c02eac45df26c5664484355471a4e7c19f525ff44f71614cd4a66",
-  "sema_ref": "SelfReminder#5289",
-  "sema_stub": "5289",
+  "sema_id": "sema:SelfReminder#mh:SHA-256:915bfdafe60d8d935e9fdb7e448ddce68b829bc4bf2851bc899cb3a42c47b18a",
+  "sema_ref": "SelfReminder#915b",
+  "sema_stub": "915b",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Mind",

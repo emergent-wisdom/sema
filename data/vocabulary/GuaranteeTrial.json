@@ -20,7 +20,12 @@
       "Protocols"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "The caterer promises food by noon, but can they deliver and is noon early enough?",
+      "Can the downstream agent finish its step using only the fields the upstream agent promises?",
+      "The test passed only because the sample included extra data the supplier never promised."
+    ]
   },
   "sema_id": "sema:GuaranteeTrial#mh:SHA-256:b324cd773a08d097dd331f6574119961a9acc518b8bd80b213726a0cb0106e18",
   "sema_ref": "GuaranteeTrial#b324",

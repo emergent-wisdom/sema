@@ -17,14 +17,19 @@
     "supersedes": [
       "sema:Gradient#mh:SHA-256:dcf04816f4c8639244be889bb5030889bcd786600046a64a67b3ad59a679bb96",
       "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36"
+    ],
+    "situations": [
+      "Which way is steepest uphill from where I am standing on this hillside?",
+      "Which small change to all the model's weights would increase the loss fastest?",
+      "The slope is zero here, but that does not mean we reached the lowest point."
     ]
   },
-  "sema_id": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
-  "sema_ref": "Gradient#1140",
-  "sema_stub": "1140",
+  "sema_id": "sema:Gradient#mh:SHA-256:f2870b36da0e0d487b95f6ebf635e1eaf3dc18214bf8b6fa59b288c97e3387e9",
+  "sema_ref": "Gradient#f287",
+  "sema_stub": "f287",
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:ce8daff88ec0571b96164f452e65fe21a270b419123ae2767c52c9712d12488a"
+      "entropy": "sema:Entropy#mh:SHA-256:95a239d176aeb947485725947d8158580f1d371fe227ee5ab23b487d5923c8e8"
     }
   },
   "sema_layer": "Physics",

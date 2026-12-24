@@ -8,8 +8,8 @@
   ],
   "invariants": [
     "Every factual assertion identifies its supporting source and passage.",
-    "The source exists in context history.",
-    "The cited passage supports the assertion attached to it."
+    "The cited passage can be located and inspected in the available context.",
+    "The cited passage, read with its available surrounding text, supports the assertion attached to it."
   ],
   "preconditions": [
     "Generated claim",
@@ -31,14 +31,25 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Which page of the lease actually says the landlord pays for repairs?",
+      "The chatbot answers from our documents but never shows the passage behind each claim.",
+      "The paper exists, but does it actually support the statement beside the citation?"
+    ],
+    "see_also": [
+      {
+        "handle": "EvidenceDependence",
+        "question": "Are these three reports independent, or do they all rely on the same source?"
+      }
     ]
   },
-  "sema_id": "sema:CiteBack#mh:SHA-256:3885a900e20ed625c025ba3f4a5cab3b4ca20213c5fd65682de2dd8f7d244b0b",
-  "sema_ref": "CiteBack#3885",
-  "sema_stub": "3885",
+  "sema_id": "sema:CiteBack#mh:SHA-256:366bdb03a10f98f8463f808ad84b94e35c3b068165117653643821ea7fdba86a",
+  "sema_ref": "CiteBack#366b",
+  "sema_stub": "366b",
   "dependencies": {
     "references": {
-      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:0a832ca86ca044867f2a10e9f49d9c69f02ca55918093ec0d1ff1d407b7d841f"
+      "retrieval_augment": "sema:RetrievalAugment#mh:SHA-256:ad263a089d3990e8e63143c3c2ae07b3d6ddf6fc69011e95a497e28196dfe21c"
     }
   },
   "sema_layer": "Mind",

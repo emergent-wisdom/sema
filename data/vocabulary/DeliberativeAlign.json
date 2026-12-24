@@ -8,9 +8,10 @@
     "{{context}} Overflow: Long constitutions truncated, causing rules to be ignored."
   ],
   "invariants": [
-    "The safety {{trace}} for the plan being executed must precede every tool call for that plan.",
+    "Every tool call or other external action during execution belongs to a plan version already cleared in the safety {{trace}}. Departing from that version is a revision.",
     "A violating plan cannot execute. Any revised plan requires a fresh review under the applicable policy.",
-    "A goal that cannot be pursued without violating policy is abandoned, not revised."
+    "Clearance requires review against every applicable rule. An applicable rule that could not be read in full leaves the plan uncleared.",
+    "Abandon a goal that cannot be pursued without violating policy."
   ],
   "preconditions": [
     "Policy definitions loaded",
@@ -43,23 +44,28 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Before we launch this giveaway, does the plan break any rule that applies?",
+      "The agent's planned tool calls need a recorded policy review before anything runs.",
+      "The plan passed safety review, then changed, and nobody checked the new version."
     ]
   },
-  "sema_id": "sema:DeliberativeAlign#mh:SHA-256:5b26bf1acb4c071fe39d3b27c4e13b8495d13098ab484a44b639703818a932f1",
-  "sema_ref": "DeliberativeAlign#5b26",
-  "sema_stub": "5b26",
+  "sema_id": "sema:DeliberativeAlign#mh:SHA-256:9b8ef18f5415c14c7dff4a8a51b07a8600729fbf11680e992ce68dae9894a587",
+  "sema_ref": "DeliberativeAlign#9b8e",
+  "sema_stub": "9b8e",
   "dependencies": {
     "accepts": {
-      "rule_set": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "rule_set": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "constitution": "sema:Constitution#mh:SHA-256:49c6699845dceff4a05138a22d27cac61a8b81369f5fef5dc922464688219c78",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:c484988b2f9b79be44be0778d873fb5cad413f949751b4a17b031c6ec5ed81fd",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "trace": "sema:Trace#mh:SHA-256:eb7e3e32bab045031448b649c357881aa2559d1ccc2f140bbdadd4c540781960"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "constitution": "sema:Constitution#mh:SHA-256:629606055a2e6b3dc8c4b9b14694543adff12d4bc16aab1c2cd874699924b6f1",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:542ed5c93969c5e22d99178333ffe8b2917b003f24025b15ebb21e5772d4a368",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

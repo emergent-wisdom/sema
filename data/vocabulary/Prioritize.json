@@ -29,19 +29,24 @@
     ],
     "related": [
       "StalledDirectionReview"
+    ],
+    "situations": [
+      "Which home repairs give the biggest payoff for the least work?",
+      "An agent has forty backlog tickets and wants quick wins done first.",
+      "We spent months on a hard feature that hardly anyone benefited from."
     ]
   },
-  "sema_id": "sema:Prioritize#mh:SHA-256:c32d45f3cdf2dcefcf1056d1cab22d8af4e4b1e7559a1d04c2d9685cf2f978d3",
-  "sema_ref": "Prioritize#c32d",
-  "sema_stub": "c32d",
+  "sema_id": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc",
+  "sema_ref": "Prioritize#c0fa",
+  "sema_stub": "c0fa",
   "dependencies": {
     "composes_with": {
-      "rank": "sema:Rank#mh:SHA-256:3601765a5667175dcd23f4ed2e6a3208d9c19b9942483dfb14f0cca27e1f9721"
+      "rank": "sema:Rank#mh:SHA-256:134c5fdd527623f4f2af0dba32e746e6a8623f63da6cdfb68e38eb875553f7b8"
     },
     "references": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6",
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Mind",

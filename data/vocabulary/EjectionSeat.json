@@ -10,7 +10,8 @@
   "invariants": [
     "An authenticated stop {{signal}} bypasses agent approval and execution logic.",
     "Readiness is testable without activation, and the last test is recorded.",
-    "Activation must halt execution for every in-scope target. Preservation and {{compensate}} are best effort."
+    "Activation must halt execution for every in-scope target. Preservation and {{compensate}} are best effort.",
+    "Neither a stopped target nor a replacement may resume the work until an authorized operator releases the stop."
   ],
   "_meta": {
     "tier": 1,
@@ -27,15 +28,20 @@
       "Society",
       "Protocols"
     ],
-    "caution": "Operator control can halt every target in scope. Protect and audit that authority, test readiness and confirm the actual stop at every target."
+    "caution": "Operator control can halt every target in scope. Protect and audit that authority, test readiness and confirm the actual stop at every target.",
+    "situations": [
+      "Where is the big red button that stops this machine if its controls freeze?",
+      "A runaway agent ignores shutdown requests, and we need a kill switch it cannot block.",
+      "The emergency stop had never been tested, and one disconnected worker kept running."
+    ]
   },
-  "sema_id": "sema:EjectionSeat#mh:SHA-256:e175774ca1bada225518f03b5367e17f5b0c80972c904c896cd2a3ea556b508c",
-  "sema_ref": "EjectionSeat#e175",
-  "sema_stub": "e175",
+  "sema_id": "sema:EjectionSeat#mh:SHA-256:a21e5231a7e48a4bc784ab9425c5787de9314f8bc7725137bb7984d94e8aa767",
+  "sema_ref": "EjectionSeat#a21e",
+  "sema_stub": "a21e",
   "dependencies": {
     "references": {
-      "compensate": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

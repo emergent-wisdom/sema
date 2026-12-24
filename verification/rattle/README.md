@@ -1,47 +1,51 @@
 # Rattle verification
 
-Sema ships 826 typed Rattle predicates in two libraries. Each row binds a
+Sema ships 827 typed Rattle predicates in two libraries. Each row binds a
 full card ID to a function, an AnTT specification and a statement of scope.
 
 | Library | Rules | Accepting and rejecting examples |
 | --- | ---: | ---: |
-| [Bootstrap](variants.jsonl) | 642 | [1,284](fixtures/predicates.jsonl) |
+| [Bootstrap](variants.jsonl) | 643 | [1,286](fixtures/predicates.jsonl) |
 | [Agent Skills](skills/variants.jsonl) | 184 | [368](skills/fixtures/predicates.jsonl) |
 
-The [Rattle agent](../../rattle/README.md) uses these 826 functions
-directly. Its [Claims compiler](../../rattle/claim_rules.py) reuses the 642
+The [Rattle agent](../../rattle/README.md) uses these 827 functions
+directly. Its [Claims compiler](../../rattle/claim_rules.py) reuses the 643
 Bootstrap predicates and generates 173 additional functions with AnTT
-contracts. This brings the combined total to 999 distinct predicates.
+contracts. This brings the combined total to 1,000 distinct predicates.
 The [full agent build](../../rattle/README.md#rebuild-and-verify) includes
 these contracts, the effect library and the agent itself. The replay in
 this directory checks the card libraries and pilot only.
 
-The [rule revision guide](review.md) covers the compiler edition. It revised
-190 Bootstrap and 19 skill rules, with 125 and 19 input schema changes
-respectively. The process tests also run [668 Bootstrap](fixtures/regressions.jsonl)
-and [250 skill](skills/fixtures/regressions.jsonl) regression cases.
+The [first rule review](review.md) revised 190 Bootstrap and 19 skill
+rules. The subsequent [word review](../../docs/guides/bootstrap-review.md)
+changed 554 Bootstrap definition IDs while preserving the calculations.
+The [binding history](definition-revisions.jsonl) records those changes.
 
-The subsequent [word review](../../docs/guides/bootstrap-review.md)
-changed 554 Bootstrap definition IDs. The [binding history](definition-revisions.jsonl)
-names the earlier and current definition and variant for each affected word.
-The Rattle source and specifications are identical. The scope text in a
-variant describes the original calculation. Use the current clause review
-to see which conditions it covers in the revised word. The
-[Claims manual](../../docs/manuals/claims.md) explains how several more
-specific questions can be linked independently.
+The [next manual review](../../docs/guides/bootstrap-review.md) revisited
+all 642 words and admitted `ObjectionWindow`. The parallel
+[Claims review](../../docs/guides/claims-review.md) examined the questions
+against those words. The [profile history](profile-revisions.jsonl)
+records 617 changed rule digests and the new profile. Of the existing
+predicates, 278 changed their calculation. The others have changes to
+definition references, scope or other fields. The
+[Claims manual](../../docs/manuals/claims.md) explains how to check a
+particular observation and identify what remains open.
+The process tests also run [Bootstrap](fixtures/regressions.jsonl) and
+[skill](skills/fixtures/regressions.jsonl) regression cases.
 
 The first 617 names come from Sema revision
 `3c81b538d00181b7a7bf648930a2c319067fa92d`. The next three brought
-Bootstrap to 620. The last 22 follow in alphabetical order. The
+Bootstrap to 620. A further 22 brought it to 642. The latest addition
+distinguishes a standing rule for objections from a vote. The
 [design manual](../../docs/manuals/vocabulary-design.md)
 records the rationale and alternatives for each pattern. The
 [companion](../../docs/manuals/agent-skills.md#what-entered-bootstrap)
-links 16 of the 25 additions to related workflows. The skill definitions keep their
+links 16 of the first 25 additions to related workflows. The skill definitions keep their
 own 0.2.0 identities. A change to a rule changes its rule digest independently
 of the definition it describes.
 
 Fable 5.2 on Extra drafted expressions, scope notes and examples for the
-184 skills and the 25 Bootstrap additions. Review compared them with the
+184 skills and the first 25 Bootstrap additions. Review compared them with the
 source cards, challenged acceptance of missing or inconsistent evidence
 and revised the tests before translation into typed contracts. The
 [companion](../../docs/manuals/agent-skills.md#where-judgment-is-essential)
@@ -59,11 +63,11 @@ checks the pinned set and compiles the supported Boolean expressions
 directly into the executable. Agents exchange JSON over MCP and can check
 the same evidence offline. For the Rust agent, Rattle runs during verification.
 
-Of the 642 Bootstrap rules, 219 check a mechanical condition, 246 require
+Of the 643 Bootstrap rules, 218 check a mechanical condition, 248 require
 review of a material condition, and 177 check only part of a task that
-depends on judgment. Among the 22 latest additions, eight are mechanical,
-13 need review, and [UnaidedRecallInterview](../../docs/manuals/vocabulary-design.md#unaidedrecallinterview4bf5)
-depends on judgment. The order of the questions is observable. A reviewer
+depends on judgment. One example is
+[UnaidedRecallInterview](../../docs/manuals/vocabulary-design.md#unaidedrecallinterview9f10).
+The order of the questions is observable. A reviewer
 must still decide whether the first question suggested an answer.
 
 ## What the proof covers
@@ -90,7 +94,7 @@ requires exit code zero.
 
 ### How to read a passing check
 
-Consider [Think](../../docs/manuals/vocabulary-design.md#think7b7e). Its
+Consider [Think](../../docs/manuals/vocabulary-design.md#think2c93). Its
 definition requires the conclusion to follow from the context. Read the
 definition and rule together, then try the check.
 
@@ -110,7 +114,7 @@ Use `variant.kind` and `variant.scope` on the resolved record. A plain
 Read these even on `PASS`. Leave a required claim unresolved if it falls
 outside the rule and you have no other evidence for it.
 
-The [Quorum card](../../docs/manuals/vocabulary-design.md#quorum9882)
+The [Quorum card](../../docs/manuals/vocabulary-design.md#quorumab99)
 now explicitly accepts equality. An earlier edition used “exceeds” in
 its mechanism. The [pilot](pilot/src/lib.rt) implements both readings. With three
 participants and a threshold of three, `quorum` returns true and
@@ -119,7 +123,7 @@ Bootstrap rule counts eligible participants and accepts equality. Agents
 must agree on the rule digest as well as the card ID before counting votes.
 
 The [demo](../../rust/README.md) applies two new checks before a handoff.
-[TargetBinding](../../docs/manuals/vocabulary-design.md#targetbinding11c2) blocks a
+[TargetBinding](../../docs/manuals/vocabulary-design.md#targetbinding3f5e) blocks a
 write to item 42 in the wrong workspace. [EffectBarrier](../../docs/manuals/vocabulary-design.md#effectbarrier5a30)
 holds the next step when the caller supplies an accurate count. For A, B,
 C, C the correct count is three. A false count of four can pass the bare
@@ -131,9 +135,9 @@ Here are three examples where a reviewer still has work to do.
 
 | Pattern | What passing means | What still needs review |
 | --- | --- | --- |
-| [FreshReaderTest](../../docs/manuals/vocabulary-design.md#freshreadertest4262) | Every required question earned credit before a hint, with the same version, advance criteria and no recorded prior exposure. | Choose a suitable reader and judge each answer against the text. Assign distinct local integer labels to distinct versions. Never truncate a digest to create a label. |
-| [SelectiveAidEvaluation](../../docs/manuals/vocabulary-design.md#selectiveaidevaluation0f6c) | The report covers paired outcomes and both held-out groups, with plausible counts of misses and unwanted activations. | Validate case selection and labels. Even an ineffective aid can have an accurate report. |
-| [DependencyOrderedInterview](../../docs/manuals/vocabulary-design.md#dependencyorderedinterview6920) | One nonempty round respects recorded prerequisites, accounts for replies and sets aside affected answers. | Find missing dependencies and judge whether the revised decisions reflect the replies. |
+| [FreshReaderTest](../../docs/manuals/vocabulary-design.md#freshreadertest4830) | Every required question earned credit before a hint, with the same version, advance criteria and no recorded prior exposure. | Choose a suitable reader and judge each answer against the text. Assign distinct local integer labels to distinct versions. Never truncate a digest to create a label. |
+| [SelectiveAidEvaluation](../../docs/manuals/vocabulary-design.md#selectiveaidevaluation4819) | The report covers paired outcomes and both held-out groups, with plausible counts of misses and unwanted activations. | Validate case selection and labels. Even an ineffective aid can have an accurate report. |
+| [DependencyOrderedInterview](../../docs/manuals/vocabulary-design.md#dependencyorderedinterview67c3) | One nonempty round respects recorded prerequisites, accounts for replies and sets aside affected answers. | Find missing dependencies and judge whether the revised decisions reflect the replies. |
 
 Each rule has a passing and a failing example. The replay script generates
 35 Rattle programs that call the rules on all 1,652 examples. Each program
@@ -166,7 +170,7 @@ metadata. Treat them as unassessed. A review digest is edition-specific.
 Upgrade the review data with its reader. Definition IDs, rule fingerprints,
 the canonical card returned by lookup and signed messages exclude this status.
 
-The [Bootstrap index](coverage.jsonl) maps 642 definitions to their rules.
+The [Bootstrap index](coverage.jsonl) maps 643 definitions to their rules.
 The [Agent Skills index](skills/coverage.jsonl) maps 184 workflows to their
 own rules. Each describes **what a pass would establish given the supplied
 observations**. Reading the index runs no checks. A failed check gives no
@@ -199,11 +203,12 @@ the stated assumptions. A flag supplied by an observer is only as good as
 that observer. Input names identify the relevant observations. They do
 not define an independently executable test for the clause.
 
-The 4,436 entries preserve source positions. They cover one mechanism per
+The 4,657 entries preserve source positions. They cover one mechanism per
 card, each precondition, invariant, postcondition, failure mode, parameter
 and signature entry, and each data schema as one value. A compound entry
-is partial if a material part remains open. The 456 checked, 2,512 partial
-and 1,468 unchecked entries differ in importance. These counts cannot
+is partial if a material part remains open. The [current counts](../../docs/guides/claims-review.md)
+give each clause one entry even when two clauses differ greatly in
+importance. These counts cannot
 measure the probability that a task succeeded. The separate payload
 validator handles schemas. The [skills manual](../../docs/manuals/agent-skills.md) shows what the
 rule covers for each of the 552 workflow, completion and failure clauses.
@@ -218,7 +223,7 @@ record once. Larger depths follow further links. The 1,556 links include
 `accepts`, `yields`, `references`, `composes_with` and `extends`. Inspect the
 links at the depth limit too. Following a link never executes its rule.
 
-[Reason](../../docs/manuals/vocabulary-design.md#reason4616) references
+[Reason](../../docs/manuals/vocabulary-design.md#reasonfeb6) references
 the definition of Think. Compare the bindings in these two proposals.
 
 ```sh
@@ -277,13 +282,24 @@ two sets of variants and examples, card IDs, variant digests, the output
 manifest, expected mutation names and the exact sources reconstructed from
 `rattle` and `specification` in row order. Each group of up to 24 functions
 forms a library with a shared proof tactic. [verified.json](verified.json)
-records SHA-256 values derived from the previous Linux run. The offline check
-detects drift against that record. It checks the current bindings first.
-[The history reader](definition_history.py) then replaces only the changed
-definition references and recomputes their variant digests. The resulting
-bytes must reproduce the catalog recorded by the compiler. This step gives
-no proof that a revised word means the same thing as its predecessor.
-It does not execute examples, rerun the compiler or authenticate the record.
+records SHA-256 values from the Linux compiler run. The current catalog
+and compiled sources must match this receipt directly. Independently,
+[the history reader](definition_history.py) restores prior rule fields and
+examples, verifies the exact preceding edition, then reverses the earlier
+definition migration. Neither reconstructed catalog can satisfy the
+current compiler check. Offline verification detects drift. Executing
+examples, rebuilding proofs and authenticating the record are separate steps.
+
+To produce a candidate receipt for revised sources, use an empty output
+location outside the checkout on the Linux build host. The
+[recorder](record.py) builds the card rules, executes their example programs
+and requires each deliberate mutation to fail before writing either file.
+Review both files and rerun the independent agent build before adopting them.
+
+```sh
+python3 verification/rattle/record.py --archive /path/to/rattle.tar.gz \
+  --compiler /path/to/rattle-compiler --output /path/to/new-rule-receipt
+```
 
 For each package, the verifier sorts workspace-relative paths and hashes the
 concatenation of lines of the form `<file SHA-256>  <path>\n` using lowercase
@@ -324,8 +340,8 @@ executable, theorem and verdict, compares the executable byte for byte
 with its verdict and runs it. The candidate build and a fresh replay from
 the pinned source archive on x86-64 Linux agreed on all 216 output digests.
 
-The optional `--negative` step negates all 826 function bodies together
+The optional `--negative` step negates all 827 function bodies together
 while keeping the specifications fixed. The recorded compiler rejected
 each by name on its own proof obligation. Replay requires the same set of
-826 diagnostics. An unrelated build failure cannot satisfy this check.
+827 diagnostics. An unrelated build failure cannot satisfy this check.
 Changes to a rule require fresh review and new compiler evidence.

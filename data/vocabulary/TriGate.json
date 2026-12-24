@@ -4,7 +4,8 @@
   "gloss": "Generic Red/Yellow/Green flow control",
   "invariants": [
     "Halt on red or an unresolved classification.",
-    "For yellow, record the obligation in the intended {{ledger}} and link a remediation item before proceeding. If either fails, withhold permission."
+    "For yellow, record the obligation in the intended {{ledger}} and link a remediation item before proceeding. If either fails, withhold permission.",
+    "The {{decision}} states the color or that classification is unresolved. Permission given on yellow also identifies the recorded obligation."
   ],
   "signature": [
     "Gate(Judge)"
@@ -21,26 +22,31 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The inspection passed with caveats, so who tracks the repairs we owe?",
+      "Should this merge be blocked, approved, or allowed with a logged follow-up?",
+      "Warnings let releases through, and nobody ever goes back to fix them."
     ]
   },
-  "sema_ref": "TriGate#e728",
-  "sema_id": "sema:TriGate#mh:SHA-256:e728472f34547233115804c15585190f80d41f979b5da83a66e62beb2646b03c",
-  "sema_stub": "e728",
+  "sema_ref": "TriGate#ca3f",
+  "sema_id": "sema:TriGate#mh:SHA-256:ca3fcf04ae63a33f91743b0415b1bc2ec48d5e676826f57d0809bd12a4dbb780",
+  "sema_stub": "ca3f",
   "failure_modes": [
-    "Yellow read as Green: both states proceed, so the obligation exists only in the {{ledger}}.",
+    "The caller reads yellow as green and never takes up the obligation that came with permission.",
     "Debt accumulating unread: the obligation is recorded and nothing consumes it."
   ],
   "dependencies": {
     "composes_with": {
-      "judge": "sema:Judge#mh:SHA-256:5808f88b90c23eaf4734eb3b521ac05c84339e6e39ef321b8eb00e152f9146bd",
-      "ledger": "sema:Ledger#mh:SHA-256:0194b1d31783d912d2fe100cae83adf10d215e0548c6a22787b005ab02365713"
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "ledger": "sema:Ledger#mh:SHA-256:96a37c02f01bb6270f685a1d7eddfe2fd3f7478f3fcb227bea7b5fc0d880d5f0"
     },
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Infrastructure",

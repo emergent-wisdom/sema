@@ -3,7 +3,7 @@
   "mechanism": "For an apparent sample of survivors, examine possible selection {{cognitive_bias}}. Identify the eligible attempts and observation process. Use {{base_rate_include}} for the reference population. Seek failures and near misses, then revise the estimate or explain what remains unknown.",
   "gloss": "Accounting for silent failures in data",
   "failure_modes": [
-    "Phantom Hunt: Wasting resources looking for failures in a dataset that is genuinely 100% successful."
+    "A search or adjustment for presumed failures continues after complete records establish that every attempt succeeded."
   ],
   "invariants": [
     "Distinguish observed outcomes, known missing attempts and estimates of the unseen population.",
@@ -25,15 +25,20 @@
     "supersedes": [
       "sema:SurvivorCorrect#mh:SHA-256:6c9093fc93158cdc0e8e81af7cd3dbc29b9998b609d3a490a18142ae96179aea",
       "sema:SurvivorCorrect#mh:SHA-256:37802a37d7e4bc9080836e17c5fbf7c170bce0942ed40d8a4960c46f6ca2407c"
+    ],
+    "situations": [
+      "Every successful founder dropped out of college, but how many dropouts failed?",
+      "The agent learned only from completed runs because crashed ones were never logged.",
+      "These funds look excellent because the ones that closed are missing from the list."
     ]
   },
-  "sema_id": "sema:SurvivorCorrect#mh:SHA-256:09b4021748f3bcc8ec7014b84a5d0a3c97d83a50fef18f98b94f51222c8fdaf3",
-  "sema_ref": "SurvivorCorrect#09b4",
-  "sema_stub": "09b4",
+  "sema_id": "sema:SurvivorCorrect#mh:SHA-256:ce9a1972b874f233612a50207945a1206e0a2fe30e0fcaaf54793b1078ddb514",
+  "sema_ref": "SurvivorCorrect#ce9a",
+  "sema_stub": "ce9a",
   "dependencies": {
     "references": {
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:8cb587aa3c3df649fdb44c83097706e216d0c9c337b19183156f5c876546d2c5",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641"
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d"
     }
   },
   "sema_layer": "Mind",

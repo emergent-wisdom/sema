@@ -1,9 +1,9 @@
 {
   "handle": "Reachsense",
   "gloss": "Before planning, list what is reachable now with the position and tools at hand",
-  "mechanism": "Before a {{plan}} is made, the actions reachable from the current position are listed: the tools available, their preconditions, and which preconditions are met now. The plan is built from reachable actions, or it includes the steps that extend reach.",
+  "mechanism": "Before a {{plan}} is made, survey the tools and access at hand and list the actions reachable from the current position, with their preconditions and which of them are met now. State how far the survey went. The plan is built from reachable actions, or it includes the steps that extend reach.",
   "invariants": [
-    "The reachable actions are listed, with their preconditions, before planning.",
+    "Before planning, the reachable actions found are listed with their preconditions, together with the scope that was surveyed. Actions outside that scope count as unexamined.",
     "For each planned step, show how its preconditions hold at its position on each applicable path, accounting for the effects of earlier steps."
   ],
   "failure_modes": [
@@ -24,14 +24,19 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:Reachsense#mh:SHA-256:f71cb6c4378b9d00403fde6aa3ebef85212a37c7437108cd7b1fe911a473ef29"
+    ],
+    "situations": [
+      "Stranded at a station, what can I do with only cash and a phone?",
+      "An agent drafted ten steps before checking which tools and permissions it has.",
+      "Our repair plan assumed database access nobody on shift actually had."
     ]
   },
-  "sema_id": "sema:Reachsense#mh:SHA-256:83d9a388bcf9db40793065f65f6389b24bc662ba28bffb0e0e64614631461468",
-  "sema_ref": "Reachsense#83d9",
-  "sema_stub": "83d9",
+  "sema_id": "sema:Reachsense#mh:SHA-256:b5f46b9baeaf42dd8acf53340750b4300d7e69523e376af5514c002600ae811f",
+  "sema_ref": "Reachsense#b5f4",
+  "sema_stub": "b5f4",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:09151f5a5d9cb836c96f43b1eb5acee58ff11cc68905d8dc7e076da9e2450b3b"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

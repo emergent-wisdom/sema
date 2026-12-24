@@ -6,12 +6,12 @@
     "Clinging to low-probability priors."
   ],
   "invariants": [
-    "Ascension Rule: Cannot move to {{hypothesis}}(N+1) until {{hypothesis}}(N) is validated by evidence.",
+    "Build a further {{hypothesis}} on the current one only once evidence meets the stated condition for advancing. If evidence rules it out or displaces it, turn to another live candidate on that rung or revise the rung.",
     "Within each rung use mutually exclusive alternatives. Account for unlisted possibilities when normalizing probabilities.",
     "Falsifiability: Each rung must have a testable disprove condition."
   ],
   "preconditions": [
-    "Identify the data, the alternatives and the conditioning assumptions."
+    "Identify the data, the alternatives, the conditioning assumptions and the evidence required to advance."
   ],
   "postconditions": [
     "{{experiment}} defined"
@@ -30,19 +30,24 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Several illnesses fit these symptoms, and each test result should shift the odds.",
+      "An agent ranks rival bug causes by likelihood and tests the strongest first.",
+      "The analyst keeps defending the original theory although new evidence made it improbable."
     ]
   },
-  "sema_id": "sema:HypothesisLadder#mh:SHA-256:5beb6368d81d0a08c0fa4beca3fdecef8373fcbc79c882256cacf26e554e2fbe",
-  "sema_ref": "HypothesisLadder#5beb",
-  "sema_stub": "5beb",
+  "sema_id": "sema:HypothesisLadder#mh:SHA-256:f06fa1e94618b0722ebcae0faccbbe1b807e91fbc4548c8f4b6abc6c4f88b83d",
+  "sema_ref": "HypothesisLadder#f06f",
+  "sema_stub": "f06f",
   "dependencies": {
     "composes_with": {
-      "experiment": "sema:Experiment#mh:SHA-256:f979ef083a8bc8a959c0dbb2f339bc058c690a678123cd66d9f935293ac3a2e1"
+      "experiment": "sema:Experiment#mh:SHA-256:0ea3427ad2492051e1405d9f9cc718309c96995060e1e45876edfa2b38664e0e"
     },
     "references": {
-      "abduction": "sema:Abduction#mh:SHA-256:60020b90e426a814f935b16a170e13b5bb645857d463241167ea759fc9e7bc0b",
-      "bayes_update": "sema:BayesUpdate#mh:SHA-256:8525b1ba63481fc0f3b36ce3da2c214c81b397e362ee0c837af48dd32cd647c6",
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5"
+      "abduction": "sema:Abduction#mh:SHA-256:e2f20854fe1b1d1fad174826ea83d65acd8cec2846fc553993b9996d92f0810a",
+      "bayes_update": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2",
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
   "sema_layer": "Mind",

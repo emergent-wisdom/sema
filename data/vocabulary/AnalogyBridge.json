@@ -14,7 +14,7 @@
     "At least one known {{solution}} from another domain is available."
   ],
   "postconditions": [
-    "Inference transferred"
+    "An inference is transferred to the target. Whether it holds there needs evidence beyond the written mapping."
   ],
   "_meta": {
     "tier": 1,
@@ -31,17 +31,22 @@
     ],
     "related": [
       "Analogysnap"
+    ],
+    "situations": [
+      "Could the way ants find food help us design delivery routes?",
+      "An agent stuck on network congestion borrows a fix from how road traffic is managed.",
+      "The company was compared to a family, but the resemblance was only superficial."
     ]
   },
-  "sema_id": "sema:AnalogyBridge#mh:SHA-256:fffce2c157c803346132cf46a364e861cfad1b45c03f6b8c661b3aadfed2db9d",
-  "sema_ref": "AnalogyBridge#fffc",
-  "sema_stub": "fffc",
+  "sema_id": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
+  "sema_ref": "AnalogyBridge#33c8",
+  "sema_stub": "33c8",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:e78a5da982482b83b6a6f23fedf5765adf65f1ae0210c0442789a1af3ee4bf4e",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:85e6d9583764c4bab89119373f3c31ae33c1adc6806938f915ece0546084d7d4",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

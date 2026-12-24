@@ -17,6 +17,11 @@
     "supersedes": [
       "sema:Probability#mh:SHA-256:850f439bbe870068f2129226975bb980e6714af43e55295a5b9dff7fed40f133",
       "sema:Probability#mh:SHA-256:d16533629fc1edf3af11e947ff110077d224eae3176315e57732652ea8072102"
+    ],
+    "situations": [
+      "How likely is rain during Saturday's wedding?",
+      "A classifier's confidences for mutually exclusive labels add up to more than one.",
+      "Someone called it 120 percent certain, and the forecast stopped making sense."
     ]
   },
   "data_schema": {
@@ -25,12 +30,12 @@
     "maximum": 1,
     "description": "Probability value between 0 and 1"
   },
-  "sema_ref": "Probability#fea1",
-  "sema_id": "sema:Probability#mh:SHA-256:fea1ef248029032c8f538d9f4723e88365297327575fb3432ef0d6f40d452650",
-  "sema_stub": "fea1",
+  "sema_ref": "Probability#b2da",
+  "sema_id": "sema:Probability#mh:SHA-256:b2daeabc52675863b014ad90f92516d85b76ff268cd046b05d2abd4e41770696",
+  "sema_stub": "b2da",
   "dependencies": {
     "references": {
-      "event": "sema:Event#mh:SHA-256:4dcc0d65075ff6b97fd79324401deb7e70176110bb0ff72f144bd66050f71975"
+      "event": "sema:Event#mh:SHA-256:45cda2543b736bb503a6dd60086b8997437fe1948b4d698894da5eb0c2ac38d7"
     }
   },
   "sema_layer": "Infrastructure",

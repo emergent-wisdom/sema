@@ -9,10 +9,10 @@
   "invariants": [
     "Builds a causal graph of the target {{system}} before running anything.",
     "The {{simulation}} produces no side effects in the production context.",
-    "Simulation cost is at most cost_fraction of the declared cost of executing this plan, using a common unit and accounting scope."
+    "Simulation cost is at most cost_fraction of the plan\u2019s stake. Before the trial, estimate that stake as execution cost plus expected loss from failure. Use a common unit and accounting scope."
   ],
   "preconditions": [
-    "A causal model and an execution cost estimate for the plan are available.",
+    "A causal model and a declared estimate of the plan's stake are available.",
     "Initial state known"
   ],
   "postconditions": [
@@ -23,7 +23,7 @@
       "name": "cost_fraction",
       "type": "Ratio",
       "range": "(0.0, 0.5]",
-      "description": "Share of real execution cost the simulation may consume before simulating is not worth it."
+      "description": "Share of the plan's declared stake that the simulation may consume."
     },
     {
       "name": "fidelity",
@@ -55,19 +55,24 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "If I move the sofa there, what happens to the doorway, light and foot traffic?",
+      "Before touching production, an agent wants to play out the migration step by step.",
+      "The dry run in our heads went perfectly, but the real system behaved differently."
     ]
   },
-  "sema_id": "sema:MentalSim#mh:SHA-256:a8ce7e5b0ffcf1e69a80565762c76ae62dfa7d7e0d23371d203bcdf5b59e8147",
-  "sema_ref": "MentalSim#a8ce",
-  "sema_stub": "a8ce",
+  "sema_id": "sema:MentalSim#mh:SHA-256:faef52faa29b06a169dd3c4ce613583de15b4af80eca14bed93d24a5b903602c",
+  "sema_ref": "MentalSim#faef",
+  "sema_stub": "faef",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:6a7f8b4051ff76471f81c4e74ff859cf29e769b498babbf668828d295f55c1f6",
-      "deep": "sema:Deep#mh:SHA-256:e539834e5fe8afd8a0983d8cf4d0623b441585a3b5dd68bc317736d212a6273d",
-      "simulation": "sema:Simulation#mh:SHA-256:c1fc410a78b54f519f94ad90aaf59948f8395d5900b8cd8e6732c027a5cac0c7",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:7785c11e9d476a06cb10ffad8e8027bddaba52d1b64cb189aee5300ab6e34c3f",
+      "deep": "sema:Deep#mh:SHA-256:a254c409d9f13856f97bef7589708ad9e389034e4f0cab624524fd4adfc7076a",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

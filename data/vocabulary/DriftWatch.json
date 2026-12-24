@@ -16,7 +16,7 @@
     "Alert when {{distance}}(Current, Baseline) > `threshold`, in the units {{distance}} returns."
   ],
   "preconditions": [
-    "Baseline state is established"
+    "Samples of the subject\u2019s behavior can be observed and compared with a baseline under one {{distance}}."
   ],
   "parameters": [
     {
@@ -28,13 +28,13 @@
     {
       "name": "window_size",
       "type": "Integer",
-      "range": "[10, 10000]",
+      "range": "[1, inf)",
       "description": "Samples forming the baseline"
     },
     {
       "name": "recompute_interval",
       "type": "Integer",
-      "range": "[0, 100000]",
+      "range": "[0, inf)",
       "description": "Samples between baseline rebuilds; 0 pins it permanently."
     }
   ],
@@ -51,15 +51,20 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Dad's daily routine no longer matches his usual pattern, and I want a warning.",
+      "The deployed agent is behaving differently from last month, and nobody got an alert.",
+      "The monitor keeps relearning what normal looks like, so gradual change never triggers it."
     ]
   },
-  "sema_id": "sema:DriftWatch#mh:SHA-256:f490aac83d1b2915a7df755b6e48fd5c667510d9feb2151838695dec255971fc",
-  "sema_ref": "DriftWatch#f490",
-  "sema_stub": "f490",
+  "sema_id": "sema:DriftWatch#mh:SHA-256:a1eb8f493414b8d6fbf05d7cfcf8dae6aaf8b1da10761854e80f06052a51b7a2",
+  "sema_ref": "DriftWatch#a1eb",
+  "sema_stub": "a1eb",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "aggregate": "sema:Aggregate#mh:SHA-256:5076ae5f8503a6afd340d2320742830956bc02175751e6b66182bde8ce6ca722",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
       "distance": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390"
     }
   },

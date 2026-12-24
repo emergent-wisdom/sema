@@ -1,6 +1,6 @@
 {
   "handle": "Formelt",
-  "gloss": "A structure loses its organising boundaries while its components remain",
+  "gloss": "A structure's organising boundaries loosen while its components remain",
   "mechanism": "Divisions, roles or relationships that gave components a stable arrangement become less definite or less effective while the components persist, so the prior form loosens, which can lead to dissolution, confusion or a new arrangement. The loosening is in an organising relation or boundary, not only in the components; a direct change from one well-defined arrangement to another need not include it.",
   "invariants": [
     "The components of a structure persist.",
@@ -22,11 +22,19 @@
       "Linkfade",
       "Topology"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Formelt#mh:SHA-256:0e39879fc8580476a1a9969909333c6021061f8f5e5a317efb1256141cc0425c"
+    ],
+    "situations": [
+      "Everyone is still at the company, but nobody knows where one department ends anymore.",
+      "The modules all remain, yet the boundaries between them have gradually blurred.",
+      "Blurring roles were mourned as collapse, though every member and skill was still there."
+    ]
   },
-  "sema_id": "sema:Formelt#mh:SHA-256:0e39879fc8580476a1a9969909333c6021061f8f5e5a317efb1256141cc0425c",
-  "sema_ref": "Formelt#0e39",
-  "sema_stub": "0e39",
+  "sema_id": "sema:Formelt#mh:SHA-256:19a91a0b8b5f58072c5c600c2425e9c55a5b10e25f86944f2b6854c7ed4cc5ff",
+  "sema_ref": "Formelt#19a9",
+  "sema_stub": "19a9",
   "sema_layer": "Infrastructure",
   "sema_category": "Dynamics"
 }

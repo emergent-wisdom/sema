@@ -1,26 +1,28 @@
 {
   "handle": "Retry",
-  "mechanism": "Classify each failure and consult prior outcomes, any partner retry hint and any {{circuit_breaker}}. End interrupted coordination with {{break}} and {{compensate}} where needed. Reconcile uncertain effects before risking a duplicate. Select {{backoff}} by failure type, for example {{exponential_backoff}} for transient faults. Reassess changed conditions. On refusal, terminal failure, exhausted budget or unsafe retry, stop and report the reason. Otherwise start fresh coordination with the failure history, partner observations and environmental context preserved.",
+  "mechanism": "Classify each failure and consult prior outcomes, any partner retry hint and any {{circuit_breaker}}. End interrupted coordination with {{break}} and {{compensate}} where needed. Reconcile uncertain effects before risking a duplicate. Select {{backoff}} by failure type, for example {{exponential_backoff}} for transient faults. Reassess changed conditions. On refusal, terminal failure, exhausted budget or unsafe retry, stop and report the reason. Otherwise attempt the operation again with the failure history, any partner observations and environmental context preserved. Start fresh coordination if the previous coordination was ended.",
   "gloss": "Classified re-attempt with backoff conditioned on failure type",
   "failure_modes": [
     "Misclassifying persistent failure as transient (wastes retry budget).",
     "Misclassifying transient as persistent (gives up too soon).",
+    "An attempt with an unknown outcome is treated as failed, so the next attempt repeats an effect that already happened.",
     "{{backoff}} too aggressive (slow recovery from transient issues).",
     "{{backoff}} too timid (hammers already-failing system).",
     "{{circuit_breaker}} too sensitive (abandons recoverable situations).",
     "Retry succeeds but same failure recurs (didn't address root cause).",
-    "Changed_conditions check misses relevant changes."
+    "The check for changed conditions misses a relevant change."
   ],
   "invariants": [
     "Classifies the failure before deciding, and records the classification.",
     "{{backoff}} applied between attempts.",
-    "Attempts do not exceed `max_attempts`."
+    "Total attempts do not exceed `max_attempts`, including attempts made in coordination that has since ended."
   ],
   "preconditions": [
-    "A failure has occurred and its details are available to classify"
+    "An attempt failed or its outcome is unknown, and the available details can be classified."
   ],
   "postconditions": [
-    "Success or definitive failure"
+    "The operation succeeded, or attempts stopped and the reason was reported",
+    "If the effect of an attempt could not be determined, the report says so"
   ],
   "_meta": {
     "tier": 1,
@@ -39,6 +41,17 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "It timed out. Did it go through, and should I try again?",
+      "An API request failed, and whether to try again depends on the kind of error.",
+      "The script kept hammering a struggling server even though the error was permanent."
+    ],
+    "see_also": [
+      {
+        "handle": "AttemptOutcomeAccounting",
+        "question": "We sent 500 requests. Which actually took effect and which are still unknown?"
+      }
     ]
   },
   "parameters": [
@@ -49,18 +62,18 @@
       "description": "Total attempts including the initial attempt."
     }
   ],
-  "sema_id": "sema:Retry#mh:SHA-256:2dd6765165fe5933b52b9cdf3a89d1f678bb037eb4134cc640dbe47fd9bd7da9",
-  "sema_ref": "Retry#2dd6",
-  "sema_stub": "2dd6",
+  "sema_id": "sema:Retry#mh:SHA-256:df4fce0df4d3105563d3989e4cad4fbc6d1550f67c5d4df247495c795d930ace",
+  "sema_ref": "Retry#df4f",
+  "sema_stub": "df4f",
   "dependencies": {
     "composes_with": {
-      "exponential_backoff": "sema:ExponentialBackoff#mh:SHA-256:b9bfc02fc86ba10b7e5b56470480464a46b19604cd1d979c78af5778ae56ec35"
+      "exponential_backoff": "sema:ExponentialBackoff#mh:SHA-256:711c4242e448a46e8ad9f5293473f45ab27e0b632d7d9b3fcb9e470e3182f624"
     },
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "break": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:c57eb9abc0754bcf136400faff1ceaf8d60850372e4f887fa826ace0bace120d",
-      "compensate": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08"
+      "break": "sema:Break#mh:SHA-256:53a649e92bab122f8269933b722ef95fcd15d590e7650bd88d9dc334492d1759",
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972"
     }
   },
   "sema_layer": "Mind",

@@ -3,13 +3,13 @@
   "mechanism": "Generate competing explanations for unexplained observations. Use {{rank}} to compare them by stated criteria such as scope, coherence or simplicity. Adopt a leading {{hypothesis}} provisionally and give a concise rationale. Unlike {{deduction}} or {{induction}} from repeated instances, this step proposes what could explain the observation.",
   "gloss": "Provisional inference to the best available explanation",
   "failure_modes": [
-    "Conspiracy Thinking: Preferring complex, coherent explanations over simple, messy ones (overfitting the narrative).",
+    "Narrative overfitting, where an explanation gains rank from a compelling story while the declared criteria or the observations it leaves unexplained are ignored.",
     "Stopping too early: adopting the first plausible explanation without considering alternatives.",
     "Treating the provisional hypothesis as proven in downstream reasoning."
   ],
   "invariants": [
     "At least two candidate explanations are compared.",
-    "Identify which observations the working explanation covers and which remain unexplained.",
+    "Identify which observations the working explanation covers, which it leaves unexplained and which count against it.",
     "Apply the declared ranking and tie criteria to the candidates.",
     "The output is flagged provisional, never asserted as proven."
   ],
@@ -37,17 +37,22 @@
     ],
     "related": [
       "EvidenceUnderdetermination"
+    ],
+    "situations": [
+      "The lawn is wet, so was it rain, sprinklers or a burst pipe?",
+      "An agent sees odd log errors and weighs several possible causes before picking one.",
+      "We settled on the first plausible diagnosis and never considered what else fits the symptoms."
     ]
   },
-  "sema_id": "sema:Abduction#mh:SHA-256:60020b90e426a814f935b16a170e13b5bb645857d463241167ea759fc9e7bc0b",
-  "sema_ref": "Abduction#6002",
-  "sema_stub": "6002",
+  "sema_id": "sema:Abduction#mh:SHA-256:e2f20854fe1b1d1fad174826ea83d65acd8cec2846fc553993b9996d92f0810a",
+  "sema_ref": "Abduction#e2f2",
+  "sema_stub": "e2f2",
   "dependencies": {
     "references": {
       "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5",
-      "induction": "sema:Induction#mh:SHA-256:c4ff0ae3c21c87be3688df0667d08ef3719bbba958926cf287c9876f890adf41",
-      "rank": "sema:Rank#mh:SHA-256:3601765a5667175dcd23f4ed2e6a3208d9c19b9942483dfb14f0cca27e1f9721"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+      "induction": "sema:Induction#mh:SHA-256:2853d25501ad84d91c6405ccb9bade7725a3c4d8775590560835e9398a0bf3af",
+      "rank": "sema:Rank#mh:SHA-256:134c5fdd527623f4f2af0dba32e746e6a8623f63da6cdfb68e38eb875553f7b8"
     }
   },
   "sema_layer": "Mind",

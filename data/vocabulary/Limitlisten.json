@@ -1,10 +1,10 @@
 {
   "handle": "Limitlisten",
   "gloss": "Re-measure present limits before a demanding step instead of assuming yesterday's capacity",
-  "mechanism": "Before a demanding step, current limits are measured rather than assumed, such as remaining {{budget}}, rate limits, available context and present load. The step is sized to the measured limits, and a limit that differs from the last measurement is recorded.",
+  "mechanism": "Before a demanding step, measure relevant limits such as remaining {{budget}}, rate limits, available context and present load. Size the step to the capacity left after the measurement and existing commitments. Record any change from the last measurement.",
   "invariants": [
-    "Current limits are measured before each demanding step.",
-    "The step is sized to the measured limits.",
+    "Before each demanding step, the limits it depends on are measured. A limit that cannot be measured is marked unknown.",
+    "The step fits within measured capacity after the measurement itself and existing commitments. Count only capacity that can be established, including by a conservative bound.",
     "A limit that changed since the last measurement is recorded."
   ],
   "failure_modes": [
@@ -25,14 +25,19 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:Limitlisten#mh:SHA-256:bb16937632262c1fd9e6ee5c993172fa531b8aede4d401bec94c498eadab914c"
+    ],
+    "situations": [
+      "I ran ten miles last week, but can my tired legs manage it today?",
+      "How much context and request quota remains before the agent starts this large job?",
+      "The batch was planned from last month's quota, which had since been cut."
     ]
   },
-  "sema_id": "sema:Limitlisten#mh:SHA-256:f537350d6f75a459b58f247f95878978366e4471feb05e1f59a3032bd5a90808",
-  "sema_ref": "Limitlisten#f537",
-  "sema_stub": "f537",
+  "sema_id": "sema:Limitlisten#mh:SHA-256:d1a921ff89d8420c062cd1dfa879e53369476361785a636c9167d01f3086bb33",
+  "sema_ref": "Limitlisten#d1a9",
+  "sema_stub": "d1a9",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "Goal",
-  "mechanism": "A specification of a desired end state. It defines the target that {{work}} aims to achieve and that evaluation measures against. A Goal is testable: given a {{result}}, one can determine if the Goal is satisfied. Goals can be composed (AND/OR) and prioritized.",
+  "mechanism": "A desired end state toward which {{work}} is directed. Evaluate a {{result}} against the stated success criteria. Goals can be combined and prioritized.",
   "gloss": "Specification of desired end state",
   "failure_modes": [
     "Goal Ambiguity: Goal admits multiple incompatible interpretations.",
@@ -8,8 +8,8 @@
     "Moving Target: Goal changes during execution without proper signaling."
   ],
   "invariants": [
-    "Testability: Given a Result, Goal satisfaction must be decidable.",
-    "Explicit revision: a Goal may change only by explicit re-declaration, never silently. An execution whose Goal differs from the one it began under, with no re-declaration recorded, has no decidable satisfaction condition."
+    "State how the success criteria combine. With the evidence they require, goal satisfaction must be decidable.",
+    "A goal changes only by recorded re-declaration. Evaluate work against the declaration that governed it and identify that declaration in the verdict."
   ],
   "_meta": {
     "tier": 1,
@@ -27,6 +27,11 @@
     "related": [
       "Goalweave",
       "PurposeLinkReview"
+    ],
+    "situations": [
+      "How will I know when I'm fit enough, rather than just exercising?",
+      "The assistant finished every ticket, but what outcome were we trying to reach?",
+      "The target kept shifting mid-project, and nobody announced the change."
     ]
   },
   "data_schema": {
@@ -46,7 +51,7 @@
           "type": "string",
           "minLength": 1
         },
-        "description": "Binary conditions that define completion",
+        "description": "Binary conditions for completion, combined as specified in the goal statement",
         "minItems": 1
       },
       "priority": {
@@ -78,13 +83,13 @@
       }
     }
   },
-  "sema_id": "sema:Goal#mh:SHA-256:020874f4dea8b5d9d7d878a4d289598f41a2f2549ba55fffa357e5cc801ebce2",
-  "sema_ref": "Goal#0208",
-  "sema_stub": "0208",
+  "sema_id": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+  "sema_ref": "Goal#82ed",
+  "sema_stub": "82ed",
   "dependencies": {
     "references": {
-      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Infrastructure",

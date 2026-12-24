@@ -24,14 +24,19 @@
     "minted": "2026-10-05T22:08:39+02:00",
     "supersedes": [
       "sema:Nestmap#mh:SHA-256:8b8f409b40e98c43817e4ee50d81d4c93ac62a614cb89ddb34087ddb0aef6437"
+    ],
+    "situations": [
+      "This argument about dishes sits inside a move, a layoff and a strained marriage.",
+      "Which limits from the company, contract and project apply to this one support reply?",
+      "The manager handled the outburst as isolated, forgetting the merger and deadline around it."
     ]
   },
-  "sema_id": "sema:Nestmap#mh:SHA-256:f18a43ebcdd9caa32cd875448b22f2fe2eb6f719288f58134c00a020a1295866",
-  "sema_ref": "Nestmap#f18a",
-  "sema_stub": "f18a",
+  "sema_id": "sema:Nestmap#mh:SHA-256:53b69d5ff358af504d3599855c63eedd3a0658380d396a643442ad48dba8ff4d",
+  "sema_ref": "Nestmap#53b6",
+  "sema_stub": "53b6",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Mind",

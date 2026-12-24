@@ -20,7 +20,12 @@
       "Verification"
     ],
     "ring": 2,
-    "tier": 2
+    "tier": 2,
+    "situations": [
+      "The same spreadsheet shows a different total each day, though nobody changed any numbers.",
+      "Does the simulation still match on a clean machine with the same seed and recorded observations?",
+      "The rerun matched perfectly, but it had only returned the cached answer."
+    ]
   },
   "sema_id": "sema:DeclaredInputReplay#mh:SHA-256:db47626c3d55d771eb933214412d3b4da3e2040c9c757b36e84050525c6ce9f6",
   "sema_ref": "DeclaredInputReplay#db47",

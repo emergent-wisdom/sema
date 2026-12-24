@@ -8,7 +8,7 @@
     "Fragmentation: A covering or unresolved candidate is ignored and an overlapping pattern enters the registry."
   ],
   "invariants": [
-    "Search Record: Scope, method, candidates, and dispositions are recorded; no-match means none found under that search, not global absence.",
+    "Search Record: Record the registry state searched, its scope, the method, candidates and dispositions. No match means none was found by that search and does not establish global absence. Compare entries added or changed since that state before relying on the {{decision}}.",
     "Semantic Gate: Halt if any candidate covers the proposal's mechanism and boundary. Proceed requires either no candidate under the declared search or, for every resolved candidate, evidence of a material structural delta it does not cover.",
     "Uncertainty: An unresolved comparison yields halt or debt, never unqualified proceed."
   ],
@@ -31,19 +31,24 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Before we add a new house rule, don't we already have one covering this?",
+      "An agent wants to register a workflow that may already exist under another name.",
+      "The duplicate got in because our search used different words for the same mechanism."
     ]
   },
-  "sema_id": "sema:PatternDiscovery#mh:SHA-256:c6c1c3f220a8a588fcbc27a4ab51f7dcc8939b583ccab1150f7de584a84925bc",
-  "sema_ref": "PatternDiscovery#c6c1",
-  "sema_stub": "c6c1",
+  "sema_id": "sema:PatternDiscovery#mh:SHA-256:521b44b6a00c86afd226f380377abfb0761565639fc599a0d6ff32af4265a6db",
+  "sema_ref": "PatternDiscovery#521b",
+  "sema_stub": "521b",
   "dependencies": {
     "composes_with": {
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434",
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "search": "sema:Search#mh:SHA-256:af98eb0f4255a0a4ff75128e1eaa6c6a263614ec78a3917b3e1f4dc1a23dde58"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "search": "sema:Search#mh:SHA-256:cbd15e8bb0fdadb71f2867d96dcfbc2a6b77b4c8603c38081a5ccc0d5b299b35"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:cf4a489444bbb1ce100670d275bec5d39f6248c07d6fe27fc04b7263f8ff8a8f"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

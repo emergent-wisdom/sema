@@ -30,18 +30,23 @@
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Someone should try to poke holes in our claim that no copies remain.",
+      "Who could independently challenge our claim that the archive has no missing files?",
+      "The second reviewer shared our blind spots and also missed the misplaced records."
     ]
   },
-  "sema_id": "sema:AdversarialProof#mh:SHA-256:d7a3173d9f07e370c4f64886974c866e4290ed5f3aaae547e2e736bcdf6b84f9",
-  "sema_ref": "AdversarialProof#d7a3",
-  "sema_stub": "d7a3",
+  "sema_id": "sema:AdversarialProof#mh:SHA-256:0a6ec2e7d91e144c02c9fdbee71de9073539c1a0d83f825fcd5550453112962e",
+  "sema_ref": "AdversarialProof#0a6e",
+  "sema_stub": "0a6e",
   "dependencies": {
     "composes_with": {
-      "negative_proof": "sema:NegativeProof#mh:SHA-256:7c0fc6b22fdd0c135020602b0cc237b130479fbddb67104213c41f24ca30756f",
-      "red_team": "sema:RedTeam#mh:SHA-256:65ec4de8d1a9af4f4af778c280e742c6a198ebf10cb5039edce5de7923fd05ea"
+      "negative_proof": "sema:NegativeProof#mh:SHA-256:fd72b988006d53fa48483242285e8e73ba181bff8a1203e8baef26cbaef32e81",
+      "red_team": "sema:RedTeam#mh:SHA-256:e1eaa3ec12e0309b377531d3aa094cbd4e2019078d4136ce39843531eedd940c"
     },
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:2b2ea6ef999b22f8008918129f1aa1ef85b44e095382219743ea8816137248e5"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
   "sema_layer": "Mind",

@@ -3,13 +3,13 @@
   "gloss": "Freeze, settle or report a time-indexed value only once its period can no longer change; until then treat it as provisional",
   "mechanism": "A value indexed by time, such as a price at an instant, a day's total or a vote count, is frozen, settled or reported as final only once its interval is final, meaning no further write can land in it. Until then the value is provisional, and whoever uses it records the rule that will make it final. A value read at the current instant, or from the open end of a log, can still change: a later write in the same block, tick or reporting period may replace it. A closing rule that is an estimate or a confidence threshold, such as a watermark that still admits late data or a confirmation depth, leaves values provisional.",
   "invariants": [
-    "Use exactly one status. Freeze, settle or report a value as final only when the stated closing rule excludes every later write to its interval. Label any other read provisional and record its closing rule.",
+    "Use exactly one status. Freeze, settle or report a value as final only when the stated closing rule excludes every later write to its interval and the value reflects every write admitted to it. Label any other read provisional and record its closing rule.",
     "The rule that closes an interval is stated where writes are admitted, including whether it is final or an estimate.",
     "A provisional value used in a decision is rechecked once its interval is final, or the decision records the risk."
   ],
   "failure_modes": [
     "Same-instant overwrite: a value read at the current instant is replaced later in the same instant, so two readers freeze different values for one time.",
-    "Early report: a period's total is published before the period closes and later writes are lost from the report.",
+    "A premature total or an earlier read marked final after closing leaves out later writes that were accepted.",
     "Undefined closing: writers and readers disagree about when an interval closes.",
     "Estimate read as final: a value is frozen at a watermark or confirmation threshold that still admits later writes."
   ],
@@ -28,11 +28,16 @@
     ],
     "supersedes": [
       "sema:FinalizedIntervalRead#mh:SHA-256:d5e82d36ac202d0053c087be15ffaf68bfb77989e2bce9200d11eb2229efd964"
+    ],
+    "situations": [
+      "Can we announce today's sales total while the shop is still taking orders?",
+      "A contract settled on the current block's price, which changed again within that block.",
+      "Late records arrived after the hourly count had already been published as final."
     ]
   },
-  "sema_id": "sema:FinalizedIntervalRead#mh:SHA-256:6d996e977ebc11d50047c9bba1669757be2bf87006921f2eec25fbf0a7492e77",
-  "sema_ref": "FinalizedIntervalRead#6d99",
-  "sema_stub": "6d99",
+  "sema_id": "sema:FinalizedIntervalRead#mh:SHA-256:466b1b08108cd656be30efe7e31ca550ea55150c814a49483607954d48519552",
+  "sema_ref": "FinalizedIntervalRead#466b",
+  "sema_stub": "466b",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

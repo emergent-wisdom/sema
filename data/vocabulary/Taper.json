@@ -8,7 +8,7 @@
   "invariants": [
     "Every surviving candidate comes from the preceding set. Preserve its identity and never increase its multiplicity.",
     "Each successive admission rule is strictly more restrictive under the declared comparison.",
-    "Apply the declared terminal tolerance to the surviving candidates. Report an empty result if none qualifies."
+    "Apply the declared terminal tolerance to the surviving candidates. Report any condition from an earlier admission that is still open. Report an empty result if none qualifies."
   ],
   "parameters": [
     {
@@ -51,16 +51,21 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Two hundred applicants, five openings, and each interview round should be tougher than the last.",
+      "A pipeline runs cheap screens first and saves the harshest test for the few remaining.",
+      "The second screening round was easier than the first, so nobody was eliminated."
     ]
   },
-  "sema_ref": "Taper#b088",
-  "sema_id": "sema:Taper#mh:SHA-256:b088db3d2ac5857ce53b6867f321d9e59bfbcbe8e5487629e2dba341a199b522",
-  "sema_stub": "b088",
+  "sema_ref": "Taper#9bfc",
+  "sema_id": "sema:Taper#mh:SHA-256:9bfcbbd954d55051ad15d514cb7577223c27b4fb5c4c7cd9a32b6357136ecc4b",
+  "sema_stub": "9bfc",
   "dependencies": {
     "composes_with": {
-      "gate": "sema:Gate#mh:SHA-256:95231e5be5d1e65b4187428ad4417b6fe1a23e22a1b9a5f2271d5f454ee68434",
-      "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a",
-      "tri_gate": "sema:TriGate#mh:SHA-256:e728472f34547233115804c15585190f80d41f979b5da83a66e62beb2646b03c"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "sequence": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656",
+      "tri_gate": "sema:TriGate#mh:SHA-256:ca3fcf04ae63a33f91743b0415b1bc2ec48d5e676826f57d0809bd12a4dbb780"
     }
   },
   "sema_layer": "Infrastructure",

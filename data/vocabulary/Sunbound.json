@@ -1,9 +1,9 @@
 {
   "handle": "Sunbound",
   "gloss": "Land competition limits sustained energy supply in an economy reliant on current plant growth",
-  "mechanism": "In an economy dependent on current plant growth, energy, food and materials compete for productive land. Estimate the sustainable energy ceiling after competing needs, allowing for trade and limited supplementary flows. Drawing on stored energy outside current plant growth changes the model.",
+  "mechanism": "In an economy dependent on current plant growth, energy, food and materials compete for productive land. Estimate the sustainable energy ceiling after competing needs, allowing for trade and limited supplementary flows. Count energy drawn from stores separately. The land estimate alone cannot bound the combined supply.",
   "invariants": [
-    "The economy's energy comes from current plant growth, supplemented only by flows such as wind and water.",
+    "The economy\u2019s energy comes mainly from current plant growth, supplemented by flows such as wind and water. Count any draw on stores such as peat, coal or old timber separately from the sustained supply.",
     "At the land constraint, increasing the sustained plant-based energy supply requires more supporting land or a greater usable energy yield from it.",
     "Compare sustainable energy per person with capacity after food and other competing uses, including supporting land elsewhere and any supplementary flows."
   ],
@@ -12,9 +12,9 @@
     "New bounds ignored: escaping the land bound is treated as escaping every bound, missing depletion and the limits of waste sinks.",
     "Stagnation assumed: growth within the bound through trade and specialization is overlooked."
   ],
-  "sema_id": "sema:Sunbound#mh:SHA-256:c512a1fda8c63550995a8a5fb5a17179fdf631b21c7e303756dbb19c50d5afb7",
-  "sema_ref": "Sunbound#c512",
-  "sema_stub": "c512",
+  "sema_id": "sema:Sunbound#mh:SHA-256:4220f8fe6de93c3bde5951586785adc5d44114affa1ad10eed4bce1ede16f895",
+  "sema_ref": "Sunbound#4220",
+  "sema_stub": "4220",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -31,6 +31,11 @@
     ],
     "supersedes": [
       "sema:Sunbound#mh:SHA-256:c94c74970e9c2f8954dfd44e3844fc69bcda69ee43b8adda10c645c7e8e99764"
+    ],
+    "situations": [
+      "Before coal, could a village grow more firewood without giving up grain fields?",
+      "How much fuel could a model preindustrial economy sustain from its forests and pastures?",
+      "Burning through old-growth timber was mistaken for a fuel supply that could last."
     ]
   }
 }

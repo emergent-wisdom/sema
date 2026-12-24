@@ -33,16 +33,21 @@
     ],
     "related": [
       "Dissentflatten"
+    ],
+    "situations": [
+      "Everyone on the committee agrees, and nobody outside has argued against the plan.",
+      "My agents all reached the same answer, so who will challenge it before sign-off?",
+      "We invited a critic but only answered their weakest objection."
     ]
   },
-  "sema_id": "sema:DissentSeek#mh:SHA-256:01ff050761ee0bacaf7dc4b651c6f601f05856bf4e66ed3a1111ace65a5eb011",
-  "sema_ref": "DissentSeek#01ff",
-  "sema_stub": "01ff",
+  "sema_id": "sema:DissentSeek#mh:SHA-256:d2faa581d858a96bc582352de0ddd75d43ec4ce1fc9569bf1ed55171930f1622",
+  "sema_ref": "DissentSeek#d2fa",
+  "sema_stub": "d2fa",
   "dependencies": {
     "references": {
-      "confirmation_block": "sema:ConfirmationBlock#mh:SHA-256:855740d08a4355472b53034c4e426b1571038c9a61dcecb8c9c5c5d8a540b06a",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571",
-      "understand": "sema:Understand#mh:SHA-256:3545058d1f6155956d79c9fb9761ca7ce7a56283d41fee3812bf5481d163e294"
+      "confirmation_block": "sema:ConfirmationBlock#mh:SHA-256:d73e08c2cefebab39a98d956fc2bd602ccfe646a03ad37963cbc248c51ef11c2",
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1",
+      "understand": "sema:Understand#mh:SHA-256:e48275da2857240aa055accd3599b554c1b04ef5f19b7d3674ee9b53f96b8423"
     }
   },
   "sema_layer": "Society",

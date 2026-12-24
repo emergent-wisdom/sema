@@ -4,7 +4,7 @@
   "gloss": "Provide signed reports about external events or values under a declared trust policy",
   "invariants": [
     "Act as a reporter of the outcome. Keep control of the reported event separate from the reporting role.",
-    "For the same source, query and reference time, the reported answers must agree."
+    "For the same source, query and reference time, the reported answers must agree unless a later signed report identifies the earlier one and corrects it."
   ],
   "_meta": {
     "ring": 1,
@@ -20,11 +20,16 @@
       "Society",
       "Protocols"
     ],
-    "caution": "A signed report can be wrong or stale. Before a consequential action, check the source, reference time and any required corroboration or dispute process."
+    "caution": "A signed report can be wrong or stale. Before a consequential action, check the source, reference time and any required corroboration or dispute process.",
+    "situations": [
+      "Two friends bet on a match and need an agreed source to certify the score.",
+      "A smart contract needs tamper-evident price data from outside the chain.",
+      "The feed's signature was valid, but the temperature it reported was hours old."
+    ]
   },
-  "sema_id": "sema:Oracle#mh:SHA-256:53b5686d3e6d001f31488427496adcb060add8995c3bc40cab02a8292f589dea",
-  "sema_ref": "Oracle#53b5",
-  "sema_stub": "53b5",
+  "sema_id": "sema:Oracle#mh:SHA-256:5b61d76c9ce0db857f1730441b3da6f1dc7f52106b8bcf65b828170e37fbff14",
+  "sema_ref": "Oracle#5b61",
+  "sema_stub": "5b61",
   "sema_layer": "Society",
   "sema_category": "Protocols",
   "failure_modes": [

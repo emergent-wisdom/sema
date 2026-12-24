@@ -12,16 +12,22 @@
     "caution": "Escape vectors may exist in unaudited system call surfaces.",
     "supersedes": [
       "sema:Sandbox#mh:SHA-256:2be7b830454b430d8008cb54622a5c1a6434a6e076d7bbdaca4d2a5b1a1dadf0",
-      "sema:Sandbox#mh:SHA-256:64c9d03cda865610bcc3792d3aa8f6c80c8b347e6ee1f6d7bb01479a0a38231d"
+      "sema:Sandbox#mh:SHA-256:64c9d03cda865610bcc3792d3aa8f6c80c8b347e6ee1f6d7bb01479a0a38231d",
+      "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can I try this unknown program without it touching my real files?",
+      "Generated code needs to run somewhere it can't reach the network or production data.",
+      "The test run was supposedly contained but used up all the server's memory."
     ]
   },
-  "sema_id": "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b",
-  "sema_ref": "Sandbox#7106",
-  "sema_stub": "7106",
+  "sema_id": "sema:Sandbox#mh:SHA-256:87f0789db3467911725c5c7249f49b28f16946dcf43a7be17b9420f441a7cb10",
+  "sema_ref": "Sandbox#87f0",
+  "sema_stub": "87f0",
   "failure_modes": [
     "Unconstrained vector permits escape from the isolation boundary.",
     "Resource exhaustion within the sandbox affects the enclosing system."
@@ -30,6 +36,7 @@
   "sema_category": "Primitives",
   "invariants": [
     "No effect crosses the isolation boundary except through a declared channel.",
-    "Resources consumed inside are bounded independently of the enclosing system."
+    "Resources consumed inside are bounded independently of the enclosing system.",
+    "The contained activity cannot grant itself access beyond the declared channels or widen their permissions."
   ]
 }

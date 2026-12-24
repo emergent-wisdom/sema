@@ -17,6 +17,11 @@
     ],
     "supersedes": [
       "sema:Distance#mh:SHA-256:dfdfe0610f91741e27f87042fc396eab765c4e48aa20fdfc0dfa7152d1333893"
+    ],
+    "situations": [
+      "How far apart are two places, whichever one I start from?",
+      "Our embedding similarity score breaks nearest-neighbor search because detours come out shorter than direct routes.",
+      "Two different records score zero dissimilarity, as if they were the same point."
     ]
   },
   "sema_id": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390",

@@ -3,7 +3,7 @@
   "gloss": "The evidence in hand fits two or more explanations about equally, so it cannot decide between them",
   "mechanism": "At least two explanations account for the available evidence with comparably good joint fit under a stated standard. A preference from prior belief, simplicity or familiarity is separate from support from this evidence. Additional observations, even of the same kind, can change the comparison.",
   "invariants": [
-    "Two or more named explanations each account for all of the evidence considered.",
+    "Name at least two explanations that each account for the full body of evidence compared. Identify known relevant exclusions and limit the finding to the evidence compared.",
     "The evidence considered together does not materially distinguish the explanations under the stated standard. Separate prior preferences from that comparison."
   ],
   "failure_modes": [
@@ -30,11 +30,16 @@
     "minted": "2026-10-06T21:57:08+02:00",
     "supersedes": [
       "sema:EvidenceUnderdetermination#mh:SHA-256:999b3244c9eb73cf0968148e4ff5dd11e3abc42330ed5faafe618af972079e28"
+    ],
+    "situations": [
+      "The cough and fever fit both flu and pneumonia equally well so far.",
+      "These logs would look the same after a network fault or a bad deploy.",
+      "We reported the simpler explanation as proven, though its rival matched the data equally well."
     ]
   },
-  "sema_id": "sema:EvidenceUnderdetermination#mh:SHA-256:8727dc5e42b587190c79d5d93511eda81b3bfab4aa2816738c3728adae7f21da",
-  "sema_ref": "EvidenceUnderdetermination#8727",
-  "sema_stub": "8727",
+  "sema_id": "sema:EvidenceUnderdetermination#mh:SHA-256:d6d010304cdd8651937b06045146899e867222b75542819aa2f65b12710186ea",
+  "sema_ref": "EvidenceUnderdetermination#d6d0",
+  "sema_stub": "d6d0",
   "sema_layer": "Mind",
   "sema_category": "Inference"
 }

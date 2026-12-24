@@ -3,7 +3,7 @@
   "mechanism": "An {{actor}} signs a fixed {{rule_set}} specifying deviations, corresponding penalties and any dispute procedure. An audit such as {{spot_audit}} can supply evidence. Apply a penalty only when the signed enforcement conditions are met.",
   "gloss": "Pre-commitment to penalties",
   "invariants": [
-    "Penalty execution requires cryptographic evidence of the deviation.",
+    "A penalty requires cryptographic evidence of the deviation and stays within what the signed {{rule_set}} assigns to it.",
     "Immutability: rules cannot be changed after signing."
   ],
   "_meta": {
@@ -20,11 +20,16 @@
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Roommates want agreed fines for missed chores that nobody can renegotiate later.",
+      "Validators lock up a deposit that is slashed if signed evidence proves misbehavior.",
+      "The automatic fine fired correctly, but the clause behind it was badly written."
     ]
   },
-  "sema_ref": "OathBind#50ff",
-  "sema_id": "sema:OathBind#mh:SHA-256:50ff7584d42217d0ebfc6ad3b2110eaeb9ccdd478c37894df86e00a8e83163c9",
-  "sema_stub": "50ff",
+  "sema_ref": "OathBind#63f6",
+  "sema_id": "sema:OathBind#mh:SHA-256:63f645f6f618c472c45342fcef1c2458d6c9711ac8cd8e9aa660d345ad2dc106",
+  "sema_stub": "63f6",
   "failure_modes": [
     "Penalty severity decoupled from deviation severity.",
     "{{rule_set}} ambiguity triggers an unintended penalty.",
@@ -32,9 +37,9 @@
   ],
   "dependencies": {
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:64280464035d28c07705e768357aad70d5ed1b15dddc834aa3c04f2780bc1aa9",
-      "rule_set": "sema:RuleSet#mh:SHA-256:e54f1249a66059f8bf982207fbde84d49f82ff384e91c13c1e465a10d2bcbc01",
-      "spot_audit": "sema:SpotAudit#mh:SHA-256:3f2764f42216b1d8592dd3ab8baabb112c774c97ee0fc2b193202506a88a01d2"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+      "rule_set": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c",
+      "spot_audit": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5"
     }
   },
   "sema_layer": "Infrastructure",

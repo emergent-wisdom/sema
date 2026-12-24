@@ -5,7 +5,7 @@
   "invariants": [
     "Hard-boundary isolation: generators cannot see each other's outputs during generation; the reduction boundary is the first synthesis point.",
     "Cognitive-mode diversity: each generator is bound to a declared mode that no other generator shares; one model sampled at different temperatures does not make distinct modes.",
-    "Under the declared criterion for structural novelty, retain every qualifying mechanism for review regardless of its surface plausibility score."
+    "Declare the criterion for structural {{novelty}} and its reference base before reduction begins. Keep every qualifying mechanism for review regardless of its surface plausibility score."
   ],
   "_meta": {
     "tier": 2,
@@ -23,20 +23,25 @@
       "sema:DiscoveryProtocol#mh:SHA-256:21f45a292154c9e60523bf31bcf26ae0acc5cde91562fc11b4ae648b9c45945a",
       "sema:DiscoveryProtocol#mh:SHA-256:299c55ff276c74b615236162f0a09b7e6b027ce2780a76ba5273adefee0239ef",
       "sema:DiscoveryProtocol#mh:SHA-256:5c8e74ee9833090e8bc5e91f373e165f885cd7b23f79bb55c6127d783ba9d96b"
+    ],
+    "situations": [
+      "Everyone brainstorms alone using a different approach before we compare and combine the ideas.",
+      "Parallel agents with different thinking styles should produce new mechanisms without seeing each other's drafts.",
+      "Ten solvers returned near-identical ideas because they were the same model at different temperatures."
     ]
   },
-  "sema_id": "sema:DiscoveryProtocol#mh:SHA-256:b07b976197f38f959c6a02f4bd7a2747b414dbe7ed5a8fe079e70ed60ac33a92",
-  "sema_ref": "DiscoveryProtocol#b07b",
-  "sema_stub": "b07b",
+  "sema_id": "sema:DiscoveryProtocol#mh:SHA-256:69a77a80cc0aca948dea247f8ceb9e760dd8cd09354214bf959d2f586efa17f1",
+  "sema_ref": "DiscoveryProtocol#69a7",
+  "sema_stub": "69a7",
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:362f12352884f83b8819619c6dbaf164d3d720989d553a55227c47cac5c07f21",
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "discover": "sema:Discover#mh:SHA-256:bdaef35017ec6a9e294becf6ce731ef252f182224655ce2c27dc2da12f9dc133",
-      "solver": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b"
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7"
     }
   },
   "sema_layer": "Mind",

@@ -3,8 +3,8 @@
   "mechanism": "Report the outcome for a specific {{solution}} to a specific {{task}}. Supply optional diagnostic details to the {{feedback}} mechanism.",
   "gloss": "Standardized learning feedback packet",
   "invariants": [
-    "Names both the {{solution}} evaluated and the {{task}} it was produced for.",
-    "Carries an outcome; a packet with no outcome is a reference, not an evaluation."
+    "Identify the {{solution}} as evaluated, including its version where it can change, and the {{task}} it answers.",
+    "Carries an outcome that the evaluation established. If the evaluation could not establish one, no packet is issued."
   ],
   "_meta": {
     "ring": 0,
@@ -18,6 +18,11 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The marked homework shows which answer was graded, for which exercise, and whether it passed.",
+      "A learning agent needs a structured record tying each solution's result to its original task.",
+      "A thumbs-down arrived without saying which answer or which request it was about."
     ]
   },
   "data_schema": {
@@ -30,7 +35,7 @@
     "properties": {
       "solution_ref": {
         "type": "string",
-        "description": "Reference to evaluated solution",
+        "description": "Reference to the evaluated solution. If the solution can change, the reference identifies the version evaluated.",
         "pattern": "\\S"
       },
       "task_ref": {
@@ -45,7 +50,7 @@
           "failure",
           "partial"
         ],
-        "description": "Evaluation result"
+        "description": "Result established for the solution. Partial means the solution met its evaluation criteria in part."
       },
       "details": {
         "type": "object",
@@ -53,14 +58,14 @@
       }
     }
   },
-  "sema_id": "sema:FeedbackSignal#mh:SHA-256:264b52b9b9d4aad947a37848efacb607401bf24a7a15a3a7dabe8554526618da",
-  "sema_ref": "FeedbackSignal#264b",
-  "sema_stub": "264b",
+  "sema_id": "sema:FeedbackSignal#mh:SHA-256:8aefcdeae4c319b84d222e10b043b19a9bfa16f63dd24174bee5c6b9b91a7db3",
+  "sema_ref": "FeedbackSignal#8aef",
+  "sema_stub": "8aef",
   "dependencies": {
     "references": {
-      "feedback": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

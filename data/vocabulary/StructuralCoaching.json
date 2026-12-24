@@ -6,14 +6,14 @@
     "Critic becomes too prescriptive, reducing Generator agency."
   ],
   "invariants": [
-    "Depth Distinction: {{critique}} must target Mechanism, not Vocabulary",
-    "Directional Guidance: Rejection must propose a structural pivot (e.g., '{{invert}} the flow')"
+    "Each fault raised by the {{critique}} concerns the proposal\u2019s mechanism or structure. A change of wording alone would leave it in place.",
+    "For each such fault propose a structural change that addresses it."
   ],
   "preconditions": [
     "A proposal is available for structural review."
   ],
   "postconditions": [
-    "The generator receives the structural objection and proposed change."
+    "The generator receives each structural objection with a proposed change, or a statement that no structural fault was found."
   ],
   "_meta": {
     "tier": 1,
@@ -27,17 +27,22 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "My essay reads smoothly, but the argument is built in the wrong order.",
+      "A reviewer should suggest changes to how the design works.",
+      "The feedback fixed my phrasing and left the broken reasoning underneath untouched."
     ]
   },
-  "sema_id": "sema:StructuralCoaching#mh:SHA-256:39ab7f71868fdc2566f78e6f49f700900c3e334ea4ae6adb395ab51a511dda63",
-  "sema_ref": "StructuralCoaching#39ab",
-  "sema_stub": "39ab",
+  "sema_id": "sema:StructuralCoaching#mh:SHA-256:d01eb0ad24a172b75a3ed800c76faec3cccac3bd6170d1e160e8bbf3e3c2b0e2",
+  "sema_ref": "StructuralCoaching#d01e",
+  "sema_stub": "d01e",
   "dependencies": {
     "references": {
-      "creative": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
-      "critique": "sema:Critique#mh:SHA-256:f251d00c184bcb787c18eac44f7fca92a7508b5f9545bbf8ad032004fa1c504a",
-      "feedback": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
-      "invert": "sema:Invert#mh:SHA-256:3b69dad93f17be50f29f53a9a6494594573cfccc2ff6ef3ccce735cbd1b19776"
+      "creative": "sema:Creative#mh:SHA-256:67cb02386fbfa3edb366eb5ed4b0f22bd4588d48fd71362bf1d6550d43cba2d8",
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+      "invert": "sema:Invert#mh:SHA-256:51a4643071712a05333e9c5378b26515a9f6b18214936140200bc4b655dbf107"
     }
   },
   "sema_layer": "Society",

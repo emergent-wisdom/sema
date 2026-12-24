@@ -8,6 +8,7 @@ pub const HELP: &str = r#"Sema Claims · read-only typed observations
   sema --library claims list
   sema --library claims for WORD
   sema --library claims lookup CLAIM
+  sema --library claims review CLAIM
   sema --library claims check '{"claim":"NoExternalWrites","inputs":{"n_external_writes":0}}'
   sema --library claims replay '{"definition":"...","claim":"...","binding":"...","inputs":{}}'
 
@@ -15,6 +16,18 @@ Use - for a JSON request on stdin. The standalone sema-claims binary takes
 the same commands. Copy all three IDs from one link returned by "for".
 A result concerns only the stated claim on the supplied values.
 Confirm evidence, other clauses and authority separately."#;
+
+fn review(library: &Library, reference: &str) -> Result<Value> {
+    let rule = &library.claim(reference)?.rule;
+    for line in include_str!("../reviews.jsonl").lines() {
+        let mut item: Value = serde_json::from_str(line).map_err(|e| e.to_string())?;
+        if item["claim"] == rule.id {
+            item["scope"] = json!(rule.scope);
+            return Ok(item);
+        }
+    }
+    Err("Missing claim review".to_string())
+}
 
 fn demo(library: &Library) -> Result<Value> {
     let mut results = Vec::new();
@@ -63,6 +76,7 @@ pub fn run(args: Vec<String>) -> Result<()> {
         ("demo", []) => demo(&catalog)?,
         ("for", [name]) => catalog.for_word(name)?,
         ("lookup", [name]) => catalog.lookup(name)?,
+        ("review", [name]) => review(&catalog, name)?,
         ("check" | "replay", [arg]) => {
             let mut input = String::new();
             if arg == "-" {

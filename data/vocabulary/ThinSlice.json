@@ -18,11 +18,16 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Can I tell from the first page whether this letter needs a lawyer?",
+      "The first few bytes probably reveal the file type without opening all of it.",
+      "A confident label came from the opening lines, which said nothing about the topic."
     ]
   },
-  "sema_id": "sema:ThinSlice#mh:SHA-256:3a0f10c26157b6102704f48592260b1f8de819787c64b777ce5f2bf89863c238",
-  "sema_ref": "ThinSlice#3a0f",
-  "sema_stub": "3a0f",
+  "sema_id": "sema:ThinSlice#mh:SHA-256:20cac5fc6a1d523f7f843c6d528e268afb0763ceb419090e5e95013f6c10d281",
+  "sema_ref": "ThinSlice#20ca",
+  "sema_stub": "20ca",
   "failure_modes": [
     "An uninformative sample leads to a confident classification and prevents referral."
   ],
@@ -42,7 +47,7 @@
   ],
   "dependencies": {
     "references": {
-      "route": "sema:Route#mh:SHA-256:d8fa17784a71d34da5ac782114d07298718afbab2cf47a283574d1038925150f"
+      "route": "sema:Route#mh:SHA-256:28458215996f29a944a169f1ec81dab4dcb626f1f96bd729b0880d885101944d"
     }
   },
   "sema_layer": "Mind",

@@ -7,15 +7,15 @@
     "Over-generalisation: the rule covers the instances and also cases it should exclude."
   ],
   "invariants": [
-    "The abstract rule covers every instance it was drawn from.",
-    "Drawn from at least `min_instances` instances.",
-    "Test the resulting rule on instances used neither to form it nor to select or revise it."
+    "Account for every instance the rule was drawn from. The rule covers it or records it as an exception.",
+    "The rule covers at least `min_instances` of the instances it was drawn from.",
+    "Test the resulting rule on instances used neither to form it nor to select or revise it. Report the results with the rule."
   ],
   "preconditions": [
     "Set of specific instances"
   ],
   "postconditions": [
-    "General principle extracted"
+    "A general rule is stated with its exceptions and its results on fresh instances."
   ],
   "_meta": {
     "tier": 1,
@@ -33,23 +33,28 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Three of my houseplants died the same way, so is there a common rule?",
+      "The agent solved five similar tickets and wants one reusable rule for future ones.",
+      "The rule fits every example we learned from but fails on new cases."
     ]
   },
   "parameters": [
     {
       "name": "min_instances",
       "type": "PositiveInteger",
-      "range": "[2, 100]",
-      "description": "Instances required before a shared structure counts as a pattern."
+      "range": ">= 2",
+      "description": "Fewest covered source instances needed before a shared structure counts as a pattern."
     }
   ],
-  "sema_id": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808",
-  "sema_ref": "Generalize#2168",
-  "sema_stub": "2168",
+  "sema_id": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574",
+  "sema_ref": "Generalize#94ca",
+  "sema_stub": "94ca",
   "dependencies": {
     "references": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:fffce2c157c803346132cf46a364e861cfad1b45c03f6b8c661b3aadfed2db9d",
-      "induction": "sema:Induction#mh:SHA-256:c4ff0ae3c21c87be3688df0667d08ef3719bbba958926cf287c9876f890adf41"
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
+      "induction": "sema:Induction#mh:SHA-256:2853d25501ad84d91c6405ccb9bade7725a3c4d8775590560835e9398a0bf3af"
     }
   },
   "sema_layer": "Mind",

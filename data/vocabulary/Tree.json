@@ -53,14 +53,19 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Every folder sits inside exactly one other folder, except the top one.",
+      "An agent splits a problem into subproblems, each belonging to a single larger one.",
+      "One employee was listed under two managers, and the reporting chart stopped working."
     ]
   },
-  "sema_ref": "Tree#5e26",
-  "sema_id": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c",
-  "sema_stub": "5e26",
+  "sema_ref": "Tree#db43",
+  "sema_id": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12",
+  "sema_stub": "db43",
   "dependencies": {
     "references": {
-      "topology": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a"
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Infrastructure",

@@ -10,7 +10,7 @@
     "Retain only candidates meeting every original viability criterion after integration."
   ],
   "failure_modes": [
-    "Optimization Conflict: Making it more Novel makes it less Realizable (Requires trade-off negotiation).",
+    "Optimization Conflict occurs when a gain on one axis lowers another below its original score, which rules out the combined candidate.",
     "Synthesis Failure: The four optimized parts cannot be merged back into a coherent whole."
   ],
   "_meta": {
@@ -33,32 +33,37 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Our approved product design works, but could it be simpler, fresher, easier and broader?",
+      "Four specialist agents improve a vetted solution separately, then merge their changes without regressions.",
+      "Making the design more ambitious quietly made it harder to build than the original."
     ]
   },
-  "sema_id": "sema:PUREOptimization#mh:SHA-256:20ca5d498626214a66feeb2443bb24784bc68151142e7dff84cf9dc206215ff9",
-  "sema_ref": "PUREOptimization#20ca",
-  "sema_stub": "20ca",
+  "sema_id": "sema:PUREOptimization#mh:SHA-256:943e8cb44c1ba52680aea48ba440985a75e1dcae41a73554a822093edfd71c63",
+  "sema_ref": "PUREOptimization#943e",
+  "sema_stub": "943e",
   "postconditions": [
     "Return one qualifying solution, retaining the incumbent when no improvement qualifies."
   ],
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     },
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:4d697b6e2e1e58810686419584d77df41a0aa5cc27352b28a9a623491acbb691",
-      "optimize": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
-      "pareto_front": "sema:ParetoFront#mh:SHA-256:e6f5d6269118c342b52699a99154c79dc1e7b39e04c12bafc2f605805c0dfd02",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:6293d2d3f994d2e2406ef5c162cb22c60111d12e5087028a533667381ba96fff",
-      "synthesis": "sema:Synthesis#mh:SHA-256:a8ab1c2bd5700af78f5239b70bfce2b19ffb1a8751873c18b468b269a07f91e3"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "pareto_front": "sema:ParetoFront#mh:SHA-256:7afa650f7d8ca3b20786a2c66234d8b8e062b1459bf27ae7f7cbb8915653b9c0",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "expansive": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "p_u_r_e": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
-      "pure_check": "sema:PURECheck#mh:SHA-256:077d7e80d27a232c0e3e3e7b14645c059ea554900e2d04fbb6f9c7d1425a0cf3",
-      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f"
+      "expansive": "sema:Expansive#mh:SHA-256:e3e5d48b45d77c3d16b307ba75ea199c57f6a936116657385065b0b14845ab9e",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "p_u_r_e": "sema:PURE#mh:SHA-256:737da378df408de38dfd6d6f4cefe9ae4a4d03662a6b9a8cf14d71ccfdd1572c",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894",
+      "pure_check": "sema:PURECheck#mh:SHA-256:2600737cf7eb728b8d92363511063d9de83def488145beb557ffd4fb4d314940",
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b"
     }
   },
   "sema_layer": "Mind",

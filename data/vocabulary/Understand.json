@@ -14,14 +14,19 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I can recite the recipe, but I don't get why the dough rises.",
+      "The agent needs to grasp why this code works before changing it.",
+      "It parsed every sentence correctly yet couldn't explain how one event caused another."
     ]
   },
-  "sema_id": "sema:Understand#mh:SHA-256:3545058d1f6155956d79c9fb9761ca7ce7a56283d41fee3812bf5481d163e294",
-  "sema_ref": "Understand#3545",
-  "sema_stub": "3545",
+  "sema_id": "sema:Understand#mh:SHA-256:e48275da2857240aa055accd3599b554c1b04ef5f19b7d3674ee9b53f96b8423",
+  "sema_ref": "Understand#e482",
+  "sema_stub": "e482",
   "dependencies": {
     "references": {
-      "think": "sema:Think#mh:SHA-256:7b7e49a86579508a68139cec8891438304fdf3bc9b5ab8ed3c5b4d174a32d445"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

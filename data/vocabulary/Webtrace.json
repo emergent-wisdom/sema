@@ -1,10 +1,10 @@
 {
   "handle": "Webtrace",
-  "gloss": "Before relying on a concept, list what resembles it, what differs from it, and what depends on it",
-  "mechanism": "Before a concept is relied on, three lists are made: concepts it resembles, concepts it must be told apart from, each with the {{compare}} that separates them, and concepts or work that depend on it. A concept whose differences cannot be stated is not yet ready to rely on.",
+  "gloss": "Before relying on a concept, list what resembles it, what it must be told apart from and what depends on it",
+  "mechanism": "Before a concept is relied on, three lists are made within a stated search scope. They hold the concepts it resembles, the concepts it must be told apart from, each with the {{compare}} that separates them, and the concepts or work that depend on it. A concept that cannot be told apart from a different one is not yet ready to rely on.",
   "invariants": [
-    "The three lists are made before the concept is relied on.",
-    "Each listed difference states how the two concepts are told apart."
+    "The three lists are made within a stated search scope before the concept is relied on. An empty list says that nothing was found within that scope.",
+    "Each listed concept that could be mistaken for this one has a difference that tells them apart or is recorded as the same concept. This concept is not relied on while such a pair is unsettled."
   ],
   "failure_modes": [
     "Island concept: a concept is used with no sense of its neighbours.",
@@ -21,14 +21,22 @@
       "Almostnot",
       "Morphproof"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Webtrace#mh:SHA-256:8a904425ffa4d0169e855b38dedfad986064c45cee058f0a7fb126ef95706d32"
+    ],
+    "situations": [
+      "Before teaching this term, I should know which similar ideas students will confuse it with.",
+      "An agent adopts a new vocabulary word without knowing its neighbors or what relies on it.",
+      "We built a policy on a term nobody could distinguish from its closest relative."
+    ]
   },
-  "sema_id": "sema:Webtrace#mh:SHA-256:8a904425ffa4d0169e855b38dedfad986064c45cee058f0a7fb126ef95706d32",
-  "sema_ref": "Webtrace#8a90",
-  "sema_stub": "8a90",
+  "sema_id": "sema:Webtrace#mh:SHA-256:a91e999f041579034ce360b1c211b1a82e18e7c9c8ca5371739d294b6a3ee26f",
+  "sema_ref": "Webtrace#a91e",
+  "sema_stub": "a91e",
   "dependencies": {
     "references": {
-      "compare": "sema:Compare#mh:SHA-256:15a079e73bd3c280efbe2b35ab4b082b2302ab65e5dd5eb1c4fba1a5f554cebe"
+      "compare": "sema:Compare#mh:SHA-256:5ce79c32e85f316115cd36578755e3dc52effa37b65ae6f4b4880a500a37bdaa"
     }
   },
   "sema_layer": "Mind",

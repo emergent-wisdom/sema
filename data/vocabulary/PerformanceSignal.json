@@ -1,11 +1,11 @@
 {
   "handle": "PerformanceSignal",
-  "mechanism": "The typed artifact emitted by a Solver's Feedback surface \u2014 the downstream evaluation of how a completed transaction performed against its acceptance criteria, or the escalation signal that invokes a {{frame_error}} when failure is structural rather than local. Distinct from the general {{feedback}} primitive: PerformanceSignal is the contract-typed output that feeds {{pathway_memory}} (quality, depth, cost across problem classes) and drives localized learning at each node. The signal is produced by the consumer of a Result (parent Solver or end-caller) after the Acceptance Gate either admitted the Result as a Solution or rejected it back for reframing.",
+  "mechanism": "A typed evaluation of a particular solver node\u2019s result against its acceptance criteria. The consumer of the result, such as a parent solver or end caller, or an evaluator acting for that consumer, issues the signal after the result is accepted or rejected. A producing solver that offers a Feedback surface receives the signal there. The signal reports acceptance, a score or a {{frame_error}}. A score can grade accepted work or report a local failure within a sound frame. Use a {{frame_error}} when the framing itself failed. This is a typed form of {{feedback}} that can supply quality evidence to {{pathway_memory}}. Problem class, depth and cost come from other records of the transaction.",
   "gloss": "Evaluation of a producing solver node for routing feedback",
   "invariants": [
-    "Typed: the signal conforms to a declared schema so {{pathway_memory}} can aggregate across instances.",
-    "Attributable: names the Solver node that produced the evaluated Result, so learning is localized.",
-    "Three-outcome: either a scored evaluation, a pass/accept confirmation, or a {{frame_error}} escalation."
+    "The signal conforms to a declared schema, and any score uses a declared scale.",
+    "The signal names the particular solver node that produced the evaluated result. The signal or the exchange carrying it identifies that result.",
+    "Each signal takes exactly one form, which is acceptance, a scored evaluation or a {{frame_error}} escalation."
   ],
   "failure_modes": [
     "Sycophantic drift: evaluator shares the generator's blind spots and rubber-stamps weak outputs.",
@@ -36,7 +36,7 @@
       },
       "score": {
         "type": "number",
-        "description": "Quality score for a scored evaluation."
+        "description": "Quality score on the declared scale, for a scored evaluation."
       },
       "frame_error_ref": {
         "type": "string",
@@ -46,6 +46,11 @@
       "evaluator_ref": {
         "type": "string",
         "description": "Identity of the evaluating entity, for trust-weighted aggregation"
+      },
+      "result_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Reference to the evaluated result. Include it when the exchange carrying the signal does not identify the result."
       }
     },
     "oneOf": [
@@ -95,17 +100,22 @@
       "sema:PerformanceSignal#mh:SHA-256:0f41b62437d210e1bf814dd145961f1ccd95661deaffa567989334ad298fdffb",
       "sema:PerformanceSignal#mh:SHA-256:b1306e8135cc948042a67d39d29dfe2e7bdce610371c733e9c415a8b26a677f6",
       "sema:PerformanceSignal#mh:SHA-256:9dfb41dd2ac3f271ca5d4a3ab67219a5a18aa8dbd970cdb410e7c9c1ec85488c"
+    ],
+    "situations": [
+      "How do I rate this particular contractor's work so the agency assigns jobs better?",
+      "The parent agent accepts or scores a subagent's result so later work is routed well.",
+      "Every solver gets nearly the same high rating, so the dispatcher can't tell them apart."
     ]
   },
-  "sema_id": "sema:PerformanceSignal#mh:SHA-256:e4bd059fc28ba1debf94d85929ca57b43f1ce1e270d495ef1f1e6e61e2a8a2ec",
-  "sema_ref": "PerformanceSignal#e4bd",
-  "sema_stub": "e4bd",
+  "sema_id": "sema:PerformanceSignal#mh:SHA-256:e990965d7cbe4a126ec29a88f4b198a8744bac98abab27ce04337691257067bf",
+  "sema_ref": "PerformanceSignal#e990",
+  "sema_stub": "e990",
   "dependencies": {
     "references": {
-      "feedback": "sema:Feedback#mh:SHA-256:b2c0c3372d9ae24210ceb36c412bddec869e3df88cea73a65a20afe11cfe0745",
-      "frame_error": "sema:FrameError#mh:SHA-256:8bcc72444d908fb2bc004c6a4150eba32caf46dde28d65884c37fc0569d02bef",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434",
-      "receptivity_gate": "sema:ReceptivityGate#mh:SHA-256:f3c99250a1b2818cf1e3c90d922be60bbc6bbe876a7350d410fc1d3625b1eaa6"
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+      "frame_error": "sema:FrameError#mh:SHA-256:c9e1d49b5abee95172006fbc1315b0b2425284bfbb0bd846efd483277f4e9abf",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "receptivity_gate": "sema:ReceptivityGate#mh:SHA-256:602cb45107528ef6e9db4ab0028bcda99f239b933caff3c8f44e26fe1bd3fce5"
     }
   },
   "sema_layer": "Infrastructure",

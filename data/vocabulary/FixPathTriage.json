@@ -3,7 +3,7 @@
   "gloss": "Classify each finding by what fixing it requires in the deployed system, and report that beside its impact and likelihood",
   "mechanism": "Before findings are ranked, each is classified by what fixing it requires in the deployed system, for example patchable in place, including by a migration carried through an existing upgrade path; fixable only for future instances while existing instances keep the defect; or permanent, fixable only by replacing or recalling instances, or by moving their state to a new instance and restarting. The class is reported beside impact and likelihood, not folded into them, and is grounded in the deployment's actual upgrade paths, naming any that rely on a trusted party or need another party's consent. The classification is redone when those upgrade paths change.",
   "invariants": [
-    "Every finding carries a fix-path class grounded in the deployed system's actual upgrade paths.",
+    "Every finding carries a fix-path class grounded in the deployed system's actual upgrade paths. Where affected instances have different upgrade paths, each group carries its own class.",
     "The fix-path class is reported separately from impact and likelihood.",
     "A change to the deployment's upgrade paths triggers reclassification."
   ],
@@ -25,11 +25,19 @@
       "Prioritize",
       "ErrorCostAsymmetry",
       "ReversibilityCheck"
+    ],
+    "supersedes": [
+      "sema:FixPathTriage#mh:SHA-256:c2071c0751e95db8570f9e5581bf503845b9250c7b85077fddf5077b8e9d2ede"
+    ],
+    "situations": [
+      "This flaw is in devices already sold, so can it be patched or only recalled?",
+      "Two contract bugs look equally severe, but one sits in code nobody can upgrade.",
+      "We ranked the bug low, assuming an update could reach units that cannot be updated."
     ]
   },
-  "sema_id": "sema:FixPathTriage#mh:SHA-256:c2071c0751e95db8570f9e5581bf503845b9250c7b85077fddf5077b8e9d2ede",
-  "sema_ref": "FixPathTriage#c207",
-  "sema_stub": "c207",
+  "sema_id": "sema:FixPathTriage#mh:SHA-256:fc1a5c0dea1c1d36fb95df9ff00c889a652dccde3054e47fb8f1e09afe9619ed",
+  "sema_ref": "FixPathTriage#fc1a",
+  "sema_stub": "fc1a",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

@@ -1,6 +1,6 @@
 {
   "handle": "RedTeam",
-  "mechanism": "Assess a proposed plan or system from an adversarial perspective. Report weaknesses found, their severity and their likelihood, or record that none were found in the reviewed scope.",
+  "mechanism": "Assess a plan, claim or system, whether proposed or already in use, from an adversarial perspective. Report weaknesses found, their severity and their likelihood, or record that none were found in the reviewed scope.",
   "gloss": "Adversarial stress testing",
   "failure_modes": [
     "Sympathetic Attacker: The Red Team shares the same assumptions as the designers, missing the same blind spots."
@@ -10,10 +10,10 @@
     "Goal is to find flaws, not fix them"
   ],
   "preconditions": [
-    "Proposed plan/system"
+    "A plan, claim or system is available for review."
   ],
   "postconditions": [
-    "Vulnerability report"
+    "Report the scope reviewed, the challenges tried and any weaknesses found with their severity and likelihood. A finding of no weaknesses covers only that scope."
   ],
   "_meta": {
     "tier": 1,
@@ -32,11 +32,16 @@
       "Mind",
       "Strategy"
     ],
-    "caution": "Documented attack vectors, ranked by severity, are an exploit guide \u2014 keep the report with those who patch the system."
+    "caution": "Documented attack vectors, ranked by severity, are an exploit guide \u2014 keep the report with those who patch the system.",
+    "situations": [
+      "If someone wanted to cheat our exam system, how would they do it?",
+      "Testers pose as attackers to find ways the assistant can be manipulated.",
+      "Our internal attackers shared the designers' assumptions and missed the same hole."
+    ]
   },
-  "sema_id": "sema:RedTeam#mh:SHA-256:65ec4de8d1a9af4f4af778c280e742c6a198ebf10cb5039edce5de7923fd05ea",
-  "sema_ref": "RedTeam#65ec",
-  "sema_stub": "65ec",
+  "sema_id": "sema:RedTeam#mh:SHA-256:e1eaa3ec12e0309b377531d3aa094cbd4e2019078d4136ce39843531eedd940c",
+  "sema_ref": "RedTeam#e1ea",
+  "sema_stub": "e1ea",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

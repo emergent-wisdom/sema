@@ -19,26 +19,31 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can a person and a program take the same job through one interface?",
+      "Every agent has a different interface for listing abilities, running tasks and returning typed results.",
+      "The worker advertises a cost quote function, but calling it silently does nothing."
     ]
   },
-  "sema_id": "sema:Solver#mh:SHA-256:bb65ca698d922138192c51568dfd5526157e350cd196c2506184c090030fc95b",
-  "sema_ref": "Solver#bb65",
-  "sema_stub": "bb65",
+  "sema_id": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+  "sema_ref": "Solver#6a7b",
+  "sema_stub": "6a7b",
   "invariants": [
     "Every surface it declares is callable; Manifest and Execute are mandatory.",
-    "A declared surface reports its own unavailability rather than failing silently."
+    "Report the unavailability of a declared surface and any known failure of a call, including an Execute that ends without a solution."
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:e4bd059fc28ba1debf94d85929ca57b43f1ce1e270d495ef1f1e6e61e2a8a2ec",
-      "trait": "sema:Trait#mh:SHA-256:fc0324e3fa90806ab781c45d4cd1f566bf311ee1cf15eb21b3dfa61eacfe607a"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:e990965d7cbe4a126ec29a88f4b198a8744bac98abab27ce04337691257067bf",
+      "trait": "sema:Trait#mh:SHA-256:37fce55c2f6459edad3f2399fafa7eef9d681d32c56368ac0ea688e1b3b60ac9"
     },
     "yields": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Infrastructure",

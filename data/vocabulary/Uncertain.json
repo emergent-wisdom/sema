@@ -34,16 +34,21 @@
     ],
     "related": [
       "Doubtshelter"
+    ],
+    "situations": [
+      "The test results can't tell us yet whether it's broken, so just say so.",
+      "The model should say it doesn't know this date instead of guessing.",
+      "We had too little data, but the report said the effect didn't exist."
     ]
   },
-  "sema_id": "sema:Uncertain#mh:SHA-256:5bcbc47101fc0a0845adf3c8d3ed4c8eef14de7392e169ceb4af1b9be0adeac1",
-  "sema_ref": "Uncertain#5bcb",
-  "sema_stub": "5bcb",
+  "sema_id": "sema:Uncertain#mh:SHA-256:f4aa93242268925906730ca98a9b18c770c611c614bad279d36b5441f89818ca",
+  "sema_ref": "Uncertain#f4aa",
+  "sema_stub": "f4aa",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "uncertainty_map": "sema:UncertaintyMap#mh:SHA-256:b5258132031ee24bb2c697e867ae5b1afdf0ee98dbb37007680dbb0991521d8f",
-      "variable": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "uncertainty_map": "sema:UncertaintyMap#mh:SHA-256:aab03048a543a63a1d971e5688cb1210cbc268974b163bf7a3350c29e1499ec8",
+      "variable": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18"
     }
   },
   "sema_layer": "Mind",

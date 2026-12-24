@@ -15,7 +15,7 @@
     "Records of practice available."
   ],
   "postconditions": [
-    "Evidence-backed candidate pattern(s), or a recorded no-recurrence-found result, returned."
+    "Return evidence-backed candidates or a no-recurrence-found result, and state which records were examined."
   ],
   "_meta": {
     "tier": 2,
@@ -30,17 +30,22 @@
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "People have worn a path across the lawn where no sidewalk was planned.",
+      "What habits do our agents already share that nobody ever wrote down?",
+      "That recurring habit in the logs is really a workaround for a broken tool."
     ]
   },
-  "sema_id": "sema:PatternEmergence#mh:SHA-256:fe8c9e8ac528101d5e201c27656ff0a40dfeabc4b5fc0af1744c578a2b3b813a",
-  "sema_ref": "PatternEmergence#fe8c",
-  "sema_stub": "fe8c",
+  "sema_id": "sema:PatternEmergence#mh:SHA-256:0c122b9cd5a8271a1a97975e5edad29af5116dd5829116dca6132131615b850b",
+  "sema_ref": "PatternEmergence#0c12",
+  "sema_stub": "0c12",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "generalize": "sema:Generalize#mh:SHA-256:21685a50771ab4489eaa4cfd49cf8b572838cb6681b5680b64b04ea887af0808",
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "generalize": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

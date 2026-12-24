@@ -1,6 +1,6 @@
 {
   "handle": "Optimize",
-  "mechanism": "Generate candidate {{solution}}s and compare {{metric_reading}}s using the same {{metric}} and optimization direction. Retain the best observed candidate starting with the baseline. Methods can include {{gradient}} descent or evolutionary search.",
+  "mechanism": "Generate candidate {{solution}}s and compare {{metric_reading}}s using the same {{metric}} and optimization direction. Rank candidates that satisfy every stated hard constraint ahead of those that do not. Within each group prefer the better reading. Retain the best observed candidate starting with the baseline. Methods can include {{gradient}} descent or evolutionary search.",
   "gloss": "Retain the best observed candidate under a stated objective",
   "failure_modes": [
     "Overfitting: {{solution}} works perfectly on test data but fails in reality.",
@@ -18,8 +18,8 @@
     "Baseline {{metric_reading}} is known"
   ],
   "postconditions": [
-    "Return the best observed {{solution}} including the baseline among the candidates.",
-    "Best observed {{metric_reading}} is at least as good as the Baseline reading"
+    "Return the best observed {{solution}} including the baseline among the candidates. If none meets every hard constraint, report it as infeasible and identify the failures.",
+    "The returned {{metric_reading}} is at least as good as the baseline reading unless the returned {{solution}} meets every hard constraint and the baseline does not."
   ],
   "_meta": {
     "tier": 1,
@@ -38,19 +38,24 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Which oven temperature gives the crispiest bread, judged the same way each time?",
+      "An agent tries many settings and keeps whichever scores highest on the benchmark.",
+      "Click rate kept climbing while customers grew unhappier with the site."
     ]
   },
-  "sema_id": "sema:Optimize#mh:SHA-256:160663b422f5b57660f46b15cb7e5a725c0c5296e105c51a98dee0553e4b0074",
-  "sema_ref": "Optimize#1606",
-  "sema_stub": "1606",
+  "sema_id": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+  "sema_ref": "Optimize#5dd5",
+  "sema_stub": "5dd5",
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     },
     "references": {
-      "gradient": "sema:Gradient#mh:SHA-256:1140d16c225d25e2aaa8ea6b6c706f0edc7f4c20fafd02afaa45b2b6dc639d2a",
+      "gradient": "sema:Gradient#mh:SHA-256:f2870b36da0e0d487b95f6ebf635e1eaf3dc18214bf8b6fa59b288c97e3387e9",
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",
-      "metric_reading": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26"
+      "metric_reading": "sema:MetricReading#mh:SHA-256:72d2da468ff070dca387940d57db9081c3ae94671b39312f7846f39ef42c0585"
     }
   },
   "sema_layer": "Mind",

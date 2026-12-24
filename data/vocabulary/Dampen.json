@@ -1,7 +1,7 @@
 {
   "handle": "Dampen",
   "mechanism": "Attenuate a {{signal}}, force or measured {{value}} in response to resistance or {{noise}}. This can moderate a feedback loop.",
-  "gloss": "Passive attenuation of signal or force",
+  "gloss": "Attenuation of a signal, force or value",
   "_meta": {
     "tier": 1,
     "ring": 0,
@@ -13,14 +13,19 @@
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "situations": [
+      "The shower swings from scalding to freezing because every adjustment is too strong.",
+      "Each agent overreacts to the other's alerts, and the feedback loop keeps growing.",
+      "Turning down the noisy sensor also muted the real warning we needed."
     ]
   },
-  "sema_ref": "Dampen#aee6",
-  "sema_id": "sema:Dampen#mh:SHA-256:aee667eb4a3873d200f450e22f300154b6fe0a99a2e9b46c39ece56c596085bd",
-  "sema_stub": "aee6",
+  "sema_ref": "Dampen#1250",
+  "sema_id": "sema:Dampen#mh:SHA-256:1250071b1b8942ea1c692f9d44adbd4c194e3cecacc182cc87dba77292902a25",
+  "sema_stub": "1250",
   "invariants": [
     "For the same input magnitude and operating conditions, attenuation does not decrease with increasing resistance or triggering {{noise}}.",
-    "The output magnitude never exceeds the input magnitude."
+    "The output magnitude never exceeds the input magnitude. While attenuation is active, a nonzero input leaves with a smaller magnitude."
   ],
   "failure_modes": [
     "Signal lost with the noise: the trigger is {{noise}} and the response is on magnitude, so an undiscriminating Dampen attenuates the {{value}} too.",
@@ -28,9 +33,9 @@
   ],
   "dependencies": {
     "references": {
-      "noise": "sema:Noise#mh:SHA-256:ae14c8af12546f5eeda302897a3fece868f4f39955fc127976bec65926cff14a",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "value": "sema:Value#mh:SHA-256:ad2b15d399079a8c15718b28171e83f04e561c5208055337f5785248499ca1c6"
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Physics",

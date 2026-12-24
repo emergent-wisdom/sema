@@ -3,7 +3,7 @@
   "mechanism": "Treat the {{agent}} and its generated code as untrusted. Run both in an isolated {{sandbox}} with bounded resources, restricted egress and filesystem isolation. Apply {{input_guard}} and {{output_guard}} at the execution {{context}} boundary. Record actions for {{audit}}.",
   "gloss": "Isolate agent execution with resource limits and egress controls",
   "failure_modes": [
-    "{{sandbox}} Escape: Exploiting container vulnerabilities.",
+    "{{sandbox}} escape through a weakness in the isolation boundary.",
     "Quota Starvation: Legitimate tasks failing due to overly restrictive limits.",
     "Log Blindness: Missing critical events in {{audit}} logs."
   ],
@@ -11,14 +11,15 @@
     "Network egress is whitelist-only.",
     "The sandboxed process cannot reach the host filesystem.",
     "Declare and enforce CPU, memory and time quotas.",
-    "Every action inside the {{sandbox}} is logged."
+    "Every action inside the {{sandbox}} is logged.",
+    "The sandboxed process cannot alter its quotas or egress list, and it cannot disable or rewrite its log."
   ],
   "preconditions": [
     "Resource limits defined",
-    "Untrusted code/agent"
+    "Code or an {{agent}} to run, treated as untrusted whatever its origin"
   ],
   "postconditions": [
-    "Execution completed or terminated by supervisor"
+    "The caller learns whether execution completed, failed or was terminated by the supervisor."
   ],
   "_meta": {
     "tier": 1,
@@ -38,24 +39,29 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "I want to run a stranger's script without it touching my files or network.",
+      "A coding assistant executes its own generated code and could leak data or hog memory.",
+      "The locked-down bot kept failing honest jobs because its memory limit was too tight."
     ]
   },
-  "sema_id": "sema:AgentSandbox#mh:SHA-256:6a7f8b4051ff76471f81c4e74ff859cf29e769b498babbf668828d295f55c1f6",
-  "sema_ref": "AgentSandbox#6a7f",
-  "sema_stub": "6a7f",
+  "sema_id": "sema:AgentSandbox#mh:SHA-256:7785c11e9d476a06cb10ffad8e8027bddaba52d1b64cb189aee5300ab6e34c3f",
+  "sema_ref": "AgentSandbox#7785",
+  "sema_stub": "7785",
   "signature": [
     "Sandbox(Agent)"
   ],
   "dependencies": {
     "composes_with": {
-      "input_guard": "sema:InputGuard#mh:SHA-256:4e956a865f8783ff385362656028d42d69489e0935e3e88d4e7f5492bd2c6b53",
-      "output_guard": "sema:OutputGuard#mh:SHA-256:200046fef6483e27275bfe1f34ca78f48a4a767965cb7a8f51ee9987623a4ab1"
+      "input_guard": "sema:InputGuard#mh:SHA-256:3e958e855f10bf2108ab959d8b074b2ec6d30090c2c2235268aab283a6e0b42b",
+      "output_guard": "sema:OutputGuard#mh:SHA-256:f125bee2679a127b3b123e4dbc46756c2c4b1c61c2aab58b40a8ccc4dd75f98e"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "audit": "sema:Audit#mh:SHA-256:e93071c9dd61fe3cae368ace8fedca7705c538129ae65c3b39bdf4cf73a5b395",
-      "context": "sema:Context#mh:SHA-256:49dd4398ba39b91070ed6e99299aa23a0b6bf99b5a5613b37013120ad24400de",
-      "sandbox": "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "sandbox": "sema:Sandbox#mh:SHA-256:87f0789db3467911725c5c7249f49b28f16946dcf43a7be17b9420f441a7cb10"
     }
   },
   "sema_layer": "Society",

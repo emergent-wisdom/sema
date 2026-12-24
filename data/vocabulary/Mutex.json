@@ -10,7 +10,7 @@
   ],
   "invariants": [
     "Exclusivity: at most one {{actor}} owns the mutex at a time.",
-    "Acquire-before-access: an {{actor}} enters the protected section only after successful acquisition.",
+    "An {{actor}} enters the protected section only after successful acquisition and retains access only while it owns the grant.",
     "Owner-only release: only the current owner may perform an ordinary release.",
     "End the ownership grant after the owner leaves the last protected section for that grant."
   ],
@@ -37,19 +37,24 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Only whoever took the single bathroom key can hand it back for the next person.",
+      "Two threads update the same balance, and one overwrites the other's change.",
+      "A worker crashed while holding exclusive access, and everyone else is stuck waiting."
     ]
   },
-  "sema_id": "sema:Mutex#mh:SHA-256:812cc22c9e5cb5dc4878112befa23369a4f8358fdd231891e1c42d9630f983aa",
-  "sema_ref": "Mutex#812c",
-  "sema_stub": "812c",
-  "extends": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
+  "sema_id": "sema:Mutex#mh:SHA-256:4bb702c6b34d1095c340ecaf012fab42b3bf2679c509a2f868ceada974ce28bf",
+  "sema_ref": "Mutex#4bb7",
+  "sema_stub": "4bb7",
+  "extends": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
   "dependencies": {
     "accepts": {
-      "actor": "sema:Actor#mh:SHA-256:64280464035d28c07705e768357aad70d5ed1b15dddc834aa3c04f2780bc1aa9"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5"
     },
     "references": {
-      "lock": "sema:Lock#mh:SHA-256:429b1b50304d4ffa845b0e980028cefa776d977c8f1b7146ff3cc0116e16925a",
-      "resource": "sema:Resource#mh:SHA-256:9fe94636a320559a18923d9bbc0fc586dad2f79a036d1cdc0f3985ff4a591393"
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+      "resource": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3"
     }
   },
   "sema_layer": "Infrastructure",

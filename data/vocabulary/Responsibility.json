@@ -3,13 +3,13 @@
   "mechanism": "An {{agent}} assumes continuing accountability for a {{system}} invariant within a declared scope, including violations from external causes. The duty outlives a single {{task}}. An {{oath_bind}} can formalize it. Monitor and intervene throughout the assignment.",
   "gloss": "Continuous ownership of a system invariant",
   "failure_modes": [
-    "Scapegoating: The agent blames external factors for a failure within its scope.",
+    "An agent uses an external cause to disclaim its duty within scope.",
     "Responsibility Vacuum: No agent is bound to a critical invariant.",
     "Overreach: {{agent}} claims responsibility for scope they cannot monitor."
   ],
   "invariants": [
-    "Bounded Scope: Responsibility is defined over explicit {{state}} boundaries",
-    "At most one {{agent}} holds write responsibility for any given writable {{state}} at a time.",
+    "State the {{system}} invariant being maintained and the explicit {{state}} boundaries it covers.",
+    "Identify each accountable {{agent}}. Shared write responsibility for the same {{state}} requires an agreed rule that prevents or resolves conflicting writes.",
     "Provide a {{heartbeat}} linked to each scheduled check of the scoped invariant, its time and outcome."
   ],
   "preconditions": [
@@ -18,7 +18,8 @@
   ],
   "postconditions": [
     "Each check records whether the invariant held, failed or could not be established.",
-    "Report detected violations and failures to perform a check."
+    "Report detected violations and failures to perform a check.",
+    "Record the intervention made for each detected violation, or the reason none was made."
   ],
   "parameters": [
     {
@@ -45,19 +46,24 @@
     ],
     "related": [
       "Repairmand"
+    ],
+    "situations": [
+      "Who keeps the shared garden watered all summer, even when the pipes break?",
+      "An on-call agent owns database uptime, including outages caused by outside vendors.",
+      "Everyone finished their tickets, but nobody owns keeping the backups working."
     ]
   },
-  "sema_id": "sema:Responsibility#mh:SHA-256:938344f2d9b47be2c538a101e69b79b232c599b3659c7fcde6280662e45b9a28",
-  "sema_ref": "Responsibility#9383",
-  "sema_stub": "9383",
+  "sema_id": "sema:Responsibility#mh:SHA-256:7d5055f0a3ad79278644232deee65284a4acd15c5c7e723d7f92e9a55a19bfda",
+  "sema_ref": "Responsibility#7d50",
+  "sema_stub": "7d50",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "heartbeat": "sema:Heartbeat#mh:SHA-256:c980745d632571383c7466d3ffaabfd438b56c52330f4a45a8e0ec0fb879dfa7",
-      "oath_bind": "sema:OathBind#mh:SHA-256:50ff7584d42217d0ebfc6ad3b2110eaeb9ccdd478c37894df86e00a8e83163c9",
-      "state": "sema:State#mh:SHA-256:0b2ca444d4f0ad7b6933ee8de8b3eba7487b83b200a355d285f597652232a227",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "heartbeat": "sema:Heartbeat#mh:SHA-256:f1da71adaf1d9f6da40c38f66f2b6f4cfbf0c113dbd3ac3e70b163c1c9e81ac5",
+      "oath_bind": "sema:OathBind#mh:SHA-256:63f645f6f618c472c45342fcef1c2458d6c9711ac8cd8e9aa660d345ad2dc106",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Society",

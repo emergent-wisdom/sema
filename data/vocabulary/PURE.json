@@ -1,12 +1,12 @@
 {
   "handle": "PURE",
-  "mechanism": "The framework that defines how the four general viability components \u2014 {{parsimony}}, {{novelty}}, {{realizable}}, {{expansive}} \u2014 compose into a viability evaluation. PURE specifies the usage contract shared by every PURE instance: (1) the four dimensions are orthogonal \u2014 they must be evaluated without sight of each other, because in a single context the faculties corrupt each other (an expansive vision dampens ruthlessness about uniqueness, a feasible plan inflates its own transferability); (2) the evaluation is non-compensatory \u2014 no axis can offset another's failure, and overall viability passes only when every axis independently meets its declared criterion; (3) **variable depth is definitional**: a PURE instance is a five-second screen or a week-long investigation with hundreds of sub-solvers \u2014 the same framework at different depths. Each component is itself a decomposition point (a solver specializing in parsimony might deploy sub-solvers attempting competing compressions; one specializing in expansiveness might fan out across hostile transfer domains), and how deeply each axis is evaluated is purely economic. The four component patterns (Parsimony, Novelty, Realizable, Expansive) are the general concepts; PURE is the framework that declares how those generals are wired together when the question being asked is viability. Applications such as PURECheck, PUREOptimization, and PUREBrainstorming apply this framework while choosing their own evaluation depth and downstream policy.",
-  "gloss": "The viability framework that wires Parsimony, Novelty, Realizable, and Expansive into a non-compensatory, orthogonal evaluation \u2014 specializations (PURECheck/PUREOptimization/PUREBrainstorming) apply this contract",
+  "mechanism": "Judge the viability of one subject on four axes, {{parsimony}}, {{novelty}}, {{realizable}} and {{expansive}}. Assess each axis against its own declared criterion, without sight of the verdicts or reasoning on the other three. Combine the four findings so that strength on one axis cannot offset failure on another. Depth can vary from a quick screen to a long investigation in which solvers break an axis into smaller questions. The application chooses the depth, rating scale and downstream policy.",
+  "gloss": "Four-axis viability evaluation with isolated judgments and no offsetting",
   "invariants": [
-    "Four-axis: a PURE instance always evaluates across all four of {{parsimony}}, {{novelty}}, {{realizable}}, {{expansive}}; no subset is PURE.",
-    "Orthogonality: the four axes must be evaluated in isolation \u2014 cognitive contamination between them (a single-context pass covering all four) defeats the framework's purpose.",
-    "Non-compensatory: no high score on one axis can offset a failure on another; every axis must independently pass.",
-    "Framework not implementation: the specific rating semantics (traffic-light, scalar, binary) are descendant concerns \u2014 PURE names only the axes and the composition rule."
+    "Every evaluation covers all four of {{parsimony}}, {{novelty}}, {{realizable}} and {{expansive}} for the same version of the subject. An evaluation missing an axis is incomplete.",
+    "No axis is judged with access to the verdict or reasoning on another axis.",
+    "Viability passes only when every axis meets its declared criterion. Any failed axis makes it fail. When no axis fails and at least one is unsettled, viability remains undetermined.",
+    "Each criterion is declared before its axis is judged."
   ],
   "failure_modes": [
     "Single-context contamination: all four axes evaluated in one pass \u2014 Parsimony softens under an expansive vision, Realizable inflates when mechanism is exciting.",
@@ -26,17 +26,22 @@
       "sema:PURE#mh:SHA-256:7ed435750dde79d334021535d6fefcf015d68db51189c90bedbcc14743757436",
       "sema:PURE#mh:SHA-256:d7c9f0803b0d38cb60969e5b0349420da0ffdf4071ad85a42d22ddbeb75288f8",
       "sema:PURE#mh:SHA-256:b65a673f236a094421e8ae7278ca0cc24a1de7b998caf26aef1e2022be1d0efd"
+    ],
+    "situations": [
+      "Our startup idea is simple, original and ambitious, but nobody could actually build it.",
+      "Separate reviewers score a design's simplicity, originality, feasibility and reach without seeing each other's verdicts.",
+      "A high average score hid the fact that the idea was completely unbuildable."
     ]
   },
-  "sema_id": "sema:PURE#mh:SHA-256:0421865028affcc279328945248d83d1c4d7e749d748385aac578d42b887da3c",
-  "sema_ref": "PURE#0421",
-  "sema_stub": "0421",
+  "sema_id": "sema:PURE#mh:SHA-256:737da378df408de38dfd6d6f4cefe9ae4a4d03662a6b9a8cf14d71ccfdd1572c",
+  "sema_ref": "PURE#737d",
+  "sema_stub": "737d",
   "dependencies": {
     "composes_with": {
-      "expansive": "sema:Expansive#mh:SHA-256:88ee65e995402d85a6d0065c57010ec51e946c8d2261f57e5ae3c4a7970049ef",
-      "novelty": "sema:Novelty#mh:SHA-256:5c6b048dacc736874311b9124ab96563fe0edf1ddb69028acc2dc8256982b15a",
-      "parsimony": "sema:Parsimony#mh:SHA-256:42ac538fdb7024275d4ab802c709da82b56aadbc2ba39c3c7842063ec3a5ab8e",
-      "realizable": "sema:Realizable#mh:SHA-256:e161e012964e1365e65ad6a67f1b3bba7bfcb7433f09bb96df4669f84000c56f"
+      "expansive": "sema:Expansive#mh:SHA-256:e3e5d48b45d77c3d16b307ba75ea199c57f6a936116657385065b0b14845ab9e",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894",
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b"
     }
   },
   "sema_layer": "Mind",

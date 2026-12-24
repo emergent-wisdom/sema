@@ -4,7 +4,6 @@
     "type": "object",
     "required": [
       "name",
-      "value",
       "type"
     ],
     "properties": {
@@ -14,7 +13,7 @@
         "pattern": "\\S"
       },
       "value": {
-        "description": "Current state"
+        "description": "Current contents. Omit when unset or unknown."
       },
       "type": {
         "type": "string",
@@ -40,7 +39,7 @@
     }
   },
   "mechanism": "A named container whose contents can change while the name continues to refer to the same thing. A dimension of freedom in the problem space: what varies is the contents, not the identity.",
-  "gloss": "Mutable value",
+  "gloss": "Named container whose contents can change",
   "_meta": {
     "ring": 1,
     "tier": 1,
@@ -51,11 +50,16 @@
     "supersedes": [
       "sema:Variable#mh:SHA-256:f488e278141238c50584777b751863d84b094229e4568205e9ba54a9121c3aa5",
       "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7"
+    ],
+    "situations": [
+      "The thermostat reading keeps changing, but it's still the same room temperature we track.",
+      "Two agents report different queue lengths, perhaps because they read it at different times.",
+      "The name was reused for a different quantity, so the history makes no sense."
     ]
   },
-  "sema_id": "sema:Variable#mh:SHA-256:804ef40c5e41df911cd1ee612f30b3c5c3d832981cdc04cd170a35e48cd571d4",
-  "sema_ref": "Variable#804e",
-  "sema_stub": "804e",
+  "sema_id": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18",
+  "sema_ref": "Variable#2197",
+  "sema_stub": "2197",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures",
   "invariants": [

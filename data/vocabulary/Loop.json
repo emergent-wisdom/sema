@@ -3,7 +3,7 @@
   "mechanism": "Repeat {{work}} under an exit {{condition}}, or run persistently in explicit daemon mode.",
   "gloss": "Repeated execution cycle",
   "invariants": [
-    "Termination Guarantee: Must have a proven exit condition (or explicit Daemon mode).",
+    "Show that an exit {{condition}} will be reached or declare persistent operation in daemon mode.",
     "Progress: a repeated iteration advances the work or its control state, or waits for a new observation, event or scheduled retry."
   ],
   "_meta": {
@@ -21,17 +21,22 @@
     "related": [
       "PracticeResponseReview",
       "Spiralback"
+    ],
+    "situations": [
+      "I keep tasting and adding salt until the soup is right.",
+      "The assistant should keep fixing and rerunning tests until they all pass.",
+      "The script repeats the same step forever because nothing tells it when to stop."
     ]
   },
-  "sema_id": "sema:Loop#mh:SHA-256:855df74d115508fb90559c136c64fbd8e9e07cd2ae1e9be531e49df5ab2909b1",
-  "sema_ref": "Loop#855d",
-  "sema_stub": "855d",
+  "sema_id": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+  "sema_ref": "Loop#254c",
+  "sema_stub": "254c",
   "dependencies": {
     "accepts": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4"
     },
     "composes_with": {
-      "work": "sema:Work#mh:SHA-256:332dc1421d51947cdce9303b1b4e32600ce8ba67864feec5f42ba7db4e5a0a21"
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Infrastructure",

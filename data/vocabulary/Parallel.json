@@ -13,11 +13,16 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Laundry and dishwasher can both run, and it doesn't matter which finishes first.",
+      "Several tool calls are in flight, and any of them may return first.",
+      "The code works only when the first thread happens to finish before the second."
     ]
   },
-  "sema_id": "sema:Parallel#mh:SHA-256:8972fe3fe25473602304ee9df7c08e0eab46d1c301899fd9fbf3449c482b4963",
-  "sema_ref": "Parallel#8972",
-  "sema_stub": "8972",
+  "sema_id": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+  "sema_ref": "Parallel#b1b0",
+  "sema_stub": "b1b0",
   "data_schema": {
     "type": "object",
     "description": "A parallel topology \u2014 independent branches executed concurrently with a join point.",
@@ -43,11 +48,11 @@
   },
   "invariants": [
     "Every permitted branch order must satisfy the declared result contract. Do not rely on a specific branch running or finishing first. Use a {{chain}} when a particular sequence is required.",
-    "Each declared branch is attempted. How outcomes combine is `join_semantics` and varies."
+    "Each declared branch is attempted, unless the declared join has already settled and the skipped branch is reported. How outcomes combine is `join_semantics` and varies."
   ],
   "dependencies": {
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:75abc33a3705f98cb7e5df74498255befd6c19d687edfe99ae65b25ea04b9244"
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f"
     }
   },
   "sema_layer": "Infrastructure",

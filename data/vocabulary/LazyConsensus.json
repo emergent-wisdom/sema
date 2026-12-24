@@ -1,14 +1,14 @@
 {
   "handle": "LazyConsensus",
-  "mechanism": "Agents execute transactions immediately without waiting for global consensus, assuming everything is valid. If a conflict is detected later, they use a deterministic rollback rule (e.g., 'highest ID wins'). Maximizes speed over safety. It bypasses the blocking {{quorum}}, executing immediately and using the {{time_warp_log}} to resolve conflicts retroactively.",
-  "gloss": "Optimistic execution, retroactive verification",
+  "mechanism": "Agents execute reversible transactions immediately, without waiting for a blocking {{quorum}}. Each result is provisional while a conflict can still reverse it. Participants actively look for conflicts. They use the {{time_warp_log}} to resolve a conflict retroactively under one shared deterministic rule. They revert the rejected transaction and revert or re-evaluate work that depended on it.",
+  "gloss": "Apply reversible transactions immediately and resolve conflicts afterward",
   "failure_modes": [
     "Cascading rollbacks.",
     "Applied to irreversible external action (email sent, funds transferred, API called)\u2014rollback impossible, inconsistency permanent."
   ],
   "invariants": [
-    "Conflict resolution is pure: the same inputs always pick the same winner.",
-    "Reverting a transaction cannot corrupt unrelated state.",
+    "All participants use the same deterministic resolution rule. The same conflicting transactions always give the same result.",
+    "Reverting a transaction also reverts or re-evaluates work that depended on it and leaves unrelated state intact.",
     "Apply only to reversible operations with no irreversible external effects.",
     "Conflicts are actively detected, not merely handled if noticed."
   ],
@@ -17,7 +17,7 @@
     "Conflict detection mechanism is active"
   ],
   "postconditions": [
-    "Transaction applied optimistically",
+    "The transaction is applied and identified as provisional while it can still be reversed.",
     "Conflict resolution triggered if divergence detected"
   ],
   "_meta": {
@@ -34,15 +34,26 @@
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Roommates edit the shared shopping list freely and sort out clashes later.",
+      "Can we begin a reversible edit immediately and check for conflicting changes later?",
+      "Two agents acted without waiting for approval, but one had already sent the email."
+    ],
+    "see_also": [
+      {
+        "handle": "ObjectionWindow",
+        "question": "Our rule lets us proceed if nobody objects in time. Has the deadline passed?"
+      }
     ]
   },
-  "sema_ref": "LazyConsensus#cf48",
-  "sema_id": "sema:LazyConsensus#mh:SHA-256:cf4845a91f393491a4c05420bcb8a8524e0ade216ec0a3cce44e3099fbfc157e",
-  "sema_stub": "cf48",
+  "sema_ref": "LazyConsensus#8acb",
+  "sema_id": "sema:LazyConsensus#mh:SHA-256:8acb3a1f02b5e96eecac07237895db68c35d6579f4680b70334369eb08c0e2bf",
+  "sema_stub": "8acb",
   "dependencies": {
     "references": {
-      "quorum": "sema:Quorum#mh:SHA-256:988273efc0249ddd40890d4c8b4759d81c5d48e44897ef8fcde2b11291e224a1",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380"
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24"
     }
   },
   "sema_layer": "Society",

@@ -1,11 +1,12 @@
 {
   "handle": "BoundedTask",
   "mechanism": "A {{task}} with a required cost cap in a {{budget}} and a declared {{accept_spec}} for its result.",
-  "gloss": "Economically constrained task",
+  "gloss": "Task with a hard cost cap and a declared acceptance gate",
   "invariants": [
     "Charge each cost once. The combined cost of this task, its descendants, retries and recursive calls must stay within the declared {{budget}} cap in the same unit.",
-    "Mark complete only after that output passes the declared {{accept_spec}} for this task.",
-    "Preserve the task goal on decomposition. Every non-root task names its parent and includes all parent constraints."
+    "Mark complete only after the output of this task passes its declared {{accept_spec}}.",
+    "Preserve the task goal on decomposition. Every non-root task names its parent and includes all parent constraints.",
+    "Declare the cap and {{accept_spec}} before work begins. The party doing the work cannot relax either one alone."
   ],
   "_meta": {
     "ring": 2,
@@ -19,17 +20,22 @@
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The decorator needs a maximum price and agreed finish standards before starting.",
+      "A subagent needs a fixed token allowance and a clear test for being done.",
+      "Retries and subcontracted work quietly pushed the job past its agreed spending limit."
     ]
   },
-  "sema_id": "sema:BoundedTask#mh:SHA-256:a845e67a76393b794c5fff1ad19fcd6f5066f5d71d0b8371a769abdedb758860",
-  "sema_ref": "BoundedTask#a845",
-  "sema_stub": "a845",
-  "extends": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
+  "sema_id": "sema:BoundedTask#mh:SHA-256:55c7ab07940af80d63c1cdb95570d2f05427d258baabfb4785397a67a431e0e1",
+  "sema_ref": "BoundedTask#55c7",
+  "sema_stub": "55c7",
+  "extends": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:27026e14e0f4d875827417487e8367b9be767bb52ec5fb11ea97fc9fdd867806",
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Society",

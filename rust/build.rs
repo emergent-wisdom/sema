@@ -18,11 +18,11 @@ const SKILL_COVERAGE: &str = "../verification/rattle/skills/coverage.jsonl";
 const SKILL_RULES: &str = "../verification/rattle/skills/variants.jsonl";
 const SKILL_CARDS: &str = "../libraries/agent-skills/cards.jsonl";
 // Updating these pins requires reviewing the source and replaying verification.
-const BOOTSTRAP_RULE_PIN: &str = "967947258b172ce0fe9e805b5a7c58db5786073e65e0d43a810559c5bb698795";
+const BOOTSTRAP_RULE_PIN: &str = "7d4f4a814cc3889a740fc17e8dd2b25ffdbbef65a45f2a62a262bfe017495869";
 const BOOTSTRAP_CATALOG_PIN: &str =
-    "e53138d0c7c2cd0943f2bd4fe518354c14830ca06bb3078c06b35d86ed6eb61b";
+    "1794d9eded5771dc2978bbd87b582c420a84d207480045b1a94fce4d0099051d";
 // Clause reviews are annotations. Changing them does not change peer identities.
-const COVERAGE_PIN: &str = "04ae800225af9a8279b48982bcebea02012bd210a187eb421b08654b4608bbd6";
+const COVERAGE_PIN: &str = "d76fc8d70e8fba19b1a7e7ddb91f749faa03a5ad1b71abc4ea0e4ff5f2680eeb";
 
 const SKILL_COVERAGE_PIN: &str = "b8780b1a3e02c8d83e453d2b3c9c4934da8fbc4f82d56b75772c68d70e6bbd2b";
 const SKILL_CARDS_PIN: &str = "aaede38e209dbf5688b790862f6dc6c92aa285a0c1448775de5153bc2ed12274";

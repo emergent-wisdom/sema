@@ -23,7 +23,12 @@
       "Statuslens",
       "Callshort"
     ],
-    "minted": "2026-10-06T04:14:59+02:00"
+    "minted": "2026-10-06T04:14:59+02:00",
+    "situations": [
+      "We assume the dog feels guilty because its face looks like ours would.",
+      "Users trust the chatbot's understanding because it talks in a warm, human way.",
+      "A reviewer dismisses sound work as thoughtless because its reasoning style feels foreign."
+    ]
   },
   "sema_id": "sema:Kinproxy#mh:SHA-256:eb7667c0163e2e5b9dc301933abc4ba64421ed3269bfdebebb5631bbed07f047",
   "sema_ref": "Kinproxy#eb76",

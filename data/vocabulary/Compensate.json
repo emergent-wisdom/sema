@@ -1,6 +1,6 @@
 {
   "handle": "Compensate",
-  "mechanism": "On rollback, for example after {{break}}, retrieve the recorded inverses for this scope of the {{system}}. A {{time_warp_log}} can supply execution history. Use the upstream agent list to coordinate cleanup. Downstream agents compensate and confirm first. Retry failed inverses safely, then record unresolved failures and continue where safe or escalate. Report completed and failed steps, downstream confirmation and clean status. Limit new work to cleanup and notification.",
+  "mechanism": "On rollback, for example after {{break}}, retrieve the recorded inverses for this scope of the {{system}}. A {{time_warp_log}} can supply execution history. If the work spans agents, notify those affected and have downstream agents compensate and confirm before upstream ones. Where a forward outcome is unknown, reconcile it or use an inverse that is safe if the action never took effect. Retry failed inverses safely, then record unresolved failures and continue where safe or escalate. Report completed and failed steps, actions left uncompensated, downstream confirmation and clean status. Limit new work to cleanup and notification.",
   "gloss": "Structured rollback via logged inverses in LIFO order",
   "failure_modes": [
     "Inverse wasn't logged (can't compensate what wasn't tracked).",
@@ -12,18 +12,19 @@
     "Downstream agent doesn't confirm (blocks upstream compensation)."
   ],
   "invariants": [
-    "Every forward action logs its inverse as it executes; an action with no logged inverse is not compensable.",
+    "Log each in-scope forward action and its inverse, or the absence of one, before or during execution. An unrecorded inverse cannot be used.",
     "Within each scope attempt inverses in reverse recorded execution order. Wait for required downstream confirmations before undoing upstream actions.",
     "Inverses are idempotent, so a retried compensation does not compound.",
-    "Reports per-inverse outcome, including which inverses failed.",
-    "Report clean only if every required inverse succeeded and all required downstream scopes confirmed cleanup."
+    "Report the outcome of each inverse and every action left uncompensated. Success requires confirmation of the intended effect. An unconfirmed effect is unresolved, as is a forward action that could still take effect.",
+    "Report clean only if every in-scope forward action was successfully compensated or is known to need no compensation, no unresolved effect remains and all required downstream scopes confirmed cleanup.",
+    "If a forward outcome is unknown, establish it before applying an inverse or use an inverse safe for every remaining possibility."
   ],
   "preconditions": [
     "Compensation mechanism available",
     "A rollback has been requested."
   ],
   "postconditions": [
-    "A status report exists naming which inverses succeeded and which did not"
+    "A status report names the requested scope, successful and failed inverses, and all unresolved or uncompensated actions."
   ],
   "_meta": {
     "tier": 1,
@@ -43,16 +44,21 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The trip fell through after I booked everything, so each booking needs cancelling, latest first.",
+      "Step four of the order workflow failed, and the earlier charge and reservation need undoing.",
+      "The cleanup was reported complete, but one refund was never confirmed."
     ]
   },
-  "sema_id": "sema:Compensate#mh:SHA-256:2443099c6548fce51e222afcfefedbbf7821869f62ec98fcd33e294c4b1bac08",
-  "sema_ref": "Compensate#2443",
-  "sema_stub": "2443",
+  "sema_id": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+  "sema_ref": "Compensate#e16c",
+  "sema_stub": "e16c",
   "dependencies": {
     "references": {
-      "break": "sema:Break#mh:SHA-256:99d6f0c9ed4dc85a90ed60c0fca040fd5fe3c918f75a71cf06b3c18403436c1e",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:9db201a773cd9f6116e86740ee2488cce4741f91ca940d3e499ae14eab25e380"
+      "break": "sema:Break#mh:SHA-256:53a649e92bab122f8269933b722ef95fcd15d590e7650bd88d9dc334492d1759",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24"
     }
   },
   "sema_layer": "Infrastructure",

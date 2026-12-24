@@ -19,7 +19,7 @@
     {
       "name": "effort_ratio",
       "type": "Float",
-      "range": "[0.3, 0.5]",
+      "range": "(0, 1)",
       "description": "Portion of budget spent on counter-argument"
     }
   ],
@@ -36,17 +36,22 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "What would my boss's best objection be, before I write this pitch?",
+      "An agent drafts its recommendation first, then invents objections that conveniently fit.",
+      "The objections listed before the proposal were flimsy ones, chosen to be easily beaten."
     ]
   },
-  "sema_id": "sema:SteelmanFirst#mh:SHA-256:63a17c0458b8ff9a0e9263ff60c117fdab9da84003c43f98d1752fec1e7d56cf",
-  "sema_ref": "SteelmanFirst#63a1",
-  "sema_stub": "63a1",
+  "sema_id": "sema:SteelmanFirst#mh:SHA-256:242354633cddea24e9343ecc0ed670796d67af613356001a7120026e6f9eca0e",
+  "sema_ref": "SteelmanFirst#2423",
+  "sema_stub": "2423",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:2a4823f63c141e171c353e8c416f20e1180a7165dcd2feb3fb0d2e5ae58ada9d",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:29484f22f94235e0c345ab8e4eb0d7af49db806db29b49c62672e2e3294bf641",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:1283baee366fa4538803182fa69d0917edb2ddb0073622642466b68ff0dac571"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1"
     }
   },
   "sema_layer": "Mind",

@@ -31,6 +31,11 @@
     ],
     "supersedes": [
       "sema:SurplusBound#mh:SHA-256:7fe3fb8cfb1870df417d716d1472f9153387d6c9e2938fc9204321a32675da94"
+    ],
+    "situations": [
+      "How many townspeople can ten farming families feed after feeding themselves?",
+      "A simulated ancient city has more priests and soldiers than its harvests could support.",
+      "The city looked impossible to feed until someone counted the grain shipped in as tribute."
     ]
   }
 }

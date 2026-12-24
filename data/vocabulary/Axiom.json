@@ -8,6 +8,11 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Our family debates everything except one principle nobody is asked to justify.",
+      "Which starting premises does the agent's rulebook take as given and never derive?",
+      "The argument went nowhere because each side began from different first principles."
     ]
   },
   "sema_id": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c",

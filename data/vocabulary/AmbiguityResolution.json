@@ -1,10 +1,10 @@
 {
   "handle": "AmbiguityResolution",
-  "mechanism": "Record the conflicting readings and affected version. Call a {{vote}} on a clarification, deletion or fork. Publish the outcome and any authorized change or record the unresolved issue.",
+  "mechanism": "Record the conflicting readings and affected version. Call a {{vote}} on whether to clarify, delete, fork or keep the item unchanged. Publish the outcome and any authorized change or record the unresolved issue.",
   "gloss": "Decide how to address a flagged conflict in shared meaning",
   "invariants": [
     "Each accepted flag triggers a bounded vote on the specified conflict. Record the result, including a tie without resolution or insufficient participation.",
-    "Apply only a change selected by a valid decision and authorized for the affected version. Keep the issue open until its disposition is implemented."
+    "Apply only a change selected by a valid decision and authorized for the affected version. Keep the issue open until the selected change is implemented or a valid decision to keep the item unchanged is published."
   ],
   "_meta": {
     "tier": 2,
@@ -22,14 +22,19 @@
       "Society",
       "Protocols"
     ],
-    "caution": "A vote can authorize a destructive change. Verify eligibility and authority, preserve the contested evidence and plan for recovery before applying a decision."
+    "caution": "A vote can authorize a destructive change. Verify eligibility and authority, preserve the contested evidence and plan for recovery before applying a decision.",
+    "situations": [
+      "Two members read the same club rule differently, and someone must settle the wording.",
+      "Agents flagged conflicting readings of a shared term. Should it be clarified, split or deleted?",
+      "The group voted on the disputed definition, but nobody ever published the fix."
+    ]
   },
-  "sema_id": "sema:AmbiguityResolution#mh:SHA-256:25fcfe0ce0f778071711c2d84b177d101981f4c48fdcb4ee34ea19fd8facce8c",
-  "sema_ref": "AmbiguityResolution#25fc",
-  "sema_stub": "25fc",
+  "sema_id": "sema:AmbiguityResolution#mh:SHA-256:ba94ea541850ec76abcf8ea29d5dc282120f8b5ed9463b580043d2d217bd6b30",
+  "sema_ref": "AmbiguityResolution#ba94",
+  "sema_stub": "ba94",
   "dependencies": {
     "composes_with": {
-      "vote": "sema:Vote#mh:SHA-256:15bd93fb48a7ab1c54526db503913c5441b8be652ce434163d0317e580f125c2"
+      "vote": "sema:Vote#mh:SHA-256:78c8726742c36ed3e8ab35f24afa7a4ceddd5bd1f50fc784ca486ccc33ca195f"
     }
   },
   "sema_layer": "Society",

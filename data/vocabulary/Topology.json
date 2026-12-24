@@ -39,11 +39,19 @@
     "supersedes": [
       "sema:Topology#mh:SHA-256:7562ae8b1220306a7f04988216cfd33026bc6f04d8a2b3fc51f3a2b6153d5e4c",
       "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+    ],
+    "situations": [
+      "Does the family business chart form a line, a hierarchy or a web?",
+      "Can this workflow loop back, or do its connections only run forward?",
+      "The pipeline was described as a straight line, but two branches feed one stage."
     ]
   },
-  "sema_ref": "Topology#791a",
-  "sema_id": "sema:Topology#mh:SHA-256:791af5a23cb94970e89987ddab4c804395527333e381fdcd64531a953fd2bd5a",
-  "sema_stub": "791a",
+  "sema_ref": "Topology#d601",
+  "sema_id": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8",
+  "sema_stub": "d601",
   "sema_layer": "Infrastructure",
-  "sema_category": "Data Structures"
+  "sema_category": "Data Structures",
+  "invariants": [
+    "The described structure, including any supplied nodes and edges, conforms to the declared shape."
+  ]
 }

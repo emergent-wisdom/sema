@@ -4,7 +4,8 @@
   "gloss": "Reified conflict state",
   "invariants": [
     "Under the stated conditions the full set of demands cannot all be satisfied at once.",
-    "Retain the record until explicitly resolved, including while ignored."
+    "Retain the record until explicitly resolved, including while ignored.",
+    "A record marked Resolved states what ended the conflict, such as a relaxed demand, a changed condition or evidence against an entry."
   ],
   "_meta": {
     "ring": 1,
@@ -20,17 +21,29 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "My parents need me nearby, but my career needs me abroad.",
+      "The instructions demand full transparency and strict confidentiality, and both are legitimate.",
+      "The clash between two valid requirements was ignored until everyone forgot it was unresolved."
+    ],
+    "see_also": [
+      {
+        "handle": "TensionHold",
+        "question": "Two reliable sensors contradict each other, so can the agent proceed yet?"
+      }
     ]
   },
-  "sema_id": "sema:Tension#mh:SHA-256:1b438da62ce3f0acdece2a6085d6d50a27af81a1c8deceeab480e5875504458b",
-  "sema_ref": "Tension#1b43",
-  "sema_stub": "1b43",
+  "sema_id": "sema:Tension#mh:SHA-256:421656af3b9926a7e9ac9b88e14d4886d333384ce26ab1d567548b78ab2ef742",
+  "sema_ref": "Tension#4216",
+  "sema_stub": "4216",
   "data_schema": {
     "type": "object",
     "required": [
       "tension_id",
       "polarity_a",
       "polarity_b",
+      "conditions",
       "status"
     ],
     "properties": {
@@ -48,6 +61,11 @@
         "description": "The opposing force/idea/constraint",
         "minProperties": 1
       },
+      "conditions": {
+        "type": "string",
+        "description": "Conditions under which the demands cannot all be satisfied.",
+        "pattern": "\\S"
+      },
       "status": {
         "type": "string",
         "enum": [
@@ -61,6 +79,11 @@
         "type": "string",
         "description": "How the tension is being handled"
       },
+      "resolution": {
+        "type": "string",
+        "description": "What ended the conflict. Required when status is Resolved.",
+        "pattern": "\\S"
+      },
       "additional_polarities": {
         "type": "array",
         "items": {
@@ -69,12 +92,30 @@
         },
         "description": "Other demands participating in this same conflict."
       }
-    }
+    },
+    "anyOf": [
+      {
+        "properties": {
+          "status": {
+            "enum": [
+              "Active",
+              "Resolving",
+              "Ignored"
+            ]
+          }
+        }
+      },
+      {
+        "required": [
+          "resolution"
+        ]
+      }
+    ]
   },
   "dependencies": {
     "references": {
-      "dialectic": "sema:Dialectic#mh:SHA-256:84853526fad54386cd14efd87c50fff65241a3ce7e9984c689dbf0c92c6e2ce5",
-      "yield": "sema:Yield#mh:SHA-256:f0477c050eed373fe83eaab0268a29766f8f632bdf2475c2b24695fb92628302"
+      "dialectic": "sema:Dialectic#mh:SHA-256:cb14562a10a493d82467d8482e7f5e677f6e243d35779aa36306f758491a0f0d",
+      "yield": "sema:Yield#mh:SHA-256:86d5cceed6a7a192da72e521c2007818edc04820cee82e7acb04478db78d272a"
     }
   },
   "sema_layer": "Infrastructure",

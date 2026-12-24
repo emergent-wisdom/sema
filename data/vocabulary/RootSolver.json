@@ -33,6 +33,11 @@
     "related": [
       "MandatoryAbstraction",
       "GeneralProblemSolvingProtocol"
+    ],
+    "situations": [
+      "One lead investigator must frame the case, split the budget and answer for the outcome.",
+      "A lead agent frames the task, funds subagents and remembers which ones worked well before.",
+      "Every helper fails because the problem was framed wrongly at the top, yet nobody reframes it."
     ]
   },
   "data_schema": {
@@ -69,23 +74,23 @@
       }
     }
   },
-  "sema_id": "sema:RootSolver#mh:SHA-256:01cf50b1f05763f4f58143593dd4ada76a1cc557773f26a1777562fa8791b9df",
-  "sema_ref": "RootSolver#01cf",
-  "sema_stub": "01cf",
+  "sema_id": "sema:RootSolver#mh:SHA-256:b1983e41843af8232c09b1112ef0bb2f76977fde9e82dfe8a2da6060df85766c",
+  "sema_ref": "RootSolver#b198",
+  "sema_stub": "b198",
   "dependencies": {
     "composes_with": {
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:835b3552bc357f94780553e972ce60b4113234fc7f9cbf9767189fe4094ed434"
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d"
     },
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:6f1beac63e4204193551325ba68b0cbf4ab5e7510adf2240e9e57340a47d82cc",
-      "frame_error": "sema:FrameError#mh:SHA-256:8bcc72444d908fb2bc004c6a4150eba32caf46dde28d65884c37fc0569d02bef",
-      "problem": "sema:Problem#mh:SHA-256:db320debcca37c669bba72a2dc53857406071eaf8e13f70784e5f3c3b2aa632b",
-      "problem_space": "sema:ProblemSpace#mh:SHA-256:c9946a3b0e37a4792c3ba696926e7f765aae212fa5cccddce43683f59fd78403",
-      "result": "sema:Result#mh:SHA-256:593c0f47ef3e03cf8db848e85a6768923d24904cb95987903c9c6598fc70dd1c",
-      "solution": "sema:Solution#mh:SHA-256:60dd05151cb7bc7f62f5780251fc07235dd6779a4968e2a82dbfc52cbe028d0c",
-      "solver_node": "sema:SolverNode#mh:SHA-256:1ae0d67cc3e4b25ffc6ad983f7854cbffbd1be9a4ec9244f4c65878e242c9515",
-      "task": "sema:Task#mh:SHA-256:5ec280080633739ea6f143694928a936ff2e674899699dd7003907f286c41dc6",
-      "tree": "sema:Tree#mh:SHA-256:5e26de25d75edeb4dd0df70d3113726173b04a0a4d43c3a33b67341f08dec90c"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "frame_error": "sema:FrameError#mh:SHA-256:c9e1d49b5abee95172006fbc1315b0b2425284bfbb0bd846efd483277f4e9abf",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "problem_space": "sema:ProblemSpace#mh:SHA-256:cdabebb95e523821507b7e1aa396e6cfbc5e20fd8118f3ad674dd33f537fec61",
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",
