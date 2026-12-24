@@ -180,7 +180,14 @@ pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer 
     }
     let candidate = match args.get("your_hash") {
         None => suffix.clone(),
-        Some(Value::Str(h)) => normalize(h),
+        // Some clients fill every field that they don't use with empty text.
+        Some(Value::Str(h)) => {
+            if h.is_empty() && !suffix.is_empty() {
+                suffix.clone()
+            } else {
+                normalize(h)
+            }
+        }
         _ => return halt("Invalid hash type"),
     };
     if !suffix.is_empty() && !candidate.starts_with(&suffix) && !suffix.starts_with(&candidate) {
@@ -240,7 +247,11 @@ pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer 
         full = hexref(boot(row)).to_string();
         stub = field(boot(row), "sema_stub").to_string();
         scheme = "mh:SHA-256";
-        if args.get("your_scheme").is_some() && field(args, "your_scheme") != scheme {
+        let given = match args.get("your_scheme") {
+            None => false,
+            Some(s) => s.text() != Some(""),
+        };
+        if given && field(args, "your_scheme") != scheme {
             return halt("Unexpected identity scheme");
         }
         variant = field(row, "variant_sha256").to_string();

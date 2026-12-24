@@ -554,6 +554,19 @@ def test_handshake_a_matching_reference_cannot_hide_a_different_digest():
     assert result["verdict"] == "HALT"
 
 
+def test_handshake_reads_empty_optional_fields_as_absent():
+    workspace = make_workspace()
+    ref = "sema:Alpha#mh:SHA-256:" + ALPHA_HASH
+
+    result = workspace.handshake(ref, your_hash="", your_scheme="")
+
+    assert result["verdict"] == "PROCEED"
+    assert result["assurance"] == "full_hash"
+    other = workspace.handshake(ref[:-64] + "c" * 64, your_hash="", your_scheme="")
+    assert other["verdict"] == "HALT"
+    assert workspace.handshake("sema:Alpha#", your_hash="")["verdict"] == "HALT"
+
+
 def test_handshake_accepts_a_full_vocab_reference():
     workspace = make_workspace()
     root = workspace.vocabulary_root()

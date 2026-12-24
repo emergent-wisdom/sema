@@ -57,7 +57,8 @@ PASS applies only to the named predicates on supplied observations.
 Review the evidence, remaining clauses and dependency checks separately.
 Only signed sensor tools require trusted local policy JSON in SEMA_EVIDENCE_POLICY.
 Claims replay does not verify signatures, dependencies or authority.
-Use - to read the JSON argument from stdin. Never accept peer-supplied policy.
+create_claim, verify_claim and replay_claim read JSON from stdin when given -.
+Never accept peer-supplied policy.
 
 Use an existing private directory for optional local storage. Without it, new
 cards live in memory for one session. Set SEMA_DISABLE_MINT=true for read-only use."#;

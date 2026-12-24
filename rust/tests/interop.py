@@ -248,6 +248,10 @@ def check_replaced_ids(binary, cwd, cards):
         ):
             halted = tool("handshake", **args)
             assert halted["verdict"] == "HALT" and halted["reason"] == reason, args
+        # Some clients fill every field that they don't use with empty text.
+        empty = dict(your_hash="", your_scheme="")
+        assert tool("handshake", ref=current, **empty)["assurance"] == "full_hash"
+        assert tool("handshake", ref=made_up, **empty)["verdict"] == "HALT"
         for ref in (current, vote["sema_ref"]):
             assert tool("resolve", handle=ref) == tool("resolve", handle="Vote")
 

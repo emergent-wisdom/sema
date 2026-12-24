@@ -715,6 +715,8 @@ class GraphWorkspace:
         version: int | None,
         pinned: bool,
     ) -> dict[str, Any]:
+        # Some clients fill every field that they don't use with empty text.
+        your_hash, your_scheme = your_hash or None, your_scheme or None
         explicit = _normalize_hash(your_hash) if your_hash is not None else None
 
         def presented(stub: str, full: str) -> str | None:
