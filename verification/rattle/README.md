@@ -72,6 +72,10 @@ must still decide whether the first question suggested an answer.
 
 ## What the proof covers
 
+> The sources in this revision are newer than the recorded compiler run.
+> Until a new run is recorded, read this section as what the contracts state.
+> The [offline check](#check-the-recorded-inputs-offline) stops at the difference.
+
 Every predicate is total and its return value must equal its AnTT specification
 for every input of the declared types. Both were generated from the same
 reviewed expression. A mistaken interpretation can survive on both sides.

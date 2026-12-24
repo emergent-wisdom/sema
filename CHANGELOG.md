@@ -15,7 +15,8 @@ This file records vocabulary-level changes between versions — additions, renam
 The [Rattle peer](rattle/README.md) can exchange Claims and signed readings
 with Rust on x86-64 Linux with AVX2. Both agents include the same 643 words,
 184 workflow descriptions, clause reviews and 816 experimental Claims.
-The Rattle build checks 173 additional Claims functions and the effect gate.
+Its sources state contracts for 173 additional Claims functions and the
+effect gate.
 
 The separate [Claims library](libraries/claims/) has 816 typed questions and
 877 reviewed links to 643 Bootstrap words. A word can have multiple claims

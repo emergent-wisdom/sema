@@ -28,10 +28,10 @@ the signatures against her own policy, counts three distinct readings
 and contradicts the claim. Relabeling C as D fails signature verification.
 With a genuine fourth reading the recount supports the claim.
 
-The [Rattle proofs](../../rattle/README.md) cover specific computations
-in the Rattle implementation. The Rust agents in the default run use
-their own evaluator. Agreement on examples tests interoperability.
-Neither the proof nor the replay establishes the physical position of a latch.
+The [Rattle contracts](../../rattle/README.md#what-the-proof-covers) cover
+specific computations in the Rattle implementation. The Rust agents in the
+default run use their own evaluator. Agreement on examples tests interoperability.
+Neither a proof nor the replay establishes the physical position of a latch.
 
 Each agent checks the other's packet. Their agreement covers the readings
 received under the simulated sensor policy. A faulty sensor could still
