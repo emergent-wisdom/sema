@@ -16,6 +16,7 @@ from threading import RLock
 from typing import Any
 
 from .actions import _compute_context_hash
+from .dependencies import validate_layer_direction
 from .handshake import HandshakeMode, HandshakeVerdict, decide_handshake
 from .hashing import (
     CANONICALIZATION_V2,
@@ -331,19 +332,26 @@ class GraphWorkspace:
                 )
                 is_valid = False
         identity = {}
-        if is_valid:
-            try:
+        try:
+            links = dict.fromkeys(definition_links(pattern, pattern.get("handle", "Unknown")))
+            # A missing word can live on under another name.
+            missing = (ref for ref in links if split_handshake_ref(ref)[0] not in self.registry)
+            errors.extend(filter(None, map(self._refusal, missing)))
+            if is_valid:
                 # The sender's card can be internally consistent while its
                 # dependencies refer to another edition of the same words.
-                for ref in dict.fromkeys(definition_links(pattern, pattern["handle"])):
+                for ref in links:
                     target = ref.removeprefix("sema:").partition("#")[0]
                     pattern_hash_from_sema_id(ref, expected_handle=target)
                     self._verified_id(self.registry.get(target, {}), target, ref)
+                validate_layer_direction({pattern["handle"]: pattern}, self.registry)
                 if "sema_id" in pattern:
                     identity["sema_id"] = self._verified_id(pattern, pattern["handle"])
-            except ValueError as exc:
+        except ValueError as exc:
+            # The schema has already explained an invalid card.
+            if is_valid:
                 errors.append(str(exc))
-                is_valid = False
+            is_valid = False
         return {
             **identity,
             "valid": is_valid,

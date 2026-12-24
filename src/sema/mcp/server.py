@@ -762,6 +762,15 @@ def _sema_mint(pattern_json: str) -> str:
     if not pattern.get("mechanism"):
         return json.dumps({"success": False, "errors": ["Missing required field: 'mechanism'"]})
 
+    # The store ties a link to the word that is active here. Check the version it
+    # names before that. Minting computes a new ID, so an old one doesn't count.
+    definition = {k: v for k, v in pattern.items() if k not in ("sema_id", "sema_ref", "sema_stub")}
+    workspace = _active_workspace()
+    checked = workspace.validate_pattern(definition)
+    if not checked["valid"]:
+        return json.dumps({"success": False, "errors": checked["errors"]}, indent=2)
+    replaced = (workspace.registry.get(handle) or {}).get("sema_id")
+
     try:
         store = GraphStore(DEFAULT_DB_PATH)
         result = mint_pattern(pattern, store)
@@ -773,13 +782,16 @@ def _sema_mint(pattern_json: str) -> str:
                 indent=2,
             )
 
+        message = f"Pattern '{result.handle}' minted successfully."
+        if replaced and replaced != result.sema_id:
+            message += f" It replaces {replaced}."
         return json.dumps(
             {
                 "success": True,
                 "handle": result.handle,
                 "sema_ref": result.sema_ref,
                 "sema_id": result.sema_id,
-                "message": f"Pattern '{result.handle}' minted successfully.",
+                "message": message,
             },
             indent=2,
         )

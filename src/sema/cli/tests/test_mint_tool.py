@@ -9,6 +9,8 @@ from sema.core.mint import MintResult
 from sema.mcp import server
 from sema.mcp.server import _sema_mint
 
+META = {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1}
+
 
 class TestSemaMintTool(unittest.TestCase):
     """Tests for the _sema_mint function (the tool implementation)."""
@@ -82,6 +84,7 @@ class TestSemaMintTool(unittest.TestCase):
                                 "handle": "TestMint",
                                 "mechanism": "A test pattern",
                                 "gloss": "Testing mint",
+                                "_meta": META,
                             }
                         )
                     )
@@ -123,6 +126,8 @@ class TestSemaMintTool(unittest.TestCase):
                         {
                             "handle": "ExcMint",
                             "mechanism": "Will throw",
+                            "gloss": "Testing mint",
+                            "_meta": META,
                         }
                     )
                 )
@@ -149,6 +154,8 @@ class TestSemaMintTool(unittest.TestCase):
                             {
                                 "handle": "GhostMint",
                                 "mechanism": "Pattern vanishes",
+                                "gloss": "Testing mint",
+                                "_meta": META,
                             }
                         )
                     )

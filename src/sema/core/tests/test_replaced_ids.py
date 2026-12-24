@@ -83,6 +83,13 @@ def test_a_renamed_word_is_explained_wherever_its_old_id_is_read(workspace):
             group = workspace.context_snapshot(["Vote", old], verifying=verifying)
             assert group["verdict"] == "HALT" and "context_hash" not in group
             assert group["missing"] == [old] and group["action"] == why
+        for card in (
+            word("Fresh", "Use {{it}}.", dependencies={"references": {"it": old}}),
+            word("Fresh", extends=old),
+        ):
+            card["_meta"] = {"path": ["Society", "Protocols"], "ring": 2, "tier": 3}
+            answer = workspace.validate_pattern(card)
+            assert answer["valid"] is False and why in answer["errors"]
 
 
 def test_current_unknown_and_conflicting_ids_keep_their_answers(workspace):
