@@ -22,6 +22,26 @@ export interface RankedPattern {
   score: number
 }
 
+// A card can rank highly through its definition while its nearest example
+// shares only one weak stem. Leave the gloss in view in that case.
+export function matchingExample(hint?: string, terms: string[] = []): string | undefined {
+  if (!hint || !terms.length) return undefined
+  const words = new Set(hint.toLowerCase().match(/[\p{L}\p{N}]+/gu))
+  const distinct = [...new Set(terms.map((t) => t.toLowerCase()))]
+  return distinct.filter((t) => words.has(t)).length >= Math.min(2, distinct.length) ? hint : undefined
+}
+
+// A pasted reference is a lookup. Never fall back to a similar name after
+// a mismatch, even if a different full ID has the same four-digit prefix.
+export function matchesReference(pattern: Pattern, ref: string): boolean {
+  if (/^#[0-9a-f]{4}$/i.test(ref.trim())) return pattern.stub === ref.trim().slice(1).toLowerCase()
+  const [name, digest, ...extra] = ref.trim().replace(/^sema:/i, '').split('#')
+  if (!digest || extra.length || name !== pattern.id) return false
+  const hex = digest.replace(/^mh:SHA-256:/i, '').toLowerCase()
+  if (/^[0-9a-f]{4}$/.test(hex)) return pattern.stub === hex
+  return /^[0-9a-f]{64}$/.test(hex) && pattern.hash === `sema:${pattern.id}#mh:SHA-256:${hex}`
+}
+
 function searchableHandle(pattern: Pattern): string {
   return `${pattern.id} ${pattern.handle.split('#')[0]}`
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -31,6 +51,9 @@ function searchableHandle(pattern: Pattern): string {
 export function rankPatterns(patterns: Pattern[], rawQuery: string): RankedPattern[] {
   const query = rawQuery.trim().toLowerCase().replace(/\s+/g, ' ')
   if (query.length < 2) return []
+  if (query.includes('#')) {
+    return patterns.filter((p) => matchesReference(p, rawQuery)).map((pattern) => ({ pattern, score: 1 }))
+  }
 
   const rawTerms = query.split(' ').filter((term) => term.length >= 2)
   const meaningfulTerms = rawTerms.filter((term) => !STOP_WORDS.has(term))

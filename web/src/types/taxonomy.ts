@@ -107,7 +107,7 @@ export const RING_LABELS: Record<number, string> = {
 // Tier labels
 export const TIER_LABELS: Record<number, string> = {
   0: 'Primitive',
-  1: 'Ironclad',
+  1: 'Hard',
   2: 'Honesty-Dependent',
   3: 'Experimental',
 };

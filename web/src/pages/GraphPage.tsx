@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { GraphCanvas } from '@/components/GraphCanvas'
 import { GraphBoundary, NoGraph, supportsWebGL } from '@/components/GraphFallback'
@@ -7,30 +7,35 @@ import { DetailsPanel } from '@/components/DetailsPanel'
 import { LiveFeed } from '@/components/LiveFeed'
 import { TopBar } from '@/components/TopBar'
 import { useAppStore } from '@/stores/appStore'
-import { useGraph } from '@/hooks/useApi'
+import { useGraph, usePatterns } from '@/hooks/useApi'
+import { matchesReference } from '@/lib/patternSearch'
 
 export function GraphPage() {
   const [searchParams] = useSearchParams()
-  const nodeId = searchParams.get('node')
-  const { selectNodeAndFly, selectNode, setDetailsPanelOpen } = useAppStore()
+  // A pasted ID can leave its digest in the URL fragment. Never drop it.
+  const { hash } = useLocation()
+  const requested = searchParams.get('node')
+  const ref = requested ? requested + hash : ''
+  const { selectNodeAndFly, selectNode } = useAppStore()
   const { data: graphData } = useGraph()
-  const didFlyToNode = useRef(false)
+  const { data: patterns } = usePatterns()
+  const ready = !!graphData && !!patterns
+  const nodeId = ref.includes('#')
+    ? patterns?.find((p) => p.id === ref.replace(/^sema:/i, '').split('#')[0] && matchesReference(p, ref))?.id
+    : graphData?.nodes.find((n) => n.id === ref)?.id
+  const missing = !!ref && ready && !nodeId
   const [webgl] = useState(supportsWebGL)
 
-  // If there's a node param, wait for graph to load then fly to it
   useEffect(() => {
-    if (nodeId && graphData && graphData.nodes.length > 0 && !didFlyToNode.current) {
-      didFlyToNode.current = true
-      // Select node immediately to open panel
-      selectNode(nodeId)
-      setDetailsPanelOpen(true)
-      // Delay fly-to so graph has time to position nodes
-      const timer = setTimeout(() => {
-        selectNodeAndFly(nodeId)
-      }, 1500)
-      return () => clearTimeout(timer)
-    }
-  }, [nodeId, graphData, selectNodeAndFly, selectNode, setDetailsPanelOpen])
+    if (!ready || !ref) return
+    selectNode(nodeId ?? null)
+    if (!nodeId) return
+    // Let the layout settle, but respect a selection made in the meantime.
+    const timer = setTimeout(() => {
+      if (useAppStore.getState().selectedNodeId === nodeId) selectNodeAndFly(nodeId)
+    }, 1500)
+    return () => clearTimeout(timer)
+  }, [ref, nodeId, ready, selectNodeAndFly, selectNode])
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-zinc-950">
@@ -41,12 +46,14 @@ export function GraphPage() {
       ) : (
         <NoGraph />
       )}
-      <div className="hidden sm:block">
-        <TopBar />
-      </div>
-      <div className="hidden sm:block">
-        <DetailsPanel />
-      </div>
+      <TopBar />
+      <DetailsPanel />
+      {missing && (
+        <p role="alert" className="absolute inset-x-4 top-20 z-50 mx-auto max-w-md rounded-lg border border-amber-900/70 bg-zinc-900 p-3 text-center text-sm text-amber-200">
+          No matching node. Ask for the exact card.{' '}
+          <Link className="underline underline-offset-4" to="/graph" replace>Dismiss</Link>
+        </p>
+      )}
       <LiveFeed />
 
       <Link

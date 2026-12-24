@@ -1,9 +1,7 @@
 import { Search, Filter, X, Link } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { useGraph, usePatterns, useSearchPatterns } from '@/hooks/useApi'
-import type { SearchResult } from '@/hooks/useApi'
-import { useDebouncedValue } from '@/hooks/useDebouncedValue'
-import { rankPatterns } from '@/lib/patternSearch'
+import { useWordMatches } from '@/hooks/useWordMatches'
 import { useAppStore, SEMANTIC_EDGE_TYPES, STRUCTURAL_EDGE_TYPES, ALL_FILTERABLE_EDGE_TYPES } from '@/stores/appStore'
 import type { NodeType, Pattern } from '@/types/taxonomy'
 import { LAYER_COLORS, NODE_TYPE_COLORS, EDGE_TYPE_COLORS } from '@/types/taxonomy'
@@ -13,8 +11,7 @@ import { useDbs } from '@/hooks/useApi'
 
 const LAYERS = ['Physics', 'Mind', 'Society', 'Infrastructure']
 const MAX_SEARCH_SUGGESTIONS = 8
-const SEMANTIC_SEARCH_DELAY_MS = 300
-// Node types the filter UI offers. TAXONOMY_PATH replaced the old
+
 // LAYER + CATEGORY scaffolding in 0.2.0; legacy types are intentionally
 // not exposed in the filter chips (they'd be empty on current DBs).
 const NODE_TYPES: NodeType[] = ['PATTERN', 'TAXONOMY_PATH']
@@ -44,19 +41,19 @@ export function TopBar() {
   const patternCount = patterns?.length || 0
 
   return (
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-zinc-900/90 backdrop-blur-md px-4 py-2 rounded-lg border border-zinc-800 shadow-lg z-50 flex items-center gap-3">
+    <div className="absolute top-4 left-16 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 bg-zinc-900/90 backdrop-blur-md px-4 py-2 rounded-lg border border-zinc-800 shadow-lg z-[51] sm:z-50 flex items-center gap-3">
       {/* DB Switcher — hidden when there's nothing to switch between.
           Hide the trailing divider along with it so the top bar doesn't
           start with a dangling vertical line. */}
       {showDbSwitcher && (
-        <>
+        <div className="hidden lg:flex items-center gap-3">
           <DbSwitcher />
           <div className="w-px h-4 bg-zinc-700" />
-        </>
+        </div>
       )}
 
       {/* Stats */}
-      <div className="flex items-center gap-3 text-xs">
+      <div className="hidden xl:flex items-center gap-3 text-xs whitespace-nowrap">
         <span className="text-zinc-500">
           <strong className="text-zinc-300">{patternCount}</strong> patterns
         </span>
@@ -69,21 +66,17 @@ export function TopBar() {
         </span>
       </div>
 
-      <div className="w-px h-4 bg-zinc-700" />
+      <div className="hidden xl:block w-px h-4 bg-zinc-700" />
 
       {/* Search */}
       <SearchInput patterns={patterns ?? []} />
 
-      <div className="w-px h-4 bg-zinc-700" />
-
-      {/* Layer Filter */}
-      <LayerFilter />
-
-      {/* Node Type Filter */}
-      <NodeTypeFilter />
-
-      {/* Edge Type Filter */}
-      <EdgeTypeFilter />
+      <div className="hidden md:flex items-center gap-3">
+        <div className="w-px h-4 bg-zinc-700" />
+        <LayerFilter />
+        <NodeTypeFilter />
+        <EdgeTypeFilter />
+      </div>
     </div>
   )
 }
@@ -93,41 +86,23 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
   const [isFocused, setIsFocused] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const normalizedQuery = searchQuery.trim()
-  const localResults = useMemo<SearchResult[]>(
-    () =>
-      rankPatterns(patterns, normalizedQuery)
-        .slice(0, MAX_SEARCH_SUGGESTIONS)
-        .map(({ pattern, score }) => ({
-          handle: pattern.handle,
-          gloss: pattern.gloss,
-          mechanism: pattern.mechanism,
-          category: pattern.category,
-          layer: pattern.layer,
-          sema_ref: pattern.handle,
-          source: 'keyword',
-          score,
-        })),
-    [patterns, normalizedQuery],
+  const { matches, reasons, waiting, pinned } = useWordMatches(patterns, normalizedQuery)
+  const supplement = !pinned && !waiting && matches.length < MAX_SEARCH_SUGGESTIONS
+  const { data: semanticResults, isFetching } = useSearchPatterns(
+    supplement ? normalizedQuery : '', MAX_SEARCH_SUGGESTIONS,
   )
-  const needsSemanticResults =
-    normalizedQuery.length >= 3 && localResults.length < MAX_SEARCH_SUGGESTIONS
-  const debouncedQuery = useDebouncedValue(normalizedQuery, SEMANTIC_SEARCH_DELAY_MS)
-  const semanticQuery =
-    needsSemanticResults && debouncedQuery === normalizedQuery ? normalizedQuery : ''
-  const { data: semanticResults, isFetching: isSearching } = useSearchPatterns(
-    semanticQuery,
-    MAX_SEARCH_SUGGESTIONS,
-  )
-
   const suggestions = useMemo(() => {
-    const seen = new Set(localResults.map((result) => result.handle.split('#')[0]))
-    const relatedResults = semanticQuery
-      ? (semanticResults ?? []).filter((result) => !seen.has(result.handle.split('#')[0]))
-      : []
-    return [...localResults, ...relatedResults].slice(0, MAX_SEARCH_SUGGESTIONS)
-  }, [localResults, semanticQuery, semanticResults])
-  const isWaitingForSemanticResults =
-    needsSemanticResults && (debouncedQuery !== normalizedQuery || isSearching)
+    const found = matches.slice(0, MAX_SEARCH_SUGGESTIONS)
+    if (supplement && semanticResults) {
+      for (const result of semanticResults) {
+        const match = patterns.find((p) => p.handle === result.sema_ref)
+        if (match && !found.includes(match)) found.push(match)
+        if (found.length === MAX_SEARCH_SUGGESTIONS) break
+      }
+    }
+    return found
+  }, [matches, patterns, supplement, semanticResults])
+  const isWaitingForSemanticResults = waiting || (supplement && isFetching)
 
   const handleSelect = (id: string) => {
     selectNodeAndFly(id)
@@ -136,7 +111,7 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0 flex-1 sm:flex-none">
       <div className="flex items-center gap-2">
         <Search className="w-3.5 h-3.5 text-zinc-500" />
         <input
@@ -146,8 +121,9 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-          placeholder="Search patterns..."
-          className="bg-transparent text-sm text-zinc-300 placeholder:text-zinc-600 outline-none w-40"
+          placeholder="Word, situation or ID…"
+          aria-label="Search the graph"
+          className="min-w-0 w-full sm:w-40 bg-transparent text-sm text-zinc-300 placeholder:text-zinc-500 outline-none"
         />
         {searchQuery && (
           <button
@@ -162,34 +138,31 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
 
       {/* Suggestions Dropdown */}
       {isFocused && normalizedQuery.length >= 2 && (
-        <div className="absolute top-full left-0 mt-2 w-72 bg-zinc-900 border border-zinc-700 rounded-lg shadow-xl overflow-hidden">
+        <div className="absolute top-full -right-4 sm:left-0 mt-2 w-[min(18rem,calc(100vw-2rem))] bg-zinc-900 border border-zinc-700 rounded-lg shadow-xl max-h-[70vh] overflow-y-auto">
           {suggestions.length === 0 && isWaitingForSemanticResults ? (
             <div className="px-3 py-2 text-xs text-zinc-500">Finding related patterns...</div>
           ) : suggestions.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-zinc-500">No results</div>
+            <div className="px-3 py-2 text-xs text-zinc-400">
+              {pinned ? 'No matching ID. Ask for the exact card.' : 'No results'}
+            </div>
           ) : (
             <>
               {suggestions.map((pattern) => {
-                // Extract ID from handle (e.g., "SpectralTune#76ac" -> "SpectralTune")
-                const patternId = pattern.handle.split('#')[0]
+                const example = reasons.get(pattern.id)?.search_hint
                 return (
                   <button
                     key={pattern.handle}
                     type="button"
-                    onClick={() => handleSelect(patternId)}
+                    onClick={() => handleSelect(pattern.id)}
                     className="w-full text-left px-3 py-2 hover:bg-zinc-800 transition-colors"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-zinc-200">{pattern.handle}</span>
-                      {pattern.score !== undefined && pattern.score < 1 && (
-                        <span className="text-[10px] text-zinc-600">
-                          {Math.round(pattern.score * 100)}%
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xs text-zinc-500 line-clamp-1">
-                      {pattern.gloss}
-                    </div>
+                    <div className="text-sm text-zinc-200">{pattern.handle}</div>
+                    <div className="text-xs text-zinc-400 line-clamp-1">{pattern.gloss}</div>
+                    {example && (
+                      <div className="mt-1 text-xs text-emerald-300/80 line-clamp-2">
+                        Example · {example}
+                      </div>
+                    )}
                   </button>
                 )
               })}

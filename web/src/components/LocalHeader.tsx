@@ -65,7 +65,7 @@ export function LocalHeader({ maxWidthClass = 'max-w-[1400px]' }: { maxWidthClas
             className={EXTERNAL_LINK_CLASS}
             title="Libraries published on semahash.org"
           >
-            semahash.org
+            <span className="sr-only sm:not-sr-only">semahash.org</span>
             <ExternalLink className="h-3.5 w-3.5 text-zinc-600" aria-hidden="true" />
           </a>
         </div>

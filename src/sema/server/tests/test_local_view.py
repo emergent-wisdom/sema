@@ -1,7 +1,9 @@
 """The local view shows the vocabulary an agent is working in."""
 
 import shutil
+import sqlite3
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 
@@ -9,6 +11,7 @@ pytest.importorskip("fastapi")
 
 from fastapi.testclient import TestClient
 
+from sema.core.hashing import generate_sema_hash
 from sema.core.registry import get_bundled_db_path, register_db, set_active_db
 from sema.server import api
 
@@ -38,6 +41,85 @@ def test_source_view_lists_and_serves_the_claims_guides(local_client: TestClient
         page = local_client.get(f"/api/docs/{listed[guide]}")
         assert page.status_code == 200
         assert page.json()["content"].startswith("# ")
+
+
+def test_sources_can_be_verified_and_display_preserves_failure_modes(
+    local_client: TestClient, tmp_path: Path
+):
+    mine = _writable_copy(tmp_path, "sources")
+    set_active_db(str(mine))
+    source = local_client.get("/api/patterns/Care/source").json()
+    assert api.DB_PATH == str(mine.resolve())
+    assert source["handle"] == "Care"
+    assert generate_sema_hash(source)["full_id"] == source["sema_id"]
+    assert "{{work}}" in source["mechanism"]
+    assert source["dependencies"]["references"]["work"].startswith("sema:Work#mh:")
+    listing = next(x for x in local_client.get("/api/patterns").json() if x["id"] == "Care")
+    for ref in (source["sema_id"], source["sema_ref"]):
+        url = "/api/patterns/" + quote(ref, safe="")
+        details = local_client.get(url).json()
+        assert details["hash"] == source["sema_id"]
+        assert "Work#" in details["mechanism"]
+        assert details["failureModes"] == listing["failureModes"] == source["failure_modes"]
+        assert local_client.get(url + "/source").json() == source
+
+
+def test_browser_refuses_to_substitute_another_edition(local_client: TestClient, tmp_path: Path):
+    mine = _writable_copy(tmp_path, "other")
+    set_active_db(str(mine))
+    pin = local_client.get("/api/patterns/Care/source").json()["sema_id"]
+    changed = pin[:-1] + ("0" if pin[-1] != "0" else "1")
+    (hit,) = local_client.get("/api/search", params={"q": pin}).json()
+    assert hit["sema_id"] == pin and hit["reference_match"] == "full"
+    assert local_client.get("/api/search", params={"q": changed}).status_code == 400
+    wrong_stub = "Care#ffff" if not pin.rsplit(":", 1)[-1].startswith("ffff") else "Care#0000"
+    for suffix in ("", "/source", "/coverage"):
+        for ref in (changed, wrong_stub):
+            result = local_client.get("/api/patterns/" + quote(ref, safe="") + suffix)
+            assert result.status_code == 409
+            assert "exact card" in result.json()["detail"]
+        assert local_client.get("/api/patterns/MissingWord" + suffix).status_code == 404
+
+    with sqlite3.connect(mine) as db:
+        db.execute(
+            "UPDATE nodes SET metadata = json_set(metadata, '$.pattern.mechanism', 'Edited') "
+            "WHERE text = 'Care' AND node_type = 'PATTERN'"
+        )
+    for suffix in ("", "/source", "/coverage"):
+        result = local_client.get("/api/patterns/" + quote(pin, safe="") + suffix)
+        assert result.status_code == 409
+        assert "does not match" in result.json()["detail"]
+
+
+def test_coverage_is_separate_and_requires_the_dependencies(
+    local_client: TestClient, tmp_path: Path
+):
+    mine = _writable_copy(tmp_path, "coverage")
+    set_active_db(str(mine))
+    source = local_client.get("/api/patterns/Care/source").json()
+    pin = quote(source["sema_id"], safe="")
+    url = f"/api/patterns/{pin}/coverage"
+    review = local_client.get(url).json()
+    assert review["count"] == 1
+    care = review["records"]["Care"]
+    assert care["ref"] == source["sema_id"]
+    assert care["definition_verification"] == "incomplete"
+    assert any(c["status"] == "partial" for c in care["clauses"])
+    assert "clauses" not in source
+    nested = local_client.get(url, params={"depth": 1}).json()
+    for edge in care["dependencies"]:
+        assert nested["records"][edge["handle"]]["ref"] == edge["ref"]
+    assert local_client.get(url, params={"depth": -1}).status_code == 400
+
+    with sqlite3.connect(mine) as db:
+        db.execute(
+            "UPDATE nodes SET metadata = json_set(metadata, '$.pattern.mechanism', 'Edited') "
+            "WHERE text = 'Work' AND node_type = 'PATTERN'"
+        )
+    assert local_client.get(f"/api/patterns/{pin}/source").json() == source
+    refused = local_client.get(url)
+    assert refused.status_code == 409
+    assert "Work" in refused.json()["detail"]
 
 
 def test_local_view_follows_the_vocabulary_an_agent_selects(

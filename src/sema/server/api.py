@@ -28,6 +28,7 @@ from ..core.workspace import (
     WorkspaceCatalog,
     WorkspaceNotFoundError,
     WorkspaceSource,
+    split_handshake_ref,
 )
 
 app = FastAPI(
@@ -596,35 +597,42 @@ def list_patterns(category: str | None = None, layer: str | None = None, q: str 
                 "signature": data.get("signature", []),
                 "preconditions": data.get("preconditions", []),
                 "postconditions": data.get("postconditions", []),
-                "failureModes": data.get("failureModes", []),
+                "failureModes": data.get("failure_modes", data.get("failureModes", [])),
+                "domain": data.get("_meta", {}).get("domain"),
                 "dependencies": data.get("dependencies", {}),
             }
         )
     return results
 
 
+def _checked_card(ref: str) -> tuple[GraphWorkspace, dict]:
+    """Keep the supplied ID through lookup. A different edition is a conflict."""
+    _follow_active_db()
+    active = workspace
+    card = active.lookup(ref, raw=True)
+    if "error" in card:
+        name, _ = split_handshake_ref(ref)
+        if name in active.registry:
+            raise HTTPException(status_code=409, detail=card["error"])
+        # Older graph links can use an unqualified node ID.
+        if "#" not in ref:
+            for key, entry in active.registry.items():
+                if entry.get("id") == ref:
+                    card = active.lookup(key, raw=True)
+                    if "error" in card:
+                        raise HTTPException(status_code=409, detail=card["error"])
+                    return active, card
+        raise HTTPException(status_code=404, detail=card["error"])
+    return active, card
+
+
 @app.get("/api/patterns/{handle}")
 def get_pattern_details(handle: str):
-    """Get full details for a pattern (with templates resolved)."""
-    # handle might be "Vote" or "Vote#1234" or a UUID
-    # Registry keys are "Vote". Strip hash if present for lookup.
-    lookup_key = handle.split("#")[0]
-
-    # First try direct lookup
-    data = registry.get_pattern(lookup_key)
-
-    # If not found, it might be a UUID - search for it
-    if not data:
-        # Check if handle looks like a UUID
-        registry.refresh()
-        for h, d in registry.registry.items():
-            if d.get("id") == handle or h == handle:
-                data = d
-                lookup_key = h
-                break
-
-    if not data:
-        raise HTTPException(status_code=404, detail="Pattern not found")
+    """Get the checked card with templates resolved for display."""
+    active, source = _checked_card(handle)
+    registry = active.registry_manager
+    lookup_key = source["handle"]
+    data = registry.render_pattern(source)
 
     # Transform to frontend expected format
     overlaid_handle = data.get("sema_ref", lookup_key)
@@ -692,7 +700,7 @@ def get_pattern_details(handle: str):
         "signature": data.get("signature", []),
         "preconditions": data.get("preconditions", []),
         "postconditions": data.get("postconditions", []),
-        "failureModes": data.get("failureModes", []),
+        "failureModes": data.get("failure_modes", data.get("failureModes", [])),
         "dataSchema": data.get("data_schema"),
         "meta": {
             "tier": meta.get("tier"),
@@ -717,6 +725,7 @@ def search_patterns(
     category: str | None = None,
 ):
     """Search patterns (Hybrid: Keyword + Semantic if available)."""
+    _follow_active_db()
     scope = {key: value for key, value in (("layer", layer), ("category", category)) if value}
     try:
         keyword_results = registry.search(q, use_semantic=semantic, **scope)
@@ -729,7 +738,7 @@ def search_patterns(
         safe_limit = max(1, min(limit, 100))
         return results[:safe_limit]
 
-    if not semantic:
+    if not semantic or (keyword_results and keyword_results[0].get("reference_match")):
         return limit_results(keyword_results)
 
     # Boost results whose name the query is looking for, on top of the
@@ -832,14 +841,24 @@ def get_patterns_by_layer(layer: str):
 
 @app.get("/api/patterns/{handle}/source")
 def get_pattern_source(handle: str):
-    """Get the canonical source for a pattern from the database."""
-    lookup_key = handle.split("#")[0]
-    data = registry.get_pattern(lookup_key)
+    """Return original fields and full dependency IDs for recomputation."""
+    _, source = _checked_card(handle)
+    return source
 
-    if not data:
-        raise HTTPException(status_code=404, detail="Pattern not found")
 
-    return data
+@app.get("/api/patterns/{handle}/coverage")
+def get_pattern_coverage(handle: str, depth: int = 0):
+    """Inspect the separate clause review. No observations are evaluated here."""
+    from ..core.coverage import coverage_report
+
+    if depth < 0:
+        raise HTTPException(status_code=400, detail="Depth must be a nonnegative integer")
+    active, source = _checked_card(handle)
+    try:
+        return coverage_report(active.registry, source["sema_id"], depth)
+    except ValueError as exc:
+        # A local card can be valid but have no matching published review.
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 # --- Documentation API ---
