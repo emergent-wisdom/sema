@@ -1,4 +1,4 @@
-use crate::{Library, Manifest, Result, MANIFEST};
+use crate::{say, Library, Manifest, Result, MANIFEST};
 use serde_json::{json, Value};
 use std::io::{self, Read};
 
@@ -64,7 +64,7 @@ pub fn run(args: Vec<String>) -> Result<()> {
         .map(|(a, t)| (a.as_str(), t))
         .unwrap_or(("help", &[]));
     if matches!(cmd, "--help" | "-h" | "help") && tail.is_empty() {
-        println!("{HELP}");
+        say!("{HELP}");
         return Ok(());
     }
     let catalog = Library::bundled()?;
@@ -92,7 +92,7 @@ pub fn run(args: Vec<String>) -> Result<()> {
         }
         ("trees", []) => {
             for c in catalog.claims() {
-                println!("{}", json!({"claim":c.rule.id,"program":c.program}));
+                say!("{}", json!({"claim":c.rule.id,"program":c.program}));
             }
             return Ok(());
         }
@@ -102,6 +102,6 @@ pub fn run(args: Vec<String>) -> Result<()> {
             )
         }
     };
-    println!("{result}");
+    say!("{result}");
     Ok(())
 }

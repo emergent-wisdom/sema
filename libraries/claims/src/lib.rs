@@ -22,6 +22,26 @@ pub const CLAIMS: &str = include_str!("../claims.jsonl");
 pub const LINKS: &str = include_str!("../bootstrap.jsonl");
 pub const MANIFEST: &str = include_str!("../manifest.json");
 
+/// Write one line to standard output. A reader such as `head` may stop early.
+/// That ends the program quietly. Any other failure is reported.
+pub fn say(line: std::fmt::Arguments) {
+    use std::io::{stdout, ErrorKind, Write};
+    if let Err(error) = writeln!(stdout(), "{line}") {
+        if error.kind() == ErrorKind::BrokenPipe {
+            std::process::exit(0);
+        }
+        eprintln!("Cannot write the output: {error}");
+        std::process::exit(1);
+    }
+}
+
+/// `println!` without its panic when the reader is gone.
+#[macro_export]
+macro_rules! say {
+    () => { $crate::say(format_args!("")) };
+    ($($text:tt)*) => { $crate::say(format_args!($($text)*)) };
+}
+
 fn parse<'a, T: Deserialize<'a>>(s: &'a str) -> Result<T> {
     serde_json::from_str(s).map_err(|e| e.to_string())
 }

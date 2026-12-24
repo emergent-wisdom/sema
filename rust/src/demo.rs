@@ -3,6 +3,7 @@
 //! operator names on the command line.
 use ed25519_dalek::SigningKey;
 use rand_core::OsRng;
+use sema_claims::say;
 use sema_native::{sign_reading, Library};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -221,7 +222,7 @@ fn examples(a: &mut Peer, b: &mut Peer, library: Library) -> Result<(), String> 
     }
     let names: Vec<_> = positive.keys().map(String::as_str).collect();
     let context = agree(a, b, &names)?;
-    println!("A → B   All {count} cards match by full definition hash and rule hash.");
+    say!("A → B   All {count} cards match by full definition hash and rule hash.");
     for (batch, expected, verdict) in [(&positive, true, "PASS"), (&negative, false, "FAIL")] {
         let args = json!({"context":context, "observations":batch});
         for peer in [&mut *a, &mut *b] {
@@ -248,7 +249,7 @@ fn examples(a: &mut Peer, b: &mut Peer, library: Library) -> Result<(), String> 
             }
         }
     }
-    println!(
+    say!(
         "A + B   Both agents matched all {} examples. Each accepted {count} and rejected {count}.",
         count * 2
     );
@@ -264,14 +265,14 @@ fn examples(a: &mut Peer, b: &mut Peer, library: Library) -> Result<(), String> 
         let observed = failed["n_slices_with_test_failing_before_and_passing_after"]
             .as_u64()
             .ok_or("Missing failing-then-passing test count")?;
-        println!("A + B   {handle} rejected an example where only {observed} of {total} behaviors");
-        println!("        had a test that failed before implementation and passed afterward.");
+        say!("A + B   {handle} rejected an example where only {observed} of {total} behaviors");
+        say!("        had a test that failed before implementation and passed afterward.");
         let review = b.tool("sema_coverage", json!({"ref":handle}))?;
         let clauses = &review["records"][handle]["clauses"];
         let limit = clauses[2]["note"]
             .as_str()
             .ok_or("Missing skill failure review")?;
-        println!(
+        say!(
             "B       {}    {limit}",
             clauses[2]["status"]
                 .as_str()
@@ -284,7 +285,7 @@ fn examples(a: &mut Peer, b: &mut Peer, library: Library) -> Result<(), String> 
         if denied["verdict"] != "HALT" || denied["variant_checked"] != false {
             return Err("Expected the altered context to halt coordination".into());
         }
-        println!("B       HALT   Refused the altered context before running any checks on it.");
+        say!("B       HALT   Refused the altered context before running any checks on it.");
     }
     Ok(())
 }
@@ -309,11 +310,11 @@ fn mismatch(b: &mut Peer, handle: &str, binding: &Value) -> Result<String, Strin
             "The synthetic {handle} disagreement was not detected"
         ));
     }
-    println!(
+    say!(
         "\nA → B   Synthetic test. Keep the {handle} definition and change one digit of its rule hash."
     );
-    println!("        {}… → {}…", &original[..8], &changed[..8]);
-    println!("B       CONTRACT_MISMATCH");
+    say!("        {}… → {}…", &original[..8], &changed[..8]);
+    say!("B       CONTRACT_MISMATCH");
 
     Ok(changed)
 }
@@ -342,7 +343,7 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     {
         return Err("Expected the altered poll context to block the tally".into());
     }
-    println!("B       Refused to tally the poll with the altered hash.");
+    say!("B       Refused to tally the poll with the altered hash.");
 
     poll["context"]["bindings"][1][1] = binding[1].clone();
     let tally = a.tool("sema_tally", poll.clone())?;
@@ -357,10 +358,10 @@ fn poll(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
     {
         return Err("Poll replays must agree on two yes, one no and three ignored ballots".into());
     }
-    println!("\nA + B   Replayed six ballots using the agreed Ballot, Quorum and Vote rules.");
-    println!("        Ada voted yes, Ben no, Cy yes at the deadline. Quorum required two.");
-    println!("        Ignored a repeat vote, a nonmember and a late ballot.");
-    println!("A + B   APPROVE  2–1   ·   Both agents used the supplied roster.");
+    say!("\nA + B   Replayed six ballots using the agreed Ballot, Quorum and Vote rules.");
+    say!("        Ada voted yes, Ben no, Cy yes at the deadline. Quorum required two.");
+    say!("        Ignored a repeat vote, a nonmember and a late ballot.");
+    say!("A + B   APPROVE  2–1   ·   Both agents used the supplied roster.");
     Ok(())
 }
 
@@ -410,8 +411,8 @@ fn handoff(a: &mut Peer, b: &mut Peer) -> Result<(), String> {
             }
         }
     }
-    println!("A + B   TargetBinding blocked a write to item 42 in workspace 8.");
-    println!("        The handoff passed in workspace 7 once all four effects were reported.");
+    say!("A + B   TargetBinding blocked a write to item 42 in workspace 8.");
+    say!("        The handoff passed in workspace 7 once all four effects were reported.");
     Ok(())
 }
 
@@ -466,7 +467,7 @@ fn ship_claim(ship: &mut Peer, readings: &[Value]) -> Result<Value, String> {
         .iter()
         .map(|r| r["effect"].as_str().unwrap_or("?"))
         .collect();
-    println!("Ship    Signed readings    {}", labels.join(" "));
+    say!("Ship    Signed readings    {}", labels.join(" "));
     Ok(packet)
 }
 
@@ -577,11 +578,11 @@ fn tow(
     keys: &[SigningKey; 4],
     mixed: bool,
 ) -> Result<(), String> {
-    println!("The Fourth Clamp   ·   Simulated sensors sign each reading with Ed25519");
+    say!("The Fourth Clamp   ·   Simulated sensors sign each reading with Ed25519");
     let context = agree(ship, nell, &["EffectBarrier"])?;
     let binding = &context["bindings"][0];
     let link = clamp_claim(ship, nell, &binding[0])?;
-    println!("Nell, the tug’s agent, and the ship agree on EffectBarrier and its Rattle rule.");
+    say!("Nell, the tug’s agent, and the ship agree on EffectBarrier and its Rattle rule.");
     if mixed {
         if agree(nell, ship, &["EffectBarrier"])? != context {
             return Err("Rust and Rattle proposed different EffectBarrier contexts".into());
@@ -591,10 +592,10 @@ fn tow(
             .and_then(|id| id.rsplit(':').next())
             .unwrap_or_default();
         let rule = digest(&binding[1])?;
-        println!("Both    Rust and Rattle each proposed this context and verified the other’s.");
-        println!("        Definition {definition:.8}…   ·   Rule {rule:.8}…");
+        say!("Both    Rust and Rattle each proposed this context and verified the other’s.");
+        say!("        Definition {definition:.8}…   ·   Rule {rule:.8}…");
     }
-    println!();
+    say!();
     let counts = json!({
         "ref":binding[0], "your_variant":binding[1],
         "inputs":barrier_counts(CLAMPS.len(), CLAMPS.len())
@@ -603,17 +604,17 @@ fn tow(
     if count_only["predicate_result"] != true || count_only["result_scope"] != "predicate_only" {
         return Err("Expected the reported count alone to satisfy EffectBarrier".into());
     }
-    println!("Ship    “All four clamps are open. Start the tow.”");
-    println!("Rule    PASS   EffectBarrier accepts the reported count of four.");
+    say!("Ship    “All four clamps are open. Start the tow.”");
+    say!("Rule    PASS   EffectBarrier accepts the reported count of four.");
     replay_counts(ship, nell, &link, &counts["inputs"], "supported")?;
-    println!("Claims  EffectsCountedOnce is supported by the reported numbers alone.");
+    say!("Claims  EffectsCountedOnce is supported by the reported numbers alone.");
     if mixed {
         let own = ship.tool("sema_check", counts)?;
         if own != count_only {
             return Err("Rust and Rattle disagree on the count-only check".into());
         }
     }
-    println!("Nell    “Send the readings.”");
+    say!("Nell    “Send the readings.”");
 
     // The radio retransmits C's signed observation while D is silent.
     let mut readings = Vec::new();
@@ -641,16 +642,16 @@ fn tow(
     {
         return Err("Nell must detect the duplicate C and missing D".into());
     }
-    println!(
+    say!(
         "Nell    HOLD   {}/4 confirmed. C reported twice. D is missing.",
         hold["established_count"]
     );
     replay_counts(ship, nell, &link, &hold["inputs"], "contradicted")?;
-    println!("Claims  Both agents replay the signed recount. Three distinct readings contradict the claim.");
-    println!("        “Show me the one from D.”");
+    say!("Claims  Both agents replay the signed recount. Three distinct readings contradict the claim.");
+    say!("        “Show me the one from D.”");
     if mixed {
         return_trip(ship, nell, &readings, &packet, &hold, binding)?;
-        println!("Ship    HOLD   Rust recounted Rattle’s packet. Same missing D.");
+        say!("Ship    HOLD   Rust recounted Rattle’s packet. Same missing D.");
     }
 
     // Keep C's signature but change both its effect and its alleged source.
@@ -659,12 +660,12 @@ fn tow(
     if !refuses_signature(nell, &packet)? {
         return Err("Nell must reject C relabeled as D for an invalid signature".into());
     }
-    println!("Test    HOLD   C relabeled as D. The signature fails.");
+    say!("Test    HOLD   C relabeled as D. The signature fails.");
     if mixed && !refuses_signature(ship, &packet)? {
         return Err("Rust must also reject C relabeled as D for an invalid signature".into());
     }
 
-    println!("Dock    A dockhand frees the jammed latch on D.");
+    say!("Dock    A dockhand frees the jammed latch on D.");
     readings[3] = sign_reading(policy, "D", now_ms()?, "reading", "open", &keys[3])?;
     let complete = ship_claim(ship, &readings)?;
     let pass = nell.tool("sema_verify_claim", json!({"packet":complete}))?;
@@ -681,17 +682,17 @@ fn tow(
         return_trip(ship, nell, &readings, &complete, &pass, binding)?;
     }
     replay_counts(ship, nell, &link, &pass["inputs"], "supported")?;
-    println!(
+    say!(
         "Claims  Four distinct readings now support the same claim. Permission to act is separate."
     );
-    println!(
+    say!(
         "Nell    PASS   {}/4 confirmed. “Starting the tow.”",
         pass["established_count"]
     );
     if mixed {
-        println!("Ship    PASS   Rust verified the return packet. Four distinct releases.");
+        say!("Ship    PASS   Rust verified the return packet. Four distinct releases.");
     }
-    println!();
+    say!();
     Ok(())
 }
 
@@ -717,20 +718,20 @@ pub fn fourth_clamp_mixed(launcher: &Path) -> Result<(), String> {
         ));
     }
     let (native, external) = (rust.version(), rattle.version());
-    println!(
+    say!(
         "Sema {}   ·   One Rust and one Rattle agent connected over MCP",
         Library::Bootstrap.name()
     );
-    println!("Ship    Rust     {RUST_SERVER} {native}");
-    println!(
+    say!("Ship    Rust     {RUST_SERVER} {native}");
+    say!(
         "Nell    Rattle   {RATTLE_SERVER} {external}   ·   {} mcp --with-claims",
         launcher.display()
     );
-    println!();
+    say!();
     tow(&mut rust, &mut rattle, &policy, &keys, true)?;
     rust.finish()?;
     rattle.finish()?;
-    println!("Rust and Rattle agreed in both directions on the rule, packets and verdicts.");
+    say!("Rust and Rattle agreed in both directions on the rule, packets and verdicts.");
     Ok(())
 }
 
@@ -756,11 +757,11 @@ pub fn definition() -> Result<(), String> {
         .as_array_mut()
         .ok_or("Missing invariants")?
         .retain(|sentence| *sentence != APPROVAL);
-    println!("Sema  /  The missing approval");
-    println!("Two local programs follow a script. No AI model is running.");
-    println!("\nThe deadline passed. Nobody objected to archiving the folder.");
-    println!("A separate team policy requires the owner's approval. It hasn't arrived.");
-    println!("\nA  We agreed on {WORD}. Its ID is a hash of the definition.\n   {id}");
+    say!("Sema  /  The missing approval");
+    say!("Two local programs follow a script. No AI model is running.");
+    say!("\nThe deadline passed. Nobody objected to archiving the folder.");
+    say!("A separate team policy requires the owner's approval. It hasn't arrived.");
+    say!("\nA  We agreed on {WORD}. Its ID is a hash of the definition.\n   {id}");
 
     // B's library also holds the original, so comparing IDs alone would match.
     // The received text itself has to fail.
@@ -788,8 +789,8 @@ pub fn definition() -> Result<(), String> {
     {
         return Err("Expected the changed definition to stop the handoff".into());
     }
-    println!("B  I received a copy labeled with that ID. Its text gives a different one,");
-    println!("   so I can't use it for this agreement.\n   {other}");
+    say!("B  I received a copy labeled with that ID. Its text gives a different one,");
+    say!("   so I can't use it for this agreement.\n   {other}");
 
     let original = b.tool("sema_lookup", json!({"ref":id}))?;
     let verified = b.tool("sema_validate", json!({"card":original}))?;
@@ -812,12 +813,12 @@ pub fn definition() -> Result<(), String> {
     }
     a.finish()?;
     b.finish()?;
-    println!("B  I found the original in my own library and checked it against the agreed ID.");
-    println!("   The copy had lost one sentence.");
-    println!("   “{APPROVAL}”");
-    println!("   Without it, a passed deadline looks like permission.");
-    println!("\nBoth hold the agreed definition. No executable rule was checked.");
-    println!("Decision  HOLD. Wait for the owner's approval. No files were moved.");
+    say!("B  I found the original in my own library and checked it against the agreed ID.");
+    say!("   The copy had lost one sentence.");
+    say!("   “{APPROVAL}”");
+    say!("   Without it, a passed deadline looks like permission.");
+    say!("\nBoth hold the agreed definition. No executable rule was checked.");
+    say!("Decision  HOLD. Wait for the owner's approval. No files were moved.");
     Ok(())
 }
 
@@ -828,7 +829,7 @@ fn run_demo(library: Library, clamp_only: bool) -> Result<(), String> {
     let policy = dock.as_ref().map(|(policy, _)| policy.as_str());
     let mut a = Peer::start("Agent A", library, policy)?;
     let mut b = Peer::start("Agent B", library, policy)?;
-    println!(
+    say!(
         "Sema {}   ·   Two local agents connected over MCP\n",
         library.name()
     );

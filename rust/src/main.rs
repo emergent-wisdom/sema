@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 mod demo;
 
+use sema_claims::say;
 use sema_native::{Library, Sema};
 use std::io::{self, BufRead, Read, Write};
 use std::path::Path;
@@ -67,10 +68,12 @@ fn serve(mut runtime: Sema) -> io::Result<()> {
     // Limit untrusted single-line messages while accepting full-library batches.
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();
-    let mut line = String::new();
+    let mut line = Vec::new();
     loop {
         line.clear();
-        let size = (&mut input).take(MAX_LINE + 1).read_line(&mut line)?;
+        let size = (&mut input)
+            .take(MAX_LINE + 1)
+            .read_until(b'\n', &mut line)?;
         if size == 0 {
             return Ok(());
         }
@@ -80,7 +83,9 @@ fn serve(mut runtime: Sema) -> io::Result<()> {
                 "MCP request exceeds 8 MiB",
             ));
         }
-        if let Some(reply) = runtime.rpc(&line) {
+        // Text that is not UTF-8 is not JSON either. It gets the same parse error.
+        let text = std::str::from_utf8(&line).unwrap_or("not UTF-8");
+        if let Some(reply) = runtime.rpc(text) {
             writeln!(output, "{reply}")?;
             output.flush()?;
         }
@@ -132,11 +137,11 @@ fn run() -> Result<(), String> {
     }
     match command.as_str() {
         "help" | "--help" | "-h" => {
-            println!("{HELP}");
+            say!("{HELP}");
             return Ok(());
         }
         "version" | "--version" | "-V" => {
-            println!("sema-native {}", env!("CARGO_PKG_VERSION"));
+            say!("sema-native {}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
         "demo" if directory.is_some() => {
@@ -198,7 +203,7 @@ fn run() -> Result<(), String> {
         Some(s) => serde_json::json!({"ref":s}).to_string(),
     };
     let result = runtime.call(&format!("sema_{name}"), &params)?;
-    println!("{result}");
+    say!("{result}");
     Ok(())
 }
 

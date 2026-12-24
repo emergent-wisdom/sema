@@ -1,5 +1,6 @@
 use sema_native::{Sema, AGENT_SKILLS_COUNT, BOOTSTRAP_COUNT};
 use serde_json::{json, Value};
+use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn call(sema: &mut Sema, name: &str, args: Value) -> Value {
@@ -97,6 +98,47 @@ fn unknown_demo_and_server_arguments_start_nothing() {
         assert!(!output.status.success(), "unexpected success for {args:?}");
         assert!(output.stdout.is_empty() && !output.stderr.is_empty());
     }
+}
+
+#[test]
+fn a_reader_that_stops_early_is_no_failure() {
+    for args in [&["demo"][..], &["--library", "claims", "list"]] {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_sema"))
+            .args(args)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        // `sema demo | head -1` closes the pipe like this.
+        drop(child.stdout.take());
+        let output = child.wait_with_output().unwrap();
+        assert!(
+            output.status.success() && output.stderr.is_empty(),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+}
+
+#[test]
+fn a_line_that_is_not_utf8_gets_an_answer_and_the_server_goes_on() {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_sema"))
+        .arg("mcp")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let lines = b"{\"text\":\"caf\xe9\"}\n{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"ping\"}\n";
+    child.stdin.take().unwrap().write_all(lines).unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let replies: Vec<Value> = String::from_utf8(output.stdout)
+        .unwrap()
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(replies[0]["error"]["code"], -32700);
+    assert_eq!(replies[1]["id"], 5);
 }
 
 #[test]
