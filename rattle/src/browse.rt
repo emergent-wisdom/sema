@@ -170,8 +170,20 @@ pub fn resolve(args: &Value, state: &crate::session::Session) -> Result<String, 
         .and_then(|v| v.text())
         .ok_or("Expected handle")?;
     let depth = integer(args, "depth", 1)?;
-    let Some(start) = concrete(handle, rows) else {
-        return Ok(error(&format!("Pattern '{}' not found", handle)));
+    let pinned = handle.contains('#');
+    let found = if pinned {
+        crate::protocol::resolve(handle, rows)
+    } else {
+        concrete(handle, rows).ok_or(format!("Pattern '{}' not found", handle))
+    };
+    let start = match found {
+        Ok(id) => id,
+        Err(why) => return Ok(error(&why)),
+    };
+    let root = if pinned {
+        field(&rows[start], "handle")
+    } else {
+        handle
     };
     let mut queue = vec![(start, 0i64)];
     let mut seen = vec![false; rows.len()];
@@ -200,7 +212,7 @@ pub fn resolve(args: &Value, state: &crate::session::Session) -> Result<String, 
     }
     Ok(format!(
         "{{\"root\":{},\"depth\":{},\"patterns\":{},\"count\":{},\"coverage\":{}}}",
-        quote(handle),
+        quote(root),
         depth,
         Value::Obj(patterns).encode(),
         queue.len(),
@@ -731,7 +743,10 @@ fn exact(
         }
     } else {
         let Ok(id) = crate::protocol::resolve(raw, rows) else {
-            let (local, _) = crate::protocol::split(raw);
+            let (local, hash) = crate::protocol::split(raw);
+            if let Some((_, action)) = crate::protocol::older(local, &hash, rows) {
+                return Err(action);
+            }
             let why = if find(local, rows).is_some() {
                 "A card with the same name has a different ID. Do not substitute it."
             } else {

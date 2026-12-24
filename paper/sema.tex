@@ -922,8 +922,9 @@ changed over time.
 
 The excerpt shows three fields of \sema{BoundedTask}{55c7}. Changing the
 parent reference requires reviewing the child again. Its earlier identifiers
-remain in its metadata. The implementation stores and queries the specialization graph, while
-\texttt{supersedes} is currently consumed by the pull reconciliation path. A
+remain in its metadata. The implementation stores and queries the specialization graph. The pull
+reconciliation path reads \texttt{supersedes}, and so does an agent that receives a replaced
+identifier: the comparison still halts, and the answer names the current card. A
 general query such as ``show the evolutionary path through every published
 version,'' or analytics identifying stagnant and rapidly speciating lineages,
 requires a dedicated traversal over the replacement records and remains future

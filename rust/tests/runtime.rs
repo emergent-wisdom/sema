@@ -690,6 +690,35 @@ fn a_matching_handle_does_not_override_an_identity_disagreement() {
 }
 
 #[test]
+fn a_replaced_id_is_explained_and_a_current_one_stays_current() {
+    let mut s = Sema::open(None).unwrap();
+    let vote = call(&mut s, "sema_lookup", json!({"ref":"Vote"}));
+    let (current, old) = (&vote["sema_id"], &vote["_meta"]["supersedes"][0]);
+    let halted = call(&mut s, "sema_handshake", json!({"ref":old,"mode":"strict"}));
+    assert_eq!(halted["verdict"], "HALT");
+    assert_eq!(halted["reason"], "Older version");
+    assert_eq!(&halted["full_sema_id"], current);
+    let refused = s.call("sema_lookup", &json!({"ref":old}).to_string());
+    assert_eq!(refused.unwrap_err(), halted["action"]);
+
+    // A local card can claim any history. It cannot make a current ID look old.
+    let claim = json!({"handle":"Successor","mechanism":"Another word.",
+        "_meta":{"path":["Mind","Memory"],"ring":0,"tier":0,"supersedes":[current,old]}});
+    let minted = call(&mut s, "sema_mint", json!({"card":claim}))["sema_id"].clone();
+    let same = json!({"ref":current,"mode":"strict","your_canonicalization":3});
+    assert_eq!(call(&mut s, "sema_handshake", same)["verdict"], "PROCEED");
+    let split = call(&mut s, "sema_handshake", json!({"ref":old}));
+    assert_eq!(split["verdict"], "HALT");
+    assert!(split.get("full_sema_id").is_none());
+    for id in [current, &minted] {
+        assert!(split["action"]
+            .as_str()
+            .unwrap()
+            .contains(id.as_str().unwrap()));
+    }
+}
+
+#[test]
 fn coordination_requires_every_binding_and_every_observation() {
     let mut s = Sema::open(None).unwrap();
     let context = call(&mut s, "sema_propose_context", json!({"refs":["Quorum"]}));

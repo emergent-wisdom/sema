@@ -36,11 +36,15 @@ def _reviews(*, skills: bool = False) -> dict[str, dict]:
 
 def coverage_report(registry: dict[str, dict], ref: str, depth: int = 0) -> dict:
     """Return reviewed clauses, rejecting mismatched definitions and dependency pins."""
+    from .registry import older_version
     from .workspace import split_handshake_ref
 
     if type(depth) is not int or depth < 0:
         raise ValueError("Depth must be a nonnegative integer")
     root, requested = split_handshake_ref(ref)
+    older = older_version(root, requested, registry, CANONICALIZATION_V3)
+    if older:
+        raise ValueError(older[1])
     if root not in registry:
         raise ValueError(f"Unknown pattern: {root}")
     # Catalogs have disjoint handles. Only a card with the exact ID can use a review.

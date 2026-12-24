@@ -576,7 +576,48 @@ def definition_links(card: dict, handle: str) -> list[str]:
     return links
 
 
-def verified_card_id(card: dict, handle: str, version: int | None, ref: str = "") -> str:
+def older_version(
+    handle: str, digest: str | None, registry: dict, version: int | None
+) -> tuple[list[str], str] | None:
+    """Name the current version of an ID this library has replaced and say what to do.
+
+    ``_meta.supersedes`` lies outside every ID. It can explain a refusal, never lift one.
+    """
+    marker = f"mh:{HASH_ALGO}:".lower()
+    digest = (digest or "").strip().lower().removeprefix(marker)
+    local = str((registry.get(handle) or {}).get("sema_id", "")).rpartition(":")[2]
+    if not re.fullmatch("[0-9a-f]{4}|[0-9a-f]{64}", digest) or digest in (local, local[:4]):
+        return None
+    current = []
+    for name, card in registry.items():
+        for earlier in (card.get("_meta") or {}).get("supersedes") or []:
+            known, _, full = str(earlier).removeprefix("sema:").partition("#")
+            full = full.lower().removeprefix(marker)
+            if known == handle and digest in (full, full[:4]):
+                current.append(verified_card_id(card, name, version))
+                break
+    if not current:
+        return None
+    current.sort()
+    return current, (
+        f"{handle}#{digest[:4]} {'matches' if len(digest) == 4 else 'is'} an older version of "
+        f"this word. The version here is {' or '.join(current)} and its meaning may differ. "
+        "Ask the sender for the exact card they used, or agree with them on the current "
+        "version before continuing."
+    )
+
+
+def refusal(
+    handle: str, digest: str | None, otherwise: str, registry: dict, version: int | None
+) -> str:
+    """Say that an ID was replaced, or else give the general refusal."""
+    older = older_version(handle, digest, registry, version)
+    return older[1] if older else otherwise
+
+
+def verified_card_id(
+    card: dict, handle: str, version: int | None, ref: str = "", registry: dict | None = None
+) -> str:
     """Recompute the original definition before using a root or a dependency."""
     check_schema_text(card.get("data_schema"))
     if version is None:
@@ -597,11 +638,12 @@ def verified_card_id(card: dict, handle: str, version: int | None, ref: str = ""
         marker = f"mh:{HASH_ALGO}:".lower()
         suffix = ref.partition("#")[2].strip().lower().removeprefix(marker)
         if suffix not in (actual["hash"], actual["stub"]):
-            raise ValueError(
+            mismatch = (
                 f"Reference does not match local card '{handle}'. "
                 "Ask the sender for the exact card and its full ID. "
                 "Check the definition before resuming the affected step."
             )
+            raise ValueError(refusal(handle, suffix, mismatch, registry or {handle: card}, version))
     return actual["full_id"]
 
 
@@ -994,23 +1036,24 @@ class RegistryManager:
             raise ValueError("Search one card ID by itself. Keep the original ID intact.")
         handle = name.removeprefix("sema:")
         registry = self.registry
+        version = (
+            database_canonicalization(self.db_path)
+            if self.db_path and os.path.isfile(self.db_path)
+            else getattr(self, "canonicalization", None)
+        )
         if bare_stub:
             names = sorted(
                 h for h, row in registry.items() if row.get("sema_stub") == suffix.lower()
             )
         else:
             if handle not in registry:
-                raise ValueError("Exact card not found. Ask for the original JSON and full ID.")
+                missing = "Exact card not found. Ask for the original JSON and full ID."
+                raise ValueError(refusal(handle, suffix, missing, registry, version))
             names = [handle]
-        version = (
-            database_canonicalization(self.db_path)
-            if self.db_path and os.path.isfile(self.db_path)
-            else getattr(self, "canonicalization", None)
-        )
         results = []
         for name in names:
             source = registry[name]
-            full_id = verified_card_id(source, name, version, ref)
+            full_id = verified_card_id(source, name, version, ref, registry)
             if scope is not None and name not in scope:
                 continue
             data = self.render_pattern(source)
@@ -1311,18 +1354,20 @@ class RegistryManager:
                     # Two parents can require different editions of the same handle.
                     # Check each distinct pin before deduplicating the graph nodes.
                     if "#" in ref and ref not in checked:
-                        if target not in registry:
-                            raise ValueError(
-                                f"Dependency '{target}' of '{current}' not found. "
-                                "Ask the sender for the exact card and its full ID."
-                            )
                         if version is None:
                             version = (
                                 database_canonicalization(self.db_path)
                                 if self.db_path and os.path.isfile(self.db_path)
                                 else getattr(self, "canonicalization", None)
                             )
-                        verified_card_id(registry[target], target, version, ref)
+                        if target not in registry:
+                            missing = (
+                                f"Dependency '{target}' of '{current}' not found. "
+                                "Ask the sender for the exact card and its full ID."
+                            )
+                            digest = ref.partition("#")[2]
+                            raise ValueError(refusal(target, digest, missing, registry, version))
+                        verified_card_id(registry[target], target, version, ref, registry)
                         checked.add(ref)
                     if target in registry and target not in subgraph:
                         subgraph[target] = registry[target]

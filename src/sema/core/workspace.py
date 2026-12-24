@@ -28,7 +28,13 @@ from .hashing import (
     vocabulary_info,
     vocabulary_roots,
 )
-from .registry import RegistryManager, definition_links, verified_card_id
+from .registry import (
+    RegistryManager,
+    definition_links,
+    older_version,
+    refusal,
+    verified_card_id,
+)
 from .validator import validate_pattern
 
 
@@ -212,7 +218,12 @@ class GraphWorkspace:
         version, problem = self._recorded_canonicalization()
         if problem:
             raise ValueError(f"Cannot verify '{handle}' under this canonicalization: {problem}")
-        return verified_card_id(card, handle, version, ref)
+        return verified_card_id(card, handle, version, ref, self.registry)
+
+    def _refusal(self, ref: str, otherwise: str = "") -> str:
+        version, problem = self._recorded_canonicalization()
+        handle, digest = split_handshake_ref(ref)
+        return otherwise if problem else refusal(handle, digest, otherwise, self.registry, version)
 
     def _read_reference(self, ref: str, *, raw: bool = False) -> tuple[str, dict[str, Any] | None]:
         """Check a supplied pin before rendering any local definition."""
@@ -221,9 +232,10 @@ class GraphWorkspace:
             return handle, None
         card = self.registry.get(handle)
         if not card:
-            raise ValueError(
+            missing = (
                 f"Pattern '{handle}' not found. Ask the sender for the exact card and its full ID."
             )
+            raise ValueError(self._refusal(ref, missing))
         self._verified_id(card, handle, ref)
         return handle, card
 
@@ -314,7 +326,8 @@ class GraphWorkspace:
             if parent_handle in self.registry and specialization != active_parent_ref:
                 errors.append(
                     f"❌ UNRESOLVABLE SPECIALIZATION: {specialization!r} is not the active "
-                    f"definition of '{parent_handle}' in this workspace."
+                    f"definition of '{parent_handle}' in this workspace. "
+                    f"{self._refusal(specialization)}".rstrip()
                 )
                 is_valid = False
         identity = {}
@@ -410,10 +423,12 @@ class GraphWorkspace:
         names = [split_handshake_ref(ref)[0] for ref in refs]
         missing = [ref for ref, name in zip(refs, names, strict=True) if name not in registry]
         if missing:
+            replaced = " ".join(filter(None, map(self._refusal, missing)))
             return {
                 "verdict": "HALT",
                 "reason": "Patterns not found locally" if verifying else "Patterns not found",
                 "missing": missing,
+                **({"action": replaced} if replaced else {}),
             }
 
         cards = [registry[name] for name in names]
@@ -425,7 +440,7 @@ class GraphWorkspace:
             if problem:
                 raise ValueError(f"Cannot use the recorded canonicalization. {problem}")
             for name, card, ref in zip(names, cards, refs, strict=True):
-                verified_card_id(card, name, version, ref)
+                verified_card_id(card, name, version, ref, registry)
         except ValueError as exc:
             return {
                 "verdict": "HALT",
@@ -673,6 +688,8 @@ class GraphWorkspace:
                 "mode": mode.value,
                 "action": f"Keep this step on hold. {exc} Check the original cards and full IDs.",
             }
+        if result.get("reason") == "OLDER VERSION":
+            return {**result, "canonicalization": version, "mode": mode.value}
         # Unknown patterns have neither a handle nor a scope in the reply.
         named = {k: result[k] for k in ("scope", "handle", "root_scheme") if k in result}
         if not named:
@@ -698,8 +715,9 @@ class GraphWorkspace:
         version: int | None,
         pinned: bool,
     ) -> dict[str, Any]:
+        explicit = _normalize_hash(your_hash) if your_hash is not None else None
+
         def presented(stub: str, full: str) -> str | None:
-            explicit = _normalize_hash(your_hash) if your_hash is not None else None
             if pinned and (not ref_hash or explicit == ""):
                 raise ValueError("The reference or the supplied digest is empty.")
             if ref_hash and explicit and ref_hash not in (stub, full):
@@ -839,6 +857,22 @@ class GraphWorkspace:
         registry = self.registry
         handle = name
         ref_stub = ref_hash
+
+        # A replaced word is refused in every mode. Say which version is here,
+        # unless a digest is empty or the two supplied digests disagree.
+        empty = explicit == "" or (pinned and not ref_hash)
+        digests = sorted((digest for digest in (ref_hash, explicit) if digest), key=len)
+        if digests and not empty and digests[-1].startswith(digests[0]):
+            older = older_version(handle, digests[-1], registry, version)
+            if older:
+                current, action = older
+                return {
+                    "verdict": HandshakeVerdict.HALT.value,
+                    "handle": handle,
+                    "reason": "OLDER VERSION",
+                    **({"full_sema_id": current[0]} if len(current) == 1 else {}),
+                    "action": action,
+                }
 
         if handle not in registry:
             verdict = decide_handshake(

@@ -57,6 +57,13 @@ starts the Python server, now in the plugin's own version, so the skill and
 the server come from the same release. Use Python for existing SQLite
 workspaces, the web service and publishing.
 
+An ID from an older version of a word now gets its own answer. Rust, Rattle
+and Python still stop, name the current full ID and ask for the original card
+or a new agreement. Before, such an ID got the same answer as one that never
+existed. The explanation comes from `_meta.supersedes` and never changes a
+verdict. In Rust and Rattle `sema_resolve` also accepts a card ID as `handle`,
+as the Python server does.
+
 Claims are optional over MCP. Rust and Rattle offer `sema_claims` and
 `sema_replay_claim` only when an operator starts them with
 `mcp --with-claims`. The Claims commands on the command line need no option.

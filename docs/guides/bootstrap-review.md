@@ -128,7 +128,8 @@ valid use. A failed required check keeps the dependent action on hold.
    Of the 617 words published in 0.11.0, **599 changed IDs**.
    `_meta.supersedes` records a replacement.
    It neither stores the earlier content nor grants permission to use a
-   later definition for an earlier message.
+   later definition for an earlier message. An agent uses it to explain why
+   it refuses a replaced ID and to name the current word.
 2. Resolve the exact words used by the task, including their dependencies.
    Compare the new definitions and any changed data schemas before migrating
    stored payloads. Validate concrete values with `./sema payload` as in
@@ -149,10 +150,23 @@ An old record says three people voted yes and cites `Quorum` with K set
 to three. A new agent finds a rule that says “at least K”. Can it
 close the old decision? First compare the full ID in the record.
 
-The current Rust agent stopped on all 599 changed IDs from 0.11.0 and
-recognized the other 18. When given the original JSON for each changed
-word, it validated 85 against the current library. For 514, at least
-one direct reference was no longer present at its original ID.
+The Rust agent and the Python server recognized the 18 IDs from 0.11.0
+that are still current. They stopped on the other 599 and named the
+current word for each. For the `Quorum` in this record the answer is
+
+<!-- doc-refs: pinned -->
+```text
+Quorum#2a33 is an older version of this word. The version here is
+sema:Quorum#mh:SHA-256:… and its meaning may differ. Ask the sender for
+the exact card they used, or agree with them on the current version
+before continuing.
+```
+<!-- doc-refs: end -->
+
+The answer explains a stop and never lifts one. When given the original
+JSON for each changed word, the Rust agent validated 85 against the
+current library. For 514, at least one direct reference was no longer
+present at its original ID, and the agent named the word that replaced it.
 For example, the old `Quorum` refers to an earlier `Ballot`.
 Keep the original collection as well as the message.
 

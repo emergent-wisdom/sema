@@ -60,7 +60,10 @@ Two things are true at once:
 - This is a **claim**, not an archive. `sema_handshake` still HALTs on stub
   mismatch — that *is* the drift-detection primitive and it should not
   silently swallow disagreements — but old documents resolve only when their
-  exact definitions remain available in a historical content store.
+  exact definitions remain available in a historical content store. When a
+  local card lists the offered ID here, the answer names that card. The
+  claim lies outside every hash, so it explains the refusal and never
+  changes the verdict.
 - Tooling that wants to walk successor chains can do so. A future
   `sema latest <handle>` could follow `supersedes` pointers from the
   current head back to a known older hash, or vice versa, without
@@ -135,12 +138,14 @@ Shipped:
   retargets them; in the current single-version workspace it fails before a
   parent change could strand a child, unless reviewed child cards are staged
   and explicitly retargeted.
+- Comparison, lookup, search and group checks recognize a replaced ID. They
+  refuse it, name the current word and ask for the original card or a new
+  agreement.
 
-Still not shipped in 0.4.0:
+Still not shipped:
 
 - Historical content storage and exact lookup across multiple versions of one
   handle.
-- Walking supersession chains in `sema_handshake`.
 - A `sema latest <handle>` command.
 - A `sema deprecated` filter on `sema search`.
 

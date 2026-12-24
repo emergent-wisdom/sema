@@ -27,16 +27,69 @@ fn hexref(card: &Value) -> &str {
         .unwrap_or("")
 }
 
+/// Name the current version of an ID this library has replaced and say what to do.
+/// `_meta.supersedes` lies outside every ID. It can explain a refusal, never lift one.
+pub(crate) fn older(name: &str, hash: &str, rows: &[Value]) -> Option<(Vec<String>, String)> {
+    let short = crate::context::lower_hex(hash, 4);
+    if !short && !crate::context::lower_hex(hash, 64) {
+        return None;
+    }
+    if let Some(i) = find(name, rows) {
+        let card = boot(&rows[i]);
+        if hash == hexref(card) || hash == field(card, "sema_stub") {
+            return None;
+        }
+    }
+    let mut current = Vec::new();
+    for row in rows {
+        let card = boot(row);
+        let Some(Value::List(earlier)) = card.get("_meta").and_then(|m| m.get("supersedes")) else {
+            continue;
+        };
+        for id in earlier {
+            let (handle, digest) = split(id.text().unwrap_or(""));
+            if handle == name && (digest == hash || (short && digest.starts_with(hash))) {
+                current.push(field(card, "sema_id").to_string());
+                break;
+            }
+        }
+    }
+    if current.is_empty() {
+        return None;
+    }
+    current.sort_unstable();
+    let action = format!(
+        "{}#{} {} an older version of this word. The version here is {} and its meaning may differ. Ask the sender for the exact card they used, or agree with them on the current version before continuing.",
+        name,
+        &hash[..4],
+        if short { "matches" } else { "is" },
+        current.join(" or ")
+    );
+    Some((current, action))
+}
+
+pub(crate) fn refusal(name: &str, hash: &str, otherwise: &str, rows: &[Value]) -> String {
+    match older(name, hash, rows) {
+        Some((_, action)) => action,
+        None => otherwise.to_string(),
+    }
+}
+
 pub fn resolve(reference: &str, rows: &[Value]) -> Result<usize, String> {
     let (name, hash) = split(reference);
     let Some(i) = find(name, rows) else {
-        return Err("Unknown pattern".to_string());
+        return Err(refusal(name, &hash, "Unknown pattern", rows));
     };
     let card = boot(&rows[i]);
     if reference.contains('#')
         && (hash.is_empty() || (hash != hexref(card) && hash != field(card, "sema_stub")))
     {
-        return Err("Reference does not match local card".to_string());
+        return Err(refusal(
+            name,
+            &hash,
+            "Reference does not match local card",
+            rows,
+        ));
     }
     Ok(i)
 }
@@ -136,6 +189,20 @@ pub fn handshake(args: &Value, rows: &[Value], edition: Option<&str>) -> Answer 
     let supplied = !candidate.is_empty();
     if !supplied && (field(args, "ref").contains('#') || args.get("your_hash").is_some()) {
         return halt("Empty digest");
+    }
+    // A replaced word is refused in every mode. Say which version is here.
+    let offered = if candidate.len() > suffix.len() {
+        &candidate
+    } else {
+        &suffix
+    };
+    if let Some((current, action)) = older(name, offered, rows) {
+        let mut reply = json!({"verdict":"HALT","variant_checked":false,
+            "reason":"Older version","canonicalization":3,"action":action});
+        if current.len() == 1 {
+            reply["full_sema_id"] = json!(current[0]);
+        }
+        return Ok(reply.to_string());
     }
     let version_ok = match args.get("your_canonicalization") {
         None => !supplied,

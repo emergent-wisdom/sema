@@ -116,7 +116,7 @@ With `_meta.supersedes` populated correctly, pull acts cleanly: removes the old 
 
 This is deliberate for now — the project is small enough that author discipline and CHANGELOG review cover the gap — but a future `sema apply` could grow a `--check-supersedes` gate that cross-references the bundled DB. If that lands, it will be additive; existing patterns won't be revalidated.
 
-**What does use it.** `sema pull` is the consumer-side reader (§9). `sema pull --verify` re-hashes every stored pattern and flags mismatches but does not separately verify that `_meta.supersedes` is correctly populated. The MCP `sema_pull` tool exposes the same supersedes-based cleanup.
+**What does use it.** `sema pull` is the consumer-side reader (§9). `sema pull --verify` re-hashes every stored pattern and flags mismatches but does not separately verify that `_meta.supersedes` is correctly populated. The MCP `sema_pull` tool exposes the same supersedes-based cleanup. Comparison, lookup and search read the field to explain why they refuse a replaced ID and to name the current word.
 
 **Batch population when you missed it.** If you ship a release whose patterns don't yet carry the prior release's sema_ids, you can populate them after the fact by diffing the current staging tree against the previous public release's DB. A one-shot script (see `scripts/` history around the 0.2.0 release) reads `{handle: prior_sema_id}` from the prior DB, walks staging, and appends the prior sema_id to each pattern whose current sema_id differs from prior. Because `_meta.supersedes` is not hashed, running this does not cascade new hashes through the DAG.
 

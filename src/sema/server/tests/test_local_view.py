@@ -80,6 +80,16 @@ def test_browser_refuses_to_substitute_another_edition(local_client: TestClient,
             assert "exact card" in result.json()["detail"]
         assert local_client.get("/api/patterns/MissingWord" + suffix).status_code == 404
 
+    # A replaced ID names the current word. A renamed word is no longer here.
+    care, chain = (local_client.get(f"/api/patterns/{x}/source").json() for x in ("Care", "Chain"))
+    old = care["_meta"]["supersedes"][0]
+    (renamed,) = (x for x in chain["_meta"]["supersedes"] if x.startswith("sema:Linear#"))
+    for ref, card, status in ((old, care, 409), (renamed, chain, 404)):
+        for suffix in ("", "/source", "/coverage"):
+            result = local_client.get("/api/patterns/" + quote(ref, safe="") + suffix)
+            assert result.status_code == status
+            assert f"The version here is {card['sema_id']} " in result.json()["detail"]
+
     with sqlite3.connect(mine) as db:
         db.execute(
             "UPDATE nodes SET metadata = json_set(metadata, '$.pattern.mechanism', 'Edited') "

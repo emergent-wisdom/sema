@@ -81,4 +81,5 @@ def test_show_and_resolve_check_the_supplied_digest(monkeypatch, capsys):
         assert exc.value.code
         output = capsys.readouterr()
         assert "exact card" in output.err
+        assert f"older version of this word. The version here is {card['sema_id']} " in output.err
         assert not output.out

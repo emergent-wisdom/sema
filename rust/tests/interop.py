@@ -171,6 +171,93 @@ def check_catalog(tool, cards, identities, roots):
     print(f"Matched {len(cards)} v3 identities, both roots and Python handshake verdicts.")
 
 
+def explanation(old, current):
+    """What every agent says about an ID that its library has replaced."""
+    name, _, digest = old.removeprefix("sema:").partition("#")
+    digest = digest.removeprefix("mh:SHA-256:")
+    return (
+        f"{name}#{digest[:4]} {'matches' if len(digest) == 4 else 'is'} an older version of this "
+        f"word. The version here is {current} and its meaning may differ. Ask the sender for the "
+        "exact card they used, or agree with them on the current version before continuing."
+    )
+
+
+def check_replaced_ids(binary, cwd, cards):
+    # A strict comparison would first ask for the version of the ID rules.
+    # A replaced word is explained before that question.
+    renamed = count = 0
+    with peer(binary, cwd) as tool:
+        for card in cards.values():
+            current = card["sema_id"]
+            for old in card["_meta"].get("supersedes", []):
+                count += 1
+                name, digest = old.removeprefix("sema:").split("#mh:SHA-256:")
+                short = f"{name}#{digest[:4]}"
+                reply = dict(verdict="HALT", variant_checked=False, reason="Older version")
+                reply.update(canonicalization=3, full_sema_id=current)
+                for args, ref in (
+                    (dict(ref=old, mode="strict"), old),
+                    (dict(ref=short, your_hash=digest), old),
+                    (dict(ref=name, your_hash=digest[:4]), short),
+                ):
+                    wanted = {**reply, "action": explanation(ref, current)}
+                    assert tool("handshake", **args) == wanted, args
+                assert tool("lookup", ref=old, error=True) == explanation(old, current)
+                if name in cards and name != "Delegate":
+                    continue
+                renamed += name not in cards
+                for ref in (old, short):
+                    why = explanation(ref, current)
+                    assert tool("search", query=ref, error=True) == why
+                    assert tool("coverage", ref=ref, error=True) == why
+                    assert tool("resolve", handle=ref) == {"error": why}
+                    group = tool("propose_context", refs=["Vote", ref])
+                    assert group["verdict"] == "HALT" and group["reason"] == why
+                # A dependency must be a full ID, so only the full form is explained there.
+                dependent = {
+                    "handle": "Dependent",
+                    "mechanism": "Use {{part}}.",
+                    "dependencies": {"references": {"part": old}},
+                    "_meta": {"path": ["Mind", "Memory"], "ring": 0, "tier": 0},
+                }
+                refused = tool("validate", card=dependent, error=True)
+                assert refused == explanation(old, current)
+        assert (count, renamed) == (2063, 7)
+
+        vote = cards["Vote"]
+        current, old = vote["sema_id"], vote["_meta"]["supersedes"][0]
+        made_up = current[:-4] + ("0000" if current[-4:] != "0000" else "1111")
+        for args, reason in (
+            (dict(ref=made_up), "Invalid reference digest"),
+            (dict(ref="Vote#"), "Empty digest"),
+            (dict(ref=old, your_hash=current.split(":")[-1]), "Conflicting reference and digest"),
+        ):
+            halted = tool("handshake", **args)
+            assert halted["verdict"] == "HALT" and halted["reason"] == reason, args
+        for ref in (current, vote["sema_ref"]):
+            assert tool("resolve", handle=ref) == tool("resolve", handle="Vote")
+
+        # A local card can claim any history. The current ID stays current, and
+        # an old ID with two successors names both without choosing one.
+        claim = {
+            "handle": "Successor",
+            "mechanism": "Another word.",
+            "_meta": {
+                "path": ["Mind", "Memory"],
+                "ring": 0,
+                "tier": 0,
+                "supersedes": [current, old],
+            },
+        }
+        minted = tool("mint", card=claim)["sema_id"]
+        same = tool("handshake", ref=current, mode="strict", your_canonicalization=3)
+        assert same["verdict"] == "PROCEED" and tool("lookup", ref=current) == vote
+        split = tool("handshake", ref=old)
+        assert split["action"] == explanation(old, f"{minted} or {current}")
+        assert split["verdict"] == "HALT" and "full_sema_id" not in split
+    print(f"Refused all {count} replaced IDs and named the current word for each.")
+
+
 def check_alias_bindings(tool, cards):
     # Swapping targets under role aliases is invisible to v2 but changes v3.
     a, b = cards["Vote"]["sema_id"], cards["Quorum"]["sema_id"]
@@ -764,6 +851,7 @@ def main(binary):
             summaries = check_coverage(tool, cards, variants)
             check_predicates(tool, variants, RATTLE, cards, summaries)
             check_contexts(tool, cards, variants, ["Vote", "Quorum"])
+        check_replaced_ids(binary, cwd, cards)
         check_claims_switch(binary, cwd)
         check_workspace(binary, cwd, bindings)
         check_agent_skills(binary, cwd)

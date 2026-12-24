@@ -258,7 +258,9 @@ fn link<'a>(value: &'a Value, owner: &str, catalog: &[Value]) -> Result<&'a str,
     let s = value.text().unwrap_or("");
     let name = target(s).unwrap_or("");
     if !handle_ok(name) || canonical(name, catalog).as_deref() != Some(s) {
-        return Err(format!("Expected an active full Sema ID, received {}", s));
+        let (_, hash) = crate::protocol::split(s);
+        let otherwise = format!("Expected an active full Sema ID, received {}", s);
+        return Err(crate::protocol::refusal(name, &hash, &otherwise, catalog));
     }
     if name == owner {
         return Err("A card cannot depend on or extend itself".to_string());

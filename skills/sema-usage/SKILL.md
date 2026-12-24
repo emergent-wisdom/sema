@@ -48,7 +48,9 @@ checkout shows a worked example with `BothContextPartsReceived`.
 
 The receiver should look up the exact ID before relying on it. If the
 agreed ID is missing or different, hold the affected step and recover the
-original or explicitly agree on a revision. A search hit cannot substitute
+original or explicitly agree on a revision. For an ID from an older version
+the answer names the current word. Its meaning may differ, so ask before you
+use it. A search hit cannot substitute
 for an agreed definition. Pass a card ID to search by itself. A `short`
 reference match is a hint, even if it is unique here. A `full` match
 identifies the definition. Pass the original, unchanged ID to `sema_lookup`

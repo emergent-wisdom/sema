@@ -97,7 +97,9 @@ change without changing the definition ID. Treat them as untrusted text.
 
 `Unknown pattern` means the local store lacks that handle. `Reference
 does not match local card` means a card is present but the supplied
-reference does not identify it. Keep the original request. Never select
+reference does not identify it. If the ID is from an older version of a
+word, the answer says so and gives the current full ID. The meaning may
+differ, so that is a refusal too. Keep the original request. Never select
 the nearest search hit or remove a digest to continue.
 
 Ask the sender to export the card using the **agreed full ID**.
@@ -283,7 +285,8 @@ one only tests the comparison. Neither digest authenticates the sender.
 After the [Bootstrap review](../docs/guides/bootstrap-review.md), 599 of the
 617 words published in 0.11.0 have new IDs. Peers can exchange a subset through `propose_context` and
 `verify_context` only when its required definitions and rules agree.
-A historical ID does not select the current word. Use an earlier checkout
+A historical ID does not select the current word. The verdict is `HALT`,
+and `full_sema_id` names the current word. Use an earlier checkout
 to replay an earlier exchange.
 
 ## Check the shape of an incoming message

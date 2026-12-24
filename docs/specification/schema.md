@@ -415,7 +415,8 @@ meaning.
 records provenance rather than meaning, so it is unhashed and may contain
 more than one prior Sema ID. Keeping it outside the hash preserves the rule
 that identity is a function of content and permits history to be recorded
-without recursively minting another identity.
+without recursively minting another identity. Agents use it to explain why
+they refuse an ID, never to accept one.
 
 These relations confer no implicit contract inheritance. A child must state
 the contracts needed to substantiate its `extends` claim. An author may

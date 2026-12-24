@@ -15,7 +15,7 @@ fn halt(reason: &str) -> String {
     )
 }
 
-fn lower_hex(hash: &str, width: usize) -> bool {
+pub(crate) fn lower_hex(hash: &str, width: usize) -> bool {
     if hash.len() != width {
         return false;
     }
@@ -37,8 +37,10 @@ fn build(refs: &Value, catalog: &[Value]) -> Result<Vec<(String, Value)>, String
         let Some(raw) = item.text() else {
             return Err(halt("Expected a string reference"));
         };
-        let (handle, _) = crate::protocol::split(raw);
-        if crate::find(handle, catalog).is_none() {
+        let (handle, hash) = crate::protocol::split(raw);
+        if crate::find(handle, catalog).is_none()
+            && crate::protocol::older(handle, &hash, catalog).is_none()
+        {
             missing.push(item.clone());
             continue;
         }
