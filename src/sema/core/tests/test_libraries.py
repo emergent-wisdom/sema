@@ -39,7 +39,7 @@ from sema.core.libraries import (
     LibraryError,
     LibraryManifest,
     ReleaseMismatchError,
-    _read_legacy_bootstrap,
+    _without_repeated_links,
     github_release_urls,
     install_library,
     package_library,
@@ -198,58 +198,28 @@ def _write_release(
     return Release(manifest_path, archive_path, patterns, pattern_bytes, roots)
 
 
-@pytest.mark.parametrize(
-    ("version", "digest"),
-    [
-        ("0.5.0", "17e9982986ddd0d1b1b729e87884afe06b3740a1a781b77d1cb10ddfe92364ae"),
-        ("0.11.0", "fdf7c3c80b91aaacf0bcd7e4e9ac7617d7381175a0a1b2c93bf1e908a380ccb3"),
-    ],
-)
-def test_archived_bootstrap_view_preserves_source_and_unrelated_links(
-    tmp_path: Path, version: str, digest: str
-) -> None:
-    release = _write_release(tmp_path)
-    raw = json.loads(release.manifest_path.read_bytes())
-    raw.update(name="bootstrap", version=version)
-    raw["patterns"]["sha256"] = digest
-    if version == "0.11.0":
-        raw.update(manifest_schema=2, canonicalization=3)
-    manifest = LibraryManifest.model_validate(raw)
-    hint = (
-        "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72"
-    )
+def test_a_repeated_link_is_dropped_from_the_view_only() -> None:
+    backoff = "sema:Backoff#mh:SHA-256:" + "9e" * 32
     original = {
         "Retry": {
-            "dependencies": {"references": {"backoff": hint}},
-            "_meta": {"related": [hint, "Plateauturn#240d"], "caution": "Keep this."},
+            "dependencies": {"references": {"backoff": backoff}},
+            "_meta": {"related": ["Backoff#1234", "Plateau#240d", backoff], "caution": "Keep."},
         },
-        "Other": {"_meta": {"related": [hint]}},
+        "OnlyHint": {
+            "dependencies": {"references": {"backoff": backoff}},
+            "_meta": {"related": [backoff], "ring": 1},
+        },
+        "Other": {"_meta": {"related": [backoff]}},
     }
     before = copy.deepcopy(original)
-    view = _read_legacy_bootstrap(original, manifest)
+    view = _without_repeated_links(original)
     assert original == before
-    assert view["Retry"]["dependencies"] == before["Retry"]["dependencies"]
-    assert view["Retry"]["_meta"] == {"related": ["Plateauturn#240d"], "caution": "Keep this."}
+    assert view["Retry"]["_meta"] == {"caution": "Keep.", "related": ["Plateau#240d"]}
+    assert view["OnlyHint"]["_meta"] == {"ring": 1}
     assert view["Other"] == before["Other"]
-    assert _read_legacy_bootstrap(view, manifest) == view
-    for changed in ({"version": "0.12.0"}, {"name": "other"}):
-        assert _read_legacy_bootstrap(original, manifest.model_copy(update=changed)) == before
-    raw["patterns"]["sha256"] = "0" * 64
-    assert _read_legacy_bootstrap(original, LibraryManifest.model_validate(raw)) == before
-
-
-def test_new_zip_cannot_claim_legacy_bootstrap_metadata_by_version(tmp_path: Path) -> None:
-    patterns = _defi_patterns()
-    patterns["LiquidationGuard"]["_meta"]["related"] = [patterns["AssetPrice"]["sema_id"]]
-    release = _write_release(tmp_path, version="0.10.0", patterns=patterns)
-    manifest = json.loads(release.manifest_path.read_bytes())
-    manifest["name"] = "bootstrap"
-    manifest["update_url"], manifest["patterns"]["url"] = github_release_urls(
-        "example/bootstrap", "bootstrap", "0.10.0"
-    )
-    release.manifest_path.write_bytes(_json_bytes(manifest))
-    with pytest.raises(LibraryError, match="Dependency/Related separation"):
-        verify_library_package(release.manifest_path, release.archive_path)
+    for handle in before:
+        assert view[handle].get("dependencies") == before[handle].get("dependencies")
+    assert _without_repeated_links(view) == view
 
 
 def _project_database(directory: Path) -> tuple[Path, dict[str, dict]]:
@@ -324,6 +294,44 @@ def test_file_install_preserves_source_and_active_and_can_use_by_name(
 
     assert use_db("defi")
     assert get_configured_active_db() == record["path"]
+
+
+def test_a_library_from_an_earlier_release_keeps_working_with_a_repeated_link(
+    tmp_path: Path, library_environment: dict[str, Path]
+) -> None:
+    """Sema 0.11.0 shipped three such cards, so every library built on them has the pair."""
+    patterns = _defi_patterns()
+    hint = patterns["AssetPrice"]["sema_id"]
+    patterns["LiquidationGuard"]["_meta"]["related"] = [hint]
+    release = _write_release(tmp_path / "release", patterns=patterns)
+    assert install_remote_library(str(release.manifest_path)) and use_db("defi")
+    # An installation made by that release holds the pair in its database too.
+    installed = Path(get_library("defi")["path"])
+    project, _ = _project_database(tmp_path / "project")
+    installed.chmod(0o644)
+    for database in (installed, project):
+        with sqlite3.connect(database) as connection:
+            connection.execute(
+                "UPDATE nodes SET metadata = json_set(metadata, '$.pattern._meta.related', "
+                "json_array(?)) WHERE node_type = 'PATTERN' AND text = 'LiquidationGuard'",
+                (hint,),
+            )
+    assert use_db("defi")
+    roots = verify_installed_library(get_library("defi"))
+    assert roots["catalog_root"] == release.roots["catalog_root"]
+    update_url, artifact_url = github_release_urls("example/defi", "defi", "1.0.1")
+    package = package_library(
+        project,
+        tmp_path / "package",
+        name="defi",
+        version="1.0.1",
+        update_url=update_url,
+        artifact_url=artifact_url,
+    )
+    with zipfile.ZipFile(package.archive_path) as archive:
+        card = json.loads(archive.read("patterns/LiquidationGuard.json"))
+    assert "related" not in card["_meta"] and hint in str(card["dependencies"])
+    assert card["sema_id"] == patterns["LiquidationGuard"]["sema_id"]
 
 
 def test_bootstrap_release_is_deterministic_root_equivalent_and_installable(
