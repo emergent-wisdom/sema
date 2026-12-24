@@ -101,9 +101,12 @@ def test_current_unknown_and_conflicting_ids_keep_their_answers(workspace):
     assert workspace.handshake(made_up)["reason"] == "SEMANTIC DRIFT DETECTED"
     assert "does not match local card" in workspace.lookup(made_up)["error"]
     assert "action" not in workspace.context_snapshot(["Missing#0000"])
-    for ref, digest in ((old, current.split(":")[-1]), (old, ""), ("Vote#", old.split(":")[-1])):
+    for ref, digest in ((old, current.split(":")[-1]), ("Vote#", old.split(":")[-1])):
         halted = workspace.handshake(ref, digest)
         assert halted["verdict"] == "HALT" and halted["reason"] == "IDENTITY CHECK FAILED"
+    # Empty text means that the caller gave no separate hash.
+    assert workspace.handshake(old, "") == workspace.handshake(old)
+    assert workspace.handshake(old)["reason"] == "OLDER VERSION"
 
 
 def test_a_claimed_history_never_changes_a_current_id():
