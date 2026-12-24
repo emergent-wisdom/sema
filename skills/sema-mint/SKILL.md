@@ -235,7 +235,7 @@ sema_validate({ pattern_json: JSON.stringify({
 
 // 4. Mint
 sema_mint({ pattern_json: "..." })
-// → { success: true, handle: "PreMortem", sema_ref: "PreMortem#e4c2", sema_id: "sema:PreMortem#mh:SHA-256:e4c2..." }
+// → { success: true, handle: "PreMortem", sema_ref: "PreMortem#a025", sema_id: "sema:PreMortem#mh:SHA-256:e4c2..." }
 ```
 
 ## Common errors and fixes

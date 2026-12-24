@@ -66,9 +66,9 @@ Process:
 2. Resolve any handle whose mechanism you're unsure about (`sema_resolve`).
 3. Then write the reasoning. Multiple paragraphs. Examples of the right texture:
 
-   *"At first this looks like a `Loop#855d` of `Observe#ba49` against `Decay#f30c` — but the loop here doesn't restore state, it accumulates a `Trace#eb7e` that itself becomes the `Signal#6eaf`. That's a different mechanism than `Heartbeat#c980`, which just confirms presence..."*
+   *"At first this looks like a `Loop#254c` of `Observe#8c51` against `Decay#3eb7` — but the loop here doesn't restore state, it accumulates a `Trace#b884` that itself becomes the `Signal#58db`. That's a different mechanism than `Heartbeat#f1da`, which just confirms presence..."*
 
-   *"The `Tension#1b43` here is between `Care#c282` (non-transactional maintenance) and `OpportunityCost#b930` (the work foregone). Most agents collapse this to one side. The word names the holding of both — a `TensionHold#ea8d`-like posture but applied to..."*
+   *"The volunteer has one hour. Staying with a lonely visitor meets a need under `Care#26c8`. The missed chance to deliver supplies is an `OpportunityCost#f607`. If the volunteer is the only one available for both, `Tension#4216` records the conflict. What would `TensionHold#62f9` add?"*
 
 4. Each paragraph should compose handles, compare mechanisms, surface tensions, identify what existing patterns get right and wrong about the concept.
 

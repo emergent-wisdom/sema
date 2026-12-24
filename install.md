@@ -8,7 +8,7 @@ github: https://github.com/emergent-wisdom/sema
 # Install Sema
 
 Sema is a growing vocabulary of reasoning and coordination patterns.
-`StateLock` is a handle and `StateLock#e585` is a short reference. For
+`StateLock` is a handle and `StateLock#fbdc` is a short reference. For
 definition agreement, use the full ID in a strict handshake with the
 peer's canonicalization. Stop on a mismatch. A matching definition alone
 cannot establish that either agent followed the procedure.
@@ -76,13 +76,25 @@ Or via Claude Code CLI:
 claude mcp add sema -- uvx --from "semahash[mcp]" sema mcp
 ```
 
-## Verify it works
+## Check which library the agent is using
 
-Ask your agent:
+Ask the agent to call `sema_root({})` and list its available tools. The
+Bootstrap edition in this checkout reports 643 definitions. A previously
+installed package or a personal SQLite database can report another count.
+Compare the full catalog roots to check for the same handle bindings.
+Keep a personal vocabulary intact by giving a preview server its own
+name in your client configuration.
 
-> Search sema for coordination patterns
+Try this request on the Bootstrap server.
 
-You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
+> Search for “keeping someone company”. Read the definition of Care.
+> If Claims are available, explain one thing the check leaves open.
+
+The Rust agent returns `Care` first for that query in this edition.
+Its Claim checks a record of effort and feedback before a follow-up.
+Keeping someone company can still be care without that record.
+Python workspaces and semantic search can rank the matches differently.
+An agent without `sema_claims` and `sema_replay_claim` should say so.
 
 ## Python tools
 
@@ -92,7 +104,8 @@ You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
 | `sema_resolve(handle)` | Full definition with dependencies |
 | `sema_tree()` | Browse the taxonomy tree |
 | `sema_handshake(ref, strict=true, your_canonicalization=...)` | Supply the peer's full pattern ID as `ref`. Require `PROCEED` for agreement. |
-| `sema_lookup(ref)` | Look up a card and check for a mismatch warning |
+| `sema_lookup(ref)` | Retrieve the original card by full ID. A mismatched reference returns an error. |
+| `sema_validate(pattern_json)` | Check a received card without installing it. Compare the returned ID with the agreed ID. |
 | `sema_coverage(ref, depth)` | Inspect checked, partial and unchecked clauses and the dependencies that still need evidence |
 | `sema_root()` | Semantic-set and handle-binding fingerprints for the DB |
 | `sema_graph_skeleton()` | High-level layout of patterns + relationships |
@@ -119,15 +132,17 @@ question is unresolved.
 
 ## Use handles as words
 
-Sema handles are thinking tools, not footnotes:
+Use short references when explaining how a word applies. Use full IDs
+for an agreement.
 
-> "This uses `StateLock#e585` to prevent concurrent mutation"
+> "This uses `StateLock#fbdc` to prevent concurrent mutation"
 
-> "Apply `Decompose#4d69` first, then `Prioritize#c32d` the subproblems"
+> "Apply `Decompose#a2d7` first, then `Prioritize#c0fa` the subproblems"
 
 ## Create your own Python SQLite vocabulary
 
-The bundled vocabulary is read-only. To mint your own patterns:
+The bundled vocabulary is read-only. Create a separate project database
+if you want to mint your own patterns.
 
 ```bash
 sema build my-project.db --preset full
@@ -136,12 +151,13 @@ sema use my-project.db
 
 Then `sema_mint` works. Your project DB survives package upgrades.
 
-Presets: `full` (all default patterns), `standard` (curated subset), `empty` (blank).
+Choose `full` for all default patterns, `standard` for a curated subset
+or `empty` for a blank database.
 
-Or pick specific patterns:
+You can also pick specific patterns.
 
 ```bash
-echo "ChainOfThought\nVote\nConsensus" > patterns.txt
+printf '%s\n' ChainOfThought Vote Consensus > patterns.txt
 sema build my-project.db --from patterns.txt
 ```
 

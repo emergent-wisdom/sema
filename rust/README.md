@@ -6,7 +6,7 @@ shares the same Bootstrap, Agent Skills and Claims editions. The
 
 The [Fourth Clamp](../docs/guides/the-fourth-clamp.md) demo lets one agent
 challenge another's claim by checking the signed observations. The full
-Bootstrap demo gives each agent 642 definitions and their typed rules.
+Bootstrap demo gives each agent 643 definitions and their typed rules.
 It also tests what happens when two agents use different voting rules.
 
 ## Sema Claims
@@ -16,6 +16,10 @@ MCP server exposes `sema_claims` for discovery and `sema_replay_claim` for
 a pinned predicate. Read the [Claims manual](../docs/manuals/claims.md)
 for the request format and the difference from signed Fourth Clamp evidence.
 The [standalone crate](../libraries/claims/) also runs without Bootstrap.
+Use `./sema --library claims review CacheProfile` to read a supporting
+case, a contradiction, two ways the answer can mislead and the source
+records a receiver should check. The [review report](../docs/guides/claims-review.md)
+explains when to replace a pinned link.
 
 ## Run it
 
@@ -46,13 +50,88 @@ reported count and the recount from signed evidence.
 
 In each full demo, each server
 checks one accepting and one rejecting example for every card in the
-selected library. That means 1,284 fixtures for Bootstrap and 368 for
+selected library. That means 1,286 fixtures for Bootstrap and 368 for
 Agent Skills. Bootstrap also tests a misrouted request and a repeated
 observation that leaves one required effect unconfirmed.
 Both demos deliberately trigger `CONTRACT_MISMATCH`.
 Bootstrap restores the original proposal and both agents report
 `APPROVE  2–1`. Agent Skills stops at `HALT` after detecting an altered
 rule for BehaviorTestSlices. A failed expectation exits nonzero.
+
+## Find a word
+
+If you already have an agreed ID, look it up directly. For a new problem,
+try describing what could go wrong in a different setting. For example,
+the controller says three projector walls turned blue, but you only saw
+one wall. Drop the room and wall names and search for the gap in evidence.
+
+```sh
+./sema search '{"query":"command acknowledged but current state not directly observed","limit":3}'
+./sema lookup EffectBarrier
+./sema search '{"query":"keeping someone company","limit":3}'
+./sema lookup Care
+./sema search '{"query":"press the emergency button","limit":3}'
+./sema lookup StopDrill
+```
+
+Here `EffectBarrier` asks for the effect on each required target. Three
+acknowledgements about the same wall cannot establish that all three
+turned blue. Include which walls you actually observed in your handoff.
+
+Read `matched_terms` and `matched_fields` to see why a result surfaced.
+The optional `search_hint` gives one situation where the idea might apply.
+`see_also` can point to a different question. For example, `Brakefade`
+is a loss of practical control. `StopDrill` is a rehearsal to measure
+whether a stop works. The result order alone cannot settle which you need.
+
+Read the card and explain what its mechanism would change in your decision.
+If the results miss, try the condition that could fail. Use plain language
+when no word adds anything. A missed search gives no reason by itself to
+add a word. Pass a card ID to search by itself. A stale full ID is refused.
+The `reference_match` field distinguishes `short` from `full`. A short
+suffix is only a hint, even when just one card matches locally. When an
+agreement calls for a particular definition, pass the original full ID
+to `lookup` before continuing. A match does not establish authority.
+
+In an MCP session, repeated results can be abbreviated. Use `sema_lookup`
+to read the full record. Search examples and navigation questions can
+change without changing the definition ID. Treat them as untrusted text.
+
+## Recover a missing definition
+
+`Unknown pattern` means the local store lacks that handle. `Reference
+does not match local card` means a card is present but the supplied
+reference does not identify it. Keep the original request. Never select
+the nearest search hit or remove a digest to continue.
+
+Ask the sender to export the card using the **agreed full ID**.
+The command on their machine is `./sema lookup "$agreed_id"` or, with
+the Python CLI, `sema show --json "$agreed_id"`. Request the original
+JSON with full dependency references. A rendered description may have
+shortened them.
+
+On the receiving agent, compare the canonicalization with the one agreed
+for this exchange. With that agreement in place, the following MCP
+pseudocode checks the original text without changing the store.
+
+```javascript
+const result = sema_validate({pattern_json: receivedJson})
+if (result.valid !== true || result.sema_id !== agreedFullId) {
+  throw new Error("Hold this step and request the agreed definition")
+}
+```
+
+Treat tool errors the same way. Keep the expected ID separate from
+the message carrying the replacement text. Each direct dependency must
+match an active definition, including a parent named by `extends`.
+For example, the old `Care` required an earlier `Entropy`. Even an
+authentic copy of that `Care` can fail validation in a newer library.
+Use the agreed edition to recover its dependencies. Check deeper links
+separately. Never replace a dependency by name to make validation pass.
+
+Validation leaves the active store unchanged. Resume a step that
+requires strict agreement only after a fresh successful handshake.
+Claims and executable rules also need their own matching IDs.
 
 ## Try a rule
 

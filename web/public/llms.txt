@@ -48,9 +48,10 @@ identities. The deployed catalog may differ from a local checkout.
 
 - [/api/graph](https://semahash.org/api/graph): The full pattern graph — nodes (patterns, taxonomy paths) and edges (references, composes-with, in-path, parent-path) — as a single JSON object suitable for direct visualization.
 - [/api/patterns](https://semahash.org/api/patterns): List of all patterns.
-- [/api/patterns/{handle}](https://semahash.org/api/patterns/StateLock) shows the active card by handle.
-- [/api/patterns/{handle}/source](https://semahash.org/api/patterns/StateLock/source) returns the active record. Its JSON also includes unhashed metadata. Apply the agreed canonicalization to verify identity.
-- [/api/search](https://semahash.org/api/search?q=coordination): Full-text search across the pattern library.
+- [/api/patterns/{handle}](https://semahash.org/api/patterns/StateLock) displays the active card with references abbreviated for reading.
+- [/api/patterns/{handle}/source](https://semahash.org/api/patterns/StateLock/source) returns original fields, full dependency IDs and unhashed metadata. To request a particular definition, URL-encode its full ID as one path segment, including `%23` for `#`. A missing card or ID mismatch calls for the exact source from the sender. Recompute the ID under the agreed canonicalization and compare it with the original request.
+- [/api/search](https://semahash.org/api/search?q=keeping%20someone%20company&semantic=false) accepts a description of a situation. With `semantic=false` it ranks keyword matches. Treat `search_hint` and `see_also` as suggestions. Read the actual definition, conditions and failure modes before acting.
+- [/api/patterns/{handle}/coverage](https://semahash.org/api/patterns/StateLock/coverage?depth=1) describes the reviewed rule and its gaps. With `depth=1` the response includes separate reviews for immediate dependencies. Missing reviews give no assurance. The endpoint does not test evidence.
 - [/api/docs](https://semahash.org/api/docs): List of documentation pages.
 - [/api/docs/{slug}](https://semahash.org/api/docs/guides__getting-started) returns a single guide.
 - [/api/paper](https://semahash.org/api/paper): The Sema paper (PDF).

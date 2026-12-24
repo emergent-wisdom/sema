@@ -287,30 +287,64 @@ sema search --json "verification"
 # Search inside one layer or category (case-insensitive)
 sema search --category verification "release check"
 sema search --layer Mind --category Strategy "stuck on a problem"
+
+# Find a mechanism from an ordinary situation
+sema search --keyword-only --json "reference resolves successfully but reaches wrong destination"
+sema show ReferenceIntegrityCheck
+sema search --keyword-only --json "keeping someone company"
+sema show Care
 ```
 
+If links in a report open the wrong pages, describe what failed.
+Leave report titles and filenames out of the query. A definition you
+already agreed on with another agent should be looked up by its full ID.
+Pass a card ID to search by itself. A stale full ID is refused. A short
+suffix can identify several candidates. In JSON, `_reference_match`
+distinguishes `short` from `full`. Use `sema show --json "$agreed_id"`
+to request the exact card.
 An unknown layer or category exits with an error that lists the valid names.
+
+For keyword results in Python JSON, look for `_matched_terms`,
+`_matched_fields` and an optional `_search_hint`. A `_see_also` question can
+point to a more useful neighbour. Confirm the mechanism in the full card.
+A high score is a reason to read a definition. It says nothing about
+the underlying facts.
+The [native agents](../../rust/README.md#find-a-word) take a single
+query string or JSON argument.
 
 ### resolve - Resolve Dependencies
 
-Shows the dependency subgraph for a pattern. Accepts a bare handle or a
-handle with a stub (`Handle#stub`).
+Shows the dependency subgraph for a pattern. Accepts a bare handle,
+`Handle#stub` or a full ID. A supplied digest is checked before expanding
+the graph. The Python CLI follows direct dependencies, including the
+exact parent named in `extends`. It checks each required ID against the
+local definition and stops if a card is missing or different. A deeper
+dependency still needs its own check. To read the original card while
+recovering a missing dependency, use `sema show --json "$agreed_id"`.
 
 ```bash
 sema resolve <Handle>
-sema resolve 'Stigmergy#1e18'
+sema resolve 'Stigmergy#cb05'
 ```
 
 ### show - Print Pattern Definition
 
-Prints a pattern's full body: gloss, mechanism, invariants, pre/post
-conditions, failure modes, parameters, and dependencies. The primary
-read-path for "give me the definition behind this inline ref."
+Read the card behind a reference. Use `--json` to send its original
+fields, including the full IDs in its dependencies. The human-readable
+view can expand placeholders and shorten links for reading.
 
 ```bash
 sema show <Handle>
-sema show 'StateLock#e585'
+sema show 'StateLock#fbdc'
+sema show --json Care
 ```
+
+For an agreed full ID, use `sema show --json "$agreed_id"`. Both
+`show` and `resolve` exit with an error on a missing or mismatched
+reference. A short stub only compares the prefix. Never remove the
+digest and retry by name to satisfy a pinned request. Ask the sender
+for the exact card, its full ID and the canonicalization version.
+See [how to check the returned card](../../rust/README.md#recover-a-missing-definition).
 
 ### skeleton - Graph Overview
 
@@ -549,6 +583,23 @@ bundled catalog. It follows a later `sema use`, or an agent's `sema_use`, the
 next time the local view polls; an explicit `SEMA_DB_PATH` pins it. The local
 view checks for new patterns every three seconds, so a graph grows while an
 agent mints.
+
+Search for a word by describing the situation. For example, try
+`Nobody answered when I asked for approval`. Compare the suggested words
+and read the conditions on each card. Examples help with discovery.
+They cannot grant approval. Pasting a full ID requests that definition.
+A short suffix can match more than one definition.
+
+Open **Optional formal checks** to inspect the scope of the rule, the
+clauses it leaves open and the dependencies to review separately.
+**Source JSON** gives the original fields and full dependency IDs.
+**List JSON** contains display fields with abbreviated references.
+
+HTTP clients can request `/api/patterns/{id}/source` and
+`/api/patterns/{id}/coverage?depth=1`. Encode the entire ID as one path
+segment, including `%23` for `#`. A conflict response means the requested
+definition or review could not be matched. Ask for the exact record before
+continuing the step that depends on it.
 
 ### mcp - Start MCP Server
 

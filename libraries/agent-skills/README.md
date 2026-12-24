@@ -1,6 +1,6 @@
 # Agent Skills 0.2.0
 
-This optional Sema library contains 184 workflow cards, separate from the 642
+This optional Sema library contains 184 workflow cards, separate from the 643
 Bootstrap cards. Each card describes a workflow, a completion check and a
 failure mode. Its `_meta.source` records the upstream repository, commit,
 `SKILL.md` path and checksum. Installing the library adds the descriptions

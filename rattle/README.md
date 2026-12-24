@@ -1,7 +1,7 @@
 # Sema for Rattle
 
-The Rattle agent runs on x86-64 Linux with AVX2. It shares the 642
-Bootstrap words, 184 Agent Skills, clause reviews and 815 Claims of the
+The Rattle agent runs on x86-64 Linux with AVX2. It shares the 643
+Bootstrap words, 184 Agent Skills, clause reviews and 816 Claims of the
 [primary Rust agent](../rust/README.md). Both speak JSON over stdio MCP.
 Programs are compiled locally. Peers exchange references and evidence.
 
@@ -15,10 +15,11 @@ Rust toolchain, network service, model, credentials or signing keys.
 ./sema-rattle-core --library claims demo
 ./sema-rattle-core claims Brakefade
 ./sema-rattle-core --library claims lookup RollbackSlower
+./sema-rattle-core --library claims review CacheProfile
 ```
 
 The demo checks one accepting and one rejecting example for each of the
-642 Bootstrap cards and 184 Agent Skills. A mismatch exits nonzero. Read
+643 Bootstrap cards and 184 Agent Skills. A mismatch exits nonzero. Read
 the limits of a rule before acting on its result.
 
 ```sh
@@ -32,6 +33,12 @@ the limits of a rule before acting on its result.
 
 Try changing `n_participants` to 2. A valid input that misses quorum gives
 `predicate_result: false`. A missing input produces an error.
+
+When you only know the situation, try
+`./sema-rattle-core search '{"query":"keeping someone company","limit":3}'`,
+then `./sema-rattle-core lookup Care`. Follow the
+[same steps as the Rust agent](../rust/README.md#find-a-word) to compare
+nearby words and inspect what matched.
 
 Look for `definition_verification: "incomplete"` on both outcomes.
 Use the card for meaning. `coverage.open_on_pass` lists the clause paths
@@ -61,7 +68,7 @@ publishing, the hosted service and Python's SQLite workflows stay separate.
 ## Choose a claim
 
 The Bootstrap tools `sema_claims` and `sema_replay_claim` let a receiver
-pin a definition, a claim and the reviewed link between them. The 876
+pin a definition, a claim and the reviewed link between them. The 877
 links support both directions of lookup. To use Claims independently,
 run `./sema-rattle-core --library claims help` for the read-only CLI.
 
@@ -133,17 +140,17 @@ sensor observed the physical world correctly.
 
 ## What the proof covers
 
-* The [826 card rules](../verification/rattle/README.md) are total functions with
+* The [827 card rules](../verification/rattle/README.md) are total functions with
   AnTT postconditions. Both runtimes use the same definitions, rule hashes,
   input types and example sets. The Rattle agent calls the compiled Rattle
   functions directly. It never evaluates source supplied by a peer.
-* Of the [815 Claims](../libraries/claims/README.md), 642 call the existing
+* Of the [816 Claims](../libraries/claims/README.md), 643 call the existing
   Bootstrap predicates. [The other 173](claim_rules.py) compile into separate
-  total functions with AnTT contracts. That gives 999 distinct predicates
+  total functions with AnTT contracts. That gives 1,000 distinct predicates
   across the three libraries. On complete inputs the agent calls the
   compiled function directly. On incomplete
   inputs it uses three-valued logic. The [Lean check](../libraries/claims/equivalence.py)
-  compares all 815 compiled formula trees with their mathematical
+  compares all 816 compiled formula trees with their mathematical
   expressions. A proof about that model does not certify the parsers,
   the implementation of the evaluator or the observations.
 * The [effect contracts](effects/src/lib.rt) and their
@@ -157,10 +164,10 @@ sensor observed the physical world correctly.
   compiler checks the executable under its stated assumptions. There is
   no end-to-end functional proof of the whole application. The Rust and
   Python programs, OS and signature libraries are outside this proof.
-* Definitions and their clause reviews have independent hashes. The 642
-  Bootstrap reviews describe 4,436 clauses and 1,556 links. Of those
-  clauses, 456 are checked on supplied inputs, 2,512 are partial and 1,468
-  are unchecked. A dependency link does not imply a successful check of
+* Definitions and their clause reviews have independent hashes. The 643
+  Bootstrap reviews describe 4,657 clauses and 1,556 links. Consult the
+  [Claims review](../docs/guides/claims-review.md) for updated counts and
+  limits. A dependency link does not imply a successful check of
   that dependency. The [184 skills](../docs/manuals/agent-skills.md) have a
   separate index of 552 clauses and 111 links. Each skill has a reviewed
   mechanism, completion criterion and failure mode. Across these reviews
@@ -169,12 +176,14 @@ sensor observed the physical world correctly.
 A successful example checks a particular input. A proof establishes a
 rule's stated contract. Neither decides whether the specification captures
 the whole meaning of the word. For example, FractalIntelligence has four
-partial clauses and one unchecked clause.
+partial clauses and two unchecked clauses.
 
-The [word review](../docs/guides/bootstrap-review.md) changed 554 Bootstrap
-definition IDs. The 815 claim IDs stayed stable. Review the
-[binding history](../verification/rattle/definition-revisions.jsonl) and
-[earlier rule revisions](../verification/rattle/review.md) before exchanging
+The latest [word review](../docs/guides/bootstrap-review.md) changed 602
+of the previous 642 definition IDs. The [Claims review](../docs/guides/claims-review.md)
+changed 447 of the previous 815 Claim IDs. A further word and Claim cover
+`ObjectionWindow`. Consult the [profile history](../verification/rattle/profile-revisions.jsonl),
+[Claim revisions](../libraries/claims/revisions.jsonl) and
+[earlier revisions](../verification/rattle/review.md) before exchanging
 packets with a previous version. Renegotiate changed bindings.
 
 ## Rebuild and verify
@@ -209,7 +218,7 @@ eight extra Claims libraries, pilot, 44 executable tests, effect library
 and agent. The build compares 216 original outputs, 48 extra Claims outputs
 and six agent and effect outputs against the recorded digests. The optional
 `--proofs` directory includes all 270 outputs, both receipts and `SHA256SUMS`.
-The negative run changes all 999 predicate bodies and requires an individual
+The negative run changes all 1,000 predicate bodies and requires an individual
 proof failure for each. It also checks that the compiler rejects three deliberate errors
 in the effect library, one each in acknowledgement handling, contradiction
 handling and the final scan. A crash or unrelated error cannot count as success.
@@ -257,6 +266,9 @@ python3 -B rattle/tests/peers.py "$native" "$agent"
 The mixed suite compares every card rule, both catalogs and clause
 indexes, changed rule digests, examples and shared contexts. It also
 compares 81 voting scenarios and sends signed packets in both directions.
-The Claims suite matched 13,322 replays over all 876 links, including
-missing and boundary values. Both peers refused stale and mixed references.
+The Claims suite compares all 877 links, including missing and boundary
+values. Both peers must refuse stale and mixed references. The interop
+suite also varies one observation at a time and withholds decisive
+inputs. Use the `review` command above to read the examples and
+assumptions behind a particular rule.
 These are deterministic tests of the programs, independent of any model.

@@ -13,12 +13,12 @@ This file records vocabulary-level changes between versions — additions, renam
 ### Added
 
 The [Rattle peer](rattle/README.md) can exchange Claims and signed readings
-with Rust on x86-64 Linux with AVX2. Both agents include the same 642 words,
-184 skills, clause reviews and 815 Claims. The full compiler receipt includes
-173 additional Claims functions and the effect gate.
+with Rust on x86-64 Linux with AVX2. Both agents include the same 643 words,
+184 workflow descriptions, clause reviews and 816 experimental Claims.
+The Rattle build checks 173 additional Claims functions and the effect gate.
 
-The separate [Claims library](libraries/claims/) has 815 typed claims and
-876 reviewed links to 642 Bootstrap words. A word can have multiple claims
+The separate [Claims library](libraries/claims/) has 816 typed questions and
+877 reviewed links to 643 Bootstrap words. A word can have multiple claims
 and a claim can apply to several words. The [Claims manual](docs/manuals/claims.md)
 explains when to use a result, when to ask for evidence and how to add a
 claim without changing a word. Run `./sema --library claims demo`.
@@ -27,10 +27,11 @@ The native `./sema demo fourth-clamp` shows two agents exchanging signed
 observations. The [claim tools](docs/guides/signed-evidence.md) verify
 individual sources and recompute the inputs to `EffectBarrier`.
 
-Bootstrap now has 642 patterns. Three additions cover unaided reading, evaluating an aid and
+Bootstrap now has 643 patterns. Three additions cover unaided reading, evaluating an aid and
 ordering dependent decisions. A further 22 include `TargetBinding` and
 `EffectBarrier`, which the [Rust demo](rust/README.md) uses to catch a
-wrong destination and a missing confirmation.
+wrong destination and a missing confirmation. The 26th addition,
+`ObjectionWindow`, distinguishes a standing rule for objections from a vote.
 
 The [design manual](docs/manuals/vocabulary-design.md) explains the new
 patterns. The [Agent Skills companion](docs/manuals/agent-skills.md)
@@ -39,7 +40,7 @@ covers 184 optional workflows with separate identities. Each library has
 limits on what passing establishes.
 
 Rust, Rattle and Python expose [clause coverage](verification/rattle/README.md#clause-coverage)
-for all 642 Bootstrap cards and 184 Agent Skills through the CLI and the `sema_coverage` MCP tool.
+for all 643 Bootstrap cards and 184 Agent Skills through the CLI and the `sema_coverage` MCP tool.
 Each review identifies checked, partial and unchecked clauses and links to
 dependency reviews. Native check results show which direct dependencies ran
 separately in the same batch. Reviews leave card IDs and rule digests intact.
@@ -55,23 +56,29 @@ code, Rattle rules and first-party documentation. Bootstrap releases
 include the MIT license alongside the archive. Earlier releases retain
 their terms. See [earlier contributions](CONTRIBUTING.md#earlier-contributions).
 
-The [review of all 642 words](docs/guides/bootstrap-review.md) changed
-468 definitions directly and 86 through their dependencies. Of the 617
-published words in 0.11.0, 549 have new IDs. Check the exact references
-and renegotiate affected contexts. A strict catalog comparison with
-the old edition halts. Earlier Rattle compiler evidence remains bound
-to its original inputs. The [revision table](verification/rattle/definition-revisions.jsonl)
-records each change of binding.
+The [latest manual review](docs/guides/bootstrap-review.md) revised
+524 of the previous candidate's 642 definitions directly. Another 78 IDs
+changed through dependencies. **599 of the 617 words published in
+0.11.0 have new IDs.** Keep prior definitions with durable agreements.
+Check the exact references and renegotiate affected contexts. A strict
+catalog comparison with the old edition halts. The [profile history](verification/rattle/profile-revisions.jsonl)
+records revisions to each primary rule. The [Claims review](docs/guides/claims-review.md)
+explains how to recheck a binding and reconstruct changed inputs.
 
 Rust and Rattle check the Draft 7 constraints used by the 120 Bootstrap data schemas.
 Python and Rust reject links listing the same dependency as a related
 word even when one uses a full ID or a short reference.
 
-The compact graph bundled with Python now tracks all 642 words and 1,556
+The compact graph bundled with Python now tracks all 643 words and 1,556
 dependency and specialization links. The vocabulary workflow checks it
 against the exports.
 
 ### Fixed
+
+`CostBreakdownTest` checks both measurement counts against the declared
+inventory. `FailureTrace` and `Strategy` flag an unverified specification
+version and missing per-goal evidence as partial coverage. Release metadata
+checks report drift without rewriting files.
 
 `sema pull` now drops an inherited link when it duplicates a dependency.
 A stale local link could block the entire upgrade. `--dry-run` distinguishes

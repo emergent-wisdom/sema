@@ -28,9 +28,11 @@ clamp moved.
 | [Rattle](rattle/README.md) | Second agent on x86-64 Linux with AVX2. Runs the compiled rules and exchanges claims with Rust. |
 | [Python](src/sema/) | SQLite vocabularies, Python API, publishing, search and the web service. Existing installations keep their command. |
 
-Rust and Rattle share **642 Bootstrap words**, **184 Agent Skills** and
-**815 Claims**. A word can have several claims. Adding a claim and its
-link leaves the word's ID unchanged. The definition governs meaning.
+Rust and Rattle share **643 Bootstrap words** and two optional libraries,
+**184 Agent Skills** and a research catalog of **816 Claims**. Use a word
+on its own or select the questions that matter for a particular decision.
+Adding a claim and its link leaves the word's ID unchanged. The definition
+governs meaning.
 Check the rule's [coverage and open questions](docs/guides/verification-gaps.md)
 before relying on its answer.
 
@@ -49,6 +51,7 @@ The ship says all four clamps are open. Nell asks for the signed readings.
 She gets A, B, C and C. Watch her catch the duplicate, reject an altered
 reading and wait for D. The sensors are simulated. Two independent MCP
 processes exchange real signed observations. Both run Rust by default.
+The exchange follows a script and runs locally without an AI model.
 In the combined Linux package, use the [Rattle peer](rattle/README.md#the-fourth-clamp)
 for Nell with Python 3 and PyNaCl available for signature checks.
 
@@ -65,8 +68,8 @@ To include the complete library and voting demo, run
 ```
 
 The first run builds the [Rust runtime](rust/README.md). Two local processes
-then compare all 642 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
-over MCP. Each tries 642 passing and 642 failing examples. In a simulated
+then compare all 643 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
+over MCP. Each tries 643 passing and 643 failing examples. In a simulated
 handoff a wrong workspace blocks the write, and four reports for A, B,
 C and C leave the agents waiting for D. Then the agents agree on the
 definition of Quorum but disagree on its rule. They refuse to count
@@ -75,6 +78,23 @@ the votes until the rules match. See [what a passing check establishes](verifica
 The compiled demo runs offline without Python, an API key or a Rattle installation.
 `./sema` selects the local Rust launcher. The installed `sema` command and the
 Python installation instructions below still work independently.
+
+### Find a word from a situation
+
+An agent sent a proposal and nobody replied. Was the agent counting votes,
+or did a standing rule allow action after a period for objections?
+
+```sh
+./sema search '{"query":"Nobody answered when I asked for approval","limit":3}'
+./sema lookup Silencevote
+./sema lookup ObjectionWindow
+```
+
+`Silencevote` keeps missing replies out of the yes count. Follow the
+`see_also` question to `ObjectionWindow` when a prior rule may apply.
+Check the rule and any timely objections before acting. A search result
+never supplies that authority. Read [how to choose a word](rust/README.md#find-a-word)
+and [how to improve one](docs/manuals/vocabulary-design.md#governing-principles).
 
 ### What did the agents actually verify?
 
@@ -95,7 +115,8 @@ own configuration and recomputes the count before running that rule.
 ### Ask separate questions about one word
 
 [Claims](libraries/claims/README.md) is a separate, read-only library of
-815 checkable questions. Its 876 links cover all 642 Bootstrap words.
+816 checkable questions. Its 877 links connect to all 643 Bootstrap words.
+Each link describes a possible use. No link makes a check mandatory.
 For example, stopping can cost more even when capacity is unchanged.
 The time to roll back can still be unknown.
 
@@ -105,8 +126,9 @@ The time to roll back can still be unknown.
 ./sema --library claims lookup RollbackSlower
 ```
 
-The [Claims manual](docs/manuals/claims.md) explains how to replay a
-specific result, see the remaining obligations and add another claim
+Try [four optional questions](docs/manuals/claims.md#four-questions-to-try)
+about test results, grants and budgets. The [Claims manual](docs/manuals/claims.md)
+explains how to replay a specific result, see the remaining obligations and add another claim
 without changing a word's ID. The [mapping](libraries/claims/bootstrap.jsonl)
 works in both directions. The agreed definition still governs meaning.
 Read the [Bootstrap revision guide](docs/guides/bootstrap-review.md)
@@ -220,6 +242,8 @@ pip install -e "./sema[mcp]"
 ```
 
 Your agent can use `sema_search`, `sema_lookup` and `sema_handshake`.
+If an agreed ID is missing or different, [recover the exact definition](rust/README.md#recover-a-missing-definition)
+before relying on it. Send case facts and local exceptions separately.
 The Python server supports definition agreement and clause reviews. Use
 Rust or Rattle to replay typed Claims.
 
@@ -326,10 +350,10 @@ registry = RegistryManager()
 pattern = registry.get_pattern("StateLock")
 
 # Look up the canonical reference
-print(pattern["sema_ref"])  # StateLock#e585
+print(pattern["sema_ref"])  # StateLock#fbdc
 
 # Verify an inline reference before relying on it
-assert pattern["sema_ref"] == "StateLock#e585"
+assert pattern["sema_ref"] == "StateLock#fbdc"
 ```
 
 ### Try the Protocol (No API Keys Needed)
@@ -351,7 +375,7 @@ word = hash(canonical(definition))
 Take any concept (a coordination protocol, a reasoning pattern, a trust mechanism), express it in canonical form, hash it. That hash IS the word. Change one byte in the definition, get a different word.
 
 ```
-Cooperative: sema_handshake("StateLock#e585")
+Cooperative: sema_handshake("StateLock#fbdc")
              -> PROCEED with assurance="prefix", or HALT
 
 Strict:      sema_handshake("StateLock", "<full 64-char hash>", strict=true)
@@ -385,7 +409,7 @@ below covers the Python server (`sema mcp`) with database tools enabled.
 | Tool | Description |
 |------|-------------|
 | `sema_search` | Search patterns by name, description, or meaning |
-| `sema_lookup` | Get a pattern by its reference (e.g., `StateLock#e585`) |
+| `sema_lookup` | Get a pattern by full ID. `StateLock#fbdc` checks only the prefix. |
 | `sema_resolve` | Get a pattern with dependencies expanded |
 | `sema_handshake` | Fail-closed semantic verification between agents |
 | `sema_mint` | Create a new pattern (validate, hash, add to vocabulary) |
@@ -451,7 +475,9 @@ The controlled multi-agent design challenge compares three conditions:
 | B: Sema vocabulary | Yes | 11 | SAD Engine approved |
 | C: Sema + protocol | Yes | 25 | SAD Engine with exhaustive vetting |
 
-Agents with Sema patterns produced physics-grounded designs that survived adversarial scrutiny. Agents without Sema produced shallow designs that failed safety review.
+In these recorded runs, the reviewer approved the two designs made with
+Sema and rejected the other design. The number of turns also differed.
+These examples cannot establish that the vocabulary caused the difference.
 
 To reproduce:
 
@@ -463,19 +489,37 @@ export GOOGLE_API_KEY=your_key
 
 See [`experiments/sema_design_challenge/README.md`](experiments/sema_design_challenge/README.md) for details.
 
-## Key Properties
+## What the checks establish
 
-- **Zero semantic collisions** across the full vocabulary
-- **16.9x average token compression** via content-addressed stubs
-- **Fail-closed architecture** — mismatches halt, never fail silently
-- **Mean embedding similarity of 0.21** — high structural distinctness
+- **Identity.** Strict verification rejects a different definition under
+  the agreed full ID. The four-character suffix is a lookup hint. Two
+  distinct definitions may still express the same idea.
+- **Search.** The expected word appeared in the first five results for
+  47 of 60 synthetic English queries written from card text. The previous
+  candidate found 26. The current ranking without example situations
+  found 24. In a separate decision trial, only 8 of 60 searches returned
+  a preselected word in the first three results.
+  [Replay the queries](experiments/word_search/) and inspect the misses.
+- **Decisions.** In [exploratory agent trials](experiments/agent_use/),
+  37 of 40 paired answers tied. Two improved with Sema and one got worse.
+  A file with an issue number also caught all four unavailable versions
+  in the handoff test. Those trials used words and references.
+- **Claims.** In [24 synthetic policy cases](experiments/agent_use/README.md#what-changes-when-the-receiver-sees-a-calculated-answer),
+  two readers using the same model and checklist matched the model-written
+  key throughout. Only one saw the calculation. Of twelve passing checks,
+  two involved a policy breach and one left the decision open. For example,
+  a grant matched the action even though its single use had been spent.
+- **Message length.** In the [paper](paper/sema.pdf), five contract fields
+  together average 160.4 tokens, a full ID 48.8 and a short reference 6.1.
+  The recipient still needs the definition. These counts omit the cost
+  of sending missing text, reading it and checking evidence.
 
 ### Formal-verification pilot
 
 Sema's handshake decision kernel and canonicalization type tags have a small
 Lean 4 proof suite. The handshake supports cooperative prefix matching for
-ordinary drift detection and strict full-hash verification for proof-grade
-identity; the proofs state each guarantee separately. The encoding proof
+ordinary drift detection and strict full-hash verification for exact
+identity. The proofs state each guarantee separately. The encoding proof
 establishes pre-hash domain separation, while Python conformance tests connect
 the models to production. See
 [`verification/README.md`](verification/README.md) for the proven theorems,
@@ -492,7 +536,7 @@ claude mcp add ug   -- npx -y understanding-graph mcp
 
 With both installed, an agent can:
 
-1. Anchor an understanding-graph decision node in a sema pattern hash (e.g. `StateLock#e585`) so the meaning of the primitive can never drift.
+1. Anchor an understanding-graph decision node in a sema pattern hash (e.g. `StateLock#fbdc`) so the meaning of the primitive can never drift.
 2. Use `graph_semantic_search` to find all past graph nodes that reference a given sema pattern — hash-stable history, not keyword matching.
 3. Call `sema_handshake` *before* writing a decision that depends on a shared concept; if it returns `HALT`, the agent writes a `tension` node instead and stops, preventing silent divergence.
 

@@ -1,7 +1,7 @@
 # Getting Started
 
 Sema is a growing vocabulary of reasoning and coordination patterns.
-`StateLock` is a name. `StateLock#e585` adds a short hint for detecting
+`StateLock` is a name. `StateLock#fbdc` adds a short hint for detecting
 drift. To agree on the definition, compare full IDs under the same
 canonicalization. The agents can still disagree about what happened.
 
@@ -59,14 +59,16 @@ Ask your agent:
 
 > Search sema for coordination patterns
 
-You should see results like `Consensus#e619`, `Vote#15bd`, `StateLock#e585`.
+You should see results like `Consensus#05a6`, `Vote#78c8`, `StateLock#fbdc`.
 
 ## Check what the other agent means
 
 For a single word, send the full ID returned by the peer and its
 canonicalization to `sema_handshake` with `strict=true`. Only `PROCEED`
 settles that comparison. A request for a full hash needs another exchange.
-Resolve a mismatch before relying on that definition.
+If the lookup fails, [recover the agreed card](../../rust/README.md#recover-a-missing-definition)
+and repeat the handshake before relying on it. Send the actual case
+facts alongside the definition and confirm the receiver has them.
 
 Run `sema coverage Rollout --depth 1` to see which conditions a check
 addresses and which dependencies need their own evidence. The
@@ -79,9 +81,9 @@ installation provides the `sema` command. It omits the native executable.
 
 Sema handles are thinking tools, not footnotes:
 
-> "This uses `StateLock#e585` to prevent concurrent mutation"
+> "This uses `StateLock#fbdc` to prevent concurrent mutation"
 
-> "Apply `Decompose#4d69` first, then `Prioritize#c32d` the subproblems"
+> "Apply `Decompose#a2d7` first, then `Prioritize#c0fa` the subproblems"
 
 ## Create your own vocabulary
 
@@ -175,7 +177,8 @@ distinction.
 | `sema_resolve(handle)` | Full definition with dependencies |
 | `sema_tree()` | Browse the taxonomy tree |
 | `sema_handshake(ref, your_hash, strict, your_scheme, your_canonicalization)` | Detect drift by prefix; aggregate roots also require their scheme, and `strict=true` requires full-hash identity and the same canonicalization (none declared is read as 2) |
-| `sema_lookup(ref)` | Look up a card and check for a mismatch warning |
+| `sema_lookup(ref)` | Retrieve the original card by full ID. A mismatched reference returns an error. |
+| `sema_validate(pattern_json)` | Check a received card without installing it. Compare the returned ID with the agreed ID. |
 | `sema_coverage(ref, depth)` | Read the clause review for the active definition and its dependencies |
 | `sema_root()` | Semantic-set and handle-binding fingerprints for the DB, with its canonicalization |
 | `sema_graph_skeleton()` | High-level layout of patterns + relationships |
