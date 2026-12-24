@@ -5,6 +5,8 @@ import re
 import sqlite3
 import sys
 import uuid
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from enum import Enum
 from typing import Any
 
@@ -177,6 +179,16 @@ class GraphStore:
         conn = sqlite3.connect(self.db_path)
         conn.execute("PRAGMA foreign_keys = ON")
         return conn
+
+    @contextmanager
+    def _write(self) -> Iterator[sqlite3.Connection]:
+        """Commit when the block succeeds and close in any case.
+
+        A failed write that stays open locks the database for every later one.
+        """
+        with closing(self._connect()) as conn:
+            yield conn
+            conn.commit()
 
     def _init_tables(self):
         """Create database tables if they don't exist."""
@@ -417,14 +429,12 @@ class GraphStore:
             embedding = self.embedding_service.get_embedding(content)
             embedding_blob = embedding.tobytes()
 
-        conn = self._connect()
-        cursor = conn.cursor()
-        cursor.execute(
-            "INSERT INTO nodes (id, node_type, text, metadata, embedding) VALUES (?, ?, ?, ?, ?)",
-            (node_id, node_type.value, text, json.dumps(metadata), embedding_blob),
-        )
-        conn.commit()
-        conn.close()
+        with self._write() as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "INSERT INTO nodes (id, node_type, text, metadata, embedding) VALUES (?, ?, ?, ?, ?)",
+                (node_id, node_type.value, text, json.dumps(metadata), embedding_blob),
+            )
 
         self.graph.add_node(
             node_id, node_type=node_type, text=text, metadata=metadata, embedding=embedding
@@ -452,15 +462,13 @@ class GraphStore:
         edge_id = str(uuid.uuid4())
         metadata = metadata or {}
 
-        conn = self._connect()
-        cursor = conn.cursor()
-        cursor.execute(
-            "INSERT INTO edges (id, source_id, target_id, edge_type, alias, metadata) "
-            "VALUES (?, ?, ?, ?, ?, ?)",
-            (edge_id, source_id, target_id, edge_type.value, alias, json.dumps(metadata)),
-        )
-        conn.commit()
-        conn.close()
+        with self._write() as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "INSERT INTO edges (id, source_id, target_id, edge_type, alias, metadata) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (edge_id, source_id, target_id, edge_type.value, alias, json.dumps(metadata)),
+            )
 
         self.graph.add_edge(
             source_id,
@@ -553,12 +561,10 @@ class GraphStore:
                 removed_edge_ids.extend(self.remove_edges_of_type(source_id, target_id, edge_type))
 
         if removed_edge_ids:
-            conn = self._connect()
-            conn.executemany(
-                "DELETE FROM edges WHERE id = ?", [(edge_id,) for edge_id in removed_edge_ids]
-            )
-            conn.commit()
-            conn.close()
+            with self._write() as conn:
+                conn.executemany(
+                    "DELETE FROM edges WHERE id = ?", [(edge_id,) for edge_id in removed_edge_ids]
+                )
 
         for target_id in desired_targets:
             if not self.has_edge_of_type(source_id, target_id, edge_type):
@@ -574,13 +580,11 @@ class GraphStore:
                         continue
                     attrs["metadata"] = edge_metadata
                     edge_id = attrs.get("id") or key
-                    conn = self._connect()
-                    conn.execute(
-                        "UPDATE edges SET metadata = ? WHERE id = ?",
-                        (json.dumps(edge_metadata), edge_id),
-                    )
-                    conn.commit()
-                    conn.close()
+                    with self._write() as conn:
+                        conn.execute(
+                            "UPDATE edges SET metadata = ? WHERE id = ?",
+                            (json.dumps(edge_metadata), edge_id),
+                        )
 
     def _find_pattern_id(self, handle: str) -> str | None:
         """O(1) handle → node_id lookup for PATTERN nodes.
@@ -983,19 +987,17 @@ class GraphStore:
                         data["embedding"] = None
 
                 # Persist metadata (and embedding, if refreshed)
-                conn = self._connect()
-                if embedding_changed:
-                    conn.execute(
-                        "UPDATE nodes SET metadata = ?, embedding = ? WHERE id = ?",
-                        (json.dumps(data["metadata"]), embedding_blob, existing_nid),
-                    )
-                else:
-                    conn.execute(
-                        "UPDATE nodes SET metadata = ? WHERE id = ?",
-                        (json.dumps(data["metadata"]), existing_nid),
-                    )
-                conn.commit()
-                conn.close()
+                with self._write() as conn:
+                    if embedding_changed:
+                        conn.execute(
+                            "UPDATE nodes SET metadata = ?, embedding = ? WHERE id = ?",
+                            (json.dumps(data["metadata"]), embedding_blob, existing_nid),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE nodes SET metadata = ? WHERE id = ?",
+                            (json.dumps(data["metadata"]), existing_nid),
+                        )
 
         if not pattern_id:
             # Construct rich text for embedding: "Handle: Gloss"
@@ -1070,10 +1072,8 @@ class GraphStore:
                     continue
                 edge_ids = self.remove_edges_of_type(pattern_id, succ, EdgeType.IN_PATH)
                 for eid in edge_ids:
-                    conn = self._connect()
-                    conn.execute("DELETE FROM edges WHERE id = ?", (eid,))
-                    conn.commit()
-                    conn.close()
+                    with self._write() as conn:
+                        conn.execute("DELETE FROM edges WHERE id = ?", (eid,))
 
             if leaf_path_id and not self.has_edge_of_type(
                 pattern_id, leaf_path_id, EdgeType.IN_PATH
@@ -1143,10 +1143,8 @@ class GraphStore:
             # 3. Prune OBSOLETE edges (target+type+alias not in desired)
             for target_id, e_type, alias, edge_id, key in existing_dep_edges:
                 if (target_id, e_type, alias) not in desired_edges:
-                    conn = self._connect()
-                    conn.execute("DELETE FROM edges WHERE id = ?", (edge_id,))
-                    conn.commit()
-                    conn.close()
+                    with self._write() as conn:
+                        conn.execute("DELETE FROM edges WHERE id = ?", (edge_id,))
                     self.graph.remove_edge(pattern_id, target_id, key=key)
 
             # 4. Add NEW edges (multi-edge: same target may have multiple edges
@@ -1277,12 +1275,10 @@ class GraphStore:
                     stale_schema_targets.add(target_id)
 
             if removed_edge_ids:
-                conn = self._connect()
-                conn.executemany(
-                    "DELETE FROM edges WHERE id = ?", [(eid,) for eid in removed_edge_ids]
-                )
-                conn.commit()
-                conn.close()
+                with self._write() as conn:
+                    conn.executemany(
+                        "DELETE FROM edges WHERE id = ?", [(eid,) for eid in removed_edge_ids]
+                    )
 
         # Schema facets have no independent lifecycle. Delete superseded ones
         # once no pattern or other graph node references them; shared facets
@@ -1380,15 +1376,13 @@ class GraphStore:
                         alias=alias,
                     )
 
-        conn = self._connect()
-        cursor = conn.cursor()
-        cursor.execute(
-            "DELETE FROM edges WHERE source_id = ? OR target_id = ?",
-            (node_id_remove, node_id_remove),
-        )
-        cursor.execute("DELETE FROM nodes WHERE id = ?", (node_id_remove,))
-        conn.commit()
-        conn.close()
+        with self._write() as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "DELETE FROM edges WHERE source_id = ? OR target_id = ?",
+                (node_id_remove, node_id_remove),
+            )
+            cursor.execute("DELETE FROM nodes WHERE id = ?", (node_id_remove,))
 
         self.graph.remove_node(node_id_remove)
         if removed_handle is not None and self._handle_to_id.get(removed_handle) == node_id_remove:
@@ -1754,13 +1748,11 @@ class GraphStore:
         data["metadata"]["pattern"] = new_pattern
 
         # Update in DB
-        conn = self._connect()
-        conn.execute(
-            "UPDATE nodes SET metadata = ? WHERE id = ?",
-            (json.dumps(data["metadata"]), nid),
-        )
-        conn.commit()
-        conn.close()
+        with self._write() as conn:
+            conn.execute(
+                "UPDATE nodes SET metadata = ? WHERE id = ?",
+                (json.dumps(data["metadata"]), nid),
+            )
 
     def validate_dependency_refs(self, pattern: dict[str, Any]) -> list[str]:
         """Validate that all dependency references exist.
@@ -1810,11 +1802,11 @@ class GraphStore:
         )
 
         # Delete from DB - manually delete edges first (no CASCADE in schema)
-        conn = self._connect()
-        conn.execute("DELETE FROM edges WHERE source_id = ? OR target_id = ?", (node_id, node_id))
-        conn.execute("DELETE FROM nodes WHERE id = ?", (node_id,))
-        conn.commit()
-        conn.close()
+        with self._write() as conn:
+            conn.execute(
+                "DELETE FROM edges WHERE source_id = ? OR target_id = ?", (node_id, node_id)
+            )
+            conn.execute("DELETE FROM nodes WHERE id = ?", (node_id,))
 
         # Remove from in-memory graph
         self.graph.remove_node(node_id)

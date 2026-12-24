@@ -14,7 +14,7 @@ from sema.core.hashing import generate_sema_hash
 from sema.core.mint import MintResult, mint_pattern
 from sema.core.registry import RegistryManager
 from sema.core.workspace import GraphWorkspace
-from sema.taxonomy_graph.graph_store import EdgeType, GraphStore
+from sema.taxonomy_graph.graph_store import EdgeType, GraphStore, NodeType
 
 
 @pytest.fixture
@@ -79,6 +79,16 @@ class TestMintPattern:
         result = mint_pattern(pattern, temp_store)
         assert result.success is False
         assert any("CamelCase" in e for e in result.errors)
+
+    def test_a_failed_write_does_not_lock_the_database(self, temp_store):
+        """The MCP server keeps running after a refusal. Its next word must get in."""
+        card = {"pattern": {"sema_id": f"sema:Same#mh:SHA-256:{'a' * 64}"}}
+        temp_store.create_node(NodeType.PATTERN, "Same", metadata=card)
+        with pytest.raises(sqlite3.IntegrityError) as refused:
+            temp_store.create_node(NodeType.PATTERN, "Same again", metadata=card)
+        assert refused.tb  # the traceback still holds the failed write
+        with closing(sqlite3.connect(temp_store.db_path, timeout=0)) as db:
+            db.execute("BEGIN IMMEDIATE")
 
     @pytest.mark.parametrize("older_database", [False, True])
     def test_an_empty_dependencies_field_stays_in_the_definition(self, temp_store, older_database):
