@@ -138,10 +138,29 @@ fn subschema(value: &Value) -> bool {
     matches!(value, Value::Bool(_)) || schema_fields(value)
 }
 
+// The evaluator compares schema literals and property names exactly.
+fn stable_schema_text(value: &Value) -> bool {
+    match value {
+        Value::Str(s) => crate::identity::normalized(s).as_deref() == Some(s.as_str()),
+        Value::List(items) => items.iter().all(|v| stable_schema_text(v)),
+        Value::Obj(fields) => {
+            for (k, v) in fields {
+                if crate::identity::normalized(k).as_deref() != Some(k.as_str())
+                    || !stable_schema_text(v)
+                {
+                    return false;
+                }
+            }
+            true
+        }
+        _ => true,
+    }
+}
+
 // Conservative subset of Draft 7 keywords used in Bootstrap. Reject
 // unsupported schema features instead of claiming full schema validation.
 pub fn schema_ok(schema: &Value) -> bool {
-    crate::schema::supported(schema) && schema_fields(schema)
+    stable_schema_text(schema) && crate::schema::supported(schema) && schema_fields(schema)
 }
 
 fn schema_fields(schema: &Value) -> bool {
@@ -427,7 +446,7 @@ pub fn author(card: &Value, mint: bool, catalog: &[Value]) -> Result<String, Str
             }
             "data_schema" => {
                 if !schema_ok(value) {
-                    return Err("Unsupported or malformed data_schema".to_string());
+                    return Err("Unsupported or malformed data_schema. Keys and strings must already use NFC and Sema whitespace.".to_string());
                 }
             }
             "parameters" => {

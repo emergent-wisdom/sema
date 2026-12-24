@@ -9,6 +9,15 @@ from threading import Lock
 import numpy as np
 from pydantic import BaseModel, Field
 
+from .hashing import (
+    DEFAULT_CANONICALIZATION,
+    HASH_ALGO,
+    database_canonicalization,
+    generate_sema_hash,
+    pattern_hash_from_sema_id,
+)
+from .schema import check_schema_text
+
 # Try to import client for auto-discovery
 try:
     from sema.client import get_default_client
@@ -492,6 +501,50 @@ def _word_match(stems: tuple[str, ...], word: str) -> float:
     return 0.0
 
 
+def definition_links(card: dict, handle: str) -> list[str]:
+    """Keep distinct pins, even when two aliases name the same handle."""
+    groups = card.get("dependencies", {})
+    if not isinstance(groups, dict) or any(
+        not isinstance(group, dict) for group in groups.values()
+    ):
+        raise ValueError(f"Invalid dependencies of '{handle}'.")
+    links = [ref for group in groups.values() for ref in group.values()]
+    if "extends" in card:
+        links.append(card["extends"])
+    if not all(isinstance(ref, str) for ref in links):
+        raise ValueError(f"Invalid dependency of '{handle}'.")
+    return links
+
+
+def verified_card_id(card: dict, handle: str, version: int | None, ref: str = "") -> str:
+    """Recompute the original definition before using a root or a dependency."""
+    check_schema_text(card.get("data_schema"))
+    if version is None:
+        version = DEFAULT_CANONICALIZATION
+    try:
+        expected = pattern_hash_from_sema_id(card.get("sema_id"), expected_handle=handle)
+        actual = generate_sema_hash(card, canonicalization=version)
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ValueError(f"Cannot verify the definition of '{handle}'.") from exc
+    if card.get("handle") != handle or actual["hash"] != expected:
+        raise ValueError(f"Definition of '{handle}' does not match its ID.")
+    for label, key in (("sema_stub", "stub"), ("sema_ref", "reference")):
+        if label in card and card[label] != actual[key]:
+            raise ValueError(f"Short reference for '{handle}' does not match its full ID.")
+    if "#" in ref:
+        # Lookup accepts the same short forms as a cooperative handshake.
+        # Dependencies separately require canonical, full IDs before this check.
+        marker = f"mh:{HASH_ALGO}:".lower()
+        suffix = ref.partition("#")[2].strip().lower().removeprefix(marker)
+        if suffix not in (actual["hash"], actual["stub"]):
+            raise ValueError(
+                f"Reference does not match local card '{handle}'. "
+                "Ask the sender for the exact card and its full ID. "
+                "Check the definition before resuming the affected step."
+            )
+    return actual["full_id"]
+
+
 class RegistryManager:
     def __init__(self, vocab_dir=None, db_path=None):
         self.vocab_dir = vocab_dir or get_default_vocab_dir()
@@ -680,11 +733,28 @@ class RegistryManager:
         # Matches {{Handle}} or {{Handle#Hash}}
         return re.sub(r"\{\{\s*([A-Za-z0-9_#]+)\s*\}\}", replacer, text)
 
+    def _display_link(self, ref):
+        """Shorten a matching pin, never redirect it to another local edition."""
+        if not isinstance(ref, str):
+            return ref
+        handle, marker, digest = ref.removeprefix("sema:").partition("#")
+        if marker:
+            target = self.registry.get(handle)
+            if target and target.get("sema_id") == ref:
+                return f"{handle}#{digest.rsplit(':', 1)[-1][:4]}"
+            return ref
+        if handle not in self.registry:
+            handle = getattr(self, "_lower_map", {}).get(handle.lower(), handle)
+        return self._get_ref(self.registry.get(handle), default=ref)
+
     def get_pattern(self, handle):
         data = self.registry.get(handle)
         if not data:
             return None
+        return self.render_pattern(data)
 
+    def render_pattern(self, data: dict) -> dict:
+        """Expand references for display without reselecting a card by name."""
         # Build local context from dependencies for template resolution
         local_context = {}
         raw_deps = data.get("dependencies", {})
@@ -692,28 +762,7 @@ class RegistryManager:
             for _category, items in raw_deps.items():
                 if isinstance(items, dict):
                     for key, ref in items.items():
-                        # Resolve the ref to its full sema_ref if possible
-                        if isinstance(ref, str):
-                            target_handle = (
-                                ref.split(":")[1].split("#")[0]
-                                if "sema:" in ref
-                                else ref.split("#")[0]
-                            )
-
-                            if target_handle in self.registry:
-                                local_context[key] = self._get_ref(
-                                    self.registry[target_handle], default=ref
-                                )
-                            elif (
-                                hasattr(self, "_lower_map")
-                                and target_handle.lower() in self._lower_map
-                            ):
-                                real = self._lower_map[target_handle.lower()]
-                                local_context[key] = self._get_ref(self.registry[real], default=ref)
-                            else:
-                                local_context[key] = ref
-                        else:
-                            local_context[key] = str(ref)
+                        local_context[key] = str(self._display_link(ref))
 
         # Return a copy with resolved templates
         resolved = data.copy()
@@ -744,32 +793,9 @@ class RegistryManager:
             new_deps = {}
             for rel_type, targets in resolved["dependencies"].items():
                 if isinstance(targets, dict):
-                    new_targets = {}
-                    for key, ref in targets.items():
-                        # Extract handle from sema:Handle#... or Handle
-                        if isinstance(ref, str):
-                            target_handle = (
-                                ref.split(":")[1].split("#")[0]
-                                if "sema:" in ref
-                                else ref.split("#")[0]
-                            )
-
-                            # Lookup overlay
-                            if target_handle in self.registry:
-                                new_targets[key] = self._get_ref(
-                                    self.registry[target_handle], default=ref
-                                )
-                            elif (
-                                hasattr(self, "_lower_map")
-                                and target_handle.lower() in self._lower_map
-                            ):
-                                real = self._lower_map[target_handle.lower()]
-                                new_targets[key] = self._get_ref(self.registry[real], default=ref)
-                            else:
-                                new_targets[key] = ref  # Keep original if unknown
-                        else:
-                            new_targets[key] = ref
-                    new_deps[rel_type] = new_targets
+                    new_deps[rel_type] = {
+                        key: self._display_link(ref) for key, ref in targets.items()
+                    }
             resolved["dependencies"] = new_deps
 
         # Resolve 'related' list in _meta
@@ -1099,12 +1125,13 @@ class RegistryManager:
         return final_results
 
     def resolve(self, handle, depth=1):
+        registry = self.registry
         # 1. Check for Polymorphic Signature: "Intent(Target)"
         if "(" in handle and ")" in handle:
             # Search for a pattern that claims this signature
             target_pattern = None
             query_sig = handle.strip()
-            for p_handle, p_data in self.registry.items():
+            for p_handle, p_data in registry.items():
                 signatures = p_data.get("signature", [])
                 if query_sig in signatures:
                     target_pattern = p_handle
@@ -1116,36 +1143,48 @@ class RegistryManager:
             else:
                 return None
 
-        if handle not in self.registry:
+        if handle not in registry:
             return None
 
-        root = self.registry[handle]
-        subgraph = {handle: root}
+        subgraph = {handle: registry[handle]}
         to_expand = [handle]
-
+        checked = set()
+        version = None
         for _ in range(depth):
+            if not to_expand:
+                break
             next_expand = []
             for current in to_expand:
-                pattern = self.registry.get(current, {})
-
-                # Traverse 'dependencies' which contains categories like 'accepts', 'yields', etc.
-                deps = pattern.get("dependencies", {})
-                for _category, items in deps.items():
-                    # items is a dict of {key: sema_id}
-                    for _key, ref in items.items():
-                        if isinstance(ref, str):
-                            # Extract handle from "sema:Handle#mh:SHA..." or "Handle#stub"
-                            # Handle is the part between "sema:" (optional) and "#"
-                            if ref.startswith("sema:"):
-                                ref_handle = ref.split(":")[1].split("#")[0]
-                            else:
-                                ref_handle = ref.split("#")[0]
-
-                            if ref_handle in self.registry and ref_handle not in subgraph:
-                                subgraph[ref_handle] = self.registry[ref_handle]
-                                next_expand.append(ref_handle)
+                pattern = subgraph[current]
+                for ref in definition_links(pattern, current):
+                    target = ref.removeprefix("sema:").partition("#")[0]
+                    if "sema_id" in pattern:
+                        try:
+                            pattern_hash_from_sema_id(ref, expected_handle=target)
+                        except ValueError as exc:
+                            raise ValueError(
+                                f"Dependency of '{current}' needs a full Sema ID."
+                            ) from exc
+                    # Two parents can require different editions of the same handle.
+                    # Check each distinct pin before deduplicating the graph nodes.
+                    if "#" in ref and ref not in checked:
+                        if target not in registry:
+                            raise ValueError(
+                                f"Dependency '{target}' of '{current}' not found. "
+                                "Ask the sender for the exact card and its full ID."
+                            )
+                        if version is None:
+                            version = (
+                                database_canonicalization(self.db_path)
+                                if self.db_path and os.path.isfile(self.db_path)
+                                else getattr(self, "canonicalization", None)
+                            )
+                        verified_card_id(registry[target], target, version, ref)
+                        checked.add(ref)
+                    if target in registry and target not in subgraph:
+                        subgraph[target] = registry[target]
+                        next_expand.append(target)
             to_expand = next_expand
-
         return subgraph
 
     def get_graph_skeleton(self) -> str:

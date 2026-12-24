@@ -67,6 +67,7 @@ impl Library {
                 || field(card, "sema_stub") != stub
                 || field(card, "sema_ref") != format!("{handle}#{stub}")
                 || field(card, "sema_id") != id
+                || matches!(card.get("data_schema"), Some(s) if !crate::author::schema_ok(s))
                 || field(rule, "ref") != id
                 || !matches!(rule.get("inputs"),Some(Value::Obj(inputs)) if !inputs.is_empty())
                 || identity::sha256(rule.encode().as_bytes()) != field(&row, "variant_sha256")

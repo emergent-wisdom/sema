@@ -620,35 +620,34 @@ def search_patterns(
         print("  No matches found.")
 
 
-def _strip_stub(handle: str) -> str:
-    """Accept both bare handles ('Stigmergy') and stub-suffixed forms
-    ('Stigmergy#f624' or even full sema IDs), and return the bare handle."""
-    if not handle:
-        return handle
-    if handle.startswith("sema:"):
-        handle = handle[5:]
-    return handle.split("#", 1)[0]
-
-
 def resolve_graph(handle):
-    bare_handle = _strip_stub(handle)
-    print(f"🕸️  Resolving Subgraph for: '{bare_handle}'...")
-    manager = get_registry()
-    subgraph = manager.resolve(bare_handle, depth=1)
-    if not subgraph:
-        print(f"❌ Pattern '{bare_handle}' not found or could not be resolved.")
-        # Non-zero exit so scripts and shell pipelines can detect the failure.
+    from ..core.workspace import GraphWorkspace
+
+    result = GraphWorkspace(registry_manager=get_registry()).resolve(handle, depth=1)
+    if "error" in result:
+        print(f"❌ {result['error']}", file=sys.stderr)
         sys.exit(1)
+    print(f"🕸️  Resolving Subgraph for: '{result['root']}'...")
+    subgraph = result["patterns"]
     print(f"✅ Resolved Context ({len(subgraph)} patterns):")
     for k in subgraph.keys():
         print(f"  - {k}")
     return subgraph
 
 
-def show_pattern(handle):
+def show_pattern(handle, *, as_json=False):
     """Print a pattern's full body: mechanism, invariants, pre/post conditions,
     failure modes, parameters, and dependencies. This is the primary read-path
     for literate-semantics use: 'give me the definition behind this inline ref'."""
+    from ..core.workspace import GraphWorkspace
+
+    pattern = GraphWorkspace(registry_manager=get_registry()).lookup(handle, raw=as_json)
+    if "error" in pattern:
+        print(f"❌ {pattern['error']}", file=sys.stderr)
+        sys.exit(1)
+    if as_json:
+        print(json.dumps(pattern, ensure_ascii=False, indent=2, allow_nan=False))
+        return
     try:
         from rich.console import Console
         from rich.panel import Panel
@@ -660,16 +659,8 @@ def show_pattern(handle):
         _rich = False
         console = None
 
-    bare_handle = _strip_stub(handle)
-    manager = get_registry()
-    pattern = manager.get_pattern(bare_handle)
-    if not pattern:
-        print(f"❌ Pattern '{bare_handle}' not found.")
-        # Non-zero exit so scripts and shell pipelines can detect the failure.
-        sys.exit(1)
-
     # Title with sema_ref if available
-    ref = pattern.get("sema_ref") or bare_handle
+    ref = pattern.get("sema_ref") or handle
     title = f"{ref}"
 
     def _print_field(label, value):
@@ -702,8 +693,8 @@ def show_pattern(handle):
         console.print(Panel(Text(title, style="bold green"), expand=False))
         meta = pattern.get("_meta", {})
         if meta:
-            layer = meta.get("layer", "—")
-            category = meta.get("category", "—")
+            layer = pattern.get("sema_layer") or meta.get("layer", "—")
+            category = pattern.get("sema_category") or meta.get("category", "—")
             tier = meta.get("tier", "—")
             console.print(
                 f"[dim]Layer:[/dim] {layer}  "
@@ -715,6 +706,9 @@ def show_pattern(handle):
         print(f"=== {title} ===")
         print()
 
+    if pattern.get("sema_id"):
+        print(pattern["sema_id"])
+        print()
     _print_field("Gloss", pattern.get("gloss"))
     _print_field("Mechanism", pattern.get("mechanism"))
     _print_field("Signature", pattern.get("signature"))
@@ -2534,7 +2528,7 @@ def main():
     # Resolve
     resolve = subparsers.add_parser(
         "resolve",
-        help="Resolve pattern dependencies (accepts 'Handle' or 'Handle#stub')",
+        help="Resolve pattern dependencies by handle, Handle#stub or full Sema ID",
     )
     resolve.add_argument("handle")
 
@@ -2549,9 +2543,12 @@ def main():
     # Show
     show = subparsers.add_parser(
         "show",
-        help="Print a pattern's full definition (accepts 'Handle' or 'Handle#stub')",
+        help="Print a pattern by handle, Handle#stub or full Sema ID",
     )
     show.add_argument("handle")
+    show.add_argument(
+        "--json", action="store_true", help="Export the original card after checking its full ID"
+    )
 
     # Check - verdict content-addressed refs in stdin text
     check_cmd = subparsers.add_parser(
@@ -2819,7 +2816,7 @@ def main():
         else:
             print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.command == "show":
-        show_pattern(args.handle)
+        show_pattern(args.handle, as_json=args.json)
     elif args.command == "check":
         check_refs_stdin(args.db, args.json)
     elif args.command == "skeleton":

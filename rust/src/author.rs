@@ -128,10 +128,23 @@ fn subschema(value: &Value) -> bool {
     matches!(value, Value::Bool(_)) || schema_fields(value)
 }
 
+// Schema literals and property names are compared exactly at execution.
+// Require the source to survive Sema text normalization unchanged.
+fn stable_schema_text(value: &Value) -> bool {
+    match value {
+        Value::Str(s) => crate::identity::normalized(s) == *s,
+        Value::List(items) => items.iter().all(stable_schema_text),
+        Value::Obj(fields) => fields
+            .iter()
+            .all(|(k, v)| crate::identity::normalized(k) == *k && stable_schema_text(v)),
+        _ => true,
+    }
+}
+
 // Conservative subset of Draft 7 keywords used in Bootstrap. Reject
 // unsupported schema features instead of claiming full schema validation.
 pub fn schema_ok(schema: &Value) -> bool {
-    crate::schema::supported(schema) && schema_fields(schema)
+    stable_schema_text(schema) && crate::schema::supported(schema) && schema_fields(schema)
 }
 
 fn schema_fields(schema: &Value) -> bool {
@@ -419,7 +432,7 @@ pub fn author(card: &Value, mint: bool, catalog: &[Value]) -> Result<String, Str
             }
             "data_schema" => {
                 if !schema_ok(value) {
-                    return Err("Unsupported or malformed data_schema".to_string());
+                    return Err("Unsupported or malformed data_schema. Keys and strings must already use NFC and Sema whitespace.".to_string());
                 }
             }
             "parameters" => {

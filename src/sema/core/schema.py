@@ -10,6 +10,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .hashing import normalize_string
+
 # Canonical taxonomy paths. Each tuple is a valid `_meta.path` in strict
 # order: first element is the layer, subsequent elements refine it.
 #
@@ -264,6 +266,19 @@ class DependencyRefs(BaseModel):
         return keys
 
 
+def check_schema_text(value: Any) -> None:
+    """Keep JSON Schema's exact keys and literals stable under Sema normalization."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            check_schema_text(key)
+            check_schema_text(child)
+    elif isinstance(value, list):
+        for child in value:
+            check_schema_text(child)
+    elif isinstance(value, str) and normalize_string(value) != value:
+        raise ValueError("data_schema keys and strings must already use NFC and Sema whitespace.")
+
+
 class DataSchema(BaseModel):
     """Schema for data structure patterns (Rule J).
 
@@ -293,6 +308,7 @@ class DataSchema(BaseModel):
         try:
             # Convert to dict for validation
             schema_dict = self.model_dump(exclude_none=True)
+            check_schema_text(schema_dict)
             Draft7Validator.check_schema(schema_dict)
         except Exception as e:
             raise ValueError(f"data_schema is not valid JSON Schema (Rule 5.2): {e}") from e

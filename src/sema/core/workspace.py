@@ -10,13 +10,16 @@ from __future__ import annotations
 import os
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+from copy import deepcopy
 from dataclasses import dataclass, field
 from threading import RLock
 from typing import Any
 
+from .actions import _compute_context_hash
 from .handshake import HandshakeMode, HandshakeVerdict, decide_handshake
 from .hashing import (
     CANONICALIZATION_V2,
+    CATALOG_ROOT_SCHEME,
     HASH_ALGO,
     SUPPORTED_CANONICALIZATIONS,
     database_canonicalization,
@@ -25,7 +28,7 @@ from .hashing import (
     vocabulary_info,
     vocabulary_roots,
 )
-from .registry import RegistryManager
+from .registry import RegistryManager, definition_links, verified_card_id
 from .validator import validate_pattern
 
 
@@ -164,7 +167,7 @@ class GraphWorkspace:
         results = self.registry_manager.search(query, use_semantic=use_semantic, **scope)
         if limit is not None:
             results = results[: max(1, min(limit, 20))]
-        if session is None:
+        if session is None or (results and results[0].get("reference_match")):
             return results
 
         compacted = []
@@ -179,6 +182,8 @@ class GraphWorkspace:
                     "gloss": result.get("gloss"),
                     "score": result.get("score"),
                 }
+                if "matched_terms" in result:
+                    summary["matched_terms"] = result["matched_terms"]
                 if not seen:
                     # Where new matches sit shows whether they cluster in one
                     # category worth searching inside.
@@ -202,6 +207,26 @@ class GraphWorkspace:
 
         return compacted
 
+    def _verified_id(self, card: dict[str, Any], handle: str, ref: str = "") -> str:
+        """Check the supplied original fields without rebinding dependencies."""
+        version, problem = self._recorded_canonicalization()
+        if problem:
+            raise ValueError(f"Cannot verify '{handle}' under this canonicalization: {problem}")
+        return verified_card_id(card, handle, version, ref)
+
+    def _read_reference(self, ref: str, *, raw: bool = False) -> tuple[str, dict[str, Any] | None]:
+        """Check a supplied pin before rendering any local definition."""
+        handle, _ = split_handshake_ref(ref)
+        if "#" not in ref and not raw:
+            return handle, None
+        card = self.registry.get(handle)
+        if not card:
+            raise ValueError(
+                f"Pattern '{handle}' not found. Ask the sender for the exact card and its full ID."
+            )
+        self._verified_id(card, handle, ref)
+        return handle, card
+
     def resolve(
         self,
         handle: str,
@@ -210,40 +235,58 @@ class GraphWorkspace:
         session: WorkspaceSession | None = None,
     ) -> dict[str, Any]:
         self.refresh()
-        subgraph = self.registry_manager.resolve(handle, depth=depth)
+        try:
+            handle, pinned = self._read_reference(handle)
+            subgraph = self.registry_manager.resolve(handle, depth=depth)
+        except ValueError as exc:
+            return {"error": str(exc)}
         if not subgraph:
             return {"error": f"Pattern '{handle}' not found"}
+        if pinned is not None and subgraph.get(handle) != pinned:
+            return {
+                "error": f"Definition of '{handle}' changed during resolution. Retry its exact ID."
+            }
 
         rendered = {}
         for entry_handle in subgraph.keys():
             clean = entry_handle.split("#")[0]
-            resolved_pattern = self.registry_manager.get_pattern(clean)
-            rendered[entry_handle] = resolved_pattern or subgraph[entry_handle]
+            pattern = (
+                deepcopy(subgraph[entry_handle])
+                if pinned is not None
+                else self.registry_manager.get_pattern(clean) or subgraph[entry_handle]
+            )
+            # Search examples are available through lookup. Omit them from
+            # expanded dependencies without mutating the shared registry.
+            meta = pattern.get("_meta")
+            if isinstance(meta, dict) and "situations" in meta:
+                pattern = {
+                    **pattern,
+                    "_meta": {k: v for k, v in meta.items() if k != "situations"},
+                }
+            rendered[entry_handle] = pattern
             if session is not None:
                 session.mark(entry_handle)
 
         return {"root": handle, "depth": depth, "patterns": rendered, "count": len(rendered)}
 
-    def lookup(self, ref: str) -> dict[str, Any]:
+    def lookup(self, ref: str, *, raw: bool = False) -> dict[str, Any]:
         self.refresh()
-        parts = ref.split("#")
-        handle = parts[0]
-        stub = parts[1] if len(parts) > 1 else None
-
+        try:
+            handle, card = self._read_reference(ref, raw=raw)
+        except ValueError as exc:
+            return {"error": str(exc)}
+        if card is not None:
+            # Rendering expands placeholders and shortens dependency IDs. Return
+            # the original fields so the recipient can recompute the identity.
+            return deepcopy(card)
         pattern = self.registry_manager.get_pattern(handle)
         if not pattern:
-            return {"error": f"Pattern '{handle}' not found"}
-
-        if stub:
-            pattern_stub = pattern.get("sema_stub", "")
-            if stub != pattern_stub:
-                return {
-                    "warning": (
-                        f"Stub mismatch: requested '{stub}' but pattern has '{pattern_stub}'"
-                    ),
-                    "pattern": pattern,
-                }
-
+            return {
+                "error": (
+                    f"Pattern '{handle}' not found. Ask the sender for the exact card "
+                    "and its full ID."
+                )
+            }
         return pattern
 
     def validate_pattern_json(self, pattern_json: str) -> dict[str, Any]:
@@ -264,7 +307,7 @@ class GraphWorkspace:
             known_handles=set(self.registry.keys()),
         )
         specialization = pattern.get("extends")
-        if specialization:
+        if isinstance(specialization, str) and specialization:
             parent_handle = specialization.removeprefix("sema:").split("#", 1)[0]
             parent = self.registry.get(parent_handle) or {}
             active_parent_ref = parent.get("sema_id")
@@ -274,7 +317,22 @@ class GraphWorkspace:
                     f"definition of '{parent_handle}' in this workspace."
                 )
                 is_valid = False
+        identity = {}
+        if is_valid:
+            try:
+                # The sender's card can be internally consistent while its
+                # dependencies refer to another edition of the same words.
+                for ref in dict.fromkeys(definition_links(pattern, pattern["handle"])):
+                    target = ref.removeprefix("sema:").partition("#")[0]
+                    pattern_hash_from_sema_id(ref, expected_handle=target)
+                    self._verified_id(self.registry.get(target, {}), target, ref)
+                if "sema_id" in pattern:
+                    identity["sema_id"] = self._verified_id(pattern, pattern["handle"])
+            except ValueError as exc:
+                errors.append(str(exc))
+                is_valid = False
         return {
+            **identity,
             "valid": is_valid,
             "errors": errors,
             "warnings": warnings,
@@ -345,6 +403,48 @@ class GraphWorkspace:
         self.refresh()
         return self.registry_manager.get_graph_skeleton()
 
+    def context_snapshot(self, refs: list[str], *, verifying: bool = False) -> dict[str, Any]:
+        """Check a context against one registry snapshot, keeping every supplied pin."""
+        self.refresh()
+        registry = self.registry
+        names = [split_handshake_ref(ref)[0] for ref in refs]
+        missing = [ref for ref, name in zip(refs, names, strict=True) if name not in registry]
+        if missing:
+            return {
+                "verdict": "HALT",
+                "reason": "Patterns not found locally" if verifying else "Patterns not found",
+                "missing": missing,
+            }
+
+        cards = [registry[name] for name in names]
+        try:
+            # Check the stored bindings, then verify the unrendered definitions
+            # and the pins. Never publish a prefix for a partially checked set.
+            digest = _compute_context_hash(cards, names)
+            version, problem = self._recorded_canonicalization()
+            if problem:
+                raise ValueError(f"Cannot use the recorded canonicalization. {problem}")
+            for name, card, ref in zip(names, cards, refs, strict=True):
+                verified_card_id(card, name, version, ref)
+        except ValueError as exc:
+            return {
+                "verdict": "HALT",
+                "reason": "Invalid local context identity"
+                if verifying
+                else "Invalid context identity",
+                "error": str(exc),
+                "root_scheme": CATALOG_ROOT_SCHEME,
+            }
+        return {
+            "context_hash": digest,
+            "digest_kind": "truncated catalog Merkle root, 32 bits",
+            "root_scheme": CATALOG_ROOT_SCHEME,
+            "patterns": [
+                card.get("sema_ref", name) for name, card in zip(names, cards, strict=True)
+            ],
+            "count": len(cards),
+        }
+
     def vocabulary_root(self) -> dict[str, Any]:
         self.refresh()
 
@@ -391,8 +491,9 @@ class GraphWorkspace:
         """
         return self._recorded_canonicalization()[0]
 
+    @staticmethod
     def _canonicalization_mismatch(
-        self, your_canonicalization: Any, mode: HandshakeMode, *, comparing: bool
+        your_canonicalization: Any, mode: HandshakeMode, *, local: int | None, comparing: bool
     ) -> dict[str, Any] | None:
         """Compare a peer's canonicalization with this workspace's.
 
@@ -412,7 +513,6 @@ class GraphWorkspace:
         for comparison, and in cooperative mode a warning to attach to the
         verdict.
         """
-        local = self.canonicalization
         undeclared = your_canonicalization is None
         declared = your_canonicalization
         if undeclared:
@@ -496,6 +596,22 @@ class GraphWorkspace:
             "db_path": self.db_path,
         }
 
+    @staticmethod
+    def _handshake_digest(handle: str, card: dict, version: int | None) -> str:
+        # A legacy, digest-only registry can compare stored IDs. Never treat a
+        # row containing a definition as such an index, even without a database.
+        if version is None and card.keys() <= {"handle", "sema_id", "sema_stub", "sema_ref"}:
+            digest = pattern_hash_from_sema_id(card.get("sema_id"), expected_handle=handle)
+            reference = f"{handle}#{digest[:4]}"
+            if (
+                card.get("handle", handle) != handle
+                or card.get("sema_stub", digest[:4]) != digest[:4]
+                or card.get("sema_ref", reference) != reference
+            ):
+                raise ValueError(f"Inconsistent stored identifiers for '{handle}'.")
+            return digest
+        return verified_card_id(card, handle, version).rsplit(":", 1)[1]
+
     def handshake(
         self,
         ref: str,
@@ -513,13 +629,10 @@ class GraphWorkspace:
         presented hash with no declared version as v2.
         """
         mode = HandshakeMode.STRICT if strict else HandshakeMode.COOPERATIVE
-        result = self._handshake(ref, your_hash, mode=mode, your_scheme=your_scheme)
-        # Every answer about a known identity names its scope or its handle;
-        # an unknown pattern has neither and halts as it is.
-        named = {k: result[k] for k in ("scope", "handle", "root_scheme") if k in result}
-        if not named:
-            return result
-        unusable = self._recorded_canonicalization()[1]
+        version, unusable = self._recorded_canonicalization()
+        name, ref_hash = split_handshake_ref(ref)
+        scope = name.lower()
+        named = {"scope": scope} if scope in {"catalog", "vocab"} else {"handle": name}
         if unusable is not None:
             # The workspace cannot say how its own digests were computed, so no
             # comparison against them establishes anything, in either mode.
@@ -541,28 +654,69 @@ class GraphWorkspace:
                     f"used ({unusable}). Repair or rebuild the database before comparing."
                 ),
             }
+        try:
+            result = self._handshake(
+                name,
+                ref_hash,
+                your_hash,
+                mode=mode,
+                your_scheme=your_scheme,
+                version=version,
+                pinned="#" in ref,
+            )
+        except (ValueError, FileNotFoundError) as exc:
+            return {
+                **named,
+                "verdict": HandshakeVerdict.HALT.value,
+                "reason": "IDENTITY CHECK FAILED",
+                "canonicalization": version,
+                "mode": mode.value,
+                "action": f"Keep this step on hold. {exc} Check the original cards and full IDs.",
+            }
+        # Unknown patterns have neither a handle nor a scope in the reply.
+        named = {k: result[k] for k in ("scope", "handle", "root_scheme") if k in result}
+        if not named:
+            return result
         comparing = result["verdict"] != HandshakeVerdict.PROVIDE_HASH.value
-        mismatch = self._canonicalization_mismatch(your_canonicalization, mode, comparing=comparing)
+        mismatch = self._canonicalization_mismatch(
+            your_canonicalization, mode, local=version, comparing=comparing
+        )
         if mismatch is None:
-            return {**result, "canonicalization": self.canonicalization}
+            return {**result, "canonicalization": version}
         if "verdict" in mismatch:
             return {**named, **mismatch}
         return {**result, **mismatch}
 
     def _handshake(
         self,
-        ref: str,
+        name: str,
+        ref_hash: str | None,
         your_hash: str | None,
         *,
         mode: HandshakeMode,
         your_scheme: str | None,
+        version: int | None,
+        pinned: bool,
     ) -> dict[str, Any]:
-        # A full written reference carries its own hash; your_hash, when
-        # given, still takes precedence over it.
-        name, ref_hash = split_handshake_ref(ref)
+        def presented(stub: str, full: str) -> str | None:
+            explicit = _normalize_hash(your_hash) if your_hash is not None else None
+            if pinned and (not ref_hash or explicit == ""):
+                raise ValueError("The reference or the supplied digest is empty.")
+            if ref_hash and explicit and ref_hash not in (stub, full):
+                raise ValueError("The separate digest cannot replace a different pinned ID.")
+            return ref_hash if explicit is None else explicit
+
         aggregate_scope = name.lower()
         if aggregate_scope in {"vocab", "catalog"}:
             root = self.vocabulary_root()
+            # The database root fingerprints stored IDs. Verify every body
+            # and compare the complete handle binding set before using it.
+            checked = vocabulary_roots(
+                (handle, self._handshake_digest(handle, card, version))
+                for handle, card in self.registry.items()
+            )
+            if checked["catalog_root"] != root["catalog_root"]:
+                raise ValueError("The available definitions differ from the stored catalog.")
             if aggregate_scope == "catalog":
                 canonical_hash = root["catalog_root"]
                 canonical_stub = root["catalog_root_stub"]
@@ -587,7 +741,7 @@ class GraphWorkspace:
                 "pattern_count": root["pattern_count"],
             }
 
-            presented_hash = ref_hash if your_hash is None else _normalize_hash(your_hash)
+            presented_hash = presented(canonical_stub, canonical_hash)
             if presented_hash and your_scheme is None:
                 return {
                     "verdict": HandshakeVerdict.HALT.value,
@@ -645,7 +799,11 @@ class GraphWorkspace:
                     "verified_ref": canonical_ref,
                     "assurance": assurance,
                     "mode": mode.value,
-                    "message": f"{alignment_name} alignment confirmed. Safe to coordinate.",
+                    "message": (
+                        f"{alignment_name} root matches. Check the rule and evidence separately."
+                        if assurance == "full_hash"
+                        else "Only a prefix matches. Require full roots before relying on this result."
+                    ),
                 }
 
             if verdict is HandshakeVerdict.REQUIRE_FULL_HASH:
@@ -693,22 +851,17 @@ class GraphWorkspace:
             return {
                 "verdict": verdict.value,
                 "reason": f"Pattern '{handle}' not found in vocabulary",
-                "action": "Cannot coordinate - pattern unknown",
+                "action": "Cannot coordinate yet. Ask the sender for the exact card and its full ID.",
             }
 
+        if your_scheme is not None and your_scheme != f"mh:{HASH_ALGO}":
+            raise ValueError("The declared identity scheme differs from the card's scheme.")
         pattern = registry[handle]
-        canonical_stub = pattern.get("sema_stub", "")
-        canonical_ref = pattern.get("sema_ref", f"{handle}#{canonical_stub}")
-        full_hash = pattern.get("sema_id", "")
-
-        compare_hash = _normalize_hash(your_hash or "") or ref_stub or ""
-        # Accept the short stub or the full hash, like the vocab scope above.
-        # A full-hash match is stronger evidence of alignment than the stub;
-        # rejecting it would be a false HALT.
-        canonical_full = ""
-        marker = f"#mh:{HASH_ALGO}:"
-        if isinstance(full_hash, str) and marker in full_hash:
-            canonical_full = full_hash.split(marker, 1)[1].lower()
+        canonical_full = self._handshake_digest(handle, pattern, version)
+        canonical_stub = canonical_full[:4]
+        canonical_ref = f"{handle}#{canonical_stub}"
+        full_hash = pattern["sema_id"]
+        compare_hash = presented(canonical_stub, canonical_full)
         verdict = decide_handshake(
             available=True,
             presented_hash=compare_hash or None,
@@ -737,8 +890,12 @@ class GraphWorkspace:
                 "verified_ref": canonical_ref,
                 "assurance": assurance,
                 "mode": mode.value,
-                "message": "Semantic alignment confirmed. Safe to coordinate.",
-                "invariants": pattern.get("invariants", []),
+                "message": (
+                    "Full IDs match. Check the rule and evidence separately."
+                    if assurance == "full_hash"
+                    else "Only a prefix matches. Require full IDs before relying on this definition."
+                ),
+                "invariants": deepcopy(pattern.get("invariants", [])),
                 "tier": pattern.get("tier", 1),
             }
 
@@ -763,8 +920,8 @@ class GraphWorkspace:
             "canonical_hash": canonical_stub,
             "reason": "SEMANTIC DRIFT DETECTED",
             "action": (
-                "DO NOT PROCEED. Your definition differs from the canonical vocabulary. "
-                "Either update your local definition or escalate to OntologyHandshake."
+                "Keep this step on hold. Ask the sender for the exact card and full ID. "
+                "Check the original definition and its dependencies before resuming."
             ),
             "canonical_ref": canonical_ref,
             "full_sema_id": full_hash,

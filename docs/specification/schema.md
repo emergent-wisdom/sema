@@ -2,7 +2,25 @@
 
 ## 1. The Pattern Card Schema
 
-Every Sema pattern is a JSON object adhering to this strict schema. This structure ensures that every definition is machine-verifiable, content-addressable, and type-safe.
+Every Sema pattern is a JSON object. The schema lets a receiver check the
+structure of the card and identify its definition. A receiver must separately
+decide which clauses apply and what evidence would establish them.
+
+### Text in executable schemas
+
+JSON Schema compares property names and string literals exactly. Every
+key and string in `data_schema` must therefore already be in NFC with the
+whitespace spelling specified in Section 4. This applies recursively, including
+inside `const`, `enum` and `required`. If this representation would change
+the schema, reject it on admission and before use. Ask the author to choose
+a stable representation. Silently rewriting a literal could change the set
+of payloads it accepts.
+
+For example, a schema can require the literal `"Réglé"`. The decomposed
+spelling `"Re\u0301gle\u0301"` in a payload fails that literal check.
+Payloads retain their original spelling. Ordinary descriptive prose in the
+card still follows the standard normalization rules. The identity scheme
+and IDs of existing Bootstrap cards are unchanged.
 
 ```json
 {
@@ -103,11 +121,33 @@ Every Sema pattern is a JSON object adhering to this strict schema. This structu
     "ring": 1,                            // Stability Ring (0=Core, 1=Extended, 2=Experimental)
     "tier": 2,                            // Rigor Tier (0=Primitive, 1=Hard, 2=Soft)
     "related": ["Pattern#stub"],          // Soft links
+    "situations": ["Do we have to wait for an objection deadline?"],
+    "see_also": [{"handle": "OtherWord", "question": "Which rule applies here?"}],
     "supersedes": ["sema:OldHandle#mh:SHA-256:..."],  // [Optional] Version chain
     "caution": "Brief warning..."         // [Optional] Risk notice — see below
   }
 }
 ```
+
+### Finding a word from a situation
+
+The optional `_meta.situations` array holds short descriptions of problems
+someone might have before they know a word. Search considers the first three
+entries and ignores empty strings, non-strings and strings over 240 UTF-8 bytes.
+A detailed match can include `matched_terms`, `matched_fields` and one
+`search_hint` drawn from the examples. A term can match a word form in the
+card. Read the card before relying on the result.
+
+An optional `_meta.see_also` entry asks a question about another word. Search
+checks the first three entries and shows distinct pairs only when the exact
+target handle exists in this library, differs from the source and still lists
+that question in its situations. For example, `Brakefade` describes a control
+losing effectiveness. A question about testing that control leads to
+`StopDrill`. The question contributes to the target’s search results only.
+
+These are untrusted navigation aids. They do not enter the definition hash,
+form graph edges, change a Claim or establish a fact. A peer can change them
+while keeping the same definition ID.
 
 ### The `caution` field
 
@@ -318,6 +358,16 @@ pairings are all implied, a v2 and a v3 workspace compute the same digest, but
 only the v3 one has checked the bindings, so strict mode halts when the
 peer's version differs. A presented hash with no declared version comes from a
 release that predates the declaration; strict mode reads it as v2.
+
+**Comparing a received ID.** If the sender includes a reference and a
+separate digest, both must agree with the local definition. The Python
+workspace recomputes a stored card's ID before returning a successful
+handshake or its invariants. A vocabulary or catalog handshake also
+checks each available definition against the stored bindings. A legacy
+index containing only IDs can compare those IDs alone. A root reported
+by `sema_root` describes the stored IDs. Use a strict handshake with the
+full reference, scheme for a root, and the sender's canonicalization.
+Agreement on IDs leaves permission, observations and behavior open.
 
 Normative cases, including the exchange that v2 cannot see and the rejected
 inputs, are published in

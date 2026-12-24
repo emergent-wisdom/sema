@@ -2,6 +2,7 @@ import json
 import unittest
 from unittest.mock import patch
 
+from sema.core.hashing import generate_sema_hash
 from sema.core.registry import (
     RegistryManager,
     get_configured_active_db,
@@ -54,8 +55,8 @@ class TestRegistryManager(unittest.TestCase):
                 "sema_ref": "Translate#123",  # Explicit sema_ref
                 "mechanism": "Convert {{source_content}} using {{protocol}}.",
                 "dependencies": {
-                    "accepts": {"source_content": "Datum#cce3"},
-                    "references": {"protocol": "Protocol#9e5e"},
+                    "accepts": {"source_content": "Datum"},
+                    "references": {"protocol": "Protocol"},
                 },
             },
             "Datum": {
@@ -137,13 +138,14 @@ class TestRegistryManager(unittest.TestCase):
         target handles as keys (e.g., 'message') instead of preserving the original
         placeholder names (e.g., 'user_request').
         """
+        message = {"handle": "Message", "mechanism": "A message."}
+        outcome = {"handle": "Outcome", "mechanism": "An outcome."}
+        for card in (message, outcome):
+            identity = generate_sema_hash(card)
+            card.update(sema_id=identity["full_id"], sema_ref=identity["reference"])
         mock_registry = {
-            "Message": {"handle": "Message", "sema_ref": "Message#047a", "mechanism": "A message."},
-            "Outcome": {
-                "handle": "Outcome",
-                "sema_ref": "Outcome#cd52",
-                "mechanism": "An outcome.",
-            },
+            "Message": message,
+            "Outcome": outcome,
             "CreationProtocol": {
                 "handle": "CreationProtocol",
                 "sema_ref": "CreationProtocol#ae0f",
@@ -153,11 +155,11 @@ class TestRegistryManager(unittest.TestCase):
                 "dependencies": {
                     "accepts": {
                         # Key is 'user_request', not 'message'
-                        "user_request": "sema:Message#mh:SHA-256:abc123"
+                        "user_request": message["sema_id"]
                     },
                     "yields": {
                         # Key is 'final_outcome', not 'outcome'
-                        "final_outcome": "sema:Outcome#mh:SHA-256:def456"
+                        "final_outcome": outcome["sema_id"]
                     },
                 },
             },
@@ -167,16 +169,37 @@ class TestRegistryManager(unittest.TestCase):
         pattern = self.manager.get_pattern("CreationProtocol")
 
         # Check mechanism
-        self.assertIn("Message#047a", pattern["mechanism"])
+        self.assertIn(message["sema_ref"], pattern["mechanism"])
         self.assertNotIn("{{user_request}}", pattern["mechanism"])
 
         # Check preconditions - the key issue from the bug report
-        self.assertIn("Message#047a received", pattern["preconditions"][0])
+        self.assertIn(message["sema_ref"] + " received", pattern["preconditions"][0])
         self.assertNotIn("{{user_request}}", pattern["preconditions"][0])
 
         # Check postconditions
-        self.assertIn("Outcome#cd52 Shipped", pattern["postconditions"][0])
+        self.assertIn(outcome["sema_ref"] + " Shipped", pattern["postconditions"][0])
         self.assertNotIn("{{final_outcome}}", pattern["postconditions"][0])
+
+    def test_substitution_preserves_unmatched_pins_instead_of_local_labels(self):
+        self.manager.registry = {
+            "Translate": {
+                "handle": "Translate",
+                "mechanism": "Convert {{input}} into {{output}}.",
+                "dependencies": {
+                    "accepts": {"input": "Datum#cce3"},
+                    "yields": {"output": "sema:Message#mh:SHA-256:abc123"},
+                },
+            },
+            "Datum": {"handle": "Datum", "stub": "456"},
+            "Message": {"handle": "Message", "sema_ref": "Message#047a"},
+        }
+        pattern = self.manager.get_pattern("Translate")
+        self.assertEqual(
+            pattern["mechanism"], "Convert Datum#cce3 into sema:Message#mh:SHA-256:abc123."
+        )
+        self.assertEqual(
+            pattern["dependencies"], self.manager.registry["Translate"]["dependencies"]
+        )
 
 
 def test_environment_override_is_the_only_active_database(tmp_path, monkeypatch):

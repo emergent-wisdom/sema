@@ -10,6 +10,7 @@ binds, and how many times, but not which placeholder each one fills.
 import copy
 import itertools
 import json
+import runpy
 from graphlib import TopologicalSorter
 from pathlib import Path
 
@@ -155,28 +156,24 @@ class TestTheLibraryUnderV3:
         """.split()
         )
         archive = REPO_ROOT / "verification" / "rattle"
-        changes = {
-            entry["handle"]: entry["compiled_ref"]
-            for entry in map(
-                json.loads, (archive / "definition-revisions.jsonl").read_bytes().splitlines()
-            )
-        }
+        # Undo both the profile review and the earlier reference migration.
+        # A current rule can name a different definition at either transition.
+        catalog = runpy.run_path(str(archive / "definition_history.py"))["compiler_catalog"]()
         v2, v3 = {}, {}
         # The first 617 records preserve the published order and binding.
-        with (archive / "variants.jsonl").open(encoding="utf-8") as file:
-            for row in itertools.islice(map(json.loads, file), 617):
-                handle = row["handle"]
-                card = library[handle]
-                history = [*card["_meta"].get("supersedes", []), card["sema_id"]]
-                released = changes.get(handle, row["variant"]["ref"])
-                index = history.index(released)
-                if handle in moved:
-                    assert index > 0, handle
-                    index -= 1
-                v2[handle] = pattern_hash_from_sema_id(history[index], expected_handle=handle)
-                v3[handle] = pattern_hash_from_sema_id(released, expected_handle=handle)
-                if card["sema_id"] == released:
-                    assert v2_digests[handle] == v2[handle], handle
+        for row in map(json.loads, catalog.splitlines()[:617]):
+            handle = row["handle"]
+            card = library[handle]
+            history = [*card["_meta"].get("supersedes", []), card["sema_id"]]
+            released = row["variant"]["ref"]
+            index = history.index(released)
+            if handle in moved:
+                assert index > 0, handle
+                index -= 1
+            v2[handle] = pattern_hash_from_sema_id(history[index], expected_handle=handle)
+            v3[handle] = pattern_hash_from_sema_id(released, expected_handle=handle)
+            if card["sema_id"] == released:
+                assert v2_digests[handle] == v2[handle], handle
         assert len(v2) == len(v3) == 617
         assert catalog_root(v2.items()) == (
             "40c2100ab60726f8ce39a993645efc80e2c9c3cdd6bdf89e0abc35e146418913"

@@ -323,6 +323,10 @@ mod tests {
             r#"{"minProperties":-1}"#,
             r#"{"exclusiveMinimum":false}"#,
             r#"{"enum":[1,1.0]}"#,
+            r#"{"const":"Re\u0301gle\u0301"}"#,
+            r#"{"enum":[{"status":"on  hold"}]}"#,
+            r#"{"properties":{"status ":true}}"#,
+            r#"{"required":["\tstatus"]}"#,
             r#"{"not":{"const":1e9999999999}}"#,
         ] {
             assert!(
@@ -330,6 +334,14 @@ mod tests {
                 "{schema}"
             );
         }
+    }
+
+    #[test]
+    fn canonical_schema_keeps_payload_strings_exact() {
+        let schema = r#"{"const":"Réglé"}"#;
+        assert!(valid(schema, r#""Réglé""#));
+        assert!(!valid(schema, r#""Re\u0301gle\u0301""#));
+        assert!(!valid(schema, r#""Réglé ""#));
     }
 
     #[test]
