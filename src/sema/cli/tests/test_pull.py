@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from sema.cli.main import update_db
+from sema.cli.main import undo_pull, update_db
 from sema.taxonomy_graph.graph_store import GraphStore, NodeType
 
 
@@ -1764,6 +1764,94 @@ class TestPullSupersessionCleanup(unittest.TestCase):
                 result = update_db(dry_run=dry_run)
             self.assertEqual(result["replaced_local"], ["Taken"])
             self.assertIn("you wrote", str(printed.call_args_list))
+
+    def _pull(self, **options):
+        """Pull from the upstream database and return the result with the printed text."""
+        with (
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+            patch("sema.cli.main.get_bundled_db_path", return_value=self.upstream_db),
+            patch("sema.cli.main.is_bundled_db", return_value=False),
+            patch("builtins.print") as printed,
+        ):
+            result = update_db(**options)
+        return result, "\n".join(str(call.args[0]) for call in printed.call_args_list if call.args)
+
+    def test_preview_names_your_words_that_change_or_go(self):
+        """The upgrade guide says to read the preview for these words."""
+        self._add(self.user_db, "Base", "The text before.")
+        self._add(self.user_db, "OldName")
+        for own, target in (("Mine", "Base"), ("MineToo", "Mine")):
+            ref = self._sema_id(self.user_db, target)
+            self._add(self.user_db, own, "Uses {{it}}.", deps={"references": {"it": ref}})
+        self._add(self.user_db, "Unrelated")
+        self._add(
+            self.upstream_db,
+            "Base",
+            "The text now.",
+            supersedes=[self._sema_id(self.user_db, "Base")],
+        )
+        self._add(self.upstream_db, "NewName", supersedes=[self._sema_id(self.user_db, "OldName")])
+
+        preview, text = self._pull(dry_run=True)
+        self.assertEqual(preview["cascaded_user"], ["Mine", "MineToo"])
+        for name in ("Mine", "MineToo", "OldName"):
+            self.assertRegex(text, rf"(?m)^    {name}\b")
+        self.assertNotIn("Unrelated", text)
+        self.assertIn("not in upstream stay: 3", text)
+
+        result, text = self._pull()
+        self.assertEqual(result["cascaded_user"], preview["cascaded_user"])
+        self.assertEqual(result["superseded_removed"], preview["superseded_removed"])
+        self.assertIn("3 local pattern(s) are not in upstream", text)
+
+    def test_an_older_source_is_named_as_such(self):
+        """A shared source that was not updated takes your words back a version."""
+        self._add(self.upstream_db, "Shared", "The text before.")
+        self._add(
+            self.user_db,
+            "Shared",
+            "The text now.",
+            supersedes=[self._sema_id(self.upstream_db, "Shared")],
+        )
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["earlier_version"], ["Shared"])
+            self.assertEqual(result["replaced_local"], [])
+            self.assertIn("The source is older", text)
+
+    def test_a_source_that_does_not_exist_is_refused(self):
+        self._add(self.user_db, "Mine")
+        missing = os.path.join(self.temp_dir, "typo.db")
+        for dry_run in (True, False):
+            result, _text = self._pull(source=missing, dry_run=dry_run)
+            self.assertFalse(result["success"])
+            self.assertIn("typo.db", result["error"])
+            self.assertFalse(os.path.exists(missing))
+
+    @unittest.skipIf(getattr(os, "geteuid", lambda: 1)() == 0, "root can write anyway")
+    def test_a_write_protected_database_is_refused_before_anything_happens(self):
+        self._add(self.user_db, "Mine")
+        self._add(self.upstream_db, "Alpha")
+        os.chmod(self.user_db, 0o444)
+        result, _text = self._pull()
+        self.assertIn("write-protected", result["error"])
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+        os.chmod(self.user_db, 0o644)
+        result, _text = self._pull()
+        self.assertTrue(result["success"])
+
+    def test_undo_keeps_a_copy_of_the_words_added_since(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        with (
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+            patch("sema.cli.main.is_bundled_db", return_value=False),
+        ):
+            self.assertTrue(undo_pull())
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

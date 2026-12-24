@@ -498,11 +498,24 @@ consumed by `--undo`; only one snapshot is kept (each successful pull with
 changes replaces the previous). A no-op pull does NOT overwrite the
 snapshot, so running `sema pull` twice in a row is safe.
 
+Undoing a pull also takes away every word that you added after it. The state
+before `--undo` is therefore kept as `<db>.undone`. A pull that was killed leaves
+its snapshot as `<db>.pull_bak`. The next pull stops and points to
+`sema pull --undo`, which restores the database from it.
+
 **Behavior contract**
 
 - **User-only patterns are never silently deleted.** Anything in your active
   DB that isn't in upstream stays put — with one explicit exception:
   supersession cleanup (below).
+- **Upstream wins a shared name.** If you wrote or changed a word that upstream
+  also has, the upstream card replaces yours. The preview and the result name
+  every such word, and `sema_pull` lists them in `replaced_local`. To keep your
+  text, save it with `sema show NAME --json > NAME.json` and add it under another
+  name. `--exclude NAME` leaves it in place, and upstream words that use this name
+  then link to your card.
+- **A source can be older.** If it still has versions that your cards replaced,
+  the pull takes these words back and says so (`earlier_version` in `sema_pull`).
 - **`_meta` is field-merged.** Upstream owns `path`, `tier`, `ring` and
   `supersedes`. Pull preserves local `caution` and additional `related`
   links. A dependency takes precedence over an old related link to the
@@ -563,7 +576,9 @@ CLI `--exclude` flags are unioned with the file.
 
 If you exclude a handle but keep your local copy, dependents resolve against
 your local (frozen) version. Useful when you've customized a pattern and
-want upstream changes to propagate everywhere except that one.
+want upstream changes to propagate everywhere except that one. Its text stays
+as it is. Its ID covers the words it uses, so the ID changes when one of them
+does.
 
 **Dependency safety**
 

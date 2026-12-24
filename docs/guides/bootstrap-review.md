@@ -216,7 +216,29 @@ On a copy of the bundled 0.11.0 database with no local edits, the preview
 adds 26 words and updates all 617. Of those, 599 change identity and
 18 change only metadata. A second pull has no work. `sema pull --undo`
 restores the last snapshot that changed the workspace. It does not roll
-back the Python package. Local edits or exclusions can change these counts.
+back the Python package. It also takes away words that you added after the
+pull. They stay in a copy next to the database, named `<db>.undone`. Local
+edits or exclusions can change these counts.
+
+Read the preview for your own words before you pull:
+
+* **A name can now be taken.** The release adds 26 words. If one of them has
+  the name of a word of yours, the new card replaces yours. Save your card with
+  `sema show NAME --json > NAME.json` and add it under another name after the
+  pull. `--exclude NAME` leaves it in place.
+* **Your words get new IDs** if they use a word that changed. Their text stays.
+  Tell the agents that hold the old ID.
+* **A word that `extends` a changed word stops the pull**, because it names the
+  exact earlier version of its parent. The message says what to do: save the card,
+  remove it with `sema apply --remove NAME` and pull. Then read the new parent.
+  If your word still holds, add it with
+  `sema apply --add NAME.json --retarget-extends`.
+* **A saved card with older links** can no longer be minted as it is.
+  `sema_validate` and `sema_mint` name the current ID for each link.
+  `sema apply` moves the links and names them. Read those words first.
+
+Update every installation that uses the same workspace, and restart its MCP
+server. A pull by 0.11.0 would take the workspace back to the earlier words.
 
 The [overlay rules](lifecycle.md#what-pull-does) matter here. In 0.11.0
 `Retry` already named `Backoff` as both a dependency and a related word.

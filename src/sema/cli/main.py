@@ -82,8 +82,11 @@ def _specialization_projection_errors(
     remove_handles: set[str] | None = None,
     retarget_extends: bool = False,
     migration_retargets: dict[str, str] | None = None,
-) -> tuple[list[str], list[str]]:
+) -> tuple[list[str], list[str], set[str]]:
     """Validate exact `extends` targets against a projected post-write corpus.
+
+    Returns the errors, the order of the projected corpus and the stored handles
+    that would get a new ID.
 
     The current GraphStore keeps one active version per handle. Recompute the
     projected ordinary Merkle cascade in memory so a parent update cannot make an
@@ -114,7 +117,7 @@ def _specialization_projection_errors(
     try:
         validation_order = topological_sort(projected_patterns)
     except ValueError as exc:
-        return [f"Dependency error: {exc}"], []
+        return [f"Dependency error: {exc}"], [], set()
 
     current_hashes = store.get_all_pattern_hashes()
     reidentified: dict[str, str] = {}
@@ -152,7 +155,7 @@ def _specialization_projection_errors(
             errors.append(f"Cannot hash projected pattern {handle}: {exc}")
 
     if errors:
-        return errors, validation_order
+        return errors, validation_order, set()
 
     moved = {
         handle
@@ -182,7 +185,7 @@ def _specialization_projection_errors(
                 "The current workspace has no historical store for that exact parent "
                 "version."
             )
-    return errors, validation_order
+    return errors, validation_order, moved
 
 
 def apply_changes(
@@ -444,7 +447,7 @@ def apply_changes(
     # unstaged parent can move through the ordinary dependency cascade.
     if add_patterns and not errors:
         staged_patterns = {pattern["handle"]: pattern for _path, pattern in add_patterns}
-        projection_errors, projected_order = _specialization_projection_errors(
+        projection_errors, projected_order, _moved = _specialization_projection_errors(
             store,
             staged_patterns,
             remove_handles=set(remove_handles),
@@ -906,6 +909,8 @@ def undo_pull() -> bool:
     """Restore the active DB from the pre-pull snapshot.
 
     A pull that was killed leaves its own snapshot behind. That one comes first.
+    Otherwise the database can hold words that were added after the pull, so its
+    present state is saved before it goes.
 
     Uses `sqlite3.Connection.backup()` to safely overwrite the live DB
     regardless of WAL state — a plain `cp` would leave an orphaned -wal
@@ -930,7 +935,11 @@ def undo_pull() -> bool:
         return False
 
     print(f"Restoring {target_db} from {previous_path}...")
+    undone_path = target_db + ".undone"
+    keep = previous_path.endswith(".pull_previous")
     try:
+        if keep:
+            _copy_database(target_db, undone_path)
         _copy_database(previous_path, target_db)
     except sqlite3.Error as e:
         # Locked DB / permission issue: preserve the snapshot for retry.
@@ -944,6 +953,8 @@ def undo_pull() -> bool:
     except OSError as e:
         print(f"⚠️  Database restored, but could not delete snapshot file: {e}")
     print("✅ Restored database to pre-pull state.")
+    if keep:
+        print(f"   What was there until now, with every word added since, is at {undone_path}.")
     return True
 
 
@@ -1018,7 +1029,7 @@ def update_db(
 
     Returns a structured dict with success flag, counts, full handle lists for
     each category (added/updated/skipped/cascaded_user/superseded_removed/
-    superseded_kept_orphan/upstream_removed/replaced_local),
+    superseded_kept_orphan/upstream_removed/replaced_local/earlier_version),
     vocabulary_root_before / vocabulary_root_after, and
     vocabulary_root_scheme. Successful previews
     and pulls report annotation_differences by field and handle, without
@@ -1044,6 +1055,7 @@ def update_db(
         "superseded_kept_orphan": [],
         "upstream_removed": [],
         "replaced_local": [],
+        "earlier_version": [],
         "vocabulary_root_before": None,
         "vocabulary_root_after": None,
         "vocabulary_root_scheme": SEMANTIC_ROOT_SCHEME,
@@ -1068,6 +1080,12 @@ def update_db(
     if not source_db:
         print("❌ No source database found.")
         outcome["error"] = "No source database found."
+        return outcome
+
+    if not os.path.isfile(source_db):
+        # SQLite would create an empty database there and find nothing to pull.
+        outcome["error"] = f"Source database not found: {source_db}"
+        print(f"❌ {outcome['error']}")
         return outcome
 
     if source_db == target_db:
@@ -1240,9 +1258,15 @@ def update_db(
 
     # A local word can share only its name with the upstream word. Earlier versions
     # of a word are on its `supersedes` list. Any other text is the user's own.
-    replaced_local = sorted(
+    # A source that was not updated yet can hold a version that the local card replaced.
+    earlier_version = sorted(
         handle
         for handle in existing - unchanged
+        if upstream_sema_ids[handle] in ((target_local_meta[handle] or {}).get("supersedes") or [])
+    )
+    replaced_local = sorted(
+        handle
+        for handle in existing - unchanged - set(earlier_version)
         if target_sema_ids[handle] != upstream_sema_ids[handle]
         and target_sema_ids[handle]
         not in (upstream_patterns[handle]["_meta"].get("supersedes") or [])
@@ -1252,6 +1276,14 @@ def update_db(
 
     def report_replaced() -> None:
         outcome["replaced_local"] = replaced_local
+        outcome["earlier_version"] = earlier_version
+        if earlier_version:
+            count = len(earlier_version)
+            names = ", ".join(earlier_version[:10]) + (", …" if count > 10 else "")
+            print(
+                f"⚠️  The source is older. It {'takes' if dry_run else 'took'} {count} "
+                f"{'word' if count == 1 else 'words'} back to an earlier version: {names}"
+            )
         if not replaced_local:
             return
         count = len(replaced_local)
@@ -1316,7 +1348,7 @@ def update_db(
         return outcome
 
     migration_retargets: dict[str, str] | None = {} if migrating_local_identities else None
-    specialization_errors, projected_order = _specialization_projection_errors(
+    specialization_errors, projected_order, moved = _specialization_projection_errors(
         target_store,
         upstream_patterns,
         migration_retargets=migration_retargets,
@@ -1341,8 +1373,6 @@ def update_db(
 
     if dry_run:
         print(f"\nWould apply {new_count + update_count} patterns in topological order.")
-        if upstream_removed:
-            print(f"User-only patterns (no longer in upstream): {len(upstream_removed)}")
 
         # Populate dry-run stats: added / updated splits, plus a supersedes
         # preview (pure analysis — no DB writes). This lets MCP callers decide
@@ -1373,9 +1403,23 @@ def update_db(
                         )
                     else:
                         outcome["superseded_removed"].append((local_handle, successors))
-            if outcome["superseded_removed"]:
-                removed_now = {handle for handle, _successors in outcome["superseded_removed"]}
-                outcome["upstream_removed"] = sorted(set(outcome["upstream_removed"]) - removed_now)
+        removed_now = {handle for handle, _successors in outcome["superseded_removed"]}
+        outcome["upstream_removed"] = sorted(set(outcome["upstream_removed"]) - removed_now)
+        outcome["cascaded_user"] = sorted(moved - upstream_patterns.keys() - removed_now)
+        if outcome["cascaded_user"]:
+            print("Your words that use a changed word get a new ID:")
+            for h in outcome["cascaded_user"]:
+                print(f"    {h}")
+        if outcome["superseded_removed"]:
+            print("Local words that upstream has replaced go away:")
+            for old_h, new_handles in outcome["superseded_removed"]:
+                print(f"    {old_h:<22} → {', '.join(new_handles)}")
+        if outcome["superseded_kept_orphan"]:
+            print("Local words that upstream has replaced stay, because your words use them:")
+            for old_h, new_handles, deps in outcome["superseded_kept_orphan"]:
+                print(f"    {old_h:<22} → {', '.join(new_handles)}  (used by: {', '.join(deps)})")
+        if outcome["upstream_removed"]:
+            print(f"Local words that are not in upstream stay: {len(outcome['upstream_removed'])}")
         if canonicalization_change is not None:
             outcome["canonicalization_after"] = (
                 canonicalization_change  # what the pull would record
@@ -1383,6 +1427,11 @@ def update_db(
         report_replaced()
         report_annotations()
         outcome["success"] = True
+        return outcome
+
+    if not os.access(target_db, os.W_OK):
+        outcome["error"] = f"The database is write-protected: {target_db}"
+        print(f"❌ {outcome['error']}")
         return outcome
 
     # Atomicity via SQLite's native backup API. Unlike `shutil.copy2`, this
@@ -1709,9 +1758,7 @@ def update_db(
         print("      3. Delete the dependent patterns if they're no longer needed.")
         print("    Then re-run `sema pull`.")
     if upstream_removed:
-        print(
-            f"ℹ️  Upstream removed {len(upstream_removed)} pattern(s); they remain locally as user patterns:"
-        )
+        print(f"ℹ️  {len(upstream_removed)} local pattern(s) are not in upstream. They stay:")
         for h in upstream_removed:
             print(f"    {h}")
     if orphan_subs_new > 0:

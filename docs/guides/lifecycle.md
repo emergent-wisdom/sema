@@ -264,6 +264,11 @@ pattern into the active DB. It does **not** wipe the target — it reconciles.
 
 - **User-only patterns are preserved.** If you've minted local patterns,
   pull won't touch them (unless they're explicitly superseded; see below).
+- **Upstream wins a shared name.** A new upstream word can have the name of a
+  word that you minted. The upstream card then replaces yours. The preview and
+  the result name every word of yours that this happens to. Save it first with
+  `sema show NAME --json > NAME.json` and add it under another name, or leave it
+  in place with `--exclude NAME`.
 - **Hash cascade flows automatically.** When an upstream pattern's hash
   changes, your local patterns that depend on it get re-hashed too. Their
   identity stays mathematically consistent with the new upstream.
@@ -319,6 +324,8 @@ the handle in `$XDG_CONFIG_HOME/sema/excluded` (defaults to
 The exclusion mechanism has an emergent property: **if you exclude a handle
 but keep your local copy, dependents resolve against the local (frozen)
 version.** This acts as a per-pattern version pin against upstream changes.
+The pin holds the text. The ID also covers the words that the pattern uses,
+so it changes when one of them does.
 
 ### Failure semantics
 
