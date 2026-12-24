@@ -13,6 +13,7 @@ from pathlib import Path
 from ..core.dependencies import get_dependencies_handles, topological_sort
 from ..core.registry import (
     RegistryManager,
+    definition_links,
     get_bundled_db_path,
     get_default_db_path,
     get_registered_db,
@@ -486,6 +487,10 @@ def apply_changes(
 
     # 2b. Remove patterns
     for handle in remove_handles:
+        if handle in add_handles:
+            # The new card takes this one's place below. Deleting it first would
+            # also delete the links that other patterns have to it.
+            continue
         node_id = remove_node_ids[handle]
         result = store.delete_node_cascade(node_id)
         if result.get("success"):
@@ -586,6 +591,10 @@ def _validate_pattern_file(file_path: Path) -> dict:
             "error": f"Validation failed for {file_path}: {'; '.join(val_errors)}",
             "data": None,
         }
+    try:
+        definition_links(data, data["handle"])
+    except ValueError as exc:
+        return {"error": f"Validation failed for {file_path}: {exc}", "data": None}
 
     return {"error": None, "data": data}
 

@@ -245,7 +245,10 @@ sema apply --add patterns/
 # Remove a pattern
 sema apply --remove <Handle>
 
-# Atomic add + remove (e.g., replacing a pattern)
+# Replace a word by a changed card with the same handle
+sema apply --add <path_to_json>
+
+# Atomic add + remove (e.g., a word that gets another name)
 sema apply --add NewPattern.json --remove OldPattern
 
 # Explicitly retarget `extends` on staged cards to current parent IDs
@@ -263,6 +266,15 @@ content store, which the current database does not yet provide.
 **Note:** `apply` refuses to modify the bundled (pip-installed) vocabulary — it
 is read-only and gets overwritten on upgrade. Run `sema build` + `sema use`
 first to create a writable project database.
+
+An ordinary link always follows the word that is active here. If a card names
+another version of it, apply says so, moves the link and writes the current ID
+into the file. Read that word before you keep the card. `--check` shows the same
+line and changes nothing:
+
+```
+  ↻ NoonVote names another version of Vote. Its links move to the version here. Read that version first.
+```
 
 **Validation:**
 - Patterns to remove must exist

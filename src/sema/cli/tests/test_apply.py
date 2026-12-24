@@ -215,6 +215,48 @@ class TestApplyCommand(unittest.TestCase):
         self.assertFalse(self._pattern_exists("OldName"))
         self.assertTrue(self._pattern_exists("NewName"))
 
+    def test_null_where_links_belong_is_an_error_in_the_card(self):
+        """`null` is no list of links. Say so instead of stopping with a traceback."""
+        for dependencies in (None, {"references": None}):
+            with self.subTest(dependencies):
+                file = self._create_pattern_file("Nully")
+                card = json.loads(file.read_text()) | {"dependencies": dependencies}
+                file.write_text(json.dumps(card))
+                result = _validate_pattern_file(file)
+                self.assertIn("Invalid dependencies of 'Nully'", result["error"])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_replacing_a_word_keeps_the_links_to_it(self, mock_db_path):
+        """A card can leave and return in one step. Words that use it still name it."""
+        mock_db_path.return_value = self.db_path
+        card = self._create_pattern_file("Greet")
+        self.assertTrue(apply_changes(add_files=[str(card)]))
+        user = Path(self.patterns_dir) / "Welcome.json"
+        pattern = json.loads(card.read_text())
+        pattern.update(
+            handle="Welcome",
+            mechanism="Start with {{greet}}.",
+            dependencies={"references": {"greet": pattern["sema_id"]}},
+        )
+        for key in ("sema_id", "sema_ref", "sema_stub"):
+            pattern.pop(key, None)
+        user.write_text(json.dumps(pattern))
+        self.assertTrue(apply_changes(add_files=[str(user)]))
+
+        for text in ("unchanged", "Say hello by name."):
+            with self.subTest(text):
+                changed = json.loads(card.read_text())
+                if text != "unchanged":
+                    changed["mechanism"] = text
+                card.write_text(json.dumps(changed))
+                self.assertTrue(apply_changes(remove_handles=["Greet"], add_files=[str(card)]))
+                store = GraphStore(self.db_path)
+                greet = json.loads(card.read_text())["sema_id"]
+                self.assertEqual(
+                    store.get_dependencies_from_edges("Welcome"),
+                    {"references": {"greet": greet}},
+                )
+
     @patch("sema.cli.main.get_default_db_path")
     def test_add_directory(self, mock_db_path):
         """Test adding all patterns from a directory."""
