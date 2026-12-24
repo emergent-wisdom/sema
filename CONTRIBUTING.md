@@ -202,6 +202,10 @@ release script.
    `publish.yml` → PyPI) → `mcp-publisher publish server.json`. Use
    `--dry-run` for a preview, `--yes` to skip prompts.
 
+Do both steps in one go. The Claude Code plugin on `main` starts the
+`semahash` version that its own files name. Between the merge and the upload
+to PyPI that version doesn't exist yet, and the plugin's server can't start.
+
 PyPI publishing is automated (trusted publishing via
 `.github/workflows/publish.yml` on GitHub release). The MCP Registry
 push requires a one-time `mcp-publisher login` (GitHub OAuth, cached).

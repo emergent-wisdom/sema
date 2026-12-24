@@ -80,10 +80,10 @@ code, Rattle rules and first-party documentation. Bootstrap releases
 include the MIT license alongside the archive. Earlier releases retain
 their terms. See [earlier contributions](CONTRIBUTING.md#earlier-contributions).
 
-The [latest manual review](docs/guides/bootstrap-review.md) revised
-524 of the previous candidate's 642 definitions directly. Another 78 IDs
-changed through dependencies. **599 of the 617 words published in
-0.11.0 have new IDs.** Keep prior definitions with durable agreements.
+After a [manual review](docs/guides/bootstrap-review.md) of the whole
+vocabulary, **599 of the 617 words published in 0.11.0 have new IDs.** Some
+of them changed only through a word that they use. Keep prior definitions
+with durable agreements.
 Check the exact references and renegotiate affected contexts. A strict
 catalog comparison with the old edition halts. The [profile history](verification/rattle/profile-revisions.jsonl)
 records revisions to each primary rule. The [Claims review](docs/guides/claims-review.md)
@@ -92,6 +92,27 @@ explains how to recheck a binding and reconstruct changed inputs.
 Rust and Rattle check the Draft 7 constraints used by the 120 Bootstrap data schemas.
 Python and Rust reject links listing the same dependency as a related
 word even when one uses a full ID or a short reference.
+
+A few answers changed for existing Python users:
+
+- Property names and literal values in a `data_schema` must be written the way
+  the hash reads them: in Unicode NFC, with single spaces and no line breaks.
+  Such a card is refused until it is. Its ID stays the same when you correct it.
+  `title`, `description` and `$comment` can run over several lines.
+- `sema_mint` now makes the checks of `sema_validate`. Each link needs the
+  current ID of its word, and a word can't build on a higher layer. If the
+  handle exists, the answer names the ID that the new card replaced.
+- `sema_validate` refuses a card whose `sema_id` doesn't fit its text.
+- `sema_lookup` with a reference and `/api/patterns/{id}/source` return the
+  stored card with full IDs. A reference to another version is an error, over
+  HTTP with status 409.
+- The answer to an older ID gives the current one in `full_sema_id`. It has no
+  `your_hash`, `canonical_hash` or `canonical_ref`.
+- A handshake on one word halts if `your_scheme` is anything but `mh:SHA-256`.
+- A search with a card ID checks that ID. A blank search finds nothing. Use
+  `sema_tree` to list the words of a layer or category.
+- `sema_resolve` stops if a linked word is missing or is another version than
+  the card names.
 
 The compact graph bundled with Python now tracks all 643 words and 1,556
 dependency and specialization links. The vocabulary workflow checks it
@@ -108,11 +129,30 @@ checks report drift without rewriting files.
 A stale local link could block the entire upgrade. `--dry-run` distinguishes
 metadata edits from unchanged cards. Python can also reopen published
 Bootstrap archives and installations from 0.5.0 through 0.11.0 despite
-three redundant navigation hints in those editions. Pull now identifies
+three redundant navigation hints in those editions, and the libraries that
+others built from them. Pull now identifies
 local cautions and related links that differ from upstream, including on
 cards whose hashes match. The CLI and MCP reports give the affected
 handles without copying the notes.
 See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
+
+`sema pull` tells you more before and after it writes. It names the words that
+you wrote or changed and that an upstream word of the same name replaces, your
+words that get a new ID, and words that an older source takes back. If one of
+your words `extends` a changed word, the refusal lists the steps that keep it.
+Ctrl+C restores the database instead of hanging. After a killed pull,
+`sema pull --undo` does. Undoing a pull keeps a copy of what you added since. A
+source file that doesn't exist and a write-protected database are refused at
+the start.
+
+`sema apply --remove NAME --add NAME.json` replaced a word but deleted the
+links that other words had to it. It now keeps them. `sema apply` also names the
+links that it moves to the current version of a word.
+
+A card with an empty `dependencies` field keeps the ID that it was given. A
+handle with a space or line break at its edge is refused, because it stopped the
+roots of the whole library. A refused write no longer locks the database until
+the server restarts.
 
 ## [0.11.0] - 2026-11-17
 

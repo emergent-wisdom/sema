@@ -253,12 +253,12 @@ with the current card before acting on it. The preview and the
 words even when a second pull skips every card.
 
 For historical replay, Python can also open a published Bootstrap ZIP or
-an existing installation from 0.5.0 through 0.11.0. These editions share
-three redundant hints. The reader matches the release name, version and
-archive digest, then omits those exact hints from its working copy of
-`Retry`, `PropheticQuorum` and `RecursionDive`. It checks every dependency,
-ID and both roots as usual. The original files stay untouched. Relabeling
-a new archive with an old version does not give it this treatment.
+an existing installation from 0.5.0 through 0.11.0. In these editions
+`Retry`, `PropheticQuorum` and `RecursionDive` name a dependency a second
+time as a related word. The reader omits such a repeated hint from its working
+copy, also in libraries that others built from these words. It checks every
+dependency, ID and both roots as usual. The original files stay untouched.
+A new card with a repeated hint is still refused.
 
 ## What was verified
 
