@@ -60,18 +60,22 @@ Never use empty arrays `[]`, empty objects `{}`, or `null` values. If a field ha
   unhashed, and it must not recurse into `data_schema`, where an empty construct can
   be legitimate JSON Schema — `"required": []` means "nothing is required" and is
   valid.
-* **Enforcement today is unreachable, not absent.**
-  `validate_empty_fields_recursive` in `src/sema/core/validator.py` implements the
-  check, but it sits in the legacy branch that runs only when `use_pydantic=False`;
-  the default path validates through Pydantic and never calls it. That is how a
+* **Enforcement is partial.** All agents reject an empty list and an empty
+  dependency category. All accept an empty `dependencies` object, although it
+  gives another ID than an absent one. Rust and Rattle also reject `null`. Python
+  still accepts `null` in `gloss`, `signature`, `parameters`, `data_schema` and the
+  four text lists. `validate_empty_fields_recursive` in
+  `src/sema/core/validator.py` would catch it, but only the legacy branch with
+  `use_pydantic=False` calls it. That is how a
   2026-07 review pass introduced three violations, setting `parameters` and
   `preconditions` to `None` to remove them rather than deleting the keys.
   Correcting those three cascaded to 56 files, which is the identity fork this rule
   is about.
-* Run over the corpus, the legacy check rejects exactly one pattern:
-  `TaskLifecycle`'s `_meta.related: []` — outside the scope defined above, and a
-  one-line fix. So enabling a correctly scoped check is close to free today, while
-  enabling the recursive one as written would eventually reject a valid schema.
+* Run over the corpus, the legacy check rejects three patterns, all outside the
+  scope defined above: `TaskLifecycle` for `_meta.related: []`, and
+  `ExecutionManifest` and `Summary` for empty values that their schemas exclude on
+  purpose. So a correctly scoped check would pass today, while the recursive one as
+  written rejects two valid schemas.
 * `scripts/audit/rule_adherence.py` reports violations in the meantime.
 * Removing a field that genuinely has no content is the right edit. Do it by
   deleting the key.
@@ -129,12 +133,15 @@ least one argument.
 
 **Valid Syntax Forms:**
 
-1. **Single Argument:** `Intent(Target)` (e.g., `Check(Nature)`)
-2. **Nested Arguments:** `Intent(Target(Subtarget))` (e.g., `Deep(Check(Proof))`)
-3. **Multiple Arguments:** `Intent(Target, Modifier)` (e.g., `Transform(Input, Output)`)
+1. **Single Argument:** `Intent(Target)` (e.g., `Deep(Discover)`)
+2. **Multiple Arguments:** `Intent(Target, Modifier)` (e.g., `Observe(System, RolloutManifest)`)
+
+Every name must also be a dependency key in snake case, here `observe`, `system`
+and `rollout_manifest`.
 
 **Forbidden:**
 
+* `"signature": ["Deep(Check(Proof))"]` — Nested form
 * `"signature": ["Check"]` — Bare name, no argument
 * `"signature": ["Trace", "Validate"]` — Two bare names
 * `"signature": ["Deep"]` — Even abstract intents need targets

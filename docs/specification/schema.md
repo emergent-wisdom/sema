@@ -9,12 +9,16 @@ decide which clauses apply and what evidence would establish them.
 ### Text in executable schemas
 
 JSON Schema compares property names and string literals exactly. Every
-key and string in `data_schema` must therefore already be in NFC with the
-whitespace spelling specified in Section 4. This applies recursively, including
-inside `const`, `enum` and `required`. If this representation would change
-the schema, reject it on admission and before use. Ask the author to choose
-a stable representation. Silently rewriting a literal could change the set
-of payloads it accepts.
+key and string in `data_schema`, apart from the notes below, must therefore
+already be in NFC with the whitespace spelling specified in Section 4. This
+applies recursively, including inside `const`, `enum` and `required`. If this
+representation would change the schema, reject it on admission and before use.
+Ask the author to choose a stable representation. Silently rewriting a literal
+could change the set of payloads it accepts.
+
+The notes `title`, `description` and `$comment` never decide whether a payload
+is valid. They can run over several lines and follow the standard
+normalization rules.
 
 For example, a schema can require the literal `"Réglé"`. The decomposed
 spelling `"Re\u0301gle\u0301"` in a payload fails that literal check.
@@ -63,8 +67,7 @@ and IDs of existing Bootstrap cards are unchanged.
   // 2. Signature: The Polymorphic Interface
   // Defines "What kind of thing is this?" for discovery.
   "signature": [
-    "Deep(Check(Proof))",  // Nested syntax allowed
-    "Gate(Flow)"
+    "ActiveTool(InputNoun)"  // Every name here is also a dependency key
   ],
 
   // 3. Mechanism: The Logic (Source Code)
@@ -88,7 +91,7 @@ and IDs of existing Bootstrap cards are unchanged.
   // accepts all of Draft 7.
   "data_schema": {
     "type": "object",
-    "properties": { ... } // JSON Schema or Zod definition
+    "properties": { ... } // JSON Schema (Draft 7)
   },
 
   // 7. Parameters: Identity Configuration (Control Plane)
@@ -185,9 +188,12 @@ The `signature` field declares the **Type Constructor** or **Functional Interfac
 
 ### Valid Syntax Forms
 
-* **Single Argument:** `Intent(Target)` → `Check(Nature)`
-* **Nested Arguments:** `Intent(Target(Subtarget))` → `Deep(Check(Proof))`
-* **Multiple Arguments:** `Intent(Target, Modifier)` → `Transform(Input, Output)`
+* **Single Argument:** `Intent(Target)` → `Deep(Discover)`
+* **Multiple Arguments:** `Intent(Target, Modifier)` → `Observe(System, RolloutManifest)`
+
+Every name must also be a dependency key in snake case. The second example
+needs `observe`, `system` and `rollout_manifest`. Nested forms such as
+`Deep(Check(Proof))` are rejected.
 
 ### The "Truth in Advertising" Rule
 
@@ -222,6 +228,10 @@ and `""` vs `[]` vs `{}`):
    cover stable interoperability cases, not every version-sensitive Unicode
    string. Fully version-independent normalization requires a future hash
    version with an explicit migration rule.
+
+   The Rust and Rattle agents use the data of Unicode 17.0. Python uses the
+   data of its interpreter, for example Unicode 15.0 in Python 3.12. Text gets
+   the same ID everywhere if every version involved already has its characters.
 2. **Primitives** (number/bool/null): `SHA-256("p:" + v2 primitive spelling)`.
    Null and booleans are `null`, `true`, and `false`. Integer tokens remain
    signed base-10 integers. Real tokens are finite IEEE 754 binary64 values and use

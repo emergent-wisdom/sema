@@ -44,8 +44,7 @@ the older `sema_id` in the new pattern's `_meta.supersedes`:
 {
   "handle": "PropheticQuorum",
   "_meta": {
-    "layer": "Society",
-    "category": "Coordination",
+    "path": ["Society", "Protocols"],
     "ring": 1,
     "tier": 1,
     "supersedes": [
@@ -132,8 +131,8 @@ Shipped:
 - The policy in this document.
 - A schema hook accepting `_meta.supersedes` as a valid optional list
   of `sema_id` strings, so patterns can record successor intent without
-  further schema work. Patterns use it: `PropheticQuorum` carries three
-  superseded versions.
+  further schema work. Patterns use it: `PropheticQuorum` lists every
+  earlier version of itself.
 - Exact, hashed specialization claims through `extends`. Apply never silently
   retargets them; in the current single-version workspace it fails before a
   parent change could strand a child, unless reviewed child cards are staged
