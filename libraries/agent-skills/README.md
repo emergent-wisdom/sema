@@ -78,8 +78,8 @@ leaving the normal active library unchanged.
 
 ## Provenance
 
-The local source was `sema-agent-skills/release/agent-skills-patterns-0.2.0.zip`
-from the November 25, 2026 catalog. The original schema 1 manifest implied
+The source was the archive `agent-skills-patterns-0.2.0.zip` from the catalog
+of November 25, 2026. Its original schema 1 manifest implied
 canonicalization v2. Each dependency alias already identifies its own target
 unambiguously, so v3 reproduces every ID and both roots. This rebuild writes
 a schema 2 manifest declaring v3 and reproduces the original ZIP byte for byte.

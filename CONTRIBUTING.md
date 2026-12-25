@@ -234,11 +234,12 @@ in this repository. Earlier releases retain their original terms. Existing
 to apply to copies received under those terms.
 
 Robin Oppenstam's earlier code contributions were already under MIT.
-His earlier prose in the [hook guide](hooks/README.md) and the
-[changelog](CHANGELOG.md) entries for the ref gate and `sema check`, and
-his documentation changes in the [audit refactor](https://github.com/emergent-wisdom/sema/commit/9851993d1009d125b36a065cb7b0ab91283c6e1c),
-retain their original [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-terms. These repository notes are separate from the Bootstrap library.
+Three earlier texts by the same author retain their original
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms: the prose in the
+[hook guide](hooks/README.md), the [changelog](CHANGELOG.md) entries for the
+ref gate and `sema check`, and the documentation changes in the
+[audit refactor](https://github.com/emergent-wisdom/sema/commit/9851993d1009d125b36a065cb7b0ab91283c6e1c).
+These repository notes are separate from the Bootstrap library.
 Git records the [original guide](https://github.com/emergent-wisdom/sema/commit/7cec8b927d55b0c1fa6d93adab6db78b2ee36df1),
 [ref-gate entry](https://github.com/emergent-wisdom/sema/commit/fb8e0bea854b00352431f13c7a13783f5f621dc2)
 and [subsequent updates](https://github.com/emergent-wisdom/sema/commit/11323d82b92681c35923626f296028e218efd5ea).
