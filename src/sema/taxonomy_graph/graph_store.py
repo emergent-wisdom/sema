@@ -963,7 +963,7 @@ class GraphStore:
         # that the card brings along may belong to the word it was made from.
         hash_fields = ("sema_id", "sema_ref", "sema_stub")
         stored_pattern = {
-            k: v
+            "_meta" if k == "meta" else k: v  # The schema takes both names.
             for k, v in solution.items()
             if k not in hash_fields and (k != "dependencies" or not v)
         }
@@ -971,7 +971,7 @@ class GraphStore:
         # Derive path + legacy layer/category from _meta. Path is canonical
         # post-0.2.0; layer/category are kept as derived fields on the node
         # metadata so existing queries/API routes keep working.
-        meta_block = solution.get("_meta", {}) or {}
+        meta_block = stored_pattern.get("_meta") or {}
         path_segments = list(meta_block.get("path") or [])
         if not path_segments:
             # Graceful fallback for pre-migration data: reconstruct a path

@@ -1,16 +1,20 @@
 """Tests for sema pull (topological DAG walk to update patterns)."""
 
+import io
+import json
 import os
 import shutil
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 
-from sema.cli.main import undo_pull, update_db
+from sema.cli.main import _verify_hashes, apply_changes, show_pattern, undo_pull, update_db
+from sema.core.registry import RegistryManager
 from sema.taxonomy_graph.graph_store import GraphStore, NodeType
 
 
@@ -1676,7 +1680,7 @@ class TestPullSupersessionCleanup(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
-    def _add(self, db, handle, mechanism="m", supersedes=None, deps=None, extends=None):
+    def _add(self, db, handle, mechanism="m", supersedes=None, deps=None, extends=None, path=None):
         store = GraphStore(db)
         store.embedding_service.get_embedding = lambda _text: np.zeros(384, dtype=np.float32)
         pat = {
@@ -1684,7 +1688,7 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             "mechanism": mechanism,
             "gloss": f"Gloss {handle}",
             "_meta": {
-                "path": ["Infrastructure", "Primitives"],
+                "path": path or ["Infrastructure", "Primitives"],
                 "ring": 0,
                 "tier": 1,
             },
@@ -1816,6 +1820,85 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         ref = {"references": {"middle": self._sema_id(self.user_db, "Middle")}}
         self._add(self.user_db, "Top", "Uses {{middle}}. Your text too.", deps=ref)
         self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], ["Base", "Top"])
+
+    def _lose_the_links_to(self, db, target):
+        """Do what `sema apply --remove NAME --add NAME.json` did to other words in 0.11.0."""
+        with closing(sqlite3.connect(db)) as conn:
+            conn.execute(
+                "DELETE FROM edges WHERE target_id = (SELECT id FROM nodes WHERE text = ?) "
+                "AND edge_type = 'REFERENCES'",
+                (target,),
+            )
+            conn.commit()
+
+    def test_words_that_lost_a_link_are_restored_or_named(self):
+        """The ID stays behind and no longer fits. Upstream only knows its own words."""
+        for db in (self.upstream_db, self.user_db):
+            self._add(db, "Base", "The same text.")
+            ref = {"references": {"it": self._sema_id(db, "Base")}}
+            self._add(db, "Theirs", "Uses {{it}}.", deps=ref)
+        self._add(self.user_db, "Mine", "Uses {{it}} too.", deps=ref)
+        self._lose_the_links_to(self.user_db, "Base")
+        self.assertEqual(sorted(_verify_hashes(self.user_db)), ["Mine", "Theirs"])
+
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertTrue(result["success"])
+            self.assertEqual(result["wrong_ids"], ["Mine"])
+            self.assertEqual(result["cascaded_user"], [])
+            self.assertEqual(result["updated"], ["Theirs"])
+            self.assertIn("1 of your words does not have the ID of its text: Mine", text)
+        self.assertEqual(_verify_hashes(self.user_db), ["Mine"])
+
+        # The way out that the message describes.
+        with (
+            patch("sema.cli.main.get_registry", lambda: RegistryManager(db_path=self.user_db)),
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+        ):
+            out, err = io.StringIO(), io.StringIO()
+            with self.assertRaises(SystemExit) as stop, redirect_stdout(out), redirect_stderr(err):
+                show_pattern("Mine", as_json=True)
+            self.assertEqual(stop.exception.code, 1)
+            self.assertIn("does not match its ID", err.getvalue())
+            card = json.loads(out.getvalue())
+            self.assertFalse({"sema_id", "sema_ref", "sema_stub"} & card.keys())
+            card["dependencies"] = ref
+            path = os.path.join(self.temp_dir, "Mine.json")
+            Path(path).write_text(json.dumps(card))
+            with redirect_stdout(io.StringIO()):
+                self.assertTrue(apply_changes(add_files=[path]))
+        self.assertEqual(_verify_hashes(self.user_db), [])
+        self.assertEqual(self._pull(dry_run=True)[0]["wrong_ids"], [])
+
+    def test_a_word_that_moved_above_yours_is_named(self):
+        """`sema apply` and `sema package` refuse such a word. A pull doesn't touch it."""
+        for handle in ("Moved", "Stays"):
+            self._add(self.user_db, handle)
+        self._add(self.user_db, "Above", path=["Mind", "Reasoning"])
+        for own, bucket, target in (
+            ("Uses", "composes_with", "Moved"),
+            ("Mentions", "references", "Moved"),
+            ("Already", "composes_with", "Above"),
+        ):
+            ref = self._sema_id(self.user_db, target)
+            self._add(self.user_db, own, "Uses {{it}}.", deps={bucket: {"it": ref}})
+        self._add(self.upstream_db, "Moved", path=["Mind", "Reasoning"])
+        self._add(self.upstream_db, "Stays")
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["layer_conflicts"], [["Uses", "Moved"]])
+            self.assertIn("Uses (Infrastructure) uses Moved (Mind)", text)
+            self.assertNotIn("Already (", text)
+        self.assertEqual(self._pull()[0]["layer_conflicts"], [])
+
+    def test_a_refused_word_is_saved_with_the_words_that_use_it(self):
+        """Removing it alone is refused, and the next message names the words that would go too."""
+        self._add(self.user_db, "Parent", "The text before.")
+        self._add(self.user_db, "Child", extends=self._sema_id(self.user_db, "Parent"))
+        self._add(self.upstream_db, "Parent", "The text now.")
+        result, text = self._pull()
+        self.assertFalse(result["success"])
+        self.assertIn("Do the same with the words that use it", text)
 
     def test_preview_names_your_words_that_change_or_go(self):
         """The upgrade guide says to read the preview for these words."""
@@ -1955,6 +2038,49 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         self.assertIn("locked", text)
         self.assertEqual(self._handles(self.user_db), {"Alpha", "Mine"})
         self.assertTrue(self._undo()[0])
+
+    def test_nothing_interferes_with_a_running_pull(self):
+        """An undo in the middle restored the old words, and the pull went on over them."""
+        from sema.core import mint
+
+        for handle in ("First", "Second", "Third"):
+            self._add(self.user_db, handle, "The text before.")
+            self._add(self.upstream_db, handle, "The text now.")
+        real, answers = mint.mint_pattern, []
+
+        def interrupted(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                answers.append(self._undo())
+                answers.append((self._pull()[0]["error"], ""))
+            return real(pattern, store, **options)
+
+        with patch("sema.core.mint.mint_pattern", interrupted):
+            result, text = self._pull()
+        self.assertTrue(result["success"])
+        self.assertEqual(answers[0][0], False)
+        self.assertIn("A pull is running", answers[0][1])
+        self.assertIn("Another pull is running", answers[1][0])
+        self.assertIn("snapshot saved", text)
+        self.assertEqual(_verify_hashes(self.user_db), [])
+        done, _text = self._undo()
+        self.assertTrue(done)
+        mechanisms = {
+            card["metadata"]["pattern"]["mechanism"]
+            for _, card in GraphStore(self.user_db).get_nodes_by_type(NodeType.PATTERN)
+        }
+        self.assertEqual(mechanisms, {"The text before."})
+
+    def test_a_removed_link_to_the_parent_is_a_change_of_yours(self):
+        for db in (self.user_db, self.upstream_db):
+            self._add(db, "Parent")
+            self._add(db, "Child", extends=self._sema_id(db, "Parent"))
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], [])
+        with closing(sqlite3.connect(self.user_db)) as conn:
+            conn.execute("DELETE FROM edges")
+            conn.execute("DELETE FROM nodes WHERE text = 'Child'")
+            conn.commit()
+        self._add(self.user_db, "Child")
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], ["Child"])
 
     def test_a_fragment_of_a_snapshot_does_not_block_the_way(self):
         """Sema 0.11.0 wrote straight to this file. A kill during the copy left a part."""

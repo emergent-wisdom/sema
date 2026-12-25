@@ -16,7 +16,7 @@ from threading import RLock
 from typing import Any
 
 from .actions import _compute_context_hash
-from .dependencies import validate_layer_direction
+from .dependencies import get_layer, get_layer_checked_handles, validate_layer_direction
 from .handshake import HandshakeMode, HandshakeVerdict, decide_handshake
 from .hashing import (
     CANONICALIZATION_V2,
@@ -344,7 +344,16 @@ class GraphWorkspace:
                     target = ref.removeprefix("sema:").partition("#")[0]
                     pattern_hash_from_sema_id(ref, expected_handle=target)
                     self._verified_id(self.registry.get(target, {}), target, ref)
-                validate_layer_direction({pattern["handle"]: pattern}, self.registry)
+                handle = pattern["handle"]
+                changed = {handle: pattern}
+                if handle in self.registry and get_layer(self.registry[handle]) != get_layer(
+                    pattern
+                ):
+                    # The words that use it may now stand below it.
+                    for user, card in self.registry.items():
+                        if handle in get_layer_checked_handles(card):
+                            changed.setdefault(user, card)
+                validate_layer_direction(changed, self.registry)
                 if "sema_id" in pattern:
                     identity["sema_id"] = self._verified_id(pattern, pattern["handle"])
         except ValueError as exc:

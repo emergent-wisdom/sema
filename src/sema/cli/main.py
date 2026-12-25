@@ -687,9 +687,19 @@ def show_pattern(handle, *, as_json=False):
     for literate-semantics use: 'give me the definition behind this inline ref'."""
     from ..core.workspace import GraphWorkspace
 
-    pattern = GraphWorkspace(registry_manager=get_registry()).lookup(handle, raw=as_json)
+    workspace = GraphWorkspace(registry_manager=get_registry())
+    pattern = workspace.lookup(handle, raw=as_json)
     if "error" in pattern:
         print(f"❌ {pattern['error']}", file=sys.stderr)
+        stored = workspace.registry.get(handle)
+        if as_json and stored:
+            # The word is here, but its text and its ID don't belong together. Its owner
+            # needs the text to correct it, and nobody may take it for the word of that ID.
+            print("   This is the stored text without its ID.", file=sys.stderr)
+            card = {
+                k: v for k, v in stored.items() if k not in ("sema_id", "sema_ref", "sema_stub")
+            }
+            print(json.dumps(card, ensure_ascii=False, indent=2))
         sys.exit(1)
     if as_json:
         print(json.dumps(pattern, ensure_ascii=False, indent=2, allow_nan=False))
@@ -910,6 +920,16 @@ def _is_whole_database(path: str) -> bool:
         return "locked" in str(error)
 
 
+def _pull_is_running(snapshot: str) -> bool:
+    """Say whether the pull that made this snapshot still runs. It holds the write lock."""
+    try:
+        with closing(sqlite3.connect(snapshot, timeout=0)) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+    except sqlite3.Error as error:
+        return "locked" in str(error)
+    return False
+
+
 def undo_pull() -> bool:
     """Restore the active DB from the pre-pull snapshot.
 
@@ -932,6 +952,9 @@ def undo_pull() -> bool:
         return False
 
     snapshots = [target_db + ".pull_bak", target_db + ".pull_previous"]
+    if os.path.isfile(snapshots[0]) and _pull_is_running(snapshots[0]):
+        print("❌ A pull is running. Undo it when it has finished.")
+        return False
     previous_path = next(filter(_is_whole_database, snapshots), None)
     if previous_path is None:
         print(f"❌ No previous pull snapshot at {snapshots[-1]}.")
@@ -1061,6 +1084,14 @@ def _words_with_own_text(store, published: dict[str, set[str]], pinned: set[str]
     return own
 
 
+def _fits_its_id(store, handle: str) -> bool:
+    """Say whether the stored text and links of a word give the ID that it has."""
+    with suppress(ValueError):
+        computed = store.compute_pattern_hash(store._get_pattern_content(handle))
+        return computed["hash"] == store.get_pattern_hash(handle)
+    return False
+
+
 def update_db(
     source: str = None,
     dry_run: bool = False,
@@ -1086,13 +1117,14 @@ def update_db(
 
     Returns a structured dict with success flag, counts, full handle lists for
     each category (added/updated/skipped/cascaded_user/superseded_removed/
-    superseded_kept_orphan/upstream_removed/replaced_local/earlier_version),
+    superseded_kept_orphan/upstream_removed/replaced_local/earlier_version/
+    wrong_ids/layer_conflicts),
     vocabulary_root_before / vocabulary_root_after, and
     vocabulary_root_scheme. Successful previews
     and pulls report annotation_differences by field and handle, without
     copying the contents of local notes.
     """
-    from ..core.dependencies import topological_sort
+    from ..core.dependencies import check_layer_direction, topological_sort
     from ..core.hashing import (
         SEMANTIC_ROOT_SCHEME,
         generate_sema_hash,
@@ -1114,6 +1146,8 @@ def update_db(
         "upstream_removed": [],
         "replaced_local": [],
         "earlier_version": [],
+        "wrong_ids": [],
+        "layer_conflicts": [],
         "vocabulary_root_before": None,
         "vocabulary_root_after": None,
         "vocabulary_root_scheme": SEMANTIC_ROOT_SCHEME,
@@ -1291,7 +1325,8 @@ def update_db(
                 names.append(handle)
         upstream_patterns[handle] = {**pattern, "_meta": merged}
         if upstream_sema_ids[handle] == target_sema_ids[handle] and merged == local:
-            unchanged.add(handle)
+            if _fits_its_id(target_store, handle):
+                unchanged.add(handle)
 
     def report_annotations() -> None:
         outcome["annotation_differences"] = annotation_differences
@@ -1310,7 +1345,8 @@ def update_db(
 
     def _own_text(card: dict) -> str | None:
         """Identify the text of a card, whatever versions its links name."""
-        card = {key: value for key, value in card.items() if key != "extends"}
+        if isinstance(card.get("extends"), str):
+            card = {**card, "extends": _exact_ref(clean_handle(card["extends"]), "0" * 64)}
         with suppress(ValueError):
             return generate_sema_hash(card, lambda _handle: "0" * 64)["hash"]
         return None
@@ -1365,6 +1401,48 @@ def update_db(
             "and add it under another name. With `--exclude NAME` it stays where it is, and "
             "upstream's words link to it."
         )
+
+    # Upstream can move a word above one of yours that uses it.
+    own = target_handles - upstream_patterns.keys()
+    local_cards = {
+        handle: target_store._get_pattern_content(handle, include_deps=True)
+        for handle in target_handles
+    }
+    layers_before, layers_after = (
+        check_layer_direction({handle: cards[handle] for handle in own}, cards)
+        for cards in (local_cards, {**local_cards, **upstream_patterns})
+    )
+    layer_conflicts = [entry for entry in layers_after if entry not in layers_before]
+
+    def words_with_wrong_ids(removed: set[str]) -> list[str]:
+        return sorted(h for h in own - removed if not _fits_its_id(target_store, h))
+
+    def report_own_words(removed: set[str]) -> None:
+        """Name words of the user that need a correction which a pull can't make."""
+        conflicts = sorted(entry for entry in layer_conflicts if entry[0] not in removed)
+        outcome["layer_conflicts"] = [[handle, used] for handle, _, used, _ in conflicts]
+        if conflicts:
+            print(
+                "⚠️  Upstream moved words to a higher layer than words of yours that use them. "
+                "`sema apply` and `sema package` refuse that:"
+            )
+            for handle, layer, used, its_layer in conflicts:
+                print(f"    {handle} ({layer}) uses {used} ({its_layer})")
+            print(
+                "    Move your word up with `sema categorize NAME --path LAYER/CATEGORY`, or name the "
+                "other word under `references`."
+            )
+        if names := outcome["wrong_ids"]:
+            does = (
+                "does not have the ID of its" if len(names) == 1 else "do not have the ID of their"
+            )
+            print(
+                f"⚠️  {len(names)} of your words {does} text: {', '.join(names)}\n"
+                "    Handshakes on such a word and on the whole library stop until you correct it. "
+                "A link can be missing, because 0.11.0 deleted the links to a word that `sema apply` "
+                "replaced. Save the card with `sema show NAME --json > NAME.json`, correct it and "
+                "run `sema apply --add NAME.json`."
+            )
 
     new_count = len(upstream_patterns) - len(existing)
     update_count = len(existing) - len(unchanged)
@@ -1424,7 +1502,8 @@ def update_db(
         way_out = (
             "To update and keep such a word, save it with `sema show NAME --json > NAME.json`, "
             "remove it with `sema apply --remove NAME` and pull. Then read its new parent. If the "
-            "word still holds, run `sema apply --add NAME.json --retarget-extends`."
+            "word still holds, run `sema apply --add NAME.json --retarget-extends`. Do the same "
+            "with the words that use it, in the same commands."
         )
         print(f"  {way_out}")
         outcome["error"] = "; ".join([*specialization_errors, way_out])
@@ -1469,7 +1548,9 @@ def update_db(
                         outcome["superseded_removed"].append((local_handle, successors))
         removed_now = {handle for handle, _successors in outcome["superseded_removed"]}
         outcome["upstream_removed"] = sorted(set(outcome["upstream_removed"]) - removed_now)
-        outcome["cascaded_user"] = sorted(moved - upstream_patterns.keys() - removed_now)
+        if not migrating_local_identities:  # A move gives every word a new ID.
+            outcome["wrong_ids"] = words_with_wrong_ids(removed_now)
+        outcome["cascaded_user"] = sorted((moved & own) - removed_now - set(outcome["wrong_ids"]))
         if outcome["cascaded_user"]:
             print("Your words that use a changed word get a new ID:")
             for h in outcome["cascaded_user"]:
@@ -1489,6 +1570,7 @@ def update_db(
                 canonicalization_change  # what the pull would record
             )
         report_replaced()
+        report_own_words(removed_now)
         report_annotations()
         outcome["success"] = True
         return outcome
@@ -1512,11 +1594,13 @@ def update_db(
         # Another pull is running, or one was killed before it could restore the
         # database. Don't overwrite the snapshot. It may be the only copy of the
         # state before that pull.
-        if _is_whole_database(backup_path):
+        if _pull_is_running(backup_path):
+            message = "Another pull is running. Try again when it has finished."
+        elif _is_whole_database(backup_path):
             message = (
-                f"An earlier pull did not finish. Its snapshot is at {backup_path}. If no "
-                "other pull is running, `sema pull --undo` restores the database from it and "
-                "keeps a copy of the present state."
+                f"An earlier pull did not finish. Its snapshot is at {backup_path}. "
+                "`sema pull --undo` restores the database from it and keeps a copy of the "
+                "present state."
             )
         else:
             message = (
@@ -1536,6 +1620,9 @@ def update_db(
         Path(partial_path).unlink(missing_ok=True)
         _copy_database(target_db, partial_path)
         os.replace(partial_path, backup_path)
+        # The lock ends with this process, even if it is killed.
+        snapshot_lock = sqlite3.connect(backup_path)
+        snapshot_lock.execute("BEGIN IMMEDIATE")
     except (sqlite3.Error, OSError) as e:
         print(f"❌ Could not create pre-pull backup (is the database locked?): {e}")
         with suppress(OSError):
@@ -1734,6 +1821,7 @@ def update_db(
         gc.collect()
         try:
             _copy_database(backup_path, target_db)
+            snapshot_lock.close()
             os.remove(backup_path)
             print("✅ Target DB restored from backup.")
         except (Exception, KeyboardInterrupt) as rollback_err:
@@ -1755,6 +1843,7 @@ def update_db(
             print("   Your database may be in an inconsistent state.")
             print(f"   Your pre-pull backup is preserved at: {backup_path}")
             print("   To restore the database from it, run `sema pull --undo`.")
+        snapshot_lock.close()
         if failed:
             for h, errs in failed[:5]:
                 print(f"    {h}: {'; '.join(errs)}")
@@ -1776,6 +1865,7 @@ def update_db(
         or superseded_removed
         or canonicalization_change is not None
     )
+    snapshot_lock.close()
     try:
         if has_changes:
             previous_path = target_db + ".pull_previous"
@@ -1899,6 +1989,12 @@ def update_db(
             )
 
     report_replaced()
+    removed_now = {handle for handle, _successors in superseded_removed}
+    target_store._read()  # Another program can have added a word meanwhile.
+    own = {data["text"] for _, data in target_store.get_nodes_by_type(NodeType.PATTERN)}
+    own -= upstream_patterns.keys()
+    outcome["wrong_ids"] = words_with_wrong_ids(removed_now)
+    report_own_words(removed_now)
     print(
         f"\n✅ Pull complete. {len(added)} added, {len(updated)} updated, {len(skipped)} unchanged."
     )

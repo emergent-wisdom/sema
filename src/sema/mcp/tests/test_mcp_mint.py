@@ -81,6 +81,32 @@ def test_hard_links_cannot_point_to_a_higher_layer(cards):
         assert mint(linked(council, kind))["success"] is True
 
 
+def test_a_word_cannot_move_above_the_words_that_use_it(cards):
+    assert mint(linked(cards["Gate"]["sema_id"], "accepts"))["success"] is True
+    above = word("Gate", "Open the gate after a vote.", "Society", "Governance")
+    answer = mint(above)
+    assert answer["success"] is False
+    assert "'Door' (Physics) cannot depend on 'Gate' (Society)" in answer["errors"][0]
+    assert cards["Gate"]["mechanism"] == "Open the gate on a signal."
+    assert mint(linked(cards["Gate"]["sema_id"], "references"))["success"] is True
+    assert mint(above)["success"] is True
+
+
+def test_the_short_name_of_the_metadata_counts_too(cards):
+    """The schema reads `meta` as `_meta`. The layer check didn't, and the word had no layer."""
+
+    def shortened(card):
+        return {"meta" if key == "_meta" else key: value for key, value in card.items()}
+
+    refused = mint(shortened(linked(cards["Council"]["sema_id"], "accepts")))
+    assert refused["success"] is False and "Layer direction violation" in refused["errors"][0]
+    card = linked(cards["Gate"]["sema_id"])
+    assert mint(shortened(card))["sema_id"] == generate_sema_hash(card)["full_id"]
+    stored = server.REGISTRY_MGR.registry["Door"]
+    assert (stored["_meta"], stored["sema_layer"]) == (card["_meta"], "Physics")
+    assert "meta" not in stored
+
+
 def test_the_answer_names_a_word_that_was_replaced(cards):
     first = mint(word("Door", "Pass."))
     assert first["message"] == "Pattern 'Door' minted successfully."

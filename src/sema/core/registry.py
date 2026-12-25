@@ -134,6 +134,13 @@ def _write_db_registry(dbs: dict[str, object]) -> None:
         raise
 
 
+def _default_name(path: str) -> str:
+    """Name a database after its file. A copy that a pull left keeps its whole name."""
+    file = Path(path)
+    copies = (".pull_bak", ".pull_previous", ".undone", ".damaged")
+    return file.name if file.suffix in copies else file.stem
+
+
 def _record_for_path(path: str, info: object) -> dict | None:
     """Return a normalized copy of a path-keyed registry record."""
     if not isinstance(info, dict):
@@ -141,7 +148,8 @@ def _record_for_path(path: str, info: object) -> dict | None:
     resolved = str(Path(path).expanduser().resolve())
     record = dict(info)
     record["path"] = resolved
-    record.setdefault("name", Path(resolved).stem)
+    if record.get("name") in (None, Path(resolved).stem):
+        record["name"] = _default_name(resolved)
     return record
 
 
@@ -158,7 +166,7 @@ def register_db(path: str, name: str | None = None):
     if name:
         record["name"] = name
     elif not record.get("name"):
-        record["name"] = Path(resolved).stem
+        record["name"] = _default_name(resolved)
     record["path"] = resolved
     dbs[resolved] = record
     _write_db_registry(dbs)

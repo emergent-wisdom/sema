@@ -331,8 +331,9 @@ so it changes when one of them does.
 
 The pull is atomic via SQLite's native backup API
 (`sqlite3.Connection.backup()`). The active DB is snapshotted before the
-loop; on any failure the snapshot is restored. There is no partial-apply
-state.
+loop; on any failure the snapshot is restored. Only a pull that is killed
+leaves a half-changed database. The next pull then stops, and
+`sema pull --undo` brings back the state from before.
 
 A pre-flight pruning step skips upstream patterns whose dependencies are
 missing from both the target DB and the upstream batch. This prevents the

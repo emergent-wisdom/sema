@@ -6,6 +6,7 @@ from sema.core.hashing import generate_sema_hash
 from sema.core.registry import (
     RegistryManager,
     get_configured_active_db,
+    get_registered_db,
     list_dbs,
     register_db,
     set_active_db,
@@ -221,6 +222,22 @@ def test_environment_override_is_the_only_active_database(tmp_path, monkeypatch)
         databases = list_dbs()
 
     assert [database["name"] for database in databases if database["active"]] == ["overridden"]
+
+
+def test_a_copy_that_a_pull_leaves_keeps_its_whole_name(tmp_path, monkeypatch):
+    """Named after its stem, it took the place of the database in `sema use my.db`."""
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+    database, copy = tmp_path / "my.db", tmp_path / "my.db.undone"
+    for path in (database, copy):
+        path.touch()
+        register_db(str(path))
+    assert get_registered_db("my")["path"] == str(database.resolve())
+    assert get_registered_db("my.db") is None
+    assert get_registered_db("my.db.undone")["path"] == str(copy.resolve())
+
+    records = tmp_path / "config/sema/databases.json"  # As 0.11.0 wrote it.
+    records.write_text(records.read_text().replace('"my.db.undone"', '"my.db"'))
+    assert get_registered_db("my.db") is None
 
 
 def test_registry_and_active_database_honor_xdg_config_home(tmp_path, monkeypatch):

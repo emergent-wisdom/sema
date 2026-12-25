@@ -232,10 +232,21 @@ Read the preview for your own words before you pull:
   exact earlier version of its parent. The message says what to do: save the card,
   remove it with `sema apply --remove NAME` and pull. Then read the new parent.
   If your word still holds, add it with
-  `sema apply --add NAME.json --retarget-extends`.
+  `sema apply --add NAME.json --retarget-extends`. Do the same with the words that
+  use it, in the same commands.
+* **A word can now stand above yours.** Nine words moved to a higher layer, among
+  them `Greet` and `HumanApprove`. `sema apply` and `sema package` refuse a lower
+  word that builds on one. The pull goes through and names the pairs. Move your
+  word up with `sema categorize NAME --path LAYER/CATEGORY`, or name the other
+  one under `references`.
+* **A word of yours can already have the wrong ID.** When `sema apply` in 0.11.0
+  replaced a word, it deleted the links that other words had to it. The preview
+  names your words whose text no longer gives their ID, and says how to correct
+  them. Handshakes on them stop until then.
 * **A saved card with older links** can no longer be minted as it is.
-  `sema_validate` and `sema_mint` name the current ID for each link.
-  `sema apply` moves the links and names them. Read those words first.
+  `sema_validate` and `sema_mint` stop at the first such link and name its current
+  ID. `sema apply --check --add NAME.json` names them all, also links to your own
+  words. Read those words first. Without `--check` it moves the links.
 
 Update every installation that uses the same workspace, and restart its MCP
 server. A pull by 0.11.0 would take the workspace back to the earlier words.

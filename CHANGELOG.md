@@ -138,13 +138,19 @@ See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110
 
 `sema pull` tells you more before and after it writes. It names the words that
 you wrote or changed and that an upstream word of the same name replaces, your
-words that get a new ID, and words that an older source takes back. If one of
-your words `extends` a changed word, the refusal lists the steps that keep it.
-Ctrl+C restores the database instead of hanging. After a killed pull,
-`sema pull --undo` does. Undoing keeps a copy of the present state, with every
-word that you added since, and works when the database is missing or damaged. A
-source file that doesn't exist and a write-protected database are refused at
-the start.
+words that get a new ID, and words that an older source takes back. It also names
+your words that now build on a word in a higher layer, and those whose ID doesn't
+belong to their text. If one of your words `extends` a changed word, the refusal
+lists the steps that keep it. Ctrl+C restores the database instead of hanging.
+After a killed pull, `sema pull --undo` does. Undoing keeps a copy of the present
+state, with every word that you added since, and works when the database is
+missing or damaged. It is refused while a pull runs. A source file that doesn't
+exist and a write-protected database are refused at the start. An upstream word
+whose stored links were lost is restored even if its ID looks right.
+
+A copy that a pull leaves, such as `my.db.undone`, keeps its whole name when you
+open it with `sema use`. Before, it was called `my.db`, and `sema use my.db` then
+opened the copy instead of the database.
 
 `sema apply --remove NAME --add NAME.json` replaced a word but deleted the
 links that other words had to it. It now keeps them. `sema apply` also names the

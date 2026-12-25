@@ -505,7 +505,8 @@ before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
 pull that was killed leaves its snapshot as `<db>.pull_bak`. The next pull stops
 and points to `sema pull --undo`, which restores the database from it and keeps
 `<db>.undone` in the same way. If the database is missing or can't be read,
-`--undo` restores it too, and moves a damaged file to `<db>.damaged`.
+`--undo` restores it too, and moves a damaged file to `<db>.damaged`. While a
+pull runs, `--undo` and a second pull stop and say so.
 
 **Behavior contract**
 
@@ -532,12 +533,21 @@ and points to `sema pull --undo`, which restores the database from it and keeps
   `annotation_differences.related`. Both fields are outside the roots.
 - **Hash cascade is automatic.** When an upstream pattern's hash changes,
   your local patterns that depend on it get re-hashed too.
+- **A pull can't correct your own words.** The preview and the result name the
+  ones that need it. `layer_conflicts` in `sema_pull` pairs a word of yours with
+  a word that upstream moved to a higher layer. Move yours up with
+  `sema categorize NAME --path LAYER/CATEGORY`, or name the other word under
+  `references`. `wrong_ids` lists words whose ID doesn't belong to their text.
+  `sema apply` in 0.11.0 could cause that, because it deleted the links to a word
+  that it replaced. `sema show NAME --json` prints such a text without an ID and
+  reports an error. Correct it and run `sema apply --add NAME.json`.
 - **Atomic.** The active DB is snapshotted via `sqlite3.Connection.backup()`
   before the loop. Any failure during the pull restores the snapshot — no
   half-applied state.
-- **Fast-path skip.** Preview and execution both skip a card when its
-  stored `sema_id` and its merged metadata match. A metadata-only edit
-  appears under `updated` even if the definition keeps its ID.
+- **Fast-path skip.** Preview and execution both skip a card when it has
+  upstream's `sema_id`, its stored text gives that ID and its merged metadata
+  match. A metadata-only edit appears under `updated` even if the definition
+  keeps its ID.
 
 **Supersession cleanup**
 
