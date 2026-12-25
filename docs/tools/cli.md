@@ -552,9 +552,11 @@ restores the snapshot and keeps `<db>.undone` in the same way. Otherwise the pul
 made all of its changes or none, so delete the file and pull again.
 
 If the database is missing or can't be read, `--undo` restores it too, and moves a
-damaged file to `<db>.damaged`. While a pull or an `--undo` runs, another one
-stops and says so. An `--undo` also stops if any other program is just writing to
-the database.
+damaged file to `<db>.damaged`. While a pull runs, a second pull or an `--undo`
+stops and says so. While an `--undo` runs, a second one stops, and a pull stops or
+waits for its end. An `--undo` also stops if any other program is just writing to
+the database. If you have switched the database to WAL mode, it stops as long as
+another program has it open.
 
 **Behavior contract**
 
