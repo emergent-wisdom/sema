@@ -3,6 +3,7 @@
 import io
 import json
 import os
+import sqlite3
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -505,6 +506,89 @@ class TestApplyCommand(unittest.TestCase):
             if edge.get("edge_type") == EdgeType.REFERENCES
         ]
         self.assertEqual(len(reference_edges), 1)
+
+    def _stored_handles(self) -> set[str]:
+        store = GraphStore(self.db_path, enable_embeddings=False)
+        return {data["text"] for _, data in store.get_nodes_by_type(NodeType.PATTERN)}
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_card_made_from_another_word_gets_its_own_id(self, mock_db_path):
+        mock_db_path.return_value = self.db_path
+        keep, drop = self._create_pattern_file("KeepMe"), self._create_pattern_file("DropMe")
+        self.assertTrue(apply_changes(add_files=[str(keep), str(drop)]))
+        card = json.loads(keep.read_text())
+        copy = Path(self.patterns_dir) / "Variant.json"
+        copy.write_text(json.dumps({**card, "handle": "Variant", "mechanism": "Another one."}))
+
+        self.assertTrue(apply_changes(remove_handles=["DropMe"], add_files=[str(copy)]))
+
+        self.assertEqual(self._stored_handles(), {"KeepMe", "Variant"})
+        stored = json.loads(copy.read_text())["sema_id"]
+        self.assertTrue(stored.startswith("sema:Variant#mh:SHA-256:"))
+        self.assertNotEqual(stored.split("#")[1], card["sema_id"].split("#")[1])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_run_notices_that_another_one_changed_a_word(self, mock_db_path):
+        """It computed its IDs from the old text of the word."""
+        mock_db_path.return_value = self.db_path
+        base = self._create_pattern_file("Base")
+        self.assertTrue(apply_changes(add_files=[str(base)]))
+        uses = {"references": {"base": make_sema_id("Base")}}
+        user = self._create_pattern_file("User", mechanism="Uses {{base}}.", deps=uses)
+        other = self._create_pattern_file("Base", mechanism="Another text.")
+        from sema.cli.main import _verify_hashes
+
+        started = GraphStore.transaction
+
+        def late(store):
+            with patch.object(GraphStore, "transaction", started), redirect_stdout(io.StringIO()):
+                self.assertTrue(apply_changes(add_files=[str(other)]))
+            return started(store)
+
+        out = io.StringIO()
+        with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
+            result = apply_changes(add_files=[str(user)])
+        self.assertFalse(result)
+        self.assertIn("Another program changed this library", out.getvalue())
+        self.assertEqual(self._stored_handles(), {"Base"})
+
+        # The other way round it only has to find the new word that uses this one.
+        base = self._create_pattern_file("Base", mechanism="A third text.")
+        other = user
+        with patch.object(GraphStore, "transaction", late):
+            self.assertTrue(apply_changes(add_files=[str(base)]))
+        self.assertEqual(self._stored_handles(), {"Base", "User"})
+        self.assertEqual(_verify_hashes(self.db_path), [])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_run_that_fails_half_way_changes_nothing(self, mock_db_path):
+        mock_db_path.return_value = self.db_path
+        drop = self._create_pattern_file("DropMe")
+        self.assertTrue(apply_changes(add_files=[str(drop)]))
+        first, second = self._create_pattern_file("First"), self._create_pattern_file("Second")
+        before = [path.read_bytes() for path in (first, second)]
+        from sema.core.mint import MintResult, mint_pattern
+
+        def refused(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                return MintResult(success=False, handle="Second", errors=["refused"])
+            return mint_pattern(pattern, store, **options)
+
+        def broken(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                raise sqlite3.OperationalError("disk I/O error")
+            return mint_pattern(pattern, store, **options)
+
+        for failure in (refused, broken):
+            out = io.StringIO()
+            with patch("sema.core.mint.mint_pattern", failure), redirect_stdout(out):
+                result = apply_changes(
+                    remove_handles=["DropMe"], add_files=[str(first), str(second)]
+                )
+            self.assertFalse(result)
+            self.assertIn("Nothing was changed.", out.getvalue())
+            self.assertEqual(self._stored_handles(), {"DropMe"})
+            self.assertEqual([path.read_bytes() for path in (first, second)], before)
 
 
 class TestValidatePatternFile(unittest.TestCase):

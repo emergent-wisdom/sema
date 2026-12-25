@@ -147,8 +147,15 @@ class GraphStore:
         # hundreds of times per run). Maintained by create_node,
         # delete_node_cascade, merge_nodes, and execute_transaction.
         self._handle_to_id: dict[str, str] = {}
+        self._transaction: sqlite3.Connection | None = None
         self._init_tables()
         self._migrate_schema()
+        self._read()
+
+    def _read(self):
+        """Read the stored graph into memory, in place of what is there."""
+        self.graph.clear()
+        self._handle_to_id.clear()
         self._load_graph()
         self.canonicalization = self._load_canonicalization()
         self._restore_empty_dependencies()
@@ -176,7 +183,8 @@ class GraphStore:
         write path must come through here, or dangling-edge protection
         is silently off (which is how it shipped for months).
         """
-        conn = sqlite3.connect(self.db_path)
+        # Another program can hold the lock for as long as a whole `sema apply` takes.
+        conn = sqlite3.connect(self.db_path, timeout=60)
         conn.execute("PRAGMA foreign_keys = ON")
         return conn
 
@@ -186,9 +194,45 @@ class GraphStore:
 
         A failed write that stays open locks the database for every later one.
         """
+        if self._transaction is not None:
+            yield self._transaction
+            return
         with closing(self._connect()) as conn:
             yield conn
             conn.commit()
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        """Keep all writes of the block, or none of them if it raises.
+
+        Other programs can't write meanwhile. The block computes IDs from the graph in
+        memory. Words that another program added since then are read first. If one was
+        changed or removed, the block doesn't start. After an exception the graph still
+        holds the lost writes. Open the store again then.
+        """
+        with closing(self._connect()) as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            rows = conn.execute(
+                "SELECT metadata FROM nodes WHERE node_type = ?", (NodeType.PATTERN.value,)
+            )
+            stored = [json.loads(metadata) for (metadata,) in rows]
+            known = [data["metadata"] for _, data in self.get_nodes_by_type(NodeType.PATTERN)]
+            before, now = (
+                {(entry.get("pattern") or {}).get("sema_id") for entry in entries}
+                for entries in (known, stored)
+            )
+            if before - now:
+                raise sqlite3.OperationalError(
+                    "Another program changed this library meanwhile. Run the command again."
+                )
+            if now - before:
+                self._read()
+            self._transaction = conn
+            try:
+                yield conn
+                conn.commit()
+            finally:
+                self._transaction = None
 
     def _init_tables(self):
         """Create database tables if they don't exist."""
@@ -915,8 +959,14 @@ class GraphStore:
 
         # Create a copy of solution WITHOUT dependencies for storage
         # Dependencies are stored as edges only (Merkle DAG design). An empty
-        # field has no edges, but the ID covers it.
-        stored_pattern = {k: v for k, v in solution.items() if k != "dependencies" or not v}
+        # field has no edges, but the ID covers it. The ID is computed below. One
+        # that the card brings along may belong to the word it was made from.
+        hash_fields = ("sema_id", "sema_ref", "sema_stub")
+        stored_pattern = {
+            k: v
+            for k, v in solution.items()
+            if k not in hash_fields and (k != "dependencies" or not v)
+        }
 
         # Derive path + legacy layer/category from _meta. Path is canonical
         # post-0.2.0; layer/category are kept as derived fields on the node
@@ -950,8 +1000,8 @@ class GraphStore:
                 # now reject that state, so the vocabulary would be unavailable
                 # for handshakes until repaired. Carrying the prior identity
                 # preserves a complete, stale-but-detectable snapshot instead.
-                for hash_field in ("sema_id", "sema_ref", "sema_stub"):
-                    if hash_field not in stored_pattern and hash_field in previous_pattern:
+                for hash_field in hash_fields:
+                    if hash_field in previous_pattern:
                         stored_pattern[hash_field] = previous_pattern[hash_field]
 
                 data["metadata"]["pattern"] = stored_pattern

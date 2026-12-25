@@ -148,7 +148,10 @@ the start.
 
 `sema apply --remove NAME --add NAME.json` replaced a word but deleted the
 links that other words had to it. It now keeps them. `sema apply` also names the
-links that it moves to the current version of a word.
+links that it moves to the current version of a word. A run that fails or is
+stopped now changes nothing. Before, a word that it had already removed was lost.
+A card made from another word no longer fails because it still carries that
+word's ID.
 
 A card with an empty or null `dependencies` field keeps the ID that it was given. A
 handle with a space or line break at its edge is refused, because it stopped the

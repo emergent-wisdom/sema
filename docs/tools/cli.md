@@ -17,7 +17,7 @@ pip install -e ".[full]"
 ## Features
 
 *   **Strict Validation:** Enforces "Truth in Advertising" (dependencies must be used in text), Schema rules, and Taxonomy constraints.
-*   **Atomic Operations:** Validates everything before making any changes.
+*   **Atomic Operations:** Validates everything before making any changes, then makes all of them or none.
 *   **Dependency Checking:** Prevents removing patterns that are still in use.
 
 ## Commands
@@ -233,7 +233,9 @@ sema root --short
 
 ### apply - Atomic Add/Remove
 
-The `apply` command performs atomic add and remove operations. All changes are validated before execution.
+The `apply` command performs atomic add and remove operations. All changes are
+validated before execution. A run that fails or is stopped leaves the library and
+the card files as they were.
 
 ```bash
 # Add a pattern

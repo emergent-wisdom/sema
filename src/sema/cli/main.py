@@ -189,6 +189,54 @@ def _specialization_projection_errors(
     return errors, validation_order, moved
 
 
+class _NotApplied(Exception):
+    """One step of `sema apply` was refused, so none of its steps may stay."""
+
+
+def _add_staged_cards(store, staged: list[tuple], retarget_extends: bool) -> None:
+    """Mint the staged cards in their order and bring every reference in them up to date."""
+    from ..core.hashing import resolve_dependencies_to_sema_ids, resolve_ref_to_sema_id
+    from ..core.mint import mint_pattern
+
+    # Children explicitly retargeted by this invocation. Merely staging a card
+    # does not authorize changing which immutable parent definition it extends.
+    extends_retargeted: list[str] = []
+    for _file_path, data in staged:
+        # `extends` names an exact immutable parent definition. Preserve that
+        # authored identifier unless the caller explicitly opts into retargeting.
+        # The batch is topo-sorted, so an explicitly selected parent has its final
+        # hash before the child is minted.
+        if retarget_extends and data.get("extends"):
+            _before = data["extends"]
+            data["extends"] = resolve_ref_to_sema_id(_before, store.get_pattern_hash)
+            if data["extends"] != _before:
+                extends_retargeted.append(data["handle"])
+        mint_result = mint_pattern(data, store, validated_extends_batch=True)
+        if not mint_result.success:
+            raise _NotApplied(f"Failed to add {data['handle']}: {'; '.join(mint_result.errors)}")
+        print(f"  ✓ Added {mint_result.sema_ref}")
+        # The batch is topo-sorted, so every dependency already has its final hash.
+        # `extends` is the authored exact ID, or was explicitly retargeted above.
+        if isinstance(data.get("dependencies"), dict):
+            data["dependencies"] = resolve_dependencies_to_sema_ids(
+                data["dependencies"], store.get_pattern_hash
+            )
+
+    if extends_retargeted:
+        print(
+            f"\n  ↻ Retargeted {len(extends_retargeted)} staged `extends` claim(s) "
+            "by explicit request."
+        )
+
+    # Topological sort orders by hard dependencies; _meta.related is a
+    # soft link and doesn't participate. A pattern whose related target
+    # is minted AFTER it silently gets no RELATED_TO edge at apply time.
+    # Sweep once the full batch is loaded to catch those.
+    swept = store.sweep_related_edges() if staged else 0
+    if swept:
+        print(f"  ↔ Swept {swept} RELATED_TO edge(s) that the per-pattern apply couldn't create")
+
+
 def apply_changes(
     remove_handles: list[str] = None,
     add_files: list[str] = None,
@@ -491,80 +539,26 @@ def apply_changes(
     else:
         sorted_patterns = []
 
-    # 2b. Remove patterns
-    for handle in leaving:
-        node_id = remove_node_ids[handle]
-        result = store.delete_node_cascade(node_id)
-        if result.get("success"):
-            print(f"  ✓ Removed {handle}")
-        else:
-            print(f"  ❌ Failed to remove {handle}: {result.get('error')}")
-            # Note: partial state - could add rollback here
-            return False
+    try:
+        with store.transaction():
+            for handle in leaving:
+                result = store.delete_node_cascade(remove_node_ids[handle])
+                if not result.get("success"):
+                    raise _NotApplied(f"Failed to remove {handle}: {result.get('error')}")
+                print(f"  ✓ Removed {handle}")
+            _add_staged_cards(store, sorted_patterns, retarget_extends)
+    except (_NotApplied, sqlite3.Error) as exc:
+        print(f"  ❌ {exc}\n\nNothing was changed.")
+        return False
 
-    # 2c. Add patterns via mint_pattern
-    from ..core.hashing import resolve_ref_to_sema_id
-
-    # Children explicitly retargeted by this invocation. Merely staging a card
-    # does not authorize changing which immutable parent definition it extends.
-    extends_retargeted: list[str] = []
-    from ..core.mint import mint_pattern
-
+    # The cards get their IDs, and the current IDs of the words they use, only
+    # after the database has them. Without the IDs a file can't be verified alone.
     for file_path, data in sorted_patterns:
-        # `extends` names an exact immutable parent definition. Preserve that
-        # authored identifier unless the caller explicitly opts into retargeting.
-        # The batch is topo-sorted, so an explicitly selected parent has its final
-        # hash before the child is minted.
-        if retarget_extends and data.get("extends"):
-            _before = data["extends"]
-            data["extends"] = resolve_ref_to_sema_id(_before, store.get_pattern_hash)
-            if data["extends"] != _before:
-                extends_retargeted.append(data["handle"])
-        mint_result = mint_pattern(data, store, validated_extends_batch=True)
-        if mint_result.success:
-            print(f"  ✓ Added {mint_result.sema_ref}")
-
-            # Write hashes back to file (CLI-specific: persist hashes to source).
-            # Refresh dependency ref values too — the batch is topo-sorted so
-            # every dependency already has its final hash. Without this the
-            # JSON keeps whatever dep hashes it was authored with, and the
-            # source files stop being independently verifiable (stored
-            # sema_id can't be recomputed from the file alone).
-            try:
-                from ..core.hashing import resolve_dependencies_to_sema_ids
-
-                if isinstance(data.get("dependencies"), dict):
-                    data["dependencies"] = resolve_dependencies_to_sema_ids(
-                        data["dependencies"], store.get_pattern_hash
-                    )
-                # `extends` is already the authored exact ID, or was explicitly
-                # retargeted before minting above.
-                with open(file_path, "w") as f:
-                    json.dump(data, f, indent=2)
-            except Exception as e:
-                print(f"  ⚠️  Could not update file {file_path}: {e}")
-        else:
-            err_msg = "; ".join(mint_result.errors)
-            print(f"  ❌ Failed to add {data['handle']}: {err_msg}")
-            return False
-
-    if extends_retargeted:
-        print(
-            f"\n  ↻ Retargeted {len(extends_retargeted)} staged `extends` claim(s) "
-            "by explicit request."
-        )
-
-    # ============ POST-APPLY SWEEP ============
-    # Topological sort orders by hard dependencies; _meta.related is a
-    # soft link and doesn't participate. A pattern whose related target
-    # is minted AFTER it silently gets no RELATED_TO edge at apply time.
-    # Sweep once the full batch is loaded to catch those.
-    if add_patterns:
-        swept = store.sweep_related_edges()
-        if swept:
-            print(
-                f"  ↔ Swept {swept} RELATED_TO edge(s) that the per-pattern apply couldn't create"
-            )
+        try:
+            with open(file_path, "w") as f:
+                json.dump(data, f, indent=2)
+        except OSError as e:
+            print(f"  ⚠️  Could not update file {file_path}: {e}")
 
     # ============ DONE ============
     total_removed = len(remove_handles)
