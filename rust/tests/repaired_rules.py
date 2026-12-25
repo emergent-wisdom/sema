@@ -16,7 +16,7 @@ from pathlib import Path
 from interop import RATTLE, compact_json, compiler_catalog, peer, prior_edition
 
 MAX = (1 << 32) - 1
-# Hashes from the parent and the earlier private review candidate. Rebuild
+# Hashes from the parent revision and an earlier development version. Rebuild
 # the prior binding lists from the current rules and the migration records.
 LIBRARIES = {
     "bootstrap": (
@@ -116,7 +116,7 @@ def check_rebindings(tool, rules, passing):
     assert before_review["verdict"] == "CONTRACT_MISMATCH" and not before_review["variant_checked"]
     print(
         f"Checked {moved} historical migrations. Refused {repinned} superseded definitions "
-        f"and {updated} pre-review profile bindings."
+        f"and {updated} earlier profile bindings."
     )
     return compiled
 
