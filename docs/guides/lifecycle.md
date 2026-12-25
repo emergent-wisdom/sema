@@ -29,14 +29,15 @@ Run a dry-run check before committing anything to the database:
 sema apply --check --add data/staging/MyPattern.json
 ```
 
-The validator enforces all [Validation Rules](../specification/validation.md):
+The validator enforces these of the [Validation Rules](../specification/validation.md).
+The others need a reader:
 
 - **Schema conformance** — required fields, correct types, valid enums
 - **Explicit Dependency Standard** — every `{{key}}` in text must be declared; every declared key must be used
 - **Cycle detection** — topological sort over the full dependency graph
 - **Layer direction** — dependencies should flow from specific to general
 - **Complete categorization** — each dependency in exactly one category (`accepts`, `yields`, `composes_with`, `references`)
-- **Empty field rule** — no `[]`, `{}`, or `null`; omit instead
+- **Empty field rule** — no empty list and no empty dependency category; omit them instead. Rust and Rattle also refuse `null`
 
 If any check fails, nothing is applied. Fix and re-run.
 

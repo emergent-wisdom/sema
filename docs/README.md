@@ -29,7 +29,7 @@ The long-term goal is cryptographically enforced safety constraints on agent-to-
 
 ## Lifecycle & Rules
 
-- **[Validation Rules](specification/validation.md):** Rules A-K enforced by the compiler (dependency integrity, signatures, schemas).
+- **[Validation Rules](specification/validation.md):** Rules A to K for a card (dependency integrity, signatures, schemas), and which of them the program checks.
 - **[Validation Matrix](specification/validation-matrix.md):** All compiler checks with implementation status and code locations.
 - **[Versioning & Refinement](specification/versioning.md):** How immutable hashes coexist with mutable handles; refinement and supersession.
 

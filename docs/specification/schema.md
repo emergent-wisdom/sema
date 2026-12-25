@@ -301,9 +301,9 @@ hashes of both dependents and descendants.
 Removing target handles safely is a separate, breaking canonicalization
 migration. It must define how local dependency aliases remain bound to
 mechanism placeholders while projecting target identities to digests, and it
-must normalize `extends` under the same policy. The exact v3 representation is
-a design decision; changing only the aggregate-root algorithm cannot repair
-this property.
+must normalize `extends` under the same policy. The exact representation is a
+design decision; changing only the aggregate-root algorithm cannot repair this
+property.
 
 ### 4.2 Canonicalization v3: placeholder bindings
 
@@ -399,7 +399,7 @@ documentation of it, in declaration order.
 
 | # | Field | Note |
 | --- | --- | --- |
-| 1 | `dependencies` | Re-keyed by target handle before hashing — aliases are authorial (§4 rule 5) |
+| 1 | `dependencies` | Keyed by target handle for hashing (§4.2; rule 5 in v2) |
 | 2 | `signature` | Subject to Truth in Advertising (§3) |
 | 3 | `data_schema` | Required when the path ends in `Data Structures` |
 | 4 | `mechanism` | |

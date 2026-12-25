@@ -27,9 +27,8 @@ Every dependency must belong to **exactly one** category. A pattern cannot simul
 
 ### Rule C: The Gravity Rule — consolidated into Rule G
 
-**Rule G is normative for dependency direction.** This entry is kept because the
-letter is cited elsewhere, including in `src/sema/cli/tests/`, and because its
-cycle-breaking heuristic is worth keeping.
+**Rule G is normative for dependency direction.** This entry is kept so that the
+letters stay the same, and because its cycle-breaking heuristic is worth keeping.
 
 C previously stated the direction rule loosely and **contradicted G**. It forbade
 "`Physics` primitive referencing `Society` pattern", while G exempts `references`
@@ -207,12 +206,16 @@ into separate parts.
 **The test is handle resolution, not capitalisation.** A violation exists when the
 placeholder plus the adjacent word, concatenated, names a pattern that already
 exists and should have been referenced directly. A capitalised word after a
-placeholder is otherwise ordinary: `{{sandbox}} Escape` is the *name of a failure
-mode*, and there is no `SandboxEscape` pattern being split. Applying the
-capitalisation reading to the corpus returns 55 candidates and 0 violations;
-applying the resolution test returns 0 candidates.
+placeholder is otherwise ordinary: `{{context}} Overflow` is the *name of a failure
+mode*, and there is no `ContextOverflow` pattern being split. Applying the
+capitalisation reading to the corpus returns 26 candidates
+(`python scripts/audit/rule_adherence.py --detail` lists them) and 0 violations.
+In lower case, four places join into the name of another word: `{{problem}} space`
+in `FrameSpec`, `{{state}} transition` in `QuorumPulse`, `{{state}} snapshot` in
+`Bubble` and `{{audit}} trail` in `HumanApprove`. The script doesn't look for them.
+The next review of these words decides whether they should name the longer word.
 
-Those 55 are still worth a reviewer's eye for a different reason. A placeholder
+Those 26 are still worth a reviewer's eye for a different reason. A placeholder
 sitting in an invariant's label prefix is the sole wiring for that dependency, so
 rewriting the label deletes the edge (Rule A's inverse clause). That is a hazard,
 not a violation of this rule.
@@ -311,8 +314,7 @@ Two clauses of K are retained and belong with E:
 The letters are not stable identifiers across documents.
 `docs/specification/validation-matrix.md` uses its own lettering, in which "Rule B"
 is Text-Code Consistency and "Rule C" is Parameter Validators — neither matching
-this file, where B is Complete Categorization and C is the Gravity Rule. Two test
-files cite "Rule C" meaning the matrix's sense.
+this file, where B is Complete Categorization and C is the Gravity Rule.
 
 So cite the rule by name as well as letter, and when reading a citation elsewhere,
 check which document it came from.
