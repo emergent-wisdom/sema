@@ -105,15 +105,17 @@ fi
 ok "tag $TAG is unused"
 
 # Extract the CHANGELOG section for this version. Match `## [X.Y.Z]` up to
-# the next `## ` heading or `---` separator.
-RELEASE_NOTES="$(
-    awk -v ver="$VERSION" '
+# the next `## ` heading or `---` separator. Relative links have no file to
+# lead to on the release page, so point them at the tagged sources.
+release_notes() {
+    awk -v ver="$1" '
         $0 ~ "^## \\[" ver "\\]" { flag = 1; next }
         flag && /^## \[/         { exit }
         flag && /^---$/          { exit }
         flag                     { print }
-    ' CHANGELOG.md
-)"
+    ' CHANGELOG.md | sed -E "s#\]\(([^):]+)\)#](https://github.com/emergent-wisdom/sema/blob/v$1/\1)#g"
+}
+RELEASE_NOTES="$(release_notes "$VERSION")"
 if [[ -z "$(echo "$RELEASE_NOTES" | tr -d '[:space:]')" ]]; then
     fail "No CHANGELOG section found for $VERSION. Add one and retry."
 fi
