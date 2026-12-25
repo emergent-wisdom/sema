@@ -88,7 +88,8 @@ and IDs of existing Bootstrap cards are unchanged.
   // Of 643 bundled patterns, 158 are ring 0 and 102 end in "Data Structures",
   // overlapping on 56. A pattern outside that category may still define one.
   // Rust and Rattle accept the keywords listed in rust/README.md. Python
-  // accepts all of Draft 7.
+  // accepts all Draft 7 keywords. The schema itself is an object, and its
+  // top-level type is one name, never a list.
   "data_schema": {
     "type": "object",
     "properties": { ... } // JSON Schema (Draft 7)
@@ -124,7 +125,7 @@ and IDs of existing Bootstrap cards are unchanged.
   "_meta": {
     "path": ["Society", "Governance"],    // Taxonomy path from layer to leaf
     "ring": 1,                            // Stability Ring (0=Core, 1=Extended, 2=Experimental)
-    "tier": 2,                            // Rigor Tier (0=Primitive, 1=Hard, 2=Soft)
+    "tier": 2,                            // Rigor Tier (0=Primitive, 1=Hard, 2=Soft, 3=Experimental)
     "related": ["Pattern#stub"],          // Soft links
     "situations": ["Do we have to wait for an objection deadline?"],
     "see_also": [{"handle": "OtherWord", "question": "Which rule applies here?"}],

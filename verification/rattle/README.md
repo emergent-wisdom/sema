@@ -99,8 +99,9 @@ requires exit code zero.
 ### How to read a passing check
 
 Consider [Think](../../docs/manuals/vocabulary-design.md#think2c93). Its
-definition requires the conclusion to follow from the context. Read the
-definition and rule together, then try the check.
+definition asks the output to draw on the context and to claim no more
+support than its premises provide. Read the definition and rule together,
+then try the check.
 
 ```sh
 ./sema resolve '{"ref":"Think"}'
@@ -144,7 +145,7 @@ Here are three examples where a reviewer still has work to do.
 | [DependencyOrderedInterview](../../docs/manuals/vocabulary-design.md#dependencyorderedinterview67c3) | One nonempty round respects recorded prerequisites, accounts for replies and sets aside affected answers. | Find missing dependencies and judge whether the revised decisions reflect the replies. |
 
 Each rule has a passing and a failing example. The replay script generates
-35 Rattle programs that call the rules on all 1,652 examples. Each program
+35 Rattle programs that call the rules on all 1,654 examples. Each program
 has a zero-exit postcondition, with a different nonzero return for each
 mismatched call. It also runs the pilot smoke program. The
 [Rust interoperability tests](../../rust/tests/interop.py) exercise the
@@ -200,7 +201,7 @@ record's full predicate and scope.
 | --- | --- | --- |
 | `checked` | `/preconditions/0` requires a positive context count. | Establish that the count is trustworthy. |
 | `partial` | `/invariants/0` requires zero reported external writes. | Check for other ways the step could affect the world. |
-| `unchecked` | `/invariants/1` says the output follows from the context. | Inspect the reasoning or obtain a derivation. |
+| `unchecked` | `/invariants/1` says the output draws on the context and claims no more support than its premises provide. | Read the output beside the context, or obtain a derivation. |
 
 For a failure mode, `checked` means a pass excludes that failure under
 the stated assumptions. A flag supplied by an observer is only as good as
@@ -270,8 +271,8 @@ A stronger check for the same definition changes the rule digest and
 requires fresh compiler evidence. Existing card IDs stay stable. To see
 how many IDs would change if the definition itself changed, run
 `python3 scripts/audit/fan_in.py cascade Think` in the source checkout.
-In this edition Think has 230 direct or indirect dependents, so the total
-including Think is 231. This count follows ordinary dependencies only.
+In this edition Think has 231 direct or indirect dependents, so the total
+including Think is 232. This count follows ordinary dependencies only.
 
 ## Check the recorded inputs offline
 

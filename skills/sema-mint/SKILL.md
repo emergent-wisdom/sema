@@ -32,7 +32,7 @@ sema use my-project.db
 
 Or use `sema_use(db_path="...")` via MCP.
 
-**3. Offer the UI.** Ask: *"Want to open the Sema UI to watch the patterns appear as they get minted?"* If yes, invoke the `sema-ui` skill. The UI refreshes every 5 seconds locally, so each new pattern appears within a few seconds of being minted.
+**3. Offer the UI.** Ask: *"Want to open the Sema UI to watch the patterns appear as they get minted?"* If yes, invoke the `sema-ui` skill. The UI refreshes every 3 seconds locally, so each new pattern appears within a few seconds of being minted.
 
 ## When to mint
 
@@ -50,7 +50,7 @@ Or use `sema_use(db_path="...")` via MCP.
 2. **Schema validate** — required fields, handle format, taxonomy path validity
 3. **Dependency wiring** — every `{{placeholder}}` in text must be declared in dependencies; every declared dependency must be used and give the full ID of the word that is active here
 4. **DAG check** — no cycles in the dependency graph; topological sort
-5. **Layer direction** — lower layers cannot depend on higher layers (Infrastructure < Physics < Mind < Society)
+5. **Layer direction** — a pattern cannot accept, or compose with, one from a higher layer (Infrastructure < Physics < Mind < Society)
 6. **Merkle hash** — hash only the semantic fields to produce the content-addressed identity
 7. **Store** — add to vocabulary database with computed `sema_id`, `sema_ref`, `sema_stub`
 
@@ -156,7 +156,7 @@ Each key must be `snake_case` and used as a `{{placeholder}}` in mechanism, inva
 - **Forward rule**: every `{{key}}` used in text fields MUST be declared in dependencies
 - **Inverse rule**: every key declared in dependencies MUST be used at least once in text fields
 - **Uniqueness**: each key appears in exactly one category
-- **Layer direction**: cannot depend on a pattern from a higher layer
+- **Layer direction**: `accepts` and `composes_with` cannot name a pattern from a higher layer; `references` and `yields` can
 
 ### Getting dependency hashes
 
@@ -194,7 +194,7 @@ The hash uses a Merkle tree: strings are NFC-normalized, dicts are sorted by key
 1. **Search three glosses** — `sema_search` with different phrasings. If >80% similar exists, don't mint.
 2. **Resolve dependencies** — `sema_resolve` each pattern you'll reference. Get full `sema_id` values.
 3. **Validate first** — `sema_validate` with your draft JSON. Fix all errors before minting.
-4. **Check layer direction** — your pattern's layer must be >= all dependency layers.
+4. **Check layer direction** — your pattern's layer must be >= the layer of everything it accepts or composes with.
 5. **Wire all placeholders** — every `{{key}}` in text has a dependency; every dependency appears in text.
 6. **No empty fields** — omit rather than `[]` or `{}`.
 

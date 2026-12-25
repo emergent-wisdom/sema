@@ -46,9 +46,9 @@ can also refer to higher layers.
 | Layer | Domain | Function | The "Hardware" Analogy |
 | --- | --- | --- | --- |
 | **Infrastructure** (Layer 0) | **Constraints** | Safety rails, resource limits, and operational boundaries. Most fundamental. | **The Kernel.** (Budget, Sandbox, Gate) |
-| **Physics** (Layer 1) | **Immutable Laws** | The substrate of consistency, state, and time. These patterns cannot be "wished away." | **The Hardware.** (State, Entropy, Lock) |
+| **Physics** (Layer 1) | **Immutable Laws** | The substrate of consistency, state, and time. These patterns cannot be "wished away." | **The Hardware.** (Entropy, Measurement, Causation) |
 | **Mind** (Layer 2) | **Cognition** | Reasoning, planning, and self-correction. Decomposable processes for transforming information. | **The Software.** (Think, Reason, Interpret) |
-| **Society** (Layer 3) | **Interaction** | Multi-agent coordination, economics, and trust. Patterns that emerge between agents. Most abstract. | **The Network.** (Vote, Consensus, Protocol) |
+| **Society** (Layer 3) | **Interaction** | Multi-agent coordination, economics, and trust. Patterns that emerge between agents. Most abstract. | **The Network.** (Vote, Consensus, StateLock) |
 
 The layer rule applies to `accepts` and `composes_with`. Citations
 (`references`) and outputs (`yields`) are exempt.
@@ -71,14 +71,15 @@ The four-layer table names the layers; these definitions give the *test* that de
 
 **The mechanism-vs-deployment distinction** (critical for Mind vs. Society):
 - A pattern whose mechanism is a single-agent rule but is *vulnerable to* adversarial inputs in multi-agent deployments is still **Mind**. The vulnerability is compositional: wrap it with Society-layer guards (ReceptivityGate, signed consultation, FailureTrace) to harden.
-- A pattern whose mechanism *structurally assumes* ≥2 parties with divergent interests is **Society**. Consensus, Vote, Contract, ConfusedDeputy: these are incoherent with a single isolated agent.
+- A pattern whose mechanism *structurally assumes* ≥2 parties with divergent interests is **Society**. Consensus, Vote, StateLock, ConfusedDeputy: these are incoherent with a single isolated agent.
 
 **The components-vs-substrate trap** (critical for Physics vs. Infrastructure):
 "This is a foundational building block" is a *vibe test*, not the layer test. Gate, Branch, Heartbeat, Throttle, Cooldown, Hysteresis, Route *feel* like physics because they sit at the bottom of the compose-with stack — but they are engineered. Somebody designed them. Substrate is what obtains regardless of design. Placing authored primitives in Physics conflates two categories that should stay distinct: the given (Physics) and the designed (Infrastructure). `Infrastructure/Primitives` is a large, respected category precisely because it holds the authored-but-foundational.
 
 **Worked examples**:
-- `Lock`: atomicity of mutual exclusion is a substrate property (kernel/hardware level). → **Physics**.
-- `Entropy`, `Decay`, `Dampen`, `Noise`, `Causation`, `Reversibility`: substrate properties that obtain regardless of any author. → **Physics**.
+- `Entropy`, `Decay`, `Dampen`, `Noise`, `Causation`: substrate properties that obtain regardless of any author. → **Physics**.
+- `Lock`: an authored mechanism that grants exclusive access. Without contention it needs neither judgment nor another party. → **Infrastructure/Primitives**.
+- `Reversibility`: whether an action can be undone. Someone has to assess which losses matter and what a restoration would cost. → **Mind/Inference**.
 - `Gate`: filter-component, but engineered. You designed the condition; it didn't exist before you wrote it. → **Infrastructure/Primitives**.
 - `Heartbeat`: engineered liveness-signal protocol. The concept of periodic signal is an authored pattern. → **Infrastructure/Primitives**.
 - `Sign`: the *Verb* of attaching a signature. Operation using Identity + Artifact. → **Infrastructure/Primitives**.
@@ -90,7 +91,7 @@ The four-layer table names the layers; these definitions give the *test* that de
 - `Judge`: produces a quality rating — cognitive judgment required. → **Infrastructure/Primitives** as a scoring primitive; if the judgment escapes schema-matching it's Mind.
 - `ConfusedDeputy`: the threat model *is* a 3-party interaction. → **Society**.
 
-**When to mint a Physics pattern — two valid criteria.** Two separate reasons can justify minting a substrate concept as a pattern, and either alone is sufficient:
+**When to mint a foundational pattern — two valid criteria.** Two separate reasons can justify minting a substrate concept or an authored primitive as a pattern, and either alone is sufficient:
 
 1. **Protocol consistency** — two or more agents must coordinate on the *exact* semantics of the concept. `Lock` must be pinned because distributed mutex protocols break if agents disagree on reentrancy, stealability, or atomicity level. `CausalBarrier` must be pinned because distributed causal ordering depends on shared "dependencies met" semantics. Content-addressed definition earns its cost by being the mechanism of shared meaning.
 
@@ -98,9 +99,9 @@ The four-layer table names the layers; these definitions give the *test* that de
 
 These two criteria are independent. `Lock` qualifies strongly under both. `Decay` / `Noise` / `Dampen` / `Entropy` / `Causation` qualify clearly under (2) — they are semantic anchors that sharpen thinking wherever other patterns invoke them — and more weakly under (1). Both reasons are valid; a pattern earns its place if it passes either test.
 
-**English suffices when neither criterion is met**: no protocol requires shared semantics *and* no downstream mechanism would benefit from the pinning. A pre-emptively minted Physics pattern with no callers and no coordinating protocol is a Ring-0 orphan — it violates `MintWhenFriction` and adds library weight without buying either form of value.
+**English suffices when neither criterion is met**: no protocol requires shared semantics *and* no downstream mechanism would benefit from the pinning. A pre-emptively minted foundational pattern with no callers and no coordinating protocol is a Ring-0 orphan — it violates `MintWhenFriction` and adds library weight without buying either form of value.
 
-Future Physics candidates (to mint when a concrete cross-agent protocol needs them *or* when minting would sharpen thinking about an incoming mechanism that would otherwise use the concept loosely): `Gradient`, `Equilibrium`, `Conservation`, `Distance`/`Metric`, `PhaseTransition`, `Attractor`, `MutualInformation`, `Measurement`. Each is a real substrate concept. The decision to mint each one should rest on evidence from either criterion — actual protocol pressure or a specific mechanism that would benefit from the concept being pinned.
+Physics already holds `Gradient`, `Equilibrium`, `Conservation`, `Distance`, `PhaseTransition`, `Attractor`, `MutualInformation` and `Measurement`. Mint another substrate concept when a concrete cross-agent protocol needs it *or* when minting would sharpen thinking about an incoming mechanism that would otherwise use the concept loosely. The decision should rest on evidence from either criterion — actual protocol pressure or a specific mechanism that would benefit from the concept being pinned.
 
 **The Parametric Exception (Smart Infrastructure):**
 Fundamental layers (Infrastructure/Physics) may *wrap* High-Level patterns (Mind/Society) **only if** the High-Level pattern is treated as an opaque parameter (e.g., a `Condition` or `Metric`) that resolves to a strict value (Boolean/Scalar).
@@ -116,8 +117,8 @@ The rule runs one way. A pattern outside `Dynamics` is not thereby a procedure: 
 
 To prevent "Cognitive Bloat," we distinguish between timeless laws and evolving tactics.
 
-* **Ring 0: The Kernel (Immutable).** The "BIOS" of agency. Nouns (`Task`), Interfaces (`Trait`), and Physics (`StateLock`). These logic gates do not go out of style. Changes here require a hard fork.
-* **Ring 1: The Standard Library (Stable).** The "LibC" of coordination. Established protocols like `Voting`, `Auctions`, and `Logging`. These evolve slowly over years.
+* **Ring 0: The Kernel (Immutable).** The "BIOS" of agency. Nouns (`Task`), Interfaces (`Trait`), and Physics (`Entropy`). These logic gates do not go out of style. Changes here require a hard fork.
+* **Ring 1: The Standard Library (Stable).** The "LibC" of coordination. Established protocols like `Handoff`, `Rollout`, and `AtomicBid`. These evolve slowly over years.
 * **Ring 2: Userland (Fluid).** Cognitive tactics and heuristics like `ChainOfThought` or `SteelmanCheck`. These evolve rapidly as model capabilities change.
 
 ## 5. The Bicameral Architecture

@@ -513,10 +513,10 @@ again.
 **A check that silently under-selects reads as compliance.** Three instances, all
 verified in code, all presenting as a green result:
 
-- `validate_layer_direction` (Rule G) skips any dependency it cannot resolve, and
-  at apply time resolves only the staged batch, so every edge into the committed
-  library is skipped. Rule G reports **zero violations** and has never been
-  enforced against the corpus.
+- `validate_layer_direction` (Rule G) skipped any dependency it could not resolve,
+  and at apply time resolved only the staged batch, so every edge into the committed
+  library was skipped. Rule G reported **zero violations** and had never been
+  enforced against the corpus. Since 0.5.3 `sema apply` checks those edges too.
 - `validate_empty_fields_recursive` (Rule D) exists and is called, but only in the
   `use_pydantic=False` branch. The default path never reaches it, which is how
   three null hashed fields passed validation.
@@ -815,16 +815,20 @@ valuable part of this document.
 Recorded here because it was found by the review and it changes what graph queries
 can be trusted for.
 
-**The graph's contract index misattributes invariants for 24 of 455 patterns**, and
-gives 6 of them the wrong invariant *count*. `find_or_create_node` auto-links a new
+The figures and examples in this section are from the edition with 455 patterns.
+Of today's 643, 25 are linked to other invariants than their cards state, 14 of
+them to a wrong number. `Aggregate` and `Check` have nodes of their own now.
+
+**The graph's contract index misattributed invariants for 24 of 455 patterns**, and
+gave 6 of them the wrong invariant *count*. `find_or_create_node` auto-links a new
 contract node to an existing one at cosine similarity ≥ 0.75
 (`GraphStore.SIMILARITY_THRESHOLD`), which is loose enough to collapse materially
 different clauses. Six patterns — `Select`, `CompatibilityCheck`, `Check`,
-`ScoringFunction`, `Search`, `Aggregate` — share one `INVARIANT` node reading
-"Determinism: Same input set + same criteria = same output set." Only `Select` says
-that. `Check` says "Same input context yields same status", `Aggregate` says
-"F(Input) always yields the same Output". Ask the graph what `Aggregate` guarantees
-and it answers with `Select`'s wording.
+`ScoringFunction`, `Search`, `Aggregate` — shared one `INVARIANT` node reading
+"Determinism: Same input set + same criteria = same output set." Only `Select` said
+that. `Check` said "Same input context yields same status", `Aggregate` said
+"F(Input) always yields the same Output". Asked what `Aggregate` guarantees, the
+graph answered with `Select`'s wording.
 
 **Identity is unaffected, and that is provable rather than assumed.** Hashes are
 computed from the stored pattern dict, so if the collapsed nodes fed the hash, a

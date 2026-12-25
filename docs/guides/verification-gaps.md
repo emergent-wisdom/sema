@@ -105,10 +105,10 @@ establish the first and contradict the second.
    is rejected. A batch where `Reason` passes and `Think` reports an external
    write fails. A reference cannot cancel that failure.
 3. Both predicates can pass together. The receiver still sees `Think`
-   `/invariants/1` open. Counts cannot show that the conclusion follows from
-   the context. Ask for the supporting calculation or evidence if that claim
-   matters. If the task only asks for the reported computation cost, use the
-   cost evidence and make no claim about the conclusion.
+   `/invariants/1` open. Counts cannot show that the output claims no more
+   than its premises support. Ask for the supporting calculation or evidence
+   if that claim matters. If the task only asks for the reported computation
+   cost, use the cost evidence and make no claim about the conclusion.
 
 The [process test](../../rust/tests/repaired_rules.py) exercises these three
 states and replays the [30 situations below](../../verification/rattle/fixtures/interpretations.jsonl)

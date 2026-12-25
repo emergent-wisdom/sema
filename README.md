@@ -436,7 +436,7 @@ signal. Mismatches fail closed in both modes.
 
 The bundled vocabulary spans 4 layers:
 
-- **Physics** — Immutable substrate (locks, entropy, causality)
+- **Physics** — Immutable substrate (entropy, equilibrium, causation)
 - **Mind** — Hybrid cognition (reasoning, inference, strategy)
 - **Society** — Multi-agent coordination (economics, governance, protocols)
 - **Infrastructure** — Operational constraints (data structures, verification)

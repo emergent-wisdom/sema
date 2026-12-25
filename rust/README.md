@@ -12,7 +12,7 @@ what happens when two agents use different voting rules.
 
 ## Run it
 
-In the repository root or the directory containing the unpacked executable,
+In the repository root or the directory of a [native package](#package-a-tested-build),
 run this on macOS or Linux.
 
 ```sh
@@ -154,8 +154,8 @@ type produces an error. Read `scope` in the output before using the result.
 ```
 
 The Think check passes. The rule sees input and output counts and a count
-of external writes. It never sees the conclusion, so someone must still
-decide whether the conclusion follows from the context.
+of external writes. It never sees the output itself, so someone must still
+decide whether it claims more than the context supports.
 
 Use `sema_coverage` over MCP with the same `ref` and optional nonnegative
 `depth`. The default depth of zero returns one record and its direct links.
@@ -389,10 +389,10 @@ remain separate.
 
 The Python server differs in a few answers. It compares contexts by definition
 only, so they can contain your own words. A second definition under an existing
-handle replaces the word there and is refused here. Python accepts every
-Draft 7 schema and still tolerates `null` in optional fields. The
-[specification](../docs/specification/schema.md) says which Unicode data each
-agent uses.
+handle replaces the word there and is refused here. Python accepts all Draft 7
+keywords, and it still tolerates `null` in optional fields other than
+`dependencies` and `extends`. The [specification](../docs/specification/schema.md)
+says which Unicode data each agent uses.
 
 ## Where verification stops
 

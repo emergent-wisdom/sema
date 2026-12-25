@@ -486,16 +486,17 @@ declaration directly or transitively.
 A false conjunct or true disjunct can settle a result despite missing data.
 Other unknowns propagate conservatively. Arithmetic uses checked bounds
 for every intermediate result. There are no loops, actions or external
-calls. The parser accepts up to 32 inputs, 128 declarations, 64 terms per
-gate, a maximum expression depth of 48, 4,096 expanded nodes and 32 KiB of
-ASCII source. Requests are limited to 64 KiB. Duplicate keys, extra inputs
+calls. The parser accepts up to 32 inputs, 128 declarations, a maximum
+expression depth of 48, 4,096 expanded nodes and 32 KiB of ASCII source.
+Each further term makes a gate one level deeper, so a single gate holds at
+most 48 tests. Requests are limited to 64 KiB. Duplicate keys, extra inputs
 and wrong types are errors.
 
 Use `mechanical` for an exact measurement calculation, `assisted` when a
 substantive condition needs further review, or `judgment` when the test
 only establishes a process or record. For example, zero recorded external
-writes can be checked. Whether a thought actually follows from its context
-still requires judgment.
+writes can be checked. Whether a thought claims more than its premises
+support still requires judgment.
 
 ### Review before adding a link
 
@@ -506,9 +507,12 @@ still requires judgment.
    [claims.jsonl](../../libraries/claims/claims.jsonl). To compute its
    `id`, pipe one JSON record to `python3 libraries/claims/verify.py --id`.
    Use the full returned value. Keep the catalog sorted by name.
-3. Add positive and negative observations under that ID in
-   [examples.jsonl](../../libraries/claims/tests/examples.jsonl). Test an
-   equality boundary, a missing input and a wrong target when applicable.
+3. Add one supporting and one contradicting example under that ID in
+   [examples.jsonl](../../libraries/claims/tests/examples.jsonl). This file
+   holds exactly two per claim, and both give every input. Put further cases
+   in [regressions.jsonl](../../libraries/claims/tests/regressions.jsonl), such
+   as an equality boundary or a wrong target. The input pairs of step 6 test
+   what happens when an input is missing.
 4. Read the exact entry in the [Bootstrap manual](vocabulary-design.md).
    Check each clause against the program, record the boundary and partition
    the paths. Link the pair only when the question helps a consumer use
@@ -526,7 +530,9 @@ still requires judgment.
    every new or changed rule. For each field give one accepting vector in
    declaration order and a replacement value that reverses the result.
 7. Run `python3 libraries/claims/verify.py --refresh` to update the two
-   manifest digests. It never rewrites a link. Run the
+   manifest digests. It never rewrites a link. Raise the counts of claims,
+   links and added functions in [claim_rules.py](../../rattle/claim_rules.py),
+   which guard against a lost row. Run the
    [edition checks](../../libraries/claims/README.md#check-the-edition),
    inspect the diff and version the changed collection before release.
 

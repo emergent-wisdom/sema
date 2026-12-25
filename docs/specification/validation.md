@@ -34,9 +34,9 @@ cycle-breaking heuristic is worth keeping.
 C previously stated the direction rule loosely and **contradicted G**. It forbade
 "`Physics` primitive referencing `Society` pattern", while G exempts `references`
 and `yields` and says cross-layer references *belong* in `references`. The corpus
-sides with G: it holds **79 upward `references`/`yields` edges** — `RuleSet`
-(Infrastructure) references `Constitution` (Society), and so on — and **zero**
-upward edges in `accepts`/`composes_with`. C as written was violated 79 times by a
+sides with G: it holds **76 upward `references` edges** — `Ballot`
+(Infrastructure) references `MonotonicCounter` (Society), and so on — and **zero**
+upward edges in `accepts`/`composes_with`. C as written is violated 76 times by a
 corpus that satisfies G perfectly.
 
 **Cycle Breaking (retained):** if A and B form a cycle, identify the **Noun** and
@@ -101,14 +101,14 @@ arbitrary, use `{"type": "object", "additionalProperties": true}` and document
 *why* in the mechanism.
 
 The non-vacuous clause previously said "strictly forbidden for **Ring 0** Nouns",
-which mixed two populations: ring and category do not coincide — of 455 patterns,
-158 are ring 0 and 94 end in `Data Structures`, overlapping on 55. The clause
+which mixed two populations: ring and category do not coincide — of 643 patterns,
+158 are ring 0 and 102 end in `Data Structures`, overlapping on 56. The clause
 applies to Nouns as defined above, whatever their ring.
 
 **Enforcement covers clause 1 only.** The validator checks the taxonomy path.
 Clause 2 is unenforced, and `scripts/audit/rule_adherence.py` currently reports
-four patterns that are targets of `accepts`/`yields` with no schema properties:
-`AnalogyBridge`, `HolographicShard`, `Responsibility`, `UniqueHandle`.
+three patterns that are targets of `accepts`/`yields` with no schema properties:
+`AnalogyBridge`, `Responsibility`, `UniqueHandle`.
 
 ## 3. The "Deep Fix" Protocol
 

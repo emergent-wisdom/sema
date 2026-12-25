@@ -131,8 +131,8 @@ Shipped:
 - The policy in this document.
 - A schema hook accepting `_meta.supersedes` as a valid optional list
   of `sema_id` strings, so patterns can record successor intent without
-  further schema work. Patterns use it: `PropheticQuorum` lists every
-  earlier version of itself.
+  further schema work. Patterns use it: the bundled words list every
+  version of themselves that was published since 0.3.0.
 - Exact, hashed specialization claims through `extends`. Apply never silently
   retargets them; in the current single-version workspace it fails before a
   parent change could strand a child, unless reviewed child cards are staged

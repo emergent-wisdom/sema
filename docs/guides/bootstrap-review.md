@@ -18,9 +18,16 @@ original log before relying on any reported count.
 
 ## What changed
 
-We revisited all 642 words in the prior candidate and admitted one new
+Of the 617 words published in 0.11.0, 599 have a new ID and 18 keep theirs.
+A further 26 words are new, and none was removed.
+
+The tables below count something else. They count decisions in the two rounds
+of review before this release. Each round compared with the working version
+before it, which was never published.
+
+The last round revisited all 642 words of that version and admitted one new
 word through the [design manual](../manuals/vocabulary-design.md).
-The latest assessment included a separate reading by a language model.
+It included a separate reading by a language model.
 Each decision considered broad uses, variation between contexts, ways
 the definition could fail, neighbouring words and dependent definitions.
 An executable profile can cover one useful aspect of a broad idea.
@@ -33,7 +40,7 @@ An executable profile can cover one useful aspect of a broad idea.
 
 These are editorial decisions. A further 78 IDs changed because of
 dependency updates, giving **602 changed IDs and 40 stable IDs** relative
-to the previous candidate. Ten specializations needed an updated parent
+to the version before this round. Ten specializations needed an updated parent
 reference. The [profile history](../../verification/rattle/profile-revisions.jsonl)
 records previous reference fields for these changes. Search examples
 and questions pointing to nearby words are navigation metadata. They
@@ -55,8 +62,8 @@ calculations, bindings and tests. The two libraries can evolve separately.
 
 ### Earlier 642-word review
 
-The preceding review examined every definition in the candidate, including the 25
-additions since 0.11.0. No words were added or retired in this review.
+The round before examined every definition in its working version, including
+25 additions since 0.11.0. No words were added or retired in that round.
 We read each word against its intended contexts, tried cases that could
 break it, checked the roles of the referenced words and compared the
 result with the manual and executable rule. A separate reading by a
@@ -141,8 +148,8 @@ valid use. A failed required check keeps the dependent action on hold.
 4. For a Claims exchange, pin the definition, claim and binding together.
    Verify evidence independently, then replay on the receiver. A new review
    of a relationship can change its binding while preserving both endpoints.
-   In this edition 447 of the previous 815 Claim IDs changed. Future
-   Claims can be added without changing any Bootstrap definition.
+   Release 0.11.0 had no Claims. Future Claims can be added without
+   changing any Bootstrap definition.
 
 ### Recover a decision made with 0.11.0
 
@@ -170,7 +177,7 @@ present at its original ID, and the agent named the word that replaced it.
 For example, the old `Quorum` refers to an earlier `Ballot`.
 Keep the original collection as well as the message.
 
-Here is the recorded ID in this example. With the candidate Python CLI
+Here is the recorded ID in this example. With the Python CLI of this release
 installed and the trusted `v0.11.0` tag available, run this from the
 repository root. The command keeps a separate snapshot and selects it
 for one lookup. The active database stays in place.
@@ -283,7 +290,8 @@ A new card with a repeated hint is still refused.
   definitions retain the label `incomplete`. The 1,556 dependency links
   identify further questions. Following a link never executes a check.
 * The earlier review kept Rattle programs and AnTT specifications fixed.
-  This candidate revises 278 existing Bootstrap predicates and adds one.
+  The last round revised 278 Bootstrap predicates and added one. Release
+  0.11.0 had none.
   An [offline check](../../verification/rattle/definition_history.py)
   reconstructs the earlier catalogs from the revision records. See the
   [compiler workflow](../../verification/rattle/README.md) for the scope

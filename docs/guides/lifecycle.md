@@ -103,7 +103,7 @@ Supersession is a two-sided convention. The author side — what you do when you
 - **Rename + content edit** — one entry suffices; list the single prior sema_id.
 - **No change since last release** — no `_meta.supersedes` entry is needed; the hash still matches.
 
-`_meta.supersedes` is a flat list of full sema_id strings (`"sema:Handle#mh:SHA-256:..."`), pointing back to the **last public release**. Intermediate, unreleased sema_ids from a local rebuild must not appear — downstream consumers never saw them, so referencing them is meaningless. When a pattern goes through multiple public releases with changes in each, each release appends its own prior sema_id; the list grows over time and acts as the versioning chain.
+`_meta.supersedes` is a flat list of full sema_id strings (`"sema:Handle#mh:SHA-256:..."`), pointing back to the **last public release**. Intermediate, unreleased sema_ids from a local rebuild must not appear — downstream consumers never saw them, so referencing them is meaningless. When a pattern goes through multiple public releases with changes in each, each release appends its own prior sema_id; the list grows over time and acts as the versioning chain. In the bundled vocabulary these lists are complete from 0.3.0 on. Many IDs from before that are in none of them.
 
 **Why it matters.** Consumers running `sema pull` rely on `_meta.supersedes` to map their pinned hashes forward. Without it:
 

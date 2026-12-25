@@ -6,6 +6,10 @@ missing three may still be running.
 
 ## What changed for a receiver
 
+This is the first published edition of Claims. Edition 0.1.0 was a working
+version, and this page says what its review changed. If you never tried that
+version, nothing needs to move.
+
 The earlier `EjectionSeatProfile` compared stops with connected targets.
 The revised question uses the full declared scope. Include disconnected
 targets and count distinct confirmed stops in that set.
@@ -42,7 +46,7 @@ objection period brings the total to **816 Claims** and **877 links**
 to 643 words. Of those words, 179 have multiple Claims. A Claim can also
 serve more than one word. There are 44 such questions.
 
-| Compared with the previous edition | Count |
+| Compared with the working version 0.1.0 | Count |
 |---|---:|
 | Existing Claims with a changed program | 290 |
 | Existing Claims with a changed ID and the same program | 157 |
@@ -91,12 +95,12 @@ someone reads it later. Examine the rule, the delivery record, the actor
 and action, the current grant and any separate approval. Silence supplies
 zero affirmative votes. A supported answer cannot grant permission.
 
-## Moving to edition 0.2.0
+## Moving from the working version 0.1.0
 
-Keep the prior request with its full IDs for the audit trail. Find the
-rule in the [revision list](../../libraries/claims/revisions.jsonl). Each
-entry names the previous and current rule IDs, affected bindings and the
-reason for the change. A boundary correction can change the binding
+If you tried Claims from an earlier checkout, keep the prior request with
+its full IDs for the audit trail. Find the rule in the
+[revision list](../../libraries/claims/revisions.jsonl). Each entry names the
+previous and current rule IDs, affected bindings and the reason for the change. A boundary correction can change the binding
 while keeping the calculation fixed. An editorial change to a clause
 note can leave both IDs intact.
 
@@ -108,6 +112,6 @@ binding IDs from the same link. An obsolete pin is a protocol error. It
 gives no answer to the new question.
 
 The [Bootstrap review](bootstrap-review.md) describes the separate changes
-to word definitions in this candidate. The [compiler checks](../../rattle/README.md#rebuild-and-verify)
+to word definitions in this release. The [compiler checks](../../rattle/README.md#rebuild-and-verify)
 concern the stated computations. The accuracy of observations, the choice
 of claim, dependency checks and the decision to act remain separate.
