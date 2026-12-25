@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 import threading
 import time
-from contextlib import closing
+from contextlib import closing, suppress
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -891,15 +891,13 @@ DOCS_ORDER = [
 
 
 def _get_repo_root() -> Path | None:
-    """Find the repo root (parent of docs/ and integrations/)."""
-    # Try relative to __file__ (editable install / running from src)
-    d = Path(__file__).resolve().parent.parent.parent.parent
-    if (d / "docs").exists():
-        return d
-    # Fallback: CWD (installed package, uvicorn from repo root)
-    d = Path.cwd()
-    if (d / "docs").exists():
-        return d
+    """Find a checkout of Sema. An installed package has no documents of its own."""
+    # First relative to __file__ (editable install / running from src), then the CWD
+    # (installed package, uvicorn from repo root). Another project has docs/ as well,
+    # and its files are not ours to show.
+    for folder in (Path(__file__).resolve().parents[3], Path.cwd()):
+        if (folder / "docs").is_dir() and (folder / "src/sema/server/api.py").is_file():
+            return folder
     return None
 
 
@@ -917,15 +915,10 @@ def _get_doc_path(slug: str) -> Path | None:
     # Resolve both sides and confirm containment so an attacker-controlled
     # slug ("../../etc/hosts" etc.) can't escape the allowed base directory.
     for base in [root / "docs", root]:
-        try:
-            base_resolved = base.resolve()
-        except OSError:
-            continue
-        path = (base / f"{slug}.md").resolve()
-        if not path.is_relative_to(base_resolved):
-            continue
-        if path.is_file():
-            return path
+        with suppress(OSError, ValueError):  # No file can have such a name.
+            path = (base / f"{slug}.md").resolve()
+            if path.is_relative_to(base.resolve()) and path.is_file():
+                return path
 
     return None
 
@@ -985,11 +978,9 @@ def get_doc(slug: str):
 def get_paper():
     from fastapi.responses import FileResponse
 
-    # Look for paper PDF relative to repo root
-    paper_path = Path(__file__).resolve().parent.parent.parent.parent / "paper" / "sema.pdf"
-    if not paper_path.exists():
-        paper_path = Path.cwd() / "paper" / "sema.pdf"
-    if paper_path.exists():
+    root = _get_repo_root()
+    if root and (root / "paper" / "sema.pdf").exists():
+        paper_path = root / "paper" / "sema.pdf"
         return FileResponse(paper_path, media_type="application/pdf", filename="sema.pdf")
     return JSONResponse({"error": "Paper not found"}, status_code=404)
 
@@ -1006,9 +997,6 @@ def get_install_md():
         return PlainTextResponse(
             (root / "install.md").read_text(encoding="utf-8"), media_type="text/markdown"
         )
-    cwd = Path.cwd() / "install.md"
-    if cwd.exists():
-        return PlainTextResponse(cwd.read_text(encoding="utf-8"), media_type="text/markdown")
     raise HTTPException(status_code=404, detail="install.md not found")
 
 
@@ -1016,13 +1004,14 @@ def get_install_md():
 
 
 def _is_local_request(request: Request) -> bool:
-    """True when running locally (not deployed) AND the caller is loopback.
+    """True when running locally (not deployed) AND the caller and address are loopback.
 
     The env check catches known deploy targets (Railway sets
     RAILWAY_ENVIRONMENT); the loopback check protects self-hosters who
     expose the server without setting PRODUCTION — DB switching can point
     the process at any readable file, so it must never be reachable
-    remotely.
+    remotely. A web page can give this machine its own name, so the name
+    in the request has to be a local one as well.
     """
     if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("PRODUCTION"):
         return False
@@ -1030,7 +1019,12 @@ def _is_local_request(request: Request) -> bool:
     if client is None:
         # ASGI test harnesses (TestClient) have no real transport.
         return True
-    return client.host in ("127.0.0.1", "::1", "testclient")
+    return client.host in ("127.0.0.1", "::1", "testclient") and request.url.hostname in (
+        "localhost",
+        "127.0.0.1",
+        "::1",
+        "testserver",
+    )
 
 
 @app.get("/api/dbs")
@@ -1153,13 +1147,10 @@ def use_db_endpoint(payload: dict, request: Request):
 
 
 def _find_server_json() -> Path | None:
-    """Locate server.json in the repo root (editable install) or CWD (deployed)."""
+    """Locate server.json in the checkout that the server runs from."""
     root = _get_repo_root()
     if root and (root / "server.json").exists():
         return root / "server.json"
-    cwd_candidate = Path.cwd() / "server.json"
-    if cwd_candidate.exists():
-        return cwd_candidate
     return None
 
 
@@ -1223,9 +1214,10 @@ if _static_dir.exists() and (_static_dir / "index.html").exists():
             raise HTTPException(status_code=404)
         if path == "":
             return _spa_file_response(_static_dir / "index.html")
-        candidate = (_static_dir / path).resolve()
-        if candidate.is_relative_to(_static_root) and candidate.is_file():
-            if candidate.suffix.lower() == ".html":
-                return _spa_file_response(candidate)
-            return FileResponse(candidate)
+        with suppress(OSError, ValueError):  # No file can have such a name.
+            candidate = (_static_dir / path).resolve()
+            if candidate.is_relative_to(_static_root) and candidate.is_file():
+                if candidate.suffix.lower() == ".html":
+                    return _spa_file_response(candidate)
+                return FileResponse(candidate)
         return _spa_file_response(_spa_shell)

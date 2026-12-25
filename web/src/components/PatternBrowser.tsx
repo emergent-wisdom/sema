@@ -676,9 +676,11 @@ function DetailPane({
             <PatternSource fullId={pattern.hash} />
           ) : (
             <>
-              <p className="mt-5 text-base leading-7 text-zinc-300">
-                <ParsedText text={pattern.gloss} onPatternClick={onRef} />
-              </p>
+              {pattern.gloss && (
+                <p className="mt-5 text-base leading-7 text-zinc-300">
+                  <ParsedText text={pattern.gloss} onPatternClick={onRef} />
+                </p>
+              )}
               <div className="mt-4">
                 <DefinitionCoverage fullId={pattern.hash} onRef={onRef} />
               </div>

@@ -24,10 +24,11 @@ def copied_before_install(dockerfile):
     return copied
 
 
-def test_the_web_image_copies_every_included_file():
+def test_the_web_image_copies_every_included_and_served_file():
     tomllib = pytest.importorskip("tomllib")
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())
-    included = project["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]
+    included = [*project["tool"]["hatch"]["build"]["targets"]["wheel"]["force-include"]]
+    included += ["install.md", "server.json", "docs", "paper/sema.pdf"]  # Routes of the site.
     copied = copied_before_install((ROOT / "Dockerfile.web").read_text())
     ignored = {
         line.strip("/")
@@ -41,4 +42,5 @@ def test_the_web_image_copies_every_included_file():
 
     assert included
     assert [path for path in included if not within(path, copied)] == []
-    assert [path for path in included if within(path, ignored)] == []
+    kept = {line[1:] for line in (ROOT / ".dockerignore").read_text().split() if line[0] == "!"}
+    assert [path for path in included if within(path, ignored) and path not in kept] == []

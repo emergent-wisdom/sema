@@ -177,6 +177,36 @@ def test_the_database_list_counts_patterns_for_every_vocabulary(
     assert by_path[bundled]["pattern_count"] == expected
 
 
+def test_databases_are_managed_only_under_a_local_host_name(local_client: TestClient):
+    """A web page can point its own name at this machine. It still sends that name."""
+    for host in ("localhost:3030", "127.0.0.1:3030", "[::1]:3030"):
+        assert local_client.get("/api/dbs", headers={"host": host}).status_code == 200
+    other = {"host": "page.example:3030"}
+    assert local_client.get("/api/dbs", headers=other).status_code == 404
+    switch = local_client.post("/api/use", json={"default": True}, headers=other)
+    assert switch.status_code == 404
+
+
+def test_an_impossible_document_name_is_not_found(local_client: TestClient):
+    for name in ("%00", "a" * 3000, "..%2F..%2Fetc%2Fhosts"):
+        assert local_client.get(f"/api/docs/{name}").status_code == 404
+
+
+def test_an_installed_server_shows_no_files_of_the_current_project(
+    local_client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    for name in ("docs/plan.md", "README.md", "install.md", "server.json", "paper/sema.pdf"):
+        path = tmp_path / "project" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("{}")
+    monkeypatch.chdir(tmp_path / "project")
+    installed = tmp_path / "env/lib/python3.12/site-packages/sema/server/api.py"
+    monkeypatch.setattr(api, "__file__", str(installed))
+    assert local_client.get("/api/docs").json() == []
+    for url in ("/api/docs/plan", "/api/docs/README", "/install.md", "/server.json", "/api/paper"):
+        assert local_client.get(url).status_code == 404, url
+
+
 def test_a_deleted_active_vocabulary_falls_back_to_the_bundled_one(
     local_client: TestClient, tmp_path: Path
 ):

@@ -2671,7 +2671,8 @@ def run_server(host="127.0.0.1", port=3000, open_browser=False):
         print("  Vocabulary: the bundled bootstrap (read-only)")
         print("  To build your own: sema build my.db --preset empty && sema use my.db")
     elif db_path:
-        print(f"  Vocabulary: {Path(db_path).stem} (writable) at {db_path}")
+        access = "read-only" if is_read_only_db(db_path) else "writable"
+        print(f"  Vocabulary: {Path(db_path).stem} ({access}) at {db_path}")
     if has_ui:
         print(f"  Local view: {url}")
         print("  It follows `sema use` and updates while an agent adds patterns.")

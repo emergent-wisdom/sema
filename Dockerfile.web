@@ -38,7 +38,7 @@ RUN apt-get update \
 # requires `.claude-plugin/`, `hooks/` and `skills/` to exist at build
 # time, so they must be copied before `pip install` even though they
 # aren't imported at runtime.
-COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md install.md server.json ./
 COPY verification/rattle/coverage.jsonl ./verification/rattle/coverage.jsonl
 COPY verification/rattle/skills/coverage.jsonl ./verification/rattle/skills/coverage.jsonl
 COPY src/ ./src/
