@@ -12,10 +12,10 @@ Eleven minutes later, a dockhand frees the latch. Nell checks four fresh reading
 
 ## Run the exchange
 
-From the checkout or a native package, run `./sema demo fourth-clamp`.
-The default simulation uses two Rust processes. In the combined package
-on x86-64 Linux with AVX2, Python 3 and PyNaCl, give Nell the compiled
-[Rattle agent](../../rattle/README.md).
+From the checkout or a [native package](../../rust/README.md#package-a-tested-build),
+run `./sema demo fourth-clamp`. The default simulation uses two Rust
+processes. In a package that holds both agents, on x86-64 Linux with AVX2,
+Python 3 and PyNaCl, give Nell the compiled [Rattle agent](../../rattle/README.md).
 
 ```sh
 ./sema demo fourth-clamp --rattle ./sema-rattle

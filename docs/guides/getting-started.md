@@ -57,9 +57,10 @@ A matching `SEMA_DISABLE_PULL=true` hides `sema_pull` for pinned-vocabulary depl
 
 Ask your agent:
 
-> Search sema for coordination patterns
+> Search sema for "reach consensus"
 
-You should see results like `Consensus#05a6`, `Vote#78c8`, `StateLock#fbdc`.
+You should see `Consensus#05a6` first, then `ConsensusFinder#3826` and
+`LazyConsensus#8acb`.
 
 ## Check what the other agent means
 
@@ -102,7 +103,7 @@ Or pick specific patterns:
 
 ```bash
 printf "ChainOfThought\nVote\nConsensus\n" > patterns.txt
-sema build my-project.db --from patterns.txt
+sema build my-selection.db --from patterns.txt
 ```
 
 Dependencies are resolved automatically.

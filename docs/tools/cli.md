@@ -283,6 +283,18 @@ line and changes nothing:
 - Patterns to add must pass schema validation
 - Dependency graph is checked (cannot remove a pattern that others depend on, unless those are also being removed or re-added)
 
+### categorize - Move a Word to Another Category
+
+```bash
+sema categorize Vote --path Society/Governance
+```
+
+Changes where a word of your active vocabulary is filed. Its ID stays the same,
+because the path isn't part of the definition. An unknown path exits with an
+error that lists the valid ones. The move is refused if the word would then
+accept, or compose with, a word of a higher layer, and also if a word of a
+lower layer builds on it in that way. The bundled vocabulary is read-only.
+
 ### search - Search the Vocabulary
 
 ```bash
@@ -359,6 +371,34 @@ reference. A short stub only compares the prefix. Never remove the
 digest and retry by name to satisfy a pinned request. Ask the sender
 for the exact card, its full ID and the canonicalization version.
 See [how to check the returned card](../../rust/README.md#recover-a-missing-definition).
+
+### coverage - See What a Rule Checks
+
+```bash
+sema coverage Rollout
+sema coverage Rollout --depth 1
+```
+
+Prints the review of a bundled word as JSON. It says for each clause of the
+definition whether the word's rule checks it, checks a part of it or leaves it
+open. `--depth 1` adds the reviews of the words that it uses, and a higher
+number follows their links further. A word of your own has no review. See
+[clause coverage](../../verification/rattle/README.md#clause-coverage) for the
+fields.
+
+### check - Find Outdated References in a Text
+
+```bash
+sema check < message.txt
+sema check --json < message.txt
+```
+
+Reads a text and compares each short reference in it, such as `Vote#78c8`, with
+your active vocabulary. `KNOWN` means that the word is here with this ID.
+`STALE` means that it has another ID here, and `UNKNOWN` that there is no word
+of this name. `--db` names another vocabulary. The command ends with status 0
+if nothing is stale, 3 if something is, and 1 after an error. It doesn't look
+at full IDs. Compare those with `sema_handshake`.
 
 ### skeleton - Graph Overview
 
@@ -693,4 +733,4 @@ _meta.ring; Field required
 - **Validate first:** Always run with `--check` before applying
 - **Small batches:** Debugging 3 new patterns is easier than 30
 - **Review dependencies:** A dependency is a semantic claim. Don't auto-fix without understanding the relationship
-- **Use staging:** Put work-in-progress patterns in `data/staging/`, move to `data/vocabulary/` when ready
+- **Use staging:** In this repository, put work-in-progress patterns in `data/staging/` and apply them from there. `data/vocabulary/` is exported from the database, so never fill it by hand

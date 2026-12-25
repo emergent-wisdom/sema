@@ -42,7 +42,7 @@ before relying on its answer.
 ## Try two agents locally
 
 From the repository root on macOS or Linux, run this with Rust 1.85+ and Cargo installed.
-The same command works from an unpacked native package without Cargo.
+A [native package](rust/README.md#package-a-tested-build) built for your platform runs it without Cargo.
 
 ```sh
 ./sema demo
@@ -463,6 +463,10 @@ below covers the Python server (`sema mcp`) with database tools enabled.
 | `sema_verify_context` | Verify a context proposal from another agent |
 | `sema_tree` | Browse vocabulary by layer and category |
 | `sema_validate` | Validate a pattern JSON for correctness |
+| `sema_coverage` | See which clauses of a definition its rule checks |
+| `sema_root` | Get the IDs of the whole vocabulary, to compare with another agent |
+| `sema_use` | Show or switch the active vocabulary |
+| `sema_pull` | Bring a writable vocabulary up to date with the installed release |
 | `sema_stats` | Vocabulary statistics |
 | `sema_graph_skeleton` | Ultra-minimal graph overview (~150 tokens) |
 | `sema_reset_session` | Clear session cache so searches return full results again |

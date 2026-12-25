@@ -25,5 +25,5 @@ in this DB, not the current vocabulary.
 
 To reproduce paper experiments, use this DB:
 ```bash
-sema serve --db experiments/paper_v1/taxonomy_v1.db
+SEMA_DB_PATH=experiments/paper_v1/taxonomy_v1.db sema serve
 ```

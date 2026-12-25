@@ -18,7 +18,8 @@ Referencing a pattern is not authorization to perform the actions it describes. 
 ## Start the Rust agent
 
 On macOS or Linux, run these from the repository root with Rust 1.85+
-and Cargo, or from the unpacked native package without a compiler.
+and Cargo. A [native package](https://github.com/emergent-wisdom/sema/blob/main/rust/README.md#package-a-tested-build)
+built for your platform runs them without a compiler.
 
 ```sh
 ./sema demo
@@ -36,7 +37,7 @@ These run the longer demonstrations.
 ./sema --library agent-skills demo
 ```
 
-For MCP, use the absolute path of the unpacked `sema` binary or
+For MCP, use the absolute path of the `sema` binary, which is
 `rust/target/release/sema` after the first build. Use `["mcp"]` for
 Bootstrap. Use `["mcp", "--with-claims"]` to let the agent list and replay
 Claims too. The CLI has them without an option under `--library claims`.
@@ -54,9 +55,9 @@ Claims too. The CLI has them without an option under `--library claims`.
 ```
 
 The [Rattle agent](https://github.com/emergent-wisdom/sema/tree/main/rattle)
-uses the same arguments on Linux x86-64 with AVX2. In the combined package,
-run `./sema demo fourth-clamp --rattle ./sema-rattle` with Python 3 and
-PyNaCl installed. The launcher checks Ed25519 signatures. The compiled
+uses the same arguments on Linux x86-64 with AVX2. In a package that holds
+both agents, run `./sema demo fourth-clamp --rattle ./sema-rattle` with Python 3
+and PyNaCl installed. The launcher checks Ed25519 signatures. The compiled
 `sema-rattle-core` runs ordinary Claims without Python.
 
 ## Keep using the Python MCP server
@@ -167,7 +168,7 @@ You can also pick specific patterns.
 
 ```bash
 printf '%s\n' ChainOfThought Vote Consensus > patterns.txt
-sema build my-project.db --from patterns.txt
+sema build my-selection.db --from patterns.txt
 ```
 
 Dependencies are resolved automatically.
