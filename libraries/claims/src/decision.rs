@@ -26,7 +26,10 @@ impl<'de> Deserialize<'de> for Inputs {
                 mut map: M,
             ) -> std::result::Result<Inputs, M::Error> {
                 let mut values = BTreeMap::new();
-                while let Some((key, value)) = map.next_entry::<String, Value>()? {
+                while let Some(key) = map.next_key::<String>()? {
+                    let value = map
+                        .next_value::<Value>()
+                        .map_err(|_| serde::de::Error::custom(format!("wrong type for {key}")))?;
                     if values.len() >= 32 || values.insert(key, value).is_some() {
                         return Err(serde::de::Error::custom("duplicate or excessive input"));
                     }

@@ -112,7 +112,12 @@ impl Policy {
             let expected = label(field(entry, "expected"))?;
             let key = VerifyingKey::from_bytes(&decode(field(entry, "key"))?)
                 .map_err(|_| "Invalid Ed25519 public key")?;
-            if key.is_weak() || !sources.insert(source) || !keys.insert(key.to_bytes()) {
+            // Accept only keys of the prime-order group. Implementations can
+            // disagree about signatures under any other key.
+            if key.is_weak() || !key.to_edwards().is_torsion_free() {
+                return Err("Invalid Ed25519 public key".into());
+            }
+            if !sources.insert(source) || !keys.insert(key.to_bytes()) {
                 return Err(
                     "Each effect needs a distinct source and valid, distinct public key".into(),
                 );

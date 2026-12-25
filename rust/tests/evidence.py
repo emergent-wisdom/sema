@@ -98,6 +98,25 @@ def exercise(binary, cwd):
         )
         assert invalid.returncode and "distinct source" in invalid.stderr
 
+    # Anyone can sign for a point of small order, and one signature can count as
+    # valid here and as invalid there for a key outside the prime-order group.
+    for key in (
+        "01" + "00" * 31,
+        "e41e6689d7bfa3a2e42f7fdf63b8126834ad2246042ceae981f313a41bcee2f4",
+        "f0" + "ff" * 30 + "7f",
+    ):
+        unusual = deepcopy(policy)
+        unusual["required"]["B"]["key"] = key
+        invalid = subprocess.run(
+            [binary, "create_claim", '{"claimed_count":0,"readings":[]}'],
+            cwd=cwd,
+            env={**os.environ, "SEMA_EVIDENCE_POLICY": json.dumps(unusual)},
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert invalid.returncode and "Invalid Ed25519 public key" in invalid.stderr, key
+
     def observe(effect, value="open", **options):
         return sign_reading(keys[effect], policy, rule, effect, value, **options)
 

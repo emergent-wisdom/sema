@@ -3,7 +3,7 @@
 // Only the two local, digest-checked tables supply expressions and routes.
 // The peer supplies identities and observations, never a program.
 use crate::json::{parse, parse_tree, Value};
-use crate::{catalog, dispatch, field, identity, object, string, uint, word, Answer};
+use crate::{catalog, dispatch, field, identity, object, say, string, uint, word, Answer};
 use std::io::{self, Read};
 
 struct Entry {
@@ -203,7 +203,21 @@ impl Library {
         ]).encode())
     }
 
+    // A reference can have the right name and another ID. Name the current one.
+    fn current(&self, reference: &str) -> Result<(), String> {
+        let name = reference.split_once('#').map(|p| p.0).unwrap_or(reference);
+        let prefix = format!("{}#", name);
+        for link in &self.links {
+            let id = field(link, "definition");
+            if id.starts_with(prefix.as_str()) && id != reference {
+                return Err(format!("The claims are for {}. Your reference has another ID.", id));
+            }
+        }
+        Ok(())
+    }
+
     pub fn for_word(&self, reference: &str) -> Answer {
+        self.current(reference)?;
         let mut definition = "";
         let mut rows = Vec::new();
         let prefix = format!("sema:{}#", reference);
@@ -222,7 +236,7 @@ impl Library {
             }
         }
         if rows.is_empty() {
-            return Err("No mapping for this exact word".to_string());
+            return Err("No mapped word with this name".to_string());
         }
         Ok(object(vec![
             ("claims", Value::List(rows)),
@@ -244,6 +258,7 @@ impl Library {
         let entry = self.get(id)?;
         let mut link = Value::Null;
         if bound {
+            self.current(field(query, "definition"))?;
             for item in &self.links {
                 if field(item, "claim") == id
                     && field(item, "definition") == field(query, "definition")
@@ -321,9 +336,8 @@ impl Library {
 
 pub fn cli(args: &[String]) -> Result<(), String> {
     if args.is_empty() || (args.len() == 1 && matches!(args[0].as_str(), "help" | "--help" | "-h")) {
-        println!("Sema Claims · demo | stats | list | for WORD | lookup CLAIM | review CLAIM | check JSON | replay JSON");
-        println!("Use - for JSON on stdin. The claim alone never authenticates inputs or authorizes actions.");
-        return Ok(());
+        say("Sema Claims · demo | stats | list | for WORD | lookup CLAIM | review CLAIM | check JSON | replay JSON")?;
+        return say("Use - for JSON on stdin. The claim alone never authenticates inputs or authorizes actions.");
     }
     let library = load()?;
     let cmd = args[0].as_str();
@@ -351,7 +365,7 @@ pub fn cli(args: &[String]) -> Result<(), String> {
                         ("claim", string(field(&entry.rule, "id"))),
                         ("program", entry.program.clone()),
                     ]);
-                    println!("{}", item.encode());
+                    say(&item.encode())?;
                 }
                 return Ok(());
             }
@@ -380,6 +394,5 @@ pub fn cli(args: &[String]) -> Result<(), String> {
     } else {
         return Err("Unexpected Claims arguments".to_string());
     };
-    println!("{}", text);
-    Ok(())
+    say(&text)
 }

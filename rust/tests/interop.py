@@ -8,6 +8,7 @@ cards and observation fixtures. The binary starts in an empty directory.
 import hashlib
 import json
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -250,9 +251,11 @@ def check_replaced_ids(binary, cwd, cards):
             halted = tool("handshake", **args)
             assert halted["verdict"] == "HALT" and halted["reason"] == reason, args
         # Some clients fill every field that they don't use with empty text.
-        empty = dict(your_hash="", your_scheme="")
+        empty = dict.fromkeys(("your_hash", "your_scheme", "your_variant", "mode"), "")
         assert tool("handshake", ref=current, **empty)["assurance"] == "full_hash"
         assert tool("handshake", ref=made_up, **empty)["verdict"] == "HALT"
+        for ref in ("Vote", "vocab", "catalog"):
+            assert tool("handshake", ref=ref, **empty) == tool("handshake", ref=ref)
         for ref in (current, vote["sema_ref"]):
             assert tool("resolve", handle=ref) == tool("resolve", handle="Vote")
 
@@ -275,6 +278,23 @@ def check_replaced_ids(binary, cwd, cards):
         assert split["action"] == explanation(old, f"{minted} or {current}")
         assert split["verdict"] == "HALT" and "full_sema_id" not in split
     print(f"Refused all {count} replaced IDs and named the current word for each.")
+
+
+def check_streams(binary, cwd):
+    """An unreadable line gets an answer. A reader that stops early is no failure."""
+    lines = b'{"text":"caf\xe9"}\n{"jsonrpc":"2.0","id":5,"method":"ping"}\n'
+    served = subprocess.run([binary, "mcp"], input=lines, capture_output=True, cwd=cwd, timeout=60)
+    replies = [json.loads(line) for line in served.stdout.splitlines()]
+    assert served.returncode == 0 and len(replies) == 2, served
+    assert replies[0]["error"]["code"] == -32700 and replies[1]["id"] == 5
+    for args in (["--help"], ["demo"], ["stats"], ["--library", "claims", "trees"]):
+        # `sema demo | head -1` closes the pipe like this.
+        with subprocess.Popen(
+            [binary, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd
+        ) as process:
+            process.stdout.close()
+            assert process.stderr.read() == b"", args
+            assert process.wait(60) in (0, -signal.SIGPIPE), args
 
 
 def check_guide_handshake(tool):
@@ -971,6 +991,7 @@ def main(binary):
             summaries = check_coverage(tool, cards, variants)
             check_predicates(tool, variants, RATTLE, cards, summaries)
             check_contexts(tool, cards, variants, ["Vote", "Quorum"])
+        check_streams(binary, cwd)
         check_replaced_ids(binary, cwd, cards)
         check_claims_switch(binary, cwd)
         check_workspace(binary, cwd, bindings)

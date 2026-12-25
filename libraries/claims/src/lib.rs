@@ -260,6 +260,16 @@ impl Library {
             json!({"rule":c.rule,"inputs":c.program.inputs,"bindings":links,"result_scope":"claim_only"}),
         )
     }
+    /// A reference can have the right name and another ID. Name the current one.
+    fn current(&self, reference: &str) -> Result<()> {
+        let id = word_name(reference).ok().and_then(|n| self.words.get(n));
+        match id {
+            Some(id) if id != reference => Err(format!(
+                "The claims are for {id}. Your reference has another ID."
+            )),
+            _ => Ok(()),
+        }
+    }
     pub fn for_word(&self, reference: &str) -> Result<Value> {
         let name = if reference.starts_with("sema:") {
             word_name(reference)?
@@ -270,7 +280,7 @@ impl Library {
             .words
             .get(name)
             .ok_or("No mapped word with this name")?;
-        require(reference == name || reference == id, "Stale definition ID")?;
+        self.current(reference)?;
         let mut rows = Vec::new();
         for l in self.links.iter().filter(|l| &l.definition == id) {
             let claim = self.claim(&l.claim)?;
@@ -305,6 +315,7 @@ impl Library {
                 q.claim == c.rule.id,
                 "A bound claim needs the complete claim ID",
             )?;
+            self.current(&q.definition)?;
             Some(
                 self.links
                     .iter()

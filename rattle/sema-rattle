@@ -75,7 +75,8 @@ def main():
     if checks is None:
         if POLICY in env:
             print(
-                "sema-rattle: python3-nacl is unavailable. Claim tools will refuse.",
+                "sema-rattle: python3-nacl is unavailable. While a policy is set, the MCP "
+                "server and the signed claim commands won't start.",
                 file=sys.stderr,
             )
         for ignored in (signal.SIGPIPE, signal.SIGXFSZ):

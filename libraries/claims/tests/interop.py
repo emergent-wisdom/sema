@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -41,6 +42,36 @@ def check_input_pairs(tool, entry, pins, pairs):
     return len(fields)
 
 
+def check_refusals(binary, work):
+    """A refusal names the current word, or the input that it can't read."""
+
+    def refused(*args):
+        reply = subprocess.run(
+            [binary, "--library", "claims", *args],
+            capture_output=True,
+            text=True,
+            cwd=work,
+            timeout=60,
+        )
+        assert reply.returncode and not reply.stdout, args
+        return reply.stderr
+
+    vote = json.loads((ROOT / "data/vocabulary/Vote.json").read_bytes())
+    current = vote["sema_id"]
+    link = next(
+        json.loads(line)
+        for line in (HERE / "bootstrap.jsonl").read_bytes().splitlines()
+        if json.loads(line)["definition"] == current
+    )
+    for other in (vote["_meta"]["supersedes"][0], current[:-8] + "0" * 8):
+        assert current in refused("for", other), other
+        pins = {"claim": link["claim"], "definition": other, "binding": "link:sha256:" + "0" * 64}
+        assert current in refused("replay", json.dumps({**pins, "inputs": {}})), other
+    for value in (-1, 2**32, 1.0, "1", None, [1], True):
+        query = {"claim": "EffectsCountedOnce", "inputs": {"required": value}}
+        assert "wrong type for required" in refused("check", json.dumps(query)), value
+
+
 def run(binary):
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -71,6 +102,8 @@ def run(binary):
         obj["binding"] = "link:sha256:" + hashlib.sha256(b"sema-link-v1\0" + line).hexdigest()
         links.setdefault(obj["definition"], []).append(obj)
     total = 0
+    with tempfile.TemporaryDirectory() as work:
+        check_refusals(binary, work)
     with tempfile.TemporaryDirectory() as work, peer(binary, Path(work), claims=True) as tool:
         for path in sorted((ROOT / "data/vocabulary").glob("*.json")):
             card = json.loads(path.read_bytes())

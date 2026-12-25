@@ -4,7 +4,7 @@
 // and scope reports as a real agent. Run without a Rust supervisor or signer.
 use crate::json::{parse, Value};
 use crate::session::Session;
-use crate::{catalog, coverage, dispatch, evaluate, field, find, identity};
+use crate::{catalog, coverage, dispatch, evaluate, field, find, identity, say};
 
 fn replay(skills: bool) -> Result<(), String> {
     let state = Session::open(skills, None)?;
@@ -50,26 +50,26 @@ fn replay(skills: bool) -> Result<(), String> {
             ));
         }
     }
-    println!(
+    say(&format!(
         "{}   {} rules, {} examples matched.",
         catalog::name(skills),
         state.rows.len(),
         state.rows.len() * 2
-    );
+    ))?;
     if skills {
         let id = find("BehaviorTestSlices", &state.rows).ok_or("Missing demonstration skill")?;
         let counts = coverage::summary(&state, id);
-        println!(
+        say(&format!(
             "  BehaviorTestSlices    {} partial clauses. Check where the expected result came from.",
             counts.get("partial").ok_or("Missing partial count")?.encode()
-        );
+        ))?;
     } else {
-        println!("  EffectBarrier accepts four established effects out of four and rejects three.");
-        println!("  How much of each definition does its rule cover?");
+        say("  EffectBarrier accepts four established effects out of four and rejects three.")?;
+        say("  How much of each definition does its rule cover?")?;
         for name in ["EffectBarrier", "Brakefade", "FractalIntelligence"] {
             let id = find(name, &state.rows).ok_or("Missing demonstration card")?;
             let counts = coverage::summary(&state, id);
-            println!(
+            say(&format!(
                 "    {}    {} checked, {} partial, {} unchecked",
                 name,
                 counts
@@ -84,20 +84,17 @@ fn replay(skills: bool) -> Result<(), String> {
                     .get("unchecked")
                     .ok_or("Missing unchecked count")?
                     .encode()
-            );
+            ))?;
         }
     }
     Ok(())
 }
 
 pub fn run(skills_only: bool) -> Result<(), String> {
-    println!("Sema for Rattle   ·   Local rule replay");
+    say("Sema for Rattle   ·   Local rule replay")?;
     if !skills_only {
         replay(false)?;
     }
     replay(true)?;
-    println!(
-        "These are example inputs. Signed observations require a verifier and a local policy."
-    );
-    Ok(())
+    say("These are example inputs. Signed observations require a verifier and a local policy.")
 }

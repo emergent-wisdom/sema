@@ -332,15 +332,37 @@ fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
     }
 }
 
+/// Print one line. A reader such as `head` may stop early. That is no failure.
+fn say(line: &str) -> Result<(), String> {
+    match io::stdout().write_all(format!("{}\n", line).as_bytes()) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            let reason = error.to_string();
+            if reason.contains("Broken pipe") {
+                return Ok(());
+            }
+            Err(format!("Cannot write the output: {}", reason))
+        }
+    }
+}
+
 fn serve(mut state: session::Session) -> Result<(), String> {
     // Limit untrusted single-line messages while accepting full-library batches.
     let mut input = io::stdin().lock();
     loop {
         let mut line = String::new();
-        let size = (&mut input)
-            .take(MAX_LINE + 1)
-            .read_line(&mut line)
-            .map_err(|e| e.to_string())?;
+        let size = match (&mut input).take(MAX_LINE + 1).read_line(&mut line) {
+            Ok(size) => size,
+            Err(error) => {
+                let reason = error.to_string();
+                if !reason.contains("UTF-8") {
+                    return Err(reason);
+                }
+                // Text that is not UTF-8 is not JSON either. It gets the same parse error.
+                line = "not UTF-8".to_string();
+                line.len()
+            }
+        };
         if size == 0 {
             return Ok(());
         }
@@ -348,8 +370,8 @@ fn serve(mut state: session::Session) -> Result<(), String> {
             return Err("MCP request exceeds 8 MiB".to_string());
         }
         if let Some(reply) = mcp::reply(&line, &mut state) {
-            println!("{}", reply);
-            if io::stdout().flush().is_err() {
+            let sent = io::stdout().write_all(format!("{}\n", reply).as_bytes()).is_ok();
+            if !sent || io::stdout().flush().is_err() {
                 return Err("Cannot write the MCP reply".to_string());
             }
         }
@@ -400,12 +422,10 @@ fn run() -> Result<(), String> {
     }
     match command {
         "help" | "--help" | "-h" => {
-            println!("{}", HELP);
-            return Ok(());
+            return say(HELP);
         }
         "version" | "--version" | "-V" => {
-            println!("sema-rattle {}", VERSION);
-            return Ok(());
+            return say(&format!("sema-rattle {}", VERSION));
         }
         _ => {}
     }
@@ -463,8 +483,7 @@ fn run() -> Result<(), String> {
         payload
     };
     let reply = call(&format!("sema_{}", name), &params, &mut state)?;
-    println!("{}", reply);
-    Ok(())
+    say(&reply)
 }
 
 fn main() -> u8 {
