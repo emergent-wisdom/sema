@@ -109,7 +109,7 @@ Supersession is a two-sided convention. The author side — what you do when you
 **Why it matters.** Consumers running `sema pull` rely on `_meta.supersedes` to map their pinned hashes forward. Without it:
 
 - A rename silently leaves the old handle in the consumer's DB as an orphan alongside the new one. Dependents keep resolving to the frozen old pattern. Drift accumulates.
-- A content edit makes the consumer's `sema pull --verify` report a hash mismatch but offers no path to recognize the replacement. The consumer can't distinguish "the pattern changed" from "the pattern was corrupted."
+- A content edit looks like the consumer's own change. `sema pull` brings the new text and warns that it replaced a word "that you wrote or changed". An agent that still cites the old ID gets `SEMANTIC DRIFT DETECTED` where it would have been told `OLDER VERSION`. It can't distinguish "the pattern changed" from "the pattern was corrupted."
 
 With `_meta.supersedes` populated correctly, pull acts cleanly: removes the old local copy, adds the replacement, preserves dependent wiring via hash-cascade.
 
