@@ -162,7 +162,9 @@ beside it. It no longer reads that log.
 links that other words had to it. It now keeps them. `sema apply` also names the
 links that it moves to the current version of a word. A run that fails or is
 stopped now changes nothing. Before, a word that it had already removed was lost.
-Its checks also see what another program has just written.
+Its checks also see what another program has just written, and so do those of
+`sema_mint`. A word minted during a pull could put old texts back or get a wrong ID.
+`sema categorize` stops if the library changed after it read the card.
 A card made from another word no longer fails because it still carries that
 word's ID.
 

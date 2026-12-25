@@ -4,13 +4,16 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
 if importlib.util.find_spec("mcp") is None:
     raise unittest.SkipTest("mcp extra is not installed")
 
+from sema.cli.main import _verify_hashes
 from sema.core.hashing import generate_sema_hash
 from sema.mcp import server
 from sema.taxonomy_graph.graph_store import GraphStore
@@ -113,3 +116,49 @@ def test_the_answer_names_a_word_that_was_replaced(cards):
     assert mint(word("Door", "Pass."))["message"] == first["message"]
     second = mint(word("Door", "Pass quickly."))
     assert second["message"] == f"{first['message']} It replaces {first['sema_id']}."
+
+
+def stored(handle):
+    server.REGISTRY_MGR.refresh()
+    return server.REGISTRY_MGR.registry.get(handle)
+
+
+def mint_beside(change, card, monkeypatch):
+    """Mint a card that was sent while another program, such as a pull, was still writing."""
+    loaded, load = threading.Event(), GraphStore.__init__
+
+    def opened(store, *args, **options):
+        load(store, *args, **options)
+        loaded.set()
+
+    program = GraphStore(server.DEFAULT_DB_PATH)
+    monkeypatch.setattr(GraphStore, "__init__", opened)
+    with ThreadPoolExecutor(1) as agent, program.transaction():
+        answer = agent.submit(mint, card)
+        assert loaded.wait(30)  # The agent's server has read the library as it was.
+        assert program.add_pattern(change)["success"]
+    return answer.result()
+
+
+def test_a_word_is_checked_against_what_another_program_wrote_meanwhile(cards, monkeypatch):
+    """It got its ID from the library before a pull and was stored in the one after it."""
+    before = cards["Gate"]["sema_id"]
+    now = word("Gate", "Open the gate after a call.", meta={"supersedes": [EARLIER, before]})
+    answer = mint_beside(now, linked(before), monkeypatch)
+    assert answer["success"] is False
+    assert "is an older version of this word" in answer["errors"][0]
+    assert stored("Gate")["mechanism"] == now["mechanism"]
+    assert stored("Door") is None
+    assert _verify_hashes(server.DEFAULT_DB_PATH) == []
+
+
+def test_an_edit_keeps_what_another_program_wrote_meanwhile(cards, monkeypatch):
+    """The words that use an edited one get a new ID. Their old texts were stored with it."""
+    door = linked(cards["Gate"]["sema_id"])
+    assert mint(door)["success"] is True
+    theirs = {**door, "mechanism": "Pass the {{gate}} quickly."}
+    answer = mint_beside(theirs, word("Gate", "Open the gate after a call."), monkeypatch)
+    assert answer["success"] is True
+    assert stored("Gate")["mechanism"] == "Open the gate after a call."
+    assert stored("Door")["mechanism"] == "Pass the {{gate}} quickly."
+    assert _verify_hashes(server.DEFAULT_DB_PATH) == []

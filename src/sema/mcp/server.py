@@ -711,6 +711,14 @@ def sema_handshake(
     )
 
 
+class _NotMinted(Exception):
+    """A card was refused, so its transaction must not store anything."""
+
+    def __init__(self, errors: list[str]):
+        super().__init__("; ".join(errors))
+        self.errors = errors
+
+
 def _sema_mint(pattern_json: str) -> str:
     """Create a new pattern and add it to the vocabulary.
 
@@ -770,21 +778,19 @@ def _sema_mint(pattern_json: str) -> str:
     # names before that. Minting computes a new ID, so an old one doesn't count.
     definition = {k: v for k, v in pattern.items() if k not in ("sema_id", "sema_ref", "sema_stub")}
     workspace = _active_workspace()
-    checked = workspace.validate_pattern(definition)
-    if not checked["valid"]:
-        return json.dumps({"success": False, "errors": checked["errors"]}, indent=2)
-    replaced = (workspace.registry.get(handle) or {}).get("sema_id")
-
     try:
         store = GraphStore(DEFAULT_DB_PATH)
-        result = mint_pattern(pattern, store)
+        # Another program, such as a pull, can write until the transaction begins. The
+        # check has to see what it wrote.
+        with store.transaction():
+            checked = workspace.validate_pattern(definition)
+            if not checked["valid"]:
+                raise _NotMinted(checked["errors"])
+            replaced = (workspace.registry.get(handle) or {}).get("sema_id")
+            result = mint_pattern(pattern, store)
+            if not result.success:
+                raise _NotMinted(result.errors)
         REGISTRY_MGR.refresh()
-
-        if not result.success:
-            return json.dumps(
-                {"success": False, "errors": result.errors},
-                indent=2,
-            )
 
         message = f"Pattern '{result.handle}' minted successfully."
         if replaced and replaced != result.sema_id:
@@ -799,6 +805,8 @@ def _sema_mint(pattern_json: str) -> str:
             },
             indent=2,
         )
+    except _NotMinted as refusal:
+        return json.dumps({"success": False, "errors": refusal.errors}, indent=2)
     except Exception as e:
         return json.dumps({"success": False, "errors": [str(e)]}, indent=2)
 

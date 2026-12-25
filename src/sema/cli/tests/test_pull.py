@@ -2306,6 +2306,23 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
         self.assertEqual(self._handles(self.user_db + ".pull_previous"), {"Mine"})
 
+    def test_a_pull_deletes_no_snapshot_before_it_has_the_library(self):
+        """Until then the snapshot can belong to another pull that has just begun."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        snapshot = self.user_db + ".pull_bak"
+        shutil.copy(self.user_db, snapshot)
+        started, seen = GraphStore.transaction, []
+
+        def begun(store):
+            seen.append(os.path.exists(snapshot))
+            return started(store)
+
+        with patch.object(GraphStore, "transaction", begun):
+            self.assertTrue(self._pull()[0]["success"])
+        self.assertEqual(seen, [True])
+        self.assertFalse(os.path.exists(snapshot))
+
     def test_nobody_sees_a_pull_that_fails_its_check(self):
         """The check ran after the commit. Restoring the snapshot then took away what
         another program had written meanwhile."""

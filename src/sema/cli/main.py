@@ -499,6 +499,7 @@ def apply_changes(
     add_files: list[str] = None,
     check_only: bool = False,
     retarget_extends: bool = False,
+    stored_state: int | None = None,
 ):
     """Atomic apply operation: validate everything, then execute all changes.
 
@@ -511,6 +512,8 @@ def apply_changes(
         retarget_extends: If True, rewrite `extends` on staged cards to the
             current parent Sema ID. The default preserves the exact authored
             parent version.
+        stored_state: What the library held when a staged card was made from it. If
+            another program has written since, nothing is applied.
     """
     from ..taxonomy_graph.graph_store import GraphStore
 
@@ -539,6 +542,8 @@ def apply_changes(
         # Another program can write until the transaction begins. Its change could make
         # one of these wrong, so the checks belong inside.
         with store.transaction():
+            if stored_state not in (None, store.stored_state):
+                raise _NotApplied("Another program changed this library meanwhile. Try again.")
             plan = _check_changes(store, remove_handles, add_files, retarget_extends)
             if plan is None:
                 return False
@@ -1656,7 +1661,7 @@ def update_db(
 
     backup_path = target_db + ".pull_bak"
 
-    def reason_to_wait() -> str | None:
+    def reason_to_wait(locked: bool = False) -> str | None:
         """Never overwrite the snapshot of another pull. It may be the only copy of the
         state before that pull."""
         if _pull_or_undo_runs(target_db):
@@ -1665,7 +1670,10 @@ def update_db(
             return None
         if _is_whole_database(backup_path):
             if _same_content(target_db, backup_path):
-                os.remove(backup_path)  # That pull was killed before it changed anything.
+                # That pull was killed before it changed anything. Without the lock on the
+                # library it can also be one that has just begun.
+                if locked:
+                    os.remove(backup_path)
                 return None
             return (
                 f"An earlier pull was killed. Its snapshot is at {backup_path}. If Sema "
@@ -1696,7 +1704,7 @@ def update_db(
 
     try:
         with target_store.transaction() as conn:
-            if message := reason_to_wait():
+            if message := reason_to_wait(locked=True):
                 raise RuntimeError(message)
             if target_store.stored_state != stored_state:
                 raise RuntimeError("Another program changed this library meanwhile. Pull again.")
@@ -2475,7 +2483,7 @@ def categorize_pattern(handle: str, path_str: str) -> bool:
         json.dump(pattern, f, indent=2, ensure_ascii=False)
 
     print(f"Moving {handle}: {path_to_string(old_path) or '(empty)'} → {path_to_string(segments)}")
-    ok = apply_changes(add_files=[str(tmp_file)])
+    ok = apply_changes(add_files=[str(tmp_file)], stored_state=store.stored_state)
     # Clean up staging file on success
     if ok:
         try:

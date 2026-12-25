@@ -640,6 +640,39 @@ class TestApplyCommand(unittest.TestCase):
                     self.assertEqual(self._stored_handles(), handles)
 
     @patch("sema.cli.main.get_default_db_path")
+    def test_a_word_is_not_moved_with_a_text_that_another_run_replaced(self, mock_db_path):
+        """`sema categorize` read the card, waited for a pull and put its old text back."""
+        mock_db_path.return_value = self.db_path
+        from sema.cli.main import _verify_hashes, categorize_pattern
+
+        def stored():
+            store = GraphStore(self.db_path)
+            card = store.graph.nodes[store._find_pattern_id("Moved")]["metadata"]["pattern"]
+            return card["mechanism"], card["_meta"]["path"]
+
+        before = self._create_pattern_file("Moved", mechanism="The text before.")
+        self.assertTrue(apply_changes(add_files=[str(before)]))
+        _text, place = stored()
+        now = self._create_pattern_file("Moved", mechanism="The text now.")
+        started = GraphStore.transaction
+
+        def late(store):
+            with patch.object(GraphStore, "transaction", started):
+                with redirect_stdout(io.StringIO()):
+                    self.assertTrue(apply_changes(add_files=[str(now)]))
+            return started(store)
+
+        out = io.StringIO()
+        with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
+            self.assertFalse(categorize_pattern("Moved", "Mind/Strategy"))
+        self.assertIn("Another program changed this library meanwhile", out.getvalue())
+        self.assertEqual(stored(), ("The text now.", place))
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(categorize_pattern("Moved", "Mind/Strategy"))
+        self.assertEqual(stored(), ("The text now.", ["Mind", "Strategy"]))
+        self.assertEqual(_verify_hashes(self.db_path), [])
+
+    @patch("sema.cli.main.get_default_db_path")
     def test_a_run_that_fails_half_way_changes_nothing(self, mock_db_path):
         mock_db_path.return_value = self.db_path
         drop = self._create_pattern_file("DropMe")
