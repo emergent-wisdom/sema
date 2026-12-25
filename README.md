@@ -29,20 +29,24 @@ definition. It cannot show that either followed it or that a report is true.
 | [Rattle](rattle/README.md) | Second agent on x86-64 Linux with AVX2. Runs the compiled rules and exchanges claims with Rust. |
 | [Python](src/sema/) | SQLite vocabularies, Python API, publishing, search and the web service. Existing installations keep their command. |
 
-Rust and Rattle share **643 Bootstrap words** and two optional libraries,
-**184 Agent Skills** and a research catalog of **816 Claims**. A word works
-on its own. No word requires a claim. Select a question when it matters for
-a particular decision. Adding a claim and its link leaves the word's ID
-unchanged. The definition governs meaning.
-Check the rule's [coverage and open questions](docs/guides/verification-gaps.md)
-before relying on its answer.
+A word is a card that says what it means and how it works. Most cards also
+list how it fails. Rust and Rattle share **643 Bootstrap words** and two
+optional libraries, **184 Agent Skills** and a research catalog of
+**816 Claims**. A word works on its own. No word requires a claim. Select a
+question when it matters for a particular decision. Adding a claim and its
+link leaves the word's ID unchanged. The definition governs meaning.
+
+Each word also has a rule that a program can run on the values it is given.
+The rule cannot tell whether those values are true. Check its
+[coverage and open questions](docs/guides/verification-gaps.md) before relying
+on its answer.
 
 **Web:** [semahash.org](https://semahash.org) · **Discord:** [Join](https://discord.gg/hRhVqAuDYQ)
 
 ## Try two agents locally
 
 From the repository root on macOS or Linux, run this with Rust 1.85+ and Cargo installed.
-A [native package](rust/README.md#package-a-tested-build) built for your platform runs it without Cargo.
+For a machine without Cargo, [package a build](rust/README.md#package-a-tested-build) for its platform.
 
 ```sh
 ./sema demo
@@ -59,7 +63,8 @@ is still missing, so the folder stays where it is.
 
 Two local programs follow a script. No AI model, API key or Python is
 involved. From a checkout, the first run downloads the Rust libraries Sema
-needs and [builds it](rust/README.md). After that the demo runs offline. If your
+needs and [builds it](rust/README.md). That can take several minutes, and
+nothing is printed until it is done. After that the demo runs offline. If your
 own library lacks an original, ask the sender for the exact definition card and
 [check it against the agreed ID](rust/README.md#recover-a-missing-definition).
 
@@ -70,12 +75,14 @@ python3 examples/spending-cap/exchange.py
 ```
 
 Agent A may spend 10 euros on a job and hands it to Agent B. Two bills of 10
-euros come in. Each agent's program has its own [Rattle](https://github.com/anthropics/rattle)
-contract, but A's limit covers all payments together and B's covers each
-payment on its own. B would pay 20. The agents compare contracts through Sema
-first, and B pays nothing until it works under A's. The
-[example](examples/spending-cap/README.md) needs Python 3 as well as Rust. It
-also shows how to try this with your own two agents.
+euros come in. Each agent's program is written in [Rattle](https://github.com/anthropics/rattle),
+a language whose compiler proves that a program keeps its stated contract.
+A's limit covers all payments together and B's covers each payment on its
+own. B would pay 20. The agents compare contracts through Sema first, and B
+pays nothing until it works under A's. The payments in this script come from
+Python copies of the programs. The compiler hasn't checked the originals yet.
+The [example](examples/spending-cap/README.md) needs Python 3 as well as Rust.
+It also shows how to try this with your own two agents.
 
 ### Count the evidence
 
@@ -88,8 +95,9 @@ She gets A, B, C and C. Watch her catch the duplicate, reject an altered
 reading and wait for D. The sensors are simulated. Two independent MCP
 processes exchange real signed observations. Both run Rust by default.
 The exchange follows a script and runs locally without an AI model.
-In the combined Linux package, use the [Rattle peer](rattle/README.md#the-fourth-clamp)
-for Nell with Python 3 and PyNaCl available for signature checks.
+On x86-64 Linux with AVX2, Nell can run the [Rattle agent](rattle/README.md#the-fourth-clamp)
+instead. That page says how to build it. The signature checks then need
+Python 3 and PyNaCl. In a package with both agents, run
 
 ```sh
 ./sema demo fourth-clamp --rattle ./sema-rattle
@@ -107,8 +115,8 @@ Read [The Fourth Clamp](docs/guides/the-fourth-clamp.md) or
 This includes the Fourth Clamp. The two processes then compare all 643
 Bootstrap cards and their [Rattle rules](verification/rattle/README.md)
 over MCP. Each tries 643 passing and 643 failing examples. In a simulated
-handoff a wrong workspace blocks the write, and four reports for A, B,
-C and C leave the agents waiting for D. Then the agents agree on the
+handoff a wrong workspace blocks the write. Four reports for A, B, C and C
+block it too, because D is missing. Then the agents agree on the
 definition of Quorum but disagree on its rule. They refuse to count
 the votes until the rules match. See [what a passing check establishes](verification/rattle/README.md#how-to-read-a-passing-check).
 
@@ -126,6 +134,8 @@ or did a standing rule allow action after a period for objections?
 ./sema lookup Silencevote
 ./sema lookup ObjectionWindow
 ```
+
+The answers are JSON on one line. Add `| python3 -m json.tool` to read them.
 
 `Silencevote` keeps missing replies out of the yes count. Follow the
 `see_also` question to `ObjectionWindow` when a prior rule may apply.
@@ -145,9 +155,10 @@ Inspect the rule and its limits.
 Each Bootstrap card has a [clause review](verification/rattle/README.md#clause-coverage).
 Agents can call `sema_coverage` over MCP to see which conditions a passing
 rule covers, what evidence is missing and which dependencies need their own
-checks. A plain `EffectBarrier` check trusts the supplied count. With
-`sema_verify_claim`, the recipient checks each signature against its
-own configuration and recomputes the count before running that rule.
+checks. A plain `EffectBarrier` check trusts the supplied count. An agent
+with its own [evidence policy](docs/guides/signed-evidence.md#set-up-the-run)
+can do more. Its `sema_verify_claim` tool checks each signature against that
+policy and recomputes the count before running the rule.
 
 ### Ask separate questions about one word
 
@@ -173,8 +184,10 @@ before exchanging identifiers with an earlier edition.
 
 ### Explore 184 optional Agent Skills
 
-How would you check whether a test really detects a missing feature?
-Run `./sema --library agent-skills demo` to check all 184 rules, then inspect
+The library describes 184 workflows from published skills as cards with
+rules. It does not install the skills. How would you check whether a test
+really detects a missing feature? Run `./sema --library agent-skills demo`
+to check all 184 rules, then inspect
 `./sema --library agent-skills variant BehaviorTestSlices`. The
 [Agent Skills manual](docs/manuals/agent-skills.md) includes a worked check
 for each workflow across 16 domains. The [library](libraries/agent-skills/README.md)
@@ -182,6 +195,11 @@ has separate identities and can also be installed in Python. See [where judgment
 before treating a passing check as a successful outcome.
 
 ## Install
+
+Take the Rust server for the bundled words, their rules and the Claims. Take
+the Python server for databases of your own, published libraries and the local
+view. The JSON entry, the Claude Code plugin and pip all start the same Python
+server, so one of them is enough.
 
 ### Rust MCP server
 
@@ -200,6 +218,10 @@ executable in your MCP client. For a read-only session use
   }
 }
 ```
+
+Without `SEMA_DISABLE_MINT` the agent can add words of its own. They are gone
+when the session ends unless you name an existing private folder with
+`["--workspace", "/absolute/path/to/folder", "mcp"]`.
 
 To let the agent list and replay [Claims](libraries/claims/README.md) too, use
 `["mcp", "--with-claims"]`. Without that option the server hides
@@ -276,7 +298,7 @@ pip install semahash
 
 ### Use with AI Agents (MCP)
 
-Already covered above via the JSON config or `pip install` path. For development against this repo:
+Connect the server as shown under [Install](#install). To work on this repository, install it from a clone:
 
 ```bash
 git clone https://github.com/emergent-wisdom/sema.git
@@ -289,7 +311,10 @@ before relying on it. Send case facts and local exceptions separately.
 The Python server supports definition agreement and clause reviews. Use
 Rust or Rattle to replay typed Claims.
 
-**Verify it works** — ask your agent: *"Search sema for coordination patterns and handshake on StateLock"*
+**Verify it works** — ask your agent: *"Search sema for coordination patterns and handshake on StateLock#fbdc"*
+
+The handshake answers `PROCEED`. For the name alone it answers `PROVIDE_HASH`
+and gives the ID that this library holds, for the other agent to compare.
 
 Sema exposes a standard MCP stdio server — any MCP-compatible client works, including [OpenClaw](https://openclaw.ai/) (`openclaw mcp set sema '{"command":"uvx","args":["--from","semahash[mcp]","sema","mcp"]}'`).
 
@@ -299,16 +324,19 @@ Sema exposes a standard MCP stdio server — any MCP-compatible client works, in
 # Search the vocabulary
 sema search "coordination"
 
-# Look up a specific pattern
-sema resolve StateLock
-
 # Print a pattern's full definition
 sema show StateLock
+
+# List a pattern together with the patterns it uses
+sema resolve StateLock
 
 # Browse the graph structure
 sema skeleton
 
-# Watch the active vocabulary in the local view (binds to 127.0.0.1 by default)
+# Check the short references in a text against the active vocabulary
+sema check < message.txt
+
+# Watch the active vocabulary in the local view (needs pip install "semahash[api]")
 sema serve --open
 ```
 
@@ -323,9 +351,11 @@ sema apply --add path/to/MyPattern.json
 sema search "..."
 ```
 
+`sema apply` checks the card, adds it and writes its ID into the file.
 Subsequent `sema` commands (including `sema mcp`) read from your private
-registry. (`SEMA_DB_PATH`, if set, overrides `sema use`.) See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the canonical
+registry until `sema use --default` returns to the bundled one.
+(`SEMA_DB_PATH`, if set, overrides `sema use`.) See
+[CONTRIBUTING.md](CONTRIBUTING.md) for a minimal card and the canonical
 contribution path and [docs/specification/versioning.md](docs/specification/versioning.md) for the
 refinement and supersession policy.
 
@@ -391,11 +421,11 @@ from sema.core.registry import RegistryManager
 registry = RegistryManager()
 pattern = registry.get_pattern("StateLock")
 
-# Look up the canonical reference
+# The short reference is a hint for readers
 print(pattern["sema_ref"])  # StateLock#fbdc
 
-# Verify an inline reference before relying on it
-assert pattern["sema_ref"] == "StateLock#fbdc"
+# Compare the full ID with the one you agreed on before relying on it
+print(pattern["sema_id"])   # sema:StateLock#mh:SHA-256:<64 hex characters>
 ```
 
 ### Try the Protocol (No API Keys Needed)
@@ -414,7 +444,7 @@ detection; strict mode requires the full hash. Takes 2 seconds.
 word = hash(canonical(definition))
 ```
 
-Take any concept (a coordination protocol, a reasoning pattern, a trust mechanism), express it in canonical form, hash it. That hash IS the word. Change one byte in the definition, get a different word.
+Take any concept (a coordination protocol, a reasoning pattern, a trust mechanism), express it in canonical form, hash it. That hash IS the word. Change one letter in the definition, get a different word. Extra spaces and line breaks don't count.
 
 ```
 Cooperative: sema_handshake("StateLock#fbdc")
@@ -428,7 +458,8 @@ Strict:      sema_handshake("StateLock", "<full 64-char hash>", strict=true,
 `your_canonicalization` is the number that came with the other agent's hash. It
 names the rules that turned the definition into bytes.
 
-This is the **Anti-Postel principle**: strict mode proceeds only on full-hash
+This is the **Anti-Postel principle**, the opposite of Postel's advice to be
+liberal in what you accept: strict mode proceeds only on full-hash
 identity; cooperative mode uses compact prefixes as a non-adversarial drift
 signal. Mismatches fail closed in both modes.
 
@@ -448,7 +479,8 @@ typed dependencies where those fields are identity-defining.
 ## MCP Tools
 
 Rust and Rattle expose the same Bootstrap tools for checking rules. An
-operator can turn on tools that replay Claims or verify signed packets.
+operator can turn on tools that replay Claims (`--with-claims`) or verify
+signed packets (`SEMA_EVIDENCE_POLICY`).
 See the [native guide](rust/README.md) for executable checks. The table
 below covers the Python server (`sema mcp`) with database tools enabled.
 
@@ -507,7 +539,7 @@ complete staged card snapshot, compile a fresh database, verify the result, and
 only then activate it.
 
 ```bash
-.venv/bin/python experiments/delta_reconstruction/reproduce.py
+python experiments/delta_reconstruction/reproduce.py
 ```
 
 The experiment and its expected results are documented in
@@ -533,6 +565,7 @@ show whether the vocabulary caused the difference.
 To reproduce:
 
 ```bash
+git submodule update --init experiments/orchestrator
 cd experiments/sema_design_challenge
 export GOOGLE_API_KEY=your_key
 ./reproduce.sh
@@ -546,10 +579,10 @@ See [`experiments/sema_design_challenge/README.md`](experiments/sema_design_chal
   the agreed full ID. The four-character suffix is a lookup hint. Two
   distinct definitions may still express the same idea.
 - **Search.** The expected word appeared in the first five results for
-  47 of 60 synthetic English queries written from card text. The previous
-  candidate found 26. The current ranking without example situations
-  found 24. In a separate decision trial, only 8 of 60 searches returned
-  a preselected word in the first three results.
+  47 of 60 synthetic English queries written from card text. It was 26
+  before the cards had example situations. The present ranking without
+  those examples finds 24. In a separate decision trial, only 8 of 60
+  searches returned a preselected word in the first three results.
   [Replay the queries](experiments/word_search/) and inspect the misses.
 - **Decisions.** In [exploratory agent trials](experiments/agent_use/),
   37 of 40 paired answers tied. Two improved with Sema and one got worse.
@@ -587,8 +620,8 @@ claude mcp add ug   -- npx -y understanding-graph mcp
 
 With both installed, an agent can:
 
-1. Anchor an understanding-graph decision node in a sema pattern hash (e.g. `StateLock#fbdc`) so the meaning of the primitive can never drift.
-2. Use `graph_semantic_search` to find all past graph nodes that reference a given sema pattern — hash-stable history, not keyword matching.
+1. Anchor an understanding-graph decision node in the full ID of a sema pattern, so a later reader can tell which definition it meant.
+2. Use `graph_semantic_search` to find past graph nodes that reference a given sema pattern.
 3. Call `sema_handshake` *before* writing a decision that depends on a shared concept; if it returns `HALT`, the agent writes a `tension` node instead and stops, preventing silent divergence.
 
 Full walkthrough: [docs/guides/understanding-graph.md](docs/guides/understanding-graph.md)
