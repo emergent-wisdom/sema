@@ -56,6 +56,13 @@ export function holdsReference(patterns: Pattern[], query: string): boolean {
   })
 }
 
+// The loaded list holds current cards only. The service also knows the IDs of
+// earlier versions. Its answer then names the version that is here.
+export async function explainReference(ref: string, signal?: AbortSignal): Promise<string | null> {
+  const res = await fetch(`/api/patterns/${encodeURIComponent(ref)}`, { signal })
+  return res.status === 409 ? ((await res.json()).detail ?? null) : null
+}
+
 function searchableHandle(pattern: Pattern): string {
   return `${pattern.id} ${pattern.handle.split('#')[0]}`
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')

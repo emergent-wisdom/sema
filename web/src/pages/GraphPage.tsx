@@ -8,6 +8,7 @@ import { LiveFeed } from '@/components/LiveFeed'
 import { TopBar } from '@/components/TopBar'
 import { useAppStore } from '@/stores/appStore'
 import { useGraph, usePatterns } from '@/hooks/useApi'
+import { useMissingReference } from '@/hooks/useWordMatches'
 import { matchesReference } from '@/lib/patternSearch'
 
 export function GraphPage() {
@@ -24,6 +25,7 @@ export function GraphPage() {
     ? patterns?.find((p) => p.id === ref.replace(/^sema:/i, '').split('#')[0] && matchesReference(p, ref))?.id
     : graphData?.nodes.find((n) => n.id === ref)?.id
   const missing = !!ref && ready && !nodeId
+  const explanation = useMissingReference(missing ? ref : null)
   const [webgl] = useState(supportsWebGL)
 
   useEffect(() => {
@@ -49,8 +51,8 @@ export function GraphPage() {
       <TopBar />
       <DetailsPanel />
       {missing && (
-        <p role="alert" className="absolute inset-x-4 top-20 z-50 mx-auto max-w-md rounded-lg border border-amber-900/70 bg-zinc-900 p-3 text-center text-sm text-amber-200">
-          No matching node. Ask for the exact card.{' '}
+        <p role="alert" className="absolute inset-x-4 top-20 z-50 mx-auto max-w-md rounded-lg border border-amber-900/70 bg-zinc-900 p-3 text-center text-sm text-amber-200 [overflow-wrap:anywhere]">
+          {explanation ?? 'No matching node. Ask for the exact card.'}{' '}
           <Link className="underline underline-offset-4" to="/graph" replace>Dismiss</Link>
         </p>
       )}

@@ -89,7 +89,7 @@ export function PatternBrowser({
     ),
     [patterns, layerFilter, domainFilter],
   )
-  const { matches: filtered, reasons, waiting, pinned, isError } = useWordMatches(scoped, query, layerFilter)
+  const { matches: filtered, reasons, waiting, pinned, isError, explanation } = useWordMatches(scoped, query, layerFilter)
   const searching = query.trim().length >= 2
   const first = filtered[0]
   const reason = first && reasons.get(first.id)
@@ -304,7 +304,7 @@ export function PatternBrowser({
           </>
         ) : filtered.length === 0 ? (
           <p className="py-16 text-center text-sm text-zinc-400 [overflow-wrap:anywhere]">
-            {waiting ? 'Searching…' : pinned ? 'No matching ID in this selection. Ask for the original JSON and full ID.' :
+            {waiting ? 'Searching…' : pinned ? explanation ?? 'No matching ID in this selection. Ask for the original JSON and full ID.' :
               query.trim() ? `No patterns match “${query.trim()}”.` : 'No patterns match these filters.'}
           </p>
         ) : patternView === 'cards' ? (

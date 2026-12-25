@@ -11,7 +11,7 @@ const vite = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 after(() => vite.close())
-const { rankPatterns, holdsReference, matchesReference, matchingExample } = await vite.ssrLoadModule('/src/lib/patternSearch.ts')
+const { explainReference, rankPatterns, holdsReference, matchesReference, matchingExample } = await vite.ssrLoadModule('/src/lib/patternSearch.ts')
 const pattern = (id, suffix) => ({
   id, handle: id + '#abcd', stub: 'abcd', hash: `sema:${id}#mh:SHA-256:abcd${suffix.repeat(60)}`,
 })
@@ -46,6 +46,19 @@ test('ordinary text may contain a number sign', () => {
                       'see #mh:SHA-256:abcd']) {
     assert.equal(holdsReference(cards, text), true, text)
   }
+})
+
+test('an ID of an earlier version gets the answer of the service', async (t) => {
+  const asked = []
+  const answer = (status, detail) => t.mock.method(globalThis, 'fetch', async (url) => {
+    asked.push(url)
+    return { status, json: async () => ({ detail }) }
+  })
+  answer(409, 'One#1111 matches an older version of this word.')
+  assert.equal(await explainReference('One#1111'), 'One#1111 matches an older version of this word.')
+  answer(404, "Pattern 'Missing' not found.")
+  assert.equal(await explainReference('Missing#1111'), null)
+  assert.deepEqual(asked, ['/api/patterns/One%231111', '/api/patterns/Missing%231111'])
 })
 
 test('a weakly related example does not speak for the user', () => {

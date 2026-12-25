@@ -1,23 +1,37 @@
 import { useMemo } from 'react'
-import { useSearchPatterns, type SearchResult } from '@/hooks/useApi'
+import { useQuery } from '@tanstack/react-query'
+import { queryKeys, useSearchPatterns, type SearchResult } from '@/hooks/useApi'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
-import { holdsReference, matchingExample, rankPatterns } from '@/lib/patternSearch'
+import { explainReference, holdsReference, matchingExample, rankPatterns } from '@/lib/patternSearch'
 import type { Pattern } from '@/types/taxonomy'
+
+/** What the service says about an ID that no loaded card has. */
+export function useMissingReference(ref: string | null): string | null {
+  const settled = useDebouncedValue(ref, 200)
+  const { data } = useQuery({
+    queryKey: [...queryKeys.patterns, 'missing', settled],
+    queryFn: ({ signal }) => explainReference(settled!, signal),
+    enabled: !!settled && ref === settled,
+    retry: false,
+  })
+  return (ref === settled && data) || null
+}
 
 /** Search in the same order as the agent's keyword tool. Short name filters
  * and exact references stay local, including when a server is unavailable. */
 export function useWordMatches(patterns: Pattern[], text: string, layer?: string | null) {
   const query = text.trim()
   const pinned = useMemo(() => holdsReference(patterns, query), [patterns, query])
-  const search = !pinned && query.length >= 3 ? query : ''
+  // The service refuses a layer that has no words, and there is nothing to find in it.
+  const search = !pinned && query.length >= 3 && patterns.length ? query : ''
   const debounced = useDebouncedValue(search, 200)
   const ready = search === debounced
   const { data, isFetching, isError } = useSearchPatterns(ready ? search : '', 100, layer, false)
   const waiting = !!search && (!ready || isFetching)
 
-  return useMemo(() => {
+  const found = useMemo(() => {
     const reasons = new Map<string, SearchResult>()
-    if (query.length < 2) return { matches: patterns, reasons, waiting, pinned, isError }
+    if (query.length < 2) return { matches: patterns, reasons }
     const matches: Pattern[] = []
     if (search && ready && data) {
       const current = new Map(patterns.map((p) => [p.handle, p]))
@@ -38,6 +52,10 @@ export function useWordMatches(patterns: Pattern[], text: string, layer?: string
         if (!reasons.has(pattern.id)) matches.push(pattern)
       }
     }
-    return { matches, reasons, waiting, pinned, isError }
-  }, [patterns, query, pinned, data, ready, search, waiting, isError])
+    return { matches, reasons }
+  }, [patterns, query, data, ready, search])
+  const amidText = /\s/.test(query)
+  const answer = useMissingReference(pinned && !amidText && !found.matches.length ? query : null)
+  const explanation = pinned && amidText ? 'Search one card ID by itself.' : answer
+  return { ...found, waiting, pinned, isError, explanation }
 }

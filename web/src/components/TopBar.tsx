@@ -86,7 +86,7 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
   const [isFocused, setIsFocused] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const normalizedQuery = searchQuery.trim()
-  const { matches, reasons, waiting, pinned } = useWordMatches(patterns, normalizedQuery)
+  const { matches, reasons, waiting, pinned, explanation } = useWordMatches(patterns, normalizedQuery)
   const supplement = !pinned && !waiting && matches.length < MAX_SEARCH_SUGGESTIONS
   const { data: semanticResults, isFetching } = useSearchPatterns(
     supplement ? normalizedQuery : '', MAX_SEARCH_SUGGESTIONS,
@@ -142,8 +142,8 @@ function SearchInput({ patterns }: { patterns: Pattern[] }) {
           {suggestions.length === 0 && isWaitingForSemanticResults ? (
             <div className="px-3 py-2 text-xs text-zinc-500">Finding related patterns...</div>
           ) : suggestions.length === 0 ? (
-            <div className="px-3 py-2 text-xs text-zinc-400">
-              {pinned ? 'No matching ID. Ask for the exact card.' : 'No results'}
+            <div className="px-3 py-2 text-xs text-zinc-400 [overflow-wrap:anywhere]">
+              {pinned ? explanation ?? 'No matching ID. Ask for the exact card.' : 'No results'}
             </div>
           ) : (
             <>

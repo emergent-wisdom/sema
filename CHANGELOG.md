@@ -69,8 +69,8 @@ and Python still stop, name the current full ID and ask for the original card
 or a new agreement. Before, such an ID got the same answer as one that never
 existed. This works for every ID published since 0.3.0. Many IDs from before
 that still count as unknown. The explanation comes from `_meta.supersedes`
-and never changes a verdict. In Rust and Rattle `sema_resolve` also accepts a
-card ID as `handle`, as the Python server does.
+and never changes a verdict. The web viewer shows it too. In Rust and Rattle
+`sema_resolve` also accepts a card ID as `handle`, as the Python server does.
 
 Claims are optional over MCP. Rust and Rattle offer `sema_claims` and
 `sema_replay_claim` only when an operator starts them with
