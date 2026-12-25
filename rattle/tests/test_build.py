@@ -113,9 +113,10 @@ class CatalogTests(unittest.TestCase):
         self.assertIn(build.sha(self.data["claim-links.jsonl"]), self.dispatch)
         reviews = self.data["claim-reviews.jsonl"]
         self.assertIn(build.sha(reviews), self.dispatch)
+        # Agents find a review by its Claim, so the order of the lines is free.
         self.assertEqual(
-            [json.loads(line)["claim"] for line in reviews.splitlines()],
-            [item["rule"]["id"] for item in catalog],
+            sorted(json.loads(line)["claim"] for line in reviews.splitlines()),
+            sorted(item["rule"]["id"] for item in catalog),
         )
         profiles = {link["claim"]: link for link in links if "variant_sha256" in link}
         extra = build.claim_rules.edition()[2]
