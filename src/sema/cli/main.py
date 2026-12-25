@@ -920,13 +920,39 @@ def _is_whole_database(path: str) -> bool:
         return "locked" in str(error)
 
 
-def _pull_is_running(snapshot: str) -> bool:
-    """Say whether the pull that made this snapshot still runs. It holds the write lock."""
+def _hold_snapshot(snapshot: str, timeout: float = 0) -> sqlite3.Connection:
+    """Take the write lock of a snapshot. The system drops it when the process ends."""
+    uri = f"{Path(snapshot).absolute().as_uri()}?mode=rw"  # Never create the file.
+    conn = sqlite3.connect(uri, uri=True, timeout=timeout)
     try:
-        with closing(sqlite3.connect(snapshot, timeout=0)) as conn:
-            conn.execute("BEGIN IMMEDIATE")
+        conn.execute("BEGIN IMMEDIATE")
+    except sqlite3.Error:
+        conn.close()
+        raise
+    return conn
+
+
+def _is_in_use(snapshot: str) -> bool:
+    """Say whether a pull or an undo that uses this snapshot still runs."""
+    try:
+        _hold_snapshot(snapshot).close()
     except sqlite3.Error as error:
         return "locked" in str(error)
+    return False
+
+
+def _same_content(database: str, other: str) -> bool:
+    with closing(sqlite3.connect(database)) as conn, suppress(sqlite3.Error):
+        conn.execute("ATTACH DATABASE ? AS other", (other,))
+        tables, others = (
+            {name for (name,) in conn.execute(f"SELECT name FROM {it} WHERE type = 'table'")}
+            for it in ("main.sqlite_master", "other.sqlite_master")
+        )
+        return tables == others and not any(
+            conn.execute(f"SELECT * FROM {a}.[{name}] EXCEPT SELECT * FROM {b}.[{name}]").fetchone()
+            for name in tables
+            for a, b in (("main", "other"), ("other", "main"))
+        )
     return False
 
 
@@ -952,8 +978,8 @@ def undo_pull() -> bool:
         return False
 
     snapshots = [target_db + ".pull_bak", target_db + ".pull_previous"]
-    if os.path.isfile(snapshots[0]) and _pull_is_running(snapshots[0]):
-        print("❌ A pull is running. Undo it when it has finished.")
+    if any(os.path.isfile(snapshot) and _is_in_use(snapshot) for snapshot in snapshots):
+        print("❌ A pull or another undo is running. Try again when it has finished.")
         return False
     previous_path = next(filter(_is_whole_database, snapshots), None)
     if previous_path is None:
@@ -964,20 +990,26 @@ def undo_pull() -> bool:
     print(f"Restoring {target_db} from {previous_path}...")
     undone_path = target_db + ".undone"
     damaged_path = target_db + ".damaged"
-    readable = _is_whole_database(target_db)
-    damaged = not readable and os.path.isfile(target_db) and os.path.getsize(target_db) > 0
     try:
-        if readable:
-            _copy_database(target_db, undone_path)
-            _copy_database(previous_path, target_db)
-        else:
-            # Nothing can read this file, so a new one takes its place.
-            restored_path = target_db + ".restored"
-            _copy_database(previous_path, restored_path)
-            for suffix in ("", "-wal", "-journal") if damaged else ():
-                with suppress(FileNotFoundError):
-                    os.replace(target_db + suffix, damaged_path + suffix)
-            os.replace(restored_path, target_db)
+        with closing(_hold_snapshot(previous_path)):
+            readable = _is_whole_database(target_db)
+            damaged = not readable and os.path.isfile(target_db) and os.path.getsize(target_db) > 0
+            # An undo can stop after its restore. The next one must not replace the copy
+            # of the newest words with what is already restored.
+            restored = readable and _same_content(target_db, previous_path)
+            if restored:
+                pass
+            elif readable:
+                _copy_database(target_db, undone_path)
+                _copy_database(previous_path, target_db)
+            else:
+                # Nothing can read this file, so a new one takes its place.
+                restored_path = target_db + ".restored"
+                _copy_database(previous_path, restored_path)
+                for suffix in ("", "-wal", "-journal") if damaged else ():
+                    with suppress(FileNotFoundError):
+                        os.replace(target_db + suffix, damaged_path + suffix)
+                os.replace(restored_path, target_db)
     except (sqlite3.Error, OSError) as e:
         # Locked DB / permission issue: preserve the snapshot for retry.
         print(f"❌ Failed to restore database (is it locked by another agent?): {e}")
@@ -990,7 +1022,11 @@ def undo_pull() -> bool:
     except OSError as e:
         print(f"⚠️  Database restored, but could not delete snapshot file: {e}")
     print("✅ Restored database to pre-pull state.")
-    if readable:
+    if restored:
+        print("   It already had that state.")
+        if os.path.isfile(undone_path):
+            print(f"   What an earlier undo replaced is at {undone_path}.")
+    elif readable:
         print(f"   What was there until now, with every word added since, is at {undone_path}.")
         print("   The next `sema pull --undo` replaces that copy.")
     elif damaged:
@@ -1594,7 +1630,7 @@ def update_db(
         # Another pull is running, or one was killed before it could restore the
         # database. Don't overwrite the snapshot. It may be the only copy of the
         # state before that pull.
-        if _pull_is_running(backup_path):
+        if _is_in_use(backup_path):
             message = "Another pull is running. Try again when it has finished."
         elif _is_whole_database(backup_path):
             message = (
@@ -1620,9 +1656,7 @@ def update_db(
         Path(partial_path).unlink(missing_ok=True)
         _copy_database(target_db, partial_path)
         os.replace(partial_path, backup_path)
-        # The lock ends with this process, even if it is killed.
-        snapshot_lock = sqlite3.connect(backup_path)
-        snapshot_lock.execute("BEGIN IMMEDIATE")
+        snapshot_lock = _hold_snapshot(backup_path, timeout=5)
     except (sqlite3.Error, OSError) as e:
         print(f"❌ Could not create pre-pull backup (is the database locked?): {e}")
         with suppress(OSError):

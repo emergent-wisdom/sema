@@ -1995,6 +1995,49 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         self.assertEqual(self._handles(self.user_db), {"Mine"})
         self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
 
+    def test_a_second_undo_never_replaces_the_copy_of_the_first(self):
+        """The copy of the newest words was overwritten with the restored database."""
+        from sema.cli import main
+
+        copy = main._copy_database
+        kept = {"Alpha", "Mine", "Later"}
+
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        with self.subTest("an undo that stopped before it deleted the snapshot"):
+            with patch("sema.cli.main.os.remove", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    self._undo()
+            self.assertEqual(self._handles(self.user_db), {"Mine"})
+            done, text = self._undo()
+            self.assertTrue(done)
+            self.assertIn(".undone", text)
+            self.assertEqual(self._handles(self.user_db + ".undone"), kept)
+            self.assertFalse(os.path.exists(self.user_db + ".pull_previous"))
+
+        os.remove(self.user_db + ".undone")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        with self.subTest("an undo while another one runs"):
+            answers = []
+
+            def second(source, target, **options):
+                copy(source, target, **options)
+                if target == self.user_db and not answers:
+                    answers.append(None)
+                    answers.append(self._undo())
+
+            with patch("sema.cli.main._copy_database", second):
+                self.assertTrue(self._undo()[0])
+            self.assertFalse(answers[1][0])
+            self.assertIn("running", answers[1][1])
+            self.assertEqual(self._handles(self.user_db), {"Mine"})
+            self.assertEqual(self._handles(self.user_db + ".undone"), kept)
+            self.assertEqual(self._undo()[0], False)
+            self.assertFalse(os.path.exists(self.user_db + ".pull_previous"))
+
     def test_undo_restores_a_database_that_is_gone_or_damaged(self):
         """The snapshot is needed most when nothing else is left."""
         self._add(self.upstream_db, "Alpha")
@@ -2058,7 +2101,7 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             result, text = self._pull()
         self.assertTrue(result["success"])
         self.assertEqual(answers[0][0], False)
-        self.assertIn("A pull is running", answers[0][1])
+        self.assertIn("A pull or another undo is running", answers[0][1])
         self.assertIn("Another pull is running", answers[1][0])
         self.assertIn("snapshot saved", text)
         self.assertEqual(_verify_hashes(self.user_db), [])

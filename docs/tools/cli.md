@@ -505,8 +505,8 @@ before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
 pull that was killed leaves its snapshot as `<db>.pull_bak`. The next pull stops
 and points to `sema pull --undo`, which restores the database from it and keeps
 `<db>.undone` in the same way. If the database is missing or can't be read,
-`--undo` restores it too, and moves a damaged file to `<db>.damaged`. While a
-pull runs, `--undo` and a second pull stop and say so.
+`--undo` restores it too, and moves a damaged file to `<db>.damaged`. While one
+of the two runs, another pull or `--undo` stops and says so.
 
 **Behavior contract**
 
