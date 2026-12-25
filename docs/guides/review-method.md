@@ -412,13 +412,13 @@ handle at all ("Definition of Done"). A parameter description that is only a val
 **A lexical fix to a false citation makes it worse.** This entry is the record of
 getting it wrong, because the wrong version is the tempting one.
 
-Nine cards described themselves as "the paper's §6.N protocol". §6 of the current
-`paper/sema.tex` is *Implementation*, with no subsections, so the obvious reading
+Several cards described themselves as "the paper's §6.N protocol". §6 of
+`paper/sema.tex` was then *Implementation*, with no subsections, so the obvious reading
 was that the paper had been renumbered — and the obvious fix was to cite by title
 instead: "the paper's ethical-reasoning protocol". That is what the first pass did,
 and it was wrong twice over. **No commit in the entire history of `paper/sema.tex`
-has ever mentioned any of those seven patterns**, and none appears in the current
-text by handle or by description. The coordinates pointed at an *external*
+had ever mentioned any of those patterns**, and none appeared in its text by handle
+or by description. The coordinates pointed at an *external*
 document. In this repo "the paper" means `sema.tex`, so replacing the dead number
 with a title converted a visibly broken reference into a fluent false attribution
 — and the same claim sat in `removability`, the field that answers whether the
@@ -428,8 +428,8 @@ The check that would have caught it costs one grep: **before repairing a citatio
 confirm the cited thing exists.** A coordinate that resolves to the wrong section
 is a tripwire. Prose that names the target reads as verified and is not. Two
 coordinates in the same sweep, `Judge`'s §5.2 and `Discover`'s §4.3, were reported
-as "still resolving" because `sema.tex` §5.2 is *Evaluation as a Primitive: The
-Judge* and §4.3 is *The Grammar of Agency* — a title coincidence mistaken for
+as "still resolving" because `sema.tex` §5.2 was *Evaluation as a Primitive: The
+Judge* and §4.3 was *The Grammar of Agency* — a title coincidence mistaken for
 verification, when `Discover`'s note said "FI v3" outright.
 
 The surviving rule is narrower than "cite by title": do not attribute a design to a
@@ -450,7 +450,7 @@ A finding about card B, recorded on card A, stays on card A. `OntologyAdapt`'s
 critique already said of this phantom "Neither exists" — and it survived in a
 *hashed invariant* on `RegimeSense` plus two family discussions, because the sidecar
 has no cross-reference mechanism and nothing re-reads a note from the other side.
-When a note names another card, go and check that card. The seven cards' designs — five orthogonal dimensions,
+When a note names another card, go and check that card. The designs of the cards that cited the paper — five orthogonal dimensions,
 Generate + Reduce, the is-ought boundary — are substantive and stand on the cards.
 Attribution added nothing and asserted something false.
 
@@ -717,8 +717,8 @@ that was never written** — `DAG`'s tensions said nothing about the `root_id`
 requirement that makes it a *rooted* DAG rather than a general one. Looking for what
 became wrong will not surface what was always missing.
 
-**Expect three outcomes, not two.** A staleness sweep looks like a binary —
-cosmetic rename, or resolved-and-misleading — and the commonest case is neither.
+**The third outcome is the commonest.** A staleness sweep looks like a binary —
+cosmetic rename, or resolved-and-misleading — and most cases are neither.
 It is a claim stated in terms of a **specific value this review removed, where the
 underlying tradeoff survives the value going away**. `BreadthGovernor`'s tensions
 cited "7±2" and "cosine<0.8", both gone; a cap against exploration and distinctness
@@ -861,8 +861,8 @@ and tightening it changes graph shape and the pull path.
 
 **The method lesson is about how it surfaced.** `verify --refresh` moved one line in
 a generated file: "Graph loaded with 1989 nodes and 3785 edges" became 1988 and
-3784. That was fully explained by the batch — four invariants removed, one added,
-net −1 — and confirming *that* explanation is what exposed the defect, because
+3784. That was fully explained by the batch, which had removed some invariants and
+added one — and confirming *that* explanation is what exposed the defect, because
 confirming it meant learning that invariants are graph nodes at all. A delta you can
 account for is still worth accounting for, when the accounting teaches you the
 mechanism.

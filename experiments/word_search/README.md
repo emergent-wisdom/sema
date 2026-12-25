@@ -20,7 +20,7 @@ By default the replay lists queries where the target missed the first
 five results in either run. Add `--details` for every query. A rank of
 `>20` means the target was absent from the returned list.
 
-To compare with the previous 642-word candidate, use a checkout with its
+To compare with an earlier development version of 642 words, use a checkout with its
 Git history. The commands leave that version in a temporary directory
 under `.local-work` without switching branches.
 

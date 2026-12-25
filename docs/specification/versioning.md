@@ -149,8 +149,8 @@ Still not shipped:
 - A `sema deprecated` filter on `sema search`.
 
 These were originally deferred to v0.2.0 so the policy could get some
-user testing first. Two releases later the policy has had that testing
-and the tooling has not arrived, which is worth stating plainly rather
+user testing first. The policy has had that testing since, and the tooling
+has not arrived, which is worth stating plainly rather
 than leaving a deferral note that reads as a plan. Nothing depends on
 them: supersession is a metadata claim by design (Section 3), so a
 consumer that wants to walk a chain can read `_meta.supersedes`

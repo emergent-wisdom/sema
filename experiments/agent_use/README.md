@@ -1,6 +1,6 @@
 # Does finding a word improve a decision?
 
-These are exploratory trials of the 643-word candidate. A reference can
+These are exploratory trials with the 643 words of this edition. A reference can
 pin a definition. These trials found no clear decision advantage over a
 careful second read or a file with an issue number.
 
@@ -18,8 +18,7 @@ choices, outcomes and counts. They omit raw model conversations.
 Recounting these results cannot reproduce a model response or
 independently regrade the answers.
 
-The first line identifies the candidate source and recorded data used for
-the paper. Run it on a clean checkout with original line endings.
+The first line identifies the source and recorded data used for the paper. Run it on a clean checkout with original line endings.
 `source_digest()` lists the inputs, including the exported metadata, the
 Python, Rust and Rattle sources, the Agent Skills cards, Claims, links and
 retrieval examples. For each file in repository-relative path order, feed

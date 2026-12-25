@@ -36,7 +36,7 @@ arithmetic decision.
 
 ## What changes a decision
 
-| Card | Old check | Candidate | Still needed |
+| Card | Old check | New check | Still needed |
 | --- | --- | --- | --- |
 | BayesUpdate | A posterior could move against the evidence and stay in range. | Recompute one clamped odds update in basis points. A prior of 5000 and likelihood ratio of 30000 give 7500. A claim of 2000 fails. | Evidence for the likelihood ratio and the choice of prior. |
 | Budget | Flags could explain the direction of a change without its amount. | Check `before + refund == after + debit` in a common unit. A balance of 1000 with a debit of 100 and refund of 25 must end at 925. | A complete ledger, timestamps, account identity and overdraft policy. |
@@ -69,8 +69,8 @@ floor. With floor 1, prior 80 and ratio 40000, the exact result 312.5
 rounds to 313. The predicate uses integer comparisons with widened products.
 Its domain is discrete. Clipping and rounding can discard information.
 
-Budget uses unsigned amounts. Fermi checks an exactly representable
-geometric mean. Entropy checks a necessary bound for a discrete distribution
+Budget uses unsigned amounts. Fermi checks one multiplication in a chain
+of factors. Entropy checks a necessary bound for a discrete distribution
 reported in whole bits. RegressionToMean checks an expected distance under
 a stated linear model. An actual repeat can differ. These profiles apply
 only when the declared units, representation and assumptions fit the case.
@@ -88,8 +88,8 @@ only when the declared units, representation and assumptions fit the case.
   loses capacity at the same objective while the activity continues.
   A cost increase can trigger it even if capacity also increased. Holding
   the stop time steady says little about a rollback that went untested.
-  Inspect both controls, workload, units and operating conditions. One
-  clause is checked, three partial and three unchecked.
+  Inspect both controls, workload, units and operating conditions. Four
+  clauses are partial and three unchecked.
 * **EffectBarrier** accepts a caller's count of four. The signed Fourth
   Clamp demo sends the readings, verifies their bindings and recounts
   distinct required effects. A, B, C, C yields three even when all four
@@ -118,8 +118,8 @@ answer different questions.
   **SurprisalUpdate** uses thousandths for probabilities and rates.
   Compare two losses to check order, then recalculate the logarithm to
   test the stronger claim.
-* The **Quorum** rule accepts equality for a declared group of 3 through
-  100. The word also admits other positive roster sizes. **PropheticQuorum**
+* The **Quorum** rule accepts a turnout equal to the threshold and counts
+  every eligible participant, however they voted. **PropheticQuorum**
   counts agreement on an outcome before
   a separate value judgment. **Jointscape** reads joint participation as
   requiring the entire named group. **ConceptBlend** accepts equality
@@ -157,7 +157,7 @@ evidence for each link separately.
 ## Migration
 
 1. Keep the existing binary, review index and workspace together. Start
-   this candidate in a fresh session or an empty private workspace.
+   the new one in a fresh session or an empty private workspace.
 2. Exchange the full definition ID, canonicalization version and rule
    digest. Use strict agreement and require `variant_checked: true`.
    An obsolete full definition ID yields `HALT`. A matching definition

@@ -168,7 +168,7 @@ Cite F1 for a lint result and F2 for a review judgment.
 **The Rule:** A pattern's **hard dependencies** (`accepts` and `composes_with`) must reference patterns at the same or more fundamental layer. Two buckets are exempt:
 
 - **`yields`** — outputs produced. Emergence flows upward (a Mind pattern can yield a Society artifact).
-- **`references`** — soft citations and comparisons, not structural dependencies. Cross-layer references belong here or in `_meta.related` (see paper §5.2, Soft-Linking strategy).
+- **`references`** — soft citations and comparisons, not structural dependencies. Cross-layer references belong here or in `_meta.related` (see Soft-Linking in the paper's section on adversarial hardening).
 
 | Pattern | Depends On | Rationale |
 | --- | --- | --- |
