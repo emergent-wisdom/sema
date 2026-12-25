@@ -962,9 +962,10 @@ class GraphStore:
         # field has no edges, but the ID covers it. The ID is computed below. One
         # that the card brings along may belong to the word it was made from.
         hash_fields = ("sema_id", "sema_ref", "sema_stub")
+        authored = {"_meta" if k == "meta" else k: v for k, v in solution.items()}  # Both work.
         stored_pattern = {
-            "_meta" if k == "meta" else k: v  # The schema takes both names.
-            for k, v in solution.items()
+            k: v
+            for k, v in authored.items()
             if k not in hash_fields and (k != "dependencies" or not v)
         }
 
@@ -1355,6 +1356,11 @@ class GraphStore:
         # Also copy promoted fields
         stored_pattern["sema_layer"] = solution.get("sema_layer")
         stored_pattern["sema_category"] = solution.get("sema_category")
+        # The fields stay in the order of the card, so exporting an unchanged one
+        # gives the same file again.
+        stored_pattern = {k: stored_pattern[k] for k in authored if k in stored_pattern} | (
+            stored_pattern
+        )
 
         # Update the stored pattern metadata (without dependencies)
         self._update_pattern_metadata(handle, stored_pattern)

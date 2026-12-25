@@ -528,6 +528,29 @@ class TestApplyCommand(unittest.TestCase):
         self.assertNotEqual(stored.split("#")[1], card["sema_id"].split("#")[1])
 
     @patch("sema.cli.main.get_default_db_path")
+    def test_an_applied_card_keeps_the_order_of_its_fields(self, mock_db_path):
+        """Otherwise one new word rewrites the exported files of hundreds of others."""
+        mock_db_path.return_value = self.db_path
+        ids = {"sema_ref": "Ordered#0000", "sema_id": make_sema_id("Ordered"), "sema_stub": "0000"}
+        card = {
+            "handle": "Ordered",
+            "mechanism": "Shows where each field goes.",
+            **ids,
+            "invariants": ["The fields stay in their order."],
+            "gloss": "A card with its IDs in the middle.",
+            "_meta": {"path": ["Mind", "Reasoning"], "ring": 2, "tier": 1},
+        }
+        path = Path(self.patterns_dir) / "Ordered.json"
+        for _ in range(2):
+            path.write_text(json.dumps(card))
+            self.assertTrue(apply_changes(add_files=[str(path)]))
+
+            store = GraphStore(self.db_path)
+            stored = store.graph.nodes[store._find_pattern_id("Ordered")]["metadata"]["pattern"]
+            self.assertEqual([key for key in stored if key in card], list(card))
+            self.assertNotEqual(stored["sema_id"], ids["sema_id"])
+
+    @patch("sema.cli.main.get_default_db_path")
     def test_a_run_notices_that_another_one_changed_a_word(self, mock_db_path):
         """It computed its IDs from the old text of the word."""
         mock_db_path.return_value = self.db_path
