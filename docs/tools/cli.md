@@ -293,7 +293,9 @@ Changes where a word of your active vocabulary is filed. Its ID stays the same,
 because the path isn't part of the definition. An unknown path exits with an
 error that lists the valid ones. The move is refused if the word would then
 accept, or compose with, a word of a higher layer, and also if a word of a
-lower layer builds on it in that way. The bundled vocabulary is read-only.
+lower layer builds on it in that way. The vocabulary inside an installed
+package can't be changed. Run `sema build my-words.db --preset full` and
+`sema use my-words.db` first to work in a copy of it.
 
 ### search - Search the Vocabulary
 
