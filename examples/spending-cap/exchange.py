@@ -93,9 +93,10 @@ class Sema:
     def __init__(self, command, folder):
         env = {k: v for k, v in os.environ.items() if not k.startswith("SEMA_")}
         env["XDG_CONFIG_HOME"] = env["SEMA_CACHE_DIR"] = env["SEMA_LIBRARY_DIR"] = str(folder)
+        # Python servers write here. The Rust and Rattle agents keep new cards in memory.
+        env["SEMA_DB_PATH"] = str(folder / "words.db")
         if command is None:  # the Python package, with an empty library
             sema = [sys.executable, "-m", "sema.cli.main"]
-            env["SEMA_DB_PATH"] = str(folder / "words.db")
             build = [*sema, "build", env["SEMA_DB_PATH"], "--preset", "empty"]
             subprocess.run(build, env=env, check=True, stdout=subprocess.DEVNULL)
             command = [*sema, "mcp"]

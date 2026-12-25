@@ -6,9 +6,11 @@ Without a command, the installed Python package answers.
 import contextlib
 import functools
 import http.server
+import importlib.util
 import io
 import itertools
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -69,6 +71,22 @@ class Exchange(unittest.TestCase):
         old = mock.Mock(**{"tool.return_value": {"verdict": "PROVIDE_HASH"}})
         with self.assertRaisesRegex(RuntimeError, "too old.*pip install --upgrade"):
             exchange.Sema.canonicalization(old)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("sema") and importlib.util.find_spec("mcp"), "needs the package"
+    )
+    def test_a_python_server_that_you_name_writes_no_other_library(self):
+        """`--sema "sema mcp"` put the example's cards into the vocabulary in use."""
+        elsewhere = self.folder / "elsewhere.db"
+        elsewhere.touch()
+        command = [sys.executable, "-m", "sema.cli.main", "mcp"]
+        with mock.patch.dict(os.environ, SEMA_DB_PATH=str(elsewhere)):
+            sema = exchange.Sema(command, Path(tempfile.mkdtemp(dir=self.folder)))
+        self.addCleanup(sema.close)
+        sema.add(json.loads(exchange.read("spending-cap.json")))
+        self.assertIn(str(self.folder), sema.tool("sema_stats").get("database", str(self.folder)))
+        self.assertEqual(sema.tool("sema_stats")["total_patterns"], 1)
+        self.assertEqual(elsewhere.stat().st_size, 0)
 
     def test_page_shows_what_the_script_prints(self):
         printed = io.StringIO()
