@@ -513,17 +513,18 @@ and failure cases run in the regular test suite.
 
 ### Multi-agent design challenge
 
-The controlled multi-agent design challenge compares three conditions:
+Three agents design a detector for pump-and-dump trading. One leads, one
+designs and one reviews the safety. Each condition ran five times:
 
-| Condition | Sema | Turns | Outcome |
-|-----------|------|-------|---------|
-| A: Natural language only | No | 4 | Design rejected |
-| B: Sema vocabulary | Yes | 11 | SAD Engine approved |
-| C: Sema + protocol | Yes | 25 | SAD Engine with exhaustive vetting |
+| Condition | Sema | Turns, mean and range | The reviewer's last answer |
+|-----------|------|-----------------------|----------------------------|
+| A: Natural language only | No | 22.6 (4 to 51) | Approved 2, rejected 3 |
+| B: Sema vocabulary | Yes | 14.8 (10 to 19) | Approved 5 |
+| C: Sema + protocol | Yes | 15.4 (8 to 25) | Approved 5 |
 
-In these recorded runs, the reviewer approved the two designs made with
-Sema and rejected the other design. The number of turns also differed.
-These examples cannot establish that the vocabulary caused the difference.
+The reviewer is one of the three agents, and nobody else graded the designs.
+The conditions also differ in their instructions. So these sessions cannot
+show whether the vocabulary caused the difference.
 
 To reproduce:
 
