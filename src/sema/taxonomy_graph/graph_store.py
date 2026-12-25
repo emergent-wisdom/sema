@@ -5,7 +5,7 @@ import re
 import sqlite3
 import sys
 import uuid
-from collections.abc import Iterator
+from collections.abc import Collection, Iterable, Iterator
 from contextlib import closing, contextmanager
 from enum import Enum
 from typing import Any
@@ -1661,16 +1661,21 @@ class GraphStore:
         """
         excluded = {handle} if visited is None else set(visited) | {handle}
 
-        # Collect every transitive dependent (BFS over reverse dep edges).
-        affected: set[str] = set()
-        queue = [handle]
-        while queue:
-            for dep_handle in self.get_dependents(queue.pop()):
-                if dep_handle not in affected and dep_handle not in excluded:
-                    affected.add(dep_handle)
-                    queue.append(dep_handle)
-
+        affected = self.get_all_dependents([handle], excluded)
         return {"updated": self._rehash_in_dependency_order(affected)}
+
+    def get_all_dependents(
+        self, handles: Iterable[str], excluded: Collection[str] = ()
+    ) -> set[str]:
+        """Collect every word that uses one of these, directly or through other words."""
+        found: set[str] = set()
+        queue = list(handles)
+        while queue:
+            for user in self.get_dependents(queue.pop()):
+                if user not in found and user not in excluded:
+                    found.add(user)
+                    queue.append(user)
+        return found
 
     def rehash_all(self) -> list[str]:
         """Recompute every pattern's identity under this database's canonicalization.

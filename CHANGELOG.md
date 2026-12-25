@@ -140,7 +140,7 @@ See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110
 `sema pull` tells you more before and after it writes. It names the words that
 you wrote or changed and that an upstream word of the same name replaces, your
 words that get a new ID, and words that an older source takes back. It also names
-your words that now build on a word in a higher layer, and those whose ID doesn't
+your words that now build on a word in a higher layer, and those whose ID didn't
 belong to their text. If one of your words `extends` a changed word, the refusal
 lists the steps that keep it. Ctrl+C restores the database instead of hanging.
 After a killed pull, `sema pull --undo` does. Undoing keeps a copy of the present

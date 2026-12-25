@@ -1849,7 +1849,8 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             self.assertEqual(result["wrong_ids"], ["Mine"])
             self.assertEqual(result["cascaded_user"], [])
             self.assertEqual(result["updated"], ["Theirs"])
-            self.assertIn("1 of your words does not have the ID of its text: Mine", text)
+            self.assertIn("Check 1 of your words: Mine", text)
+            self.assertIn("handshakes on Mine and on the whole library stop", text)
         self.assertEqual(_verify_hashes(self.user_db), ["Mine"])
 
         # The way out that the message describes.
@@ -1871,6 +1872,31 @@ class TestPullSupersessionCleanup(unittest.TestCase):
                 self.assertTrue(apply_changes(add_files=[path]))
         self.assertEqual(_verify_hashes(self.user_db), [])
         self.assertEqual(self._pull(dry_run=True)[0]["wrong_ids"], [])
+
+    def test_a_word_that_lost_a_link_is_named_even_if_it_gets_a_new_id(self):
+        """The new ID belongs to the card without the link, so nothing showed the loss."""
+        self._add(self.user_db, "Helper")
+        self._add(self.user_db, "Base", "The text before.")
+        helper, base = (self._sema_id(self.user_db, name) for name in ("Helper", "Base"))
+        for name, links in (
+            ("Both", {"it": helper, "base": base}),
+            ("OnlyHelper", {"it": helper}),
+        ):
+            self._add(self.user_db, name, "Uses {{it}}.", deps={"references": links})
+        for name, used in (("AboveBoth", "Both"), ("AboveOnly", "OnlyHelper")):
+            ref = {"references": {"it": self._sema_id(self.user_db, used)}}
+            self._add(self.user_db, name, "Uses {{it}}.", deps=ref)
+        self._lose_the_links_to(self.user_db, "Helper")
+        self._add(self.upstream_db, "Base", "The text now.", supersedes=[base])
+
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertTrue(result["success"])
+            self.assertEqual(result["wrong_ids"], ["Both", "OnlyHelper"])
+            self.assertEqual(result["cascaded_user"], ["AboveBoth", "Both"])
+            self.assertIn("handshakes on OnlyHelper and on the whole library stop", text)
+            self.assertRegex(text, "The pull g[ai]ves? Both a new ID")
+        self.assertEqual(self._pull(dry_run=True)[0]["wrong_ids"], ["OnlyHelper"])
 
     def test_a_word_that_moved_above_yours_is_named(self):
         """`sema apply` and `sema package` refuse such a word. A pull doesn't touch it."""

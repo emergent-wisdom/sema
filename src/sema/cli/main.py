@@ -1456,10 +1456,14 @@ def update_db(
     )
     layer_conflicts = [entry for entry in layers_after if entry not in layers_before]
 
-    def words_with_wrong_ids(removed: set[str]) -> list[str]:
-        return sorted(h for h in own - removed if not _fits_its_id(target_store, h))
+    def words_with_wrong_ids() -> set[str]:
+        return {handle for handle in own if not _fits_its_id(target_store, handle)}
 
-    def report_own_words(removed: set[str]) -> None:
+    # A new ID belongs to the card as it is, so a pull can hide that a link is missing.
+    # A move to another canonicalization computes every ID again.
+    wrong_before = set() if migrating_local_identities else words_with_wrong_ids()
+
+    def report_own_words(removed: set[str], renewed: set[str]) -> None:
         """Name words of the user that need a correction which a pull can't make."""
         conflicts = sorted(entry for entry in layer_conflicts if entry[0] not in removed)
         outcome["layer_conflicts"] = [[handle, used] for handle, _, used, _ in conflicts]
@@ -1475,16 +1479,22 @@ def update_db(
                 "other word under `references`."
             )
         if names := outcome["wrong_ids"]:
-            does = (
-                "does not have the ID of its" if len(names) == 1 else "do not have the ID of their"
-            )
             print(
-                f"⚠️  {len(names)} of your words {does} text: {', '.join(names)}\n"
-                "    Handshakes on such a word and on the whole library stop until you correct it. "
-                "A link can be missing, because 0.11.0 deleted the links to a word that `sema apply` "
-                "replaced. Save the card with `sema show NAME --json > NAME.json`, correct it and "
-                "run `sema apply --add NAME.json`."
+                f"⚠️  Check {len(names)} of your words: {', '.join(names)}\n"
+                f"    The ID {'does' if dry_run else 'did'} not belong to the text. A link can be "
+                "missing, because 0.11.0 deleted the links to a word that `sema apply` replaced. "
+                "Save the card with `sema show NAME --json > NAME.json`, correct it and run "
+                "`sema apply --add NAME.json`."
             )
+            if left := sorted(set(names) - renewed):
+                print(
+                    f"    Until then, handshakes on {', '.join(left)} and on the whole library stop."
+                )
+            if given := sorted(set(names) & renewed):
+                print(
+                    f"    The pull {'gives' if dry_run else 'gave'} {', '.join(given)} a new ID. "
+                    f"It {'does' if dry_run else 'did'} not bring a link back."
+                )
 
     new_count = len(upstream_patterns) - len(existing)
     update_count = len(existing) - len(unchanged)
@@ -1590,9 +1600,11 @@ def update_db(
                         outcome["superseded_removed"].append((local_handle, successors))
         removed_now = {handle for handle, _successors in outcome["superseded_removed"]}
         outcome["upstream_removed"] = sorted(set(outcome["upstream_removed"]) - removed_now)
-        if not migrating_local_identities:  # A move gives every word a new ID.
-            outcome["wrong_ids"] = words_with_wrong_ids(removed_now)
-        outcome["cascaded_user"] = sorted((moved & own) - removed_now - set(outcome["wrong_ids"]))
+        outcome["wrong_ids"] = sorted(wrong_before - removed_now)
+        renewed = moved & own
+        if not migrating_local_identities:
+            renewed &= target_store.get_all_dependents(upstream_patterns.keys() - unchanged)
+        outcome["cascaded_user"] = sorted(renewed - removed_now)
         if outcome["cascaded_user"]:
             print("Your words that use a changed word get a new ID:")
             for h in outcome["cascaded_user"]:
@@ -1612,7 +1624,7 @@ def update_db(
                 canonicalization_change  # what the pull would record
             )
         report_replaced()
-        report_own_words(removed_now)
+        report_own_words(removed_now, renewed)
         report_annotations()
         outcome["success"] = True
         return outcome
@@ -2033,8 +2045,8 @@ def update_db(
     target_store._read()  # Another program can have added a word meanwhile.
     own = {data["text"] for _, data in target_store.get_nodes_by_type(NodeType.PATTERN)}
     own -= upstream_patterns.keys()
-    outcome["wrong_ids"] = words_with_wrong_ids(removed_now)
-    report_own_words(removed_now)
+    outcome["wrong_ids"] = sorted((words_with_wrong_ids() | wrong_before & own) - removed_now)
+    report_own_words(removed_now, cascaded_user)
     print(
         f"\n✅ Pull complete. {len(added)} added, {len(updated)} updated, {len(skipped)} unchanged."
     )

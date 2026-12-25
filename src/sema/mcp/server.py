@@ -928,7 +928,7 @@ def _sema_pull(
     `cascaded_user`, `superseded_removed`, `superseded_kept_orphan`,
     `upstream_removed`, `replaced_local` (words you wrote or changed that gave
     way to an upstream word of the same name), `earlier_version` (words that an
-    older source took back), `wrong_ids` (your words whose ID doesn't belong to
+    older source took back), `wrong_ids` (your words whose ID didn't belong to
     their text), `layer_conflicts` (pairs of a word of yours and a word it uses
     that now stands in a higher layer), `vocabulary_root_before`, `vocabulary_root_after`,
     `vocabulary_root_scheme`, `canonicalization_before` and
