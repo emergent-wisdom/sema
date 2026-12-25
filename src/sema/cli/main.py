@@ -2783,9 +2783,9 @@ def run_server(host="127.0.0.1", port=3000, open_browser=False):
     from pathlib import Path
 
     from ..core.registry import get_default_db_path, is_bundled_db
+    from ..server import has_page
 
-    static_dir = Path(__file__).parent.parent / "server" / "static"
-    has_ui = (static_dir / "index.html").exists()
+    has_ui = has_page()
     browse_host = "localhost" if host in ("127.0.0.1", "0.0.0.0", "::") else host
     url = f"http://{browse_host}:{port}"
     db_path = get_default_db_path()
@@ -2801,7 +2801,8 @@ def run_server(host="127.0.0.1", port=3000, open_browser=False):
         print(f"  Local view: {url}")
         print("  It follows `sema use` and updates while an agent adds patterns.")
     else:
-        print("  API only: this installation has no bundled frontend.")
+        print("  API only: the web page isn't built here. The package from PyPI includes it.")
+        print("  CONTRIBUTING.md shows how to run it from a checkout.")
     if open_browser and has_ui:
         threading.Timer(1.5, webbrowser.open, args=(url,)).start()
     uvicorn.run("sema.server.api:app", host=host, port=port, reload=False)

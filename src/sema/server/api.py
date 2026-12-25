@@ -30,6 +30,7 @@ from ..core.workspace import (
     WorkspaceSource,
     split_handshake_ref,
 )
+from . import STATIC_DIR, has_page
 
 app = FastAPI(
     title="Sema API",
@@ -1187,14 +1188,12 @@ def _spa_file_response(path: Path):
     return FileResponse(path, headers=_SPA_CACHE_HEADERS)
 
 
-_static_dir = Path(__file__).parent / "static"
-if _static_dir.exists() and (_static_dir / "index.html").exists():
+_static_dir = STATIC_DIR
+if has_page():
     from fastapi.responses import FileResponse
 
     # Mount static assets (js, css, etc.)
-    _assets_dir = _static_dir / "assets"
-    if _assets_dir.exists():
-        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+    app.mount("/assets", StaticFiles(directory=str(_static_dir / "assets")), name="assets")
 
     # SPA catch-all: any non-API path serves the client shell.
     # Prerendering materializes only `/` into index.html. Serving that home

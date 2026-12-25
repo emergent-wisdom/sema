@@ -648,7 +648,9 @@ for the full conceptual model.
 
 ### serve - Start the Local View and API Server
 
-Starts the REST API server and, when the package includes it, the local view.
+Starts the REST API server and the local view, a web page that the package from
+PyPI includes. A checkout of the repository starts the API only. See
+[Local development](../../CONTRIBUTING.md#local-development) to run the page there.
 Defaults to `127.0.0.1` (loopback only) so local-dev installs are not exposed
 to the LAN. Pass `--host 0.0.0.0` explicitly when you actually want to bind on
 all interfaces (e.g. when running inside a container or on a remote box).
