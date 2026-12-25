@@ -119,7 +119,7 @@ believe that repeating an operation with side effects is safe.
 |---|---|
 | `Brakefade` | A decline in control needs a comparable objective. Control cost can rise while capacity and availability hold. Its unchanged definition now has five questions, including `RollbackSlower`. A true warning is a reason to investigate. |
 | `FractalIntelligence` | Each node must expose working Manifest and Execute operations and declare which of Consult, Verify and Feedback it supports. Use `SolverProfile` per node, inspect the probes and outages, and count only nodes meeting their declarations. Trace global constraints through each handoff. |
-| `Quorum` | Three eligible participants meet a threshold of three, even if all vote against the motion. The word prohibits lowering the threshold. The fixed-threshold profile can also reject a rise. Establish which policy applies before voting. |
+| `Quorum` | Three eligible participants meet a threshold of three, even if all vote against the motion. The word prohibits lowering the threshold during a round. Raising it is allowed. If your group wants a fixed threshold, agree on that before voting. |
 | `Budget` | A ledger can balance even when spending violates local policy. `NetBalanceWithOverdraft` addresses accounting. `DebitAdmissible` addresses a strict policy. Reconcile all inflows and outflows in one unit. |
 | `FailClosed` | A guard can correctly deny further work while an earlier attempt still has unresolved effects. Record them. Check required recovery before declaring cleanup complete. |
 | `HeldRelease` | A finite window may exceed a day. Agree on the clock, start and exact deadline. A matching submission after expiry cannot override the return obligation. |

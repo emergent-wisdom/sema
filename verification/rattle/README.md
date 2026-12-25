@@ -342,11 +342,12 @@ The recorded Linux builds used `--define checked=off`, which
 Replay checks the theorem, typing and contracts for each of the 35 rule
 libraries and the pilot. For each of the 36 programs it checks the
 executable, theorem and verdict, compares the executable byte for byte
-with its verdict and runs it. The candidate build and a fresh replay from
-the pinned source archive on x86-64 Linux agreed on all 216 output digests.
+with its verdict and runs it. Then it compares all outputs with the 216
+recorded digests.
 
-The optional `--negative` step negates all 827 function bodies together
-while keeping the specifications fixed. The recorded compiler rejected
-each by name on its own proof obligation. Replay requires the same set of
-827 diagnostics. An unrelated build failure cannot satisfy this check.
+The optional `--negative` step negates all function bodies together while
+keeping the specifications fixed. This revision has 827. The recorded run
+covers an edition with 826, and its compiler rejected each by name on its own
+proof obligation. Replay requires one such diagnostic for every function. An
+unrelated build failure cannot satisfy this check.
 Changes to a rule require fresh review and new compiler evidence.

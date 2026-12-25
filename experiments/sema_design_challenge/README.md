@@ -66,9 +66,10 @@ Section 7 of the [Sema paper](../../paper/sema.pdf) discusses them and gives the
 
 This runs all three conditions in parallel. Results are saved to `traces/run_<timestamp>/`.
 
-Override the model with:
+The script uses `gemini-3.1-flash-lite-preview`. The pre-recorded traces come from
+`gemini-3-flash-preview`. Choose another model with:
 ```bash
-MODEL=gemini-3.1-flash-lite-preview ./reproduce.sh
+MODEL=gemini-3-flash-preview ./reproduce.sh
 ```
 
 ## Pre-recorded Traces

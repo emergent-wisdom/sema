@@ -70,7 +70,7 @@ The four-layer table names the layers; these definitions give the *test* that de
 - *Mind vs. Society*: single-party (cognition sufficient) vs. multi-party (external parties required by the mechanism).
 
 **The mechanism-vs-deployment distinction** (critical for Mind vs. Society):
-- A pattern whose mechanism is a single-agent rule but is *vulnerable to* adversarial inputs in multi-agent deployments is still **Mind**. The vulnerability is compositional: wrap it with Society-layer guards (ReceptivityGate, signed consultation, FailureTrace) to harden.
+- A pattern whose mechanism is a single-agent rule but is *vulnerable to* adversarial inputs in multi-agent deployments is still **Mind**. The vulnerability is compositional: wrap it with guards such as ReceptivityGate and signed consultation (Society) or FailureTrace (Infrastructure) to harden.
 - A pattern whose mechanism *structurally assumes* ≥2 parties with divergent interests is **Society**. Consensus, Vote, StateLock, ConfusedDeputy: these are incoherent with a single isolated agent.
 
 **The components-vs-substrate trap** (critical for Physics vs. Infrastructure):
