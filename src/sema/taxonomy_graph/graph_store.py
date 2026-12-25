@@ -206,27 +206,13 @@ class GraphStore:
         """Keep all writes of the block, or none of them if it raises.
 
         Other programs can't write meanwhile. The block computes IDs from the graph in
-        memory. Words that another program added since then are read first. If one was
-        changed or removed, the block doesn't start. After an exception the graph still
-        holds the lost writes. Open the store again then.
+        memory, so what they wrote before is read first. Check the library inside the
+        block if a write depends on it. After an exception the graph still holds the
+        lost writes. Open the store again then.
         """
         with closing(self._connect()) as conn:
             conn.execute("BEGIN IMMEDIATE")
-            rows = conn.execute(
-                "SELECT metadata FROM nodes WHERE node_type = ?", (NodeType.PATTERN.value,)
-            )
-            stored = [json.loads(metadata) for (metadata,) in rows]
-            known = [data["metadata"] for _, data in self.get_nodes_by_type(NodeType.PATTERN)]
-            before, now = (
-                {(entry.get("pattern") or {}).get("sema_id") for entry in entries}
-                for entries in (known, stored)
-            )
-            if before - now:
-                raise sqlite3.OperationalError(
-                    "Another program changed this library meanwhile. Run the command again."
-                )
-            if now - before:
-                self._read()
+            self._read()
             self._transaction = conn
             try:
                 yield conn

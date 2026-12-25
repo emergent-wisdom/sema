@@ -160,6 +160,7 @@ beside it. It no longer reads that log.
 links that other words had to it. It now keeps them. `sema apply` also names the
 links that it moves to the current version of a word. A run that fails or is
 stopped now changes nothing. Before, a word that it had already removed was lost.
+Its checks also see what another program has just written.
 A card made from another word no longer fails because it still carries that
 word's ID.
 

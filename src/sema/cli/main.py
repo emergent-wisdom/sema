@@ -237,56 +237,30 @@ def _add_staged_cards(store, staged: list[tuple], retarget_extends: bool) -> Non
         print(f"  ↔ Swept {swept} RELATED_TO edge(s) that the per-pattern apply couldn't create")
 
 
-def apply_changes(
-    remove_handles: list[str] = None,
-    add_files: list[str] = None,
-    check_only: bool = False,
-    retarget_extends: bool = False,
-):
-    """Atomic apply operation: validate everything, then execute all changes.
+def _check_changes(
+    store, remove_handles: list[str], add_files: list[str], retarget_extends: bool
+) -> tuple[list[tuple[str, str]], list[tuple[Path, dict]]] | None:
+    """Check removals and new cards against the library before anything changes.
 
-    Safe for AI autonomous use - validates before any modifications.
-
-    Args:
-        remove_handles: List of pattern handles to remove
-        add_files: List of files/directories to add
-        check_only: If True, only validate without applying changes
-        retarget_extends: If True, rewrite `extends` on staged cards to the
-            current parent Sema ID. The default preserves the exact authored
-            parent version.
+    Return the words that leave with their nodes, and the cards in the order to add
+    them. If anything is wrong, print it and return None.
     """
-    from ..taxonomy_graph.graph_store import GraphStore, NodeType
-
-    remove_handles = remove_handles or []
-    add_files = add_files or []
-
-    if not remove_handles and not add_files:
-        print("❌ Nothing to do. Specify --remove and/or --add")
-        return False
-
-    db_path = get_default_db_path()
-    if is_read_only_db(db_path):
-        label = "installed library" if is_managed_db(db_path) else "bundled vocabulary"
-        print(f"❌ Cannot modify the {label} — it is a read-only snapshot.")
-        print("   Run `sema build my.db --preset full` then `sema use my.db` first.")
-        return False
-    store = GraphStore(db_path)
+    from ..taxonomy_graph.graph_store import NodeType
 
     # Banner: fingerprint the DB before mutating it, so the audit trail is
     # clear about which vocabulary state this apply ran against.
     try:
         from ..core.hashing import format_load_line, vocabulary_info
 
-        print(format_load_line(vocabulary_info(db_path)))
+        print(format_load_line(vocabulary_info(store.db_path)))
     except Exception:
         pass
 
-    # ============ PHASE 1: VALIDATION ============
     print("Validating...")
     errors = []
     projected_order: list[str] = []
 
-    # 1a. Validate removals exist
+    # 1. Validate removals exist
     remove_node_ids = {}
     for handle in remove_handles:
         found = False
@@ -301,7 +275,7 @@ def apply_changes(
     if remove_handles and not errors:
         print(f"  ✓ {len(remove_handles)} patterns to remove: {', '.join(remove_handles)}")
 
-    # 1b. Validate additions
+    # 2. Validate additions
     add_patterns = []  # List of (file_path, data)
     add_handles = set()
 
@@ -381,7 +355,7 @@ def apply_changes(
                     "Its links move to the version here. Read that version first."
                 )
 
-    # 1c. Dependency graph check
+    # 3. Dependency graph check
     # Patterns being removed must not be referenced by patterns staying
     # (unless those references are also being re-added)
     if leaving and not errors:
@@ -425,11 +399,8 @@ def apply_changes(
                     f"Include '{user}' in --remove or supply updated version in --add."
                 )
 
-    # 1d. Acyclic check across the batch AND the committed corpus.
-    # Phase 2 also sorts topologically, but that sort sees only the batch, and it
-    # runs after --check has already returned. A mutual reference between a staged
-    # pattern and a committed one therefore passed --check and was caught only by
-    # a full rebuild, which by then had replaced the database.
+    # 4. Acyclic check across the batch AND the committed corpus. A sort of the batch
+    # alone misses a mutual reference between a staged pattern and a committed one.
     if add_patterns and not errors:
         from ..core.dependencies import validate_acyclic
 
@@ -448,7 +419,7 @@ def apply_changes(
         except ValueError as e:
             errors.append(f"Dependency error: {e}")
 
-    # 1e. Enforce the bootstrap vocabulary's layer policy across the projected
+    # 5. Enforce the bootstrap vocabulary's layer policy across the projected
     # corpus before --check can return or execution can mutate the database.
     # Besides staged dependency sources, a target that changes layer can make
     # an unstaged committed consumer invalid. Recheck exactly those consumers,
@@ -493,7 +464,7 @@ def apply_changes(
         except ValueError as e:
             errors.append(str(e))
 
-    # 1f. Project the full post-apply graph before any mutation. A handle match
+    # 6. Project the full post-apply graph before any mutation. A handle match
     # is not enough for a content-addressed specialization claim, and an
     # unstaged parent can move through the ordinary dependency cascade.
     if add_patterns and not errors:
@@ -506,64 +477,93 @@ def apply_changes(
         )
         errors.extend(projection_errors)
 
-    if not errors:
-        print("  ✓ Validation passed")
-
-    # Abort if any validation errors
     if errors:
         print("\n❌ Validation failed:")
         for e in errors:
             print(f"  {e}")
+        return None
+    print("  ✓ Validation passed")
+
+    # Filter the full projected order rather than sorting the staged batch in
+    # isolation. An unstaged parent can move through an ordinary cascade; the
+    # full order keeps its staged descendants after the edit that moves it.
+    staged = {pattern["handle"]: (file_path, pattern) for file_path, pattern in add_patterns}
+    return (
+        [(handle, remove_node_ids[handle]) for handle in leaving],
+        [staged[handle] for handle in projected_order if handle in staged],
+    )
+
+
+def apply_changes(
+    remove_handles: list[str] = None,
+    add_files: list[str] = None,
+    check_only: bool = False,
+    retarget_extends: bool = False,
+):
+    """Atomic apply operation: validate everything, then execute all changes.
+
+    Safe for AI autonomous use - validates before any modifications.
+
+    Args:
+        remove_handles: List of pattern handles to remove
+        add_files: List of files/directories to add
+        check_only: If True, only validate without applying changes
+        retarget_extends: If True, rewrite `extends` on staged cards to the
+            current parent Sema ID. The default preserves the exact authored
+            parent version.
+    """
+    from ..taxonomy_graph.graph_store import GraphStore
+
+    remove_handles = remove_handles or []
+    add_files = add_files or []
+
+    if not remove_handles and not add_files:
+        print("❌ Nothing to do. Specify --remove and/or --add")
         return False
 
-    # Check-only mode: exit after validation
+    db_path = get_default_db_path()
+    if is_read_only_db(db_path):
+        label = "installed library" if is_managed_db(db_path) else "bundled vocabulary"
+        print(f"❌ Cannot modify the {label} — it is a read-only snapshot.")
+        print("   Run `sema build my.db --preset full` then `sema use my.db` first.")
+        return False
+    store = GraphStore(db_path)
+
     if check_only:
+        if _check_changes(store, remove_handles, add_files, retarget_extends) is None:
+            return False
         print("\n✓ Check passed - no changes made")
         return True
 
-    # ============ PHASE 2: EXECUTION ============
-    print("\nApplying...")
-
-    # 2a. Order additions before any destructive removal. Validation completed
-    # in Phase 1, including the full-corpus cycle and layer-direction checks.
-    if add_patterns:
-        patterns_dict = {p[1]["handle"]: p[1] for p in add_patterns}
-        # Filter the full projected order rather than sorting the staged batch in
-        # isolation. An unstaged parent can move through an ordinary cascade; the
-        # full order keeps its staged descendants after the edit that moves it.
-        sorted_handles = [handle for handle in projected_order if handle in patterns_dict]
-
-        # Map back to full tuples
-        pattern_map = {p[1]["handle"]: p for p in add_patterns}
-        sorted_patterns = [pattern_map[h] for h in sorted_handles if h in pattern_map]
-    else:
-        sorted_patterns = []
-
     try:
+        # Another program can write until the transaction begins. Its change could make
+        # one of these wrong, so the checks belong inside.
         with store.transaction():
-            for handle in leaving:
-                result = store.delete_node_cascade(remove_node_ids[handle])
+            plan = _check_changes(store, remove_handles, add_files, retarget_extends)
+            if plan is None:
+                return False
+            leaving, staged = plan
+            print("\nApplying...")
+            for handle, node_id in leaving:
+                result = store.delete_node_cascade(node_id)
                 if not result.get("success"):
                     raise _NotApplied(f"Failed to remove {handle}: {result.get('error')}")
                 print(f"  ✓ Removed {handle}")
-            _add_staged_cards(store, sorted_patterns, retarget_extends)
+            _add_staged_cards(store, staged, retarget_extends)
     except (_NotApplied, sqlite3.Error) as exc:
         print(f"  ❌ {exc}\n\nNothing was changed.")
         return False
 
     # The cards get their IDs, and the current IDs of the words they use, only
     # after the database has them. Without the IDs a file can't be verified alone.
-    for file_path, data in sorted_patterns:
+    for file_path, data in staged:
         try:
             with open(file_path, "w") as f:
                 json.dump(data, f, indent=2)
         except OSError as e:
             print(f"  ⚠️  Could not update file {file_path}: {e}")
 
-    # ============ DONE ============
-    total_removed = len(remove_handles)
-    total_added = len(add_patterns)
-    print(f"\nDone. {total_removed} removed, {total_added} added.")
+    print(f"\nDone. {len(remove_handles)} removed, {len(staged)} added.")
     return True
 
 

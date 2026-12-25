@@ -551,37 +551,93 @@ class TestApplyCommand(unittest.TestCase):
             self.assertNotEqual(stored["sema_id"], ids["sema_id"])
 
     @patch("sema.cli.main.get_default_db_path")
-    def test_a_run_notices_that_another_one_changed_a_word(self, mock_db_path):
-        """It computed its IDs from the old text of the word."""
+    def test_a_run_checks_what_another_one_wrote_meanwhile(self, mock_db_path):
+        """It checked the library that it had opened and then changed another one."""
         mock_db_path.return_value = self.db_path
-        base = self._create_pattern_file("Base")
-        self.assertTrue(apply_changes(add_files=[str(base)]))
-        uses = {"references": {"base": make_sema_id("Base")}}
-        user = self._create_pattern_file("User", mechanism="Uses {{base}}.", deps=uses)
-        other = self._create_pattern_file("Base", mechanism="Another text.")
-        from sema.cli.main import _verify_hashes
+        from sema.cli.main import _verify_hashes, categorize_pattern
 
         started = GraphStore.transaction
+        higher = ["Society", "Protocols"]
 
-        def late(store):
-            with patch.object(GraphStore, "transaction", started), redirect_stdout(io.StringIO()):
-                self.assertTrue(apply_changes(add_files=[str(other)]))
-            return started(store)
+        def card(
+            handle, mechanism="The text before.", path=("Infrastructure", "Primitives"), **more
+        ):
+            meta = {"path": list(path), "ring": 0, "tier": 1}
+            file = Path(self.patterns_dir) / f"{handle}-{len(os.listdir(self.patterns_dir))}.json"
+            gloss = "Uses {{it}}." if "dependencies" in more else "Stands alone."
+            text = {"handle": handle, "mechanism": mechanism, "gloss": gloss}
+            file.write_text(json.dumps({**text, "_meta": meta, **more}))
+            return str(file)
 
-        out = io.StringIO()
-        with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
-            result = apply_changes(add_files=[str(user)])
-        self.assertFalse(result)
-        self.assertIn("Another program changed this library", out.getvalue())
-        self.assertEqual(self._stored_handles(), {"Base"})
+        def current(handle):
+            for _, data in GraphStore(self.db_path).get_nodes_by_type(NodeType.PATTERN):
+                if data["text"] == handle:
+                    return data["metadata"]["pattern"]
 
-        # The other way round it only has to find the new word that uses this one.
-        base = self._create_pattern_file("Base", mechanism="A third text.")
-        other = user
-        with patch.object(GraphStore, "transaction", late):
-            self.assertTrue(apply_changes(add_files=[str(base)]))
-        self.assertEqual(self._stored_handles(), {"Base", "User"})
-        self.assertEqual(_verify_hashes(self.db_path), [])
+        def links(handle, bucket="references"):
+            return {bucket: {"it": current(handle)["sema_id"]}}
+
+        # What another run writes, what this one wants, and what it has to answer.
+        cases = {
+            "a new text of a used word": (
+                lambda: apply_changes(add_files=[card("Base", "The text now.")]),
+                lambda: {"add_files": [card("New", dependencies=links("Base"))]},
+                "names another version of Base",
+            ),
+            "another place for a word that uses the changed one": (
+                lambda: categorize_pattern("User", "Mind/Strategy"),
+                lambda: {"add_files": [card("Base", "The text now.")]},
+                "Done.",
+            ),
+            "a word that uses the removed one": (
+                lambda: apply_changes(add_files=[card("New", dependencies=links("Leaf"))]),
+                lambda: {"remove_handles": ["Leaf"]},
+                "Cannot remove 'Leaf': pattern 'New' depends on it",
+            ),
+            "a word that extends the changed one": (
+                lambda: apply_changes(add_files=[card("New", extends=current("Base")["sema_id"])]),
+                lambda: {"add_files": [card("Base", "The text now.")]},
+                "would strand New's `extends` pin",
+            ),
+            "a lower word that builds on the one that moves up": (
+                lambda: apply_changes(
+                    add_files=[card("New", dependencies=links("Base", "composes_with"))]
+                ),
+                lambda: {"add_files": [card("Base", path=higher)]},
+                "'New' (Infrastructure) cannot depend on 'Base' (Society)",
+            ),
+            "the removal of a used word": (
+                lambda: apply_changes(remove_handles=["Leaf"]),
+                lambda: {"add_files": [card("New", dependencies=links("Leaf"))]},
+                "'Leaf', which does not exist",
+            ),
+        }
+        with redirect_stdout(io.StringIO()):
+            apply_changes(add_files=[card("Base"), card("Leaf")])
+            apply_changes(add_files=[card("User", path=higher, dependencies=links("Base"))])
+        whole = Path(self.db_path).read_bytes()
+        for name, (other, wanted, answer) in cases.items():
+            with self.subTest(name):
+                Path(self.db_path).write_bytes(whole)
+                options, after = wanted(), []
+
+                def late(store, other=other, after=after):
+                    with patch.object(GraphStore, "transaction", started):
+                        with redirect_stdout(io.StringIO()):
+                            self.assertTrue(other())
+                    after.append((self._stored_handles(), current("User")["_meta"]["path"]))
+                    return started(store)
+
+                out = io.StringIO()
+                with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
+                    done = apply_changes(**options)
+                self.assertIn(answer, out.getvalue())
+                self.assertEqual(done, "Done." in out.getvalue())
+                self.assertEqual(_verify_hashes(self.db_path), [])
+                handles, place = after[0]
+                self.assertEqual(current("User")["_meta"]["path"], place)
+                if not done:
+                    self.assertEqual(self._stored_handles(), handles)
 
     @patch("sema.cli.main.get_default_db_path")
     def test_a_run_that_fails_half_way_changes_nothing(self, mock_db_path):
