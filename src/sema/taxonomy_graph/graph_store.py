@@ -1462,13 +1462,12 @@ class GraphStore:
 
         Returns the raw hash (not full sema_id), or None if not found.
         """
-        for _, data in self.get_nodes_by_type(NodeType.PATTERN):
-            if data["text"] == handle:
-                pattern = data.get("metadata", {}).get("pattern", {})
-                sema_id = pattern.get("sema_id", "")
-                if "SHA-256:" in sema_id:
-                    return sema_id.split("SHA-256:")[1]
-        return None
+        nid = self._find_pattern_id(handle)
+        if nid is None:
+            return None
+        pattern = self.graph.nodes[nid].get("metadata", {}).get("pattern", {})
+        sema_id = pattern.get("sema_id", "")
+        return sema_id.split("SHA-256:")[1] if "SHA-256:" in sema_id else None
 
     def get_all_pattern_hashes(self) -> dict[str, str]:
         """Get a map of handle -> current hash for all patterns.
