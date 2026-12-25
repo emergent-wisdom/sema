@@ -1,6 +1,5 @@
 use sema_native::{Sema, AGENT_SKILLS_COUNT, BOOTSTRAP_COUNT};
 use serde_json::{json, Value};
-use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn call(sema: &mut Sema, name: &str, args: Value) -> Value {
