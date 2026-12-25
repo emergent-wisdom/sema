@@ -165,6 +165,16 @@ handle with a space or line break at its edge is refused, because it stopped the
 roots of the whole library. A refused write no longer locks the database until
 the server restarts.
 
+`sema serve` shows documents only from a checkout of Sema. An installed copy also
+offered the Markdown files of the project it was started in. The page can switch
+databases only when it is opened under a local name such as `localhost`. A card
+without a gloss no longer breaks the word list. From a checkout, `sema serve`
+now says that the page has to be built first instead of opening an old one.
+
+The tables of the [design challenge](experiments/sema_design_challenge/README.md)
+count all fifteen recorded sessions. They said that the design made without Sema
+was rejected, but that session ended with an approval.
+
 ## [0.11.0] - 2026-11-17
 
 ### Changed
