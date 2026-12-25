@@ -7,7 +7,7 @@ import sqlite3
 import sys
 import time
 import traceback
-from contextlib import closing, suppress
+from contextlib import AbstractContextManager, closing, nullcontext, suppress
 from itertools import islice, product
 from pathlib import Path
 
@@ -892,22 +892,24 @@ def vocab_root(short: bool = False) -> bool:
     return True
 
 
-def _copy_database(source: str, target: str) -> None:
+def _copy_database(source: str | sqlite3.Connection, target: str | sqlite3.Connection) -> None:
     """Copy a database with SQLite's backup API, which is safe in WAL mode.
 
     SQLite alone waits for a lock without end. This gives up after 30 seconds.
     """
     deadline = time.monotonic() + 30
 
+    def opened(database: str | sqlite3.Connection) -> AbstractContextManager[sqlite3.Connection]:
+        if isinstance(database, sqlite3.Connection):
+            return nullcontext(database)
+        return closing(sqlite3.connect(database))
+
     def progress(status: int, _remaining: int, _total: int) -> None:
         # 5 and 6 are SQLITE_BUSY and SQLITE_LOCKED.
         if status in (5, 6) and time.monotonic() > deadline:
             raise sqlite3.OperationalError("database is locked")
 
-    with (
-        closing(sqlite3.connect(source)) as src_conn,
-        closing(sqlite3.connect(target)) as dst_conn,
-    ):
+    with opened(source) as src_conn, opened(target) as dst_conn:
         # An unfinished copy has no tables. It must not replace a database.
         src_conn.execute("SELECT 1 FROM nodes LIMIT 1").fetchall()
         src_conn.backup(dst_conn, progress=progress)
@@ -925,12 +927,24 @@ def _is_whole_database(path: str) -> bool:
         return "locked" in str(error)
 
 
-def _hold(database: str, timeout: float = 0) -> sqlite3.Connection:
-    """Take the write lock of a database. The system drops it when the process ends."""
+def _hold(database: str, timeout: float = 0, keep: bool = False) -> sqlite3.Connection:
+    """Take the write lock of a database. The system drops it when the process ends.
+
+    With `keep`, every other program stays out until this connection is closed, also
+    between two transactions.
+    """
     uri = f"{Path(database).absolute().as_uri()}?mode=rw"  # Never create the file.
     conn = sqlite3.connect(uri, uri=True, timeout=timeout)
     try:
         conn.execute("BEGIN IMMEDIATE")
+        if keep:
+            # In this mode a lock stays when its transaction ends. SQLite then also keeps
+            # its read lock while it waits, and a program that writes could not finish. So
+            # the write lock comes first.
+            conn.execute("PRAGMA locking_mode = EXCLUSIVE")
+            conn.rollback()
+            conn.execute("BEGIN EXCLUSIVE")
+            conn.rollback()
     except sqlite3.Error:
         conn.close()
         raise
@@ -1020,9 +1034,9 @@ def undo_pull() -> bool:
                 pass
             elif readable:
                 # A word that another program adds after the copy would be in neither file.
-                with closing(_hold(target_db, timeout=30)):
-                    _copy_database(target_db, undone_path)
-                _copy_database(previous_path, target_db)
+                with closing(_hold(target_db, timeout=30, keep=True)) as conn:
+                    _copy_database(conn, undone_path)
+                    _copy_database(previous_path, conn)
             else:
                 # Nothing can read this file, so a new one takes its place. A log can be
                 # left without its database. SQLite would replay it over the new file.

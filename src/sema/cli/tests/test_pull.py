@@ -8,6 +8,8 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -2433,9 +2435,44 @@ class TestPullSupersessionCleanup(unittest.TestCase):
 
         with patch("sema.cli.main._copy_database", watched):
             self.assertTrue(self._undo()[0])
-        self.assertEqual(seen[:2], ["database is locked"] * 2)
+        # Also between the copy and the restore, where another program had its chance.
+        self.assertEqual(seen, ["database is locked"] * 4)
         self.assertEqual(self._handles(self.user_db), {"Mine"})
         self.assertEqual(self._handles(self.user_db + ".undone"), {"Mine", "Alpha"})
+
+    def test_an_undo_lets_a_program_finish_that_is_writing(self):
+        """Each of the two kept what the other one waited for."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        writing, answers = threading.Event(), []
+
+        def write():
+            with closing(sqlite3.connect(self.user_db, timeout=2)) as other:
+                try:
+                    other.execute("BEGIN IMMEDIATE")
+                    other.execute("UPDATE nodes SET text = 'Beta' WHERE text = 'Alpha'")
+                    writing.set()
+                    time.sleep(0.3)
+                    other.commit()
+                    answers.append("written")
+                except sqlite3.OperationalError as error:
+                    answers.append(str(error))
+
+        program = threading.Thread(target=write)
+
+        def compared(*_paths):
+            program.start()
+            self.assertTrue(writing.wait(10))
+            return False
+
+        with patch("sema.cli.main._same_content", compared):
+            done, text = self._undo()
+        program.join()
+        self.assertEqual(answers, ["written"])
+        self.assertTrue(done, text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Mine", "Beta"})
 
     def test_a_removed_link_to_the_parent_is_a_change_of_yours(self):
         for db in (self.user_db, self.upstream_db):
