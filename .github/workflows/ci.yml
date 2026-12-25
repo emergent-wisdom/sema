@@ -106,7 +106,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -e ".[mcp]"
+          pip install -e ".[mcp,api]"
           pip install pytest
 
       - name: Run tests
