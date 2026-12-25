@@ -40,21 +40,20 @@ For the full rule set, see [Validation Rules](../specification/validation.md). F
     ```bash
     # Example: data/staging/NewPattern.json
     ```
-2.  **Validate**: Run `sema apply --add data/staging/NewPattern.json --check`.
+2.  **Validate**: Run `python scripts/apply_vocabulary_change.py --check`.
     *   This catches dependency cycles and schema errors *before* applying.
-3.  **Apply**: Run `sema apply --add data/staging/NewPattern.json`.
-    *   This adds the pattern to `taxonomy.db`.
+3.  **Apply**: Run `python scripts/apply_vocabulary_change.py`.
+    *   This adds the pattern to `taxonomy.db`, exports it to `data/vocabulary/`
+        and deletes the staging file.
 4.  **Commit**: Git commit your changes.
-5.  **Clean**: Delete the staging file (it's now in the database).
 
 ### Modifying an Existing Pattern
 
 1.  **Copy**: Copy the pattern from `data/vocabulary/` to `data/staging/`.
 2.  **Edit**: Modify the file in `data/staging/`.
-3.  **Check**: Run `sema apply --add data/staging/PatternName.json --check`.
-4.  **Apply**: Run `sema apply --add data/staging/PatternName.json`.
+3.  **Check**: Run `python scripts/apply_vocabulary_change.py --check`.
+4.  **Apply**: Run `python scripts/apply_vocabulary_change.py`.
 5.  **Commit**: Git commit your changes.
-6.  **Clean**: Delete the staging file.
 
 If the edited pattern is the exact parent of an `extends` child, a changed hash
 will fail preflight rather than silently move that child. Copy every child whose
@@ -62,7 +61,7 @@ claim you have reviewed into staging, then either write its new full parent ID o
 retarget the staged cards explicitly:
 
 ```bash
-sema apply --add data/staging/ --retarget-extends
+python scripts/apply_vocabulary_change.py --retarget-extends
 ```
 
 The option affects staged cards only. The current database has no historical
@@ -155,7 +154,7 @@ The sidecar and the manual are **not** part of the hash input. Editing commentar
                             │
                             ▼
 ┌─────────────────────────────────────────────────────────────┐
-│ 5. APPLY: `sema apply --add data/staging/<Handle>.json`      │
+│ 5. APPLY: `python scripts/apply_vocabulary_change.py`        │
 │    Patterns hash, cascade through ordinary dependents, and   │
 │    export to data/vocabulary/. Exact `extends` children      │
 │    block a parent change unless reviewed and staged. Before  │
@@ -178,7 +177,7 @@ The sidecar and the manual are **not** part of the hash input. Editing commentar
                             ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ 7. VERIFY and CLEAN.                                         │
-│    - Delete data/staging/<Handle>.json once applied.         │
+│    - data/staging/ is empty again when step 5 has passed.    │
 │    - `python scripts/verify_vocabulary_change.py --refresh`  │
 │      regenerates the manual, audit, root, and doc refs.       │
 │    - `python scripts/verify_vocabulary_change.py` checks all  │

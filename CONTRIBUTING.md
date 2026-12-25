@@ -60,21 +60,19 @@ Validate, apply, and export through the authoritative database:
 
 ```bash
 # Schema, dependency wiring, layer direction, and dependency-key usage
-sema apply --check --add data/staging/MyPattern.json
+python scripts/apply_vocabulary_change.py --check
 
-# Apply to the canonical development database
-sema apply --add data/staging/MyPattern.json
-
-# Export reviewable JSON from the database, then remove the staging file
-python scripts/export/export_sema.py
+# Write data/taxonomy.db, recompute the IDs and export the reviewable JSON
+python scripts/apply_vocabulary_change.py
 ```
 
-`sema apply --check` is a dry run. The non-check command writes the canonical
-database and updates the staging file with its resolved hash. Export only after
-the complete batch applies successfully. Delete applied staging JSON before
-final verification; an unexpected staging file means work is still in flight.
+The script takes every card in `data/staging/` and always works on this
+checkout's own database. A plain `sema apply` writes the vocabulary that you
+chose with `sema use`, which can be your private one. When every step has
+passed, the script deletes the staged cards. An unexpected staging file means
+work is still in flight.
 
-Then run the same complete workflow CI uses:
+Then run the vocabulary workflow, as CI does:
 
 ```bash
 python scripts/verify_vocabulary_change.py --refresh
@@ -86,6 +84,14 @@ The refresh command keeps generated manuals, audit reports, root information,
 and current documentation refs. The check command is non-destructive and also
 proves database/export parity, exported hash validity, and deterministic
 reconstruction.
+
+Every bundled word also has a checked rule, a review of each clause and at
+least one Claim, and all of them name the full ID of the card. After a new or
+changed card they no longer fit. Two tests in `pytest` and the `native` job in
+CI then fail, although the workflow above passes. New rules need the Rattle
+compiler, so you can open the pull request without them. Say that they are
+missing, and a maintainer adds them before the merge. The
+[Rust guide](rust/README.md#development-checks) lists the steps.
 
 ## 3. PR checklist
 
@@ -156,7 +162,7 @@ verify the resulting vocabulary.
 git clone https://github.com/emergent-wisdom/sema.git
 cd sema
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[full]"
+pip install -e ".[full]" pytest
 pytest
 
 # Run the complete non-destructive vocabulary workflow
@@ -198,17 +204,19 @@ release script.
    scripts/release.sh
    ```
    Pre-flights (clean tree, on main, tests green, metadata synced), then
-   prompts through: create tag → push → `gh release create` (triggers
-   `publish.yml` → PyPI) → `mcp-publisher publish server.json`. Use
+   prompts through: create tag → push → `gh release create`. Use
    `--dry-run` for a preview, `--yes` to skip prompts.
 
 Do both steps in one go. The Claude Code plugin on `main` starts the
 `semahash` version that its own files name. Between the merge and the upload
 to PyPI that version doesn't exist yet, and the plugin's server can't start.
+Merge changed words together with their release for the same reason. The
+plugin's hook reads the words from `main`, while its server has those of the
+last release, and the two contradict each other on every changed word.
 
-PyPI publishing is automated (trusted publishing via
-`.github/workflows/publish.yml` on GitHub release). The MCP Registry
-push requires a one-time `mcp-publisher login` (GitHub OAuth, cached).
+The GitHub release starts `.github/workflows/publish.yml`. It uploads the
+package to PyPI and `server.json` to the MCP Registry with the identity of the
+workflow, so neither needs a login of yours.
 
 ## Licensing
 

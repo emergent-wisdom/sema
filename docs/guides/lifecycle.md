@@ -177,8 +177,10 @@ The first command retains regenerated manuals, audit reports, vocabulary
 information, and current documentation hash references. The second is
 non-destructive and verifies those artifacts, all exported hashes, clean
 staging, database/export parity, and deterministic reconstruction. CI runs the
-same check command, so local and remote vocabulary gates cannot silently
-diverge.
+same check command. It also compares every word with its checked rule, clause
+review and Claims, which a new or changed card still lacks.
+[Contributing](../../CONTRIBUTING.md#2-validate-locally) says what to do about
+that.
 
 ## 7. Distribution
 
@@ -343,20 +345,23 @@ upstream releases that ship with dangling dep refs.
 
 ## 10. Rebuild
 
-If the database is lost or you need to regenerate it from the vocabulary JSON files:
+To regenerate the repository's database from the vocabulary JSON files:
 
 ```bash
-./scripts/rebuild_db.sh
+python scripts/rebuild_vocabulary.py --replace
 ```
 
 This script:
-1. Backs up the existing `taxonomy.db`
-2. Deletes it
-3. Runs `sema apply --add data/vocabulary/` to ingest all patterns
+1. Backs up the existing `data/taxonomy.db`
+2. Applies all cards in `data/vocabulary/` to a fresh database
+3. Compares every ID with the exported card
+4. Keeps the new database, or restores the backup if the rebuild failed
 
-You can also dry-run (`--dry-run`) or validate-only (`--check`).
+Without `--replace` it only proves that the rebuild gives the same IDs and then
+restores the original. `--check` changes nothing. If the database is missing,
+run `git restore data/taxonomy.db` first.
 
-**Bidirectional recovery:** Because either direction can rebuild the other — DB → JSON via `export_sema.py`, JSON → DB via `rebuild_db.sh` — no single failure destroys the vocabulary.
+**Bidirectional recovery:** Because either direction can rebuild the other — DB → JSON via `export_sema.py`, JSON → DB via `rebuild_vocabulary.py` — no single failure destroys the vocabulary.
 
 ## Summary
 
@@ -373,4 +378,4 @@ You can also dry-run (`--dry-run`) or validate-only (`--check`).
 | Install | `sema install` | published `library.json` asset URL | registered read-only library |
 | Update | `sema update <name>` | recorded remote update URL | verified replacement snapshot |
 | Pull | `sema pull` | source DB | reconciled writable local DB |
-| Rebuild | `scripts/rebuild_db.sh` | `data/vocabulary/*.json` | `taxonomy.db` |
+| Rebuild | `scripts/rebuild_vocabulary.py --replace` | `data/vocabulary/*.json` | `taxonomy.db` |
