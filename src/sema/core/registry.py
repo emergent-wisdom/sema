@@ -577,13 +577,22 @@ def _card_id(run: str, query: str, registry: dict) -> bool:
     return len(digest) >= 4 and (bool(complete) or name in registry)
 
 
-def definition_links(card: dict, handle: str) -> list[str]:
-    """Keep distinct pins, even when two aliases name the same handle."""
+def definition_links(card: dict, handle: str, *, stored: bool = False) -> list[str]:
+    """Keep distinct pins, even when two aliases name the same handle.
+
+    A new card leaves out what holds no link. A card ``stored`` by an earlier release
+    can say null there, and its ID covers that.
+    """
     groups = card.get("dependencies", {})
+    if stored and isinstance(groups, dict | None):
+        groups = {name: group for name, group in (groups or {}).items() if group is not None}
     if not isinstance(groups, dict) or any(
         not isinstance(group, dict) for group in groups.values()
     ):
-        raise ValueError(f"Invalid dependencies of '{handle}'.")
+        raise ValueError(
+            f"Invalid dependencies of '{handle}'. Leave out the field or a category "
+            "when it holds no link."
+        )
     links = [ref for group in groups.values() for ref in group.values()]
     if "extends" in card:
         links.append(card["extends"])
@@ -1363,7 +1372,7 @@ class RegistryManager:
             next_expand = []
             for current in to_expand:
                 pattern = subgraph[current]
-                for ref in definition_links(pattern, current):
+                for ref in definition_links(pattern, current, stored=True):
                     target = ref.removeprefix("sema:").partition("#")[0]
                     if "sema_id" in pattern:
                         try:

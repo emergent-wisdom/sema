@@ -606,7 +606,7 @@ def list_patterns(category: str | None = None, layer: str | None = None, q: str 
                 "postconditions": data.get("postconditions", []),
                 "failureModes": data.get("failure_modes", data.get("failureModes", [])),
                 "domain": data.get("_meta", {}).get("domain"),
-                "dependencies": data.get("dependencies", {}),
+                "dependencies": data.get("dependencies") or {},
             }
         )
     return results
@@ -651,7 +651,7 @@ def get_pattern_details(handle: str):
 
     # From dependencies (references, composes_with, etc.)
     # Dependencies are already in overlay format: {'chain': 'Chain#3abd', ...}
-    dependencies = data.get("dependencies", {})
+    dependencies = data.get("dependencies") or {}
     for rel_type, targets in dependencies.items():
         if isinstance(targets, dict):
             for _name, overlay_ref in targets.items():
@@ -717,7 +717,7 @@ def get_pattern_details(handle: str):
             "caution": meta.get("caution"),
         },
         "relatedPatterns": related_patterns,
-        "dependencies": data.get("dependencies", {}),
+        "dependencies": data.get("dependencies") or {},
     }
 
     return compact_dict(result)

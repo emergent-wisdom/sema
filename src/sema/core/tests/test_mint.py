@@ -115,6 +115,48 @@ class TestMintPattern:
         assert answer["verdict"] == "PROCEED"
         assert _verify_hashes(temp_store.db_path) == []
 
+    @pytest.mark.parametrize(
+        "dependencies",
+        [
+            None,
+            {"references": None},
+            dict.fromkeys(["accepts", "yields", "composes_with", "references"]),
+        ],
+    )
+    def test_an_older_card_with_null_dependencies_still_opens(self, temp_store, dependencies):
+        """Sema 0.11.0 covered the null with the ID and left it out of the stored card."""
+        pattern = {
+            "handle": "TestMint",
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "dependencies": dependencies,
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        identity = generate_sema_hash(pattern)
+        stored = {key: value for key, value in pattern.items() if key != "dependencies"}
+        stored |= {"sema_id": identity["full_id"], "sema_ref": identity["reference"]}
+        temp_store.create_node(NodeType.PATTERN, "TestMint", metadata={"pattern": stored})
+        store = GraphStore(temp_store.db_path)
+        user = {
+            "handle": "UserOfIt",
+            "mechanism": "It uses {{test_mint}}.",
+            "gloss": "A user",
+            "dependencies": {"references": {"test_mint": identity["full_id"]}},
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        assert mint_pattern(user, store).errors == []
+
+        workspace = GraphWorkspace(registry_manager=RegistryManager(db_path=store.db_path))
+        for full_id in (identity["full_id"], user["sema_id"]):
+            answer = workspace.handshake(full_id, strict=True, your_canonicalization=3)
+            assert answer["verdict"] == "PROCEED"
+        assert workspace.handshake("vocab")["verdict"] == "PROVIDE_HASH"
+        assert "error" not in workspace.resolve("UserOfIt")
+        assert _verify_hashes(store.db_path) == []
+        # A new card leaves the field out. All three agents refuse null there.
+        refused = workspace.validate_pattern(pattern | {"handle": "NewCard"})
+        assert not refused["valid"] and "Leave out the field" in refused["errors"][0]
+
     @pytest.mark.parametrize("bad_handle", [1, None, ["Pattern"]])
     def test_non_string_handle_fails_without_graph_mutation(self, temp_store, bad_handle):
         pattern = {

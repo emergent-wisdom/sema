@@ -149,7 +149,7 @@ the start.
 links that other words had to it. It now keeps them. `sema apply` also names the
 links that it moves to the current version of a word.
 
-A card with an empty `dependencies` field keeps the ID that it was given. A
+A card with an empty or null `dependencies` field keeps the ID that it was given. A
 handle with a space or line break at its edge is refused, because it stopped the
 roots of the whole library. A refused write no longer locks the database until
 the server restarts.
