@@ -1065,6 +1065,8 @@ def undo_pull() -> bool:
         print("   It already had that state.")
         if os.path.isfile(undone_path):
             print(f"   What an earlier undo replaced is at {undone_path}.")
+        if previous_path != snapshots[-1] and os.path.isfile(snapshots[-1]):
+            print("   To take back the last successful pull, run `sema pull --undo` again.")
     elif readable:
         print(f"   What was there until now, with every word added since, is at {undone_path}.")
         print("   The next `sema pull --undo` replaces that copy.")

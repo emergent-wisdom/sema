@@ -2090,6 +2090,22 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             self.assertEqual(self._undo()[0], False)
             self.assertFalse(os.path.exists(self.user_db + ".pull_previous"))
 
+    def test_an_undo_that_changed_nothing_names_the_way_to_the_pull_before(self):
+        """It said "Restored" after a good pull and a killed one, and the good one stayed."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")  # A kill before any change.
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertIn("already had that state", text)
+        self.assertIn("run `sema pull --undo` again", text)
+        self.assertEqual(self._handles(self.user_db), {"Alpha", "Mine"})
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertNotIn("again", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+
     def test_undo_restores_a_database_that_is_gone_or_damaged(self):
         """The snapshot is needed most when nothing else is left."""
         self._add(self.upstream_db, "Alpha")

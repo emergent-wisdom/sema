@@ -596,8 +596,9 @@ the database.
   checks them before they are stored. A pull that fails or is stopped changes
   nothing. Until it ends, other programs read the old state. If they want to
   write, they wait up to a minute, and their words are then checked against the
-  new state. If one of them wrote while the pull was reading, the pull stops and
-  asks you to run it again.
+  new state. Sema 0.11.0 and older wait only a few seconds. If one of them stops
+  with `database is locked`, repeat its command after the pull. If a program wrote
+  while the pull was reading, the pull stops and asks you to run it again.
 - **Fast-path skip.** Preview and execution both skip a card when it has
   upstream's `sema_id`, its stored text gives that ID and its merged metadata
   match. A metadata-only edit appears under `updated` even if the definition
