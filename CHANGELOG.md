@@ -142,10 +142,12 @@ you wrote or changed and that an upstream word of the same name replaces, your
 words that get a new ID, and words that an older source takes back. It also names
 your words that now build on a word in a higher layer, and those whose ID didn't
 belong to their text. If one of your words `extends` a changed word, the refusal
-lists the steps that keep it. Ctrl+C restores the database instead of hanging.
-After a killed pull, `sema pull --undo` does. Undoing keeps a copy of the present
-state, with every word that you added since, and works when the database is
-missing or damaged. It is refused while a pull runs. A source file that doesn't
+lists the steps that keep it. All writes of a pull are now one transaction. A pull
+that fails, is stopped with Ctrl+C or is killed changes nothing. Before, it could
+hang or leave half of the changes, and a word that another program added or changed
+meanwhile could be lost or get a wrong ID. Undoing a pull keeps a copy of the
+present state, with every word that you added since, and works when the database is
+missing or damaged. Neither starts while the other runs. A source file that doesn't
 exist and a write-protected database are refused at the start. An upstream word
 whose stored links were lost is restored even if its ID looks right.
 

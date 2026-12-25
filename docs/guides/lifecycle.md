@@ -332,11 +332,11 @@ so it changes when one of them does.
 
 ### Failure semantics
 
-The pull is atomic via SQLite's native backup API
-(`sqlite3.Connection.backup()`). The active DB is snapshotted before the
-loop; on any failure the snapshot is restored. Only a pull that is killed
-leaves a half-changed database. The next pull then stops, and
-`sema pull --undo` brings back the state from before.
+The pull is atomic. It makes all its changes in one SQLite transaction and
+checks them before they are stored, so a pull that fails or is stopped changes
+nothing. The snapshot serves `sema pull --undo`. A pull that is killed leaves
+its snapshot behind. If the database differs from it, the next pull stops and
+says what to do.
 
 A pre-flight pruning step skips upstream patterns whose dependencies are
 missing from both the target DB and the upstream batch. This prevents the

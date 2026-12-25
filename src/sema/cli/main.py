@@ -920,9 +920,9 @@ def _is_whole_database(path: str) -> bool:
         return "locked" in str(error)
 
 
-def _hold_snapshot(snapshot: str, timeout: float = 0) -> sqlite3.Connection:
-    """Take the write lock of a snapshot. The system drops it when the process ends."""
-    uri = f"{Path(snapshot).absolute().as_uri()}?mode=rw"  # Never create the file.
+def _hold(database: str, timeout: float = 0) -> sqlite3.Connection:
+    """Take the write lock of a database. The system drops it when the process ends."""
+    uri = f"{Path(database).absolute().as_uri()}?mode=rw"  # Never create the file.
     conn = sqlite3.connect(uri, uri=True, timeout=timeout)
     try:
         conn.execute("BEGIN IMMEDIATE")
@@ -932,13 +932,22 @@ def _hold_snapshot(snapshot: str, timeout: float = 0) -> sqlite3.Connection:
     return conn
 
 
-def _is_in_use(snapshot: str) -> bool:
-    """Say whether a pull or an undo that uses this snapshot still runs."""
+def _is_in_use(database: str) -> bool:
+    """Say whether another program holds the write lock of this database.
+
+    A pull and an undo hold that of their snapshot as long as they run.
+    """
     try:
-        _hold_snapshot(snapshot).close()
+        _hold(database).close()
     except sqlite3.Error as error:
         return "locked" in str(error)
     return False
+
+
+def _pull_or_undo_runs(database: str) -> bool:
+    """Say whether another pull or undo of this database still runs."""
+    snapshots = (database + ".pull_bak", database + ".pull_previous")
+    return any(os.path.isfile(path) and _is_in_use(path) for path in snapshots)
 
 
 def _same_content(database: str, other: str) -> bool:
@@ -977,10 +986,10 @@ def undo_pull() -> bool:
         print(f"❌ Cannot restore over the {label} — it is a read-only snapshot.")
         return False
 
-    snapshots = [target_db + ".pull_bak", target_db + ".pull_previous"]
-    if any(os.path.isfile(snapshot) and _is_in_use(snapshot) for snapshot in snapshots):
+    if _pull_or_undo_runs(target_db):
         print("❌ A pull or another undo is running. Try again when it has finished.")
         return False
+    snapshots = [target_db + ".pull_bak", target_db + ".pull_previous"]
     previous_path = next(filter(_is_whole_database, snapshots), None)
     if previous_path is None:
         print(f"❌ No previous pull snapshot at {snapshots[-1]}.")
@@ -991,7 +1000,12 @@ def undo_pull() -> bool:
     undone_path = target_db + ".undone"
     damaged_path = target_db + ".damaged"
     try:
-        with closing(_hold_snapshot(previous_path)):
+        with closing(_hold(previous_path)):
+            # A pull that began meanwhile has not seen this lock. It holds its own two.
+            others = (target_db, *(path for path in snapshots if path != previous_path))
+            if any(os.path.isfile(path) and _is_in_use(path) for path in others):
+                print("❌ Another program is writing to this database. Try again when it is done.")
+                return False
             readable = _is_whole_database(target_db)
             damaged = []
             # An undo can stop after its restore. The next one must not replace the copy
@@ -1000,7 +1014,9 @@ def undo_pull() -> bool:
             if restored:
                 pass
             elif readable:
-                _copy_database(target_db, undone_path)
+                # A word that another program adds after the copy would be in neither file.
+                with closing(_hold(target_db, timeout=30)):
+                    _copy_database(target_db, undone_path)
                 _copy_database(previous_path, target_db)
             else:
                 # Nothing can read this file, so a new one takes its place. A log can be
@@ -1143,8 +1159,10 @@ def update_db(
 ) -> dict:
     """Pull latest vocabulary: walk upstream DAG in topological order, update each.
 
-    Atomicity: the entire pull runs inside a single SQLite transaction. If
-    anything fails partway, the target DB is rolled back to pre-pull state.
+    Atomicity: all writes of a pull are one SQLite transaction. If anything fails
+    partway, the target DB keeps its state. Other programs read that state until the
+    pull ends, and they can't write meanwhile. If one of them wrote while the pull was
+    reading, the pull stops before its first write.
 
     For each upstream pattern (leaves first, roots last):
       - If the handle exists, keep local caution and additional related
@@ -1271,6 +1289,7 @@ def update_db(
     upstream_patterns = without_repeated_links(upstream_patterns)
 
     target_store = GraphStore(target_db)
+    stored_state = target_store.stored_state
     target_handles = set()
     target_local_meta = {}  # handle -> user's local _meta (preserved on update)
     target_sema_ids = {}  # handle -> stored sema_id (for fast-path skip)
@@ -1483,12 +1502,13 @@ def update_db(
                 f"⚠️  Check {len(names)} of your words: {', '.join(names)}\n"
                 f"    The ID {'does' if dry_run else 'did'} not belong to the text. A link can be "
                 "missing, because 0.11.0 deleted the links to a word that `sema apply` replaced. "
-                "Save the card with `sema show NAME --json > NAME.json`, correct it and run "
-                "`sema apply --add NAME.json`."
+                f"{'After the pull, save' if dry_run else 'Save'} the card with "
+                "`sema show NAME --json > NAME.json`, correct it and run `sema apply --add NAME.json`."
             )
             if left := sorted(set(names) - renewed):
                 print(
-                    f"    Until then, handshakes on {', '.join(left)} and on the whole library stop."
+                    f"    Until then, handshakes on {', '.join(left)} and on the whole library stop. "
+                    f"`sema pull --verify` stops too{', so pull without it' if dry_run else ''}."
                 )
             if given := sorted(set(names) & renewed):
                 print(
@@ -1634,52 +1654,35 @@ def update_db(
         print(f"❌ {outcome['error']}")
         return outcome
 
-    # Atomicity via SQLite's native backup API. Unlike `shutil.copy2`, this
-    # safely captures DB state regardless of WAL mode (the WAL file would
-    # otherwise leave a torn snapshot that, when restored, would replay over
-    # the rolled-back DB and corrupt the Merkle DAG).
-    #
-    # NOTE: `with sqlite3.connect()` only manages the *transaction*, not the
-    # connection lifecycle — connections stay open after the block, holding
-    # locks. We use `contextlib.closing` to guarantee cleanup so the backup
-    # file can be deleted afterward (matters on Windows, leak on POSIX).
     backup_path = target_db + ".pull_bak"
-    if os.path.exists(backup_path):
-        # Another pull is running, or one was killed before it could restore the
-        # database. Don't overwrite the snapshot. It may be the only copy of the
-        # state before that pull.
-        if _is_in_use(backup_path):
-            message = "Another pull is running. Try again when it has finished."
-        elif _is_whole_database(backup_path):
-            message = (
-                f"An earlier pull did not finish. Its snapshot is at {backup_path}. "
-                "`sema pull --undo` restores the database from it and keeps a copy of the "
-                "present state."
+
+    def reason_to_wait() -> str | None:
+        """Never overwrite the snapshot of another pull. It may be the only copy of the
+        state before that pull."""
+        if _pull_or_undo_runs(target_db):
+            return "Another pull or an undo is running. Try again when it has finished."
+        if not os.path.exists(backup_path):
+            return None
+        if _is_whole_database(backup_path):
+            if _same_content(target_db, backup_path):
+                os.remove(backup_path)  # That pull was killed before it changed anything.
+                return None
+            return (
+                f"An earlier pull was killed. Its snapshot is at {backup_path}. If Sema "
+                "0.11.0 or older ran it, half of its changes can be in the database. "
+                "`sema pull --undo` then restores the snapshot and keeps a copy of the "
+                "present state. Otherwise the pull made all of its changes or none, so "
+                "delete that file and pull again."
             )
-        else:
-            message = (
-                "An earlier pull stopped while it copied the database, before it changed "
-                f"anything. The incomplete copy is at {backup_path}. If no other pull is "
-                "running, delete it and pull again."
-            )
+        return (
+            "An earlier pull stopped while it copied the database, before it changed "
+            f"anything. The incomplete copy is at {backup_path}. If no other pull is "
+            "running, delete it and pull again."
+        )
+
+    if message := reason_to_wait():
         print(f"❌ {message}")
         outcome["error"] = message
-        return outcome
-    # If the target DB is locked (e.g. another agent is mid-write), backup()
-    # raises sqlite3.OperationalError. Without this guard, the partial 0-byte
-    # file from the with-block would remain on disk. It therefore gets its final
-    # name only when it is complete, and the next pull starts it afresh.
-    partial_path = backup_path + ".partial"
-    try:
-        Path(partial_path).unlink(missing_ok=True)
-        _copy_database(target_db, partial_path)
-        os.replace(partial_path, backup_path)
-        snapshot_lock = _hold_snapshot(backup_path, timeout=5)
-    except (sqlite3.Error, OSError) as e:
-        print(f"❌ Could not create pre-pull backup (is the database locked?): {e}")
-        with suppress(OSError):
-            Path(partial_path).unlink(missing_ok=True)
-        outcome["error"] = f"Could not create pre-pull backup: {e}"
         return outcome
 
     added = []
@@ -1687,215 +1690,228 @@ def update_db(
     skipped = []
     failed = []
     cascaded_user = set()
+    previous_path = target_db + ".pull_previous"
+    snapshot_lock = None
+    finished = False
 
     try:
-        if canonicalization_change is not None:
-            target_store.set_canonicalization(canonicalization_change)
+        with target_store.transaction() as conn:
+            if message := reason_to_wait():
+                raise RuntimeError(message)
+            if target_store.stored_state != stored_state:
+                raise RuntimeError("Another program changed this library meanwhile. Pull again.")
 
-        for handle in sorted_handles:
-            if handle in unchanged:
-                skipped.append(handle)
-                continue
-            pattern = upstream_patterns[handle]
-            existed = handle in target_handles
-            result = mint_pattern(
-                pattern,
-                target_store,
-                skip_cascade=True,
-                validated_extends_batch=True,
-            )
-            if result.success:
-                if existed:
-                    updated.append(handle)
+            # The snapshot serves `sema pull --undo`. It gets its final name only when it is
+            # complete. SQLite's backup API copies the database whatever its journal mode.
+            partial_path = backup_path + ".partial"
+            try:
+                Path(partial_path).unlink(missing_ok=True)
+                _copy_database(target_db, partial_path)
+                os.replace(partial_path, backup_path)
+                snapshot_lock = _hold(backup_path, timeout=5)
+            except (sqlite3.Error, OSError) as e:
+                for path in (partial_path, backup_path):
+                    with suppress(OSError):
+                        Path(path).unlink(missing_ok=True)
+                raise RuntimeError(f"Could not create the snapshot for an undo: {e}") from e
+
+            if canonicalization_change is not None:
+                target_store.set_canonicalization(canonicalization_change)
+
+            for handle in sorted_handles:
+                if handle in unchanged:
+                    skipped.append(handle)
+                    continue
+                pattern = upstream_patterns[handle]
+                existed = handle in target_handles
+                result = mint_pattern(
+                    pattern,
+                    target_store,
+                    skip_cascade=True,
+                    validated_extends_batch=True,
+                )
+                if result.success:
+                    if existed:
+                        updated.append(handle)
+                    else:
+                        added.append(handle)
                 else:
-                    added.append(handle)
-            else:
-                failed.append((handle, result.errors))
+                    failed.append((handle, result.errors))
 
-        if failed:
-            raise RuntimeError(f"{len(failed)} pattern(s) failed to mint")
+            if failed:
+                raise RuntimeError(f"{len(failed)} pattern(s) failed to mint")
 
-        # ============ SUPERSESSION CLEANUP ============
-        # Upstream patterns' `_meta.supersedes` names the sema_ids of older
-        # patterns that upstream has explicitly retired. If the target has a
-        # pattern at one of those sema_ids, remove it — the replacement is
-        # already in place from the mint loop above. `--preserve-superseded`
-        # opts out (keeps both coexisting).
-        #
-        # CRITICAL: this MUST run BEFORE the cascade sweep below. Cascade
-        # rewrites user-local patterns' sema_ids when their deps change;
-        # once rewritten, the supersedes lookup wouldn't find them anymore.
-        #
-        # Orphan guard: if a user-only local pattern still depends on the
-        # soon-to-be-removed one (via edge), don't remove — report it as
-        # `superseded_kept_orphan`. The user must re-point their dependents
-        # (or opt in to `--preserve-superseded`) before the cleanup fires.
-        superseded_removed = []  # (old_handle, [successor_handles])
-        superseded_kept_orphan = []  # (old_handle, [successor_handles], [user_dependents])
+            # ============ SUPERSESSION CLEANUP ============
+            # Upstream patterns' `_meta.supersedes` names the sema_ids of older
+            # patterns that upstream has explicitly retired. If the target has a
+            # pattern at one of those sema_ids, remove it — the replacement is
+            # already in place from the mint loop above. `--preserve-superseded`
+            # opts out (keeps both coexisting).
+            #
+            # CRITICAL: this MUST run BEFORE the cascade sweep below. Cascade
+            # rewrites user-local patterns' sema_ids when their deps change;
+            # once rewritten, the supersedes lookup wouldn't find them anymore.
+            #
+            # Orphan guard: if a user-only local pattern still depends on the
+            # soon-to-be-removed one (via edge), don't remove — report it as
+            # `superseded_kept_orphan`. The user must re-point their dependents
+            # (or opt in to `--preserve-superseded`) before the cleanup fires.
+            superseded_removed = []  # (old_handle, [successor_handles])
+            superseded_kept_orphan = []  # (old_handle, [successor_handles], [user_dependents])
 
-        # Snapshot orphan-sub-node count before cleanup so we can report a
-        # delta afterwards. Pattern deletion doesn't GC the invariant /
-        # precondition / postcondition nodes that become unreachable — we
-        # notify but don't auto-remove.
-        def _count_isolated_subs():
-            # closing() matters: a leaked handle can block the backup-file
-            # os.replace later in this command on Windows.
-            with closing(sqlite3.connect(target_db)) as conn:
+            # Snapshot orphan-sub-node count before cleanup so we can report a
+            # delta afterwards. Pattern deletion doesn't GC the invariant /
+            # precondition / postcondition nodes that become unreachable — we
+            # notify but don't auto-remove.
+            def _count_isolated_subs():
                 return conn.execute(
                     """
-                SELECT COUNT(*) FROM nodes n
-                WHERE n.node_type IN ('INVARIANT', 'PRECONDITION', 'POSTCONDITION')
-                  AND NOT EXISTS (
-                      SELECT 1 FROM edges e
-                      WHERE e.source_id=n.id OR e.target_id=n.id
-                  )
-                """
+                    SELECT COUNT(*) FROM nodes n
+                    WHERE n.node_type IN ('INVARIANT', 'PRECONDITION', 'POSTCONDITION')
+                      AND NOT EXISTS (
+                          SELECT 1 FROM edges e
+                          WHERE e.source_id=n.id OR e.target_id=n.id
+                      )
+                    """
                 ).fetchone()[0]
 
-        orphan_subs_before = _count_isolated_subs()
-        if not preserve_superseded:
-            # Build reverse map: old_sema_id -> list of upstream handles that supersede it
-            supersedes_to_successors = {}
-            for u_handle, u_pattern in upstream_patterns.items():
-                for old_sid in (u_pattern.get("_meta") or {}).get("supersedes") or []:
-                    supersedes_to_successors.setdefault(old_sid, []).append(u_handle)
+            orphan_subs_before = _count_isolated_subs()
+            if not preserve_superseded:
+                # Build reverse map: old_sema_id -> list of upstream handles that supersede it
+                supersedes_to_successors = {}
+                for u_handle, u_pattern in upstream_patterns.items():
+                    for old_sid in (u_pattern.get("_meta") or {}).get("supersedes") or []:
+                        supersedes_to_successors.setdefault(old_sid, []).append(u_handle)
 
-            # Find local patterns whose sema_id matches a superseded entry.
-            # Iterate a snapshot because we'll mutate the DB during removal.
-            to_remove = []
-            for nid, data in list(target_store.get_nodes_by_type(NodeType.PATTERN)):
-                local_sid = data.get("metadata", {}).get("pattern", {}).get("sema_id", "")
-                if not local_sid or local_sid not in supersedes_to_successors:
-                    continue
-                local_handle = data.get("text")
-                if not local_handle:
-                    continue
-                # If upstream also carries this handle (not a rename, just a
-                # content edit), we don't remove — mint already updated it
-                # in place. Supersession cleanup targets handles that are
-                # gone from upstream but present locally at an old hash.
-                if local_handle in upstream_patterns:
-                    continue
-                successors = supersedes_to_successors[local_sid]
-                to_remove.append((nid, local_handle, successors))
+                # Find local patterns whose sema_id matches a superseded entry.
+                # Iterate a snapshot because we'll mutate the DB during removal.
+                to_remove = []
+                for nid, data in list(target_store.get_nodes_by_type(NodeType.PATTERN)):
+                    local_sid = data.get("metadata", {}).get("pattern", {}).get("sema_id", "")
+                    if not local_sid or local_sid not in supersedes_to_successors:
+                        continue
+                    local_handle = data.get("text")
+                    if not local_handle:
+                        continue
+                    # If upstream also carries this handle (not a rename, just a
+                    # content edit), we don't remove — mint already updated it
+                    # in place. Supersession cleanup targets handles that are
+                    # gone from upstream but present locally at an old hash.
+                    if local_handle in upstream_patterns:
+                        continue
+                    successors = supersedes_to_successors[local_sid]
+                    to_remove.append((nid, local_handle, successors))
 
-            for nid, old_h, successors in to_remove:
-                # Orphan guard: user-only dependents of this pattern?
-                user_dependents = _supersession_user_dependents(old_h)
-                if user_dependents:
-                    superseded_kept_orphan.append((old_h, successors, user_dependents))
-                    continue
-                # Safe to remove
-                result = target_store.delete_node_cascade(nid)
-                if result.get("success"):
-                    superseded_removed.append((old_h, successors))
-                    # Remove from target_handles so it doesn't later show up
-                    # as "upstream_removed" — it's already been dealt with.
-                    target_handles.discard(old_h)
+                for nid, old_h, successors in to_remove:
+                    # Orphan guard: user-only dependents of this pattern?
+                    user_dependents = _supersession_user_dependents(old_h)
+                    if user_dependents:
+                        superseded_kept_orphan.append((old_h, successors, user_dependents))
+                        continue
+                    # Safe to remove
+                    result = target_store.delete_node_cascade(nid)
+                    if result.get("success"):
+                        superseded_removed.append((old_h, successors))
+                        # Remove from target_handles so it doesn't later show up
+                        # as "upstream_removed" — it's already been dealt with.
+                        target_handles.discard(old_h)
 
-        # Recompute upstream_removed after supersession cleanup so handles
-        # that got cleaned up don't also appear as "user-only retained."
-        # (upstream_removed was computed early for the preview print; now
-        # it needs to reflect the actual post-cleanup state.)
-        if superseded_removed:
-            removed_now = {h for h, _ in superseded_removed}
-            upstream_removed = sorted(set(upstream_removed) - removed_now)
+            # Recompute upstream_removed after supersession cleanup so handles
+            # that got cleaned up don't also appear as "user-only retained."
+            # (upstream_removed was computed early for the preview print; now
+            # it needs to reflect the actual post-cleanup state.)
+            if superseded_removed:
+                removed_now = {h for h, _ in superseded_removed}
+                upstream_removed = sorted(set(upstream_removed) - removed_now)
 
-        # How many new orphan sub-nodes did the cleanup leave behind?
-        orphan_subs_new = _count_isolated_subs() - orphan_subs_before
+            # How many new orphan sub-nodes did the cleanup leave behind?
+            orphan_subs_new = _count_isolated_subs() - orphan_subs_before
 
-        # Single cascade sweep over actually-changed upstream handles.
-        # This catches user-only patterns whose deps just got new hashes.
-        for handle in added + updated:
-            cascade = target_store._cascade_dependents(handle)
-            for dep in cascade.get("updated", []):
-                if dep not in upstream_patterns:
-                    cascaded_user.add(dep)
-
-        # After a move to another canonicalization, recompute every remaining
-        # local identity, including user patterns no upstream change reached.
-        if migrating_local_identities:
-            for dep in target_store.rehash_all():
-                if dep not in upstream_patterns:
-                    cascaded_user.add(dep)
-            if migration_retargets:
-                # Each pin planned in preflight is rewritten after its parent has
-                # its new identity, then every identity is settled once more.
-                for child in (h for h in projected_order if h in migration_retargets):
-                    content = target_store._get_pattern_content(child, include_deps=True)
-                    content["extends"] = migration_retargets[child]
-                    result = mint_pattern(
-                        content,
-                        target_store,
-                        skip_cascade=True,
-                        validated_extends_batch=True,
-                    )
-                    if not result.success:
-                        raise RuntimeError(
-                            f"Could not move {child}'s `extends` pin: {result.errors}"
-                        )
-                    if child not in upstream_patterns:
-                        cascaded_user.add(child)
-                for dep in target_store.rehash_all():
+            # Single cascade sweep over actually-changed upstream handles.
+            # This catches user-only patterns whose deps just got new hashes.
+            for handle in added + updated:
+                cascade = target_store._cascade_dependents(handle)
+                for dep in cascade.get("updated", []):
                     if dep not in upstream_patterns:
                         cascaded_user.add(dep)
 
-        # Verification is part of the atomic pull, not post-success
-        # reporting. If either aggregate-root collection or optional
-        # bottom-up hash verification fails, the exception path below
-        # restores the pre-pull backup before any backup is promoted.
-        try:
-            post_pull_root = vocabulary_info(target_db).get("root")
-        except Exception as exc:
-            raise RuntimeError(f"Post-pull aggregate-root verification failed: {exc}") from exc
+            # After a move to another canonicalization, recompute every remaining
+            # local identity, including user patterns no upstream change reached.
+            if migrating_local_identities:
+                for dep in target_store.rehash_all():
+                    if dep not in upstream_patterns:
+                        cascaded_user.add(dep)
+                if migration_retargets:
+                    # Each pin planned in preflight is rewritten after its parent has
+                    # its new identity, then every identity is settled once more.
+                    for child in (h for h in projected_order if h in migration_retargets):
+                        content = target_store._get_pattern_content(child, include_deps=True)
+                        content["extends"] = migration_retargets[child]
+                        result = mint_pattern(
+                            content,
+                            target_store,
+                            skip_cascade=True,
+                            validated_extends_batch=True,
+                        )
+                        if not result.success:
+                            raise RuntimeError(
+                                f"Could not move {child}'s `extends` pin: {result.errors}"
+                            )
+                        if child not in upstream_patterns:
+                            cascaded_user.add(child)
+                    for dep in target_store.rehash_all():
+                        if dep not in upstream_patterns:
+                            cascaded_user.add(dep)
+
+            # Check what the pull wrote before anyone else can see it.
+            try:
+                post_pull_root = _root_of(target_store)
+            except Exception as exc:
+                raise RuntimeError(f"Post-pull aggregate-root verification failed: {exc}") from exc
+            if verify and (invalid := _verify_hashes(target_db, target_store)):
+                outcome["invalid_hashes"] = list(invalid)
+                names = ", ".join(invalid[:10]) + (", …" if len(invalid) > 10 else "")
+                message = f"Hash validity check failed: {len(invalid)} invalid pattern(s): {names}"
+                if wrong_before.issuperset(invalid):
+                    message += (
+                        "\n   It failed before this pull too. Pull without `--verify`, then correct "
+                        "what the pull names."
+                    )
+                raise RuntimeError(message)
+
+            try:
+                conn.commit()
+            except KeyboardInterrupt:
+                finished = not conn.in_transaction  # It arrives when SQLite is done.
+                raise
+            finished = True
 
         if verify:
-            invalid = _verify_hashes(target_db)
-            if invalid:
-                outcome["invalid_hashes"] = list(invalid)
-                raise RuntimeError(f"Hash validity check failed: {len(invalid)} invalid pattern(s)")
             print("✓ Hash validity verified.")
             outcome["verified"] = True
 
     except (Exception, KeyboardInterrupt) as e:
-        # Roll back: restore the DB from backup via SQLite's backup API
-        # (safe with WAL mode, unlike shutil.move). Use closing() so the
-        # connections are fully closed before we try to remove the backup.
         # KeyboardInterrupt inherits from BaseException, not Exception, so
-        # we catch it explicitly — otherwise Ctrl+C bypasses rollback and
-        # leaves a stranded `.pull_bak` that the next run refuses to clobber.
+        # we catch it explicitly — otherwise Ctrl+C leaves a stranded
+        # `.pull_bak` that the next run refuses to clobber. SQLite has dropped all
+        # writes, unless the commit was done by then.
         err_msg = "user interrupted (Ctrl+C)" if isinstance(e, KeyboardInterrupt) else str(e)
         print(f"\n❌ Pull aborted: {err_msg}")
-        print("   Attempting to restore target DB from backup...")
-        # An interrupted write leaves its connection open in the traceback, and the
-        # connection refers to itself. Its lock would block the restore.
+        # An interrupted query leaves its connection open in the traceback, and the
+        # connection refers to itself. Its lock would block other programs.
         traceback.clear_frames(e.__traceback__)
         gc.collect()
-        try:
-            _copy_database(backup_path, target_db)
+        if snapshot_lock is not None:
             snapshot_lock.close()
-            os.remove(backup_path)
-            print("✅ Target DB restored from backup.")
-        except (Exception, KeyboardInterrupt) as rollback_err:
-            # Critical: if rollback itself fails, the backup is the user's
-            # only remaining copy of the pre-pull state. Do NOT delete it.
-            # Next pull will detect the stranded .pull_bak and refuse to
-            # proceed, prompting the user to recover manually.
-            #
-            # KeyboardInterrupt explicitly: a panicked user mashing Ctrl+C
-            # would otherwise hit the C-based sqlite backup() with a fresh
-            # interrupt, bypass this handler, and never see the manual
-            # recovery instructions — exactly when they need them most.
-            err_str = (
-                "user interrupted"
-                if isinstance(rollback_err, KeyboardInterrupt)
-                else str(rollback_err)
-            )
-            print(f"🚨 CRITICAL: Automatic rollback failed ({err_str})")
-            print("   Your database may be in an inconsistent state.")
-            print(f"   Your pre-pull backup is preserved at: {backup_path}")
-            print("   To restore the database from it, run `sema pull --undo`.")
-        snapshot_lock.close()
+            with suppress(OSError):
+                if finished:
+                    os.replace(backup_path, previous_path)
+                else:
+                    os.remove(backup_path)
+        if finished:
+            print("   All changes were made by then. `sema pull --undo` takes them back.")
+        else:
+            print("   Nothing was changed.")
         if failed:
             for h, errs in failed[:5]:
                 print(f"    {h}: {'; '.join(errs)}")
@@ -1920,7 +1936,6 @@ def update_db(
     snapshot_lock.close()
     try:
         if has_changes:
-            previous_path = target_db + ".pull_previous"
             os.replace(backup_path, previous_path)
         else:
             os.remove(backup_path)
@@ -2072,7 +2087,24 @@ def update_db(
     return outcome
 
 
-def _verify_hashes(db_path: str) -> list[str]:
+def _root_of(store) -> str:
+    """Compute the root of what the database of an open store holds now.
+
+    Inside a transaction that includes its own writes. A malformed ID raises.
+    """
+    from ..core.hashing import pattern_hash_from_sema_id, vocabulary_root
+    from ..taxonomy_graph.graph_store import NodeType
+
+    store._read()
+    return vocabulary_root(
+        pattern_hash_from_sema_id(
+            data["metadata"].get("pattern", {}).get("sema_id"), expected_handle=data["text"]
+        )
+        for _, data in store.get_nodes_by_type(NodeType.PATTERN)
+    )
+
+
+def _verify_hashes(db_path: str, store=None) -> list[str]:
     """Verify stored sema_ids match recomputed hashes via bottom-up traversal.
 
     Computes from leaves up, keeping a cache of *freshly computed* hashes.
@@ -2080,12 +2112,17 @@ def _verify_hashes(db_path: str) -> list[str]:
     against potentially-corrupted stored values. This catches the case
     where a child's stored hash is stale and a parent self-validates against
     the corruption.
+
+    An open ``store`` is read again. Inside a transaction that includes its own writes.
     """
     from ..core.dependencies import topological_sort
     from ..core.hashing import generate_sema_hash
     from ..taxonomy_graph.graph_store import GraphStore, NodeType
 
-    store = GraphStore(db_path)
+    if store is None:
+        store = GraphStore(db_path)
+    else:
+        store._read()
     patterns = {}
     for _, data in store.get_nodes_by_type(NodeType.PATTERN):
         h = data.get("text")

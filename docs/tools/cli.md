@@ -544,11 +544,16 @@ snapshot, so running `sema pull` twice in a row is safe.
 
 Undoing a pull also takes away every word that you added after it. The state
 before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
-pull that was killed leaves its snapshot as `<db>.pull_bak`. The next pull stops
-and points to `sema pull --undo`, which restores the database from it and keeps
-`<db>.undone` in the same way. If the database is missing or can't be read,
-`--undo` restores it too, and moves a damaged file to `<db>.damaged`. While one
-of the two runs, another pull or `--undo` stops and says so.
+pull that was killed leaves its snapshot as `<db>.pull_bak`. If the database
+differs from it, the next pull stops. Sema 0.11.0 and older can have made half of
+the changes. In that case run `sema pull --undo`, which restores the snapshot and
+keeps `<db>.undone` in the same way. Otherwise the pull made all of its changes or
+none, so delete the file and pull again.
+
+If the database is missing or can't be read, `--undo` restores it too, and moves a
+damaged file to `<db>.damaged`. While a pull or an `--undo` runs, another one
+stops and says so. An `--undo` also stops if any other program is just writing to
+the database.
 
 **Behavior contract**
 
@@ -582,13 +587,15 @@ of the two runs, another pull or `--undo` stops and says so.
   `references`. `wrong_ids` lists words whose ID didn't belong to their text.
   `sema apply` in 0.11.0 could cause that, because it deleted the links to a word
   that it replaced. If such a word also uses a changed one, the pull gives it a
-  new ID, but it doesn't bring the link back. Save the card with
+  new ID, but it doesn't bring the link back. After the pull, save the card with
   `sema show NAME --json > NAME.json`, correct it and run
   `sema apply --add NAME.json`. As long as the ID is wrong, `sema show` leaves it
-  out and reports an error.
-- **Atomic.** The active DB is snapshotted via `sqlite3.Connection.backup()`
-  before the loop. Any failure during the pull restores the snapshot — no
-  half-applied state.
+  out and reports an error, and `sema pull --verify` stops.
+- **Atomic.** All writes of a pull are one SQLite transaction, and `--verify`
+  checks them before they are stored. A pull that fails or is stopped changes
+  nothing. Until it ends, other programs read the old state and wait up to a
+  minute if they want to write. If one of them wrote while the pull was reading,
+  the pull stops and asks you to run it again.
 - **Fast-path skip.** Preview and execution both skip a card when it has
   upstream's `sema_id`, its stored text gives that ID and its merged metadata
   match. A metadata-only edit appears under `updated` even if the definition

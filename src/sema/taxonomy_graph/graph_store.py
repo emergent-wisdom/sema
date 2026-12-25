@@ -189,6 +189,15 @@ class GraphStore:
         return conn
 
     @contextmanager
+    def _reads(self) -> Iterator[sqlite3.Connection]:
+        """Read through the open transaction if there is one. It sees its own writes."""
+        if self._transaction is not None:
+            yield self._transaction
+            return
+        with closing(self._connect()) as conn:
+            yield conn
+
+    @contextmanager
     def _write(self) -> Iterator[sqlite3.Connection]:
         """Commit when the block succeeds and close in any case.
 
@@ -211,10 +220,12 @@ class GraphStore:
         lost writes. Open the store again then.
         """
         with closing(self._connect()) as conn:
+            # Without this SQLite keeps readers out as soon as its cache is full.
+            conn.execute("PRAGMA cache_spill = OFF")
             conn.execute("BEGIN IMMEDIATE")
-            self._read()
             self._transaction = conn
             try:
+                self._read()
                 yield conn
                 conn.commit()
             finally:
@@ -283,8 +294,7 @@ class GraphStore:
         """
         from ..core.hashing import DEFAULT_CANONICALIZATION, check_canonicalization
 
-        conn = self._connect()
-        try:
+        with self._reads() as conn:
             has_table = conn.execute(
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'store_settings'"
             ).fetchone()
@@ -296,8 +306,6 @@ class GraphStore:
                 if has_table
                 else None
             )
-        finally:
-            conn.close()
         if row is not None:
             try:
                 return check_canonicalization(int(row[0]))
@@ -318,8 +326,7 @@ class GraphStore:
         from ..core.hashing import check_canonicalization
 
         version = check_canonicalization(canonicalization)
-        conn = self._connect()
-        try:
+        with self._write() as conn:
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS store_settings "
                 "(key TEXT PRIMARY KEY, value TEXT NOT NULL)"
@@ -329,9 +336,6 @@ class GraphStore:
                 "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
                 (self._CANONICALIZATION_KEY, str(version)),
             )
-            conn.commit()
-        finally:
-            conn.close()
         self.canonicalization = version
 
     def _migrate_schema(self):
@@ -405,11 +409,17 @@ class GraphStore:
 
     def _load_graph(self):
         """Load graph from database into memory."""
-        conn = self._connect()
-        cursor = conn.cursor()
+        with self._reads() as conn:
+            nodes = tuple(
+                conn.execute("SELECT id, node_type, text, metadata, embedding FROM nodes")
+            )
+            edges = tuple(
+                conn.execute(
+                    "SELECT id, source_id, target_id, edge_type, alias, metadata FROM edges"
+                )
+            )
 
-        cursor.execute("SELECT id, node_type, text, metadata, embedding FROM nodes")
-        for row in cursor.fetchall():
+        for row in nodes:
             node_id, node_type, text, metadata_json, embedding_blob = row
             embedding = np.frombuffer(embedding_blob, dtype=np.float32) if embedding_blob else None
             nt = NodeType(node_type)
@@ -423,8 +433,7 @@ class GraphStore:
             if nt == NodeType.PATTERN:
                 self._handle_to_id[text] = node_id
 
-        cursor.execute("SELECT id, source_id, target_id, edge_type, alias, metadata FROM edges")
-        for row in cursor.fetchall():
+        for row in edges:
             edge_id, source_id, target_id, edge_type, alias, metadata_json = row
             self.graph.add_edge(
                 source_id,
@@ -436,7 +445,8 @@ class GraphStore:
                 metadata=json.loads(metadata_json),
             )
 
-        conn.close()
+        # It tells within this process whether another program has written since.
+        self.stored_state = hash((nodes, edges))
 
     def create_node(
         self,

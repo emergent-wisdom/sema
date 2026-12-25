@@ -249,7 +249,8 @@ Read the preview for your own words before you pull:
 * **A word of yours can already have the wrong ID.** When `sema apply` in 0.11.0
   replaced a word, it deleted the links that other words had to it. The preview
   names your words whose text no longer gives their ID, and says how to correct
-  them. Handshakes on them stop until then.
+  them. Handshakes on them stop until then, and so does `sema pull --verify`.
+  Pull without `--verify` and correct them after it.
 * **A saved card with older links** can no longer be minted as it is.
   `sema_validate` and `sema_mint` stop at the first such link and name its current
   ID. `sema apply --check --add NAME.json` names them all, also links to your own

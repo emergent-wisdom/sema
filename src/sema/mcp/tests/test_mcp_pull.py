@@ -171,16 +171,6 @@ class TestSemaPullOutput(unittest.TestCase):
         mock_bundled.return_value = self.upstream_db
         mock_bundled_check.return_value = False
 
-        real_vocabulary_info = hashing.vocabulary_info
-        call_count = 0
-
-        def fail_post_pull_fingerprint(db_path):
-            nonlocal call_count
-            call_count += 1
-            if call_count == 3:
-                raise ValueError("malformed post-pull catalog")
-            return real_vocabulary_info(db_path)
-
         zero_embedding = np.zeros(384, dtype=np.float32)
         with patch(
             "sema.taxonomy_graph.embedding_service.EmbeddingService.get_embedding",
@@ -196,8 +186,8 @@ class TestSemaPullOutput(unittest.TestCase):
 
             with patch.object(
                 hashing,
-                "vocabulary_info",
-                side_effect=fail_post_pull_fingerprint,
+                "vocabulary_root",
+                side_effect=ValueError("malformed post-pull catalog"),
             ):
                 result = json.loads(_sema_pull(source=self.upstream_db))
 

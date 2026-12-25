@@ -99,7 +99,7 @@ formal proof that no validator exists outside the table.
 | 8.3 | **Directory Support** | Can add all `*.json` files from a directory | YES |
 | 8.4 | **Round-Trip Preservation** | Export → Remove → Add preserves all metadata and hashes | YES |
 | 8.5 | **Combined Remove+Add Preflight** | A replacement's removals and additions are validated as one projected batch | YES |
-| 8.6 | **Pull Rollback** | Pull restores its pre-write SQLite backup on mutation or verification failure | YES |
+| 8.6 | **Atomic Pull** | Pull makes all changes in one SQLite transaction and drops them if a change or the check fails | YES |
 
 ---
 
