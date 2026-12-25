@@ -5,6 +5,8 @@ import json
 import os
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from contextlib import closing, redirect_stderr, redirect_stdout
@@ -2067,6 +2069,48 @@ class TestPullSupersessionCleanup(unittest.TestCase):
                 self.assertEqual(kept.read_bytes() if kept.exists() else b"", content or b"")
                 self.assertEqual(".damaged" in text, bool(content))
                 self.assertEqual(Path(self.user_db + ".undone").read_bytes(), b"an earlier copy")
+
+    def test_undo_moves_the_log_of_a_missing_database_aside(self):
+        """SQLite replayed the log that was left over the restored words."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        snapshot = Path(self.user_db + ".pull_previous").read_bytes()
+        whole = Path(self.user_db).read_bytes()
+        killed = (
+            "import os, sqlite3, sys\n"
+            "conn = sqlite3.connect(sys.argv[1])\n"
+            "conn.execute('PRAGMA journal_mode=' + sys.argv[2])\n"
+            "conn.execute('PRAGMA wal_autocheckpoint=0')\n"
+            "conn.execute('PRAGMA cache_size=1')\n"
+            "conn.execute('CREATE TABLE filler AS SELECT hex(randomblob(9000)) FROM nodes')\n"
+            "conn.execute('UPDATE nodes SET embedding = randomblob(9000)')\n"
+            "conn.commit() if sys.argv[2] == 'wal' else None\n"
+            "os._exit(9)\n"
+        )
+        for mode, log in (("delete", "-journal"), ("wal", "-wal")):
+            for left in (None, b""):
+                with self.subTest(mode, left=left):
+                    for name in os.listdir(self.temp_dir):
+                        if name.startswith(os.path.basename(self.user_db)):
+                            os.remove(os.path.join(self.temp_dir, name))
+                    Path(self.user_db + ".pull_previous").write_bytes(snapshot)
+                    Path(self.user_db).write_bytes(whole)
+                    ended = subprocess.run([sys.executable, "-c", killed, self.user_db, mode])
+                    self.assertEqual(ended.returncode, 9)
+                    self.assertGreater(os.path.getsize(self.user_db + log), 0)
+                    os.remove(self.user_db)
+                    if left is not None:
+                        Path(self.user_db).write_bytes(left)
+                    done, text = self._undo()
+                    self.assertTrue(done, text)
+                    with closing(sqlite3.connect(self.user_db)) as conn:
+                        self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+                    self.assertEqual(self._handles(self.user_db), {"Mine"})
+                    self.assertEqual(_verify_hashes(self.user_db), [])
+                    if left is None:  # SQLite drops the log of an empty file itself.
+                        self.assertIn(".damaged" + log, text)
+                        self.assertGreater(os.path.getsize(self.user_db + ".damaged" + log), 0)
 
     def test_a_locked_database_is_not_taken_for_a_damaged_one(self):
         self._add(self.upstream_db, "Alpha")

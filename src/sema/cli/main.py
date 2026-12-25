@@ -993,7 +993,7 @@ def undo_pull() -> bool:
     try:
         with closing(_hold_snapshot(previous_path)):
             readable = _is_whole_database(target_db)
-            damaged = not readable and os.path.isfile(target_db) and os.path.getsize(target_db) > 0
+            damaged = []
             # An undo can stop after its restore. The next one must not replace the copy
             # of the newest words with what is already restored.
             restored = readable and _same_content(target_db, previous_path)
@@ -1003,12 +1003,16 @@ def undo_pull() -> bool:
                 _copy_database(target_db, undone_path)
                 _copy_database(previous_path, target_db)
             else:
-                # Nothing can read this file, so a new one takes its place.
+                # Nothing can read this file, so a new one takes its place. A log can be
+                # left without its database. SQLite would replay it over the new file.
                 restored_path = target_db + ".restored"
                 _copy_database(previous_path, restored_path)
-                for suffix in ("", "-wal", "-journal") if damaged else ():
-                    with suppress(FileNotFoundError):
-                        os.replace(target_db + suffix, damaged_path + suffix)
+                for suffix in ("", "-wal", "-journal"):
+                    left = target_db + suffix
+                    if os.path.isfile(left):
+                        if os.path.getsize(left) > 0:
+                            damaged.append(damaged_path + suffix)
+                        os.replace(left, damaged_path + suffix)
                 os.replace(restored_path, target_db)
     except (sqlite3.Error, OSError) as e:
         # Locked DB / permission issue: preserve the snapshot for retry.
@@ -1030,7 +1034,9 @@ def undo_pull() -> bool:
         print(f"   What was there until now, with every word added since, is at {undone_path}.")
         print("   The next `sema pull --undo` replaces that copy.")
     elif damaged:
-        print(f"   The database could not be read. The damaged file is now at {damaged_path}.")
+        print(f"   The database could not be read. What was left is now at {damaged[0]}.")
+        for more in damaged[1:]:
+            print(f"   Its log is at {more}.")
     return True
 
 
@@ -2518,8 +2524,6 @@ def build_db(dest: str, preset: str = None, patterns_file: str = None, source_db
     no re-minting, no re-hashing. Transitive dependencies are
     auto-resolved so the project DB is self-contained.
     """
-    import shutil
-
     dest_path = Path(dest).expanduser().resolve()
     if dest_path.exists():
         print(f"❌ {dest_path} already exists. Remove it first to rebuild.")
@@ -2553,10 +2557,10 @@ def build_db(dest: str, preset: str = None, patterns_file: str = None, source_db
     if preset:
         if preset == "full":
             dest_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source_db_path, dest_path)
-            # Installed release snapshots are intentionally mode 0444. A project
-            # copy must be writable even when its source is managed/read-only.
-            dest_path.chmod(dest_path.stat().st_mode | 0o200)
+            # A copy of the file alone would leave the log of a removed database
+            # beside it, and SQLite would replay that log. The mode of an installed
+            # release, 0444, must not come along either.
+            _copy_database(source_db_path, str(dest_path))
             count = RegistryManager(db_path=str(dest_path)).count()
             if not _register_built_db(dest_path):
                 return False

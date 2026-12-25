@@ -153,6 +153,9 @@ A copy that a pull leaves, such as `my.db.undone`, keeps its whole name when you
 open it with `sema use`. Before, it was called `my.db`, and `sema use my.db` then
 opened the copy instead of the database.
 
+`sema build --preset full` made a damaged database if the log of a removed one lay
+beside it. It no longer reads that log.
+
 `sema apply --remove NAME --add NAME.json` replaced a word but deleted the
 links that other words had to it. It now keeps them. `sema apply` also names the
 links that it moves to the current version of a word. A run that fails or is

@@ -1,7 +1,11 @@
 """Selective database-build regression tests."""
 
 import shlex
+import sqlite3
 import stat
+import subprocess
+import sys
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -138,6 +142,35 @@ def test_full_build_preserves_database_path_source(tmp_path):
 
     resolve_name.assert_called_once_with(str(source_db))
     assert RegistryManager(db_path=str(destination_db)).count() == 1
+
+
+def test_full_build_ignores_the_log_of_the_database_it_replaces(tmp_path):
+    """SQLite replayed the log of a killed process over the new copy."""
+    source = tmp_path / "source.db"
+    destination = tmp_path / "project.db"
+    store = GraphStore(str(source))
+    store.embedding_service.get_embedding = lambda _text: np.zeros(384, dtype=np.float32)
+    assert store.add_pattern(_card("Alpha"))["success"] is True
+    killed = (
+        "import os, sqlite3, sys\n"
+        "conn = sqlite3.connect(sys.argv[1])\n"
+        "conn.execute('PRAGMA cache_size=1')\n"
+        "conn.execute('CREATE TABLE filler AS SELECT hex(randomblob(9000)) FROM nodes')\n"
+        "conn.execute('UPDATE nodes SET embedding = randomblob(9000)')\n"
+        "os._exit(9)\n"
+    )
+    with patch("sema.cli.main.register_db"):
+        assert build_db(str(destination), preset="full", source_db=str(source)) is True
+        ended = subprocess.run([sys.executable, "-c", killed, str(destination)])
+        assert ended.returncode == 9
+        assert Path(f"{destination}-journal").stat().st_size > 0
+        destination.unlink()  # What the command asks for before a rebuild.
+        assert build_db(str(destination), preset="full", source_db=str(source)) is True
+
+    with closing(sqlite3.connect(destination)) as conn:
+        assert conn.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        query = "SELECT text FROM nodes WHERE node_type = 'PATTERN'"
+        assert conn.execute(query).fetchall() == [("Alpha",)]
 
 
 def test_full_build_reverifies_managed_source_selected_by_path(tmp_path):
