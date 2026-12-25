@@ -189,11 +189,10 @@ def main():
             }
         ],
         "_meta": {
-            "layer": "Infrastructure",
-            "category": "Verification",
+            "path": ["Infrastructure", "Verification"],
             "tier": 1,
             "ring": 2,
-            "related": ["ChaosDrift#3805", "Canary#f9d7"]
+            "related": ["Canary"]
         }
     })
 

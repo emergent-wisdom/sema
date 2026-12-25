@@ -420,9 +420,13 @@ Take any concept (a coordination protocol, a reasoning pattern, a trust mechanis
 Cooperative: sema_handshake("StateLock#fbdc")
              -> PROCEED with assurance="prefix", or HALT
 
-Strict:      sema_handshake("StateLock", "<full 64-char hash>", strict=true)
+Strict:      sema_handshake("StateLock", "<full 64-char hash>", strict=true,
+                            your_canonicalization=3)
              -> PROCEED with assurance="full_hash", or HALT
 ```
+
+`your_canonicalization` is the number that came with the other agent's hash. It
+names the rules that turned the definition into bytes.
 
 This is the **Anti-Postel principle**: strict mode proceeds only on full-hash
 identity; cooperative mode uses compact prefixes as a non-adversarial drift
@@ -600,10 +604,10 @@ sema/
 ├── paper/                 Academic paper (sema.tex)
 ├── web/                   Web frontend (React + Three.js graph visualization)
 ├── experiments/
-│   ├── orchestrator/      Multi-agent engine (bundled for experiment reproduction)
+│   ├── orchestrator/      Multi-agent engine for the design challenge (Git submodule)
 │   ├── delta_reconstruction/  Historical release reconstruction validation
 │   ├── sema_design_challenge/  Main experiment (3 conditions, 5 runs, full traces)
-│   └── demos/             Standalone demos (local handshake, Babel Test)
+│   └── demos/             Demos (local handshake, two agents) and the Babel Test script
 └── pyproject.toml         Package config (extras: [mcp], [api], [full])
 ```
 

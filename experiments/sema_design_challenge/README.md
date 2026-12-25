@@ -44,7 +44,11 @@ These results are discussed in Section 6 of the [Sema paper](../../paper/sema.pd
    pip install "semahash[mcp]"
    ```
 
-3. **orchestrator** is bundled at `../orchestrator/` (no separate install needed)
+3. **orchestrator**, a Git submodule at `../orchestrator/`. In a clone made
+   without `--recurse-submodules`, fetch it first:
+   ```bash
+   git submodule update --init ../orchestrator
+   ```
 
 ### Run
 

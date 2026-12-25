@@ -1,3 +1,9 @@
+"""The script behind the Babel Test in the paper, kept as a record.
+
+It needs a SemaAdapter that this repository does not contain, so it does not run
+from a checkout. ``local_handshake.py`` shows the same exchange without a model.
+"""
+
 import json
 import os
 import sys
