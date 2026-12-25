@@ -2665,10 +2665,10 @@ Scan complete. Found unlinked handle mentions in 548 patterns.
 Source: `sema.audit.similarity` (ok)
 
 ```text
-🔍 Computing pairwise similarities to find missing SIMILAR_TO links...
-Loaded 0 patterns with embeddings.
+🔍 Comparing every two words to find similar ones without a link...
+Loaded 643 words with embeddings.
 
-Found 0 pairs with High Similarity (> 0.75) but NO link.
+Found 0 pairs with a similarity over 0.75 and no link.
 ```
 
 ## Scenario coverage
@@ -2676,6 +2676,5 @@ Found 0 pairs with High Similarity (> 0.75) but NO link.
 Source: `sema.audit.scenarios` (ok)
 
 ```text
-Auditing 0 scenarios...
-No scenarios have multiple solutions (1:1 mapping currently).
+The vocabulary has no scenarios, so there is nothing to compare.
 ```

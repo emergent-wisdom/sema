@@ -6,6 +6,9 @@ from sema.taxonomy_graph.graph_store import GraphStore, NodeType
 def audit():
     store = GraphStore("data/taxonomy.db")
     scenarios = store.get_nodes_by_type(NodeType.SCENARIO)
+    if not scenarios:
+        print("The vocabulary has no scenarios, so there is nothing to compare.")
+        return
     print(f"Auditing {len(scenarios)} scenarios...")
 
     found_overlap = False
