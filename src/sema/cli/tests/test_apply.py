@@ -1,9 +1,11 @@
 """Tests for the atomic apply command."""
 
+import io
 import json
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -255,6 +257,38 @@ class TestApplyCommand(unittest.TestCase):
                 self.assertEqual(
                     store.get_dependencies_from_edges("Welcome"),
                     {"references": {"greet": greet}},
+                )
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_replaced_word_obeys_the_same_rules_as_a_changed_one(self, mock_db_path):
+        """Naming a word in --remove as well must not let a forbidden link through."""
+        mock_db_path.return_value = self.db_path
+        card = self._create_pattern_file("Greet")
+        self.assertTrue(apply_changes(add_files=[str(card)]))
+        greet = json.loads(card.read_text())
+        user = Path(self.patterns_dir) / "Welcome.json"
+        pattern = {k: v for k, v in greet.items() if not k.startswith("sema_")}
+        pattern.update(
+            handle="Welcome",
+            mechanism="Start with {{greet}}.",
+            dependencies={"composes_with": {"greet": greet["sema_id"]}},
+        )
+        user.write_text(json.dumps(pattern))
+        self.assertTrue(apply_changes(add_files=[str(user)]))
+        self.assertEqual(greet["_meta"]["path"][0], "Infrastructure")
+
+        greet["_meta"]["path"] = ["Society", "Governance"]
+        card.write_text(json.dumps(greet))
+        for removed in ([], ["Greet"]):
+            with self.subTest(removed):
+                printed = io.StringIO()
+                with redirect_stdout(printed):
+                    result = apply_changes(remove_handles=removed, add_files=[str(card)])
+                self.assertFalse(result)
+                self.assertIn("Layer direction violation", printed.getvalue())
+                self.assertEqual(
+                    GraphStore(self.db_path).get_dependencies_from_edges("Welcome"),
+                    {"composes_with": {"greet": greet["sema_id"]}},
                 )
 
     @patch("sema.cli.main.get_default_db_path")

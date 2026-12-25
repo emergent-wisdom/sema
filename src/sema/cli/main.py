@@ -283,6 +283,11 @@ def apply_changes(
         handles_str = ", ".join(p[1]["handle"] for p in add_patterns)
         print(f"  ✓ {len(add_patterns)} patterns to add: {handles_str}")
 
+    # A word named in both lists is replaced. Its new card takes the old one's place
+    # and keeps the links that other patterns have to it, so every check below must
+    # see an ordinary change. Only these words really leave:
+    leaving = [handle for handle in remove_handles if handle not in add_handles]
+
     # Validate every staged relation target against the projected handle set so
     # --check catches a missing target before any mutation. A target staged in
     # the same batch is valid and will be minted first by the topological sort.
@@ -291,7 +296,7 @@ def apply_changes(
         committed_handles = {
             data["text"] for _nid, data in store.get_nodes_by_type(NodeType.PATTERN)
         }
-        available_handles = (committed_handles - set(remove_handles)) | add_handles
+        available_handles = (committed_handles - set(leaving)) | add_handles
         for file_path, pattern in add_patterns:
             parent = clean_handle(pattern.get("extends"))
             if parent and parent not in available_handles:
@@ -330,7 +335,7 @@ def apply_changes(
     # 1c. Dependency graph check
     # Patterns being removed must not be referenced by patterns staying
     # (unless those references are also being re-added)
-    if remove_handles and not errors:
+    if leaving and not errors:
         # Build map of what depends on what from edges (edge-only storage model)
         dependents = {}  # handle -> list of handles that depend on it
         for _nid, data in store.get_nodes_by_type(NodeType.PATTERN):
@@ -357,14 +362,11 @@ def apply_changes(
                 dependents.setdefault(parent, []).append(h)
 
         # Check each pattern being removed
-        for handle in remove_handles:
-            if handle in add_handles:
-                continue  # Being re-added, ok
-
+        for handle in leaving:
             # Find patterns that depend on this one
             users = dependents.get(handle, [])
             for user in users:
-                if user in remove_handles:
+                if user in leaving:
                     continue  # Also being removed, ok
                 if user in add_handles:
                     continue  # Being re-added (presumably with updated deps), ok
@@ -388,7 +390,7 @@ def apply_changes(
         committed = {}
         for _nid, data in store.get_nodes_by_type(NodeType.PATTERN):
             h = data.get("text")
-            if not h or h in remove_handles:
+            if not h or h in leaving:
                 continue
             committed[h] = {"dependencies": store.get_dependencies_from_edges(h)}
 
@@ -411,7 +413,7 @@ def apply_changes(
         committed_dependencies = {}
         for _nid, data in store.get_nodes_by_type(NodeType.PATTERN):
             handle = data.get("text")
-            if not handle or handle in remove_handles:
+            if not handle or handle in leaving:
                 continue
             pattern = dict(((data.get("metadata") or {}).get("pattern")) or {})
             committed_patterns[handle] = pattern
@@ -450,7 +452,7 @@ def apply_changes(
         projection_errors, projected_order, _moved = _specialization_projection_errors(
             store,
             staged_patterns,
-            remove_handles=set(remove_handles),
+            remove_handles=set(leaving),
             retarget_extends=retarget_extends,
         )
         errors.extend(projection_errors)
@@ -489,11 +491,7 @@ def apply_changes(
         sorted_patterns = []
 
     # 2b. Remove patterns
-    for handle in remove_handles:
-        if handle in add_handles:
-            # The new card takes this one's place below. Deleting it first would
-            # also delete the links that other patterns have to it.
-            continue
+    for handle in leaving:
         node_id = remove_node_ids[handle]
         result = store.delete_node_cascade(node_id)
         if result.get("success"):
