@@ -1,3 +1,6 @@
+import sqlite3
+from contextlib import closing
+
 import pytest
 
 from sema.core.hashing import catalog_root, generate_sema_hash, vocabulary_root
@@ -9,6 +12,7 @@ from sema.core.workspace import (
     WorkspaceSession,
     WorkspaceSource,
 )
+from sema.taxonomy_graph.graph_store import GraphStore
 
 
 def _linked_card(handle, mechanism, **fields):
@@ -262,6 +266,27 @@ def test_pinned_expansion_checks_each_body_before_returning_any_card(linked_work
     del workspace.registry["Child"]
     assert "Child" in workspace.resolve(root["sema_id"])["error"]
     assert workspace.resolve(root["sema_id"], depth=0)["patterns"] == {"Root": root}
+
+
+def test_a_card_that_lost_a_link_is_not_shown_by_its_name(tmp_path):
+    child = _linked_card("Child", "First edition")
+    root = _linked_card(
+        "Root", "Read {{child}}", dependencies={"references": {"child": child["sema_id"]}}
+    )
+    path = tmp_path / "library.db"
+    store = GraphStore(str(path))
+    store.add_pattern(child)
+    store.add_pattern(root)
+    workspace = GraphWorkspace(registry_manager=RegistryManager(db_path=path))
+    assert workspace.resolve("Root")["count"] == 2
+    # The loader has nothing to link to, so the card that it reads names no link.
+    with closing(sqlite3.connect(path)) as conn:
+        conn.execute("DELETE FROM nodes WHERE text = 'Child'")
+        conn.commit()
+    for ref in ("Root", root["sema_ref"], root["sema_id"]):
+        for depth in (0, 1):
+            result = workspace.resolve(ref, depth=depth)
+            assert set(result) == {"error"} and "does not match its ID" in result["error"]
 
 
 def test_rendering_keeps_the_requested_version_if_a_different_one_is_local(linked_workspace):

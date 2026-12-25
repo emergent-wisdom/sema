@@ -1370,10 +1370,17 @@ class RegistryManager:
         if handle not in registry:
             return None
 
+        version = (
+            database_canonicalization(self.db_path)
+            if self.db_path and os.path.isfile(self.db_path)
+            else getattr(self, "canonicalization", None)
+        )
+        # A lost link leaves no trace in the card. Its ID still covers the link.
+        if registry[handle].get("sema_id"):
+            verified_card_id(registry[handle], handle, version)
         subgraph = {handle: registry[handle]}
         to_expand = [handle]
         checked = set()
-        version = None
         for _ in range(depth):
             if not to_expand:
                 break
@@ -1392,12 +1399,6 @@ class RegistryManager:
                     # Two parents can require different editions of the same handle.
                     # Check each distinct pin before deduplicating the graph nodes.
                     if "#" in ref and ref not in checked:
-                        if version is None:
-                            version = (
-                                database_canonicalization(self.db_path)
-                                if self.db_path and os.path.isfile(self.db_path)
-                                else getattr(self, "canonicalization", None)
-                            )
                         if target not in registry:
                             missing = (
                                 f"Dependency '{target}' of '{current}' not found. "
