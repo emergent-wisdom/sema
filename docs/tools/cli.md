@@ -545,10 +545,11 @@ snapshot, so running `sema pull` twice in a row is safe.
 Undoing a pull also takes away every word that you added after it. The state
 before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
 pull that was killed leaves its snapshot as `<db>.pull_bak`. If the database
-differs from it, the next pull stops. Sema 0.11.0 and older can have made half of
-the changes. In that case run `sema pull --undo`, which restores the snapshot and
-keeps `<db>.undone` in the same way. Otherwise the pull made all of its changes or
-none, so delete the file and pull again.
+differs from it, the next pull stops. A pull of Sema 0.11.0 or older looks the same
+while it is still running, so let it finish first. If one of those was killed, half
+of its changes can be in the database. In that case run `sema pull --undo`, which
+restores the snapshot and keeps `<db>.undone` in the same way. Otherwise the pull
+made all of its changes or none, so delete the file and pull again.
 
 If the database is missing or can't be read, `--undo` restores it too, and moves a
 damaged file to `<db>.damaged`. While a pull or an `--undo` runs, another one

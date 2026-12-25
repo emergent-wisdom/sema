@@ -1690,11 +1690,12 @@ def update_db(
                     os.remove(backup_path)
                 return None
             return (
-                f"An earlier pull was killed. Its snapshot is at {backup_path}. If Sema "
-                "0.11.0 or older ran it, half of its changes can be in the database. "
-                "`sema pull --undo` then restores the snapshot and keeps a copy of the "
-                "present state. Otherwise the pull made all of its changes or none, so "
-                "delete that file and pull again."
+                "An earlier pull was killed, or one of Sema 0.11.0 or older is still "
+                "running. Let a running one finish. The snapshot of a killed one is at "
+                f"{backup_path}. If Sema 0.11.0 or older made it, half of that pull's "
+                "changes can be in the database. `sema pull --undo` then restores the "
+                "snapshot and keeps a copy of the present state. Otherwise the pull made "
+                "all of its changes or none, so delete that file and pull again."
             )
         return (
             "An earlier pull stopped while it copied the database, before it changed "

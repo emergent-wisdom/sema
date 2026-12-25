@@ -1610,6 +1610,8 @@ class TestRecovery(unittest.TestCase):
         refused = update_db()
         self.assertFalse(refused["success"])
         self.assertIn("sema pull --undo", refused["error"])
+        # 0.11.0 holds no lock between its writes. An undo in the middle would mix two states.
+        self.assertIn("still running", refused["error"])
 
         self.assertTrue(undo_pull())
         self.assertEqual(self._handles(self.user_db), {"Oldest", "Alpha", "Newer"})
