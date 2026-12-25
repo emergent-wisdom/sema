@@ -130,10 +130,10 @@ A stale local link could block the entire upgrade. `--dry-run` distinguishes
 metadata edits from unchanged cards. Python can also reopen published
 Bootstrap archives and installations from 0.5.0 through 0.11.0 despite
 three redundant navigation hints in those editions, and the libraries that
-others built from them. Pull now identifies
-local cautions and related links that differ from upstream, including on
-cards whose hashes match. The CLI and MCP reports give the affected
-handles without copying the notes.
+others built from them. Such a database can also be the source of a pull. Pull
+now identifies local cautions and related links that differ from upstream, including on cards
+whose hashes match. The CLI and MCP reports give the affected handles without
+copying the notes.
 See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
 
 `sema pull` tells you more before and after it writes. It names the words that
@@ -141,7 +141,8 @@ you wrote or changed and that an upstream word of the same name replaces, your
 words that get a new ID, and words that an older source takes back. If one of
 your words `extends` a changed word, the refusal lists the steps that keep it.
 Ctrl+C restores the database instead of hanging. After a killed pull,
-`sema pull --undo` does. Undoing a pull keeps a copy of what you added since. A
+`sema pull --undo` does. Undoing keeps a copy of the present state, with every
+word that you added since, and works when the database is missing or damaged. A
 source file that doesn't exist and a write-protected database are refused at
 the start.
 

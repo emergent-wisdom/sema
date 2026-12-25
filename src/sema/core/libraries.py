@@ -474,7 +474,7 @@ def _load_pattern_files(paths: list[Path]) -> dict[str, dict]:
     return patterns
 
 
-def _without_repeated_links(patterns: dict[str, dict]) -> dict[str, dict]:
+def without_repeated_links(patterns: dict[str, dict]) -> dict[str, dict]:
     """Drop a hint in ``_meta.related`` that repeats a dependency of the same card.
 
     A new card can't contain such a pair. Releases up to 0.11.0 allowed it when the two
@@ -504,7 +504,7 @@ def verify_library_patterns(
         raise LibraryError(
             f"Pattern count mismatch: expected {manifest.pattern_count}, found {len(patterns)}"
         )
-    patterns = _without_repeated_links(patterns)
+    patterns = without_repeated_links(patterns)
     handles = set(patterns)
     errors: list[str] = []
     for handle in sorted(patterns):
@@ -1028,7 +1028,7 @@ def package_library(
     if not source.is_file():
         raise LibraryError(f"Source database not found: {source}")
     archive_name = _publication_archive_name(update_url, artifact_url)
-    patterns = _without_repeated_links(_database_patterns(source))
+    patterns = without_repeated_links(_database_patterns(source))
     if not patterns:
         raise LibraryError("Cannot package an empty vocabulary")
 

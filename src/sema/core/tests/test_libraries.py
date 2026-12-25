@@ -39,7 +39,6 @@ from sema.core.libraries import (
     LibraryError,
     LibraryManifest,
     ReleaseMismatchError,
-    _without_repeated_links,
     github_release_urls,
     install_library,
     package_library,
@@ -47,6 +46,7 @@ from sema.core.libraries import (
     verify_installed_library,
     verify_library_package,
     verify_library_patterns,
+    without_repeated_links,
 )
 from sema.core.registry import get_configured_active_db, get_library, set_active_db
 
@@ -212,14 +212,14 @@ def test_a_repeated_link_is_dropped_from_the_view_only() -> None:
         "Other": {"_meta": {"related": [backoff]}},
     }
     before = copy.deepcopy(original)
-    view = _without_repeated_links(original)
+    view = without_repeated_links(original)
     assert original == before
     assert view["Retry"]["_meta"] == {"caution": "Keep.", "related": ["Plateau#240d"]}
     assert view["OnlyHint"]["_meta"] == {"ring": 1}
     assert view["Other"] == before["Other"]
     for handle in before:
         assert view[handle].get("dependencies") == before[handle].get("dependencies")
-    assert _without_repeated_links(view) == view
+    assert without_repeated_links(view) == view
 
 
 def _project_database(directory: Path) -> tuple[Path, dict[str, dict]]:

@@ -499,9 +499,11 @@ changes replaces the previous). A no-op pull does NOT overwrite the
 snapshot, so running `sema pull` twice in a row is safe.
 
 Undoing a pull also takes away every word that you added after it. The state
-before `--undo` is therefore kept as `<db>.undone`. A pull that was killed leaves
-its snapshot as `<db>.pull_bak`. The next pull stops and points to
-`sema pull --undo`, which restores the database from it.
+before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
+pull that was killed leaves its snapshot as `<db>.pull_bak`. The next pull stops
+and points to `sema pull --undo`, which restores the database from it and keeps
+`<db>.undone` in the same way. If the database is missing or can't be read,
+`--undo` restores it too, and moves a damaged file to `<db>.damaged`.
 
 **Behavior contract**
 

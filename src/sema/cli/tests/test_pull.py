@@ -2,8 +2,10 @@
 
 import os
 import shutil
+import sqlite3
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
@@ -1038,13 +1040,13 @@ class TestTaxonomyOverlay(unittest.TestCase):
                     response["annotation_differences"], {"caution": ["Retry"], "related": ["Retry"]}
                 )
 
-    def test_upstream_conflict_is_not_masked_by_the_local_overlay(self):
-        """Only inherited links can be pruned. Reject conflicting source data."""
+    def test_a_hint_in_the_source_that_repeats_a_dependency_is_left_out(self):
+        """Three cards of 0.11.0 have one. A pull takes them as an installation does."""
         self._add(self.upstream_db, "Backoff")
         self._add(self.user_db, "Retry", meta_extra={"related": ["MyNote"]})
         source = GraphStore(self.upstream_db)
-        # A low-level write bypasses schema validation on purpose.
-        bad = source.add_pattern(
+        # Validation refuses this pair in a new card. A low-level write bypasses it.
+        stored = source.add_pattern(
             {
                 "handle": "Retry",
                 "gloss": "Try again",
@@ -1052,17 +1054,21 @@ class TestTaxonomyOverlay(unittest.TestCase):
                 "dependencies": {"references": {"backoff": "Backoff"}},
                 "_meta": {
                     **self._pattern_meta(self.upstream_db, "Backoff"),
-                    "related": ["Backoff"],
+                    "related": ["Backoff", "Delay"],
                 },
             }
         )
-        self.assertTrue(bad["success"], bad)
+        self.assertTrue(stored["success"], stored)
         with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
-            result = update_db(source=self.upstream_db)
-        self.assertFalse(result["success"])
-        self.assertIn("Dependency/Related separation", str(result["failed"]))
-        self.assertEqual(self._pattern_meta(self.user_db, "Retry")["related"], ["MyNote"])
-        self.assertIsNone(GraphStore(self.user_db).get_pattern_hash("Backoff"))
+            result = update_db(source=self.upstream_db, verify=True)
+        self.assertTrue(result["success"], result)
+        self.assertEqual(self._pattern_meta(self.user_db, "Retry")["related"], ["Delay", "MyNote"])
+        local = GraphStore(self.user_db)
+        self.assertEqual(local.get_pattern_hash("Retry"), source.get_pattern_hash("Retry"))
+        self.assertEqual(
+            local.get_dependencies_from_edges("Retry"),
+            source.get_dependencies_from_edges("Retry"),
+        )
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")
@@ -1776,6 +1782,41 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             result = update_db(**options)
         return result, "\n".join(str(call.args[0]) for call in printed.call_args_list if call.args)
 
+    def test_words_that_only_use_a_changed_word_are_not_called_yours(self):
+        """An edit gives every word that uses the edited one another ID, not another text."""
+
+        def edition(db, text, earlier=None):
+            links = {"Middle": ["Base", "Other"], "Top": ["Middle"]}
+            for handle in ("Base", "Other", "Middle", "Top"):
+                self._add(
+                    db,
+                    handle,
+                    " ".join(f"Uses {{{{{link.lower()}}}}}." for link in links.get(handle, []))
+                    + text,
+                    deps={
+                        "references": {
+                            link.lower(): self._sema_id(db, link) for link in links[handle]
+                        }
+                    }
+                    if handle in links
+                    else None,
+                    supersedes=[self._sema_id(earlier, handle)] if earlier else None,
+                )
+
+        edition(self.user_db, "The text before.")
+        edition(self.upstream_db, "The text now.", earlier=self.user_db)
+        self._add(self.user_db, "Base", "Your text.")
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["replaced_local"], ["Base"])
+            self.assertIn("1 word that you wrote or changed", text)
+
+        edition(self.user_db, "The text before.")
+        self._add(self.user_db, "Base", "Your text.")
+        ref = {"references": {"middle": self._sema_id(self.user_db, "Middle")}}
+        self._add(self.user_db, "Top", "Uses {{middle}}. Your text too.", deps=ref)
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], ["Base", "Top"])
+
     def test_preview_names_your_words_that_change_or_go(self):
         """The upgrade guide says to read the preview for these words."""
         self._add(self.user_db, "Base", "The text before.")
@@ -1840,18 +1881,98 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         result, _text = self._pull()
         self.assertTrue(result["success"])
 
+    def _undo(self):
+        with (
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+            patch("sema.cli.main.is_bundled_db", return_value=False),
+            patch("builtins.print") as printed,
+        ):
+            done = undo_pull()
+        return done, "\n".join(str(call.args[0]) for call in printed.call_args_list if call.args)
+
     def test_undo_keeps_a_copy_of_the_words_added_since(self):
         self._add(self.upstream_db, "Alpha")
         self._add(self.user_db, "Mine")
         self.assertTrue(self._pull()[0]["success"])
         self._add(self.user_db, "Later")
-        with (
-            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
-            patch("sema.cli.main.is_bundled_db", return_value=False),
-        ):
-            self.assertTrue(undo_pull())
+        self.assertTrue(self._undo()[0])
         self.assertEqual(self._handles(self.user_db), {"Mine"})
         self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
+
+    def test_undo_of_a_killed_pull_keeps_a_copy_too(self):
+        """Nothing but the next pull mentions a killed one. People go on adding words."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")
+        self._add(self.user_db, "Alpha")
+        self._add(self.user_db, "Later")
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertIn(".undone", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
+
+    def test_undo_restores_a_database_that_is_gone_or_damaged(self):
+        """The snapshot is needed most when nothing else is left."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        snapshot = Path(self.user_db + ".pull_previous").read_bytes()
+        whole = Path(self.user_db).read_bytes()
+        damaged = {
+            "gone": None,
+            "empty": b"",
+            "cut off": whole[: len(whole) // 2],
+            "overwritten": whole[:4096] + b"\xff" * 40960 + whole[45056:],
+            "no database": b"This is a text file." * 500,
+        }
+        for name, content in damaged.items():
+            with self.subTest(name):
+                Path(self.user_db + ".pull_previous").write_bytes(snapshot)
+                Path(self.user_db + ".undone").write_bytes(b"an earlier copy")
+                Path(self.user_db + ".damaged").unlink(missing_ok=True)
+                Path(self.user_db).unlink(missing_ok=True)
+                if content is not None:
+                    Path(self.user_db).write_bytes(content)
+                done, text = self._undo()
+                self.assertTrue(done, text)
+                self.assertEqual(self._handles(self.user_db), {"Mine"})
+                kept = Path(self.user_db + ".damaged")
+                self.assertEqual(kept.read_bytes() if kept.exists() else b"", content or b"")
+                self.assertEqual(".damaged" in text, bool(content))
+                self.assertEqual(Path(self.user_db + ".undone").read_bytes(), b"an earlier copy")
+
+    def test_a_locked_database_is_not_taken_for_a_damaged_one(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        with patch(
+            "sema.cli.main._copy_database",
+            side_effect=sqlite3.OperationalError("database is locked"),
+        ):
+            done, text = self._undo()
+        self.assertFalse(done)
+        self.assertIn("locked", text)
+        self.assertEqual(self._handles(self.user_db), {"Alpha", "Mine"})
+        self.assertTrue(self._undo()[0])
+
+    def test_a_fragment_of_a_snapshot_does_not_block_the_way(self):
+        """Sema 0.11.0 wrote straight to this file. A kill during the copy left a part."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        fragment = Path(self.user_db + ".pull_bak")
+        for content in (b"", Path(self.user_db).read_bytes()[:12288]):
+            fragment.write_bytes(content)
+            result, _text = self._pull()
+            self.assertFalse(result["success"])
+            self.assertIn("incomplete", result["error"])
+            self.assertNotIn("--undo", result["error"])
+        done, text = self._undo()
+        self.assertTrue(done, text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        fragment.unlink()  # as the refusal advises
+        self.assertTrue(self._pull()[0]["success"])
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

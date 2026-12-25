@@ -8,6 +8,7 @@ import sys
 import time
 import traceback
 from contextlib import closing, suppress
+from itertools import islice, product
 from pathlib import Path
 
 from ..core.dependencies import get_dependencies_handles, topological_sort
@@ -903,12 +904,24 @@ def _copy_database(source: str, target: str) -> None:
         src_conn.backup(dst_conn, progress=progress)
 
 
+def _is_whole_database(path: str) -> bool:
+    """Tell a database from a fragment or another file. A locked one counts as whole."""
+    if not os.path.isfile(path):
+        return False  # SQLite would create it.
+    try:
+        with closing(sqlite3.connect(path)) as conn:
+            conn.execute("SELECT 1 FROM nodes LIMIT 1").fetchall()
+            return conn.execute("PRAGMA quick_check(1)").fetchone() == ("ok",)
+    except sqlite3.Error as error:
+        return "locked" in str(error)
+
+
 def undo_pull() -> bool:
     """Restore the active DB from the pre-pull snapshot.
 
-    A pull that was killed leaves its own snapshot behind. That one comes first.
-    Otherwise the database can hold words that were added after the pull, so its
-    present state is saved before it goes.
+    A pull that was killed leaves its own snapshot behind. That one comes first,
+    unless it is a fragment. The database can hold words that were added since, so
+    its present state is kept in any case.
 
     Uses `sqlite3.Connection.backup()` to safely overwrite the live DB
     regardless of WAL state — a plain `cp` would leave an orphaned -wal
@@ -924,22 +937,31 @@ def undo_pull() -> bool:
         print(f"❌ Cannot restore over the {label} — it is a read-only snapshot.")
         return False
 
-    previous_path = target_db + ".pull_bak"
-    if not os.path.exists(previous_path):
-        previous_path = target_db + ".pull_previous"
-    if not os.path.exists(previous_path):
-        print(f"❌ No previous pull snapshot at {previous_path}.")
+    snapshots = [target_db + ".pull_bak", target_db + ".pull_previous"]
+    previous_path = next(filter(_is_whole_database, snapshots), None)
+    if previous_path is None:
+        print(f"❌ No previous pull snapshot at {snapshots[-1]}.")
         print("   (Snapshots are created after each successful pull that changed something.)")
         return False
 
     print(f"Restoring {target_db} from {previous_path}...")
     undone_path = target_db + ".undone"
-    keep = previous_path.endswith(".pull_previous")
+    damaged_path = target_db + ".damaged"
+    readable = _is_whole_database(target_db)
+    damaged = not readable and os.path.isfile(target_db) and os.path.getsize(target_db) > 0
     try:
-        if keep:
+        if readable:
             _copy_database(target_db, undone_path)
-        _copy_database(previous_path, target_db)
-    except sqlite3.Error as e:
+            _copy_database(previous_path, target_db)
+        else:
+            # Nothing can read this file, so a new one takes its place.
+            restored_path = target_db + ".restored"
+            _copy_database(previous_path, restored_path)
+            for suffix in ("", "-wal", "-journal") if damaged else ():
+                with suppress(FileNotFoundError):
+                    os.replace(target_db + suffix, damaged_path + suffix)
+            os.replace(restored_path, target_db)
+    except (sqlite3.Error, OSError) as e:
         # Locked DB / permission issue: preserve the snapshot for retry.
         print(f"❌ Failed to restore database (is it locked by another agent?): {e}")
         return False
@@ -951,8 +973,11 @@ def undo_pull() -> bool:
     except OSError as e:
         print(f"⚠️  Database restored, but could not delete snapshot file: {e}")
     print("✅ Restored database to pre-pull state.")
-    if keep:
+    if readable:
         print(f"   What was there until now, with every word added since, is at {undone_path}.")
+        print("   The next `sema pull --undo` replaces that copy.")
+    elif damaged:
+        print(f"   The database could not be read. The damaged file is now at {damaged_path}.")
     return True
 
 
@@ -989,8 +1014,7 @@ def _pull_metadata(pattern: dict, local: dict) -> dict:
         return merged
 
     # A previous soft link can become a dependency. Compare the handle,
-    # since a local annotation may carry an older stub or full ID. Filter
-    # only inherited links. A conflict in the source must fail validation.
+    # since a local annotation may carry an older stub or full ID.
     upstream = merged.get("related") or []
     if not isinstance(upstream, list):
         return merged
@@ -1000,6 +1024,47 @@ def _pull_metadata(pattern: dict, local: dict) -> dict:
     if inherited:
         merged["related"] = list(dict.fromkeys([*upstream, *inherited]))
     return merged
+
+
+def _words_with_own_text(store, published: dict[str, set[str]], pinned: set[str]) -> set[str]:
+    """Pick the local words whose text was in no edition of the source.
+
+    An edit gives every word that uses the edited one another ID as well. Those cards
+    keep their published text: with published versions of their links they get a
+    published ID again. ``published`` lists the digests of every edition by word, and
+    ``pinned`` the words that the user holds at a version of their choice.
+    """
+    from ..core.hashing import generate_sema_hash
+
+    current = store.get_all_pattern_hashes()
+    unknown = {
+        handle: store._get_pattern_content(handle, include_deps=True)
+        for handle, digest in current.items()
+        if handle in published and digest not in published[handle]
+    }
+    own: set[str] = set()
+    versions = {handle: sorted(published[handle]) for handle in pinned & published.keys()}
+    for handle in topological_sort(unknown):
+        card = unknown[handle]
+        links = sorted(get_dependencies_handles(card) & versions.keys())
+        parent = clean_handle(card.get("extends"))
+        original = None
+        # Few links have more than one candidate. The limit only bounds odd cases.
+        for choice in islice(product(*(versions[link] for link in links)), 1000):
+            digests = {**current, **dict(zip(links, choice, strict=True))}
+            if parent in links:
+                card = {**card, "extends": _exact_ref(parent, digests[parent])}
+            with suppress(ValueError):
+                digest = generate_sema_hash(
+                    card, digests.get, canonicalization=store.canonicalization
+                )["hash"]
+                if digest in published[handle]:
+                    original = digest
+                    break
+        if original is None:
+            own.add(handle)
+        versions[handle] = [original] if original else sorted(published[handle])
+    return own
 
 
 def update_db(
@@ -1039,6 +1104,7 @@ def update_db(
         generate_sema_hash,
         vocabulary_info,
     )
+    from ..core.libraries import without_repeated_links
     from ..core.mint import mint_pattern
     from ..taxonomy_graph.graph_store import GraphStore, NodeType
 
@@ -1132,6 +1198,7 @@ def update_db(
                 pattern["dependencies"] = edge_deps
             upstream_patterns[h] = pattern
             upstream_sema_ids[h] = pattern.get("sema_id", "")
+    upstream_patterns = without_repeated_links(upstream_patterns)
 
     target_store = GraphStore(target_db)
     target_handles = set()
@@ -1254,9 +1321,16 @@ def update_db(
             return generate_sema_hash(card, lambda _handle: "0" * 64)["hash"]
         return None
 
-    # A local word can share only its name with the upstream word. Earlier versions
-    # of a word are on its `supersedes` list. Any other text is the user's own.
+    # A local word can share only its name with the upstream word. Every edition of a
+    # word is on its `supersedes` list. Any other text is the user's own.
     # A source that was not updated yet can hold a version that the local card replaced.
+    published: dict[str, set[str]] = {}
+    for _nid, data in source_store.get_nodes_by_type(NodeType.PATTERN):
+        card = (data.get("metadata") or {}).get("pattern") or {}
+        lineage = (card.get("_meta") or {}).get("supersedes") or []
+        for ref in [card.get("sema_id"), *lineage]:
+            if name := clean_handle(ref):
+                published.setdefault(name, set()).add(ref.rpartition(":")[2])
     earlier_version = sorted(
         handle
         for handle in existing - unchanged
@@ -1264,11 +1338,9 @@ def update_db(
     )
     replaced_local = sorted(
         handle
-        for handle in existing - unchanged - set(earlier_version)
-        if target_sema_ids[handle] != upstream_sema_ids[handle]
-        and target_sema_ids[handle]
-        not in (upstream_patterns[handle]["_meta"].get("supersedes") or [])
-        and _own_text(target_store._get_pattern_content(handle, include_deps=True))
+        for handle in _words_with_own_text(target_store, published, excluded)
+        & (existing - unchanged - set(earlier_version))
+        if _own_text(target_store._get_pattern_content(handle, include_deps=True))
         != _own_text(upstream_patterns[handle])
     )
 
@@ -1446,10 +1518,18 @@ def update_db(
         # Another pull is running, or one was killed before it could restore the
         # database. Don't overwrite the snapshot. It may be the only copy of the
         # state before that pull.
-        message = (
-            f"An earlier pull did not finish. Its snapshot is at {backup_path}. If no other "
-            "pull is running, `sema pull --undo` restores the database from it."
-        )
+        if _is_whole_database(backup_path):
+            message = (
+                f"An earlier pull did not finish. Its snapshot is at {backup_path}. If no "
+                "other pull is running, `sema pull --undo` restores the database from it and "
+                "keeps a copy of the present state."
+            )
+        else:
+            message = (
+                "An earlier pull stopped while it copied the database, before it changed "
+                f"anything. The incomplete copy is at {backup_path}. If no other pull is "
+                "running, delete it and pull again."
+            )
         print(f"❌ {message}")
         outcome["error"] = message
         return outcome
