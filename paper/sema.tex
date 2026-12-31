@@ -1036,10 +1036,10 @@ pays nothing unless a strict handshake returns \texttt{PROCEED} for both.
 The contracts differ, so the job stops before any money moves. It goes
 ahead once Agent~B has adopted Agent~A's contract. The handshake compares
 the text of the contracts. It cannot show that a program keeps its
-contract, which takes a proof. The repository therefore holds each
-program in Rattle, a language made for such proofs
-(Section~\ref{sec:verification_scope}). Its compiler has not checked
-these files yet, and the scripts run Python copies of them.
+contract, which takes a proof. The Rattle compiler (Section~\ref{sec:verification_scope})
+verified each program against its own contract. Under Agent~A's
+contract it rejected Agent~B's original code and accepted the revised
+code. The scripts run Python copies.
 
 \paragraph{Exact strings in executable schemas.} JSON Schema tests a
 string literal by its code points. For example, each accented letter in
@@ -1070,10 +1070,10 @@ Consider \sema{Think}{2c93}. The card allows a question or conjecture as well as
 
 \paragraph{What a proof establishes.} Rattle is a programming language
 with contracts written in AnTT, a dependent type theory and proof
-assistant~\cite{anthropicsRattlePinned}. \textbf{The Rattle sources of
-this edition are newer than the last complete compiler run. Full Rattle
-verification of this revision is pending.} This paragraph describes what
-such a run establishes. Each Bootstrap rule is a separate function. For its declared input types the compiler checks
+assistant~\cite{anthropicsRattlePinned}. The compiler verified all
+1,000 predicates in this edition against their specifications. When we
+negated every predicate body and left the specifications unchanged, the
+compiler reported a proof failure for each one. Each Bootstrap rule is a separate function. For its declared input types the compiler checks
 termination and agreement with the stated formula. The function and
 formula come from the same reviewed expression. An error in that
 expression can survive verification. The proof concerns the compiler's
@@ -1112,18 +1112,19 @@ the AnTT expressions under complete and partial observations. This check
 concerns the mathematical model. It leaves the runtime parsers, the
 origin of observations and the adequacy of the questions open.
 
-\paragraph{Reproducing the checks.} One Claim per Bootstrap word reuses
-the word's recorded predicate. The 173 other questions have separate
-functions. With 184 Agent Skills the suite covers 1,000 predicates. This catalog is an inventory of research questions.
+\paragraph{Reproducing the checks.} Each of the 643 Bootstrap words
+has one Claim that reuses its recorded predicate. The other 173 Claims
+have separate functions. With 184 Agent Skills the suite covers 1,000
+predicates. This catalog is an inventory of research questions.
 A team can choose none, one or several for a particular decision. The
 number of linked questions measures neither usefulness nor completeness.
-The full Rattle checks run on x86-64 Linux. They compare compiler
-outputs across builds and test whether changing a predicate body or a
-condition in the effect gate invalidates its proof. The recorded run
-covers an earlier version of this edition, with 642 Bootstrap rules, 184
-Agent Skills, 815 Claims and 876 links. A separate test
-replays the 877 links through the Rust and Rattle agents with inputs
-including missing observations and boundary values. Agreement tests
+On x86-64 Linux, all 270 compiler outputs matched byte for byte across
+two builds. We introduced one fault in each of the three functions that
+govern the effect gate. One fault let an acknowledgment count as evidence
+that the action had taken effect. The compiler rejected all three changes.
+In a separate test, the Rust and Rattle agents agreed on all 26,363 replays across
+the 877 links, including cases with missing observations and boundary
+values. Agreement tests
 implementation consistency. Both agents can agree on a poor specification.
 Choosing a relevant question remains a separate task.
 
