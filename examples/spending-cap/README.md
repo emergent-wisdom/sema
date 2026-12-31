@@ -63,7 +63,7 @@ Agent A may spend 10 euros on a job. Two bills of 10 euros come in.
 
    GO. Agent B pays 10 and 0. That makes 10.
 
-The Rattle compiler hasn't checked these files yet.
+Rattle proved on 2026-12-31 that each program keeps its own contract.
 ```
 
 The agents are short scripts, each with its own Sema server and library. No

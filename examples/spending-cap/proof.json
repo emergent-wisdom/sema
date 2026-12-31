@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-31",
+  "rattle_revision": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+  "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+  "files": {
+    "agent_a/BUILD.bazel": "643f733fe778e882c3ee469eeaf5376a790ffa274f72294d4c25cedc471a8dd7",
+    "agent_a/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "agent_a/src/lib.rt": "5fb3c305b261a2d7dc962cd9801fd0eb3dd9d137a0f63e441e0fecb746eb68af",
+    "agent_b/BUILD.bazel": "d67a855ebe775dddb59e34853ed23cd330d5b580cb405a3e89774fde2fac0b17",
+    "agent_b/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "agent_b/src/lib.rt": "b924412d30a3b8464cc0ba2b1a49235752401499171c347d8649f97336802dcb",
+    "agent_b_fixed/BUILD.bazel": "9edb8f6b32e62fc330344d2ae08503fbaab3cf3235622c71a48bb4c86535ac3d",
+    "agent_b_fixed/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "agent_b_fixed/src/lib.rt": "f810f0dabd39a6cabec56ed7e22240623e377093118afa222b83891c1e577d7e",
+    "check/BUILD.bazel": "01c47988cd4e79e4f8df2a365f6c1bd69e1c25726f90d8f500fc2988a968993f",
+    "check/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "check/src/main.rt": "b1eca13a6b0790fcafd1b5e512fab714d610b2c5a803c920309e262633b0d094"
+  }
+}
