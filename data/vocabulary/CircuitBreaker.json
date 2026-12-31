@@ -1,6 +1,6 @@
 {
   "handle": "CircuitBreaker",
-  "mechanism": "{{state}} machine wrapper for fallible operations. Monitors failure rates of a target resource. States: (1) 'CLOSED': Requests pass normally. (2) 'OPEN': Requests fail immediately (Fail Fast) without invoking target. (3) 'HALF-OPEN': Limited trial requests allowed to test recovery. Transitions: 'CLOSED' -> 'OPEN' if failure count > threshold. 'OPEN' -> 'HALF-OPEN' after reset timeout. It wraps operations, switching to an open state on failure to prevent cascading overloads, while using {{backoff}} and retry logic to schedule recovery probes.",
+  "mechanism": "Track failures of a target in a {{state}} machine. CLOSED admits requests and opens when the failure count exceeds failure_threshold. OPEN rejects requests and permits a transition to HALF-OPEN after reset_timeout. Probe recovery within half_open_limit, optionally using {{backoff}}. Successful recovery closes the circuit. Failed recovery reopens it.",
   "gloss": "Fail-fast protection against cascading failures",
   "failure_modes": [
     "Flapping: Threshold too sensitive causes circuit to oscillate between Open/Closed.",
@@ -9,8 +9,8 @@
   ],
   "invariants": [
     "Fail Fast: If {{state}} == 'OPEN', request MUST be rejected immediately with zero backend cost.",
-    "Leakage Protection: In 'HALF-OPEN' state, concurrency is capped (default: 1) to prevent flood during recovery.",
-    "{{state}} Persistence: Failure counts reset only on successful transition to 'CLOSED'."
+    "In HALF-OPEN, admit requests only as recovery probes, with at most half_open_limit running at once.",
+    "Keep the failure count on entering OPEN or HALF-OPEN. Reset it on successful recovery to CLOSED. Within CLOSED, apply the declared counting policy."
   ],
   "preconditions": [
     "Failure threshold defined",
@@ -24,20 +24,20 @@
     {
       "name": "failure_threshold",
       "type": "Integer",
-      "range": "[1, 100]",
-      "description": "Default: 5"
+      "range": "[0, 100]",
+      "description": "Largest failure count that keeps the circuit CLOSED. At 0 the first failure opens it. Default: 5"
     },
     {
       "name": "half_open_limit",
       "type": "Integer",
       "range": "[1, 10]",
-      "description": "Max probes allowed in half-open state"
+      "description": "Maximum simultaneous probes in HALF-OPEN."
     },
     {
       "name": "reset_timeout",
       "type": "Duration",
       "range": "unspecified",
-      "description": "Default: 60s"
+      "description": "Minimum time in OPEN before a recovery probe, measured from the latest entry to OPEN. Default: 60s"
     }
   ],
   "_meta": {
@@ -45,23 +45,29 @@
     "ring": 1,
     "supersedes": [
       "sema:CircuitBreaker#mh:SHA-256:41621375faf5609423cb05060fbdccf92c6d8f856607a2ae4bf35a76c90cbaec",
-      "sema:CircuitBreaker#mh:SHA-256:840fee4c2a300c1e17bd44e55debdf58d250ab62f79760f59c0189ca7d485824"
+      "sema:CircuitBreaker#mh:SHA-256:840fee4c2a300c1e17bd44e55debdf58d250ab62f79760f59c0189ca7d485824",
+      "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "StopDrill#dcfb"
+      "StopDrill"
+    ],
+    "situations": [
+      "The pharmacy's line keeps dropping, so I'll stop calling and try once in an hour.",
+      "The payment provider is down, and our waiting requests are dragging every other service down.",
+      "A brief network blip cut off all healthy traffic because the failure threshold was too sensitive."
     ]
   },
-  "sema_id": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76",
-  "sema_ref": "CircuitBreaker#3caa",
-  "sema_stub": "3caa",
+  "sema_id": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597",
+  "sema_ref": "CircuitBreaker#211b",
+  "sema_stub": "211b",
   "dependencies": {
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

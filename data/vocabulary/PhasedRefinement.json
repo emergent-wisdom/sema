@@ -6,14 +6,15 @@
     "Refine(Artifact)"
   ],
   "invariants": [
-    "Non-Regression: Modifications in Phase(N) must not violate invariants established in Phase(N-1).",
-    "Monotonic Quality: The artifact's quality score should not decrease after a pass."
+    "Preserve the criteria met in every earlier phase unless that phase is explicitly reopened. After reopening, reassess every later phase the change affects.",
+    "Where quality is scored, compare successive versions on the same rubric and require a nondecreasing score except while a reopened phase and affected later phases are being repaired or reassessed."
   ],
   "preconditions": [
-    "A current {{artifact}} version exists"
+    "A current {{artifact}} version exists",
+    "Each phase has stated acceptance criteria before its pass begins."
   ],
   "postconditions": [
-    "Artifact satisfies the acceptance criteria of the final phase"
+    "Report completion only when the returned {{artifact}} satisfies the acceptance criteria of every phase. Otherwise report the unfinished phases and their unmet criteria."
   ],
   "_meta": {
     "ring": 2,
@@ -23,29 +24,35 @@
       "sema:PhasedRefinement#mh:SHA-256:e4d0bb624a02ea5535fc945ed9e50e46460a9aaef89b7f92106451f1767b1cf4",
       "sema:PhasedRefinement#mh:SHA-256:56f079ec75061b35f56d543d1ab12c7c4822b1e0f5816cf342a796104756642c",
       "sema:PhasedRefinement#mh:SHA-256:15e32d98507c6af62fd1a76e42163affa5a0e45cf54f2292f234bb40560ff9a8",
-      "sema:PhasedRefinement#mh:SHA-256:a263384b14c029d80cb3cc3c0b7a8a87b2c63f6307a55ac2c0f82ad2f86779e4"
+      "sema:PhasedRefinement#mh:SHA-256:a263384b14c029d80cb3cc3c0b7a8a87b2c63f6307a55ac2c0f82ad2f86779e4",
+      "sema:PhasedRefinement#mh:SHA-256:54f23b7e6f3657988dffc1ec8b3df73f08b1f54849d20fa4a71ea203ff49f492"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Strategy"
+    ],
+    "situations": [
+      "Should I fix my essay's argument before its structure, and leave wording until last?",
+      "Code review passes cover correctness first, then design, then style.",
+      "We polished sentences for days in a chapter that later got cut."
     ]
   },
-  "sema_ref": "PhasedRefinement#54f2",
-  "sema_id": "sema:PhasedRefinement#mh:SHA-256:54f23b7e6f3657988dffc1ec8b3df73f08b1f54849d20fa4a71ea203ff49f492",
-  "sema_stub": "54f2",
+  "sema_ref": "PhasedRefinement#ca9f",
+  "sema_id": "sema:PhasedRefinement#mh:SHA-256:ca9fdaf548d1246d9af99d38942c691621b497594fe96d8c7af49e6f11ff345f",
+  "sema_stub": "ca9f",
   "dependencies": {
     "composes_with": {
-      "gate": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-      "refine": "sema:Refine#mh:SHA-256:37c13555a33779027113d152d369edbed27f2dd449a6aedc09429f01bf58adb5",
-      "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "refine": "sema:Refine#mh:SHA-256:0200e7d7b4659b6dece15f8bef6550de9791e227aedb504f7b32eb159d3dd3d7",
+      "sequence": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656"
     },
     "references": {
-      "aesthetics": "sema:Aesthetics#mh:SHA-256:6f6de47c2320dbffb7fb264ddeddbedaed8017e8601a6ffd50826e10e5d24a67",
+      "aesthetics": "sema:Aesthetics#mh:SHA-256:ed5b9fdfd1f84c530f798a0615312be227f80518683f65873d7e76d5ed334b31",
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "reason": "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321",
-      "structural_coaching": "sema:StructuralCoaching#mh:SHA-256:4552c90190484bb0ec782a05f03f6259c37610dca851ba165a9ab4074f0ede51"
+      "reason": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+      "structural_coaching": "sema:StructuralCoaching#mh:SHA-256:d01eb0ad24a172b75a3ed800c76faec3cccac3bd6170d1e160e8bbf3e3c2b0e2"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
 }

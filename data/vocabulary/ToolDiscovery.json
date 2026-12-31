@@ -1,22 +1,23 @@
 {
   "handle": "ToolDiscovery",
-  "mechanism": "{{agent}} queries a {{discover}} for capabilities matching its current {{task}}. Registry returns a {{card}} listing available tools with typed input/output schemas. {{agent}} selects the best match, performs a {{compatibility_check}} to verify schema alignment, then invokes via {{tool_invoke}} and observes the typed {{result}}. If no match is found or {{compatibility_check}} fails, the agent must {{fail_closed}} rather than attempt a best-effort invocation. Follows the Model Context Protocol pattern of progressive discovery under {{context_first}} discipline: orient via registry, explore via schema matching, verify via hash comparison.",
+  "mechanism": "An {{agent}} applies {{context_first}} and uses {{discover}} to find candidates for a {{task}}. An agent {{card}} can point to a provider. Resolve the selected tool\u2019s manifest and check compatibility before {{tool_invoke}}. Inspect the returned observation.",
   "gloss": "Discover and invoke external tools via structured capability manifests",
   "invariants": [
-    "Schema Verification: Tool manifest hash must be verified via {{compatibility_check}} before invocation",
-    "Fail-Closed: On schema mismatch or missing tool, reject via {{fail_closed}} rather than attempt best-effort",
-    "Tool output must conform to declared schema in the {{card}}"
+    "Before invocation, verify the expected manifest identity and use {{compatibility_check}} in each required direction for arguments and results. Invoke only the version that passed.",
+    "On a missing tool, unverified manifest, schema mismatch or missing authority, {{fail_closed}}. Never invoke a missing or unverified candidate.",
+    "Accept a successful result only when it conforms to the declared output schema for the invoked version.",
+    "Finding a tool, its advertisement or its output grants no permission to use it. Invocation needs separate authority for that action."
   ],
   "preconditions": [
-    "{{discover}} accessible",
+    "A discovery source is identified.",
     "{{task}} specifies required capability type"
   ],
   "postconditions": [
-    "{{result}} returned conforming to tool's declared output schema",
-    "Invocation logged with tool identity and schema hash"
+    "Return a conforming {{result}} on success. Report refusal, unavailability or execution failure explicitly.",
+    "For each invocation log the tool identity and the schema digest used."
   ],
   "failure_modes": [
-    "Registry unavailable (no tools discoverable \u2014 must degrade gracefully).",
+    "The discovery source cannot be reached and an unverified fallback is used.",
     "Schema drift (tool updated its manifest but {{agent}} cached old version).",
     "Capability hallucination (tool claims capability it cannot deliver)."
   ],
@@ -35,31 +36,43 @@
       "sema:ToolDiscovery#mh:SHA-256:bf677acdeda8699deafb4398efa1f605dea89de112873e9a7bb838a41adbffd6",
       "sema:ToolDiscovery#mh:SHA-256:4b608d9d78051bf0f7bd10120d145dd6664c416fc0c52969156f9a31d171d45b",
       "sema:ToolDiscovery#mh:SHA-256:c3c879478898d130c1f92f782dd17955e1dd1195638b188e3d7044428e64bb1b",
-      "sema:ToolDiscovery#mh:SHA-256:8d8071355a00e6bf7cf3b0d6bd509d83a2501c6a06923ce6dd6e6cf50f41918e"
+      "sema:ToolDiscovery#mh:SHA-256:8d8071355a00e6bf7cf3b0d6bd509d83a2501c6a06923ce6dd6e6cf50f41918e",
+      "sema:ToolDiscovery#mh:SHA-256:b1659e870015d2d6e37842f31a0bc1cc2d2d2882aaf6d0bc3b6b1236885890d7"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "I need an app that converts these files, but will it accept my format?",
+      "Which available service can handle this job, and what inputs does it expect?",
+      "The agent called a plugin using an outdated schema it had cached."
+    ],
+    "see_also": [
+      {
+        "handle": "Permission",
+        "question": "I can read this calendar. Who authorized me to delete its events?"
+      }
     ]
   },
-  "sema_ref": "ToolDiscovery#b165",
-  "sema_id": "sema:ToolDiscovery#mh:SHA-256:b1659e870015d2d6e37842f31a0bc1cc2d2d2882aaf6d0bc3b6b1236885890d7",
-  "sema_stub": "b165",
+  "sema_ref": "ToolDiscovery#a653",
+  "sema_id": "sema:ToolDiscovery#mh:SHA-256:a65352842a7914afe199b722b7db80630582518b5a00ede0c2b86fd9723433df",
+  "sema_stub": "a653",
   "dependencies": {
     "composes_with": {
-      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d",
-      "fail_closed": "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066",
-      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:1096039316801cc8ef6e2855a6300574bb8596bb8e57c2764fd3bee741fa217e"
+      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:f2693dd9b47c20afb8a2a4b467791bde56f0a3b70150a7525b7fda627e3776ae",
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+      "tool_invoke": "sema:ToolInvoke#mh:SHA-256:2d7f9e7bcde8a501cd9c1d95653c45ecf19249a25eed30e431aad93a126f4837"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "card": "sema:Card#mh:SHA-256:e4b2ca76f43a691e7bd7932362512a5e929c62efc6c3d2eb4a9369e5108fa074",
-      "context_first": "sema:ContextFirst#mh:SHA-256:f157ec66ccb7e55eabe7179aeefb0dc4b36bc45e3bbea3073e50d97dab86138b",
-      "discover": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "card": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba",
+      "context_first": "sema:ContextFirst#mh:SHA-256:b76c7ca19ee4bb0c57229510aaf809074b6bb9dc0cb3642d7ab1dd2369bf382c",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "yields": {
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6"
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071"
     }
   },
   "sema_layer": "Society",

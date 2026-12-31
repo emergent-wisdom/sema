@@ -1,15 +1,17 @@
 {
   "handle": "Edgehold",
   "gloss": "Know where your framework stops working while lacking a replacement, and use it only inside that edge",
-  "mechanism": "When an agent finds where its current framework fails, for example through {{regime_sense}}, but has no replacement, it records the edge as the specific cases the framework fails on and how. The framework is then used only inside the edge; cases at or beyond it are flagged as outside its reach rather than forced into it, and no replacement is adopted without evidence of its own.",
+  "mechanism": "When an agent finds where its framework fails, for example through {{regime_sense}}, and no replacement is available, record the cases, what failed and which similar cases this puts in doubt. Use the framework only inside its supported range. Flag cases at or beyond the edge. Add later failures to the record and demand evidence for any replacement.",
   "invariants": [
-    "The edge is recorded as the specific cases the framework fails on.",
+    "The edge is recorded as the specific cases the framework fails on, how it fails there and which similar cases that puts in doubt.",
     "Cases at or beyond the edge are flagged as outside the framework's reach, and the framework is not relied on for them.",
+    "A failure found later is added to the recorded edge before the framework is relied on again for similar cases.",
     "No replacement framework is adopted without evidence of its own."
   ],
   "failure_modes": [
     "Forced replacement: a weak alternative is adopted only to have one.",
-    "Edge denial: failing cases are explained away to keep the framework whole."
+    "Edge denial: failing cases are explained away to keep the framework whole.",
+    "Only the exact failing case is excluded, and the framework is still relied on for its near neighbors."
   ],
   "_meta": {
     "path": [
@@ -19,20 +21,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "FrameError#1d0a",
-      "Uncertain#91b5"
+      "FrameError",
+      "Uncertain"
     ],
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
-      "sema:Edgehold#mh:SHA-256:4035875c98ea481ce52f08cb3fab5d5960d2a815a608d045d5c57b05cd350e6d"
+      "sema:Edgehold#mh:SHA-256:4035875c98ea481ce52f08cb3fab5d5960d2a815a608d045d5c57b05cd350e6d",
+      "sema:Edgehold#mh:SHA-256:7073d657f22f062d35ff78685172c5f22a13f1641d88c6858e93730e88569bee"
+    ],
+    "situations": [
+      "My budgeting method breaks down for irregular income, but I have nothing better yet.",
+      "The model fails on night images and no better one exists, so where is it still safe?",
+      "We excluded the one case that failed but kept trusting the theory for nearly identical ones."
     ]
   },
-  "sema_id": "sema:Edgehold#mh:SHA-256:7073d657f22f062d35ff78685172c5f22a13f1641d88c6858e93730e88569bee",
-  "sema_ref": "Edgehold#7073",
-  "sema_stub": "7073",
+  "sema_id": "sema:Edgehold#mh:SHA-256:21f78fd24adeb20b02e2ad29cfad65c9df550c8bcfdeede3c44ac177c8cc6d3c",
+  "sema_ref": "Edgehold#21f7",
+  "sema_stub": "21f7",
   "dependencies": {
     "references": {
-      "regime_sense": "sema:RegimeSense#mh:SHA-256:8bba125c54467eac428d5257f67617a947a4041c04da0bdcb2ade774056b0e14"
+      "regime_sense": "sema:RegimeSense#mh:SHA-256:5ec60c2b8c73caad9a169ca4bd452ab56d34f70026d2909f99c087db7bc31d92"
     }
   },
   "sema_layer": "Mind",

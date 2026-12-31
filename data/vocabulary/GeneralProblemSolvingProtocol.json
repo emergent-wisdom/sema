@@ -1,10 +1,10 @@
 {
   "handle": "GeneralProblemSolvingProtocol",
-  "gloss": "Approach any problem through six dimensions: scope, evidence, constraints, stakeholders, mechanism and dynamics",
-  "mechanism": "A protocol for problems that no specialized protocol fits, obtained by applying the four-test decomposition ({{conceptual_decomposition}}) to problem-solving itself. It proposes six dimensions: scope (what is the problem: its boundary, its ambiguities and its addressable sub-problems), evidence (what is known: data, source evaluation, uncertainty), constraints (what limits a solution: resources, physical laws, regulation, ethical boundaries), stakeholders (who is involved: affected parties, competing interests, power, consent), mechanism (how a solution works: causal structure, design, components) and dynamics (how things change over time: feedback, adaptation, degradation, unintended consequences). Each dimension is addressed for the problem at hand. It is what a {{root_solver}} uses when no specialized protocol fits; the specialized protocols refine it, as an evaluation protocol deepens scope, a making protocol deepens mechanism, and an ethical protocol deepens where stakeholders meet constraints. The six are a proposal to test, not an established result.",
+  "gloss": "Approach a problem that no specialized protocol fits through scope, evidence, constraints, stakeholders, mechanism and dynamics",
+  "mechanism": "Give a {{root_solver}} a starting structure when no specialized protocol fits the whole problem. Examine six dimensions, proposed by applying {{conceptual_decomposition}} to problem-solving itself. Scope covers the boundary of the problem, its ambiguities and its addressable sub-problems. Evidence covers data, source evaluation and uncertainty. Constraints cover resources, physical laws, regulation and ethical boundaries. Stakeholders cover affected parties, competing interests, power and consent. Mechanism covers the causal structure, design and components of a solution. Dynamics cover feedback, adaptation, degradation and unintended consequences over time. A specialized protocol may deepen one dimension. Pursue an important concern that falls outside the six.",
   "invariants": [
-    "Each of the six dimensions is addressed for the problem at hand.",
-    "The protocol applies where no specialized protocol fits; where one fits, the problem goes to it."
+    "Examine all six dimensions for this problem. State how each bears on the solution or why it has no bearing.",
+    "Where a specialized protocol fits the whole problem, the problem goes to it. A protocol that fits only part of the problem handles that part, and the remaining dimensions are still examined."
   ],
   "failure_modes": [
     "Dimension skipped: a problem is solved without its scope, constraints or stakeholders being stated, and the solution fails on what was left out.",
@@ -27,16 +27,22 @@
     ],
     "minted": "2026-10-06T23:39:36+02:00",
     "supersedes": [
-      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:43518550b3b0381b9ce0b95bcb5caa553cec22a604173677ef358c7f71024b16"
+      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:43518550b3b0381b9ce0b95bcb5caa553cec22a604173677ef358c7f71024b16",
+      "sema:GeneralProblemSolvingProtocol#mh:SHA-256:7ad457a8f3c6dd35e024c94c900ce5b0771fdd3adff7cedd660fbefef8ba87ac"
+    ],
+    "situations": [
+      "This messy neighbourhood problem fits no standard method, so where do we even begin?",
+      "The agent has no specialist workflow for a task mixing law, engineering and public opinion.",
+      "Our solution worked technically but failed because we never asked who would be affected."
     ]
   },
-  "sema_id": "sema:GeneralProblemSolvingProtocol#mh:SHA-256:7ad457a8f3c6dd35e024c94c900ce5b0771fdd3adff7cedd660fbefef8ba87ac",
-  "sema_ref": "GeneralProblemSolvingProtocol#7ad4",
-  "sema_stub": "7ad4",
+  "sema_id": "sema:GeneralProblemSolvingProtocol#mh:SHA-256:f264f7a68298df49cf30ed79308c5d711f1866712b7e6df4840d8a23a9be8308",
+  "sema_ref": "GeneralProblemSolvingProtocol#f264",
+  "sema_stub": "f264",
   "dependencies": {
     "references": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264",
-      "root_solver": "sema:RootSolver#mh:SHA-256:f7f5a39c4d93545b506ddc3eeb03660295425657486a5ab1f71811cb8e5816ca"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "root_solver": "sema:RootSolver#mh:SHA-256:b1983e41843af8232c09b1112ef0bb2f76977fde9e82dfe8a2da6060df85766c"
     }
   },
   "sema_layer": "Mind",

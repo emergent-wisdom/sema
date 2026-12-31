@@ -1,10 +1,10 @@
 {
   "handle": "Silencevote",
   "gloss": "Count only explicit assent as acceptance; record silence as silence",
-  "mechanism": "A proposal counts as accepted only by explicit assent. A party's {{silence}} is recorded as silence, separately from assent and from objection, with its reason asked for where possible, and it is never counted as agreement.",
+  "mechanism": "Record each missing response separately. Deliberate {{silence}} is one possible explanation. Ask for the reason where possible. Use explicit assent under the applicable decision rule.",
   "invariants": [
-    "Acceptance is recorded only from explicit assent.",
-    "Silence is recorded separately from assent and from objection."
+    "Accept only when explicit assents to the matter being decided meet the applicable acceptance rule. Require at least one such assent. No missing response counts as assent, even after notice or a deadline.",
+    "Record every missing response separately from assent and from objection. Assign it no motive that has not been established."
   ],
   "failure_modes": [
     "Abilene drift: a group adopts what nobody wanted because nobody objected.",
@@ -18,17 +18,31 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Consensus#b9a5",
+      "Consensus",
       "Belongbend"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Silencevote#mh:SHA-256:b022a4ad1e752e8da60651c129a2fac0db03ec8643c9a386fcd25698f4157c0c"
+    ],
+    "situations": [
+      "Nobody replied to my dinner suggestion, so does that mean everyone agrees?",
+      "Two reviewer agents never responded, and the merge needs actual approvals.",
+      "We all ended up on a trip nobody wanted because no one objected."
+    ],
+    "see_also": [
+      {
+        "handle": "ObjectionWindow",
+        "question": "Our rule lets us proceed if nobody objects in time. Has the deadline passed?"
+      }
+    ]
   },
-  "sema_id": "sema:Silencevote#mh:SHA-256:b022a4ad1e752e8da60651c129a2fac0db03ec8643c9a386fcd25698f4157c0c",
-  "sema_ref": "Silencevote#b022",
-  "sema_stub": "b022",
+  "sema_id": "sema:Silencevote#mh:SHA-256:5b4126088d54ae53e97e35434262e48a92af2e1bd8d5b0b20bb311af15a1186f",
+  "sema_ref": "Silencevote#5b41",
+  "sema_stub": "5b41",
   "dependencies": {
     "references": {
-      "silence": "sema:Silence#mh:SHA-256:164514c0b493a18d2fea5edb243314adfaa5193d5dd9014b8a9c2d01a362a57f"
+      "silence": "sema:Silence#mh:SHA-256:9cc2dd436d9e53c3b7a0190f8965ac21a5fc08ac40ade854e9af339d4a444100"
     }
   },
   "sema_layer": "Society",

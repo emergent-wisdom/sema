@@ -1,11 +1,11 @@
 {
   "handle": "Lossprint",
   "gloss": "Read a pattern in how several lossy renderings of one source differ in what they lose",
-  "mechanism": "The same source is rendered into several targets, such as languages, formats, modalities or audiences, each of which drops something; a single {{representation_swap}} becomes one of several. For each rendering, what it lost is listed against the source. The loss lists are then compared. A loss every rendering shares suggests something all the examined targets resist. A loss only one rendering shows suggests a blind spot of that rendering or its target. Losses that occur together suggest a structure in the source that those renderings drop as a unit. These are hypotheses about the renderings examined, not established limits of their targets. The finding is stated in terms of these differences, not in terms of what the renderings preserve.",
+  "mechanism": "Compare several renderings of one source, such as a translation, a diagram and an explanation for a different audience. A single {{representation_swap}} becomes one of several. List what each lost against the source, then compare the lists. Loss across all of them may reflect the targets or a shared habit of the renderer. A loss found only once may reflect that rendering or its target. Losses that recur together suggest that a structure was dropped as a unit. State the pattern in terms of these losses and keep their explanations tentative.",
   "invariants": [
     "Uses at least two renderings of the same source into different targets.",
     "Each rendering's losses are listed against the source, not against another rendering.",
-    "The reported pattern is stated as a relation between loss lists."
+    "The reported pattern is stated as a relation between loss lists. Any cause offered for it is marked as a hypothesis."
   ],
   "failure_modes": [
     "Invisible loss: something no rendering carried and nobody listed drops out of every comparison.",
@@ -20,17 +20,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Translate#31ed",
-      "Summarize#98db"
+      "Translate",
+      "Summarize"
     ],
-    "minted": "2026-10-05T20:03:20+02:00"
+    "minted": "2026-10-05T20:03:20+02:00",
+    "supersedes": [
+      "sema:Lossprint#mh:SHA-256:34c2067a057619d6d146ce794a720cb028da6b172ca93dc21efd19998729149b"
+    ],
+    "situations": [
+      "The poem's French, German and Spanish versions all miss something, but not the same thing.",
+      "What do a model's summary, diagram and simplified text each leave out of the paper?",
+      "We compared the versions with each other and missed what all of them omitted."
+    ]
   },
-  "sema_id": "sema:Lossprint#mh:SHA-256:34c2067a057619d6d146ce794a720cb028da6b172ca93dc21efd19998729149b",
-  "sema_ref": "Lossprint#34c2",
-  "sema_stub": "34c2",
+  "sema_id": "sema:Lossprint#mh:SHA-256:b43d7d577c59605b15f7f775328687ce63904f13c38426d9d606dd8872deb747",
+  "sema_ref": "Lossprint#b43d",
+  "sema_stub": "b43d",
   "dependencies": {
     "references": {
-      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e"
+      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:5dccbf65cdd401674ea5ccfe27db183bd9bf623eb8d2a3d071b3780803daebe8"
     }
   },
   "sema_layer": "Mind",

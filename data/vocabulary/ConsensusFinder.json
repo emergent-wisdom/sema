@@ -1,10 +1,11 @@
 {
   "handle": "ConsensusFinder",
-  "mechanism": "Macro for {{discover}}({{consensus}}). Instead of initiating a vote, the agent scans the network to identify pre-existing clusters of agreement or shared state. It optimizes coordination by surfacing natural alignment before attempting to manufacture it. It applies the {{discover}} primitive to locate {{consensus}} clusters, checking for {{resonate}} signals before triggering a formal {{quorum}}.",
+  "mechanism": "Use {{discover}} to locate existing agreement on a specified question within a stated scope and observation window. {{resonate}} can suggest candidates. Test their prior evidence against the declared criterion for {{consensus}}. A {{quorum}} count measures participation.",
   "gloss": "Discovering existing agreement",
   "invariants": [
-    "Passive Observation: Does not initiate new voting rounds.",
-    "Discovery: Returns existing consensus or Null."
+    "Do not initiate a round or solicit votes during discovery.",
+    "Return only agreement evidenced before the scan, for the matching question and group, or report none found in scope.",
+    "State when the agreement was evidenced. Do not return it as existing if later evidence in scope shows that it no longer meets the criterion."
   ],
   "_meta": {
     "tier": 2,
@@ -14,25 +15,31 @@
       "sema:ConsensusFinder#mh:SHA-256:c6fa491bb64048866873baff4398d1519ec3ac4fd40db0b1e281196c1482bcd9",
       "sema:ConsensusFinder#mh:SHA-256:980a543f6683878c7800e1d4db41bad49017a47f33b924a63e52e1115c7a06dd",
       "sema:ConsensusFinder#mh:SHA-256:d4066820a61095195d1231c4352b7559b0dcd495018a28e9c070018695da0bb7",
-      "sema:ConsensusFinder#mh:SHA-256:cbb7008c04a31f627c94eaeb135e9a14f7e57085fe84ae9941e49d3204ff5190"
+      "sema:ConsensusFinder#mh:SHA-256:cbb7008c04a31f627c94eaeb135e9a14f7e57085fe84ae9941e49d3204ff5190",
+      "sema:ConsensusFinder#mh:SHA-256:daada88daceb1f507db1e8c9ad04421a8d264d8d759c2275b82bf0da27b70f20"
     ],
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Has our family already settled on a holiday destination somewhere in the group chat?",
+      "An agent searches past threads for whether maintainers already agreed on this naming question.",
+      "Asking everyone whether they agreed turned into a fresh vote instead of finding past agreement."
     ]
   },
-  "sema_id": "sema:ConsensusFinder#mh:SHA-256:daada88daceb1f507db1e8c9ad04421a8d264d8d759c2275b82bf0da27b70f20",
-  "sema_ref": "ConsensusFinder#daad",
-  "sema_stub": "daad",
+  "sema_id": "sema:ConsensusFinder#mh:SHA-256:3826df25b9bdcae14298f66d1a8f90d6c55ad6c9e1e6c738d325d0b8bf8a2121",
+  "sema_ref": "ConsensusFinder#3826",
+  "sema_stub": "3826",
   "signature": [
     "Discover(Consensus)"
   ],
   "dependencies": {
     "references": {
-      "consensus": "sema:Consensus#mh:SHA-256:01ac4767cb432556d48461ff65dc553651ec559f28b7e438d55a292ea0c6106e",
-      "discover": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "resonate": "sema:Resonate#mh:SHA-256:786d8bf55b013d0405e49f2cab6a084e45fdc4507f7394fd6cff99354bc87aad"
+      "consensus": "sema:Consensus#mh:SHA-256:05a67c6442fbd8ed3b6850e195d03f6c39465b76a22a905c8bb2afdbf1f194f2",
+      "discover": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "resonate": "sema:Resonate#mh:SHA-256:f7ec092f449e538a3b31e991933c36897c21b144f9e4730c7dc2734798a7b61e"
     }
   },
   "sema_layer": "Society",

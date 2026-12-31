@@ -89,8 +89,9 @@ def repair_message(stale: list[dict]) -> str:
         "STALE sema ref(s) detected — definition drift.\n"
         + "\n".join(lines)
         + "\nDo not proceed on the drifted definition. Run sema_handshake on each "
-        "ref to confirm, then sema_resolve for the canonical definition (or "
-        "sema_pull if upstream moved). Re-issue the action with correct refs."
+        "ref. It says whether the ref is an older version of the word. Ask the "
+        "sender for the original card, or read the current one with sema_resolve "
+        "and agree on it before you send its ref."
     )
 
 

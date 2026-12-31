@@ -25,6 +25,27 @@ def load_module():
 CURRENT = {"PropheticQuorum": "91f6", "Lock": "abcd"}
 
 
+def test_local_card_anchors_follow_the_heading_but_historical_links_stay_fixed():
+    mod = load_module()
+    link = "[old](../../docs/manuals/vocabulary-design.md#propheticquorum912b)"
+    current = "[now](vocabulary-design.md#lockabcd)"
+    external = "[copy](https://example.org/vocabulary-design.md#lock1234)"
+    section = "[section](vocabulary-design.md#the-broad-use-test)"
+    pinned = f"{mod.PIN_OPEN}\n{link}\n{mod.PIN_CLOSE}\n"
+    text = f"{link} {current} {external} {section}\n{pinned}"
+    result, changes = mod.rewrite_doc(Path("verification/rattle/README.md"), text, CURRENT)
+    assert result == text.replace("propheticquorum912b", "propheticquorum91f6", 1)
+    assert changes == [("PropheticQuorum", "912b", "91f6")]
+    assert mod.rewrite_doc(Path("guide.md"), result, CURRENT) == (result, [])
+
+
+def test_manual_link_with_ambiguous_case_is_preserved():
+    mod = load_module()
+    text = "[Lock](../manuals/vocabulary-design.md#lock0000)"
+    current = {**CURRENT, "LOCK": "edcf"}
+    assert mod.rewrite_doc(Path("guide.md"), text, current) == (text, [])
+
+
 def test_stale_refs_are_rewritten():
     mod = load_module()
     text = "See `PropheticQuorum#912b` and `Lock#0000`.\n"

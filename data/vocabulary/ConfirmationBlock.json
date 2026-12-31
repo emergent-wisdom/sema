@@ -1,6 +1,6 @@
 {
   "handle": "ConfirmationBlock",
-  "mechanism": "Disconfirmation Seek: After forming hypothesis, ask: \"What evidence would prove me WRONG?\" Actively search for that evidence. Weight disconfirming evidence fairly (don't explain it away). If you can't imagine what would change your mind, belief is not rational. It enforces a pause state until active search has exhausted reasonable counter-evidence.",
+  "mechanism": "Pause after forming a {{hypothesis}}. Identify evidence against it and actively search for that evidence. Evaluate the findings on their merits. Record whether the search reached the required count or timed out and what remains unresolved.",
   "gloss": "Active search for contradictory evidence",
   "failure_modes": [
     "Performative Doubt: Generating weak counter-evidence just to tick the box, without genuine intent to falsify."
@@ -9,19 +9,19 @@
     "The {{hypothesis}} names at least one observation that would tell against it.",
     "Disconfirming evidence is weighted on its merits, not discounted for being disconfirming.",
     "Evidence is independently verifiable.",
-    "Releases only once `disconfirmations_required` is met or `timeout` expires."
+    "Start the search before releasing. Release only after disconfirmations_required distinct findings against the {{hypothesis}} or timeout. Release ends the pause and supplies no support for the {{hypothesis}} by either route."
   ],
   "parameters": [
     {
       "name": "disconfirmations_required",
       "type": "Integer",
-      "range": "[1, 100]",
+      "range": "positive integers",
       "description": "Counter-evidence instances required before the block releases."
     },
     {
       "name": "timeout",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "> 0",
       "description": "Longest the search for disconfirming evidence may run before the block releases."
     }
   ],
@@ -34,19 +34,25 @@
     ],
     "supersedes": [
       "sema:ConfirmationBlock#mh:SHA-256:3daea9633d69418a61fe6cca9416ab47156bef6d7b594a2c7be753b06205dadf",
-      "sema:ConfirmationBlock#mh:SHA-256:dc3f1d88759b024b4b5730dada9c5586759b31503d5d1dd779ca24b9fcff5c07"
+      "sema:ConfirmationBlock#mh:SHA-256:dc3f1d88759b024b4b5730dada9c5586759b31503d5d1dd779ca24b9fcff5c07",
+      "sema:ConfirmationBlock#mh:SHA-256:dbe2e2c1125c1fe51410b304f52aaee60b477a4bd36f9a20f14463be0c9482e2"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "I'm sure this house is perfect, so what evidence would prove me wrong?",
+      "The debugging agent settled on a cause without looking for evidence against it.",
+      "We listed a few weak objections to our theory just to tick the box."
     ]
   },
-  "sema_id": "sema:ConfirmationBlock#mh:SHA-256:dbe2e2c1125c1fe51410b304f52aaee60b477a4bd36f9a20f14463be0c9482e2",
-  "sema_ref": "ConfirmationBlock#dbe2",
-  "sema_stub": "dbe2",
+  "sema_id": "sema:ConfirmationBlock#mh:SHA-256:d73e08c2cefebab39a98d956fc2bd602ccfe646a03ad37963cbc248c51ef11c2",
+  "sema_ref": "ConfirmationBlock#d73e",
+  "sema_stub": "d73e",
   "dependencies": {
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
   "sema_layer": "Mind",

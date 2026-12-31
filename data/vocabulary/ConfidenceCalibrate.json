@@ -1,27 +1,28 @@
 {
   "handle": "ConfidenceCalibrate",
-  "mechanism": "Track Record Alignment: For claims rated 70% confident, ~70% should be true. Track predictions vs outcomes. If 90% claims are right only 60% of time, you are overconfident\u2014widen uncertainty. If 90% claims are right 99% of time, you are underconfident\u2014tighten. It adjusts the internal probability model using {{bayes_update}} on historical accuracy data, ensuring {{base_rate_include}} is respected.",
+  "mechanism": "Compare recorded forecasts with observed outcomes and adjust the confidence mapping. A method can use {{base_rate_include}} and {{bayes_update}}. Declare the evaluation records and binning. Compute expected calibration error as the weighted mean of the absolute gaps between mean confidence and observed success frequency in nonempty bins. Weight each bin by its number of predictions.",
   "gloss": "Aligning subjective confidence with objective frequency",
   "failure_modes": [
     "Over-correction: the {{agent}} becomes under-confident to avoid being wrong, refusing to act on strong signals.",
-    "Thin record: calibrating across `bin_count` bins on too few predictions fits noise, not bias."
+    "Thin record: calibrating across `bin_count` bins on too few predictions fits noise, not bias.",
+    "Mapping every forecast to the same overall success rate can meet the error target while erasing the difference between strong and weak forecasts."
   ],
   "invariants": [
     "Calibrates against a recorded track record of predictions and their outcomes.",
-    "Expected calibration error stays within `calibration_target`.",
-    "The adjusted confidence-to-frequency mapping is monotonic non-decreasing."
+    "Claim the error target is met only when expected calibration error of the adjusted confidence on the declared nonempty evaluation set is at most calibration_target. State whether any of those records were used to fit the adjustment.",
+    "Adjusted confidence is a nondecreasing function of input confidence."
   ],
   "parameters": [
     {
       "name": "bin_count",
       "type": "Integer",
-      "range": "[5, 20]",
+      "range": "positive integers",
       "description": "Resolution of calibration measurement"
     },
     {
       "name": "calibration_target",
       "type": "Float",
-      "range": "[0.02, 0.15]",
+      "range": "[0, 1]",
       "description": "Max expected calibration error, ECE"
     }
   ],
@@ -32,24 +33,30 @@
       "sema:ConfidenceCalibrate#mh:SHA-256:0ae5f1a670925e132d49a7d8fd9abc773a598b53dbd0cb734d8081d23e5cdc60",
       "sema:ConfidenceCalibrate#mh:SHA-256:7b1a65d6e8cf7c3b9a796eda44de5cd87a557ea5286586c62a154555572d75af",
       "sema:ConfidenceCalibrate#mh:SHA-256:2145c5873b279328a11295f73c44fe0953b563304f90855ba7e87dea27ab1c91",
-      "sema:ConfidenceCalibrate#mh:SHA-256:b67f7a783230af47e31671db599009496efef1eeb4c1751f83a5e3677be8b5ca"
+      "sema:ConfidenceCalibrate#mh:SHA-256:b67f7a783230af47e31671db599009496efef1eeb4c1751f83a5e3677be8b5ca",
+      "sema:ConfidenceCalibrate#mh:SHA-256:e3570290d420b5bf59848ccc1d269530bbb3124b2e1a4583e62dc2a901ab16ac"
     ],
     "path": [
       "Mind",
       "Inference"
     ],
     "related": [
-      "Certaintyclap#5dcc"
+      "Certaintyclap"
+    ],
+    "situations": [
+      "When I say I'm ninety percent sure, am I right nine times in ten?",
+      "The classifier reports high certainty, but its past accuracy is much lower.",
+      "After being corrected for overconfidence, the forecaster now hedges even on strong signals."
     ]
   },
-  "sema_id": "sema:ConfidenceCalibrate#mh:SHA-256:e3570290d420b5bf59848ccc1d269530bbb3124b2e1a4583e62dc2a901ab16ac",
-  "sema_ref": "ConfidenceCalibrate#e357",
-  "sema_stub": "e357",
+  "sema_id": "sema:ConfidenceCalibrate#mh:SHA-256:ef9adb82574dc54ae091162a195a8fdc6e7277b7f8f9f8a25790bfe8909797fe",
+  "sema_ref": "ConfidenceCalibrate#ef9a",
+  "sema_stub": "ef9a",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569",
-      "bayes_update": "sema:BayesUpdate#mh:SHA-256:865637baf030de8ee9babd2a2fdddbf68d99353516aa86eef07cf6bc1e8a5d38"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "bayes_update": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2"
     }
   },
   "sema_layer": "Mind",

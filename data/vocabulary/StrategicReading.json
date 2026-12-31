@@ -1,23 +1,23 @@
 {
   "handle": "StrategicReading",
-  "mechanism": "Non-linear Information Retrieval Heuristic. {{agent}} treats documents as random-access databases rather than linear streams. It builds a structural map first ({{tree}}), identifies high-entropy sections (Abstract/Conclusion), and selectively loads only the relevant chunks. Utilizes {{compute_budget}}.",
-  "gloss": "Navigate like a researcher, not linearly",
+  "mechanism": "An {{agent}} maps the structure, for example as a {{tree}}, then selects sections relevant to the question. Apply any {{compute_budget}} separately from the volume limit.",
+  "gloss": "Map the material before reading selectively under a budget",
   "failure_modes": [
     "{{context}} Overflow: Loading entire documents saturates memory, displacing instructions.",
     "Linear {{cognitive_bias}}: Reading irrelevant introductions while missing key results buried in appendices.",
     "Fragmented {{context}}: Jumping too aggressively leads to missing critical connective logic."
   ],
   "invariants": [
-    "Budget Awareness: Read volume must be < 10% of total document size unless DeepRead approved.",
-    "Structure First: Must execute `doc_get_tree` or `outline` before reading body content."
+    "Before reading a fraction at or above read_threshold, obtain approval for a deeper read from the authority over the reading budget. A reader solely responsible for that budget records the decision and its reason. Count unique body units and measure the total on the same basis.",
+    "Consult or build a structural map before the first targeted body read."
   ],
   "preconditions": [
     "Large document identified",
     "Specific information goal defined"
   ],
   "postconditions": [
-    "Relevant sections extracted",
-    "Remainder of document remains unloaded"
+    "Report the relevant passages found or that the search found none.",
+    "Identify the scope actually read and any portion left unexamined."
   ],
   "parameters": [
     {
@@ -31,6 +31,12 @@
       "type": "Enum",
       "range": "{Survey, DeepDive, Needle}",
       "description": "Default: Survey"
+    },
+    {
+      "name": "read_threshold",
+      "type": "Probability",
+      "range": "(0, 1]",
+      "description": "Fraction of the body at which a deeper read needs approval or, for a reader working on its own account, a recorded decision. Default 0.1."
     }
   ],
   "_meta": {
@@ -39,23 +45,29 @@
     "supersedes": [
       "sema:StrategicReading#mh:SHA-256:ef9282eb9e5d243105ed2f8016102f7653d1a9f3abc2215f08642695fa2a33bf",
       "sema:StrategicReading#mh:SHA-256:b6bf1e7c8713db8a84b5f3947aa28a3511d5bccfe29004c891e958c3f1345e98",
-      "sema:StrategicReading#mh:SHA-256:1790c7c097b39837089025ff6056a9ca3ffb0ad53473b82faee983a071761d47"
+      "sema:StrategicReading#mh:SHA-256:1790c7c097b39837089025ff6056a9ca3ffb0ad53473b82faee983a071761d47",
+      "sema:StrategicReading#mh:SHA-256:b5d55501ddb51aa919170851ca51a337ae3b7bb29fd941190db809487e2b028c"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I have one hour and a six-hundred-page report, so which chapters matter?",
+      "The agent loaded the whole codebase and forgot its original instructions.",
+      "I read every introduction and missed the key result buried in an appendix."
     ]
   },
-  "sema_ref": "StrategicReading#b5d5",
-  "sema_id": "sema:StrategicReading#mh:SHA-256:b5d55501ddb51aa919170851ca51a337ae3b7bb29fd941190db809487e2b028c",
-  "sema_stub": "b5d5",
+  "sema_ref": "StrategicReading#1a60",
+  "sema_id": "sema:StrategicReading#mh:SHA-256:1a60438bb1148ba0656d20ae39a5c74c3b33235ce60253401e8cca4a21890ec7",
+  "sema_stub": "1a60",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

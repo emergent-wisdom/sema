@@ -26,38 +26,52 @@
             "type": "number"
           }
         },
-        "description": "Valid output range"
+        "description": "Inclusive numeric endpoints of the output. A missing endpoint declares the output unbounded on that side. An empty object declares it unbounded in both directions."
       },
       "logic": {
         "type": "string",
         "description": "Description or reference to scoring logic"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "higher_preferred",
+          "lower_preferred"
+        ],
+        "description": "Which end of the output is preferred. Omission means the function declares no preference."
       }
     }
   },
-  "mechanism": "A deterministic logical unit that maps an input artifact to a scalar {{value}} (Score). Encapsulates ranking and evaluation criteria as a first-class Noun, so callers can pass the scoring logic as an input rather than embed it inline in their own mechanism.",
+  "mechanism": "A deterministic unit that encapsulates ranking or evaluation criteria and maps an input artifact to a scalar {{value}}. Callers can pass it as an input to another mechanism.",
   "gloss": "Deterministic valuation logic",
   "invariants": [
     "Determinism: same input always yields the same score.",
-    "Output falls within the declared `output_range`."
+    "Output satisfies every declared inclusive bound in output_range. If both are present the minimum is at most the maximum."
   ],
-  "sema_id": "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50",
-  "sema_ref": "ScoringFunction#c604",
-  "sema_stub": "c604",
+  "sema_id": "sema:ScoringFunction#mh:SHA-256:fcf1638b7fa020021dc0f9ecdecc549659da9563d7975bb819ba0b1ecd8f7709",
+  "sema_ref": "ScoringFunction#fcf1",
+  "sema_stub": "fcf1",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:ScoringFunction#mh:SHA-256:3de5b5abe572e4e8cd6c0d4ecc55889fd157f66fdab01b399c0eae0cbca0a99d",
-      "sema:ScoringFunction#mh:SHA-256:932eb89612c9b1e99ca1d6d66adf15bd8544505bc46059da946cb71aa52e23ec"
+      "sema:ScoringFunction#mh:SHA-256:932eb89612c9b1e99ca1d6d66adf15bd8544505bc46059da946cb71aa52e23ec",
+      "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The baking contest needs a fixed formula that turns each cake into one number.",
+      "A search pipeline needs a swappable, repeatable way to put a number on each result.",
+      "The same submission got a different number when we ran the evaluator again."
     ]
   },
   "dependencies": {
     "references": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

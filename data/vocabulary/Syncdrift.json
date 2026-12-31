@@ -4,7 +4,7 @@
   "mechanism": "Related activities keep their individual operation while their timing changes relative to one another, so interactions that met their timing requirements increasingly arrive too early, too late or in an incompatible sequence. There must have been a working temporal relation that coordination depends on; different rhythms that keep fitting together, for example through a buffer, are not an instance.",
   "invariants": [
     "There was a working temporal relation between the activities, and coordination depends on it.",
-    "That relation drifts over the interval considered."
+    "Over the interval considered, the activities' relative timing shifts and their interactions increasingly miss the timing that coordination needs."
   ],
   "failure_modes": [
     "Parts read as whole: each part operating correctly is taken to show that coordination is healthy.",
@@ -21,11 +21,19 @@
       "Linkfade",
       "EbbFlowSync"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Syncdrift#mh:SHA-256:8e74226c455035003bc87733495f52bc0f5e4d631be9a178892b43b7c217081d"
+    ],
+    "situations": [
+      "Each musician plays well alone, but we are slowly sliding apart.",
+      "The nightly export now finishes after the report that needs it has started.",
+      "Every department is on schedule, yet deliveries increasingly arrive before anyone can unload them."
+    ]
   },
-  "sema_id": "sema:Syncdrift#mh:SHA-256:8e74226c455035003bc87733495f52bc0f5e4d631be9a178892b43b7c217081d",
-  "sema_ref": "Syncdrift#8e74",
-  "sema_stub": "8e74",
+  "sema_id": "sema:Syncdrift#mh:SHA-256:39ffa777cef5f7ce162dc6cdf254dd1f6d4cc3b022f19711b745c142fc77d19d",
+  "sema_ref": "Syncdrift#39ff",
+  "sema_stub": "39ff",
   "sema_layer": "Physics",
   "sema_category": "Dynamics"
 }

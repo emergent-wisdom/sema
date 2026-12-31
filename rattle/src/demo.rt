@@ -1,0 +1,100 @@
+#![dialect(Rust)]
+
+// Exercise the same parser, typed input checks, routing, compiled predicates
+// and scope reports as a real agent. Run without a Rust supervisor or signer.
+use crate::json::{parse, Value};
+use crate::session::Session;
+use crate::{catalog, coverage, dispatch, evaluate, field, find, identity, say};
+
+fn replay(skills: bool) -> Result<(), String> {
+    let state = Session::open(skills, None)?;
+    let (path, expected) = if skills {
+        ("agent-skills-examples.jsonl", dispatch::SKILLS_EXAMPLES)
+    } else {
+        ("bootstrap-examples.jsonl", dispatch::BOOTSTRAP_EXAMPLES)
+    };
+    let source = catalog::read(path)?;
+    if identity::sha256(source.as_bytes()) != expected {
+        return Err(format!("Example digest mismatch for {}", path));
+    }
+    let mut positive = vec![false; state.rows.len()];
+    let mut negative = vec![false; state.rows.len()];
+    let alone: Vec<usize> = Vec::new();
+    for line in source.lines() {
+        let case = parse(line).ok_or("Malformed example")?;
+        let name = field(&case, "ref");
+        let id = find(name, &state.rows).ok_or("Unknown example card")?;
+        let Some(Value::Bool(want)) = case.get("expected") else {
+            return Err("Missing expected verdict".to_string());
+        };
+        let report = evaluate(&state, id, &case, &alone)?;
+        let result = parse(&report).ok_or("Invalid check response")?;
+        if !matches!(result.get("predicate_result"), Some(Value::Bool(got)) if *got == *want) {
+            return Err(format!(
+                "Unexpected {} result for {}",
+                catalog::name(skills),
+                name
+            ));
+        }
+        if *want {
+            positive[id] = true;
+        } else {
+            negative[id] = true;
+        }
+    }
+    for i in 0..state.rows.len() {
+        if !positive[i] || !negative[i] {
+            return Err(format!(
+                "Missing example for {}",
+                field(&state.rows[i], "handle")
+            ));
+        }
+    }
+    say(&format!(
+        "{}   {} rules, {} examples matched.",
+        catalog::name(skills),
+        state.rows.len(),
+        state.rows.len() * 2
+    ))?;
+    if skills {
+        let id = find("BehaviorTestSlices", &state.rows).ok_or("Missing demonstration skill")?;
+        let counts = coverage::summary(&state, id);
+        say(&format!(
+            "  BehaviorTestSlices    {} partial clauses. Check where the expected result came from.",
+            counts.get("partial").ok_or("Missing partial count")?.encode()
+        ))?;
+    } else {
+        say("  EffectBarrier accepts four established effects out of four and rejects three.")?;
+        say("  How much of each definition does its rule cover?")?;
+        for name in ["EffectBarrier", "Brakefade", "FractalIntelligence"] {
+            let id = find(name, &state.rows).ok_or("Missing demonstration card")?;
+            let counts = coverage::summary(&state, id);
+            say(&format!(
+                "    {}    {} checked, {} partial, {} unchecked",
+                name,
+                counts
+                    .get("checked")
+                    .ok_or("Missing checked count")?
+                    .encode(),
+                counts
+                    .get("partial")
+                    .ok_or("Missing partial count")?
+                    .encode(),
+                counts
+                    .get("unchecked")
+                    .ok_or("Missing unchecked count")?
+                    .encode()
+            ))?;
+        }
+    }
+    Ok(())
+}
+
+pub fn run(skills_only: bool) -> Result<(), String> {
+    say("Sema for Rattle   ·   Local rule replay")?;
+    if !skills_only {
+        replay(false)?;
+    }
+    replay(true)?;
+    say("These are example inputs. Signed observations require a verifier and a local policy.")
+}

@@ -1,23 +1,23 @@
 {
   "handle": "CognitiveEcho",
-  "mechanism": "Variance-Based Effort Estimation: {{agent}} runs N rapid, low-fidelity simulations of the task. If outcomes diverge significantly, it triggers decomposition. Ping the problem before solving it. High variance in simulation implies hidden complexity. Process: (1) Generate N quick solution sketches, (2) Measure outcome variance, (3) If variance > threshold, decompose; else execute simplest solution.",
+  "mechanism": "An {{agent}} makes several low-cost sketches of the same task, optionally by {{simulation}}. Measure outcome variance as a {{signal}} for whether to decompose the task or try the simplest candidate.",
   "gloss": "Estimating difficulty via simulation variance",
   "failure_modes": [
     "Correlated Hallucination: All simulations are wrong in the exact same way (low variance, high error).",
     "The simulation model might be too simple to catch edge cases (false negative).",
     "{{simulation}} cost may exceed just trying the task for truly simple problems.",
-    "Sample count is arbitrary - tuning required."
+    "Too few sketches give an unstable estimate of variability."
   ],
   "invariants": [
-    "Delay does not exceed short-term memory bounds",
-    "Echo content matches input semantic hash"
+    "Use the planned number of comparable sketches, at least two, for one task. Let something that could change the outcome differ between them, such as sampling, assumptions or method.",
+    "Choose decomposition when the measured variance exceeds the threshold. Otherwise select the simplest candidate."
   ],
   "preconditions": [
-    "Feedback loop enabled",
-    "Input signal"
+    "Define an outcome measure and variance rule on a common scale for the task.",
+    "Declare the sample count and threshold before observing outcomes."
   ],
   "postconditions": [
-    "{{signal}} amplified or validated"
+    "Record the measured variance, any attempted sketch that gave no usable outcome and the selected course."
   ],
   "_meta": {
     "tier": 1,
@@ -28,21 +28,41 @@
     "supersedes": [
       "sema:CognitiveEcho#mh:SHA-256:4a95eb01f8da6218a9e6a63ab78128286771cc9cc9e9f9716892177fa3af3758",
       "sema:CognitiveEcho#mh:SHA-256:ae14cdfccac0833037b3e3efed7c259cac9f4cbb3aa2c0279ffd6fb546b668b8",
-      "sema:CognitiveEcho#mh:SHA-256:9e10b92d9178aa5933b360f02fd1a7783328f042f9d190df36863e9701a943ed"
+      "sema:CognitiveEcho#mh:SHA-256:9e10b92d9178aa5933b360f02fd1a7783328f042f9d190df36863e9701a943ed",
+      "sema:CognitiveEcho#mh:SHA-256:c84c09c719fa97e50268c901a737cf5812e92cfe9d8f81b69d4a5e511d565954"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "My rough plans for this repair all disagree, so is it harder than it looks?",
+      "Should the agent split this problem up, given how much its quick draft answers differ?",
+      "All the quick trial runs agreed, so the task seemed easy, but all were wrong."
     ]
   },
-  "sema_id": "sema:CognitiveEcho#mh:SHA-256:c84c09c719fa97e50268c901a737cf5812e92cfe9d8f81b69d4a5e511d565954",
-  "sema_ref": "CognitiveEcho#c84c",
-  "sema_stub": "c84c",
+  "sema_id": "sema:CognitiveEcho#mh:SHA-256:d833fd460db2d796af6d3c3d8196a2bef336a27378092543347c84d5c050842f",
+  "sema_ref": "CognitiveEcho#d833",
+  "sema_stub": "d833",
+  "parameters": [
+    {
+      "name": "sample_count",
+      "type": "Integer",
+      "range": "integers at least 2",
+      "description": "Number of sketches to compare."
+    },
+    {
+      "name": "threshold",
+      "type": "Float",
+      "range": "nonnegative numbers",
+      "description": "Variance above which the task is decomposed."
+    }
+  ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f"
     }
   },
   "sema_layer": "Mind",

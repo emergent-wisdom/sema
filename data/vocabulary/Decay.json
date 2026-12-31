@@ -1,26 +1,28 @@
 {
   "handle": "Decay",
-  "mechanism": "Gradual attenuation: without reinforcement, {{value}} V decreases over time. `half_life` determines the rate. Reinforcement resets or boosts V. V descends to `floor_value` and stops there; reaching the floor triggers a {{state}} change, and removal only where the floor is zero.",
-  "gloss": "Automatic expiration of stale state",
+  "mechanism": "Without reinforcement a nonnegative quantity V, such as a priority {{value}}, decreases under the stated time law down to floor_value. Apply half_life for a halving schedule. Reinforcement can slow, reset or increase the value. Declare any rounding and any {{state}} change, including removal, triggered by reaching the floor.",
+  "gloss": "Time-based attenuation of an unreinforced quantity",
   "failure_modes": [
-    "Unreachable removal: `floor_value` is above zero, so V never reaches zero and a removal trigger set at zero never fires."
+    "Exact decay may never reach a removal threshold, including a positive exponential approaching zero.",
+    "Rounding can return the previous value at every update and hold V above its floor."
   ],
   "invariants": [
-    "Monotone absent reinforcement: V does not increase unless reinforced.",
-    "V never descends below `floor_value`."
+    "Without reinforcement V does not increase.",
+    "Above floor_value, the stated law lowers V within some finite interval without reinforcement, before rounding.",
+    "V stays at or above floor_value."
   ],
   "parameters": [
     {
       "name": "floor_value",
       "type": "Float",
-      "range": "[0.0, 0.5]",
-      "description": "Minimum value, never decays below"
+      "range": ">= 0",
+      "description": "Minimum in the units of the decaying quantity."
     },
     {
       "name": "half_life",
       "type": "Duration",
-      "range": "[1min, 30d]",
-      "description": "Time for value to halve"
+      "range": "> 0 when applicable",
+      "description": "Time to halve the quantity under a halving schedule before applying the floor."
     }
   ],
   "_meta": {
@@ -31,20 +33,26 @@
     "ring": 0,
     "supersedes": [
       "sema:Decay#mh:SHA-256:a1d4b9d5a517a5a8e942a9bedaafdd004b3d7d5bf2e02bd4018af16350bb64f0",
-      "sema:Decay#mh:SHA-256:ed25c7d3a502881dbdd455802f3c1d3581c2514f263d5339bc4e56221416b552"
+      "sema:Decay#mh:SHA-256:ed25c7d3a502881dbdd455802f3c1d3581c2514f263d5339bc4e56221416b552",
+      "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
     ],
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "situations": [
+      "Vocabulary I don't practise fades a little more each week.",
+      "Old memories in the agent's store should matter less unless they're used again.",
+      "Rounding keeps the stale item's score stuck just above the removal cutoff."
     ]
   },
-  "sema_id": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-  "sema_ref": "Decay#482b",
-  "sema_stub": "482b",
+  "sema_id": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+  "sema_ref": "Decay#3eb7",
+  "sema_stub": "3eb7",
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Physics",

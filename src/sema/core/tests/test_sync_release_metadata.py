@@ -1,7 +1,8 @@
-"""Regression tests for the MCP Registry's pinned launch recipe."""
+"""Regression tests for the pinned launch recipes of the MCP Registry and the plugin."""
 
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -41,6 +42,46 @@ def write_server_metadata(module, requirement, version="0.5.4"):
     }
     module.SERVER_JSON.write_text(json.dumps(data, indent=2) + "\n")
     return data
+
+
+def test_check_reports_all_drift_without_repairing_it(metadata_module, tmp_path, monkeypatch):
+    module = metadata_module
+    files = {
+        "PYTHON_INIT": '__version__ = "0.5.4"\n',
+        "MCP_INIT": '__version__ = "0.5.4"\n',
+        "PLUGIN_JSON": json.dumps(
+            {
+                "version": "0.5.4",
+                "mcpServers": {
+                    "sema": {
+                        "command": "uvx",
+                        "args": ["--from", "semahash[mcp]==0.5.4", "sema", "mcp"],
+                    }
+                },
+            }
+        ),
+        "UV_LOCK": '[[package]]\nname = "semahash"\nversion = "0.5.4"\n',
+    }
+    for key, text in files.items():
+        path = tmp_path / key
+        path.write_text(text)
+        monkeypatch.setattr(module, key, path)
+    write_server_metadata(module, "semahash[mcp]==0.5.4")
+    monkeypatch.setattr(module, "read_pyproject_version", lambda: "0.5.5")
+    monkeypatch.setattr(module, "read_pattern_count", lambda _: 457)
+    before = {p: p.read_bytes() for p in tmp_path.iterdir()}
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py", "--check"])
+    assert module.main() == 1
+    assert module.main() == 1
+    assert {p: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py"])
+    assert module.main() == 0
+    assert all(p.read_bytes() != content for p, content in before.items())
+    plugin = json.loads(module.PLUGIN_JSON.read_text())
+    assert plugin["mcpServers"]["sema"]["args"][1] == "semahash[mcp]==0.5.5"
+    monkeypatch.setattr(sys, "argv", ["sync_release_metadata.py", "--check"])
+    assert module.main() == 0
 
 
 @pytest.mark.parametrize("requirement", ["semahash", "semahash==0.5.4"])

@@ -13,7 +13,7 @@
   ],
   "_meta": {
     "path": [
-      "Society",
+      "Infrastructure",
       "Dynamics"
     ],
     "ring": 2,
@@ -24,11 +24,16 @@
       "Localhinge",
       "Ripplelag"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "situations": [
+      "Teachers have moved on to new methods while the school's exam rules barely changed.",
+      "Apps evolve weekly on a platform interface that changes yearly, and the fit is straining.",
+      "Everyone blames the slow standards body, when the real problem is its mismatched pace with practice."
+    ]
   },
   "sema_id": "sema:Scaleasynchrony#mh:SHA-256:2db649cfd9fef654fbd5200d6b30725168e10f73358cfe399462eddd8dfd752a",
   "sema_ref": "Scaleasynchrony#2db6",
   "sema_stub": "2db6",
-  "sema_layer": "Society",
+  "sema_layer": "Infrastructure",
   "sema_category": "Dynamics"
 }

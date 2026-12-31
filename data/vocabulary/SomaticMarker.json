@@ -1,37 +1,45 @@
 {
   "handle": "SomaticMarker",
-  "mechanism": "A 'gut feeling' signal derived from system health metrics (memory pressure, API errors, token budget). High stress generates a negative marker that inhibits action initiation. Utilizes {{task}}.",
+  "mechanism": "Derive a stress {{signal}} from current health indicators such as remaining memory or error rate. Use it to inhibit starting a {{task}} under high stress.",
   "gloss": "System health acting as an inhibitory emotion",
   "invariants": [
-    "Inhibition {{correlation}}: Action probability inversely proportional to stress",
-    "Inhibition: High Stress Score MUST reduce Action Probability",
-    "{{signal}} Freshness: Marker reflects current state, not historical average"
+    "Define the stress measure and the criterion for high stress.",
+    "For a comparable opportunity to act, a high-stress marker reduces the propensity to initiate relative to the unmarked case, before any override.",
+    "Use observations meeting the declared freshness criterion. When none is available, mark stress as unknown."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:Proprioception#mh:SHA-256:7077e82ffba5764e9f936de5cb95b3e13cf121c79c403ec91eac8cab727ed6fd"
+      "Proprioception"
     ],
     "ring": 2,
     "supersedes": [
       "sema:SomaticMarker#mh:SHA-256:84e40c489b6061eec580753f3fea907d8b401883679a3d54d274e23f742a1e62",
-      "sema:SomaticMarker#mh:SHA-256:5407ee6cd23a39146580474a840ef33416d5b61a1e7f9be6ad2896179a1ff74e"
+      "sema:SomaticMarker#mh:SHA-256:5407ee6cd23a39146580474a840ef33416d5b61a1e7f9be6ad2896179a1ff74e",
+      "sema:SomaticMarker#mh:SHA-256:25c9f71e623cfc2114e71c853ddea757abbfc319880ab654d2b875feec99973a"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Strategy"
+    ],
+    "situations": [
+      "I'm exhausted, and that feeling should make me hesitate before taking on another commitment.",
+      "With memory nearly full and errors climbing, the agent should be reluctant to start new work.",
+      "The overloaded server refused the cleanup job that would have relieved the overload."
     ]
   },
-  "sema_id": "sema:SomaticMarker#mh:SHA-256:25c9f71e623cfc2114e71c853ddea757abbfc319880ab654d2b875feec99973a",
-  "sema_ref": "SomaticMarker#25c9",
-  "sema_stub": "25c9",
+  "sema_id": "sema:SomaticMarker#mh:SHA-256:2e891db39615173e73b38b4deb6da6450ac3fbf5b2d56a21f478cded59e96c97",
+  "sema_ref": "SomaticMarker#2e89",
+  "sema_stub": "2e89",
+  "failure_modes": [
+    "The marker inhibits a task that would relieve the stress, so the high-stress state persists."
+  ],
   "dependencies": {
     "references": {
-      "correlation": "sema:Correlation#mh:SHA-256:3bd8ecb518efc816c4c986e434afb9b2c3d3801b8099e008c15b70e305bd3043",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
 }

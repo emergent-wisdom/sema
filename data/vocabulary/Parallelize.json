@@ -1,22 +1,23 @@
 {
   "handle": "Parallelize",
-  "mechanism": "Runs multiple LLM calls simultaneously and aggregates results. Two modes: Sectioning (split {{task}} into independent subtasks, run in {{parallel}}, merge) and Voting (run same {{task}} multiple times, {{aggregate}} via majority {{mode}} or selection). Trades compute cost for speed and/or confidence. It spawns concurrent execution threads and employs {{aggregate}} to unify the results into a final {{result}}.",
-  "gloss": "Run subtasks simultaneously and aggregate",
+  "mechanism": "Split a {{task}} into independent subtasks or replicate it for multiple attempts. Specify the merge rule and expected outputs before running the branches in {{parallel}}. Combine the outcomes into a {{result}}. For numeric summaries one option is {{aggregate}}.",
+  "gloss": "Run work concurrently and combine the outcomes",
   "failure_modes": [
     "Merge Conflicts: {{parallel}} outputs are incompatible and can't be combined.",
     "Unanimous Wrong: All parallel paths make the same error.",
-    "Aggregation {{cognitive_bias}}: Merge {{strategy}} systematically favors certain outputs."
+    "Aggregation {{cognitive_bias}}: Merge {{strategy}} systematically favors certain outputs.",
+    "Repeated Effects: replicating a {{task}} that changes the outside world makes the change once per attempt."
   ],
   "invariants": [
-    "Independence: no subtask reads another subtask's output.",
+    "Independence: no subtask reads another subtask's output or alters its inputs or results.",
     "Aggregation is chosen before fan-out, and subtasks are shaped to produce outputs it accepts."
   ],
   "preconditions": [
-    "Batch of tasks",
-    "Multiple workers"
+    "A task can be split or replicated into at least two attempts.",
+    "The executor supports concurrent attempts."
   ],
   "postconditions": [
-    "All results aggregated, or the unaggregatable ones reported as such"
+    "The combined {{result}} accounts for every subtask and names any whose output is missing or could not be combined."
   ],
   "_meta": {
     "tier": 1,
@@ -25,33 +26,37 @@
       "sema:Parallelize#mh:SHA-256:d6b4208180c697dc25cab65f9b3ed028aeb1beb6f871adf615266d9b5eaf5391",
       "sema:Parallelize#mh:SHA-256:f2bb19914f4cd3913989e6ca37275db8c50b7af50b4733184cf07fabca4a66bf",
       "sema:Parallelize#mh:SHA-256:5b4bc9d0ea71c6b181cb02a81dd64c7767e5ccbd0769277ce5a841fe5c2c9b0d",
-      "sema:Parallelize#mh:SHA-256:c1c795defd6f4f9cab2823cf832ae91f5f0651bef082108bb494047d91be04a1"
+      "sema:Parallelize#mh:SHA-256:c1c795defd6f4f9cab2823cf832ae91f5f0651bef082108bb494047d91be04a1",
+      "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Four friends each research one city, then we combine notes into one itinerary.",
+      "This large document could be split among several agents and their summaries merged.",
+      "The workers finished separately, but their outputs came back in formats that don't fit together."
     ]
   },
-  "sema_id": "sema:Parallelize#mh:SHA-256:53a54fc8c6c719497cade703e7153f188faf393a54259d62079ea3a38b5092fd",
-  "sema_ref": "Parallelize#53a5",
-  "sema_stub": "53a5",
+  "sema_id": "sema:Parallelize#mh:SHA-256:9353e208aee4cd200e5ecbd487ff76bf46be3031c93dc497c9aa2d1241035be6",
+  "sema_ref": "Parallelize#9353",
+  "sema_stub": "9353",
   "signature": [
-    "Parallel(Task)",
-    "Aggregate(Result)"
+    "Parallel(Task)"
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21"
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf"
     },
     "references": {
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-      "parallel": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef"
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea"
     }
   },
   "sema_layer": "Mind",

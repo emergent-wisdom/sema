@@ -1,43 +1,48 @@
 {
   "handle": "ChainOfThought",
-  "mechanism": "The canonical implementation of sequential reasoning. Instantiates the '{{think}}' primitive with a linear '{{chain}}' {{topology}}. Elicits a step-by-step derivation of the answer to improve accuracy and transparency. It implements the {{think}} primitive as a linear {{chain}}, optionally invoking {{step_back}} or {{reflexion}} to self-correct during the derivation.",
+  "mechanism": "Apply {{think}} with a linear {{chain}} {{topology}}. Derive the answer step by step and state it after the steps. The derivation may invoke {{step_back}} or {{reflexion}} to correct itself, with each revision entering the chain as a later step.",
   "gloss": "Step-by-step reasoning (Macro for Think(Chain))",
   "invariants": [
-    "Reasoning before answer: intermediate steps precede the final conclusion.",
+    "The stated answer follows the derivation and matches its conclusion.",
     "Steps form a single linear chain; the topology does not branch."
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "ProgramOfThought",
       "ReAct"
     ],
     "ring": 2,
     "supersedes": [
       "sema:ChainOfThought#mh:SHA-256:620185e6502cb8b2ac69fcdd94243e5ccfa2f54d3d34524dcf26a1c81662294c",
       "sema:ChainOfThought#mh:SHA-256:c425d5121316279e8b39aa00c72c90413811d17b31b6af23706292a0867e8f06",
-      "sema:ChainOfThought#mh:SHA-256:5fb21bf5ca8f6193bcc920b7e045bc816fe7f56ea2ed66fe7e26460094dcfac2"
+      "sema:ChainOfThought#mh:SHA-256:5fb21bf5ca8f6193bcc920b7e045bc816fe7f56ea2ed66fe7e26460094dcfac2",
+      "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "My teacher wants the working shown line by line before the final answer.",
+      "A model gets arithmetic word problems wrong when it answers without intermediate steps.",
+      "The model gave its answer first and then made up reasons afterwards."
     ]
   },
-  "sema_id": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95",
-  "sema_ref": "ChainOfThought#27ad",
-  "sema_stub": "27ad",
+  "sema_id": "sema:ChainOfThought#mh:SHA-256:2990d2897dd2db2db3f3d2d4df5edb53e55ef2bf66794bde5cb7153d1978af0c",
+  "sema_ref": "ChainOfThought#2990",
+  "sema_stub": "2990",
   "signature": [
     "Think(Chain)"
   ],
   "dependencies": {
     "composes_with": {
-      "reflexion": "sema:Reflexion#mh:SHA-256:81eb9140703ea95f53556741df731af84c1cada66cc1e0f3a1d88e4de5fe54d8",
-      "step_back": "sema:StepBack#mh:SHA-256:f3457758c4422538953f065b630718b766104ce13d0979c573fe55e5d1ad27b1"
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42",
+      "step_back": "sema:StepBack#mh:SHA-256:b9ebdf4e2e40efe13bea549385653569b908f9eb1f810c94a74318364d96f1d7"
     },
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Mind",

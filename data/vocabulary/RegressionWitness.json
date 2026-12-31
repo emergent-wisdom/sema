@@ -1,0 +1,36 @@
+{
+  "handle": "RegressionWitness",
+  "gloss": "Keep a test that distinguishes a particular defect from its correction",
+  "mechanism": "Record a reproducible case and an independent standard for the expected result. Run the same check against a known faulty version and the proposed correction. Keep the distinguishing case and its standard for future changes.",
+  "invariants": [
+    "The expected result is established independently of the proposed correction.",
+    "The earlier run must fail for the specified reason. An unrelated error gives no evidence that the check detects the defect.",
+    "The versions face equivalent inputs and conditions for the behavior under test.",
+    "Where the failure is intermittent, compare repeated runs of both versions. One pass after the change cannot establish the correction."
+  ],
+  "postconditions": [
+    "Report whether the specified failure was observed before the change and the standard met afterward. Preserve both observations with the reusable check."
+  ],
+  "failure_modes": [
+    "The earlier run fails during setup.",
+    "The expected result is copied from the candidate output."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "The till once double-charged for coupons, and we need proof that exact mistake stays fixed.",
+      "Does this bug test actually fail on the old code and pass on the patch?",
+      "The old version failed only because setup crashed, so the test never caught the bug."
+    ]
+  },
+  "sema_id": "sema:RegressionWitness#mh:SHA-256:382e77f7d65a1a1caa9df915f46d433424b06a0dbb4fa4b793b7503a482b0690",
+  "sema_ref": "RegressionWitness#382e",
+  "sema_stub": "382e",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

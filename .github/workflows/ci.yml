@@ -10,6 +10,58 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  native:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check recorded Rattle inputs
+        run: |
+          python3 -B verification/rattle/verify.py
+          python3 -B rattle/build.py
+          python3 -B -m unittest rattle.tests.test_build
+      - name: Check claim identities, links and typed examples
+        run: |
+          python3 -B libraries/claims/verify.py
+          python3 -B experiments/agent_use/summarize.py
+          python3 -B -m unittest libraries.claims.tests.test_reviews
+          cargo fmt --manifest-path libraries/claims/Cargo.toml --check
+          cargo clippy --locked --manifest-path libraries/claims/Cargo.toml --all-targets -- -D warnings
+          cargo test --release --locked --manifest-path libraries/claims/Cargo.toml
+      - name: Check both design manuals against the reviewed rules
+        run: python3 -B scripts/generate_design_manual.py --check
+      - name: Check both clause indexes and rejection of stale reviews
+        run: python3 -B -m unittest verification.rattle.test_clause_coverage
+      - name: Rebuild the offline skills package
+        run: python3 -B libraries/agent-skills/pack.py --output-dir "$RUNNER_TEMP/agent-skills"
+      - name: Check native code
+        run: |
+          cargo fmt --manifest-path rust/Cargo.toml --check
+          cargo clippy --locked --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+      - name: Run the two-agent demo and tests
+        run: |
+          ./sema --library claims demo
+          python3 -B libraries/claims/tests/interop.py rust/target/release/sema
+          ./sema demo
+          ./sema demo library
+          ./sema demo fourth-clamp
+          ./sema --library agent-skills demo
+          cargo test --release --locked --manifest-path rust/Cargo.toml
+          python3 -B rust/tests/interop.py rust/target/release/sema
+          python3 -B rust/tests/repaired_rules.py rust/target/release/sema
+          python3 -B examples/spending-cap/test_exchange.py rust/target/release/sema mcp
+      - name: Compare instance schemas and verify independent sensor readings
+        run: |
+          python3 -m pip install 'cryptography>=40' 'jsonschema>=4.0'
+          python3 -B rust/tests/payloads.py rust/target/release/sema
+          python3 -B rust/tests/evidence.py rust/target/release/sema
+
   formal-verification:
     runs-on: ubuntu-latest
     steps:
@@ -26,6 +78,9 @@ jobs:
           leanchecker: false
           use-mathlib-cache: false
           lake-package-directory: verification/lean
+
+      - name: Check Claims correspondence with AnTT expressions
+        run: python3 -B libraries/claims/equivalence.py
 
       - name: Independently check Lean proof artifacts
         working-directory: verification/lean
@@ -51,7 +106,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install -e ".[mcp]"
+          pip install -e ".[mcp,api]"
           pip install pytest
 
       - name: Run tests
@@ -84,6 +139,8 @@ jobs:
         run: |
           cd web
           npm ci
+          node_modules/.bin/tsc --noEmit -p tsconfig.app.json
+          node --test tests/wordSearch.test.mjs
           npm run build
           mkdir -p ../src/sema/server/static
           cp -r build/client/* ../src/sema/server/static/
@@ -130,8 +187,13 @@ jobs:
         run: >-
           ruff check
           src/
+          scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
+          scripts/package_native.py
+          rattle/
+          examples/spending-cap/
+          libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py
           scripts/verify_release_artifacts.py
@@ -143,8 +205,13 @@ jobs:
         run: >-
           ruff format --check
           src/
+          scripts/export/export_graph.py
           scripts/generate_design_manual.py
           scripts/build_bootstrap_release.py
+          scripts/package_native.py
+          rattle/
+          examples/spending-cap/
+          libraries/claims/equivalence.py
           scripts/rebuild_vocabulary.py
           scripts/verify_vocabulary_change.py
           scripts/verify_release_artifacts.py

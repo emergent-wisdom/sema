@@ -1,10 +1,10 @@
 {
   "handle": "Spec",
-  "mechanism": "A rigorous definition of requirements for an {{artifact}}. It defines the shape, behavior, and {{constraint}}s that a target must satisfy. Distinct from {{plan}} (how to build) or {{goal}} (what to achieve), a Spec is the 'Definition of Done'.",
+  "mechanism": "Testable requirements for an {{artifact}}, covering its shape, behavior or other {{constraint}}s. A {{plan}} describes how to build it and a {{goal}} names the desired end state.",
   "gloss": "Rigorous requirement definition",
   "invariants": [
     "Verifiability: Every requirement must be testable (binary pass/fail).",
-    "Immutability: Once defined, the Spec acts as a fixed contract."
+    "Each version is fixed and identifiable. Any change to its requirements or constraints creates a new version."
   ],
   "_meta": {
     "ring": 0,
@@ -12,11 +12,17 @@
     "supersedes": [
       "sema:Spec#mh:SHA-256:436efd7df8ed376f693362923a024b4096265b9de32c7a980297b078112c75b5",
       "sema:Spec#mh:SHA-256:47f45e3174d8a28edf9c685f6ee8356386cb30cf24d3ba82ddb0738c0c9391cb",
-      "sema:Spec#mh:SHA-256:16ecdeb3e4462a7aed4ab93d7f67dd4ace5b25249db1c8d2f0295fe62de3cd89"
+      "sema:Spec#mh:SHA-256:16ecdeb3e4462a7aed4ab93d7f67dd4ace5b25249db1c8d2f0295fe62de3cd89",
+      "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "I asked the carpenter for a nice table and got the wrong height.",
+      "A coding agent needs pass or fail requirements before building the export feature.",
+      "The requirement says the app should feel fast, and nobody can test that."
     ]
   },
   "data_schema": {
@@ -26,27 +32,34 @@
       "requirements": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "The testable requirements the target must satisfy. Required: a Spec with none defines nothing."
+        "description": "The testable requirements the target must satisfy. Required: a Spec with none defines nothing.",
+        "minItems": 1
       },
       "constraints": {
         "type": "object"
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Identifier for this version, such as a number, date or content hash. It may be omitted when the containing system identifies the version."
       }
     },
     "required": [
       "requirements"
     ]
   },
-  "sema_ref": "Spec#c953",
-  "sema_id": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7",
-  "sema_stub": "c953",
+  "sema_ref": "Spec#d097",
+  "sema_id": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52",
+  "sema_stub": "d097",
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "goal": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Infrastructure",

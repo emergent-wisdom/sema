@@ -1,0 +1,35 @@
+{
+  "handle": "SeparateRoleTrial",
+  "gloss": "Test a workflow by giving each role only what that role would actually receive",
+  "mechanism": "Choose a case the workflow handles when one party performs several roles. Repeat it with distinct participants, each limited to the information and authority available to that role. Trace what must cross each boundary to produce the result.",
+  "invariants": [
+    "Use the same success standard in both executions. Establish that the combined execution succeeds before attributing a gap to separating roles.",
+    "Keep private notes, memory and permissions separate unless the workflow explicitly shares them. Report any participant's knowledge of the case beyond what its role supplies, and do not count that success as unaided.",
+    "Record any extra exchange needed to continue, even when it rescues the case."
+  ],
+  "postconditions": [
+    "Report whether the split execution met the standard unaided, needed an extra exchange or failed. Identify any missing transfer observed."
+  ],
+  "failure_modes": [
+    "The second participant already knows the answer from rehearsing the first role.",
+    "An informal message supplies a missing instruction and the final success hides the omission."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "I can run the bakery alone, but could helpers manage with just their own instructions?",
+      "One agent finishes the whole job, but it breaks when split between planner and executor.",
+      "The handoff test passed only because the second person had already seen the answer."
+    ]
+  },
+  "sema_id": "sema:SeparateRoleTrial#mh:SHA-256:2a2f2fea81606c4e592129b23fd4f17e7f9a44103312b37bec8c7af3f5582594",
+  "sema_ref": "SeparateRoleTrial#2a2f",
+  "sema_stub": "2a2f",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

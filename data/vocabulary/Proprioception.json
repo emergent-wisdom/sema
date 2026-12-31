@@ -1,29 +1,29 @@
 {
   "handle": "Proprioception",
-  "mechanism": "Continuous self-monitoring of position in the {{task}} graph. An {{agent}} periodic 'ping' to itself to verify {{context}}, active tool state, and depth in recursion. Prevents 'getting lost' in long chains of thought. It maintains internal {{state}} awareness, using {{somatic_marker}} to detect recursion depth limits or resource fatigue.",
+  "mechanism": "An {{agent}} periodically compares its current {{task}}, {{context}}, active tools and depth with the live execution graph. Reconcile recorded {{state}} with the stack {{trace}}. A {{somatic_marker}} can also flag resource stress.",
   "gloss": "Self-location awareness within the task graph",
   "failure_modes": [
-    "Stagnation: {{agent}} remains in same node > N ticks.",
+    "Stagnation goes unexamined after stagnation_threshold consecutive ticks at the same node without progress.",
     "Orphaned: Parent {{task}} ID not found or unresponsive.",
     "Hallucinated {{context}}: Stack {{trace}} does not match environmental reality."
   ],
   "invariants": [
-    "{{context}} Continuity: {{agent}} knows its parent {{task}} ID",
-    "Liveness: Parent.status == ACTIVE",
-    "{{state}} Recovery: Can reconstruct stack {{trace}} from logs"
+    "Identify the current activation, the task assigned to it and its calling context, or establish that it is a root with no caller. Flag work on a task that the execution record does not assign to this activation.",
+    "For a nested activation, check that its recorded parent is the actual caller and remains live under the runtime\u2019s rules. Flag a missing or inconsistent parent.",
+    "Recover the active stack from the execution record and compare the frames and depth with the current run. Flag discrepancies and report depth beyond max_recursion_depth."
   ],
   "parameters": [
     {
       "name": "max_recursion_depth",
       "type": "PositiveInteger",
       "range": "unspecified",
-      "description": "Default: 10"
+      "description": "Maximum allowed depth with the root at depth zero. Report an excess."
     },
     {
       "name": "stagnation_threshold",
       "type": "Int",
       "range": "[1, 100]",
-      "description": "Ticks before abort"
+      "description": "Consecutive ticks without progress at one node that trigger review."
     }
   ],
   "_meta": {
@@ -32,24 +32,30 @@
     "supersedes": [
       "sema:Proprioception#mh:SHA-256:2fbfba79d07478050b86020f08cb42f18c93e896052dccba0311db0168b549a0",
       "sema:Proprioception#mh:SHA-256:b2d70e4416d6b55a8b9f1fe6e9b462855a6efb710eab02138b493aa047424001",
-      "sema:Proprioception#mh:SHA-256:33337af3c2616cf01b7ceaf3725c094d76c3643e6b89bbff130ea7536e91ad9b"
+      "sema:Proprioception#mh:SHA-256:33337af3c2616cf01b7ceaf3725c094d76c3643e6b89bbff130ea7536e91ad9b",
+      "sema:Proprioception#mh:SHA-256:d0e9504515812dc3406f58619c71e240ae407b847bb740d529cd91efaba4930f"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Halfway through a chain of errands, I forgot which one I was doing and why.",
+      "The subagent lost track of which parent called it and how deep it is.",
+      "The agent spent the whole session on a task it was never assigned."
     ]
   },
-  "sema_id": "sema:Proprioception#mh:SHA-256:d0e9504515812dc3406f58619c71e240ae407b847bb740d529cd91efaba4930f",
-  "sema_ref": "Proprioception#d0e9",
-  "sema_stub": "d0e9",
+  "sema_id": "sema:Proprioception#mh:SHA-256:6a7bf257a6f567cf3a1816d2d695c2a95ca2191b8c4fcc6ae79e0f42f07d1a6a",
+  "sema_ref": "Proprioception#6a7b",
+  "sema_stub": "6a7b",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "somatic_marker": "sema:SomaticMarker#mh:SHA-256:25c9f71e623cfc2114e71c853ddea757abbfc319880ab654d2b875feec99973a",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "somatic_marker": "sema:SomaticMarker#mh:SHA-256:2e891db39615173e73b38b4deb6da6450ac3fbf5b2d56a21f478cded59e96c97",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

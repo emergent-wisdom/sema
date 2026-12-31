@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 import threading
 import time
-from contextlib import closing
+from contextlib import closing, suppress
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -28,7 +28,9 @@ from ..core.workspace import (
     WorkspaceCatalog,
     WorkspaceNotFoundError,
     WorkspaceSource,
+    split_handshake_ref,
 )
+from . import STATIC_DIR, has_page
 
 app = FastAPI(
     title="Sema API",
@@ -460,7 +462,11 @@ def get_hosted_workspace(workspace_id: str):
 def search_hosted_workspace(workspace_id: str, q: str, semantic: bool = True):
     """Search patterns inside one registered workspace."""
 
-    return _resolve_hosted_workspace(workspace_id).search(q, use_semantic=semantic)
+    workspace = _resolve_hosted_workspace(workspace_id)
+    try:
+        return workspace.search(q, use_semantic=semantic)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/workspaces/{workspace_id}/patterns/{handle}")
@@ -566,7 +572,10 @@ def list_patterns(category: str | None = None, layer: str | None = None, q: str 
 
     # If search query provided, use search
     if q:
-        return registry.search(q)
+        try:
+            return registry.search(q)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     results = []
     for handle, raw_data in registry.registry.items():
@@ -596,35 +605,42 @@ def list_patterns(category: str | None = None, layer: str | None = None, q: str 
                 "signature": data.get("signature", []),
                 "preconditions": data.get("preconditions", []),
                 "postconditions": data.get("postconditions", []),
-                "failureModes": data.get("failureModes", []),
-                "dependencies": data.get("dependencies", {}),
+                "failureModes": data.get("failure_modes", data.get("failureModes", [])),
+                "domain": data.get("_meta", {}).get("domain"),
+                "dependencies": data.get("dependencies") or {},
             }
         )
     return results
 
 
+def _checked_card(ref: str) -> tuple[GraphWorkspace, dict]:
+    """Keep the supplied ID through lookup. A different edition is a conflict."""
+    _follow_active_db()
+    active = workspace
+    card = active.lookup(ref, raw=True)
+    if "error" in card:
+        name, _ = split_handshake_ref(ref)
+        if name in active.registry:
+            raise HTTPException(status_code=409, detail=card["error"])
+        # Older graph links can use an unqualified node ID.
+        if "#" not in ref:
+            for key, entry in active.registry.items():
+                if entry.get("id") == ref:
+                    card = active.lookup(key, raw=True)
+                    if "error" in card:
+                        raise HTTPException(status_code=409, detail=card["error"])
+                    return active, card
+        raise HTTPException(status_code=404, detail=card["error"])
+    return active, card
+
+
 @app.get("/api/patterns/{handle}")
 def get_pattern_details(handle: str):
-    """Get full details for a pattern (with templates resolved)."""
-    # handle might be "Vote" or "Vote#1234" or a UUID
-    # Registry keys are "Vote". Strip hash if present for lookup.
-    lookup_key = handle.split("#")[0]
-
-    # First try direct lookup
-    data = registry.get_pattern(lookup_key)
-
-    # If not found, it might be a UUID - search for it
-    if not data:
-        # Check if handle looks like a UUID
-        registry.refresh()
-        for h, d in registry.registry.items():
-            if d.get("id") == handle or h == handle:
-                data = d
-                lookup_key = h
-                break
-
-    if not data:
-        raise HTTPException(status_code=404, detail="Pattern not found")
+    """Get the checked card with templates resolved for display."""
+    active, source = _checked_card(handle)
+    registry = active.registry_manager
+    lookup_key = source["handle"]
+    data = registry.render_pattern(source)
 
     # Transform to frontend expected format
     overlaid_handle = data.get("sema_ref", lookup_key)
@@ -636,7 +652,7 @@ def get_pattern_details(handle: str):
 
     # From dependencies (references, composes_with, etc.)
     # Dependencies are already in overlay format: {'chain': 'Chain#3abd', ...}
-    dependencies = data.get("dependencies", {})
+    dependencies = data.get("dependencies") or {}
     for rel_type, targets in dependencies.items():
         if isinstance(targets, dict):
             for _name, overlay_ref in targets.items():
@@ -692,7 +708,7 @@ def get_pattern_details(handle: str):
         "signature": data.get("signature", []),
         "preconditions": data.get("preconditions", []),
         "postconditions": data.get("postconditions", []),
-        "failureModes": data.get("failureModes", []),
+        "failureModes": data.get("failure_modes", data.get("failureModes", [])),
         "dataSchema": data.get("data_schema"),
         "meta": {
             "tier": meta.get("tier"),
@@ -702,7 +718,7 @@ def get_pattern_details(handle: str):
             "caution": meta.get("caution"),
         },
         "relatedPatterns": related_patterns,
-        "dependencies": data.get("dependencies", {}),
+        "dependencies": data.get("dependencies") or {},
     }
 
     return compact_dict(result)
@@ -717,6 +733,7 @@ def search_patterns(
     category: str | None = None,
 ):
     """Search patterns (Hybrid: Keyword + Semantic if available)."""
+    _follow_active_db()
     scope = {key: value for key, value in (("layer", layer), ("category", category)) if value}
     try:
         keyword_results = registry.search(q, use_semantic=semantic, **scope)
@@ -729,7 +746,7 @@ def search_patterns(
         safe_limit = max(1, min(limit, 100))
         return results[:safe_limit]
 
-    if not semantic:
+    if not semantic or (keyword_results and keyword_results[0].get("reference_match")):
         return limit_results(keyword_results)
 
     # Boost results whose name the query is looking for, on top of the
@@ -832,14 +849,24 @@ def get_patterns_by_layer(layer: str):
 
 @app.get("/api/patterns/{handle}/source")
 def get_pattern_source(handle: str):
-    """Get the canonical source for a pattern from the database."""
-    lookup_key = handle.split("#")[0]
-    data = registry.get_pattern(lookup_key)
+    """Return original fields and full dependency IDs for recomputation."""
+    _, source = _checked_card(handle)
+    return source
 
-    if not data:
-        raise HTTPException(status_code=404, detail="Pattern not found")
 
-    return data
+@app.get("/api/patterns/{handle}/coverage")
+def get_pattern_coverage(handle: str, depth: int = 0):
+    """Inspect the separate clause review. No observations are evaluated here."""
+    from ..core.coverage import coverage_report
+
+    if depth < 0:
+        raise HTTPException(status_code=400, detail="Depth must be a nonnegative integer")
+    active, source = _checked_card(handle)
+    try:
+        return coverage_report(active.registry, source["sema_id"], depth)
+    except ValueError as exc:
+        # A local card can be valid but have no matching published review.
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
 # --- Documentation API ---
@@ -852,6 +879,9 @@ DOCS_ORDER = [
     ("specification/schema", "The Pattern Card"),
     ("specification/naming", "Naming Taxonomy"),
     # --- GUIDES ---
+    ("guides/bootstrap-review", "Bootstrap Review and Migration"),
+    ("manuals/claims", "Sema Claims Manual"),
+    ("guides/verification-gaps", "Verification Gaps"),
     ("guides/authoring", "Pattern Authoring Guide"),
     ("tools/cli", "CLI Reference"),
     # --- INTEGRATIONS ---
@@ -862,15 +892,13 @@ DOCS_ORDER = [
 
 
 def _get_repo_root() -> Path | None:
-    """Find the repo root (parent of docs/ and integrations/)."""
-    # Try relative to __file__ (editable install / running from src)
-    d = Path(__file__).resolve().parent.parent.parent.parent
-    if (d / "docs").exists():
-        return d
-    # Fallback: CWD (installed package, uvicorn from repo root)
-    d = Path.cwd()
-    if (d / "docs").exists():
-        return d
+    """Find a checkout of Sema. An installed package has no documents of its own."""
+    # First relative to __file__ (editable install / running from src), then the CWD
+    # (installed package, uvicorn from repo root). Another project has docs/ as well,
+    # and its files are not ours to show.
+    for folder in (Path(__file__).resolve().parents[3], Path.cwd()):
+        if (folder / "docs").is_dir() and (folder / "src/sema/server/api.py").is_file():
+            return folder
     return None
 
 
@@ -888,15 +916,10 @@ def _get_doc_path(slug: str) -> Path | None:
     # Resolve both sides and confirm containment so an attacker-controlled
     # slug ("../../etc/hosts" etc.) can't escape the allowed base directory.
     for base in [root / "docs", root]:
-        try:
-            base_resolved = base.resolve()
-        except OSError:
-            continue
-        path = (base / f"{slug}.md").resolve()
-        if not path.is_relative_to(base_resolved):
-            continue
-        if path.is_file():
-            return path
+        with suppress(OSError, ValueError):  # No file can have such a name.
+            path = (base / f"{slug}.md").resolve()
+            if path.is_relative_to(base.resolve()) and path.is_file():
+                return path
 
     return None
 
@@ -956,11 +979,9 @@ def get_doc(slug: str):
 def get_paper():
     from fastapi.responses import FileResponse
 
-    # Look for paper PDF relative to repo root
-    paper_path = Path(__file__).resolve().parent.parent.parent.parent / "paper" / "sema.pdf"
-    if not paper_path.exists():
-        paper_path = Path.cwd() / "paper" / "sema.pdf"
-    if paper_path.exists():
+    root = _get_repo_root()
+    if root and (root / "paper" / "sema.pdf").exists():
+        paper_path = root / "paper" / "sema.pdf"
         return FileResponse(paper_path, media_type="application/pdf", filename="sema.pdf")
     return JSONResponse({"error": "Paper not found"}, status_code=404)
 
@@ -977,9 +998,6 @@ def get_install_md():
         return PlainTextResponse(
             (root / "install.md").read_text(encoding="utf-8"), media_type="text/markdown"
         )
-    cwd = Path.cwd() / "install.md"
-    if cwd.exists():
-        return PlainTextResponse(cwd.read_text(encoding="utf-8"), media_type="text/markdown")
     raise HTTPException(status_code=404, detail="install.md not found")
 
 
@@ -987,13 +1005,14 @@ def get_install_md():
 
 
 def _is_local_request(request: Request) -> bool:
-    """True when running locally (not deployed) AND the caller is loopback.
+    """True when running locally (not deployed) AND the caller and address are loopback.
 
     The env check catches known deploy targets (Railway sets
     RAILWAY_ENVIRONMENT); the loopback check protects self-hosters who
     expose the server without setting PRODUCTION — DB switching can point
     the process at any readable file, so it must never be reachable
-    remotely.
+    remotely. A web page can give this machine its own name, so the name
+    in the request has to be a local one as well.
     """
     if os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("PRODUCTION"):
         return False
@@ -1001,7 +1020,12 @@ def _is_local_request(request: Request) -> bool:
     if client is None:
         # ASGI test harnesses (TestClient) have no real transport.
         return True
-    return client.host in ("127.0.0.1", "::1", "testclient")
+    return client.host in ("127.0.0.1", "::1", "testclient") and request.url.hostname in (
+        "localhost",
+        "127.0.0.1",
+        "::1",
+        "testserver",
+    )
 
 
 @app.get("/api/dbs")
@@ -1124,13 +1148,10 @@ def use_db_endpoint(payload: dict, request: Request):
 
 
 def _find_server_json() -> Path | None:
-    """Locate server.json in the repo root (editable install) or CWD (deployed)."""
+    """Locate server.json in the checkout that the server runs from."""
     root = _get_repo_root()
     if root and (root / "server.json").exists():
         return root / "server.json"
-    cwd_candidate = Path.cwd() / "server.json"
-    if cwd_candidate.exists():
-        return cwd_candidate
     return None
 
 
@@ -1167,14 +1188,12 @@ def _spa_file_response(path: Path):
     return FileResponse(path, headers=_SPA_CACHE_HEADERS)
 
 
-_static_dir = Path(__file__).parent / "static"
-if _static_dir.exists() and (_static_dir / "index.html").exists():
+_static_dir = STATIC_DIR
+if has_page():
     from fastapi.responses import FileResponse
 
     # Mount static assets (js, css, etc.)
-    _assets_dir = _static_dir / "assets"
-    if _assets_dir.exists():
-        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+    app.mount("/assets", StaticFiles(directory=str(_static_dir / "assets")), name="assets")
 
     # SPA catch-all: any non-API path serves the client shell.
     # Prerendering materializes only `/` into index.html. Serving that home
@@ -1194,9 +1213,10 @@ if _static_dir.exists() and (_static_dir / "index.html").exists():
             raise HTTPException(status_code=404)
         if path == "":
             return _spa_file_response(_static_dir / "index.html")
-        candidate = (_static_dir / path).resolve()
-        if candidate.is_relative_to(_static_root) and candidate.is_file():
-            if candidate.suffix.lower() == ".html":
-                return _spa_file_response(candidate)
-            return FileResponse(candidate)
+        with suppress(OSError, ValueError):  # No file can have such a name.
+            candidate = (_static_dir / path).resolve()
+            if candidate.is_relative_to(_static_root) and candidate.is_file():
+                if candidate.suffix.lower() == ".html":
+                    return _spa_file_response(candidate)
+                return FileResponse(candidate)
         return _spa_file_response(_spa_shell)

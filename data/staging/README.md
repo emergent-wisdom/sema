@@ -21,4 +21,4 @@ PYTHONPATH=src python3 scripts/export/export_sema.py
 rm data/staging/MyPattern.json
 ```
 
-See [Pattern Authoring Guide](../../docs/specification/authoring.md) for the full schema and rules.
+See [Pattern Authoring Guide](../../docs/guides/authoring.md) for the full schema and rules.

@@ -1,17 +1,17 @@
 {
   "handle": "ExponentialBackoff",
-  "mechanism": "A {{backoff}} delay policy whose unjittered delay grows geometrically across consecutive unsuccessful attempts: base_delay * multiplier^attempt_index. A configurable jitter factor may perturb the candidate delay to decorrelate concurrent attempts, after which the scheduled delay is clamped to max_delay. The caller defines retry eligibility, retry budget, and when the attempt sequence resets.",
+  "mechanism": "After a failure use {{backoff}} with candidate base_delay \u00d7 multiplier^attempt_index. Start at index zero and increment after each consecutive unsuccessful attempt. Limit the scheduled delay to max_delay. Optional jitter must keep it positive and within that limit. The caller sets eligibility, budget and reset policy.",
   "gloss": "Geometrically increasing capped retry delay",
   "invariants": [
     "Scheduled delay is greater than zero and does not exceed max_delay.",
-    "Before jitter, delay is non-decreasing with attempt_index until max_delay is reached."
+    "Before jitter or capping, each consecutive failed attempt multiplies the preceding raw delay by multiplier."
   ],
   "parameters": [
     {
       "name": "base_delay",
       "type": "Duration",
       "range": "> 0",
-      "description": "Delay before the first subsequent attempt"
+      "description": "Candidate delay before jitter on the first retry."
     },
     {
       "name": "multiplier",
@@ -23,17 +23,17 @@
       "name": "max_delay",
       "type": "Duration",
       "range": "[base_delay, unbounded)",
-      "description": "Upper bound applied after optional jitter"
+      "description": "Upper bound on the scheduled delay, including any jitter"
     },
     {
       "name": "jitter_factor",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "Proportional randomization of the candidate delay"
+      "description": "Proportional randomization that keeps the scheduled delay positive."
     }
   ],
   "failure_modes": [
-    "Synchronized retries when jitter is zero or correlated across callers.",
+    "Synchronized retries when jitter is zero, correlated across callers or clipped away at max_delay.",
     "Excessive recovery delay when the multiplier or cap is too large.",
     "Retry amplification when callers use the delay policy without a retry budget."
   ],
@@ -45,12 +45,18 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:ExponentialBackoff#mh:SHA-256:a543a38722a0dfe96cf4bc7ccdaa615195ac058b5029651dc26d5cce1cd43128"
+      "sema:ExponentialBackoff#mh:SHA-256:a543a38722a0dfe96cf4bc7ccdaa615195ac058b5029651dc26d5cce1cd43128",
+      "sema:ExponentialBackoff#mh:SHA-256:f5e5ff69408a272184da86cf5698f6675e9dfe2aa47917616a695e117602b828"
+    ],
+    "situations": [
+      "The line is busy, so each redial waits twice as long as the last.",
+      "A client keeps hammering a struggling server at the same short retry interval.",
+      "After an outage, every client waits identical doubling intervals and reconnects at once."
     ]
   },
-  "sema_id": "sema:ExponentialBackoff#mh:SHA-256:f5e5ff69408a272184da86cf5698f6675e9dfe2aa47917616a695e117602b828",
-  "sema_ref": "ExponentialBackoff#f5e5",
-  "sema_stub": "f5e5",
+  "sema_id": "sema:ExponentialBackoff#mh:SHA-256:711c4242e448a46e8ad9f5293473f45ab27e0b632d7d9b3fcb9e470e3182f624",
+  "sema_ref": "ExponentialBackoff#711c",
+  "sema_stub": "711c",
   "extends": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
   "dependencies": {
     "references": {

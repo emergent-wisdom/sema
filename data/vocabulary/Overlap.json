@@ -9,61 +9,74 @@
     "properties": {
       "set_a": {
         "type": "array",
-        "description": "First accept-set (outcome IDs)"
+        "description": "First accept-set (outcome IDs)",
+        "uniqueItems": true
       },
       "set_b": {
         "type": "array",
-        "description": "Second accept-set (outcome IDs)"
+        "description": "Second accept-set (outcome IDs)",
+        "uniqueItems": true
       },
       "intersection": {
         "type": "array",
-        "description": "Common elements between sets"
+        "description": "Common elements between sets",
+        "uniqueItems": true
       },
       "expansion_count": {
         "type": "integer",
-        "description": "How many times sets were expanded to find overlap"
+        "description": "How many times sets were expanded to find overlap",
+        "minimum": 0
       }
     }
   },
-  "mechanism": "Before stating positions, each agent declares their ACCEPT-SET: all outcomes they can live with. Sets are hash-committed before reveal (commit-reveal protocol). Compute intersection. If non-empty, select from intersection. If empty, both agents EXPAND accept-sets by one step and recompute. Repeat until overlap found or expansion-limit hit. It employs {{mece}} partitioning to cleanly identify the intersection of distinct accept-sets.",
+  "mechanism": "Two parties commit to their acceptable outcome sets before either reveals. Check the reveals against the commitments and compute the intersection. Select a shared outcome if available. Otherwise, if below the agreed limit, expand the sets and repeat with fresh commitments.",
   "gloss": "Accept-set intersection protocol with commit-reveal for interest-based negotiation",
   "failure_modes": [
     "Strategic minimal accept-sets (mitigated but not eliminated by commit-reveal).",
     "Expansion limit hit with no overlap.",
     "Accept-sets too abstract to intersect meaningfully.",
-    "Requires both agents to support commit-reveal protocol."
+    "A participant commits but does not reveal, leaving the intersection unknown."
   ],
   "invariants": [
-    "Accept-sets are hash-committed before any is revealed.",
+    "In each round both parties commit to their acceptable sets before either reveals. Each commitment binds its party, set and round and keeps the set private until disclosure. Verify both reveals against that round\u2019s commitments.",
     "Selection is from the intersection only.",
-    "Expansion is bounded; at the expansion limit the protocol ends without agreement."
+    "Do not exceed expansion_limit. End without agreement if the intersection is still empty at that limit."
   ],
   "preconditions": [
     "Two parties, each able to declare an accept-set"
   ],
   "postconditions": [
-    "Intersection identified"
+    "Report the selected shared outcome, an empty intersection at the agreed limit or an incomplete exchange with no authorized selection."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
     "supersedes": [
       "sema:Overlap#mh:SHA-256:bcfa7595ad18e8227f2019bedc717a67f3ffca1871ab9abfd02ff9cbf18cdfbb",
-      "sema:Overlap#mh:SHA-256:d70c8e5e00064f385853d70213d03d8ba547a1156024f826c4f782c4b677cefd"
+      "sema:Overlap#mh:SHA-256:d70c8e5e00064f385853d70213d03d8ba547a1156024f826c4f782c4b677cefd",
+      "sema:Overlap#mh:SHA-256:c7019daf2905344a1f3ca2232d74eea272fd284fbe14523e5aa33caa1b46c18e"
     ],
     "path": [
-      "Infrastructure",
-      "Data Structures"
+      "Society",
+      "Protocols"
+    ],
+    "situations": [
+      "We each secretly list restaurants we'd accept, then see which ones match.",
+      "Two negotiating agents need a mutually acceptable deal without either revealing its limits first.",
+      "One side saw our acceptable terms first and then trimmed their own list."
     ]
   },
-  "sema_id": "sema:Overlap#mh:SHA-256:c7019daf2905344a1f3ca2232d74eea272fd284fbe14523e5aa33caa1b46c18e",
-  "sema_ref": "Overlap#c701",
-  "sema_stub": "c701",
-  "dependencies": {
-    "references": {
-      "mece": "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78"
+  "sema_id": "sema:Overlap#mh:SHA-256:e4e727cad67148a87e71915ddef5d4c2313a3b700d0d3cb39ba2f3dd34acf625",
+  "sema_ref": "Overlap#e4e7",
+  "sema_stub": "e4e7",
+  "sema_layer": "Society",
+  "sema_category": "Protocols",
+  "parameters": [
+    {
+      "name": "expansion_limit",
+      "type": "Integer",
+      "range": ">= 0",
+      "description": "Maximum expansions after the initial round."
     }
-  },
-  "sema_layer": "Infrastructure",
-  "sema_category": "Data Structures"
+  ]
 }

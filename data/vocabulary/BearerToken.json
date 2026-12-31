@@ -3,7 +3,8 @@
   "mechanism": "A portable authorization artifact whose presentation is sufficient to exercise a declared grant. The bearer need not prove an {{identity}} or possession of separate key material. A verifier resolves the token's validity and token-conferred authority through an authority-defined mechanism, such as local verification of a protected structured token or lookup or introspection of an opaque reference token. Representation, expiry, revocation, and transfer policy are supplied by descendants or the deployment.",
   "gloss": "Possession-based authorization independent of token representation",
   "failure_modes": [
-    "Disclosure: A party that obtains an accepted token can exercise its token-conferred authority."
+    "Disclosure: A party that obtains an accepted token can exercise its token-conferred authority.",
+    "Acceptance of a token is read as proof of who presented it."
   ],
   "invariants": [
     "Possession Semantics: Presenting the same valid token confers the same token-scoped authority regardless of the bearer's {{identity}}.",
@@ -17,19 +18,25 @@
     "ring": 0,
     "supersedes": [
       "sema:BearerToken#mh:SHA-256:e5bda2f4295b37f411e5a32026a12b31d0f80308f19d077012cf519a16b11825",
-      "sema:BearerToken#mh:SHA-256:a682c6c4c3503f4180e0eed88045b7d58d15d4fc5e5dfe6456e65768bf4d0aad"
+      "sema:BearerToken#mh:SHA-256:a682c6c4c3503f4180e0eed88045b7d58d15d4fc5e5dfe6456e65768bf4d0aad",
+      "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Whoever holds this cinema ticket gets in, no name check needed.",
+      "An agent calls the service with an API key that works for anyone holding it.",
+      "Someone copied my session cookie and could use my account without a password."
     ]
   },
-  "sema_id": "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112",
-  "sema_ref": "BearerToken#190a",
-  "sema_stub": "190a",
+  "sema_id": "sema:BearerToken#mh:SHA-256:b47aa189a74ca5afab5ff8adcb0c6d9be780db64046ca494d7498f3af8356c37",
+  "sema_ref": "BearerToken#b47a",
+  "sema_stub": "b47a",
   "dependencies": {
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
   "sema_layer": "Society",

@@ -1,9 +1,12 @@
 """Tests for the atomic apply command."""
 
+import io
 import json
 import os
+import sqlite3
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -214,6 +217,80 @@ class TestApplyCommand(unittest.TestCase):
         self.assertTrue(result)
         self.assertFalse(self._pattern_exists("OldName"))
         self.assertTrue(self._pattern_exists("NewName"))
+
+    def test_null_where_links_belong_is_an_error_in_the_card(self):
+        """`null` is no list of links. Say so instead of stopping with a traceback."""
+        for dependencies in (None, {"references": None}):
+            with self.subTest(dependencies):
+                file = self._create_pattern_file("Nully")
+                card = json.loads(file.read_text()) | {"dependencies": dependencies}
+                file.write_text(json.dumps(card))
+                result = _validate_pattern_file(file)
+                self.assertIn("Invalid dependencies of 'Nully'", result["error"])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_replacing_a_word_keeps_the_links_to_it(self, mock_db_path):
+        """A card can leave and return in one step. Words that use it still name it."""
+        mock_db_path.return_value = self.db_path
+        card = self._create_pattern_file("Greet")
+        self.assertTrue(apply_changes(add_files=[str(card)]))
+        user = Path(self.patterns_dir) / "Welcome.json"
+        pattern = json.loads(card.read_text())
+        pattern.update(
+            handle="Welcome",
+            mechanism="Start with {{greet}}.",
+            dependencies={"references": {"greet": pattern["sema_id"]}},
+        )
+        for key in ("sema_id", "sema_ref", "sema_stub"):
+            pattern.pop(key, None)
+        user.write_text(json.dumps(pattern))
+        self.assertTrue(apply_changes(add_files=[str(user)]))
+
+        for text in ("unchanged", "Say hello by name."):
+            with self.subTest(text):
+                changed = json.loads(card.read_text())
+                if text != "unchanged":
+                    changed["mechanism"] = text
+                card.write_text(json.dumps(changed))
+                self.assertTrue(apply_changes(remove_handles=["Greet"], add_files=[str(card)]))
+                store = GraphStore(self.db_path)
+                greet = json.loads(card.read_text())["sema_id"]
+                self.assertEqual(
+                    store.get_dependencies_from_edges("Welcome"),
+                    {"references": {"greet": greet}},
+                )
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_replaced_word_obeys_the_same_rules_as_a_changed_one(self, mock_db_path):
+        """Naming a word in --remove as well must not let a forbidden link through."""
+        mock_db_path.return_value = self.db_path
+        card = self._create_pattern_file("Greet")
+        self.assertTrue(apply_changes(add_files=[str(card)]))
+        greet = json.loads(card.read_text())
+        user = Path(self.patterns_dir) / "Welcome.json"
+        pattern = {k: v for k, v in greet.items() if not k.startswith("sema_")}
+        pattern.update(
+            handle="Welcome",
+            mechanism="Start with {{greet}}.",
+            dependencies={"composes_with": {"greet": greet["sema_id"]}},
+        )
+        user.write_text(json.dumps(pattern))
+        self.assertTrue(apply_changes(add_files=[str(user)]))
+        self.assertEqual(greet["_meta"]["path"][0], "Infrastructure")
+
+        greet["_meta"]["path"] = ["Society", "Governance"]
+        card.write_text(json.dumps(greet))
+        for removed in ([], ["Greet"]):
+            with self.subTest(removed):
+                printed = io.StringIO()
+                with redirect_stdout(printed):
+                    result = apply_changes(remove_handles=removed, add_files=[str(card)])
+                self.assertFalse(result)
+                self.assertIn("Layer direction violation", printed.getvalue())
+                self.assertEqual(
+                    GraphStore(self.db_path).get_dependencies_from_edges("Welcome"),
+                    {"composes_with": {"greet": greet["sema_id"]}},
+                )
 
     @patch("sema.cli.main.get_default_db_path")
     def test_add_directory(self, mock_db_path):
@@ -429,6 +506,201 @@ class TestApplyCommand(unittest.TestCase):
             if edge.get("edge_type") == EdgeType.REFERENCES
         ]
         self.assertEqual(len(reference_edges), 1)
+
+    def _stored_handles(self) -> set[str]:
+        store = GraphStore(self.db_path, enable_embeddings=False)
+        return {data["text"] for _, data in store.get_nodes_by_type(NodeType.PATTERN)}
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_card_made_from_another_word_gets_its_own_id(self, mock_db_path):
+        mock_db_path.return_value = self.db_path
+        keep, drop = self._create_pattern_file("KeepMe"), self._create_pattern_file("DropMe")
+        self.assertTrue(apply_changes(add_files=[str(keep), str(drop)]))
+        card = json.loads(keep.read_text())
+        copy = Path(self.patterns_dir) / "Variant.json"
+        copy.write_text(json.dumps({**card, "handle": "Variant", "mechanism": "Another one."}))
+
+        self.assertTrue(apply_changes(remove_handles=["DropMe"], add_files=[str(copy)]))
+
+        self.assertEqual(self._stored_handles(), {"KeepMe", "Variant"})
+        stored = json.loads(copy.read_text())["sema_id"]
+        self.assertTrue(stored.startswith("sema:Variant#mh:SHA-256:"))
+        self.assertNotEqual(stored.split("#")[1], card["sema_id"].split("#")[1])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_an_applied_card_keeps_the_order_of_its_fields(self, mock_db_path):
+        """Otherwise one new word rewrites the exported files of hundreds of others."""
+        mock_db_path.return_value = self.db_path
+        ids = {"sema_ref": "Ordered#0000", "sema_id": make_sema_id("Ordered"), "sema_stub": "0000"}
+        card = {
+            "handle": "Ordered",
+            "mechanism": "Shows where each field goes.",
+            **ids,
+            "invariants": ["The fields stay in their order."],
+            "gloss": "A card with its IDs in the middle.",
+            "_meta": {"path": ["Mind", "Reasoning"], "ring": 2, "tier": 1},
+        }
+        path = Path(self.patterns_dir) / "Ordered.json"
+        for _ in range(2):
+            path.write_text(json.dumps(card))
+            self.assertTrue(apply_changes(add_files=[str(path)]))
+
+            store = GraphStore(self.db_path)
+            stored = store.graph.nodes[store._find_pattern_id("Ordered")]["metadata"]["pattern"]
+            self.assertEqual([key for key in stored if key in card], list(card))
+            self.assertNotEqual(stored["sema_id"], ids["sema_id"])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_run_checks_what_another_one_wrote_meanwhile(self, mock_db_path):
+        """It checked the library that it had opened and then changed another one."""
+        mock_db_path.return_value = self.db_path
+        from sema.cli.main import _verify_hashes, categorize_pattern
+
+        started = GraphStore.transaction
+        higher = ["Society", "Protocols"]
+
+        def card(
+            handle, mechanism="The text before.", path=("Infrastructure", "Primitives"), **more
+        ):
+            meta = {"path": list(path), "ring": 0, "tier": 1}
+            file = Path(self.patterns_dir) / f"{handle}-{len(os.listdir(self.patterns_dir))}.json"
+            gloss = "Uses {{it}}." if "dependencies" in more else "Stands alone."
+            text = {"handle": handle, "mechanism": mechanism, "gloss": gloss}
+            file.write_text(json.dumps({**text, "_meta": meta, **more}))
+            return str(file)
+
+        def current(handle):
+            for _, data in GraphStore(self.db_path).get_nodes_by_type(NodeType.PATTERN):
+                if data["text"] == handle:
+                    return data["metadata"]["pattern"]
+
+        def links(handle, bucket="references"):
+            return {bucket: {"it": current(handle)["sema_id"]}}
+
+        # What another run writes, what this one wants, and what it has to answer.
+        cases = {
+            "a new text of a used word": (
+                lambda: apply_changes(add_files=[card("Base", "The text now.")]),
+                lambda: {"add_files": [card("New", dependencies=links("Base"))]},
+                "names another version of Base",
+            ),
+            "another place for a word that uses the changed one": (
+                lambda: categorize_pattern("User", "Mind/Strategy"),
+                lambda: {"add_files": [card("Base", "The text now.")]},
+                "Done.",
+            ),
+            "a word that uses the removed one": (
+                lambda: apply_changes(add_files=[card("New", dependencies=links("Leaf"))]),
+                lambda: {"remove_handles": ["Leaf"]},
+                "Cannot remove 'Leaf': pattern 'New' depends on it",
+            ),
+            "a word that extends the changed one": (
+                lambda: apply_changes(add_files=[card("New", extends=current("Base")["sema_id"])]),
+                lambda: {"add_files": [card("Base", "The text now.")]},
+                "would strand New's `extends` pin",
+            ),
+            "a lower word that builds on the one that moves up": (
+                lambda: apply_changes(
+                    add_files=[card("New", dependencies=links("Base", "composes_with"))]
+                ),
+                lambda: {"add_files": [card("Base", path=higher)]},
+                "'New' (Infrastructure) cannot depend on 'Base' (Society)",
+            ),
+            "the removal of a used word": (
+                lambda: apply_changes(remove_handles=["Leaf"]),
+                lambda: {"add_files": [card("New", dependencies=links("Leaf"))]},
+                "'Leaf', which does not exist",
+            ),
+        }
+        with redirect_stdout(io.StringIO()):
+            apply_changes(add_files=[card("Base"), card("Leaf")])
+            apply_changes(add_files=[card("User", path=higher, dependencies=links("Base"))])
+        whole = Path(self.db_path).read_bytes()
+        for name, (other, wanted, answer) in cases.items():
+            with self.subTest(name):
+                Path(self.db_path).write_bytes(whole)
+                options, after = wanted(), []
+
+                def late(store, other=other, after=after):
+                    with patch.object(GraphStore, "transaction", started):
+                        with redirect_stdout(io.StringIO()):
+                            self.assertTrue(other())
+                    after.append((self._stored_handles(), current("User")["_meta"]["path"]))
+                    return started(store)
+
+                out = io.StringIO()
+                with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
+                    done = apply_changes(**options)
+                self.assertIn(answer, out.getvalue())
+                self.assertEqual(done, "Done." in out.getvalue())
+                self.assertEqual(_verify_hashes(self.db_path), [])
+                handles, place = after[0]
+                self.assertEqual(current("User")["_meta"]["path"], place)
+                if not done:
+                    self.assertEqual(self._stored_handles(), handles)
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_word_is_not_moved_with_a_text_that_another_run_replaced(self, mock_db_path):
+        """`sema categorize` read the card, waited for a pull and put its old text back."""
+        mock_db_path.return_value = self.db_path
+        from sema.cli.main import _verify_hashes, categorize_pattern
+
+        def stored():
+            store = GraphStore(self.db_path)
+            card = store.graph.nodes[store._find_pattern_id("Moved")]["metadata"]["pattern"]
+            return card["mechanism"], card["_meta"]["path"]
+
+        before = self._create_pattern_file("Moved", mechanism="The text before.")
+        self.assertTrue(apply_changes(add_files=[str(before)]))
+        _text, place = stored()
+        now = self._create_pattern_file("Moved", mechanism="The text now.")
+        started = GraphStore.transaction
+
+        def late(store):
+            with patch.object(GraphStore, "transaction", started):
+                with redirect_stdout(io.StringIO()):
+                    self.assertTrue(apply_changes(add_files=[str(now)]))
+            return started(store)
+
+        out = io.StringIO()
+        with patch.object(GraphStore, "transaction", late), redirect_stdout(out):
+            self.assertFalse(categorize_pattern("Moved", "Mind/Strategy"))
+        self.assertIn("Another program changed this library meanwhile", out.getvalue())
+        self.assertEqual(stored(), ("The text now.", place))
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(categorize_pattern("Moved", "Mind/Strategy"))
+        self.assertEqual(stored(), ("The text now.", ["Mind", "Strategy"]))
+        self.assertEqual(_verify_hashes(self.db_path), [])
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_a_run_that_fails_half_way_changes_nothing(self, mock_db_path):
+        mock_db_path.return_value = self.db_path
+        drop = self._create_pattern_file("DropMe")
+        self.assertTrue(apply_changes(add_files=[str(drop)]))
+        first, second = self._create_pattern_file("First"), self._create_pattern_file("Second")
+        before = [path.read_bytes() for path in (first, second)]
+        from sema.core.mint import MintResult, mint_pattern
+
+        def refused(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                return MintResult(success=False, handle="Second", errors=["refused"])
+            return mint_pattern(pattern, store, **options)
+
+        def broken(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                raise sqlite3.OperationalError("disk I/O error")
+            return mint_pattern(pattern, store, **options)
+
+        for failure in (refused, broken):
+            out = io.StringIO()
+            with patch("sema.core.mint.mint_pattern", failure), redirect_stdout(out):
+                result = apply_changes(
+                    remove_handles=["DropMe"], add_files=[str(first), str(second)]
+                )
+            self.assertFalse(result)
+            self.assertIn("Nothing was changed.", out.getvalue())
+            self.assertEqual(self._stored_handles(), {"DropMe"})
+            self.assertEqual([path.read_bytes() for path in (first, second)], before)
 
 
 class TestValidatePatternFile(unittest.TestCase):
@@ -1251,6 +1523,24 @@ class TestExtendsVersionPins(unittest.TestCase):
 
         with patch("sema.cli.main.get_default_db_path", return_value=self.db_path):
             self.assertFalse(apply_changes(add_files=[str(path)], check_only=True))
+
+    def test_a_link_that_names_another_version_is_reported(self):
+        self._commit(self._card("Gate"))
+        current = self._active_ref("Gate")
+        for ref, moves in ((make_sema_id("Gate", "b"), True), (current, False)):
+            card = self._card("Door", "Pass the {{gate}}.", deps={"references": {"gate": ref}})
+            result, output = self._stage_and_run(card)
+            self.assertTrue(result)
+            self.assertEqual("Door names another version of Gate" in output, moves, output)
+            stored = json.loads((Path(self.patterns_dir) / "Door.json").read_text())
+            self.assertEqual(stored["dependencies"]["references"]["gate"], current)
+        # A word staged in the same batch gets its ID only now.
+        card = self._card(
+            "Door", "Pass the {{gate}}.", deps={"references": {"gate": make_sema_id("Gate", "b")}}
+        )
+        result, output = self._stage_and_run(self._card("Gate", "Another text."), card)
+        self.assertTrue(result)
+        self.assertNotIn("another version", output)
 
     def test_retarget_requires_explicit_option(self):
         parent = self._card("Parent")

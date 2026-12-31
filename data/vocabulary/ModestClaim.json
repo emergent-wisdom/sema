@@ -1,20 +1,22 @@
 {
   "handle": "ModestClaim",
-  "mechanism": "Epistemic {{reframe}}. Transforms assertions of '{{equivalence}}' (A == B means same meaning) into assertions of 'Divergence' (Hash(A) != Hash(B) means different meaning). This shifts the burden of proof from verifying universal truth to detecting local mismatch. It applies {{epistemic_calibrate}} to reduce the scope of assertions from 'Universal Truth' to 'Local Observation'.",
-  "gloss": "Defensible over ambitious",
+  "mechanism": "Use {{reframe}} to replace a claim that outruns its evidence with one limited to what that evidence supports. Name the evidence, the conditions it covers and the conclusion it supports, and mark what remains open. For a claim about shared meaning, report the observed difference or agreement under a declared test of {{equivalence}} and explain its bearing on coordination.",
+  "gloss": "Claim no more than the evidence at hand supports",
   "failure_modes": [
-    "Ontological Trap: Claiming the hash solves the Symbol Grounding {{problem}} (it doesn't).",
-    "Brittle Authority: Making absolute claims that invite refutation by a single edge case."
+    "Ontological Trap: Claiming that a matching hash settles shared meaning and so solves the Symbol Grounding {{problem}}.",
+    "Brittle Authority: Making absolute claims that invite refutation by a single edge case.",
+    "Empty hedge: the claim is qualified until no observation could count against it, so it is safe and tells the reader nothing."
   ],
   "invariants": [
-    "Epistemic Priority: Claims must describe 'Evidence of Divergence', not 'Proof of Meaning'.",
-    "Pragmatic Grounding: The measure of success is Coordination Utility, not Semantic Truth."
+    "Names the evidence it rests on and the scope that evidence covers, such as the items compared, population, task or period.",
+    "Limit the assertion to what that evidence warrants, stating the basis of any generalization. Keep it specific enough for contrary evidence to count against it.",
+    "A difference under a declared {{equivalence}} test is reported as evidence of divergence. Agreement under that test is never reported as proof of shared meaning."
   ],
   "preconditions": [
-    "{{system}} or {{agent}} formulating a capability claim"
+    "An {{agent}} or {{system}} can identify the evidence and the conditions under which it was obtained."
   ],
   "postconditions": [
-    "Claim scope reduced to defensible limits (Epistemic/Utility)"
+    "The claim is limited to the inspected evidence and the implications it supports, with open questions marked."
   ],
   "_meta": {
     "tier": 2,
@@ -22,26 +24,31 @@
     "supersedes": [
       "sema:ModestClaim#mh:SHA-256:f6e6d7b2e1f7025ac355d62791d22e9fa71af38e2d4e17e15994da6e4134f6bb",
       "sema:ModestClaim#mh:SHA-256:c00b37f51471b8820b17447d652af2a338ceebb1ca140fcdd216b52cd204cdc6",
-      "sema:ModestClaim#mh:SHA-256:83170b25cf7d22ac3c44226af9fe056368fdafd337735a34132b4c33ef28f100"
+      "sema:ModestClaim#mh:SHA-256:83170b25cf7d22ac3c44226af9fe056368fdafd337735a34132b4c33ef28f100",
+      "sema:ModestClaim#mh:SHA-256:05f3ff05ede05012b3552a1aef48a9102e1abc4b4170c72ce885944cd7f92e8c"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Reasoning"
+    ],
+    "situations": [
+      "It worked for my two tomato plants, so can I say it works for gardens?",
+      "An agent tested ten files and is about to say the whole codebase is safe.",
+      "The statement has so many caveats that nothing could ever prove it wrong."
     ]
   },
-  "sema_id": "sema:ModestClaim#mh:SHA-256:05f3ff05ede05012b3552a1aef48a9102e1abc4b4170c72ce885944cd7f92e8c",
-  "sema_ref": "ModestClaim#05f3",
-  "sema_stub": "05f3",
+  "sema_id": "sema:ModestClaim#mh:SHA-256:e76a398d3b9c877570180371d72241b47795e7947d42b54839d6a4c83c24f2ff",
+  "sema_ref": "ModestClaim#e76a",
+  "sema_stub": "e76a",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "epistemic_calibrate": "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a",
-      "equivalence": "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Reasoning"
 }

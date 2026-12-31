@@ -2,13 +2,19 @@
 
 import os
 import shutil
+import sqlite3
 import tempfile
+from contextlib import closing, nullcontext
 
 import numpy as np
 import pytest
 
+from sema.cli.main import _verify_hashes
+from sema.core.hashing import generate_sema_hash
 from sema.core.mint import MintResult, mint_pattern
-from sema.taxonomy_graph.graph_store import EdgeType, GraphStore
+from sema.core.registry import RegistryManager
+from sema.core.workspace import GraphWorkspace
+from sema.taxonomy_graph.graph_store import EdgeType, GraphStore, NodeType
 
 
 @pytest.fixture
@@ -60,6 +66,103 @@ class TestMintPattern:
         result = mint_pattern(pattern, temp_store)
         assert result.success is False
         assert any("CamelCase" in e for e in result.errors)
+
+    @pytest.mark.parametrize("handle", ["TestMint ", "TestMint\n", " TestMint"])
+    def test_a_handle_is_checked_as_written(self, temp_store, handle):
+        """A stored blank would hide the word and stop the roots of the whole library."""
+        pattern = {
+            "handle": handle,
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        result = mint_pattern(pattern, temp_store)
+        assert result.success is False
+        assert any("CamelCase" in e for e in result.errors)
+
+    @pytest.mark.parametrize("batch", [False, True])
+    def test_a_failed_write_does_not_lock_the_database(self, temp_store, batch):
+        """The MCP server keeps running after a refusal. Its next word must get in."""
+        card = {"pattern": {"sema_id": f"sema:Same#mh:SHA-256:{'a' * 64}"}}
+        temp_store.create_node(NodeType.PATTERN, "Same", metadata=card)
+        with pytest.raises(sqlite3.IntegrityError) as refused:
+            with temp_store.transaction() if batch else nullcontext():
+                if batch:
+                    temp_store.create_node(NodeType.PATTERN, "Uncommitted")
+                temp_store.create_node(NodeType.PATTERN, "Same again", metadata=card)
+        assert refused.tb  # the traceback still holds the failed write
+        with closing(sqlite3.connect(temp_store.db_path, timeout=0)) as db:
+            db.execute("BEGIN IMMEDIATE")
+            assert db.execute("SELECT text FROM nodes").fetchall() == [("Same",)]
+            db.execute("UPDATE nodes SET text = 'Next' WHERE text = 'Same'")
+            db.commit()
+
+    @pytest.mark.parametrize("older_database", [False, True])
+    def test_an_empty_dependencies_field_stays_in_the_definition(self, temp_store, older_database):
+        """The ID covers the field. Sema 0.11.0 left it out of the stored card."""
+        pattern = {
+            "handle": "TestMint",
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "dependencies": {},
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        result = mint_pattern(pattern, temp_store)
+        assert result.sema_id == generate_sema_hash(pattern)["full_id"]
+        if older_database:
+            with closing(sqlite3.connect(temp_store.db_path)) as db:
+                db.execute(
+                    "UPDATE nodes SET metadata = json_remove(metadata, '$.pattern.dependencies')"
+                )
+                db.commit()
+        manager = RegistryManager(db_path=temp_store.db_path)
+        assert manager.get_pattern("TestMint")["dependencies"] == {}
+        workspace = GraphWorkspace(registry_manager=manager)
+        answer = workspace.handshake(result.sema_id, strict=True, your_canonicalization=3)
+        assert answer["verdict"] == "PROCEED"
+        assert _verify_hashes(temp_store.db_path) == []
+
+    @pytest.mark.parametrize(
+        "dependencies",
+        [
+            None,
+            {"references": None},
+            dict.fromkeys(["accepts", "yields", "composes_with", "references"]),
+        ],
+    )
+    def test_an_older_card_with_null_dependencies_still_opens(self, temp_store, dependencies):
+        """Sema 0.11.0 covered the null with the ID and left it out of the stored card."""
+        pattern = {
+            "handle": "TestMint",
+            "mechanism": "A test pattern for minting.",
+            "gloss": "Test mint",
+            "dependencies": dependencies,
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        identity = generate_sema_hash(pattern)
+        stored = {key: value for key, value in pattern.items() if key != "dependencies"}
+        stored |= {"sema_id": identity["full_id"], "sema_ref": identity["reference"]}
+        temp_store.create_node(NodeType.PATTERN, "TestMint", metadata={"pattern": stored})
+        store = GraphStore(temp_store.db_path)
+        user = {
+            "handle": "UserOfIt",
+            "mechanism": "It uses {{test_mint}}.",
+            "gloss": "A user",
+            "dependencies": {"references": {"test_mint": identity["full_id"]}},
+            "_meta": {"path": ["Infrastructure", "Primitives"], "ring": 0, "tier": 1},
+        }
+        assert mint_pattern(user, store).errors == []
+
+        workspace = GraphWorkspace(registry_manager=RegistryManager(db_path=store.db_path))
+        for full_id in (identity["full_id"], user["sema_id"]):
+            answer = workspace.handshake(full_id, strict=True, your_canonicalization=3)
+            assert answer["verdict"] == "PROCEED"
+        assert workspace.handshake("vocab")["verdict"] == "PROVIDE_HASH"
+        assert "error" not in workspace.resolve("UserOfIt")
+        assert _verify_hashes(store.db_path) == []
+        # A new card leaves the field out. All three agents refuse null there.
+        refused = workspace.validate_pattern(pattern | {"handle": "NewCard"})
+        assert not refused["valid"] and "Leave out the field" in refused["errors"][0]
 
     @pytest.mark.parametrize("bad_handle", [1, None, ["Pattern"]])
     def test_non_string_handle_fails_without_graph_mutation(self, temp_store, bad_handle):

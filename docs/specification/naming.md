@@ -107,7 +107,7 @@ Added 2026-10-05.
 
 ## 3. Dependency Direction (The Gravity Rule)
 
-Dependencies MUST flow from **Specific  General** (or **High-Level  Fundamental**).
+Dependencies MUST flow from **Specific → General** (or **High-Level → Fundamental**).
 
 * ✅ `Toyota` depends on `Car`.
 * ✅ `Society` depends on `Mind`.

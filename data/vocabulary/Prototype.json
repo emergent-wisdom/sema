@@ -10,7 +10,8 @@
     "properties": {
       "prototype_id": {
         "type": "string",
-        "description": "Unique identifier"
+        "description": "Unique identifier",
+        "pattern": "\\S"
       },
       "fidelity": {
         "type": "string",
@@ -33,11 +34,12 @@
       },
       "question": {
         "type": "string",
-        "description": "What building this is meant to settle. Known before construction, which is why it is required while `learnings` is not."
+        "pattern": "\\S",
+        "description": "The question this prototype is built to answer."
       }
     }
   },
-  "mechanism": "An early sample, model, or release of a product built to test a concept or process or to act as a thing to be learned from. It is generally low-fidelity and disposable.",
+  "mechanism": "An early sample, model or release built to answer a declared question about a concept or process.",
   "gloss": "Testable early model",
   "_meta": {
     "tier": 1,
@@ -47,12 +49,18 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Prototype#mh:SHA-256:f849be90ab4568d076b595b2edb408b2795a6aced9f82dac8510f53449f68a09"
+      "sema:Prototype#mh:SHA-256:f849be90ab4568d076b595b2edb408b2795a6aced9f82dac8510f53449f68a09",
+      "sema:Prototype#mh:SHA-256:1c44945a19114ab1c2a5d380f3b7cdc9d4def36732496309e44c070214517d6b"
+    ],
+    "situations": [
+      "I want a cardboard mock-up to learn whether this desk height feels right.",
+      "A rough version of the tool could show whether users understand the workflow at all.",
+      "The quick throwaway demo somehow became our production system."
     ]
   },
-  "sema_id": "sema:Prototype#mh:SHA-256:1c44945a19114ab1c2a5d380f3b7cdc9d4def36732496309e44c070214517d6b",
-  "sema_ref": "Prototype#1c44",
-  "sema_stub": "1c44",
+  "sema_id": "sema:Prototype#mh:SHA-256:a2d25cad5c5e653ced45e049f6f669007ede9cc57813ff410673b45db7cf7552",
+  "sema_ref": "Prototype#a2d2",
+  "sema_stub": "a2d2",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures",
   "invariants": [

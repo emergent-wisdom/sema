@@ -1,11 +1,11 @@
 {
   "handle": "Equilibrium",
-  "mechanism": "A {{state}} of a dynamical system in which the system's time evolution under its own dynamics is stationary \u2014 once the system occupies the state it remains there absent external perturbation. Every dynamical system has equilibria (possibly empty), and they are classified by their response to perturbation: *stable* (small deviations decay back to the state), *unstable* (small deviations amplify away), *neutral* (deviations neither decay nor grow). Substrate property: equilibria are implied by a system's dynamics, not designed. Higher patterns test for equilibrium as a signal that a process has settled; some coordination protocols explicitly drive toward or away from a chosen equilibrium.",
+  "mechanism": "A {{state}} that remains unchanged under the specified dynamics for all future times in the absence of external perturbation. A system can have zero, one or several such states.",
   "gloss": "A dynamical system's stationary state \u2014 where the dynamics leave it unchanged",
   "invariants": [
     "Stationary: under its own dynamics the system does not leave the {{state}}.",
-    "Classifiable as stable, unstable or neutral by its response to perturbation.",
-    "Not unique: occupying this equilibrium is a fact about history, not necessity."
+    "Claims about stability require evidence about the response to perturbations.",
+    "Occupancy alone implies neither uniqueness nor multiplicity."
   ],
   "_meta": {
     "tier": 1,
@@ -15,19 +15,25 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:Equilibrium#mh:SHA-256:bc8538ba0df944bb075946160a4b75f60a3a74b434090952b23ee718805ce88c"
+      "sema:Equilibrium#mh:SHA-256:bc8538ba0df944bb075946160a4b75f60a3a74b434090952b23ee718805ce88c",
+      "sema:Equilibrium#mh:SHA-256:4f036318bc81500ad159994d9ab7efbec87883eccecb18e64ede15cde3e099d2"
+    ],
+    "situations": [
+      "The tea has reached room temperature and will stay there unless something disturbs it.",
+      "The agents' bids have settled at prices where nobody's next update changes anything.",
+      "The numbers barely moved this week, so we wrongly assumed they had settled for good."
     ]
   },
-  "sema_id": "sema:Equilibrium#mh:SHA-256:4f036318bc81500ad159994d9ab7efbec87883eccecb18e64ede15cde3e099d2",
-  "sema_ref": "Equilibrium#4f03",
-  "sema_stub": "4f03",
+  "sema_id": "sema:Equilibrium#mh:SHA-256:c669e01ebc05b986eef3ddb2cb8e857e5020b88494a61a4871d29755cafc30c4",
+  "sema_ref": "Equilibrium#c669",
+  "sema_stub": "c669",
   "failure_modes": [
     "Transient mistaken for equilibrium: a slow-moving state is read as settled.",
     "Stability inferred from occupancy: the system sits here, so it is assumed to return here."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Physics",

@@ -1,9 +1,9 @@
 {
   "handle": "TradeOff",
-  "mechanism": "The specific negative consequence accepted in exchange for a positive one. The cost of a {{decision}}. There are no solutions, only trade-offs.",
+  "mechanism": "Identify a gain and the specific disadvantage accepted to obtain it in a {{decision}}.",
   "gloss": "Exchange of consequences",
   "invariants": [
-    "Opportunity Cost: Selecting X implies rejecting Y.",
+    "Name what is gained and what is given up for that gain.",
     "Explicit Recognition: The cost is acknowledged, not ignored."
   ],
   "_meta": {
@@ -11,22 +11,28 @@
     "tier": 1,
     "supersedes": [
       "sema:TradeOff#mh:SHA-256:769c61729ff84c1f887e3e075f3a94948094da3ecde8bd9ca9f5034717b1e0d0",
-      "sema:TradeOff#mh:SHA-256:dbb6229d95c7d568ee05870f5438a55116b2c824046fb76b832c3fcef151636f"
+      "sema:TradeOff#mh:SHA-256:dbb6229d95c7d568ee05870f5438a55116b2c824046fb76b832c3fcef151636f",
+      "sema:TradeOff#mh:SHA-256:7ed66791e094b316654a0bc85ebcc2d2cfb20686013c7d6fd8f0a79aaea4c169"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "Burdenlight#ce67"
+      "Burdenlight"
+    ],
+    "situations": [
+      "The cheaper flat means a longer commute. Am I willing to accept that?",
+      "A smaller model answers faster, but how much accuracy are we giving up?",
+      "The proposal lists the speed gains and never mentions what they cost us."
     ]
   },
-  "sema_id": "sema:TradeOff#mh:SHA-256:7ed66791e094b316654a0bc85ebcc2d2cfb20686013c7d6fd8f0a79aaea4c169",
-  "sema_ref": "TradeOff#7ed6",
-  "sema_stub": "7ed6",
+  "sema_id": "sema:TradeOff#mh:SHA-256:21df6974ab2994be8ed19e02f054918b6913237a9fe0beef0fde647946c39621",
+  "sema_ref": "TradeOff#21df",
+  "sema_stub": "21df",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

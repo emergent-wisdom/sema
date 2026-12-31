@@ -1,45 +1,51 @@
 {
   "handle": "PermissionEscalate",
-  "mechanism": "Standardizes request elevation. When `Risk > Threshold`, the {{agent}} blocks execution and emits a `PermissionRequest`. Waits for `SignedApproval` before proceeding. It requests a {{tiered_access}} upgrade, often pausing execution until {{human_approve}} is granted.",
+  "mechanism": "When risk exceeds the applicable threshold or the {{agent}} lacks a required {{permission}}, block the action and request a justified grant from a competent authority. State the action, target, scope and end of the elevated right. Invoke {{human_approve}} when required.",
   "gloss": "Requesting elevated privileges for sensitive operations",
   "failure_modes": [
     "Privilege Creep: Escalated permissions become permanent, violating least-privilege principle."
   ],
   "invariants": [
-    "Approval required for higher tier",
-    "Escalation logged"
+    "Execute only after verifying affirmative signed approval from a competent authority for this request, agent, exact action, target and needed scope. The requesting {{agent}} cannot approve its own request. The grant must state its end and still apply at use.",
+    "Log the escalation and its disposition. Pending, invalid, expired or denied requests do not authorize execution."
   ],
   "preconditions": [
-    "Blocked action",
+    "An action is proposed for which elevated approval is required.",
     "Justification"
   ],
   "postconditions": [
-    "Access granted or denied"
+    "Report the decision or outstanding request and keep any unapproved action blocked."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
-    "caution": "Grants capabilities beyond normal operating scope.",
+    "caution": "A request cannot grant authority. Check the decision, scope and expiration again at use.",
     "supersedes": [
       "sema:PermissionEscalate#mh:SHA-256:744f4ce8439e69d9869b0fd5c260284e5f655861a97140d1487937165dc3deaa",
       "sema:PermissionEscalate#mh:SHA-256:d4544d06098df4779b8fe2956c168d331ee3443b531f13eb81b6339ffafdeec6",
       "sema:PermissionEscalate#mh:SHA-256:0ca59c3513edbad36bd4775b0fd6145bff74b809b75e23ae4b49f3a6a73da907",
       "sema:PermissionEscalate#mh:SHA-256:8419a72597afae82791e7a7745c91e3bf8873851676e838d0a1c4dff23cbad6a",
-      "sema:PermissionEscalate#mh:SHA-256:1c4907bb861f597e734a8da1a7bfda319c78b4c27dd16db44d809b0838ff09d7"
+      "sema:PermissionEscalate#mh:SHA-256:1c4907bb861f597e734a8da1a7bfda319c78b4c27dd16db44d809b0838ff09d7",
+      "sema:PermissionEscalate#mh:SHA-256:b2392a102ae384a41f9cd0a4e5ed173860457fb7bb6f336e74d108b904b10036"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The pharmacist needs a manager's sign-off before overriding this dosage limit.",
+      "The agent needs admin access to delete a production table, but lacks authority.",
+      "Temporary root access granted for one fix was still active months later."
     ]
   },
-  "sema_id": "sema:PermissionEscalate#mh:SHA-256:b2392a102ae384a41f9cd0a4e5ed173860457fb7bb6f336e74d108b904b10036",
-  "sema_ref": "PermissionEscalate#b239",
-  "sema_stub": "b239",
+  "sema_id": "sema:PermissionEscalate#mh:SHA-256:8392b32ff88dd5d00d6b7ef074c5b48afe260f09990fa97de3fdfd3f759ab8eb",
+  "sema_ref": "PermissionEscalate#8392",
+  "sema_stub": "8392",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "human_approve": "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d",
-      "tiered_access": "sema:TieredAccess#mh:SHA-256:48871e4baf0a2f4a54892bf6c25765ca648696f391f569b02afaefb8b4af9a5b"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "human_approve": "sema:HumanApprove#mh:SHA-256:bf9666f6f029b2ecf8ce97214057dad05c14674f6fec51e35f4304373082c143",
+      "permission": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d"
     }
   },
   "sema_layer": "Society",

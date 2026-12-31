@@ -1,6 +1,6 @@
 {
   "handle": "Compromise",
-  "mechanism": "Iterative Negotiation Protocol. Each {{agent}} states preferences with INTENSITY scores (0-1). The {{system}} computes DISSONANCE (Sum(Intensity_A * Intensity_B)). To reach consensus, agents must {{dampen}} their preference intensity until Dissonance < Threshold. Unlike {{yield}} (which is binary surrender), Compromise is a continuous reduction of demand.",
+  "mechanism": "Each {{agent}} states its preferences and their intensity on an agreed scale. The {{system}} measures conflict between the demands by a declared rule. The parties {{dampen}} their demands and reassess until dissonance falls below threshold or negotiations stop. Record any agreement explicitly. A unilateral {{yield}} is a different outcome.",
   "gloss": "Finding a mutual sacrifice zone via intensity reduction",
   "_meta": {
     "tier": 2,
@@ -9,27 +9,45 @@
       "sema:Compromise#mh:SHA-256:39cc701b1389e8827a263f5180a40cea2993edf2ef94c9906553d48e9507c59f",
       "sema:Compromise#mh:SHA-256:e9805676dd932da2df8070224cecf39aed41c672abfd8ccbd2734c246c760645",
       "sema:Compromise#mh:SHA-256:228b2583a138a2eefc86eda678d6449b0501c7db93f51e046d39e8910c421042",
-      "sema:Compromise#mh:SHA-256:5a4465e273ee2e050cb7cffd81ed3efda6c485955d20478e600c06ad7c1b5afa"
+      "sema:Compromise#mh:SHA-256:5a4465e273ee2e050cb7cffd81ed3efda6c485955d20478e600c06ad7c1b5afa",
+      "sema:Compromise#mh:SHA-256:f25faa26653b11458535137532cbad87182ed5e5415ec590bc174877d51f985c"
     ],
     "path": [
       "Society",
       "Coordination"
     ],
     "related": [
-      "Coflourish#915e"
+      "Coflourish"
+    ],
+    "situations": [
+      "We both want different holidays, so how much is each of us willing to give up?",
+      "Two agents with conflicting demands soften them stepwise until the conflict is tolerable.",
+      "One side simply caved, and they reported it as meeting in the middle."
     ]
   },
-  "sema_id": "sema:Compromise#mh:SHA-256:f25faa26653b11458535137532cbad87182ed5e5415ec590bc174877d51f985c",
-  "sema_ref": "Compromise#f25f",
-  "sema_stub": "f25f",
+  "sema_id": "sema:Compromise#mh:SHA-256:025c7c699ca607d95dddd3e8cf17c48af8c99f2e497b66e562265d4210eee8c6",
+  "sema_ref": "Compromise#025c",
+  "sema_stub": "025c",
+  "parameters": [
+    {
+      "name": "threshold",
+      "type": "Float",
+      "range": "within the declared dissonance scale",
+      "description": "Exclusive upper bound for acceptable remaining conflict."
+    }
+  ],
+  "invariants": [
+    "Report agreement only when the parties accept the result and dissonance is below threshold.",
+    "A result reported as a compromise includes a reduced demand from at least two parties."
+  ],
   "dependencies": {
     "composes_with": {
-      "dampen": "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831"
+      "dampen": "sema:Dampen#mh:SHA-256:1250071b1b8942ea1c692f9d44adbd4c194e3cecacc182cc87dba77292902a25"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "yield": "sema:Yield#mh:SHA-256:336aa68eb26e16b71fc62a16207a842730c80ffa7b8826259d423d86f825fd50"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "yield": "sema:Yield#mh:SHA-256:86d5cceed6a7a192da72e521c2007818edc04820cee82e7acb04478db78d272a"
     }
   },
   "sema_layer": "Society",

@@ -1,24 +1,26 @@
 {
   "handle": "IdempotentWrite",
-  "mechanism": "A technical primitive where every write request includes a unique 'Idempotency Key'. The receiver maintains a {{cache}} of processed keys. If it receives a duplicate key, it returns the stored result without re-executing the side effects. This makes 'At-Least-Once' delivery safe. It uses a keyed {{state_lock}} to deduplicate requests, ensuring only the first write executes while subsequent ones return the cached result.",
+  "mechanism": "Identify a logical write by scope, key and canonical request content. Use a keyed {{state_lock}} and {{cache}} to coordinate attempts within a declared retention window. Record the first outcome. Replay a completed matching request without executing again. Resolve an uncertain prior outcome before retrying.",
   "gloss": "Safe retries via unique keys",
   "failure_modes": [
-    "Key collision (two different requests use same key)."
+    "Key collision (two different requests use same key).",
+    "An effect commits before its outcome is recorded and a retry repeats the effect.",
+    "A retry arrives after the retention window ends and executes as a new write."
   ],
   "invariants": [
-    "Idempotence: Apply(Apply(Req)) stands in {{equivalence}} with Apply(Req) \u2014 a repeated key returns the first result rather than executing again.",
-    "Safety: Duplicate requests trigger zero additional side effects"
+    "A retained key requires request {{equivalence}} before replay. Reject reuse with different content. A matching completed request returns its recorded outcome.",
+    "Within the retention window duplicate requests introduce no additional effects, including while the first attempt is pending."
   ],
   "preconditions": [
     "Receiver has state storage for keys"
   ],
   "postconditions": [
-    "Action executed exactly once (logically)"
+    "A completed successful write has exactly one logical effect for that key within its scope and retention window."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:UniqueHandle#mh:SHA-256:c3fb079be6908528bb340de26feb85f429a61fc13db10e728ea0ec3fffb19110"
+      "UniqueHandle"
     ],
     "ring": 0,
     "supersedes": [
@@ -26,21 +28,27 @@
       "sema:IdempotentWrite#mh:SHA-256:9b95e06ae2e4eec89639328bae9c7988f4b5873ff676a1a5f040bf73373e7857",
       "sema:IdempotentWrite#mh:SHA-256:e919903ac4044c9761bbdae612c360150f12e679dcc608ee7389f793debda186",
       "sema:IdempotentWrite#mh:SHA-256:ebf5e8d3d5a4802033179f871bf4dfd0be7c611ab7534ab8b8e07e5f21eab7d0",
-      "sema:IdempotentWrite#mh:SHA-256:fb8b8f05286097c6456e4273ad99a144d856554828ef15b9bd351cfcb45ae8a3"
+      "sema:IdempotentWrite#mh:SHA-256:fb8b8f05286097c6456e4273ad99a144d856554828ef15b9bd351cfcb45ae8a3",
+      "sema:IdempotentWrite#mh:SHA-256:7226e14f5caed42394b33c28989972451a03b43ba531e8cb6a9975a0fee4ab2c"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The checkout page froze, so I clicked pay again. Will I be charged twice?",
+      "An agent's order request timed out, and resending it might place a duplicate.",
+      "The same request ID came back with a different amount attached."
     ]
   },
-  "sema_id": "sema:IdempotentWrite#mh:SHA-256:7226e14f5caed42394b33c28989972451a03b43ba531e8cb6a9975a0fee4ab2c",
-  "sema_ref": "IdempotentWrite#7226",
-  "sema_stub": "7226",
+  "sema_id": "sema:IdempotentWrite#mh:SHA-256:f7165eb6a348bbc1073a965b88a0ea8ec5a3c1895361569a214fd34afd824e58",
+  "sema_ref": "IdempotentWrite#f716",
+  "sema_stub": "f716",
   "dependencies": {
     "references": {
-      "cache": "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3",
-      "equivalence": "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c",
-      "state_lock": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
+      "cache": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273",
+      "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
+      "state_lock": "sema:StateLock#mh:SHA-256:fbdc823d1d60a64104744d7cadd52b231ce1b843e70acb8541a7d04cdfd1bd2d"
     }
   },
   "sema_layer": "Infrastructure",

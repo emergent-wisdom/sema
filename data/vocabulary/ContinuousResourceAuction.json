@@ -1,7 +1,7 @@
 {
   "handle": "ContinuousResourceAuction",
-  "mechanism": "A market {{protocol}} for allocating rivalrous resources (e.g., compute, bandwidth, state slots) where the pricing function is continuous and algorithmic. It actively invokes {{state_lock}} to serialize bidding attempts and accepts {{value}} metrics to determine allocation. Unlike static auctions, it supports configurable pricing models via parameters, allowing agents to implement congestion pricing (e.g., EIP-1559), Dutch auctions, or linear decay.",
-  "gloss": "Algorithmic pricing for rivalrous resources",
+  "mechanism": "Run an ongoing market {{protocol}} for a rival resource. Accept bids expressed in comparable {{value}} units. Resolve competing bids under the declared pricing model, allocate or reset each cycle and charge for continued holding.",
+  "gloss": "Recurring auction for a rivalrous resource with a cost for holding it",
   "signature": [
     "Protocol(Value)"
   ],
@@ -12,7 +12,8 @@
   "invariants": [
     "Holding the resource costs more than nothing, at `holding_cost_rate`.",
     "Price adjusts to demand or to time.",
-    "Resolves to a winner or resets within `cycle_time`."
+    "Resolves to a winner or resets within `cycle_time`.",
+    "The pricing model and `holding_cost_rate` for a cycle are set before that cycle begins."
   ],
   "parameters": [
     {
@@ -24,14 +25,14 @@
     {
       "name": "cycle_time",
       "type": "Duration",
-      "range": "[100ms, 1h]",
+      "range": "> 0",
       "description": "Duration of each auction cycle"
     },
     {
       "name": "holding_cost_rate",
       "type": "Float",
-      "range": "(0.0, 1.0]",
-      "description": "Cost per cycle of continuing to hold the resource. Cannot be zero."
+      "range": "> 0",
+      "description": "Positive cost in the declared price unit per cycle of continued holding."
     }
   ],
   "data_schema": {
@@ -66,25 +67,28 @@
       "sema:ContinuousResourceAuction#mh:SHA-256:babf1b41f451b6df2220129e0c0a05483abfc8f8aa8b4bfd3f7fd543ac9e009f",
       "sema:ContinuousResourceAuction#mh:SHA-256:46f6f567beca632d55d7b03ad3572d292d56b887f45d18eaec50a0c073a1cf08",
       "sema:ContinuousResourceAuction#mh:SHA-256:8fe283f5ae6bd9adcf164ba848bcc731863b0f232f2dbc4fa8c389f70eb8184c",
-      "sema:ContinuousResourceAuction#mh:SHA-256:15530861d00609a281c40ecd368dda8f2a8e15181bef54b2532752f50348e290"
+      "sema:ContinuousResourceAuction#mh:SHA-256:15530861d00609a281c40ecd368dda8f2a8e15181bef54b2532752f50348e290",
+      "sema:ContinuousResourceAuction#mh:SHA-256:c725833053eec6c59a6e1cc307abb8176a0efe407e512bf718cf0f1e60a66815"
     ],
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "Could the one shared parking space be re-bid weekly, with rent while you keep it?",
+      "Agents bid each hour for scarce GPU time and pay while they hold it.",
+      "Keeping the slot is so cheap that the richest bidder never lets go."
     ]
   },
-  "sema_ref": "ContinuousResourceAuction#c725",
-  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:c725833053eec6c59a6e1cc307abb8176a0efe407e512bf718cf0f1e60a66815",
-  "sema_stub": "c725",
+  "sema_ref": "ContinuousResourceAuction#62d7",
+  "sema_id": "sema:ContinuousResourceAuction#mh:SHA-256:62d7a69876f1a3c88d445cc2c22216f1e1650524ffa4bdf82728188f93815854",
+  "sema_stub": "62d7",
   "dependencies": {
     "accepts": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
-    },
-    "composes_with": {
-      "state_lock": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     },
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e"
     }
   },
   "sema_layer": "Society",

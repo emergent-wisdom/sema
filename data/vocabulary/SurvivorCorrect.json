@@ -1,19 +1,19 @@
 {
   "handle": "SurvivorCorrect",
-  "mechanism": "Failure Inclusion: When learning from examples, ask: \"Am I only seeing successes?\" Estimate base rate of attempts. Seek out failures and near-misses. The pattern that \"all successful X do Y\" means nothing if failed X also did Y. Denominator matters. Utilizes {{base_rate_include}}.",
+  "mechanism": "For an apparent sample of survivors, examine possible selection {{cognitive_bias}}. Identify the eligible attempts and observation process. Use {{base_rate_include}} for the reference population. Seek failures and near misses, then revise the estimate or explain what remains unknown.",
   "gloss": "Accounting for silent failures in data",
   "failure_modes": [
-    "Phantom Hunt: Wasting resources looking for failures in a dataset that is genuinely 100% successful."
+    "A search or adjustment for presumed failures continues after complete records establish that every attempt succeeded."
   ],
   "invariants": [
-    "{{cognitive_bias}} reduced",
-    "Sample re-weighted to account for missing data"
+    "Distinguish observed outcomes, known missing attempts and estimates of the unseen population.",
+    "Identify the denominator or disclose its uncertainty. State the basis for any correction or decision to leave the estimate open."
   ],
   "preconditions": [
-    "Filtered dataset (survivors only)"
+    "An observed sample may omit attempts because of their outcomes."
   ],
   "postconditions": [
-    "True population estimate"
+    "Report the supported estimate, bounds or unresolved result with assumptions and remaining gaps."
   ],
   "_meta": {
     "tier": 1,
@@ -23,16 +23,22 @@
       "Inference"
     ],
     "supersedes": [
-      "sema:SurvivorCorrect#mh:SHA-256:6c9093fc93158cdc0e8e81af7cd3dbc29b9998b609d3a490a18142ae96179aea"
+      "sema:SurvivorCorrect#mh:SHA-256:6c9093fc93158cdc0e8e81af7cd3dbc29b9998b609d3a490a18142ae96179aea",
+      "sema:SurvivorCorrect#mh:SHA-256:37802a37d7e4bc9080836e17c5fbf7c170bce0942ed40d8a4960c46f6ca2407c"
+    ],
+    "situations": [
+      "Every successful founder dropped out of college, but how many dropouts failed?",
+      "The agent learned only from completed runs because crashed ones were never logged.",
+      "These funds look excellent because the ones that closed are missing from the list."
     ]
   },
-  "sema_id": "sema:SurvivorCorrect#mh:SHA-256:37802a37d7e4bc9080836e17c5fbf7c170bce0942ed40d8a4960c46f6ca2407c",
-  "sema_ref": "SurvivorCorrect#3780",
-  "sema_stub": "3780",
+  "sema_id": "sema:SurvivorCorrect#mh:SHA-256:ce9a1972b874f233612a50207945a1206e0a2fe30e0fcaaf54793b1078ddb514",
+  "sema_ref": "SurvivorCorrect#ce9a",
+  "sema_stub": "ce9a",
   "dependencies": {
     "references": {
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387"
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d"
     }
   },
   "sema_layer": "Mind",

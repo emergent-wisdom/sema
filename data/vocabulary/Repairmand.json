@@ -1,10 +1,10 @@
 {
   "handle": "Repairmand",
   "gloss": "Pair the authority to repair harm with involving those harmed in defining the repair",
-  "mechanism": "When harm is acknowledged, the party holding {{responsibility}} for repair involves those harmed in defining what repair means, records their definition, and reports what was done against it.",
+  "mechanism": "After harm is acknowledged, the party charged with repair involves those harmed in defining the remedy. Record their definition. Report the work to them against it and name any part changed, declined or left undone. Where an ongoing duty applies, identify the relevant {{responsibility}}.",
   "invariants": [
     "Those harmed take part in defining the repair.",
-    "What was done is reported against the defined repair."
+    "What was done is reported to those harmed against their definition, naming any part changed, declined or left undone."
   ],
   "failure_modes": [
     "Unilateral repair: the harming party alone decides what counts as repair.",
@@ -21,14 +21,22 @@
       "Coursecandor",
       "Revisance"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Repairmand#mh:SHA-256:d89ae56278196ef968e2007153c430e953eeb742765aabe8f3e331a37de51eaa"
+    ],
+    "situations": [
+      "I broke my neighbour's fence and want her say in what makes it right.",
+      "Our agent deleted customers' files, and affected users should help define the remedy.",
+      "The company announced vouchers as compensation without asking the people whose data leaked."
+    ]
   },
-  "sema_id": "sema:Repairmand#mh:SHA-256:d89ae56278196ef968e2007153c430e953eeb742765aabe8f3e331a37de51eaa",
-  "sema_ref": "Repairmand#d89a",
-  "sema_stub": "d89a",
+  "sema_id": "sema:Repairmand#mh:SHA-256:96682ab346611d6d5f8b7150f7de480f24e295d9dee0f35d2e42fe4ecfead631",
+  "sema_ref": "Repairmand#9668",
+  "sema_stub": "9668",
   "dependencies": {
     "references": {
-      "responsibility": "sema:Responsibility#mh:SHA-256:d8ccf6225585313bd3efd0198c588063cb62add74447c15fe5128c0ebfdc1d19"
+      "responsibility": "sema:Responsibility#mh:SHA-256:7d5055f0a3ad79278644232deee65284a4acd15c5c7e723d7f92e9a55a19bfda"
     }
   },
   "sema_layer": "Society",

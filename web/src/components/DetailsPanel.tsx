@@ -1,10 +1,11 @@
 import { X, Copy, Check, ExternalLink, Layers, FolderOpen } from 'lucide-react'
 import { useState, useMemo, type ReactNode } from 'react'
-import { usePattern, usePatterns, useGraph, usePatternsByCategory, usePatternsByLayer } from '@/hooks/useApi'
+import { usePattern, usePatternSource, usePatterns, useGraph, usePatternsByCategory, usePatternsByLayer } from '@/hooks/useApi'
 import { useAppStore } from '@/stores/appStore'
 import { LAYER_COLORS, RING_LABELS, TIER_LABELS } from '@/types/taxonomy'
 import type { PatternMeta, Pattern, GraphNode } from '@/types/taxonomy'
 import { cn } from '@/lib/utils'
+import { DefinitionCoverage } from '@/components/DefinitionCoverage'
 
 export function DetailsPanel() {
   const { selectedNodeId, detailsPanelOpen, setDetailsPanelOpen, selectNode } =
@@ -37,7 +38,7 @@ export function DetailsPanel() {
   }
 
   return (
-    <div className="absolute top-0 right-0 h-full w-[400px] bg-zinc-900/95 backdrop-blur-md border-l border-zinc-800 shadow-xl z-50 flex flex-col">
+    <div className="absolute bottom-0 right-0 z-50 flex h-[68dvh] w-full flex-col border-l border-t border-zinc-800 bg-zinc-900/95 shadow-xl backdrop-blur-md sm:h-full sm:w-[400px] sm:border-t-0">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
         <h2 className="text-sm font-medium text-zinc-300">{getTitle()}</h2>
@@ -47,6 +48,7 @@ export function DetailsPanel() {
             setDetailsPanelOpen(false)
             selectNode(null)
           }}
+          aria-label="Close details"
           className="p-1 rounded hover:bg-zinc-800 text-zinc-500 hover:text-zinc-300 transition-colors"
         >
           <X className="w-4 h-4" />
@@ -73,39 +75,66 @@ export function DetailsPanel() {
 
 // Separate component to only fetch pattern when we know it's a PATTERN node
 function PatternDetailsLoader({ patternId }: { patternId: string }) {
-  const { data: pattern, isLoading } = usePattern(patternId)
+  const { data: patterns, isLoading: loadingList } = usePatterns()
+  const pin = patterns?.find((p) => p.id === patternId)?.hash
+  const { data: pattern, isLoading } = usePattern(pin ?? null)
 
-  if (isLoading) {
+  if (loadingList || isLoading) {
     return <div className="p-4 text-zinc-500 text-sm">Loading...</div>
   }
 
-  if (!pattern) {
-    return <div className="p-4 text-zinc-500 text-sm">Pattern not found</div>
+  if (!pattern || pattern.hash !== pin) {
+    return <div className="p-4 text-zinc-400 text-sm">This exact definition is unavailable. Ask for the original card.</div>
   }
 
-  return <PatternDetails pattern={pattern} />
+  return <PatternDetails key={pattern.hash} pattern={pattern} />
 }
 
-// Parse text with PatternName#stub references and make them clickable
-// Exported for reuse in HomePage
+// Fetch the original card only on demand. The display view has expanded
+// placeholders and abbreviated links, so it cannot reproduce the full ID.
+export function PatternSource({ fullId }: { fullId: string }) {
+  const { data, isLoading, isError } = usePatternSource(fullId)
+  const [copied, setCopied] = useState(false)
+  if (isLoading) return <p className="mt-4 text-xs text-zinc-400">Loading source…</p>
+  if (isError || !data) {
+    return <p role="alert" className="mt-4 text-sm text-amber-300">Cannot load this exact source. Ask for the original card.</p>
+  }
+
+  const text = JSON.stringify(data, null, 2)
+  return (
+    <div className="mt-4 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+        <p>Original fields and full IDs. Metadata can change independently.</p>
+        <button
+          type="button"
+          className="flex items-center gap-1.5 rounded px-2 py-1 text-zinc-200 hover:bg-zinc-800"
+          onClick={async () => {
+            await navigator.clipboard.writeText(text)
+            setCopied(true)
+            setTimeout(() => setCopied(false), 2000)
+          }}
+        >
+          {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+          {copied ? 'Copied' : 'Copy JSON'}
+        </button>
+      </div>
+      <pre className="mt-2 max-h-[60vh] overflow-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3 font-mono text-xs leading-5 text-zinc-300">
+        {text}
+      </pre>
+    </div>
+  )
+}
+
+// Link only to a matching reference in the active vocabulary.
 export function ParsedText({ text, onPatternClick }: { text: string; onPatternClick: (handle: string) => void }) {
   const { data: patterns } = usePatterns()
 
-  const patternMap = useMemo(() => {
-    if (!patterns) return new Map<string, { id: string; handle: string; stub: string }>()
-    const map = new Map<string, { id: string; handle: string; stub: string }>()
-    for (const p of patterns) {
-      // Index by lowercase handle (without stub)
-      const baseHandle = p.handle.split('#')[0].toLowerCase()
-      map.set(baseHandle, { id: p.id, handle: p.handle, stub: p.stub })
-    }
-    return map
-  }, [patterns])
+  const patternMap = useMemo(() => new Map((patterns ?? []).map((p) => [p.handle, p])), [patterns])
 
   const parts = useMemo(() => {
     // Match PatternName#stub references (with optional surrounding quotes)
     // PatternName must start with uppercase letter, followed by word chars
-    const regex = /'?([A-Z][a-zA-Z0-9_]*)#([a-f0-9]{4})'?/g
+    const regex = /'?([A-Z][a-zA-Z0-9_]*)#([a-f0-9]{4})(?![a-zA-Z0-9_])'?/g
     const result: ReactNode[] = []
     let lastIndex = 0
     let match
@@ -116,11 +145,8 @@ export function ParsedText({ text, onPatternClick }: { text: string; onPatternCl
         result.push(text.slice(lastIndex, match.index))
       }
 
-      const patternRef = match[1]
       const displayText = `${match[1]}#${match[2]}`
-
-      // Check if this pattern exists (case-insensitive)
-      const patternInfo = patternMap.get(patternRef.toLowerCase())
+      const patternInfo = patternMap.get(displayText)
 
       if (patternInfo) {
         // Clickable pattern link
@@ -427,9 +453,9 @@ function PatternDetails({
   }
 }) {
   const { selectNodeAndFly } = useAppStore()
+  const { data: patterns } = usePatterns()
   const [copiedRef, setCopiedRef] = useState(false)
   const [copiedHash, setCopiedHash] = useState(false)
-  const [copiedJson, setCopiedJson] = useState(false)
   const [showJson, setShowJson] = useState(false)
 
   const layerColor = LAYER_COLORS[pattern.layer] || '#71717a'
@@ -504,7 +530,7 @@ function PatternDetails({
           )}
           {pattern.meta?.tier !== undefined && (
             <span className="px-2 py-0.5 bg-zinc-800 text-zinc-500 rounded text-xs">
-              Tier {pattern.meta.tier}: {TIER_LABELS[pattern.meta.tier] || 'Unknown'}
+              Design tier {pattern.meta.tier} · {TIER_LABELS[pattern.meta.tier] || 'Unknown'}
             </span>
           )}
         </div>
@@ -541,6 +567,8 @@ function PatternDetails({
           </p>
         </div>
       )}
+
+      <DefinitionCoverage fullId={pattern.hash} onRef={handlePatternClick} />
 
       {/* Mechanism */}
       {pattern.mechanism && (
@@ -680,12 +708,15 @@ function PatternDetails({
                 <span className="text-xs text-zinc-600 uppercase">{relType.replace(/_/g, ' ')}</span>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {Object.entries(targets).map(([name, ref]) => {
-                    const targetHandle = ref.split('#')[0]
+                    const target = patterns?.find((p) => p.handle === ref || p.hash === ref)
+                    if (!target) {
+                      return <span key={name} className="break-all text-xs text-amber-300">{ref} · unavailable</span>
+                    }
                     return (
                       <button
                         key={name}
                         type="button"
-                        onClick={() => selectNodeAndFly(targetHandle)}
+                        onClick={() => selectNodeAndFly(target.id)}
                         className="px-2 py-0.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-400 text-xs rounded transition-colors font-mono"
                       >
                         {ref}
@@ -733,7 +764,7 @@ function PatternDetails({
       {/* Hash */}
       <div>
         <h4 className="text-xs font-medium text-zinc-500 uppercase tracking-wider mb-2">
-          Hash
+          Full definition ID
         </h4>
         <button
           type="button"
@@ -762,37 +793,10 @@ function PatternDetails({
                 : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800',
             )}
           >
-            {showJson ? 'Hide JSON' : 'Show JSON'}
+            {showJson ? 'Hide source' : 'Source JSON'}
           </button>
-          {showJson && (
-            <button
-              type="button"
-              onClick={async () => {
-                await navigator.clipboard.writeText(JSON.stringify(pattern, null, 2))
-                setCopiedJson(true)
-                setTimeout(() => setCopiedJson(false), 2000)
-              }}
-              className="text-xs px-2 py-1 rounded text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800 transition-colors flex items-center gap-1"
-            >
-              {copiedJson ? (
-                <>
-                  <Check className="w-3 h-3 text-green-500" />
-                  Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3" />
-                  Copy
-                </>
-              )}
-            </button>
-          )}
         </div>
-        {showJson && (
-          <pre className="mt-2 p-3 bg-zinc-950 rounded text-xs text-zinc-400 overflow-x-auto">
-            {JSON.stringify(pattern, null, 2)}
-          </pre>
-        )}
+        {showJson && <PatternSource fullId={pattern.hash} />}
       </div>
     </div>
   )

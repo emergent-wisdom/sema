@@ -1,13 +1,13 @@
 {
   "handle": "EmpiricalTest",
-  "mechanism": "Identifies testable predictions from a conclusion and executes experiments (or lookups) to verify them. Increases epistemic confidence via {{falsification}} attempts. (Formerly confused with {{validate}}).",
-  "gloss": "Verifying conclusions via testable predictions",
+  "mechanism": "Derive testable predictions from the conclusion. Attempt {{falsification}} by experiment or lookup. Compare observations with predictions and reassess the conclusion.",
+  "gloss": "Probe a conclusion through observable predictions",
   "preconditions": [
     "Conclusion to test",
     "Test mechanism available"
   ],
   "postconditions": [
-    "Confidence updated based on test results"
+    "Report the comparison and its effect on confidence, including an inconclusive outcome when appropriate."
   ],
   "_meta": {
     "tier": 1,
@@ -15,20 +15,28 @@
     "supersedes": [
       "sema:EmpiricalTest#mh:SHA-256:8f92bb36b1520f702ecd4b4e9313c31dbaa7e3933a4a6c9b4690e3de25e32e28",
       "sema:EmpiricalTest#mh:SHA-256:0938d0bea620c354c20f62a261e31f786fb919369a9c307d1a2ab1f0aaa125e2",
-      "sema:EmpiricalTest#mh:SHA-256:14c78d893eac34f4031b231a52c44e4129d1620e7f60e6195256c510a06d6dc6"
+      "sema:EmpiricalTest#mh:SHA-256:14c78d893eac34f4031b231a52c44e4129d1620e7f60e6195256c510a06d6dc6",
+      "sema:EmpiricalTest#mh:SHA-256:75ae9b3629a0075fc40a64b8615e553fc25e5866c8c276e682790e2069fefd39"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The argument sounds convincing, but what would we actually see if it were true?",
+      "The agent concluded that caching caused the slowdown, but never checked against real measurements.",
+      "We wrote the prediction after seeing the data, then claimed the data confirmed it."
     ]
   },
-  "sema_id": "sema:EmpiricalTest#mh:SHA-256:75ae9b3629a0075fc40a64b8615e553fc25e5866c8c276e682790e2069fefd39",
-  "sema_ref": "EmpiricalTest#75ae",
-  "sema_stub": "75ae",
+  "sema_id": "sema:EmpiricalTest#mh:SHA-256:1bcf1c430bbaed294ae0783baa06b0dc0563900dfba3e12a8ee85490ee62d297",
+  "sema_ref": "EmpiricalTest#1bcf",
+  "sema_stub": "1bcf",
+  "invariants": [
+    "State each prediction and what would contradict it without drawing on the observations used to test it."
+  ],
   "dependencies": {
     "references": {
-      "falsification": "sema:Falsification#mh:SHA-256:354338d40b319138cd6dc0f9ab5a8a5610ec832afe762f007463bb9d08363b51",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "falsification": "sema:Falsification#mh:SHA-256:20def08a730c83753764b6bd1b263bb0744cb5b7942549b6694d7d34b6585b92"
     }
   },
   "sema_layer": "Mind",

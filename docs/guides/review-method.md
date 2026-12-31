@@ -6,7 +6,7 @@ whether a card is right, what goes wrong in practice, and what has already been
 tried and failed.
 
 It is a living document. The loop that uses it is expected to update it — see
-[Maintaining this document](#maintaining-this-document).
+[Maintaining this document](#5-maintaining-this-document).
 
 ---
 
@@ -176,7 +176,7 @@ flags 61 of 224 changed cards. A sample of 8 held **one** real contradiction
 (`LayeredCheck`), one mild gap (`EpistemicCalibrate`) and six false positives —
 `Decompose`'s mechanism already stated the criterion framing its new invariant
 adopted, and `Induction`'s already said "disclosure rather than soundness". Roughly
-12%. Worth noting that the three Codex found were found by **reading the cards**, not
+12%. Worth noting that the three a reviewer found were found by **reading the cards**, not
 by running this check, which is the same lesson §4 records five times over: run it as
 a cross-check against a card you are already reading.
 
@@ -412,13 +412,13 @@ handle at all ("Definition of Done"). A parameter description that is only a val
 **A lexical fix to a false citation makes it worse.** This entry is the record of
 getting it wrong, because the wrong version is the tempting one.
 
-Nine cards described themselves as "the paper's §6.N protocol". §6 of the current
-`paper/sema.tex` is *Implementation*, with no subsections, so the obvious reading
+Several cards described themselves as "the paper's §6.N protocol". §6 of
+`paper/sema.tex` was then *Implementation*, with no subsections, so the obvious reading
 was that the paper had been renumbered — and the obvious fix was to cite by title
 instead: "the paper's ethical-reasoning protocol". That is what the first pass did,
 and it was wrong twice over. **No commit in the entire history of `paper/sema.tex`
-has ever mentioned any of those seven patterns**, and none appears in the current
-text by handle or by description. The coordinates pointed at an *external*
+had ever mentioned any of those patterns**, and none appeared in its text by handle
+or by description. The coordinates pointed at an *external*
 document. In this repo "the paper" means `sema.tex`, so replacing the dead number
 with a title converted a visibly broken reference into a fluent false attribution
 — and the same claim sat in `removability`, the field that answers whether the
@@ -428,8 +428,8 @@ The check that would have caught it costs one grep: **before repairing a citatio
 confirm the cited thing exists.** A coordinate that resolves to the wrong section
 is a tripwire. Prose that names the target reads as verified and is not. Two
 coordinates in the same sweep, `Judge`'s §5.2 and `Discover`'s §4.3, were reported
-as "still resolving" because `sema.tex` §5.2 is *Evaluation as a Primitive: The
-Judge* and §4.3 is *The Grammar of Agency* — a title coincidence mistaken for
+as "still resolving" because `sema.tex` §5.2 was *Evaluation as a Primitive: The
+Judge* and §4.3 was *The Grammar of Agency* — a title coincidence mistaken for
 verification, when `Discover`'s note said "FI v3" outright.
 
 The surviving rule is narrower than "cite by title": do not attribute a design to a
@@ -450,7 +450,7 @@ A finding about card B, recorded on card A, stays on card A. `OntologyAdapt`'s
 critique already said of this phantom "Neither exists" — and it survived in a
 *hashed invariant* on `RegimeSense` plus two family discussions, because the sidecar
 has no cross-reference mechanism and nothing re-reads a note from the other side.
-When a note names another card, go and check that card. The seven cards' designs — five orthogonal dimensions,
+When a note names another card, go and check that card. The designs of the cards that cited the paper — five orthogonal dimensions,
 Generate + Reduce, the is-ought boundary — are substantive and stand on the cards.
 Attribution added nothing and asserted something false.
 
@@ -494,6 +494,17 @@ about what the field is for, because `design.critique` already is the log — th
 whole sweep was relocation. Any field the review adds for its own convenience will
 do this; give it a stated contract or do not add it.
 
+**An executable check changes the question.** A passing `Brakefade` result
+can be a warning. A fixed-threshold `Quorum` check can reject a rise even
+when the word only prohibits a decrease. A five-probe `FractalIntelligence`
+test can exclude a solver that implements both mandatory operations. Record
+a failing example for a plausible narrower use and a passing example that
+leaves a material question open. A narrower check can still be exactly
+what a deployment requires. Keep that requirement in the agreement and
+review the [binding](../manuals/claims.md#read-the-mapping) independently.
+If the exact operation is itself the meaning of a specialized word, test it
+as written.
+
 ## 4. Negative results
 
 Read this before building a tool. Each entry cost time that need not be spent
@@ -502,10 +513,10 @@ again.
 **A check that silently under-selects reads as compliance.** Three instances, all
 verified in code, all presenting as a green result:
 
-- `validate_layer_direction` (Rule G) skips any dependency it cannot resolve, and
-  at apply time resolves only the staged batch, so every edge into the committed
-  library is skipped. Rule G reports **zero violations** and has never been
-  enforced against the corpus.
+- `validate_layer_direction` (Rule G) skipped any dependency it could not resolve,
+  and at apply time resolved only the staged batch, so every edge into the committed
+  library was skipped. Rule G reported **zero violations** and had never been
+  enforced against the corpus. Since 0.5.3 `sema apply` checks those edges too.
 - `validate_empty_fields_recursive` (Rule D) exists and is called, but only in the
   `use_pydantic=False` branch. The default path never reaches it, which is how
   three null hashed fields passed validation.
@@ -706,8 +717,8 @@ that was never written** — `DAG`'s tensions said nothing about the `root_id`
 requirement that makes it a *rooted* DAG rather than a general one. Looking for what
 became wrong will not surface what was always missing.
 
-**Expect three outcomes, not two.** A staleness sweep looks like a binary —
-cosmetic rename, or resolved-and-misleading — and the commonest case is neither.
+**The third outcome is the commonest.** A staleness sweep looks like a binary —
+cosmetic rename, or resolved-and-misleading — and most cases are neither.
 It is a claim stated in terms of a **specific value this review removed, where the
 underlying tradeoff survives the value going away**. `BreadthGovernor`'s tensions
 cited "7±2" and "cosine<0.8", both gone; a cap against exploration and distinctness
@@ -762,6 +773,17 @@ that Arrow and Condorcet concern *aggregated* preference, so scoping the pairwis
 claim to exact equality does not answer them, a distinction that was invisible
 while the tension named only "transitivity".
 
+### Counting passes cannot measure coverage of a word
+
+In the [review of Bootstrap](bootstrap-review.md), every word had an
+executable rule and every word still had an open clause. Counting words
+with a rule would have reported 100% coverage. Dividing checked clauses by total
+clauses also fails. That fraction can change when a reviewer splits one
+sentence in two. More importantly, a single open clause can block the action.
+`Think` can have one output and no external writes while the proposed
+conclusion still fails to follow from the input. Preserve the open question,
+the evidence required for it and the next action that depends on it.
+
 ## 5. Maintaining this document
 
 The loop that uses this document is expected to improve it. Three rules:
@@ -793,16 +815,20 @@ valuable part of this document.
 Recorded here because it was found by the review and it changes what graph queries
 can be trusted for.
 
-**The graph's contract index misattributes invariants for 24 of 455 patterns**, and
-gives 6 of them the wrong invariant *count*. `find_or_create_node` auto-links a new
+The figures and examples in this section are from the edition with 455 patterns.
+Of today's 643, 25 are linked to other invariants than their cards state, 14 of
+them to a wrong number. `Aggregate` and `Check` have nodes of their own now.
+
+**The graph's contract index misattributed invariants for 24 of 455 patterns**, and
+gave 6 of them the wrong invariant *count*. `find_or_create_node` auto-links a new
 contract node to an existing one at cosine similarity ≥ 0.75
 (`GraphStore.SIMILARITY_THRESHOLD`), which is loose enough to collapse materially
 different clauses. Six patterns — `Select`, `CompatibilityCheck`, `Check`,
-`ScoringFunction`, `Search`, `Aggregate` — share one `INVARIANT` node reading
-"Determinism: Same input set + same criteria = same output set." Only `Select` says
-that. `Check` says "Same input context yields same status", `Aggregate` says
-"F(Input) always yields the same Output". Ask the graph what `Aggregate` guarantees
-and it answers with `Select`'s wording.
+`ScoringFunction`, `Search`, `Aggregate` — shared one `INVARIANT` node reading
+"Determinism: Same input set + same criteria = same output set." Only `Select` said
+that. `Check` said "Same input context yields same status", `Aggregate` said
+"F(Input) always yields the same Output". Asked what `Aggregate` guarantees, the
+graph answered with `Select`'s wording.
 
 **Identity is unaffected, and that is provable rather than assumed.** Hashes are
 computed from the stored pattern dict, so if the collapsed nodes fed the hash, a
@@ -835,8 +861,8 @@ and tightening it changes graph shape and the pull path.
 
 **The method lesson is about how it surfaced.** `verify --refresh` moved one line in
 a generated file: "Graph loaded with 1989 nodes and 3785 edges" became 1988 and
-3784. That was fully explained by the batch — four invariants removed, one added,
-net −1 — and confirming *that* explanation is what exposed the defect, because
+3784. That was fully explained by the batch, which had removed some invariants and
+added one — and confirming *that* explanation is what exposed the defect, because
 confirming it meant learning that invariants are graph nodes at all. A delta you can
 account for is still worth accounting for, when the accounting teaches you the
 mechanism.

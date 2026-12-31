@@ -105,15 +105,17 @@ fi
 ok "tag $TAG is unused"
 
 # Extract the CHANGELOG section for this version. Match `## [X.Y.Z]` up to
-# the next `## ` heading or `---` separator.
-RELEASE_NOTES="$(
-    awk -v ver="$VERSION" '
+# the next `## ` heading or `---` separator. Relative links have no file to
+# lead to on the release page, so point them at the tagged sources.
+release_notes() {
+    awk -v ver="$1" '
         $0 ~ "^## \\[" ver "\\]" { flag = 1; next }
         flag && /^## \[/         { exit }
         flag && /^---$/          { exit }
         flag                     { print }
-    ' CHANGELOG.md
-)"
+    ' CHANGELOG.md | sed -E "s#\]\(([^):]+)\)#](https://github.com/emergent-wisdom/sema/blob/v$1/\1)#g"
+}
+RELEASE_NOTES="$(release_notes "$VERSION")"
 if [[ -z "$(echo "$RELEASE_NOTES" | tr -d '[:space:]')" ]]; then
     fail "No CHANGELOG section found for $VERSION. Add one and retry."
 fi
@@ -131,7 +133,7 @@ cleanup() {
 trap cleanup EXIT
 python3 scripts/build_bootstrap_release.py --version "$VERSION" --output-dir "$RELEASE_DIR"
 BOOTSTRAP_ARCHIVE="$RELEASE_DIR/sema-bootstrap-$VERSION.zip"
-[[ -f "$RELEASE_DIR/library.json" && -f "$BOOTSTRAP_ARCHIVE" ]] || \
+[[ -f "$RELEASE_DIR/library.json" && -f "$BOOTSTRAP_ARCHIVE" ]] && cmp -s LICENSE "$RELEASE_DIR/LICENSE" || \
     fail "Bootstrap release assets were not created"
 ok "bootstrap library assets verified"
 
@@ -146,7 +148,7 @@ cat <<EOF
   Docs landing:  https://semahash.org
   Library index: library.json
   Pattern ZIP:   $(basename "$BOOTSTRAP_ARCHIVE")
-  Licence:       LICENSE-CONTENT
+  Licence:       LICENSE (MIT)
 
   Release notes preview (first 20 lines):
 $(echo "$RELEASE_NOTES" | head -20 | sed 's/^/    /')
@@ -165,7 +167,7 @@ bold "▸ Create GitHub release (triggers PyPI + MCP Registry publish)"
 confirm "Create GitHub release for $TAG?"
 # Use a temp file for notes so multi-line content survives shell quoting.
 echo "$RELEASE_NOTES" > "$NOTES_FILE"
-run "gh release create '$TAG' '$RELEASE_DIR/library.json' '$BOOTSTRAP_ARCHIVE' LICENSE-CONTENT --draft --title '$TAG' --notes-file '$NOTES_FILE'"
+run "gh release create '$TAG' '$RELEASE_DIR/library.json' '$BOOTSTRAP_ARCHIVE' '$RELEASE_DIR/LICENSE' --draft --title '$TAG' --notes-file '$NOTES_FILE'"
 run "gh release edit '$TAG' --draft=false --latest"
 ok "GitHub release published with bootstrap assets — publish workflow should now be running"
 echo "  Watch:  gh run list --workflow publish.yml --limit 3"

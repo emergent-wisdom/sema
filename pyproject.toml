@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "semahash"
-version = "0.11.0"
+version = "0.12.0"
 description = "Content-addressed semantics for multi-agent coordination. When the hash is the word."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT AND CC-BY-4.0"
-license-files = ["LICENSE", "LICENSE-CONTENT", "THIRD_PARTY_NOTICES.md"]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [
   { name = "Henrik Westerberg", email = "henrik.westerberg@emergentwisdom.org" },
 ]
@@ -82,7 +82,11 @@ packages = ["src/sema"]
 "data/taxonomy.db" = "sema/data/taxonomy.db"
 "data/graph.json" = "sema/data/graph.json"
 "data/presets" = "sema/data/presets"
+"verification/rattle/coverage.jsonl" = "sema/data/coverage.jsonl"
+"verification/rattle/skills/coverage.jsonl" = "sema/data/skills/coverage.jsonl"
 ".claude-plugin" = "sema/.claude-plugin"
+"hooks/hooks.json" = "sema/hooks/hooks.json"
+"hooks/ref_gate.py" = "sema/hooks/ref_gate.py"
 "skills" = "sema/skills"
 "docs/specification/canonicalization-v2-test-vectors.json" = "sema/specification/canonicalization-v2-test-vectors.json"
 "docs/specification/canonicalization-v3-test-vectors.json" = "sema/specification/canonicalization-v3-test-vectors.json"
@@ -94,14 +98,17 @@ include = [
   "data/taxonomy.db",
   "data/graph.json",
   "data/presets/",
+  "verification/rattle/coverage.jsonl",
+  "verification/rattle/skills/coverage.jsonl",
   ".claude-plugin/",
-  "skills/",
+  "/hooks/hooks.json",
+  "/hooks/ref_gate.py",
+  "/skills/",
   "docs/specification/canonicalization-v2-test-vectors.json",
   "docs/specification/canonicalization-v3-test-vectors.json",
   "scripts/test_hash_verification.py",
   "/README.md",
   "/LICENSE",
-  "/LICENSE-CONTENT",
   "/THIRD_PARTY_NOTICES.md",
 ]
 

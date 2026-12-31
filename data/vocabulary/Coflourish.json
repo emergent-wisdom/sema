@@ -1,11 +1,11 @@
 {
   "handle": "Coflourish",
   "gloss": "An exchange in which every party leaves holding something new, and no party's only gain is another's concession",
-  "mechanism": "At the end of an exchange, each party names in its own words something it now holds that it did not hold before: an understanding, an option, a question or a capability. The exchange is a coflourish when every party names such a gain and no party's only gain is a concession by another. Unlike {{compromise}}, which settles by each side giving something up, it records what each side gained.",
+  "mechanism": "After an exchange each party describes in its own words what it gained, such as a new understanding, option, question or capability. A {{compromise}} can accompany these gains. No party may count a concession alone.",
   "invariants": [
-    "Each party names its own gain; no party's gain is named for it by another.",
+    "Every party names its own gain from the exchange and identifies what is new to it.",
     "A concession received does not count as a party's only gain.",
-    "The record states the gain each party named."
+    "The record states the gain each party named, with any concession or loss that party reports beside it."
   ],
   "failure_modes": [
     "Polite inflation: trivial gains are named to hide that the exchange was one-sided.",
@@ -20,16 +20,24 @@
     "tier": 2,
     "related": [
       "Disputelift",
-      "TradeOff#7ed6"
+      "TradeOff"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Coflourish#mh:SHA-256:915ef65a742932d7f56db80544fbc5667fd4cdfc26550aa92770c3cbe420f835"
+    ],
+    "situations": [
+      "Both the mentor and the student came away having learned something they didn't expect.",
+      "Did both teams gain something new from the review, or did one just give in?",
+      "The deal was called win-win, but their only gain was what we gave up."
+    ]
   },
-  "sema_id": "sema:Coflourish#mh:SHA-256:915ef65a742932d7f56db80544fbc5667fd4cdfc26550aa92770c3cbe420f835",
-  "sema_ref": "Coflourish#915e",
-  "sema_stub": "915e",
+  "sema_id": "sema:Coflourish#mh:SHA-256:0bc12c8a959c85f2d47c45ff76ae0c327292907ec7b835df959f4d20fb7f2610",
+  "sema_ref": "Coflourish#0bc1",
+  "sema_stub": "0bc1",
   "dependencies": {
     "references": {
-      "compromise": "sema:Compromise#mh:SHA-256:f25faa26653b11458535137532cbad87182ed5e5415ec590bc174877d51f985c"
+      "compromise": "sema:Compromise#mh:SHA-256:025c7c699ca607d95dddd3e8cf17c48af8c99f2e497b66e562265d4210eee8c6"
     }
   },
   "sema_layer": "Society",

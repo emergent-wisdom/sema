@@ -68,7 +68,7 @@ class TestMerkleCascade:
         edge_deps = store.get_dependencies_from_edges("TriGate")
         assert "references" in edge_deps, f"Should have references edge. Got: {edge_deps}"
         gate_ref = edge_deps["references"].get("gate")
-        # Now returns full sema_id format per Rule C
+        # Now returns the full sema_id
         assert gate_ref is not None and gate_ref.startswith("sema:Gate#"), (
             f"Edge should point to Gate with full sema_id. Got: {edge_deps}"
         )

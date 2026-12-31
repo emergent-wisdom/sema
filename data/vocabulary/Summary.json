@@ -1,17 +1,23 @@
 {
   "handle": "Summary",
-  "mechanism": "A compressed representation of a {{datum}} or {{artifact}} that retains high-{{value}} (salient) information while discarding redundancy.",
+  "mechanism": "A shorter representation of a specified {{datum}} or {{artifact}}, retaining information of high {{value}} for its purpose.",
   "gloss": "Condensed information",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:Summary#mh:SHA-256:310e68dd2e7016cbc97e43f87f5aa17631699e4ca49e65d0b43c6d8811a401de",
-      "sema:Summary#mh:SHA-256:7b63fff5bd05b2c584fcb5f0da4af60d5d6bf01baaf07c2e688054250c9e226e"
+      "sema:Summary#mh:SHA-256:7b63fff5bd05b2c584fcb5f0da4af60d5d6bf01baaf07c2e688054250c9e226e",
+      "sema:Summary#mh:SHA-256:105bfe88ac0e033c2e4ca8ecb4e748cec0d9716818329fdf40de9be0a06a0acf"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Is there a one-page version of this report I can read before the meeting?",
+      "The agent receives a short digest of earlier work instead of the full transcript.",
+      "The abstract claims a result that appears nowhere in the paper itself."
     ]
   },
   "data_schema": {
@@ -22,13 +28,19 @@
     "properties": {
       "source_ref": {
         "type": "string",
-        "description": "sema_id of the source being summarized"
+        "description": "Reference identifying the source version.",
+        "pattern": "\\S"
+      },
+      "purpose": {
+        "type": "string",
+        "description": "Purpose used to decide what information to retain.",
+        "pattern": "\\S"
       },
       "compression_ratio": {
         "type": "number",
-        "minimum": 0.0,
-        "maximum": 1.0,
-        "description": "Size ratio (summary_len/source_len)"
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1,
+        "description": "Summary size divided by source size in common units."
       },
       "preserves": {
         "type": "array",
@@ -36,19 +48,48 @@
           "type": "string"
         },
         "description": "Semantic dimensions preserved (e.g., 'thesis', 'timeline', 'constraints')"
+      },
+      "content": {
+        "description": "Condensed representation.",
+        "not": {
+          "enum": [
+            null,
+            "",
+            [],
+            {}
+          ]
+        }
+      },
+      "summary_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Reference to the condensed representation."
       }
-    }
-  },
-  "sema_ref": "Summary#105b",
-  "sema_id": "sema:Summary#mh:SHA-256:105bfe88ac0e033c2e4ca8ecb4e748cec0d9716818329fdf40de9be0a06a0acf",
-  "sema_stub": "105b",
-  "dependencies": {
-    "composes_with": {
-      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
     },
+    "anyOf": [
+      {
+        "required": [
+          "content"
+        ]
+      },
+      {
+        "required": [
+          "summary_ref"
+        ]
+      }
+    ]
+  },
+  "sema_ref": "Summary#a370",
+  "sema_id": "sema:Summary#mh:SHA-256:a370149bbf03bea80d15a76e5617ecb681582ee8e24b9a777f113eee8759fab0",
+  "sema_stub": "a370",
+  "invariants": [
+    "A statement presented as the source's content is supported by the identified source version."
+  ],
+  "dependencies": {
     "references": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,18 +1,19 @@
 {
   "handle": "MemeticSeed",
-  "mechanism": "{{agent}} actively broadcasts a subset of its ontology to neighbors, offering favorable terms ({{yield}}) to those who adopt it, thereby reducing its own future translation costs ({{translation_proxy}}). Standards are adopted not because they are 'true', but because they are subsidized. It subsidizes adoption via {{yield}} and {{translation_proxy}}, broadcasting the standard through an {{explain_beacon}}.",
-  "gloss": "Viral propagation of semantic standards via economic subsidy",
+  "mechanism": "An {{agent}} broadcasts a semantic subset and offers peers favorable terms for adopting it. A common subset may reduce the need for a {{translation_proxy}}. Track the response and later costs.",
+  "gloss": "Offer peers an incentive to adopt a shared semantic subset",
   "invariants": [
-    "Fidelity: Propagated ontology must be isomorphic to source",
-    "Subsidy {{gradient}}: Adoption Incentive > Switching Cost"
+    "Preserve the meanings and relations of the offered subset through propagation. Distinguish local extensions.",
+    "The offered incentive exceeds the estimated switching cost for the targeted peer on a stated common basis."
   ],
   "preconditions": [
     "Network of peers with divergent ontologies",
     "Resource surplus to subsidize adoption"
   ],
   "postconditions": [
-    "Communication cost decreases",
-    "Peer adopts semantic subset"
+    "Report the observed change in translation cost or state that it is unknown.",
+    "Record confirmed adoption, refusal or lack of a decision for each targeted peer.",
+    "Deliver the offered incentive to each peer that met its terms. Report any part still owed."
   ],
   "_meta": {
     "tier": 1,
@@ -21,23 +22,26 @@
       "sema:MemeticSeed#mh:SHA-256:491b0bb4623d78df04ab196ef7809daa2fad14bccb130fcb9d2f0e8dffd485c3",
       "sema:MemeticSeed#mh:SHA-256:cf265f710af42a9db9e5e61327679e4a3ef1b0e1b9a8c842ea990c92fa806415",
       "sema:MemeticSeed#mh:SHA-256:0b265a4820b792b2b0fdadbd65c0157b038f8e6ee2c46955d3e49602e09a327d",
-      "sema:MemeticSeed#mh:SHA-256:ab3cf553319d493e4a6c068e63e5c80b0e4f7fa67fe46082af600fb21ecfdadb"
+      "sema:MemeticSeed#mh:SHA-256:ab3cf553319d493e4a6c068e63e5c80b0e4f7fa67fe46082af600fb21ecfdadb",
+      "sema:MemeticSeed#mh:SHA-256:5271ca15f0285d5846715e7bbfdccd4f165c44e02f3ab2df037b9c3f9f325e1c"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "How could we reward neighbouring clubs for using the same booking labels as us?",
+      "An agent offers better rates to peers that switch to its common vocabulary.",
+      "The discount for adopting our shared vocabulary was smaller than the cost of switching."
     ]
   },
-  "sema_id": "sema:MemeticSeed#mh:SHA-256:5271ca15f0285d5846715e7bbfdccd4f165c44e02f3ab2df037b9c3f9f325e1c",
-  "sema_ref": "MemeticSeed#5271",
-  "sema_stub": "5271",
+  "sema_id": "sema:MemeticSeed#mh:SHA-256:be84b436451943dfc575580225fbe1122f2a4d4435cc47bd19fff1a36dc2ef0b",
+  "sema_ref": "MemeticSeed#be84",
+  "sema_stub": "be84",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "explain_beacon": "sema:ExplainBeacon#mh:SHA-256:2ae591c2bb79c9a8e037722f368f68b0e6a507503cfc74ab09b9bb1d43fa1856",
-      "gradient": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
-      "translation_proxy": "sema:TranslationProxy#mh:SHA-256:1db28b5e69a017012cdbdbe4355c97fba4dcd8e3522a82f9eb9dc5613bc293af",
-      "yield": "sema:Yield#mh:SHA-256:336aa68eb26e16b71fc62a16207a842730c80ffa7b8826259d423d86f825fd50"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "translation_proxy": "sema:TranslationProxy#mh:SHA-256:c79a488eec8ad5780427e2da30842f4712b678a43fea964fdc14cfca0bd14552"
     }
   },
   "sema_layer": "Society",

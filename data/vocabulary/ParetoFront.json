@@ -13,26 +13,32 @@
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:OpportunityCost#mh:SHA-256:f0a3f074464fb30b60adac59167d2d34aeadf8fdd47de6c433f278c0036223fb",
-      "sema:Satisfice#mh:SHA-256:fa75c44d4d400749a16f521c8c2793207877c783154cc00a93390beae85d2e0d"
+      "OpportunityCost",
+      "Satisfice"
     ],
     "ring": 2,
     "supersedes": [
       "sema:ParetoFront#mh:SHA-256:9091ffbe5c96a8da82e0aba315ad4bc9191b92a69656df4ffe18706a954bf822",
       "sema:ParetoFront#mh:SHA-256:c1fb20ece1fc1f524f90d03106f76a4fcbb7107640a6258153bb273177d654be",
-      "sema:ParetoFront#mh:SHA-256:10a7d315172e2163bed132c3943b3008d5a566e5b4b4941af614838dcbecffe0"
+      "sema:ParetoFront#mh:SHA-256:10a7d315172e2163bed132c3943b3008d5a566e5b4b4941af614838dcbecffe0",
+      "sema:ParetoFront#mh:SHA-256:e6f5d6269118c342b52699a99154c79dc1e7b39e04c12bafc2f605805c0dfd02"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Which apartments aren't beaten by another on rent, size and commute all at once?",
+      "Several model configurations trade speed against accuracy, and only the clearly worse should go.",
+      "We collapsed everything into one score and lost good options with different tradeoffs."
     ]
   },
-  "sema_id": "sema:ParetoFront#mh:SHA-256:e6f5d6269118c342b52699a99154c79dc1e7b39e04c12bafc2f605805c0dfd02",
-  "sema_ref": "ParetoFront#e6f5",
-  "sema_stub": "e6f5",
+  "sema_id": "sema:ParetoFront#mh:SHA-256:7afa650f7d8ca3b20786a2c66234d8b8e062b1459bf27ae7f7cbb8915653b9c0",
+  "sema_ref": "ParetoFront#7afa",
+  "sema_stub": "7afa",
   "dependencies": {
     "composes_with": {
-      "compare": "sema:Compare#mh:SHA-256:15a079e73bd3c280efbe2b35ab4b082b2302ab65e5dd5eb1c4fba1a5f554cebe"
+      "compare": "sema:Compare#mh:SHA-256:5ce79c32e85f316115cd36578755e3dc52effa37b65ae6f4b4880a500a37bdaa"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,17 +1,17 @@
 {
   "handle": "Reversibility",
-  "mechanism": "Evaluates whether the post-state of an action allows a return to the pre-state. Two tests in order: whether the information needed to reconstruct the pre-state still exists, and only then whether restoring it costs less than the caller's declared limit. Returns TRUE for Type 2 decisions (reversible) and FALSE for Type 1 (one-way doors).",
+  "mechanism": "Assess whether an action can be undone under the stated loss tolerance. Return false if the required reconstruction information is lost. Otherwise return true only for a feasible restoration within that tolerance at cost strictly below cost_limit.",
   "gloss": "Condition: Can this action be undone?",
   "invariants": [
-    "A post-state that destroyed the information yields FALSE at any cost limit.",
-    "The verdict names the cost limit and information-loss tolerance it was judged against, both {{constraint}}s supplied by the caller."
+    "Loss of information required for restoration within tolerance yields false regardless of the budget.",
+    "The verdict names the effects it covers, any known effects it leaves out, and the cost limit and information-loss tolerance it was judged against. The limit and tolerance are {{constraint}}s supplied by the caller."
   ],
   "parameters": [
     {
       "name": "cost_limit",
       "type": "PositiveInteger",
-      "range": "unspecified",
-      "description": "Maximum acceptable cost to reverse, in a unit the caller states."
+      "range": "positive integers",
+      "description": "Exclusive upper bound on restoration cost in units named by the caller."
     }
   ],
   "_meta": {
@@ -19,29 +19,35 @@
     "ring": 0,
     "supersedes": [
       "sema:Reversibility#mh:SHA-256:049f5fd98135ec288888fa61056f65a7e46067b06eaa5e7cee7a7bd3bfef2f74",
-      "sema:Reversibility#mh:SHA-256:af6fad316d76d324d6c2ac02a69fc1f2f095bfc69a48c33578e599c431e9598e"
+      "sema:Reversibility#mh:SHA-256:af6fad316d76d324d6c2ac02a69fc1f2f095bfc69a48c33578e599c431e9598e",
+      "sema:Reversibility#mh:SHA-256:cb359b693e6f3e674083df81b207143179d19330d5c3ce6e1832674901074b37"
     ],
     "path": [
-      "Physics",
-      "Primitives"
+      "Mind",
+      "Inference"
     ],
     "related": [
-      "Trialhaven#da45",
+      "Trialhaven",
       "ErrorCostAsymmetry"
+    ],
+    "situations": [
+      "If I sell the house and regret it, could I realistically get it back?",
+      "An agent wants to know whether a database migration can be rolled back affordably.",
+      "We thought we could undo it, but the emails had already gone out."
     ]
   },
   "failure_modes": [
     "False reversibility: the action created externalities the pre-action analysis omitted.",
-    "Cost drift: the tolerance was declared before the reversal is attempted."
+    "The restoration cost or applicable limits change between assessment and attempted reversal."
   ],
-  "sema_id": "sema:Reversibility#mh:SHA-256:cb359b693e6f3e674083df81b207143179d19330d5c3ce6e1832674901074b37",
-  "sema_ref": "Reversibility#cb35",
-  "sema_stub": "cb35",
+  "sema_id": "sema:Reversibility#mh:SHA-256:3ad865c6eef94121cbe93fbbb170c7a13d120ac40e78796f45845b3f0a300097",
+  "sema_ref": "Reversibility#3ad8",
+  "sema_stub": "3ad8",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0"
     }
   },
-  "sema_layer": "Physics",
-  "sema_category": "Primitives"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

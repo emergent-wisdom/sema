@@ -1,36 +1,37 @@
 {
   "handle": "EmpathySim",
-  "mechanism": "Theory of Mind simulation. {{agent}} instantiates a temporary 'Virtual {{context}}' initialized from a {{target_profile}} (known priors, goals, and constraints). It then runs inference on this context to predict Target's next move. It spins up an isolated {{agent_sandbox}} to model the target's perspective.",
-  "gloss": "Predictive modeling of external agent states",
+  "mechanism": "An {{agent}} loads an estimated target profile of priors, goals and constraints in an isolated {{agent_sandbox}}. Run inference in that temporary {{context}} to predict the target's next action or response.",
+  "gloss": "Predict how another agent will act by reasoning from its estimated profile, kept apart from your own",
   "failure_modes": [
     "Projection {{cognitive_bias}}: Leaking Self-Knowledge into the simulation (Mirroring Error).",
-    "Infinite Regress: {{simulation}} of Target simulating Self simulating Target..",
+    "Nested {{simulation}} escapes its depth limit.",
     "{{simulation}} Capture: Hostile memetics in simulated {{context}} corrupting host {{state}}."
   ],
   "invariants": [
     "Isolation: Simulated context must have NO write access to Host memory.",
-    "Priors Shift: Utility function used must be Target's, not Host's."
+    "Reason throughout from the estimated priors, goals and constraints of the target. Knowledge the target is not estimated to have plays no part in its simulated choices.",
+    "The prediction is never treated as the target's own statement, choice or consent."
   ],
   "preconditions": [
     "{{budget}} available for sub-simulation",
-    "Target profile (goals/constraints) known"
+    "A target profile with estimated priors, goals and constraints is available."
   ],
   "postconditions": [
-    "Confidence_Score generated",
-    "Predicted_Action vector generated"
+    "Report the predicted action or response and the profile assumptions it depends on.",
+    "Report a confidence that allows for error in the estimated profile."
   ],
   "parameters": [
     {
       "name": "simulation_depth",
       "type": "Integer",
       "range": "[1, 3]",
-      "description": "Default: 1"
+      "description": "Maximum nesting depth including the outer simulation. Default 1."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:MentalSim#mh:SHA-256:1eca2a515c38f3be5c3956be9885e8f1e5b931a958f60b8e21d97e99dd65f3dd",
+      "MentalSim",
       "Kinproxy"
     ],
     "ring": 2,
@@ -40,28 +41,31 @@
       "sema:EmpathySim#mh:SHA-256:2f023002b64558552942ebd18f3b1bd76a76198a9bab3a98ef0b34e2dc1fb2de",
       "sema:EmpathySim#mh:SHA-256:87963fa098676195ed42fdf8804d0378ee74d8aad85830f327aa3925d35a47ef",
       "sema:EmpathySim#mh:SHA-256:b82af7345040fafb4a1565cd0853e354b86d66ab8eba11f4310260248e9b2290",
-      "sema:EmpathySim#mh:SHA-256:33c4c1083c17544686139953481e1467b780ec974093cbe6831cc710a5621d0a"
+      "sema:EmpathySim#mh:SHA-256:33c4c1083c17544686139953481e1467b780ec974093cbe6831cc710a5621d0a",
+      "sema:EmpathySim#mh:SHA-256:901be4f30e1e6f56c4799d59b7dc51b2e16b87d4aa13a3b0aec5c3e1cf8b4235"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "How will my landlord probably respond if I ask for lower rent, given what she wants?",
+      "What counteroffer would make sense from the buyer\u2019s point of view?",
+      "I assumed he knew what I knew, so my guess about his reaction was wrong."
     ]
   },
-  "sema_id": "sema:EmpathySim#mh:SHA-256:901be4f30e1e6f56c4799d59b7dc51b2e16b87d4aa13a3b0aec5c3e1cf8b4235",
-  "sema_ref": "EmpathySim#901b",
-  "sema_stub": "901b",
+  "sema_id": "sema:EmpathySim#mh:SHA-256:c1056401d42ccfeea511c35024a83fce6972f0bfe4fa9d3c70c556c2d98253c7",
+  "sema_ref": "EmpathySim#c105",
+  "sema_stub": "c105",
   "dependencies": {
-    "accepts": {
-      "target_profile": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd"
-    },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:1594a10a882956e4b8501764091e1d5025ba0b405cce34b7ef931bb17e5c634a",
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "agent_sandbox": "sema:AgentSandbox#mh:SHA-256:7785c11e9d476a06cb10ffad8e8027bddaba52d1b64cb189aee5300ab6e34c3f",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

@@ -7,11 +7,17 @@
     "tier": 1,
     "supersedes": [
       "sema:Score#mh:SHA-256:29da7b609182c3ecef85ebafc34cae5acd221d65ef0e5c4b2b41bbededb6d414",
-      "sema:Score#mh:SHA-256:1eb7224390e512763a0f15779460ca94f1832b15030253b4be185021d35459b1"
+      "sema:Score#mh:SHA-256:1eb7224390e512763a0f15779460ca94f1832b15030253b4be185021d35459b1",
+      "sema:Score#mh:SHA-256:bb1228afa932e0908754faf55d782b4f0b14c9c95f124481774ea2ccbe44470c"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The judges gave her dive an 8.5 out of 10.",
+      "An evaluator rates each answer's relevance from zero to one.",
+      "A reviewer gave 12 on a scale that stops at 10."
     ]
   },
   "data_schema": {
@@ -44,16 +50,19 @@
       },
       "metric_id": {
         "type": "string",
-        "description": "Identifier of what was scored"
+        "description": "The evaluation metric that defines the scale."
       }
     }
   },
-  "sema_ref": "Score#bb12",
-  "sema_id": "sema:Score#mh:SHA-256:bb1228afa932e0908754faf55d782b4f0b14c9c95f124481774ea2ccbe44470c",
-  "sema_stub": "bb12",
+  "sema_ref": "Score#c3eb",
+  "sema_id": "sema:Score#mh:SHA-256:c3eb48260a884433a2058d95aafe3dcf23efc3f8c76848bf905fb8b06384a15b",
+  "sema_stub": "c3eb",
+  "invariants": [
+    "The reported value lies between the declared minimum and maximum, inclusive."
+  ],
   "dependencies": {
     "composes_with": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

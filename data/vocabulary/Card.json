@@ -3,8 +3,11 @@
   "data_schema": {
     "type": "object",
     "required": [
-      "public_key",
-      "claims"
+      "agent_id",
+      "endpoints",
+      "claims",
+      "constraints",
+      "metadata"
     ],
     "properties": {
       "public_key": {
@@ -13,7 +16,28 @@
       },
       "claims": {
         "type": "object",
-        "description": "Map of protocols and capabilities supported"
+        "required": [
+          "protocols",
+          "capabilities"
+        ],
+        "properties": {
+          "protocols": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          }
+        }
       },
       "reputation_score": {
         "type": "number",
@@ -21,31 +45,73 @@
       },
       "endpoints": {
         "type": "array",
-        "description": "Reachability addresses"
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1
+      },
+      "agent_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "constraints": {
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "metadata": {
+        "type": "object",
+        "required": [
+          "version",
+          "published_at"
+        ],
+        "properties": {
+          "version": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ]
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ttl_seconds": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
       }
     }
   },
-  "mechanism": "Structured capability advertisement enabling agent discovery before contact. {{agent}} creates CARD: {agent_id (unique), endpoint (how to reach), protocols[] (compatibility), capabilities[] (what agent claims to do), constraints (availability, rate limits, requirements), metadata (version, ttl, published timestamp)}. {{agent}} PUBLISHES card via registry, broadcast, DHT, or well-known endpoint (mechanism-agnostic). Discovering agents QUERY using {{latent_attachment}} for semantic capability matching alongside exact protocol_match. Query returns ranked CARD list. Discoverer selects promising CARDs, then {{greet}}s at card.endpoint to establish channel. CARDs have TTL \u2014 agents maintain visibility by PUBLISHING a replacement card before the previous one expires, never by editing the one already issued. CARD capabilities are CLAIMS not proofs: verification happens via {{probe}} after GREET establishes channel. It enables discovery via {{select}} queries against the registry, filtering candidates by capability and protocol compatibility.",
+  "mechanism": "An {{agent}} publishes its identity, endpoints, protocols, claimed capabilities, constraints and issue metadata. Peers {{select}} compatible candidates, optionally using {{latent_attachment}} for semantic matching. They can {{greet}} a candidate and {{probe}} its claims. Maintain uninterrupted visibility for an expiring advertisement by issuing a replacement before expiry.",
   "gloss": "Structured capability advertisement: agent_id, endpoint, protocols, capabilities, metadata",
-  "parameters": [
-    {
-      "name": "verification_tier",
-      "type": "Enum",
-      "range": "{SelfReported, Verified, Bonded}",
-      "description": "Default: SelfReported"
-    }
-  ],
   "failure_modes": [
-    "Stale CARDs (agent changed capabilities, CARD not updated\u2014TTL mitigates).",
-    "False claims (CARD says X, agent cannot X\u2014PROBE mitigates).",
-    "Registry unavailable (discovery fails\u2014use multiple publication methods).",
-    "CARD spam (fake CARDs pollute discovery\u2014use reputation/filtering).",
-    "Privacy leak (CARD reveals too much about agent\u2014include only necessary info).",
-    "Version skew (CARD protocol version differs from actual\u2014GREET catches this)."
+    "Capabilities change and no replacement version is issued, so peers rely on a stale card.",
+    "The agent cannot do what the card claims.",
+    "Fake cards crowd out genuine candidates during discovery.",
+    "The card reveals more about the agent than discovery needs.",
+    "The protocol version on the card differs from the one the agent runs."
   ],
   "invariants": [
-    "Immutable after issue: a Card is never edited. A change of endpoint, protocol or capability is published as a new Card superseding the old, which is what lets a discoverer tell a current claim from a stale one rather than trusting a mutable record.",
-    "Claims, not proofs: the capabilities a Card advertises are assertions the issuer has not demonstrated. Verification is the discoverer's, via {{probe}} after {{greet}} opens a channel."
+    "An issued card is immutable. Publish a new version for any change.",
+    "Advertisement alone proves neither the publisher's identity nor its capabilities. A peer can {{probe}} a capability after {{greet}} establishes contact."
   ],
   "_meta": {
     "tier": 2,
@@ -54,25 +120,31 @@
       "sema:Card#mh:SHA-256:e307b9bce7530dd5d86a1e6e4cd2252765f4154b6e3e6c1f1f1ac3e544666495",
       "sema:Card#mh:SHA-256:c9f028ecd6e890702f25417a076aed7d352790d1c02fd9656488daea00db2626",
       "sema:Card#mh:SHA-256:84b75e4aa9df317e013f042ff44e2cc81e5f3092d405375f2c84e4dad9d39b0b",
-      "sema:Card#mh:SHA-256:ed287a652085f4e54a58e1b76a59016d74fa7edf51f918730d0338698aca979d"
+      "sema:Card#mh:SHA-256:ed287a652085f4e54a58e1b76a59016d74fa7edf51f918730d0338698aca979d",
+      "sema:Card#mh:SHA-256:e4b2ca76f43a691e7bd7932362512a5e929c62efc6c3d2eb4a9369e5108fa074"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Where can I see what this contractor offers, how to reach them and their limits?",
+      "How does an agent publish its endpoint, protocols and skills so others can find it?",
+      "The listing still claims translation support that the service dropped months ago."
     ]
   },
-  "sema_id": "sema:Card#mh:SHA-256:e4b2ca76f43a691e7bd7932362512a5e929c62efc6c3d2eb4a9369e5108fa074",
-  "sema_ref": "Card#e4b2",
-  "sema_stub": "e4b2",
+  "sema_id": "sema:Card#mh:SHA-256:b62dfce4ad3a60c09976c20dedb72192655f5ad657b11637f6375305fda731ba",
+  "sema_ref": "Card#b62d",
+  "sema_stub": "b62d",
   "dependencies": {
     "composes_with": {
-      "select": "sema:Select#mh:SHA-256:decf9c05490dc5e6b372c5dbb7d89d2285fdd832714fc992b10fdbd6b7c2c2e3"
+      "select": "sema:Select#mh:SHA-256:60d4f87f49ebf5669708f18a62f5fdfe41636edade4b4aab02e0d2bf432946ba"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "greet": "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd",
-      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:992d55f53109cbc5050a8ed96afe91121a85a664c6178ad136358e792ecbfa20",
-      "probe": "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "greet": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:85e6d9583764c4bab89119373f3c31ae33c1adc6806938f915ece0546084d7d4",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a"
     }
   },
   "sema_layer": "Infrastructure",

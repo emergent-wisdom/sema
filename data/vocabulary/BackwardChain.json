@@ -1,24 +1,24 @@
 {
   "handle": "BackwardChain",
-  "mechanism": "Goal-First Decomposition: Start from desired end-state, recursively identify prerequisites. For each prerequisite, ask \"what must be true for this to hold?\" until reaching known facts or actionable steps. Execution order is reverse of discovery order. A goal-directed form of {{deduction}} \u2014 derives required antecedents from the desired consequent. Structures the {{chain_of_thought}} in reverse chronological order, linking the desired future state to present preconditions.",
+  "mechanism": "Start from a desired result. Work backwards through rules or actions that could achieve it. Expand their required conditions recursively. A single path can use a {{chain}}. Check the proposed route forwards by {{deduction}} where formal rules apply, or produce a conditional {{plan}} for action.",
   "gloss": "Goal-driven reasoning from target to preconditions",
   "failure_modes": [
-    "Infinite Regression: The precondition chain never terminates because base facts are missing."
+    "Expansion follows a circular prerequisite or an endless chain without reaching a known fact or an actionable step."
   ],
   "invariants": [
-    "Causal Sufficiency: Step(T) must be sufficient condition for Step(T+1)",
-    "Goal Anchoring: {{chain}} must start at DesiredEndState",
-    "Leaf nodes must be actionable or known-true."
+    "For each proposed route, identify every prerequisite needed together for each step under the stated rules. Keep alternative routes distinct.",
+    "Begin with the specified goal before expanding any prerequisite.",
+    "Ground every branch of a completed route in known facts or actionable steps. A requirement supported only through itself stays open. Mark the open requirements on incomplete routes."
   ],
   "preconditions": [
     "Goal state clearly defined.",
     "Domain has prerequisite structure.",
-    "Knowledge base queryable."
+    "Available facts and admissible steps can be examined."
   ],
   "postconditions": [
-    "Execution plan produced OR goal proven unachievable.",
-    "{{plan}} steps in executable order.",
-    "All prerequisites satisfied."
+    "Report the supported route, a justified impossibility under the stated rules or the unresolved goal.",
+    "Order proposed {{plan}} steps with their prerequisites before their use.",
+    "Distinguish already established prerequisites from those the proposed steps would establish."
   ],
   "_meta": {
     "tier": 1,
@@ -26,22 +26,27 @@
     "supersedes": [
       "sema:BackwardChain#mh:SHA-256:04841f7ca3e84925caa3e0480d39467e3707e7fdf8eefe3650177c25fbd4c43b",
       "sema:BackwardChain#mh:SHA-256:4f06546167f2ac9d04fadbbb0c8033f2638d91d8c319b346f4b3c735a819dfab",
-      "sema:BackwardChain#mh:SHA-256:9ff877cde5b5de2a850c5fade17d56a9da5fd5330cbba29f59953e6934de8cde"
+      "sema:BackwardChain#mh:SHA-256:9ff877cde5b5de2a850c5fade17d56a9da5fd5330cbba29f59953e6934de8cde",
+      "sema:BackwardChain#mh:SHA-256:92c0e4700ff6bc202bd16dc4c77fd0b826605462cdc30d8b4230c36f61df0bb3"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "We know the wedding date and must work out what has to happen before it.",
+      "An agent knows the target state but not which prerequisites would make it reachable.",
+      "Each requirement depends on another, and the trail loops back to where it started."
     ]
   },
-  "sema_id": "sema:BackwardChain#mh:SHA-256:92c0e4700ff6bc202bd16dc4c77fd0b826605462cdc30d8b4230c36f61df0bb3",
-  "sema_ref": "BackwardChain#92c0",
-  "sema_stub": "92c0",
+  "sema_id": "sema:BackwardChain#mh:SHA-256:a16cd15891d3cdc764f368877d3b236cd1965c754d7b4f76a06bb6a8e3285738",
+  "sema_ref": "BackwardChain#a16c",
+  "sema_stub": "a16c",
   "dependencies": {
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95",
-      "deduction": "sema:Deduction#mh:SHA-256:b9a034741d2b404c84277fed48ce23edb262b9a9f3166ae27fdb431d006dd6ec",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
+      "deduction": "sema:Deduction#mh:SHA-256:37cc8e8c79cfbd22586894e76367e3fc9e60cf6bbdd4da787c1bb49b43e1db5f",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

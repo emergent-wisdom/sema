@@ -9,7 +9,8 @@
     "properties": {
       "shard_id": {
         "type": "string",
-        "description": "Unique identifier for this shard"
+        "description": "Unique identifier for this shard",
+        "pattern": "\\S"
       },
       "key": {
         "type": "string",
@@ -17,7 +18,13 @@
       },
       "partition_index": {
         "type": "integer",
-        "description": "Which partition this shard belongs to"
+        "description": "Which partition this shard belongs to",
+        "minimum": 0
+      },
+      "configuration_id": {
+        "type": "string",
+        "description": "Partition configuration that gives partition_index its meaning. Include it when more than one configuration can be in use.",
+        "pattern": "\\S"
       },
       "data": {
         "description": "The shard's contents"
@@ -27,9 +34,9 @@
   "mechanism": "The fundamental primitive of distribution. It deterministically partitions a {{resource}}, {{state}}, or {{vector}} into disjoint subsets (Shards) based on a Key (e.g., ID, Hash, Time). Unlike {{decompose}}, which splits complexity, Shard splits volume and load.",
   "gloss": "Deterministic partitioning of state",
   "invariants": [
-    "{{conservation}}: Sum(Shards) == Total.",
-    "Disjointness: Intersection(Shard_A, Shard_B) == Empty.",
-    "Determinism: Key K always routes to Shard S."
+    "Apply {{conservation}} to the partitioned inventory. The logical partitions together contain all and only the input occurrences.",
+    "Within one partition configuration, each input occurrence belongs to exactly one logical partition.",
+    "For a fixed partition configuration and routing rule, the same key always maps to the same partition. A partition index is used only with the configuration that produced it."
   ],
   "parameters": [
     {
@@ -41,7 +48,7 @@
     {
       "name": "partitions",
       "type": "Integer",
-      "range": "[2, 256]",
+      "range": "integers at least 2",
       "description": "Number of partitions to divide state into"
     }
   ],
@@ -54,24 +61,30 @@
     ],
     "supersedes": [
       "sema:Shard#mh:SHA-256:328e51de920cace286a054e313321ff188e34a90d9e5dc8fca1eb2df24baded0",
-      "sema:Shard#mh:SHA-256:0c7f0ca5c9169b77bacc5825c072dcb9eef3ff7ceee76a4a2bdbc9ebedaceaa3"
+      "sema:Shard#mh:SHA-256:0c7f0ca5c9169b77bacc5825c072dcb9eef3ff7ceee76a4a2bdbc9ebedaceaa3",
+      "sema:Shard#mh:SHA-256:4d41232416e3d414c714e0892e8559c2180899b4c21c25af29984372220f8704"
+    ],
+    "situations": [
+      "Registration lines are split by surname so each guest goes to exactly one desk.",
+      "The user table is too big for one machine and must be divided by key.",
+      "One popular customer's data overloads a single server while the others sit idle."
     ]
   },
-  "sema_id": "sema:Shard#mh:SHA-256:4d41232416e3d414c714e0892e8559c2180899b4c21c25af29984372220f8704",
-  "sema_ref": "Shard#4d41",
-  "sema_stub": "4d41",
+  "sema_id": "sema:Shard#mh:SHA-256:3ce504cb981490c09cbba3ba6e81267623afc866539ab7f8813d8a5e39134483",
+  "sema_ref": "Shard#3ce5",
+  "sema_stub": "3ce5",
   "failure_modes": [
     "Hot shard: skewed keys concentrate load on one partition \u2014 a consequence of Determinism.",
-    "Rebinding on resize: changing the partition count invalidates every routing decision taken under the old count.",
-    "Cross-shard operation: spanning shards requires coordination, because Disjointness guarantees no shard holds another's data."
+    "Changing the routing configuration can invalidate earlier decisions, including after a resize.",
+    "An operation spanning logical partitions can require coordination across their owners."
   ],
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "resource": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "vector": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+      "conservation": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "resource": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "vector": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     }
   },
   "sema_layer": "Infrastructure",

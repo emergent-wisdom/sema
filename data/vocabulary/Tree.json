@@ -22,10 +22,10 @@
       }
     }
   },
-  "mechanism": "A branching {{topology}} where multiple lines are explored simultaneously \u2014 lines of reasoning, of search, or of provenance. Allows backtracking and pruning of unpromising branches (BFS/DFS). A Tree is the constrained form of a directed acyclic graph where each non-root node has exactly one parent.",
-  "gloss": "Branching reasoning topology",
+  "mechanism": "A rooted {{topology}} with exactly one parent for each non-root node and none for the root. Branches may represent alternatives, components or provenance.",
+  "gloss": "Rooted branching topology",
   "invariants": [
-    "Rootedness: All nodes descend from a single root.",
+    "Rootedness: every node is reachable from the single root, including the root itself.",
     "Acyclicity: No node is an ancestor of itself."
   ],
   "parameters": [
@@ -33,13 +33,13 @@
       "name": "breadth",
       "type": "PositiveInteger",
       "range": "unspecified",
-      "description": "Maximum branches explored per node. Left open at the foundation: binary trees use 2, beam search uses 50+, decision trees can be millions. Descendants specialize."
+      "description": "Maximum children per node."
     },
     {
       "name": "depth",
       "type": "Integer",
-      "range": "[1, 20]",
-      "description": "Maximum tree depth"
+      "range": "unspecified",
+      "description": "Maximum number of edges from the root to a node, zero or greater."
     }
   ],
   "_meta": {
@@ -47,19 +47,25 @@
     "ring": 2,
     "supersedes": [
       "sema:Tree#mh:SHA-256:ddce179b1f23b64fe76513a37d8d3c9319e0460f191a5c124b3372b8c4d2f415",
-      "sema:Tree#mh:SHA-256:a8c4c04005dec32b56be8ea4a31f369e821d3c87f2705d1dae5d58ed53760543"
+      "sema:Tree#mh:SHA-256:a8c4c04005dec32b56be8ea4a31f369e821d3c87f2705d1dae5d58ed53760543",
+      "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Every folder sits inside exactly one other folder, except the top one.",
+      "An agent splits a problem into subproblems, each belonging to a single larger one.",
+      "One employee was listed under two managers, and the reporting chart stopped working."
     ]
   },
-  "sema_ref": "Tree#dd92",
-  "sema_id": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec",
-  "sema_stub": "dd92",
+  "sema_ref": "Tree#db43",
+  "sema_id": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12",
+  "sema_stub": "db43",
   "dependencies": {
     "references": {
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Infrastructure",

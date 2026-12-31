@@ -1,10 +1,10 @@
 {
   "handle": "Leapsettle",
   "gloss": "Make a sudden advance reliable under varied conditions before building on it",
-  "mechanism": "After a sudden advance, such as a first success, a breakthrough result or a new capability, the advance is repeated under varied conditions, each repetition subject to {{verification}}, until it succeeds reliably. Work that depends on it waits until it has settled.",
+  "mechanism": "State the reliability criterion for a new capability, then repeat the trial under varied conditions. Record the {{verification}} result for each trial. If trials end before the criterion is met, report the unsettled result.",
   "invariants": [
-    "The advance is repeated under conditions that differ from the first success.",
-    "Work that depends on the advance starts only after the stated reliability is reached."
+    "Repeat under conditions different from the first success. State in advance which trials the criterion covers. Count only verified successes toward it and keep every failed or unverified trial it covers in the assessment.",
+    "Release dependent work only after the recorded trials meet the predeclared reliability criterion, and name the conditions those trials covered."
   ],
   "failure_modes": [
     "One-off foundation: work is built on a success that happened once.",
@@ -21,14 +21,22 @@
       "Leapdebt",
       "Futurestretch"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Leapsettle#mh:SHA-256:3f9f6e4231fc21451792cbafb45c3e0455b87cc3f6a357fc3d58ae5f4f375416"
+    ],
+    "situations": [
+      "I finally baked perfect bread once, but would it work in another oven?",
+      "The model solved a new task type yesterday, so can we depend on it?",
+      "A whole product was planned around a prototype that worked in one demo."
+    ]
   },
-  "sema_id": "sema:Leapsettle#mh:SHA-256:3f9f6e4231fc21451792cbafb45c3e0455b87cc3f6a357fc3d58ae5f4f375416",
-  "sema_ref": "Leapsettle#3f9f",
-  "sema_stub": "3f9f",
+  "sema_id": "sema:Leapsettle#mh:SHA-256:47f1bac1443ae0767a9256c6ca22583beee109f93d5f2cabeafc995892dc4fe2",
+  "sema_ref": "Leapsettle#47f1",
+  "sema_stub": "47f1",
   "dependencies": {
     "references": {
-      "verification": "sema:Verification#mh:SHA-256:c8de453752e750eb54e0494e7a222377cea99a739b049087ab426cd968b38778"
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

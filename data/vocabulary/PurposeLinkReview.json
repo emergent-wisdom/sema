@@ -4,7 +4,7 @@
   "mechanism": "For each ongoing activity, the {{goal}} it serves and the latest evidence that it still serves it are recorded and reviewed on a schedule. An activity whose link to its goal cannot be shown is reconnected, redirected or stopped.",
   "invariants": [
     "Each ongoing activity names the goal it serves.",
-    "Each review records current evidence that the activity still serves that goal, or marks the link as broken."
+    "At each scheduled review, confirm that the goal is still current and record current evidence that the activity serves it, or mark the link broken."
   ],
   "failure_modes": [
     "Purpose drift: the activity continues after its goal has moved or been met.",
@@ -22,14 +22,25 @@
       "PracticeResponseReview",
       "Meaningthin"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:PurposeLinkReview#mh:SHA-256:6f8593cf37e5aab8107fe18114cf93d5b06b17d742b324cc332ab14a2cdf8ed7"
+    ],
+    "situations": [
+      "We still hold the Monday meeting, but nobody remembers what it was for.",
+      "The long-running agent keeps compiling reports for a project that ended.",
+      "The newsletter survives on its open rate, though its original aim was met."
+    ]
   },
-  "sema_id": "sema:PurposeLinkReview#mh:SHA-256:6f8593cf37e5aab8107fe18114cf93d5b06b17d742b324cc332ab14a2cdf8ed7",
-  "sema_ref": "PurposeLinkReview#6f85",
-  "sema_stub": "6f85",
+  "sema_id": "sema:PurposeLinkReview#mh:SHA-256:6dcdd0159a6a8efffce98338f5c2d977d4b00490afa6267b782817c7492310e0",
+  "sema_ref": "PurposeLinkReview#6dcd",
+  "sema_stub": "6dcd",
+  "postconditions": [
+    "For a broken link, reconnect the activity with current evidence for the goal it now names, redirect it or stop it, or refer the decision to a responsible party and keep it open until resolved."
+  ],
   "dependencies": {
     "references": {
-      "goal": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70"
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1"
     }
   },
   "sema_layer": "Mind",

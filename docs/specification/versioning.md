@@ -44,8 +44,7 @@ the older `sema_id` in the new pattern's `_meta.supersedes`:
 {
   "handle": "PropheticQuorum",
   "_meta": {
-    "layer": "Society",
-    "category": "Coordination",
+    "path": ["Society", "Protocols"],
     "ring": 1,
     "tier": 1,
     "supersedes": [
@@ -60,7 +59,10 @@ Two things are true at once:
 - This is a **claim**, not an archive. `sema_handshake` still HALTs on stub
   mismatch — that *is* the drift-detection primitive and it should not
   silently swallow disagreements — but old documents resolve only when their
-  exact definitions remain available in a historical content store.
+  exact definitions remain available in a historical content store. When a
+  local card lists the offered ID here, the answer names that card. The
+  claim lies outside every hash, so it explains the refusal and never
+  changes the verdict.
 - Tooling that wants to walk successor chains can do so. A future
   `sema latest <handle>` could follow `supersedes` pointers from the
   current head back to a known older hash, or vice versa, without
@@ -129,24 +131,26 @@ Shipped:
 - The policy in this document.
 - A schema hook accepting `_meta.supersedes` as a valid optional list
   of `sema_id` strings, so patterns can record successor intent without
-  further schema work. Patterns use it: `PropheticQuorum` carries three
-  superseded versions.
+  further schema work. Patterns use it: the bundled words list every
+  version of themselves that was published since 0.3.0.
 - Exact, hashed specialization claims through `extends`. Apply never silently
   retargets them; in the current single-version workspace it fails before a
   parent change could strand a child, unless reviewed child cards are staged
   and explicitly retargeted.
+- Comparison, lookup, search and group checks recognize a replaced ID. They
+  refuse it, name the current word and ask for the original card or a new
+  agreement.
 
-Still not shipped in 0.4.0:
+Still not shipped:
 
 - Historical content storage and exact lookup across multiple versions of one
   handle.
-- Walking supersession chains in `sema_handshake`.
 - A `sema latest <handle>` command.
 - A `sema deprecated` filter on `sema search`.
 
 These were originally deferred to v0.2.0 so the policy could get some
-user testing first. Two releases later the policy has had that testing
-and the tooling has not arrived, which is worth stating plainly rather
+user testing first. The policy has had that testing since, and the tooling
+has not arrived, which is worth stating plainly rather
 than leaving a deferral note that reads as a plan. Nothing depends on
 them: supersession is a metadata claim by design (Section 3), so a
 consumer that wants to walk a chain can read `_meta.supersedes`

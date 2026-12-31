@@ -1,12 +1,13 @@
 {
   "handle": "SourceEvaluate",
-  "mechanism": "Credibility Assessment: A {{judge}} module for {{agent}} evaluation. Before accepting claim, evaluate source on: track record, incentives, expertise, access to information. Ask: Why does this source believe this? Would they know if wrong? Do they benefit from me believing? Adjust weight accordingly. It demands a {{cite_back}} for every claim, weighting the evidence by the source's historical reliability.",
-  "gloss": "Incentive-aware evidence weighting",
+  "mechanism": "Identify the source of a claim, which can be an {{agent}} or a record. Use {{judge}} to assess relevant track record, incentives, expertise and access, marking unknowns. Adjust the weight of whatever must be taken on trust from the source. Use {{cite_back}} when reporting factual assertions from available passages.",
+  "gloss": "Source-aware weighting of claims taken on trust",
   "failure_modes": [
-    "Genetic Fallacy: Dismissing valid claims solely due to the source, ignoring the evidence itself."
+    "Genetic Fallacy: Dismissing valid claims solely due to the source, ignoring the evidence itself.",
+    "Deference to a well regarded source when the checked evidence contradicts the claim or fails to support it."
   ],
   "invariants": [
-    "Evidence must be independently verifiable."
+    "Assess evidence separately from source reputation. The source assessment does not change the result of evidence that was checked directly. Disclose what could not be independently checked."
   ],
   "_meta": {
     "tier": 2,
@@ -15,30 +16,33 @@
       "sema:SourceEvaluate#mh:SHA-256:ceb14e641fee7940e36ad6c28b096bcf8bf90b50bee79a243d2b8eba788f0ba7",
       "sema:SourceEvaluate#mh:SHA-256:1f872d60b4c820afb0647a6a756dd53a2e9c44e65f69864456e968aff5860dd4",
       "sema:SourceEvaluate#mh:SHA-256:da254ebe76ff00750a1b482847cdde8532ab240b7ac0dabf313bdecb371ef2ff",
-      "sema:SourceEvaluate#mh:SHA-256:081d31b53d2eb18df1a77a4cd48c9710d04ec5ef06b1b4e7078b661a016e06f9"
+      "sema:SourceEvaluate#mh:SHA-256:081d31b53d2eb18df1a77a4cd48c9710d04ec5ef06b1b4e7078b661a016e06f9",
+      "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
     ],
     "path": [
       "Mind",
       "Inference"
     ],
     "related": [
-      "Motivejump#1820",
-      "Prestigeloan#7f65",
-      "Statuslens#0c70",
+      "Motivejump",
+      "Prestigeloan",
+      "Statuslens",
       "EvidenceDependence"
+    ],
+    "situations": [
+      "How much should I trust this review if the writer was paid by the manufacturer?",
+      "Two retrieved documents disagree, and the agent must consider who wrote each and what they could know.",
+      "A sound argument was thrown out simply because of who made it."
     ]
   },
-  "signature": [
-    "Judge(Agent)"
-  ],
-  "sema_id": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58",
-  "sema_ref": "SourceEvaluate#24f6",
-  "sema_stub": "24f6",
+  "sema_id": "sema:SourceEvaluate#mh:SHA-256:45f0428912176670f0d24b157279e0985da2d7974af0b65d023f11ecf0bfb683",
+  "sema_ref": "SourceEvaluate#45f0",
+  "sema_stub": "45f0",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "cite_back": "sema:CiteBack#mh:SHA-256:b84030c6635efa4b951843dd03918883cf1379fddb4cce9e3d098c19dfd6a604",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cite_back": "sema:CiteBack#mh:SHA-256:366bdb03a10f98f8463f808ad84b94e35c3b068165117653643821ea7fdba86a",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1"
     }
   },
   "sema_layer": "Mind",

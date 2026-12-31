@@ -1,14 +1,14 @@
 {
   "handle": "ExpiringToken",
-  "mechanism": "Access tokens that strictly degrade in capability over time. A fresh key can do everything (Admin). After 1 hour, it degrades to Write-Only. After 2 hours, Read-Only. After 3 hours, Dead. The decay is encoded in the token logic itself. It extends {{bearer_token}} by embedding an immutable expiration timestamp within the signed payload.",
+  "mechanism": "Bind a {{bearer_token}} to a fixed expiry and a non-increasing capability schedule. Resolve its current grant under that schedule and the authority\u2019s validation rules.",
   "gloss": "Time-decaying privileges",
   "failure_modes": [
-    "Clock synchronization issues."
+    "Clock error: the checking clock is wrong, so a valid token is refused or an expired one is honored."
   ],
   "invariants": [
     "Expired tokens cannot be revived.",
-    "Monotonic {{decay}}: Capabilities cannot increase over time",
-    "Time-Bound: Token is invalid if CurrentTime > ExpiryTime"
+    "Under {{decay}}, each later capability set is a subset of every earlier set for the same token.",
+    "Check the current grant at each use of a capability. Reject the token after its stated last valid instant."
   ],
   "_meta": {
     "tier": 1,
@@ -16,23 +16,29 @@
     "supersedes": [
       "sema:ExpiringToken#mh:SHA-256:4e3cc3cee0de56a4eef0676629811cb4afa3383bc80bde227924d66a6af16f6e",
       "sema:ExpiringToken#mh:SHA-256:a1c3ec3a2dcab7d534072c42b3829b0bb654f8a593c63a71075a38e75bedf72d",
-      "sema:ExpiringToken#mh:SHA-256:b0e80819310c7415a0348183bb08bdca243d7193f93e11a5f665f7ce1a9414d3"
+      "sema:ExpiringToken#mh:SHA-256:b0e80819310c7415a0348183bb08bdca243d7193f93e11a5f665f7ce1a9414d3",
+      "sema:ExpiringToken#mh:SHA-256:6ccee8101ea0c081947b221568ce55d3b727412df9015a4ac8e876dc956efcaf"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
     "related": [
-      "Powerreturn#2a84"
+      "Powerreturn"
+    ],
+    "situations": [
+      "The contractor's access pass should open fewer doors each week, then stop working.",
+      "An agent needs temporary admin access that steps down to read-only before running out.",
+      "Someone's old access link still works because the server clock is wrong."
     ]
   },
-  "sema_id": "sema:ExpiringToken#mh:SHA-256:6ccee8101ea0c081947b221568ce55d3b727412df9015a4ac8e876dc956efcaf",
-  "sema_ref": "ExpiringToken#6cce",
-  "sema_stub": "6cce",
+  "sema_id": "sema:ExpiringToken#mh:SHA-256:4b57e8e65a4750069533c92119680a964f70c065984a1e2ba1a24c305673b6ac",
+  "sema_ref": "ExpiringToken#4b57",
+  "sema_stub": "4b57",
   "dependencies": {
     "references": {
-      "bearer_token": "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112",
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
+      "bearer_token": "sema:BearerToken#mh:SHA-256:b47aa189a74ca5afab5ff8adcb0c6d9be780db64046ca494d7498f3af8356c37",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5"
     }
   },
   "sema_layer": "Society",

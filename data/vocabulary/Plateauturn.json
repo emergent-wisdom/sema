@@ -4,8 +4,8 @@
   "mechanism": "Improvement under a method is tracked per attempt. When it stalls for a stated number of attempts, the plateau is recorded with the method that hit it, and the next attempt uses a changed method. Unlike a {{retry}}, which repeats the attempt, the response to a plateau is a different way of trying.",
   "invariants": [
     "Improvement is recorded per attempt.",
-    "After the stated number of stalled attempts, the next attempt uses a changed method.",
-    "Each plateau is recorded with the method that hit it."
+    "After stall_limit consecutive stalled attempts with one method, any next attempt uses a different method.",
+    "Record each plateau with the method that hit it. Check that record when choosing the next method. Return to a method on it only with a stated reason to expect a different result."
   ],
   "failure_modes": [
     "Grind: the same method is repeated long after it stopped improving anything.",
@@ -22,14 +22,30 @@
       "Doubleloop",
       "StalledDirectionReview"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Plateauturn#mh:SHA-256:240d63af51fb73df4360beefb5e632a4bbbf1f29fdecdc5deae14793ba55c87e"
+    ],
+    "situations": [
+      "My running times haven't improved in weeks despite the same training plan.",
+      "The agent rewrote its prompt ten times the same way with no score gains.",
+      "I keep switching language apps before any of them has had a fair try."
+    ]
   },
-  "sema_id": "sema:Plateauturn#mh:SHA-256:240d63af51fb73df4360beefb5e632a4bbbf1f29fdecdc5deae14793ba55c87e",
-  "sema_ref": "Plateauturn#240d",
-  "sema_stub": "240d",
+  "sema_id": "sema:Plateauturn#mh:SHA-256:0e7b9415c66bd110db9849e224bc0293119a60de98ae1da6783d42caf1202750",
+  "sema_ref": "Plateauturn#0e7b",
+  "sema_stub": "0e7b",
+  "parameters": [
+    {
+      "name": "stall_limit",
+      "type": "PositiveInteger",
+      "range": "unspecified",
+      "description": "Number of consecutive attempts without improvement under one method that triggers a change."
+    }
+  ],
   "dependencies": {
     "references": {
-      "retry": "sema:Retry#mh:SHA-256:4f9fdfc5b1dafd31221e9426d62c02af80c6356ef5b446eddd3f50da961d1aa2"
+      "retry": "sema:Retry#mh:SHA-256:df4fce0df4d3105563d3989e4cad4fbc6d1550f67c5d4df247495c795d930ace"
     }
   },
   "sema_layer": "Mind",

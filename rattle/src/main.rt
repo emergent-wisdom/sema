@@ -1,0 +1,497 @@
+#![dialect(Rust)]
+
+// Inputs are data. Only compiled predicates can run.
+mod author;
+mod browse;
+mod catalog;
+mod claims;
+mod context;
+mod coordination;
+mod coverage;
+mod demo;
+mod dispatch;
+mod evidence;
+mod identity;
+mod json;
+mod mcp;
+mod protocol;
+mod schema;
+mod session;
+
+use json::{parse, quote, Value};
+use std::io::{self, BufRead, Read, Write};
+
+type Answer = Result<String, String>;
+
+const VERSION: &str = "0.1.0";
+const MAX_LINE: u64 = 8 * 1024 * 1024;
+
+const HELP: &str = r#"Sema · Rattle agent runtime
+
+Usage    sema-rattle-core [--workspace DIR | --library agent-skills | --library claims] COMMAND [JSON | REFERENCE]
+
+  --library agent-skills  Select the read-only Agent Skills rules and cards
+  --library claims        Run the read-only Claims commands (try demo or help)
+
+  demo                  Replay both libraries locally, or only the selected skills
+  mcp                   Serve agent tools over stdio (one JSON-RPC message per line)
+  mcp --with-claims     Also offer the tools that list and replay Claims
+  stats | root          Show the vocabulary or its content identities
+  search TEXT           Find words by situation, mechanism or name
+                        Check how each mechanism fits. None may apply.
+  lookup REF            Read a card
+  variant REF           Inspect its rule, input schema and verification scope
+  coverage REF | JSON   Inspect clauses and dependencies (depth defaults to 0)
+  claims REF            Find claims linked to a Bootstrap word
+  replay_claim JSON     Recheck a pinned claim on supplied values
+  check JSON            Evaluate the rule on typed observations
+  payload JSON          Validate an instance against the card's data schema
+  handshake JSON        Compare a definition and optionally its executable rule
+  propose_context JSON  Prepare a shared vocabulary
+  verify_context JSON   Verify a peer's proposal
+  coordinate JSON       Check a full agreed batch
+  create_claim JSON     Bundle a count with signed EffectBarrier readings
+  verify_claim JSON     Verify a peer packet and independently recount
+  tally JSON            Replay a binary poll (Bootstrap only)
+  resolve | tree | graph_skeleton | use | validate | mint | reset_session
+
+Examples
+  sema-rattle-core demo
+  sema-rattle-core --library claims demo
+  sema-rattle-core claims Brakefade
+  sema-rattle-core variant Quorum
+  sema-rattle-core --library agent-skills variant BehaviorTestSlices
+  sema-rattle-core coverage Think
+  sema-rattle-core coverage '{"ref":"Vote","depth":1}'
+  sema-rattle-core check '{"ref":"Quorum","inputs":{"n_members":5,"n_initial_k":3,"n_current_k":3,"n_participants":3}}'
+
+PASS applies only to the named predicates on supplied observations.
+Review the evidence, remaining clauses and dependency checks separately.
+For signed sensor tools run sema-rattle with trusted local policy JSON in SEMA_EVIDENCE_POLICY.
+Claims replay does not verify signatures, dependencies or authority.
+create_claim, verify_claim and replay_claim read JSON from stdin when given -.
+Never accept peer-supplied policy.
+
+Use an existing private directory for optional local storage. Without it, new
+cards live in memory for one session. Set SEMA_DISABLE_MINT=true for read-only use."#;
+
+fn field<'a>(item: &'a Value, key: &str) -> &'a str {
+    item.get(key).and_then(|v| v.text()).unwrap_or("")
+}
+
+fn boot(item: &Value) -> &Value {
+    // All records pass load() before tool dispatch.
+    item.get("bootstrap").unwrap()
+}
+
+fn find(name: &str, records: &[Value]) -> Option<usize> {
+    // Only Bootstrap can append workspace rows. They follow the built-in
+    // catalog and never carry a rule.
+    let mut compiled = records.len();
+    while compiled > 0 && records[compiled - 1].get("variant").is_none() {
+        compiled -= 1;
+        if field(&records[compiled], "handle") == name {
+            return Some(compiled);
+        }
+    }
+    // Either built-in library is sorted by handle bytes. catalog::load checks it.
+    let mut lo = 0;
+    let mut hi = compiled;
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        let handle = field(&records[mid], "handle");
+        if handle < name {
+            lo = mid + 1;
+        } else if handle > name {
+            hi = mid;
+        } else {
+            return Some(mid);
+        }
+    }
+    None
+}
+
+fn canonical(handle: &str, records: &[Value]) -> Option<String> {
+    let i = find(handle, records)?;
+    Some(field(boot(&records[i]), "sema_id").to_string())
+}
+
+fn string(text: &str) -> Value {
+    Value::Str(text.to_string())
+}
+
+fn uint(n: usize) -> Value {
+    Value::Num(n.to_string())
+}
+
+// The native runtime writes these replies with keys in byte order. Emit the
+// same bytes. Callers supply distinct names.
+fn object(fields: Vec<(&str, Value)>) -> Value {
+    let mut sorted = Vec::new();
+    for (name, value) in fields {
+        sorted.push((name.to_string(), value));
+    }
+    sorted.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+    Value::Obj(sorted)
+}
+
+// Rules take flat words. A bool travels as 0 or 1.
+fn word(kind: &str, value: &Value) -> Option<u32> {
+    match value {
+        Value::Bool(flag) if kind == "bool" => Some(if *flag { 1u32 } else { 0u32 }),
+        Value::Num(digits) if kind == "u32" => digits.parse::<u32>().ok(),
+        _ => None,
+    }
+}
+
+fn evaluate(state: &session::Session, id: usize, args: &Value, batch: &[usize]) -> Answer {
+    let rec = &state.rows[id];
+    let variant = rec
+        .get("variant")
+        .ok_or("No compiled variant for this card")?;
+    if let Some(v) = args.get("your_variant") {
+        if v.text() != Some(field(rec, "variant_sha256")) {
+            return Err("Contract mismatch".to_string());
+        }
+    }
+    let Some(Value::Obj(schema)) = variant.get("inputs") else {
+        return Err("Missing input schema".to_string());
+    };
+    let Some(Value::Obj(values)) = args.get("inputs") else {
+        return Err("Expected inputs object".to_string());
+    };
+    if schema.len() != values.len() {
+        return Err("Missing or extra inputs".to_string());
+    }
+    let mut a = Vec::new();
+    for (name, ty) in schema {
+        let value = match values.iter().find(|pair| pair.0.as_str() == name.as_str()) {
+            Some(pair) => word(ty.text().unwrap_or(""), &pair.1),
+            None => None,
+        };
+        let Some(n) = value else {
+            return Err(format!("Missing or mistyped input {}", name));
+        };
+        a.push(n);
+    }
+    // Only a built-in row has a variant, so the index is in the compiled table.
+    let outcome = dispatch::run(state.skills, id, &a);
+    let summary = coverage::summary(state, id);
+    let status = summary.get("definition_verification").ok_or("Missing rule review")?.clone();
+    let message = if outcome {
+        "Only this predicate passed. Check the definition, evidence, relevant open clauses and required dependencies before acting."
+    } else {
+        "This predicate failed. It gives no clause verdicts. Hold actions requiring this check and review whether the rule fits the claim."
+    };
+    Ok(object(vec![
+        ("handle", string(field(rec, "handle"))),
+        ("predicate_result", Value::Bool(outcome)),
+        ("kind", string(field(variant, "kind"))),
+        ("scope", string(field(variant, "scope"))),
+        ("result_scope", string("predicate_only")),
+        ("ref", string(field(variant, "ref"))),
+        ("definition_verification", status),
+        ("message", string(message)),
+        ("coverage", summary),
+        (
+            "direct_dependencies",
+            coverage::direct(id, batch, &state.rows)?,
+        ),
+        ("variant_sha256", string(field(rec, "variant_sha256"))),
+    ])
+    .encode())
+}
+
+fn tree(start: usize, rows: &[Value]) -> Answer {
+    let mut todo = vec![start];
+    let mut nodes = Vec::new();
+    let mut i = 0;
+    while i < todo.len() {
+        let card = boot(&rows[todo[i]]);
+        let mut labels = Vec::new();
+        for (_, _, edge) in coverage::links(card) {
+            let next = protocol::resolve(edge, rows)?;
+            if !todo.contains(&next) {
+                todo.push(next);
+            }
+            labels.push(quote(edge));
+        }
+        nodes.push(format!(
+            "{{\"ref\":{},\"dependencies\":[{}]}}",
+            quote(field(card, "sema_id")),
+            labels.join(",")
+        ));
+        i += 1;
+    }
+    Ok(format!(
+        "{{\"count\":{},\"nodes\":[{}]}}",
+        nodes.len(),
+        nodes.join(",")
+    ))
+}
+
+fn call(tool: &str, args: &Value, state: &mut session::Session) -> Answer {
+    mcp::check_argument_names(tool, args)?;
+    for (a, b) in [
+        ("card", "pattern_json"),
+        ("handle", "ref"),
+        ("refs", "handles"),
+    ] {
+        if args.get(a).is_some() && args.get(b).is_some() {
+            return Err(format!("Supply only one of {} and {}", a, b));
+        }
+    }
+    match tool {
+        "sema_use" => return state.status(args),
+        "sema_reset_session" => return state.reset(),
+        "sema_search" => return state.search(args),
+        "sema_resolve" if args.get("handle").is_some() => return state.resolve(args),
+        "sema_mint" | "sema_validate" => {
+            let parsed;
+            let card = if let Some(v) = args.get("card") {
+                v
+            } else {
+                parsed = parse(field(args, "pattern_json")).ok_or("Invalid pattern_json")?;
+                &parsed
+            };
+            if tool == "sema_mint" {
+                return state.mint(card);
+            }
+            return author::author(card, false, &state.rows);
+        }
+        _ => {}
+    }
+    // Every remaining tool only reads the session.
+    let state = &*state;
+    let rows = &state.rows;
+    match tool {
+        "sema_create_claim" | "sema_verify_claim" => return evidence::call(tool, args, state),
+        "sema_claims" | "sema_replay_claim" => {
+            let library = state.claims.as_ref().ok_or("Claims mappings require Bootstrap")?;
+            if tool == "sema_claims" {
+                let id = protocol::resolve(field(args, "ref"), rows)?;
+                return library.for_word(field(boot(&rows[id]), "sema_id"));
+            }
+            let reference = field(args, "definition");
+            let id = protocol::resolve(reference, rows)?;
+            if reference != field(boot(&rows[id]), "sema_id") {
+                return Err("A full current definition ID is required".to_string());
+            }
+            return library.check(args, true);
+        }
+        "sema_coordinate" => return coordination::coordinate(args, state),
+        "sema_tally" if state.skills => {
+            return Err("Polls require the Bootstrap library".to_string());
+        }
+        "sema_tally" => return coordination::tally(args, rows),
+        "sema_graph_skeleton" => return browse::graph_skeleton(args, rows),
+        "sema_tree" if args.get("ref").is_none() => return browse::tree(args, rows),
+        "sema_propose_context" => {
+            let refs = args
+                .get("refs")
+                .or_else(|| args.get("handles"))
+                .ok_or("Expected refs")?;
+            return context::propose(refs, rows);
+        }
+        "sema_verify_context" => {
+            if let Some(proposal) = args.get("context") {
+                if !matches!(args, Value::Obj(fields) if fields.len() == 1) {
+                    return Err("Ambiguous context".to_string());
+                }
+                return context::verify(proposal, rows);
+            }
+            return context::verify_legacy(args, rows);
+        }
+        "sema_root" => return protocol::root(rows, state.variant_digest()),
+        "sema_stats" => return protocol::stats(rows),
+        "sema_handshake" => return protocol::handshake(args, rows, state.variant_digest()),
+        _ => {}
+    }
+    let id = protocol::resolve(field(args, "ref"), rows)?;
+    let rec = &rows[id];
+    match tool {
+        "sema_payload" => {
+            schema::payload(boot(rec), args.get("value").ok_or("Expected a JSON value")?)
+        }
+        "sema_lookup" => Ok(boot(rec).encode()),
+        "sema_resolve" => coverage::resolve(id, state),
+        "sema_coverage" => coverage::report(id, args, state),
+        "sema_variant" => Ok(format!(
+            "{{\"variant\":{},\"variant_sha256\":{}}}",
+            rec.get("variant")
+                .ok_or("No compiled variant for this card")?
+                .encode(),
+            quote(field(rec, "variant_sha256"))
+        )),
+        "sema_tree" => tree(id, rows),
+        "sema_check" => {
+            let alone: Vec<usize> = Vec::new();
+            evaluate(state, id, args, &alone)
+        }
+        _ => Err("Unknown Sema tool".to_string()),
+    }
+}
+
+/// Print one line. A reader such as `head` may stop early. That is no failure.
+fn say(line: &str) -> Result<(), String> {
+    match io::stdout().write_all(format!("{}\n", line).as_bytes()) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            let reason = error.to_string();
+            if reason.contains("Broken pipe") {
+                return Ok(());
+            }
+            Err(format!("Cannot write the output: {}", reason))
+        }
+    }
+}
+
+fn serve(mut state: session::Session) -> Result<(), String> {
+    // Limit untrusted single-line messages while accepting full-library batches.
+    let mut input = io::stdin().lock();
+    loop {
+        let mut line = String::new();
+        let size = match (&mut input).take(MAX_LINE + 1).read_line(&mut line) {
+            Ok(size) => size,
+            Err(error) => {
+                let reason = error.to_string();
+                if !reason.contains("UTF-8") {
+                    return Err(reason);
+                }
+                // Text that is not UTF-8 is not JSON either. It gets the same parse error.
+                line = "not UTF-8".to_string();
+                line.len()
+            }
+        };
+        if size == 0 {
+            return Ok(());
+        }
+        if size as u64 > MAX_LINE {
+            return Err("MCP request exceeds 8 MiB".to_string());
+        }
+        if let Some(reply) = mcp::reply(&line, &mut state) {
+            let sent = io::stdout().write_all(format!("{}\n", reply).as_bytes()).is_ok();
+            if !sent || io::stdout().flush().is_err() {
+                return Err("Cannot write the MCP reply".to_string());
+            }
+        }
+    }
+}
+
+fn run() -> Result<(), String> {
+    let args: Vec<String> = std::env::args().collect();
+    let mut at = 1;
+    let mut skills = false;
+    if at < args.len() && args[at] == "--library" {
+        if at + 1 < args.len() && args[at + 1] == "claims" {
+            return claims::cli(&args[at + 2..]);
+        }
+        if at + 1 >= args.len() || args[at + 1] != "agent-skills" {
+            return Err("Expected --library agent-skills or --library claims".to_string());
+        }
+        skills = true;
+        at += 2;
+    }
+    let mut directory = None;
+    if !skills && at < args.len() && args[at] == "--workspace" {
+        if at + 1 >= args.len() {
+            return Err("Expected --workspace DIR".to_string());
+        }
+        directory = Some(args[at + 1].clone());
+        at += 2;
+    }
+    let command = if at < args.len() {
+        args[at].as_str()
+    } else {
+        "--help"
+    };
+    let arg = if at + 1 < args.len() {
+        Some(args[at + 1].as_str())
+    } else {
+        None
+    };
+    if at + 2 < args.len() {
+        return Err("Expected one JSON argument. See sema --help.".to_string());
+    }
+    let claims_tools = command == "mcp" && arg.is_some() && args[at + 1] == "--with-claims";
+    if arg.is_some() && command == "mcp" && !claims_tools {
+        return Err("Unexpected argument for mcp".to_string());
+    }
+    if claims_tools && skills {
+        return Err("Claims mappings require Bootstrap".to_string());
+    }
+    match command {
+        "help" | "--help" | "-h" => {
+            return say(HELP);
+        }
+        "version" | "--version" | "-V" => {
+            return say(&format!("sema-rattle {}", VERSION));
+        }
+        _ => {}
+    }
+    if command.starts_with("--") {
+        return Err("Unexpected option. See sema --help.".to_string());
+    }
+    if command == "demo" {
+        if arg.is_some() || directory.is_some() {
+            return Err("The local demo takes no argument or workspace".to_string());
+        }
+        return demo::run(skills);
+    }
+    let mut state = session::Session::open(skills, directory)?;
+    let name = command.strip_prefix("sema_").unwrap_or(command);
+    let claim = matches!(name, "create_claim" | "verify_claim");
+    if !skills && (command == "mcp" || claim) {
+        // Only the operator's environment can pin the run and trusted sensor
+        // keys. A present but unusable policy stops the process.
+        match std::env::var("SEMA_EVIDENCE_POLICY") {
+            Ok(text) => state.policy = Some(evidence::Policy::parse(&text)?),
+            Err(std::env::VarError::NotPresent) => {}
+            Err(_) => return Err("Expected UTF-8 policy".to_string()),
+        }
+    }
+    if command == "mcp" {
+        state.claims_tools = claims_tools;
+        return serve(state);
+    }
+    let payload = match arg {
+        None => Value::Obj(Vec::new()),
+        Some(raw) if raw == "-" && (claim || name == "replay_claim") => {
+            let mut input = String::new();
+            io::stdin()
+                .take(MAX_LINE + 1)
+                .read_to_string(&mut input)
+                .map_err(|e| e.to_string())?;
+            if input.len() as u64 > MAX_LINE {
+                return Err("Claim request exceeds 8 MiB".to_string());
+            }
+            parse(&input).ok_or("Invalid JSON arguments")?
+        }
+        Some(raw) if raw.trim().starts_with('{') => parse(raw).ok_or("Invalid JSON arguments")?,
+        Some(raw) => {
+            let key = if name == "search" { "query" } else { "ref" };
+            Value::Obj(vec![(key.to_string(), Value::Str(raw.to_string()))])
+        }
+    };
+    if !matches!(payload, Value::Obj(_)) {
+        return Err("Expected an object".to_string());
+    }
+    // For direct piping, verify_claim also accepts the raw create_claim output.
+    let params = if name == "verify_claim" && payload.get("schema").is_some() {
+        Value::Obj(vec![("packet".to_string(), payload)])
+    } else {
+        payload
+    };
+    let reply = call(&format!("sema_{}", name), &params, &mut state)?;
+    say(&reply)
+}
+
+fn main() -> u8 {
+    match run() {
+        Ok(()) => 0,
+        Err(message) => {
+            eprintln!("sema: {}", message);
+            1
+        }
+    }
+}

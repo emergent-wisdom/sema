@@ -3,8 +3,8 @@
   "gloss": "Treat the needs of future people as claims that a present decision must weigh and answer",
   "mechanism": "A {{decision}} with long consequences lists its effects on parties who do not yet exist or cannot yet act, and treats each effect as a claim to be weighed and answered in the record, not as optional generosity.",
   "invariants": [
-    "Effects on future parties are listed.",
-    "Each listed effect is weighed and answered in the decision record."
+    "List foreseen effects on future parties, including uncertain ones and those that count against the decision.",
+    "Each listed effect is weighed, and the decision record states how it changed the decision or why it did not."
   ],
   "failure_modes": [
     "Discounting to zero: future effects are listed and given no weight.",
@@ -21,14 +21,22 @@
       "Absentseat",
       "Brakegrow"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Futureclaim#mh:SHA-256:a57c755754001d989e17602c3864fefb2228b6e31632d1aad7819e5c04433d0d"
+    ],
+    "situations": [
+      "Should this dam decision answer to people who will be born decades from now?",
+      "Our data format choice will burden maintainers who have not been hired yet.",
+      "The report listed harms to later generations, then gave them no weight at all."
+    ]
   },
-  "sema_id": "sema:Futureclaim#mh:SHA-256:a57c755754001d989e17602c3864fefb2228b6e31632d1aad7819e5c04433d0d",
-  "sema_ref": "Futureclaim#a57c",
-  "sema_stub": "a57c",
+  "sema_id": "sema:Futureclaim#mh:SHA-256:de49ef632813149805275f8b9b004c8204de2fa730af8816ee655359b4a0b5c4",
+  "sema_ref": "Futureclaim#de49",
+  "sema_stub": "de49",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Society",

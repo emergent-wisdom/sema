@@ -1,0 +1,40 @@
+{
+  "handle": "OperationMappingCheck",
+  "gloss": "Check whether an operation retains its effect across two representations",
+  "mechanism": "Apply {{metamorphic_testing}} to a translation. For each declared direction, pair an operation in one representation with its counterpart in the other. From the same starting case, compare applying the operation before translation with translating first and applying the counterpart. Compare declared effects as well as resulting state.",
+  "invariants": [
+    "Fix the supported starting states, operation pairs, effects to compare and equivalence rule before running the comparisons. A claim of agreement needs at least one operation pair executed on a common case.",
+    "Both paths start from corresponding states and compare outcomes under the same conditions.",
+    "Record unsupported operations, refusals and missing observations explicitly."
+  ],
+  "postconditions": [
+    "Report which cases agree, differ or remain unresolved in each tested direction and name the effects compared. Make no claim for untested cases or effects."
+  ],
+  "failure_modes": [
+    "A translated record makes a perfect round trip while its update affects a different field.",
+    "A failed operation is discarded from one side of the comparison."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Does refunding before converting the currency match converting first and then refunding?",
+      "Two tools exchange records cleanly, but does an edit in one mean the same in the other?",
+      "Import and export looked perfect, yet updating the synced copy changed a different field."
+    ]
+  },
+  "sema_id": "sema:OperationMappingCheck#mh:SHA-256:ba86d9ab117554362436a02f60251fe2cd33e4c4b3b5f4d3f431eaadd359b822",
+  "sema_ref": "OperationMappingCheck#ba86",
+  "sema_stub": "ba86",
+  "dependencies": {
+    "composes_with": {
+      "metamorphic_testing": "sema:MetamorphicTesting#mh:SHA-256:777eeb4d433d14bc8e518965506d7a1dd4fedece7b8a7d501ec0ff2ec7aa88fd"
+    }
+  },
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

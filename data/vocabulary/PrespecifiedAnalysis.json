@@ -1,0 +1,35 @@
+{
+  "handle": "PrespecifiedAnalysis",
+  "gloss": "Distinguish a planned test of a claim from a pattern found after inspecting the results",
+  "mechanism": "Before seeing outcomes, record the question, population, exclusions, primary measure, comparison and stopping rule. Bind those choices to the run. At reporting time compare the analysis performed with that record and identify changes made with knowledge of the results.",
+  "invariants": [
+    "Record the initial plan before those choosing it have seen the outcomes it governs. Preserve it and date any amendment relative to when the outcomes were first seen.",
+    "Report the planned analysis or explain why it could not be completed.",
+    "Report outcome-informed changes separately, including changes to the population or stopping point."
+  ],
+  "postconditions": [
+    "Distinguish the result under the prior plan, any departures and findings that need another test."
+  ],
+  "failure_modes": [
+    "An analyst stops at the first favorable reading when the plan did not provide for stopping there.",
+    "A subgroup discovered during analysis replaces the original population in the headline claim."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "I tried a sleep supplement and decided afterward which nights should count.",
+      "Which metric and stopping date did we commit to before seeing the A/B results?",
+      "The benchmark headline features a subgroup that someone only noticed after looking at the scores."
+    ]
+  },
+  "sema_id": "sema:PrespecifiedAnalysis#mh:SHA-256:26d97b434df5345258d1e92c8a8847cd8d0cc07587ef943eb419e2e3c6e4415d",
+  "sema_ref": "PrespecifiedAnalysis#26d9",
+  "sema_stub": "26d9",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

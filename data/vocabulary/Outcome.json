@@ -22,30 +22,41 @@
       "deviation": {
         "type": "object",
         "description": "Difference between actual and expected (if applicable)"
+      },
+      "setting": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The run or environment in which the result occurred. State it when the result comes from a simulated run."
       }
     }
   },
-  "mechanism": "The actual result that occurs in reality. It may differ from the {{plan}} due to external factors, noise, or execution error.",
-  "gloss": "Realized state after an action, captured for Plan-vs-reality comparison",
+  "mechanism": "The result that occurs when an action, process or event runs in its setting. Where settings could be confused, identify which run produced the result. A simulated outcome belongs to that simulation. A prediction remains a possible outcome until it occurs. An outcome can differ from a {{plan}} through external factors, noise or execution error.",
+  "gloss": "Result that actually occurs, distinct from what was planned or predicted",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:Outcome#mh:SHA-256:38e079f2323ce9cf3d1022624f693bbb02b3e0e25d7eb42abc4d06c75548b53a",
       "sema:Outcome#mh:SHA-256:bac20a1c92f4883e971592d642911e215370afbb56ea8afa18313a1f2959d683",
-      "sema:Outcome#mh:SHA-256:ac55da2e51aaab185174d9e8edba137536b1ff90a2f6a1d6e1ab634bf7429ef0"
+      "sema:Outcome#mh:SHA-256:ac55da2e51aaab185174d9e8edba137536b1ff90a2f6a1d6e1ab634bf7429ef0",
+      "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "We planned a picnic for forty, but how many people really came?",
+      "The agent predicted a sale, and the simulation ended with the buyer walking away.",
+      "The report lists what the project intended, never what really happened."
     ]
   },
-  "sema_id": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03",
-  "sema_ref": "Outcome#7537",
-  "sema_stub": "7537",
+  "sema_id": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3",
+  "sema_ref": "Outcome#ee1e",
+  "sema_stub": "ee1e",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Infrastructure",

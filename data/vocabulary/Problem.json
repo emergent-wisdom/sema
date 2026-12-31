@@ -1,17 +1,23 @@
 {
   "handle": "Problem",
-  "mechanism": "A formal representation of a gap between Current {{state}} and Desired {{state}} where the Cost of Inaction > 0. Unlike a {{task}} (which is a directive to act), a Problem is a descriptive claim about value loss. It serves as the input to interpretation and reframing, requiring diagnosis before a solution root can be established.",
+  "mechanism": "A description of a gap between the current {{state}} and a desired {{state}} that carries a cost if left open. A {{task}} directs someone to act. A problem can be described while its cause remains unknown.",
   "gloss": "A state gap with a cost of inaction",
   "_meta": {
     "tier": 1,
     "ring": 1,
     "supersedes": [
       "sema:Problem#mh:SHA-256:5baa4b94e48686c15413bc92447c72917fb2f77109436b4a57aae6ee982fd311",
-      "sema:Problem#mh:SHA-256:9d2c77f7ce7fd7d2e35fe45495d6124d43d35ce41b1766c6b428cfcba44486de"
+      "sema:Problem#mh:SHA-256:9d2c77f7ce7fd7d2e35fe45495d6124d43d35ce41b1766c6b428cfcba44486de",
+      "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The roof leaks, and every week we ignore it the damage gets worse.",
+      "Checkout is slower than it should be, and lost sales mount while the cause is unknown.",
+      "They listed something as an issue, but leaving it alone costs nobody anything."
     ]
   },
   "data_schema": {
@@ -48,20 +54,21 @@
       },
       "cost_of_inaction": {
         "type": "string",
-        "description": "What leaving the gap open costs. Non-zero is what makes the gap a Problem rather than a difference."
+        "description": "Describe the positive loss caused by leaving the gap open.",
+        "minLength": 1
       }
     }
   },
-  "sema_id": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-  "sema_ref": "Problem#2580",
-  "sema_stub": "2580",
+  "sema_id": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+  "sema_ref": "Problem#57fa",
+  "sema_stub": "57fa",
   "invariants": [
-    "Cost of inaction is non-zero: a gap that costs nothing to leave open is a difference, not a Problem."
+    "Inaction entails a positive loss from leaving the gap open."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

@@ -4,8 +4,8 @@
   "gloss": "Standard patterns for multi-agent coordination",
   "invariants": [
     "Includes at least {{task}}, {{fail_closed}}, {{greet}}, {{accept_spec}} and {{solution}}.",
-    "Importing it imports every member.",
-    "A change of membership is a new version, not an edit."
+    "Importing it loads every member at the exact definition this version binds.",
+    "A change to the membership or to a member's bound definition creates a new version."
   ],
   "_meta": {
     "tier": 2,
@@ -15,29 +15,35 @@
       "sema:AgentProtocol#mh:SHA-256:6297fe3d5b335cbe8051e147ce3235c33d30bce2f4df5ad274b18ae98b502878",
       "sema:AgentProtocol#mh:SHA-256:e6b4b936738cd1077a7a360a0c4f069590627d1676ee7c251a2f66e8d3a34ee9",
       "sema:AgentProtocol#mh:SHA-256:6f3c8e1257ffc2d771bf895b75f48e7461ae87d1c220b49f46d7a192c948d247",
-      "sema:AgentProtocol#mh:SHA-256:8c6e771e73f271afc78b7ca1701e664d688a179b6b590cf884b5796c57664a8b"
+      "sema:AgentProtocol#mh:SHA-256:8c6e771e73f271afc78b7ca1701e664d688a179b6b590cf884b5796c57664a8b",
+      "sema:AgentProtocol#mh:SHA-256:86a3f129036a28bab76d60f15ac835dfe779536cf02fe916f7b21cb1369ebf6d"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "New volunteers from different groups need one shared starter kit for working together.",
+      "Bots from different vendors need a common baseline for greetings, assignments, acceptance and safe stopping.",
+      "Two agents claimed compatibility, but one lacked the agreed way to halt safely."
     ]
   },
-  "sema_id": "sema:AgentProtocol#mh:SHA-256:86a3f129036a28bab76d60f15ac835dfe779536cf02fe916f7b21cb1369ebf6d",
-  "sema_ref": "AgentProtocol#86a3",
-  "sema_stub": "86a3",
+  "sema_id": "sema:AgentProtocol#mh:SHA-256:4f18fdae72b55b0feb7b5d59ac8770ee8932a03cdd96a76606d612eb41f06c24",
+  "sema_ref": "AgentProtocol#4f18",
+  "sema_stub": "4f18",
   "signature": [
     "Agent(Protocol)"
   ],
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "fail_closed": "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066",
-      "greet": "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd",
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+      "greet": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+      "protocol": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Society",

@@ -1,30 +1,31 @@
 {
   "handle": "BayesUpdate",
-  "mechanism": "Likelihood Weighting: Hold prior probability P(H). {{observe}} evidence E. Compute likelihood ratio P(E|H)/P(E|\u00acH). Convert the prior to odds, multiply by the ratio, convert back to a probability. Large ratio = strong update. Ratio near 1 = weak evidence. Never update to 0 or 1. It explicitly incorporates {{base_rate_include}} into the prior probability calculation to prevent base-rate neglect.",
-  "gloss": "Mathematically rigorous belief revision",
+  "mechanism": "Anchor the prior with {{base_rate_include}} and {{observe}} evidence E. For prior p and likelihoods a = P(E|H), b = P(E|\u00acH), compute the raw posterior p\u00b7a / (p\u00b7a + (1\u2212p)\u00b7b). Record any rounding policy, then bound the stored posterior to [clamp, 1\u2212clamp].",
+  "gloss": "Bayesian belief revision with explicit storage bounds",
   "failure_modes": [
     "Prior Dogmatism: Setting a prior of 1.0 or 0.0 prevents any future updating, regardless of evidence."
   ],
   "invariants": [
-    "The posterior odds are the prior odds scaled by the likelihood ratio P(E|H)/P(E|not H).",
-    "Prior and posterior both stay at least `clamp` away from 0 and 1."
+    "For b > 0, the raw posterior odds equal the prior odds multiplied by a/b. For b = 0 and a > 0 the raw posterior is 1.",
+    "The prior and stored posterior are each in [clamp, 1\u2212clamp]."
   ],
   "preconditions": [
-    "Prior probability defined in (0,1)",
+    "The prior is within the declared clamp bounds.",
     "New evidence observed.",
-    "Likelihood computable."
+    "The two conditional likelihoods are comparable, nonnegative and not both zero.",
+    "Account in the likelihoods for dependence on evidence already used in the prior. State any independence assumption."
   ],
   "postconditions": [
-    "Posterior probability in (0,1)",
-    "{{belief}} updated proportional to evidence strength.",
-    "Prior recoverable from the posterior and the ratio, unless the posterior was clamped."
+    "The stored posterior lies strictly between 0 and 1.",
+    "The {{belief}} records the bounded result of the update.",
+    "The prior can be recovered from the posterior and positive finite ratio when neither rounding nor clamping lost information."
   ],
   "parameters": [
     {
       "name": "clamp",
       "type": "Probability",
       "range": "(0.0, 0.5)",
-      "description": "Distance from 0 and 1 that no probability may cross, so evidence can always move it."
+      "description": "Minimum distance of the prior and stored posterior from either endpoint."
     }
   ],
   "_meta": {
@@ -34,21 +35,27 @@
       "sema:BayesUpdate#mh:SHA-256:911b3e915019f09fbbbde387283af064db0903ce67a7219b0f27730c236de487",
       "sema:BayesUpdate#mh:SHA-256:3d1ba13d30f25ea87acd410653f8e4477e280d0f5a204cd1eacf96de4013f7db",
       "sema:BayesUpdate#mh:SHA-256:879afc8b39356ead46edabbc3f4f098d9e7e5995a516d573574427dcb669fa3a",
-      "sema:BayesUpdate#mh:SHA-256:11d261e6588f2923517c746a910aa2a60e6f3998852e109ea533d7199ecd4db8"
+      "sema:BayesUpdate#mh:SHA-256:11d261e6588f2923517c746a910aa2a60e6f3998852e109ea533d7199ecd4db8",
+      "sema:BayesUpdate#mh:SHA-256:865637baf030de8ee9babd2a2fdddbf68d99353516aa86eef07cf6bc1e8a5d38"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "The test came back positive, so how likely is the illness now?",
+      "A spam filter recalculates its probability after seeing a suspicious word.",
+      "Someone was zero percent sure at the start, so no evidence could ever move them."
     ]
   },
-  "sema_id": "sema:BayesUpdate#mh:SHA-256:865637baf030de8ee9babd2a2fdddbf68d99353516aa86eef07cf6bc1e8a5d38",
-  "sema_ref": "BayesUpdate#8656",
-  "sema_stub": "8656",
+  "sema_id": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2",
+  "sema_ref": "BayesUpdate#24b4",
+  "sema_stub": "24b4",
   "dependencies": {
     "references": {
-      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569",
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96"
+      "base_rate_include": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879"
     }
   },
   "sema_layer": "Mind",

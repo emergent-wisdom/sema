@@ -10,6 +10,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .hashing import normalize_string
+
 # Canonical taxonomy paths. Each tuple is a valid `_meta.path` in strict
 # order: first element is the layer, subsequent elements refine it.
 #
@@ -264,6 +266,36 @@ class DependencyRefs(BaseModel):
         return keys
 
 
+# Notes for a reader. They never decide whether a payload is valid.
+_SCHEMA_NOTES = {"title", "description", "$comment"}
+# These keywords hold a map from names to schemas, or data.
+_SCHEMA_NAMES = {"properties", "patternProperties", "definitions", "$defs", "dependencies"}
+_SCHEMA_DATA = {"const", "enum", "default", "examples"}
+
+
+def check_schema_text(value: Any, kind: str = "schema") -> None:
+    """Keep JSON Schema's exact names and literals stable under Sema normalization."""
+    if isinstance(value, dict):
+        for key, child in value.items():
+            check_schema_text(key)
+            inner = "schema" if kind == "names" else kind
+            if kind == "schema":
+                if key in _SCHEMA_NOTES and isinstance(child, str):
+                    continue
+                if key in _SCHEMA_NAMES:
+                    inner = "names"
+                elif key in _SCHEMA_DATA:
+                    inner = "data"
+            check_schema_text(child, inner)
+    elif isinstance(value, list):
+        for child in value:
+            check_schema_text(child, kind)
+    elif isinstance(value, str) and normalize_string(value) != value:
+        raise ValueError(
+            "data_schema property names and literal values must already use NFC and Sema whitespace."
+        )
+
+
 class DataSchema(BaseModel):
     """Schema for data structure patterns (Rule J).
 
@@ -293,6 +325,7 @@ class DataSchema(BaseModel):
         try:
             # Convert to dict for validation
             schema_dict = self.model_dump(exclude_none=True)
+            check_schema_text(schema_dict)
             Draft7Validator.check_schema(schema_dict)
         except Exception as e:
             raise ValueError(f"data_schema is not valid JSON Schema (Rule 5.2): {e}") from e
@@ -380,11 +413,13 @@ class SemaPattern(BaseModel):
             validate_semantic_hash_input(value)
         return value
 
-    @field_validator("handle")
+    @field_validator("handle", mode="before")
     @classmethod
-    def validate_handle_format(cls, v: str) -> str:
-        """Validate handle is CamelCase and doesn't contain path separator."""
-        if not re.match(r"^[A-Z][a-zA-Z0-9]+$", v):
+    def validate_handle_format(cls, v: Any) -> Any:
+        """Validate the handle as written, before surrounding spaces are stripped."""
+        if not isinstance(v, str):
+            return v
+        if not re.fullmatch(r"[A-Z][a-zA-Z0-9]+", v):
             raise ValueError(
                 f"Handle '{v}' must be CamelCase (start with uppercase, "
                 f"alphanumeric only, no underscores or hyphens)"
@@ -587,6 +622,8 @@ class SemaPattern(BaseModel):
         Patterns that appear in dependencies should NOT also appear in _meta.related.
         Dependencies are structural wiring; related is for conceptual associations.
         """
+        from .hashing import extract_handle_from_ref
+
         # Get related patterns from _meta
         related = self.meta.related or []
         if not related:
@@ -599,13 +636,12 @@ class SemaPattern(BaseModel):
                 refs = getattr(self.dependencies, field_name)
                 if refs:
                     for ref_value in refs.values():
-                        # Extract handle from "sema:Handle#hash" or "sema:Handle" or "Handle"
-                        handle = ref_value.replace("sema:", "").split("#")[0].strip()
+                        handle = extract_handle_from_ref(ref_value.strip()).strip()
                         if handle:
                             dep_handles.add(handle)
 
-        # Check for overlap
-        overlap = set(related) & dep_handles
+        # A soft reference can name the same handle by stub or by full ID.
+        overlap = {extract_handle_from_ref(ref.strip()).strip() for ref in related} & dep_handles
         if overlap:
             raise ValueError(
                 f"Dependency/Related separation violation: {sorted(overlap)} "

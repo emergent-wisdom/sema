@@ -4,7 +4,8 @@
   "mechanism": "New demands arrive or grow before the relevant abilities, resources or coordination have developed enough to meet them, and the gap is produced or widened by that difference in timing, even where capacity is improving. A fixed mismatch without that timing is simply insufficient capacity, and a loss of capacity under unchanged demands is not an instance. The comparison is relative to particular demands and conditions, not a judgment of general ability.",
   "invariants": [
     "Demands arrive or increase over the interval considered.",
-    "The capacity to meet them develops more slowly than they grow."
+    "The capacity to meet them develops more slowly than they grow.",
+    "Demand exceeds the available capacity at some point in the interval, and the difference in timing opens or widens that gap."
   ],
   "failure_modes": [
     "Gap read as unwillingness: the gap is taken to show that effort is being withheld.",
@@ -24,11 +25,19 @@
       "Limitlisten",
       "CapacityPressure"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Capacitylag#mh:SHA-256:977c018cdc8c7a053bad12a6cd98275477f3f106c8ac8bf975fce1dca8b6bb2c"
+    ],
+    "situations": [
+      "Orders doubled this spring, and our newly hired staff are still being trained.",
+      "Agent workloads are growing faster than we can add compute and coordination.",
+      "The team is improving but falling further behind, and managers think they're slacking."
+    ]
   },
-  "sema_id": "sema:Capacitylag#mh:SHA-256:977c018cdc8c7a053bad12a6cd98275477f3f106c8ac8bf975fce1dca8b6bb2c",
-  "sema_ref": "Capacitylag#977c",
-  "sema_stub": "977c",
+  "sema_id": "sema:Capacitylag#mh:SHA-256:1f98530eb9f43e6b4b6096b89e7f29dbfd150504cc9def60d8c22b66f48714be",
+  "sema_ref": "Capacitylag#1f98",
+  "sema_stub": "1f98",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

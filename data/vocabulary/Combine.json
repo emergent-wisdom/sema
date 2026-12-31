@@ -4,7 +4,8 @@
   "gloss": "Binary merge operation",
   "invariants": [
     "Associativity: (A + B) + C = A + (B + C)",
-    "Closure: Result type must match Input type"
+    "Closure: Result type must match Input type",
+    "There is a value e of the same type such that e + A = A and A + e = A for every input A."
   ],
   "_meta": {
     "tier": 1,
@@ -14,12 +15,18 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:Combine#mh:SHA-256:c465eb2ec32d4de2329827dbd943672f5f0b675716af0aca501ce9d157e309b9"
+      "sema:Combine#mh:SHA-256:c465eb2ec32d4de2329827dbd943672f5f0b675716af0aca501ce9d157e309b9",
+      "sema:Combine#mh:SHA-256:5f8bc7d0ef143d4edeeea1ed81c4864a9cde7ded3b3eec2be25db3e9c3f51dc6"
+    ],
+    "situations": [
+      "Joining shopping lists in any grouping should give the same final list.",
+      "Workers fold partial results pairwise, and an empty batch must change nothing.",
+      "Averaging pairs of averages gives different answers depending on how we group them."
     ]
   },
-  "sema_id": "sema:Combine#mh:SHA-256:5f8bc7d0ef143d4edeeea1ed81c4864a9cde7ded3b3eec2be25db3e9c3f51dc6",
-  "sema_ref": "Combine#5f8b",
-  "sema_stub": "5f8b",
+  "sema_id": "sema:Combine#mh:SHA-256:cb238cca924e3a7b45eac320df959e9a53a27564ba634b79fa044c89e47a735d",
+  "sema_ref": "Combine#cb23",
+  "sema_stub": "cb23",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

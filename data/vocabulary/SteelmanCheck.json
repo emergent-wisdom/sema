@@ -1,15 +1,15 @@
 {
   "handle": "SteelmanCheck",
-  "mechanism": "Before finalizing a {{decision}} or output, the {{agent}} MUST generate a claim-specific counter-argument to its conclusion. It uses {{critique}} to challenge the underlying {{belief}}, {{judge}} to score the counter-argument, and {{check}} to test the {{decision}}'s {{robustness}} against any counter-argument that meets `strength_threshold`. A sub-threshold counter-argument is strengthened up to `iteration_limit`; if no adequate counter-argument is produced, release is blocked. Once an adequate counter-argument exists, a Falsified robustness result requires revision or discard, Unknown blocks release pending review, and only Verified permits finalization. It prevents confirmation {{cognitive_bias}}. For adversarial contexts, see adversarial steelmanning.",
+  "mechanism": "Before release, the {{agent}} uses {{critique}} to challenge the specific {{belief}} behind a {{decision}} or output. In a bounded {{loop}}, use {{judge}} to score the objection and strengthen it when below strength_threshold. After qualification use {{check}} to assess {{robustness}} against the actual objection. This procedure addresses confirmation {{cognitive_bias}}.",
   "gloss": "Qualify the opposition, then release only if the conclusion remains robust",
   "failure_modes": [
-    "Paralysis by analysis (stuck in {{critique}} {{loop}}).",
-    "Collusion: Proposer and Critic are same entity; susceptible to Strawman Waltz attack where agent generates weak counter-arguments to easily defeat them."
+    "The strengthening budget is exhausted without adequate opposition.",
+    "A proposer who writes or scores the objection can choose weak opposition that is easy to defeat."
   ],
   "invariants": [
-    "Adequate opposition: before release, {{judge}} scores the counter-argument at or above `strength_threshold`.",
-    "The counter-argument identifies the specific claim it contradicts.",
-    "Release discipline: only a Verified {{check}} of the {{decision}}'s {{robustness}} after adequate opposition permits release; Falsified requires revision or discard, and Unknown requires review."
+    "Before release, {{judge}} scores the objection at or above strength_threshold. Allow at most iteration_limit strengthening attempts.",
+    "Identify the specific claim challenged and address it under the same interpretation and assumptions.",
+    "Only a Verified {{check}} of the released {{decision}}\u2019s {{robustness}} against the qualified objection permits release. Falsified requires revision or discard. A change to the challenged claim or its support needs a new {{check}}. Unknown requires review."
   ],
   "preconditions": [
     "A {{decision}} or output exists to challenge.",
@@ -42,16 +42,22 @@
       "sema:SteelmanCheck#mh:SHA-256:4f4ce8aca096c50b21c598a587b4b93cb3a2952114bac7c9ff1711786085f3b7",
       "sema:SteelmanCheck#mh:SHA-256:9c861bd1b525f9671144191592f0f8d963331540385d5bb1f7317e919e6b7003",
       "sema:SteelmanCheck#mh:SHA-256:7611548d64d5fb63c0e09723c53192121c4846ab4ea85531da0b51ad712f3c75",
-      "sema:SteelmanCheck#mh:SHA-256:bd611ca0ddfecaf9d70fd83ff2b51a6a3b121e95936c586cc5a4dfd3fa7167bf"
+      "sema:SteelmanCheck#mh:SHA-256:bd611ca0ddfecaf9d70fd83ff2b51a6a3b121e95936c586cc5a4dfd3fa7167bf",
+      "sema:SteelmanCheck#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Before I submit my article, does its conclusion survive the best argument against it?",
+      "An agent should face a strong objection to its own answer before releasing it.",
+      "I only considered a feeble counterargument, so my decision seemed safer than it was."
     ]
   },
-  "sema_id": "sema:SteelmanCheck#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa",
-  "sema_ref": "SteelmanCheck#b004",
-  "sema_stub": "b004",
+  "sema_id": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1",
+  "sema_ref": "SteelmanCheck#8437",
+  "sema_stub": "8437",
   "signature": [
     "Check(Robustness)",
     "Critique(Belief)",
@@ -59,17 +65,17 @@
   ],
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "critique": "sema:Critique#mh:SHA-256:646b71acb10a6b7f0874f3d5c7977c44d253f29f9c1231c974d85c7fba131980",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "robustness": "sema:Robustness#mh:SHA-256:5304c7824b76c6f308bb1a33ba6171d41fd061a5b104f21710bbb6c7a7c85b43"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "robustness": "sema:Robustness#mh:SHA-256:11a04c31ccd76537adab19b91c3c4fcb882ff1277d35427d711bf035525d88ff"
     }
   },
   "sema_layer": "Mind",

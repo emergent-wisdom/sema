@@ -1,0 +1,36 @@
+{
+  "handle": "DependencyOrderedInterview",
+  "mechanism": "An interviewer maps open questions for a respondent. A question is a prerequisite for another if answering it could change whether the other applies, what it means or which answers are available. Ask ready questions together and revise the map as replies arrive.",
+  "gloss": "Ask questions in prerequisite order and revisit dependent answers when their premises change",
+  "invariants": [
+    "Record each question's prerequisites. At the start of a round every question asked has its prerequisites settled and none depends on another in that round.",
+    "Record each reply or absence of a reply. An unanswered question stays open while it applies.",
+    "After each reply, update the dependencies and set aside answers affected by a changed premise until the respondent confirms or replaces them. An answer stays unsettled while any prerequisite it depends on is open or set aside."
+  ],
+  "postconditions": [
+    "At the end, distinguish settled answers, open questions with any blockers, and questions retired with the reason they no longer apply."
+  ],
+  "failure_modes": [
+    "The wording of a follow-up presumes a choice the respondent has yet to make.",
+    "An old answer survives a change that removed its option.",
+    "Mutual prerequisites leave no question ready to ask."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Which questions should I ask guests first, since later ones depend on their dates?",
+      "An intake agent wants to batch clarifying questions without presuming answers it hasn't received.",
+      "The customer changed the platform, but her old answer about features was still used."
+    ]
+  },
+  "sema_id": "sema:DependencyOrderedInterview#mh:SHA-256:67c333be02e8381b5aad0ac76778ecf33d4ec3cdc8d32fba350177de531c5787",
+  "sema_ref": "DependencyOrderedInterview#67c3",
+  "sema_stub": "67c3",
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

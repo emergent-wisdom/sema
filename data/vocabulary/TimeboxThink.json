@@ -1,32 +1,32 @@
 {
   "handle": "TimeboxThink",
-  "mechanism": "Bounded Exploration: Set hard time limit before starting. When limit hits, stop regardless of completion. Assess: What did I learn? Is more time justified? Prevents rabbit holes. Forces prioritization of highest-{{value}} {{work}} within {{constraint}}. Utilizes {{budget}}.",
+  "mechanism": "Set a time {{budget}} before starting and use it as a hard {{constraint}}. Prioritize high-{{value}} {{work}} and save partial results at the chosen cadence. On stopping assess what was learned and whether another run is warranted.",
   "gloss": "Temporal bounding of exploration",
   "failure_modes": [
     "Premature Cutoff: Stopping the process just before the breakthrough occurs."
   ],
   "invariants": [
-    "Best-so-far answer returned",
-    "Execution halts at T_max"
+    "Return the best available answer or explicitly report that none was found.",
+    "Fix the start and max_duration before exploring. Halt exploration early enough to return by the resulting deadline. More time requires a separately declared run."
   ],
   "preconditions": [
     "Open-ended task",
     "Time budget"
   ],
   "postconditions": [
-    "Result within deadline"
+    "Return the result or unresolved report by the deadline."
   ],
   "parameters": [
     {
       "name": "checkpoint_interval",
       "type": "Duration",
-      "range": "[100ms, 5min]",
-      "description": "Save partial results frequency"
+      "range": "positive durations",
+      "description": "Optional interval for saving partial results before the deadline."
     },
     {
       "name": "max_duration",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "positive durations",
       "description": "Hard cutoff for thinking"
     }
   ],
@@ -35,22 +35,28 @@
     "ring": 0,
     "supersedes": [
       "sema:TimeboxThink#mh:SHA-256:265679a37dcae704c3e9e8c958f42f11751102e0685e55b1fe277c238bd9c05e",
-      "sema:TimeboxThink#mh:SHA-256:1f05e3beff8f73831abe43998f43256a75d0fda80217e7d78afec6a857e5f8ab"
+      "sema:TimeboxThink#mh:SHA-256:1f05e3beff8f73831abe43998f43256a75d0fda80217e7d78afec6a857e5f8ab",
+      "sema:TimeboxThink#mh:SHA-256:20182c7afcb60ec0d13507de50123012afb9c590297d0e3b650ccfcdd58bfaf3"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I'll research laptops for one hour, then go with the best I've found.",
+      "The agent must stop exploring and return its best answer within ten minutes.",
+      "We kept extending the brainstorming deadline and ended up with nothing written down."
     ]
   },
-  "sema_id": "sema:TimeboxThink#mh:SHA-256:20182c7afcb60ec0d13507de50123012afb9c590297d0e3b650ccfcdd58bfaf3",
-  "sema_ref": "TimeboxThink#2018",
-  "sema_stub": "2018",
+  "sema_id": "sema:TimeboxThink#mh:SHA-256:b4e197e812b2617893159d0e1b244e02999d15a05418883bbe6b2a35705a6ab4",
+  "sema_ref": "TimeboxThink#b4e1",
+  "sema_stub": "b4e1",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "EvaluatorOptimizer",
-  "mechanism": "A two-role {{loop}} to {{optimize}} a solution where a Generator produces output and an Evaluator critiques it, providing structured feedback. The feedback is fed back to the Generator for refinement. {{loop}} continues until the Evaluator approves or max iterations reached. The Evaluator can be the same model with a different {{context}}, or a separate model. It invokes a {{meta_check}} to ensure the scoring {{criteria}} remain consistent across optimization cycles.",
+  "mechanism": "Use a {{loop}} to {{optimize}} a {{solution}}. A generator proposes a candidate, an evaluator scores it and supplies structured feedback for refinement. The roles can use different models or one model with a separate {{context}}. Use {{meta_check}} to monitor the scoring {{criteria}}.",
   "gloss": "Generate-evaluate-refine loop",
   "failure_modes": [
     "Evaluation Drift: Evaluator criteria shift across iterations.",
@@ -8,16 +8,17 @@
     "Evaluator Capture: Generator learns to game the evaluator's criteria."
   ],
   "invariants": [
-    "Feedback loop converges",
-    "Optimizer improves score on Evaluator metric"
+    "Evaluate each proposal and stop at first approval or after max_iterations proposals have been evaluated, whichever comes first.",
+    "Before each proposal after the first, give the generator the evaluator's feedback on an earlier candidate.",
+    "Fix the scoring criteria, their direction and the approval rule for the run, and keep the best observed candidate including the baseline."
   ],
   "preconditions": [
     "Initial solution",
     "Modification operator",
-    "Scoring function"
+    "Scoring function and approval rule"
   ],
   "postconditions": [
-    "High-quality solution found"
+    "Report the best candidate and identify any approved candidate. If the limit is reached without approval, report that outcome explicitly."
   ],
   "_meta": {
     "tier": 1,
@@ -25,28 +26,43 @@
     "supersedes": [
       "sema:EvaluatorOptimizer#mh:SHA-256:7ec6beac2574ee29a4e1ae88bf8420bd8c030a22867de7916800004a299b33c2",
       "sema:EvaluatorOptimizer#mh:SHA-256:8ebdbab9207af96a57c670d2d3786bc01528f4ef645df1e3a225365ff161ff7e",
-      "sema:EvaluatorOptimizer#mh:SHA-256:2c3612741de2b6be3b4baad30b500db3bbd29fc518c40fd61987cce728aa4ecc"
+      "sema:EvaluatorOptimizer#mh:SHA-256:2c3612741de2b6be3b4baad30b500db3bbd29fc518c40fd61987cce728aa4ecc",
+      "sema:EvaluatorOptimizer#mh:SHA-256:ae098f2db7c18e00fa1dea16a305133a0778bd157652d5ee42b65f3bf86eef83"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Strategy"
+    ],
+    "situations": [
+      "My editor scores each draft against a fixed rubric, and I revise until it passes.",
+      "One model writes code while another grades it and sends feedback for the next attempt.",
+      "Each revision scores higher, but the writer is just learning to please the grader."
     ]
   },
-  "sema_id": "sema:EvaluatorOptimizer#mh:SHA-256:ae098f2db7c18e00fa1dea16a305133a0778bd157652d5ee42b65f3bf86eef83",
-  "sema_ref": "EvaluatorOptimizer#ae09",
-  "sema_stub": "ae09",
+  "sema_id": "sema:EvaluatorOptimizer#mh:SHA-256:94624579a1d98fc51d191deed10d05cb431bc88fa7d3409ede1143050a5bff07",
+  "sema_ref": "EvaluatorOptimizer#9462",
+  "sema_stub": "9462",
   "signature": [
-    "Optimize(Loop)"
+    "Optimize(Solution)"
+  ],
+  "parameters": [
+    {
+      "name": "max_iterations",
+      "type": "Integer",
+      "range": "[1, \u221e)",
+      "description": "Maximum number of proposals evaluated in this run. Scoring the baseline does not count."
+    }
   ],
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "meta_check": "sema:MetaCheck#mh:SHA-256:5ac54fce5c9e81842e2bd859f8e2aa50182082d1340e2ab9a8144067a205fe5e",
-      "optimize": "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "meta_check": "sema:MetaCheck#mh:SHA-256:6921b55efa6c2426fe61974a4801badbe4efc59fa46330ded153d25325e01b91",
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
 }

@@ -8,19 +8,25 @@
     "supersedes": [
       "sema:Understand#mh:SHA-256:96d4533c4539cdd5036beadb506908d384e8f417449e02bbf8e6175e5bafc39b",
       "sema:Understand#mh:SHA-256:4cabfb83049b7770e707c9b1c57e902818e74d8c6b98eed2e8fd40a2b2aca55a",
-      "sema:Understand#mh:SHA-256:f1fc5d9393f995d27a648ad6a8e4bcd81c7d117e5d64c535da706feac7e87334"
+      "sema:Understand#mh:SHA-256:f1fc5d9393f995d27a648ad6a8e4bcd81c7d117e5d64c535da706feac7e87334",
+      "sema:Understand#mh:SHA-256:9a6aeceb2c276db98b8f62227231f27f1478fccd32e47281c302047c2c806d7d"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I can recite the recipe, but I don't get why the dough rises.",
+      "The agent needs to grasp why this code works before changing it.",
+      "It parsed every sentence correctly yet couldn't explain how one event caused another."
     ]
   },
-  "sema_id": "sema:Understand#mh:SHA-256:9a6aeceb2c276db98b8f62227231f27f1478fccd32e47281c302047c2c806d7d",
-  "sema_ref": "Understand#9a6a",
-  "sema_stub": "9a6a",
+  "sema_id": "sema:Understand#mh:SHA-256:e48275da2857240aa055accd3599b554c1b04ef5f19b7d3674ee9b53f96b8423",
+  "sema_ref": "Understand#e482",
+  "sema_stub": "e482",
   "dependencies": {
     "references": {
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

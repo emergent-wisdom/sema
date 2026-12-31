@@ -1,14 +1,15 @@
 {
   "handle": "Canonseal",
-  "gloss": "Score an established option by the same criteria and evidence as its alternatives",
+  "gloss": "Compare incumbents and challengers under common criteria and evidence standards",
   "mechanism": "When an established {{option}} is compared with alternatives, it is scored by the same {{criteria}} and the same standard of evidence as they are. Its reputation, age or adoption is recorded separately; it may break a tie, but it is not counted as a criterion.",
   "invariants": [
-    "The established option and the alternatives are scored on the same criteria.",
-    "Reputation, age and adoption are recorded separately from the criteria."
+    "Score every option using the same criteria and standard of evidence.",
+    "Keep reputation, age and adoption separate from scoring. Use them, if at all, only to break a tie. A measured consequence of any of them may be scored when every option is scored on it."
   ],
   "failure_modes": [
     "Incumbent pass: the established option is excused from evidence the alternatives must provide.",
-    "Novelty bias: alternatives are favoured for being new."
+    "Novelty bias: alternatives are favoured for being new.",
+    "Shared criteria restate the established option\u2019s own features, so it wins before any evidence is compared."
   ],
   "_meta": {
     "path": [
@@ -18,18 +19,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Decision#b140",
+      "Decision",
       "Sunsetkind"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Canonseal#mh:SHA-256:27fcab38faefc506d3498d94e968d283d2a0a8bb70110996fca8d4a41a1c81ba"
+    ],
+    "situations": [
+      "Our longtime supplier never had to provide the proof we demand from new bidders.",
+      "Is the default model really better, or just exempt from the benchmarks challengers must pass?",
+      "The scoring checklist was basically a description of the tool we already use."
+    ]
   },
-  "sema_id": "sema:Canonseal#mh:SHA-256:27fcab38faefc506d3498d94e968d283d2a0a8bb70110996fca8d4a41a1c81ba",
-  "sema_ref": "Canonseal#27fc",
-  "sema_stub": "27fc",
+  "sema_id": "sema:Canonseal#mh:SHA-256:c858de18d3e5f27719b07fd49f09c8b768a9bcc01e44ef08d9d03b8318fc236f",
+  "sema_ref": "Canonseal#c858",
+  "sema_stub": "c858",
   "dependencies": {
     "references": {
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "option": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0"
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "option": "sema:Option#mh:SHA-256:a8a31784bae571325b5d0e9b70529b61159e62722d471550f5603401bd4d1a89"
     }
   },
   "sema_layer": "Mind",

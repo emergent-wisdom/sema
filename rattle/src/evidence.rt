@@ -1,0 +1,572 @@
+#![dialect(Rust)]
+
+// Signed observations for the Boolean effects in one EffectBarrier run.
+// The operator supplies the policy. Neither the claimant nor MCP can change it.
+// Every decision is made in this file. Ed25519 arithmetic stays outside it:
+// the sema-rattle launcher answers two questions over a private pair of pipes,
+// whether a public key is valid and whether a signature matches exact bytes.
+use crate::identity::sha256;
+use crate::json::{parse, quote, Value};
+use crate::session::Session;
+use crate::{boot, evaluate, field, find, object, string, Answer};
+use std::os::linux;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+// This mapping from observations to six inputs is specific to this revision.
+// A new definition or rule needs an explicit review of the mapping.
+const REF: &str = "sema:EffectBarrier#mh:SHA-256:5a303e4ed54f87b7e8c4193f8a91624e49969de8a2843b2ba3032bbbf8111db7";
+// This policy has no conflict resolution procedure. A signed contradiction
+// stays unresolved for this run, even if a later reading agrees.
+const RULE: &str = "03315c488ec18a0931e57e860eafd5d508a28af07c903c5cc26e308eac607ba6";
+const SCHEMA: &str = "sema-effect-claim-v1";
+const MAX_TIME: u64 = 9007199254740991; // 2^53 - 1, exact integer milliseconds in JSON clients.
+
+// The launcher names its two descriptors here as "<requests>,<answers>".
+const CHANNEL: &str = "SEMA_VERIFIER_FDS";
+const MAX_BODY: usize = 4096;
+const EINTR: isize = -4;
+const NO_VERIFIER: &str =
+    "Signature verifier unavailable. Start sema-rattle with python3-nacl installed.";
+
+struct Verifier {
+    requests: u32,
+    answers: u32,
+}
+
+impl Verifier {
+    fn open() -> Result<Verifier, String> {
+        let named = std::env::var(CHANNEL).map_err(|_| NO_VERIFIER)?;
+        let (first, second) = named.as_str().split_once(',').ok_or(NO_VERIFIER)?;
+        let requests = decimal(first, 65535).ok_or(NO_VERIFIER)?;
+        let answers = decimal(second, 65535).ok_or(NO_VERIFIER)?;
+        // Descriptors 0 to 2 carry MCP and diagnostics, never verification.
+        if requests < 3 || answers < 3 || requests == answers {
+            return Err(NO_VERIFIER.to_string());
+        }
+        Ok(Verifier {
+            requests: requests as u32,
+            answers: answers as u32,
+        })
+    }
+
+    fn valid_key(&self, key: &[u8]) -> Result<bool, String> {
+        self.ask(b'K', key)
+    }
+
+    fn signed(&self, key: &[u8], signature: &[u8], message: &[u8]) -> Result<bool, String> {
+        let mut body = key.to_vec();
+        body.extend_from_slice(signature);
+        body.extend_from_slice(message);
+        self.ask(b'V', &body)
+    }
+
+    // A request is its kind, a two-byte big-endian body length and the body.
+    // The answer is one byte, 1 for valid and 0 for invalid. A closed, short
+    // or unexpected exchange is an error, so the caller refuses the claim.
+    // These two system calls are the only Rattle-specific APIs in this file.
+    fn ask(&self, kind: u8, body: &[u8]) -> Result<bool, String> {
+        if body.len() > MAX_BODY {
+            return Err(NO_VERIFIER.to_string());
+        }
+        let mut frame = vec![kind, (body.len() / 256) as u8, (body.len() % 256) as u8];
+        frame.extend_from_slice(body);
+        let mut sent = 0;
+        while sent < frame.len() {
+            let wrote = linux::write(self.requests, &frame[sent..]);
+            if wrote > 0 {
+                sent += wrote as usize;
+            } else if wrote != EINTR {
+                return Err(NO_VERIFIER.to_string());
+            }
+        }
+        let mut answer = [2u8; 1];
+        loop {
+            let got = linux::read(self.answers, &mut answer);
+            if got == 1 {
+                break;
+            }
+            if got != EINTR {
+                return Err(NO_VERIFIER.to_string());
+            }
+        }
+        match answer[0] {
+            0 => Ok(false),
+            1 => Ok(true),
+            _ => Err(NO_VERIFIER.to_string()),
+        }
+    }
+}
+
+struct Requirement {
+    effect: String,
+    source: String,
+    key: String,    // Lowercase hex as configured, which is also its canonical form.
+    point: Vec<u8>, // The same 32 bytes, for the verifier.
+    expected: String,
+}
+
+pub struct Policy {
+    run: String,
+    target: String,
+    start: u64,
+    deadline: u64,
+    required: Vec<Requirement>, // Sorted by effect ID in ASCII order.
+    digest: String,
+    verifier: Verifier,
+}
+
+fn shape(v: &Value, names: &[&str]) -> Result<(), String> {
+    if let Value::Obj(fields) = v {
+        let mut present = 0;
+        for name in names {
+            if v.get(name).is_some() {
+                present += 1;
+            }
+        }
+        // The parser rejects duplicate names, so equal counts mean no extras.
+        if fields.len() == names.len() && present == names.len() {
+            return Ok(());
+        }
+    }
+    Err(format!(
+        "Expected exactly these fields: {}",
+        names.join(", ")
+    ))
+}
+
+fn label(s: &str) -> Result<&str, String> {
+    let mut valid = !s.is_empty() && s.len() <= 128;
+    for &b in s.as_bytes() {
+        if !b.is_ascii_alphanumeric() && b != b'-' && b != b'_' && b != b'.' && b != b':' {
+            valid = false;
+        }
+    }
+    if valid {
+        Ok(s)
+    } else {
+        Err("Expected a 1–128 byte ASCII label using letters, digits or -_.:".to_string())
+    }
+}
+
+// A canonical unsigned decimal up to max. Sixteen digits cannot overflow u64.
+fn decimal(text: &str, max: u64) -> Option<u64> {
+    let digits = text.as_bytes();
+    if digits.is_empty() || digits.len() > 16 || (digits[0] == b'0' && digits.len() > 1) {
+        return None;
+    }
+    let mut total = 0u64;
+    for &digit in digits {
+        if !digit.is_ascii_digit() {
+            return None;
+        }
+        total = total * 10 + (digit - b'0') as u64;
+    }
+    if total <= max {
+        Some(total)
+    } else {
+        None
+    }
+}
+
+fn integer(v: &Value, name: &str) -> Result<u64, String> {
+    if let Some(Value::Num(n)) = v.get(name) {
+        if let Some(i) = decimal(n.as_str(), MAX_TIME) {
+            return Ok(i);
+        }
+    }
+    Err(format!("Invalid unsigned integer for {}", name))
+}
+
+// Exactly size bytes in lowercase hex.
+fn unhex(text: &str, size: usize) -> Option<Vec<u8>> {
+    let digits = text.as_bytes();
+    if digits.len() != 2 * size {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    let mut high = 0u8;
+    for i in 0..digits.len() {
+        let nibble = match digits[i] {
+            b'0'..=b'9' => digits[i] - b'0',
+            b'a'..=b'f' => digits[i] - b'a' + 10,
+            _ => return None,
+        };
+        if i % 2 == 0 {
+            high = nibble;
+        } else {
+            bytes.push(high * 16 + nibble);
+        }
+    }
+    Some(bytes)
+}
+
+fn number(n: u64) -> Value {
+    Value::Num(n.to_string())
+}
+
+// The Rust runtime prints object members in byte order of their names.
+// Doing the same keeps packets and results byte-identical across runtimes.
+fn sorted(v: &Value) -> String {
+    match v {
+        Value::List(items) => {
+            let mut parts = Vec::new();
+            for item in items {
+                parts.push(sorted(item));
+            }
+            format!("[{}]", parts.join(","))
+        }
+        Value::Obj(fields) => {
+            let mut members = Vec::new();
+            for (name, value) in fields {
+                members.push((name.clone(), sorted(value)));
+            }
+            members.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+            let mut parts = Vec::new();
+            for (name, value) in members {
+                parts.push(format!("{}:{}", quote(&name), value));
+            }
+            format!("{{{}}}", parts.join(","))
+        }
+        _ => v.encode(),
+    }
+}
+
+impl Policy {
+    pub fn parse(text: &str) -> Result<Policy, String> {
+        // Use the runtime parser throughout, including its duplicate-key rejection.
+        let raw = parse(text).ok_or("Malformed evidence policy")?;
+        shape(
+            &raw,
+            &["run", "target", "start_ms", "deadline_ms", "required"],
+        )?;
+        let run = label(field(&raw, "run"))?;
+        let target = label(field(&raw, "target"))?;
+        let start = integer(&raw, "start_ms")?;
+        let deadline = integer(&raw, "deadline_ms")?;
+        if start > deadline {
+            return Err("Inverted evidence window".to_string());
+        }
+        let Some(Value::Obj(entries)) = raw.get("required") else {
+            return Err("Expected a mapping of required effects".to_string());
+        };
+        if entries.is_empty() || entries.len() > 256 {
+            return Err("Expected 1 to 256 required effects".to_string());
+        }
+        let verifier = Verifier::open()?;
+        let mut required: Vec<Requirement> = Vec::new();
+        for (effect, entry) in entries {
+            label(effect)?;
+            shape(entry, &["source", "key", "expected"])?;
+            let source = label(field(entry, "source"))?;
+            let expected = label(field(entry, "expected"))?;
+            let key = field(entry, "key");
+            let point = unhex(key, 32).ok_or("Expected 32 bytes in lowercase hex")?;
+            // The verifier accepts only canonical points of the prime-order
+            // group, which excludes every weak key.
+            if !verifier.valid_key(&point)? {
+                return Err("Invalid Ed25519 public key".to_string());
+            }
+            for other in &required {
+                if other.source == source || other.key == key {
+                    return Err(
+                        "Each effect needs a distinct source and valid, distinct public key"
+                            .to_string(),
+                    );
+                }
+            }
+            required.push(Requirement {
+                effect: effect.clone(),
+                source: source.to_string(),
+                key: key.to_string(),
+                point,
+                expected: expected.to_string(),
+            });
+        }
+        required.sort_unstable_by(|a, b| a.effect.cmp(&b.effect));
+        // Fixed-position arrays and ASCII labels have one compact wire encoding.
+        let mut rows = Vec::new();
+        for r in &required {
+            rows.push(format!(
+                "[{},{},{},{}]",
+                quote(&r.effect),
+                quote(&r.source),
+                quote(&r.key),
+                quote(&r.expected)
+            ));
+        }
+        let binding = format!(
+            "[\"sema-effect-policy-v1\",{},{},{},{},{},{},[{}]]",
+            quote(REF),
+            quote(RULE),
+            quote(run),
+            quote(target),
+            start,
+            deadline,
+            rows.join(",")
+        );
+        Ok(Policy {
+            run: run.to_string(),
+            target: target.to_string(),
+            start,
+            deadline,
+            required,
+            digest: sha256(binding.as_bytes()),
+            verifier,
+        })
+    }
+
+    // The position of an effect in the sorted requirements.
+    fn requirement(&self, effect: &str) -> Result<usize, String> {
+        Ok(self
+            .required
+            .iter()
+            .position(|r| r.effect == effect)
+            .ok_or("Unknown required effect")?)
+    }
+
+    fn scope(&self, v: &Value) -> Result<(), String> {
+        if field(v, "run") != self.run || field(v, "target") != self.target {
+            return Err("Evidence belongs to another run or target".to_string());
+        }
+        Ok(())
+    }
+
+    // The exact bytes that the source signed.
+    fn message(&self, slot: usize, at: u64, kind: &str, value: &str) -> Result<String, String> {
+        let r = &self.required[slot];
+        if at < self.start || at > self.deadline {
+            return Err("Observation outside the evidence window".to_string());
+        }
+        if kind != "reading" && kind != "ack" {
+            return Err("Expected a reading or ack".to_string());
+        }
+        label(value)?;
+        Ok(format!(
+            "[\"sema-effect-reading-v1\",{},{},{},{},{},{},{},{}]",
+            quote(&self.digest),
+            quote(&self.run),
+            quote(&self.target),
+            quote(&r.effect),
+            quote(&r.source),
+            at,
+            quote(kind),
+            quote(value)
+        ))
+    }
+}
+
+// One (positive reading, contradiction) pair per requirement in policy order.
+// Duplicates are only a diagnostic. Replay cannot create a new slot.
+struct Observations {
+    slots: Vec<(bool, bool)>,
+    duplicates: Vec<bool>,
+    acknowledgements: usize,
+}
+
+fn inspect(policy: &Policy, readings: &[Value], now: u64) -> Result<Observations, String> {
+    if now < policy.start || now > policy.deadline {
+        return Err("The evidence window is not active".to_string());
+    }
+    if readings.len() > 1024 {
+        return Err("Expected at most 1024 observations".to_string());
+    }
+    let mut seen = Observations {
+        slots: vec![(false, false); policy.required.len()],
+        duplicates: vec![false; policy.required.len()],
+        acknowledgements: 0,
+    };
+    for index in 0..readings.len() {
+        let r = &readings[index];
+        shape(
+            r,
+            &[
+                "run",
+                "target",
+                "effect",
+                "source",
+                "at_ms",
+                "kind",
+                "value",
+                "signature",
+            ],
+        )?;
+        policy.scope(r)?;
+        let effect = field(r, "effect");
+        let slot = policy.requirement(effect)?;
+        let req = &policy.required[slot];
+        if field(r, "source") != req.source {
+            return Err(format!("Wrong source for {}", effect));
+        }
+        let at = integer(r, "at_ms")?;
+        if at > now {
+            return Err("Future observation".to_string());
+        }
+        let kind = field(r, "kind");
+        let value = field(r, "value");
+        let message = policy.message(slot, at, kind, value)?;
+        let signature = unhex(field(r, "signature"), 64).ok_or("Malformed signature")?;
+        if !policy
+            .verifier
+            .signed(&req.point, &signature, message.as_bytes())?
+        {
+            return Err(format!(
+                "Invalid signature at reading {} for {}",
+                index, effect
+            ));
+        }
+        let ack = kind == "ack";
+        let matches = value == req.expected;
+        let (positive, conflict) = seen.slots[slot];
+        if ack {
+            seen.acknowledgements += 1;
+        } else if matches && positive {
+            seen.duplicates[slot] = true;
+        }
+        seen.slots[slot] = effects::observe(positive, conflict, ack, matches);
+    }
+    Ok(seen)
+}
+
+fn now_ms() -> Result<u64, String> {
+    let since = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| "Invalid system time")?;
+    if since.as_secs() > MAX_TIME / 1000 {
+        return Err("Invalid system time".to_string());
+    }
+    Ok(since.as_secs() * 1000 + since.subsec_millis() as u64)
+}
+
+pub fn call(tool: &str, args: &Value, state: &Session) -> Answer {
+    let Some(policy) = &state.policy else {
+        return Err(
+            "Set a trusted local SEMA_EVIDENCE_POLICY before using claim tools".to_string(),
+        );
+    };
+    let id = find("EffectBarrier", &state.rows).ok_or("Missing EffectBarrier")?;
+    let row = &state.rows[id];
+    if field(boot(row), "sema_id") != REF || field(row, "variant_sha256") != RULE {
+        return Err("The local EffectBarrier binding needs a new evidence review".to_string());
+    }
+    let create = match tool {
+        "sema_create_claim" => true,
+        "sema_verify_claim" => false,
+        _ => return Err("Unknown Sema tool".to_string()),
+    };
+    // Refuse any argument beyond the advertised ones. A peer-supplied policy
+    // must be an error, never silently ignored.
+    let claim = if create {
+        shape(args, &["claimed_count", "readings"])?;
+        args
+    } else {
+        let packet = args.get("packet").ok_or("Expected a claim packet")?;
+        shape(args, &["packet"])?;
+        shape(
+            packet,
+            &[
+                "schema",
+                "ref",
+                "variant_sha256",
+                "policy_sha256",
+                "run",
+                "target",
+                "claimed_count",
+                "readings",
+            ],
+        )?;
+        policy.scope(packet)?;
+        if field(packet, "schema") != SCHEMA
+            || field(packet, "ref") != REF
+            || field(packet, "variant_sha256") != RULE
+            || field(packet, "policy_sha256") != policy.digest
+        {
+            return Err("Claim does not match the local schema, card, rule or policy".to_string());
+        }
+        packet
+    };
+    let claimed = integer(claim, "claimed_count")?;
+    if claimed > 0xffff_ffff {
+        return Err("Expected claimed_count to fit u32".to_string());
+    }
+    let original = claim.get("readings").ok_or("Expected a readings array")?;
+    let Value::List(readings) = original else {
+        return Err("Expected a readings array".to_string());
+    };
+    let received_at = now_ms()?;
+    let seen = inspect(policy, readings, received_at)?;
+    if create {
+        // Forward the signed evidence unchanged. No verifier status travels with it.
+        return Ok(sorted(&object(vec![
+            ("schema", string(SCHEMA)),
+            ("ref", string(REF)),
+            ("variant_sha256", string(RULE)),
+            ("policy_sha256", string(&policy.digest)),
+            ("run", string(&policy.run)),
+            ("target", string(&policy.target)),
+            ("claimed_count", number(claimed)),
+            ("readings", original.clone()),
+        ])));
+    }
+    // A conflicting reading blocks its effect for this run regardless of
+    // message order. A repeated agreeing reading still counts once.
+    let mut established = Vec::new();
+    let mut missing = Vec::new();
+    let mut contradicted = Vec::new();
+    let mut duplicates = Vec::new();
+    for i in 0..policy.required.len() {
+        let effect = string(&policy.required[i].effect);
+        if seen.duplicates[i] {
+            duplicates.push(effect.clone());
+        }
+        let (positive, conflict) = seen.slots[i];
+        if conflict {
+            contradicted.push(effect);
+        } else if effects::credit(positive, conflict) {
+            established.push(effect);
+        } else {
+            missing.push(effect);
+        }
+    }
+    let credited = established.len() as u64;
+    // Only eligible measurements earn credit. Invalid scope/time is a hard
+    // error above. Acknowledgements are counted separately for diagnostics.
+    let inputs = object(vec![
+        ("n_required_effects", number(policy.required.len() as u64)),
+        ("n_distinct_required_effects_established", number(credited)),
+        ("n_credited_from_acknowledgement", number(0)),
+        ("n_credited_from_wrong_run_or_target", number(0)),
+        ("n_credited_after_deadline", number(0)),
+        ("n_effects_contradicted", number(contradicted.len() as u64)),
+    ]);
+    let batch: Vec<usize> = Vec::new();
+    let reply = evaluate(state, id, &object(vec![("inputs", inputs.clone())]), &batch)?;
+    let check = parse(&reply).ok_or("Bad evaluation reply")?;
+    let agrees = claimed == credited;
+    let barrier = matches!(check.get("predicate_result"), Some(Value::Bool(true)));
+    let pass = effects::release(claimed as u32, credited as u32, barrier, &seen.slots);
+    let checked_at = now_ms()?;
+    if checked_at < received_at || checked_at > policy.deadline {
+        return Err("Clock moved backwards or evidence expired during verification".to_string());
+    }
+    Ok(sorted(&object(vec![
+        ("result", string(if pass { "PASS" } else { "FAIL" })),
+        ("result_scope", string("signed_observations")),
+        ("definition_verification", check.get("definition_verification").ok_or("Missing rule review")?.clone()),
+        ("ref", string(REF)),
+        ("run", string(&policy.run)),
+        ("target", string(&policy.target)),
+        ("policy_sha256", string(&policy.digest)),
+        ("claimed_count", number(claimed)),
+        ("claim_matches", Value::Bool(agrees)),
+        ("established_count", number(credited)),
+        ("established", Value::List(established)),
+        ("missing", Value::List(missing)),
+        ("contradicted", Value::List(contradicted)),
+        ("duplicates", Value::List(duplicates)),
+        ("acknowledgements", number(seen.acknowledgements as u64)),
+        ("verified_signatures", number(readings.len() as u64)),
+        ("checked_at_ms", number(checked_at)),
+        ("inputs", inputs),
+        ("check", check),
+    ])))
+}

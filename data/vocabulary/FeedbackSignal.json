@@ -1,10 +1,10 @@
 {
   "handle": "FeedbackSignal",
-  "mechanism": "A structured packet containing the evaluation of a specific {{solution}} for a {{task}}. Carries outcome and details to the {{feedback}} mechanism.",
+  "mechanism": "Report the outcome for a specific {{solution}} to a specific {{task}}. Supply optional diagnostic details to the {{feedback}} mechanism.",
   "gloss": "Standardized learning feedback packet",
   "invariants": [
-    "Names both the {{solution}} evaluated and the {{task}} it was produced for.",
-    "Carries an outcome; a packet with no outcome is a reference, not an evaluation."
+    "Identify the {{solution}} as evaluated, including its version where it can change, and the {{task}} it answers.",
+    "Carries an outcome that the evaluation established. If the evaluation could not establish one, no packet is issued."
   ],
   "_meta": {
     "ring": 0,
@@ -12,11 +12,17 @@
     "supersedes": [
       "sema:FeedbackSignal#mh:SHA-256:f90478ac868a5f7cc8800278a412c19dfaf50e8edb7a93a06dce6c0ae41ae52c",
       "sema:FeedbackSignal#mh:SHA-256:9e3ba0be96a8114f7546bc9e53a37d03b5df5b37dee26c4b0fae6f108cc856fc",
-      "sema:FeedbackSignal#mh:SHA-256:b17bc5487b9430d441e24c219f0c50395f59d45c3475e5f0260d1f46b8b49624"
+      "sema:FeedbackSignal#mh:SHA-256:b17bc5487b9430d441e24c219f0c50395f59d45c3475e5f0260d1f46b8b49624",
+      "sema:FeedbackSignal#mh:SHA-256:69647a84ed114fda3cc3c10c14161dac2adee6010792b293d20b9c36ec1c6a18"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The marked homework shows which answer was graded, for which exercise, and whether it passed.",
+      "A learning agent needs a structured record tying each solution's result to its original task.",
+      "A thumbs-down arrived without saying which answer or which request it was about."
     ]
   },
   "data_schema": {
@@ -29,11 +35,13 @@
     "properties": {
       "solution_ref": {
         "type": "string",
-        "description": "Reference to evaluated solution"
+        "description": "Reference to the evaluated solution. If the solution can change, the reference identifies the version evaluated.",
+        "pattern": "\\S"
       },
       "task_ref": {
         "type": "string",
-        "description": "Reference to originating task"
+        "description": "Reference to originating task",
+        "pattern": "\\S"
       },
       "outcome": {
         "type": "string",
@@ -42,7 +50,7 @@
           "failure",
           "partial"
         ],
-        "description": "Evaluation result"
+        "description": "Result established for the solution. Partial means the solution met its evaluation criteria in part."
       },
       "details": {
         "type": "object",
@@ -50,14 +58,14 @@
       }
     }
   },
-  "sema_id": "sema:FeedbackSignal#mh:SHA-256:69647a84ed114fda3cc3c10c14161dac2adee6010792b293d20b9c36ec1c6a18",
-  "sema_ref": "FeedbackSignal#6964",
-  "sema_stub": "6964",
+  "sema_id": "sema:FeedbackSignal#mh:SHA-256:8aefcdeae4c319b84d222e10b043b19a9bfa16f63dd24174bee5c6b9b91a7db3",
+  "sema_ref": "FeedbackSignal#8aef",
+  "sema_stub": "8aef",
   "dependencies": {
     "references": {
-      "feedback": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

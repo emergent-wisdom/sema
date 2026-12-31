@@ -1,12 +1,12 @@
 {
   "handle": "UncertaintyMap",
-  "mechanism": "Known-Unknown Matrix: Categorize all relevant factors into: Known-Known (facts), Known-Unknown (questions), Unknown-Unknown (blind spots). For each Known-Unknown, estimate cost to resolve. {{prioritize}} high-impact uncertainties. Actively {{probe}} for Unknown-Unknowns. Utilizes {{prioritize}}, {{confidence_calibrate}}.",
+  "mechanism": "Inventory the factors identified so far. Distinguish established facts from open questions and record possible blind spots. Estimate the cost to resolve each question. Use {{prioritize}} on impact and effort, {{probe}} for missed factors and {{confidence_calibrate}} when calibration data are available.",
   "gloss": "Systematic categorization of ignorance",
   "failure_modes": [
     "False Precision: Treating a Known-Unknown (risk) as a Known-Known (fact) with a wide error bar."
   ],
   "invariants": [
-    "Every factor must be categorized exactly once."
+    "Assign every identified factor exactly once in the current inventory, as an established fact with its supporting evidence or as an open question. Record newly discovered factors on revision."
   ],
   "_meta": {
     "tier": 2,
@@ -16,21 +16,27 @@
       "sema:UncertaintyMap#mh:SHA-256:942cea71810d05d014de70e85cd6ef591b81424bdba2b6ade8866f5ed440caeb",
       "sema:UncertaintyMap#mh:SHA-256:de94012e6d7809235bbfb7577aac4539da30c73194a41950bff8d3cec86c006a",
       "sema:UncertaintyMap#mh:SHA-256:e2e9719f984c90e85fa6f4f0108fa339f89ba919b60c99bfdcbfa2e6ac42df06",
-      "sema:UncertaintyMap#mh:SHA-256:0605f4760804087daadb31c71b5df6354b1a6d2a5440b8ed4c6416494ab77e71"
+      "sema:UncertaintyMap#mh:SHA-256:0605f4760804087daadb31c71b5df6354b1a6d2a5440b8ed4c6416494ab77e71",
+      "sema:UncertaintyMap#mh:SHA-256:c412e49c71a44e86aba623c9487e9d4d589d863ff0c76391c45f8f7d26e08a9e"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Before buying the house, what is settled, what is open, and what might we miss?",
+      "Which open questions should the research agent tackle first, given cost and impact?",
+      "A guess with wide error bars was filed in the plan as settled fact."
     ]
   },
-  "sema_id": "sema:UncertaintyMap#mh:SHA-256:c412e49c71a44e86aba623c9487e9d4d589d863ff0c76391c45f8f7d26e08a9e",
-  "sema_ref": "UncertaintyMap#c412",
-  "sema_stub": "c412",
+  "sema_id": "sema:UncertaintyMap#mh:SHA-256:aab03048a543a63a1d971e5688cb1210cbc268974b163bf7a3350c29e1499ec8",
+  "sema_ref": "UncertaintyMap#aab0",
+  "sema_stub": "aab0",
   "dependencies": {
     "references": {
-      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:e3570290d420b5bf59848ccc1d269530bbb3124b2e1a4583e62dc2a901ab16ac",
-      "prioritize": "sema:Prioritize#mh:SHA-256:99f0603f8984f4c94d02384248966603cf86d9ccf95ea62a7c481c3eccb694fd",
-      "probe": "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224"
+      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:ef9adb82574dc54ae091162a195a8fdc6e7277b7f8f9f8a25790bfe8909797fe",
+      "prioritize": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a"
     }
   },
   "sema_layer": "Mind",

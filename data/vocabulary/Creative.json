@@ -1,6 +1,6 @@
 {
   "handle": "Creative",
-  "mechanism": "The cognitive mode focused on generating novel and valuable ideas, artifacts, or solutions. It involves divergent thinking, making remote associations, and breaking established patterns.",
+  "mechanism": "The cognitive mode focused on generating novel and valuable ideas, artifacts, or solutions. It can draw on divergent thinking, remote associations, or breaks with established patterns.",
   "gloss": "Generating novelty and value",
   "_meta": {
     "tier": 1,
@@ -10,12 +10,18 @@
       "Strategy"
     ],
     "supersedes": [
-      "sema:Creative#mh:SHA-256:c7e4f6515c3f0708fbccb3610a70abed0d2e4eb4f5d41eeb337941992e1caff1"
+      "sema:Creative#mh:SHA-256:c7e4f6515c3f0708fbccb3610a70abed0d2e4eb4f5d41eeb337941992e1caff1",
+      "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2"
+    ],
+    "situations": [
+      "I'm tired of the usual birthday ideas and want something fresh that still works.",
+      "The design agent keeps returning safe variations when we need original, useful options.",
+      "The idea was completely original but no use to anyone."
     ]
   },
-  "sema_id": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
-  "sema_ref": "Creative#dff6",
-  "sema_stub": "dff6",
+  "sema_id": "sema:Creative#mh:SHA-256:67cb02386fbfa3edb366eb5ed4b0f22bd4588d48fd71362bf1d6550d43cba2d8",
+  "sema_ref": "Creative#67cb",
+  "sema_stub": "67cb",
   "sema_layer": "Mind",
   "sema_category": "Strategy",
   "invariants": [

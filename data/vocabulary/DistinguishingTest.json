@@ -1,17 +1,17 @@
 {
   "handle": "DistinguishingTest",
   "gloss": "Find an observation that rival explanations predict differently before gathering more evidence that fits them all",
-  "mechanism": "When the evidence in hand leaves two or more explanations standing, as in {{evidence_underdetermination}}, each explanation's prediction is worked out for observations not yet made, and an observation is chosen on which the predictions differ: if a failure comes from expired credentials, the request is rejected with an authentication error; if it comes from lost connectivity, the request never reaches the server. The predictions, and which outcome would favour which explanation, are recorded before the observation is made. An inconclusive result is a permitted outcome and is recorded as inconclusive, not read as favouring an explanation. Evidence that every explanation predicts equally is not sought as a test, however easy it is to obtain, and an observation is worth making only when the decision at hand depends on which explanation holds.",
+  "mechanism": "When {{evidence_underdetermination}} leaves rival explanations open, find an observation on which at least two predictions differ. Before observing, record each prediction and the outcomes favoring each explanation. Report any remaining ambiguity. For example, distinguish a rejected request from one that never arrived.",
   "invariants": [
     "Two or more explanations are named, each with its predicted outcome for the chosen observation.",
-    "The predicted outcomes differ, and they are recorded, with what each would favour, before the observation is made.",
-    "An inconclusive result is recorded as inconclusive."
+    "At least two predicted outcomes differ. All are recorded, with what each would favour, before the observation is made.",
+    "Record a result fitting none of the predictions as unexplained. Otherwise, record a result that separates none of the explanations as inconclusive."
   ],
   "failure_modes": [
     "Confirming test: an observation every explanation predicts is gathered and read as support for the favoured one.",
     "After-the-fact prediction: the predictions are stated once the result is known, so any outcome can be read as favouring the favoured explanation.",
     "Forced verdict: an inconclusive result is read as favouring one explanation.",
-    "Distinction without consequence: a costly distinguishing observation is made although the decision at hand is the same under every explanation."
+    "A test distinguishes two explanations but leaves the alternatives relevant to the stated question indistinguishable."
   ],
   "_meta": {
     "path": [
@@ -28,14 +28,22 @@
       "CounterfactualAnchor",
       "EpistemicROI"
     ],
-    "minted": "2026-10-06T21:57:08+02:00"
+    "minted": "2026-10-06T21:57:08+02:00",
+    "supersedes": [
+      "sema:DistinguishingTest#mh:SHA-256:0439ea3afff1b4c2272771a447e76b0a02807f40bcbb0be92fa39ff598c7ec0f"
+    ],
+    "situations": [
+      "Is the plant dying from too much water or too little, and what would tell them apart?",
+      "The request may have been rejected or never arrived, and the timeout looks the same either way.",
+      "We keep collecting evidence that fits both theories and calling it support for our favourite."
+    ]
   },
-  "sema_id": "sema:DistinguishingTest#mh:SHA-256:0439ea3afff1b4c2272771a447e76b0a02807f40bcbb0be92fa39ff598c7ec0f",
-  "sema_ref": "DistinguishingTest#0439",
-  "sema_stub": "0439",
+  "sema_id": "sema:DistinguishingTest#mh:SHA-256:41ee9ee8a1879152623032c5b11414f5fa50d0429fe7f7074975c984900d1140",
+  "sema_ref": "DistinguishingTest#41ee",
+  "sema_stub": "41ee",
   "dependencies": {
     "references": {
-      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:999b3244c9eb73cf0968148e4ff5dd11e3abc42330ed5faafe618af972079e28"
+      "evidence_underdetermination": "sema:EvidenceUnderdetermination#mh:SHA-256:d6d010304cdd8651937b06045146899e867222b75542819aa2f65b12710186ea"
     }
   },
   "sema_layer": "Mind",

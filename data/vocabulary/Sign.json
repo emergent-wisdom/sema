@@ -12,34 +12,42 @@
     "ring": 1,
     "supersedes": [
       "sema:Sign#mh:SHA-256:1fb991fd538b93a9e2566b3f2a4c69f67a6b101d0577d911f50a4e194c1dc6ba",
-      "sema:Sign#mh:SHA-256:d89a18b44321e4b9ba9aada7ac698f69ef9f24a2b0d92e0906168554604a301c"
+      "sema:Sign#mh:SHA-256:d89a18b44321e4b9ba9aada7ac698f69ef9f24a2b0d92e0906168554604a301c",
+      "sema:Sign#mh:SHA-256:b2020447ec4c2725a139c6117c764cf464643e6e83379e86263267f95e4965ee"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "How can the landlord prove later that I agreed to this exact lease?",
+      "How can anyone check which agent wrote this file and that it was not altered?",
+      "I signed only to show I forwarded it, but they took it as my approval."
     ]
   },
   "signature": [
     "Act(Identity)"
   ],
-  "sema_id": "sema:Sign#mh:SHA-256:b2020447ec4c2725a139c6117c764cf464643e6e83379e86263267f95e4965ee",
-  "sema_ref": "Sign#b202",
-  "sema_stub": "b202",
+  "sema_id": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd",
+  "sema_ref": "Sign#3f42",
+  "sema_stub": "3f42",
   "failure_modes": [
     "Legitimate retraction: a signature is permanent, so a signer who changes their mind cannot unsign.",
     "Brittle integrity: a typo fix invalidates the signature along with the substantive change.",
-    "Legal gap: technical non-repudiation is not legal non-repudiation, which has separate requirements."
+    "Legal gap: technical non-repudiation is not legal non-repudiation, which has separate requirements.",
+    "A recipient acts twice on a signed instruction that was meant to be used once.",
+    "A reader takes a signature given for authorship or forwarding as approval."
   ],
   "dependencies": {
     "accepts": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"
     },
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b"
     },
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Infrastructure",

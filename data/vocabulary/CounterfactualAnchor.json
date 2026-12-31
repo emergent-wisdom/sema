@@ -1,6 +1,6 @@
 {
   "handle": "CounterfactualAnchor",
-  "mechanism": "Freezes a prediction BEFORE observation. 1. Instantiate immutable Anchor (Expectation). 2. {{observe}} Reality. 3. Learning {{signal}} = Delta(Anchor, Reality). Prevents Hindsight {{cognitive_bias}} by forcing updates based on genuine surprise. It creates the static reference point against which {{surprisal_update}} measures the magnitude of the learning delta.",
+  "mechanism": "The {{agent}} fixes an expectation and comparison rule before using {{observe}} on the outcome. Compare the frozen expectation with the observation. The resulting {{signal}} can feed {{surprisal_update}} and expose hindsight {{cognitive_bias}}.",
   "gloss": "Freezing expectation to measure true surprise",
   "failure_modes": [
     "Hindsight Leakage: {{agent}} unconsciously adjusts the Anchor as data comes in.",
@@ -8,17 +8,18 @@
     "Anchor Abandonment: {{agent}} ignores the Anchor when the delta is too large (denial)."
   ],
   "invariants": [
-    "Anchor Immutability: The Anchor cannot be modified once the Observation phase begins",
-    "Delta Causality: Learning {{signal}} L = f(Anchor, Observation). No other inputs permitted during update",
-    "Temporal Ordering: Creation(Anchor) < Time(Observation)"
+    "The Anchor is the expectation and comparison rule together. It cannot be modified once observation begins.",
+    "Compute the comparison {{signal}} from the pinned expectation and the observation alone under the predeclared rule.",
+    "The Anchor is fixed before the {{agent}} observes or is told the outcome.",
+    "At least one possible observation would count as a discrepancy under the comparison rule."
   ],
   "preconditions": [
     "{{agent}} has a predictive model capable of generating specific expectations",
-    "Incoming observable event stream"
+    "An outcome the {{agent}} can later observe."
   ],
   "postconditions": [
-    "A quantified 'Surprisal' delta is recorded",
-    "Internal model weights/beliefs updated based on delta"
+    "The comparison result under the predeclared rule is recorded, including a match.",
+    "The record identifies the expectation and observation used."
   ],
   "parameters": [
     {
@@ -43,29 +44,35 @@
       "sema:CounterfactualAnchor#mh:SHA-256:0d2b80d411934b06aeaca853ac89163d71f795c26aeff8e88766f18a829766b2",
       "sema:CounterfactualAnchor#mh:SHA-256:e7accd6c44e6cfb43cb51af464c4b2edaef05e7405ec8dd5d417fe62a00ef28d",
       "sema:CounterfactualAnchor#mh:SHA-256:47beed0df44f67298c1280151c25ed6f396e18dea5665ad650c5493501d8f548",
-      "sema:CounterfactualAnchor#mh:SHA-256:b8c3c5aca4a8adba07c19d0f6103387c6f7cf9b67ade40b412fa39e41fdb3adf"
+      "sema:CounterfactualAnchor#mh:SHA-256:b8c3c5aca4a8adba07c19d0f6103387c6f7cf9b67ade40b412fa39e41fdb3adf",
+      "sema:CounterfactualAnchor#mh:SHA-256:435c0c8fc20e0886da772bb89e16e81ed7e2c231eae38025f0aed2d3e0a2eebc"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
     ],
     "related": [
-      "Belongbend#31f2",
-      "Wonderdwell#d966"
+      "Belongbend",
+      "Wonderdwell"
+    ],
+    "situations": [
+      "I want my election guess written down before results, so I can't claim I knew.",
+      "The agent needs to record its predicted test result before running the experiment.",
+      "The prediction was so vague that no result could have counted as a surprise."
     ]
   },
-  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:435c0c8fc20e0886da772bb89e16e81ed7e2c231eae38025f0aed2d3e0a2eebc",
-  "sema_ref": "CounterfactualAnchor#435c",
-  "sema_stub": "435c",
+  "sema_id": "sema:CounterfactualAnchor#mh:SHA-256:5896ccec4ec8180a5abaf8757cb0105f4754609fa35c46ba0b1ea10e152f8dc4",
+  "sema_ref": "CounterfactualAnchor#5896",
+  "sema_stub": "5896",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

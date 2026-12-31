@@ -3,7 +3,7 @@
   "gloss": "Count a source's standing as support only inside its demonstrated domain of expertise",
   "mechanism": "When a source's standing is offered as support for a claim, the claim's domain is compared with the domain where the source's expertise has been demonstrated. When {{source_evaluate}} weighs the source, its standing counts only for claims inside that domain; outside it, the claim is weighed as if it came from a non-expert.",
   "invariants": [
-    "The claim's domain and the source's demonstrated domain are both named.",
+    "Name the claim's domain and the source's demonstrated domain, and identify what demonstrates the source's expertise there.",
     "Outside the demonstrated domain, standing adds no weight."
   ],
   "failure_modes": [
@@ -19,16 +19,24 @@
     "tier": 2,
     "related": [
       "Statuslens",
-      "GenealogicalTrace#8c7f"
+      "GenealogicalTrace"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Prestigeloan#mh:SHA-256:7f65c759c376cb6e2b949825b32d87dc0c4f6b010c1e250893fd769c0c6ca863"
+    ],
+    "situations": [
+      "A famous heart surgeon is recommending stocks, and my uncle is convinced.",
+      "Why should a physics prize give extra weight to someone\u2019s nutrition advice?",
+      "The article calls him a science expert, stretching his chemistry background to cover climate policy."
+    ]
   },
-  "sema_id": "sema:Prestigeloan#mh:SHA-256:7f65c759c376cb6e2b949825b32d87dc0c4f6b010c1e250893fd769c0c6ca863",
-  "sema_ref": "Prestigeloan#7f65",
-  "sema_stub": "7f65",
+  "sema_id": "sema:Prestigeloan#mh:SHA-256:72160babceab456321c1244b9a271f1c0c530476e88fc6e0514f3e335be38bcf",
+  "sema_ref": "Prestigeloan#7216",
+  "sema_stub": "7216",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:45f0428912176670f0d24b157279e0985da2d7974af0b65d023f11ecf0bfb683"
     }
   },
   "sema_layer": "Mind",

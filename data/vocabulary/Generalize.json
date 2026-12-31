@@ -1,55 +1,60 @@
 {
   "handle": "Generalize",
-  "mechanism": "Pattern Extraction: Given multiple instances, identify shared structure. Replace specific values with variables. {{state}} the invariant that holds across all instances. Test: does pattern predict behavior of new instances? Refine until predictive. The canonical form of {{induction}} in sema's reasoning taxonomy \u2014 probable conclusions from specific observations. It employs {{analogy_bridge}} to map specific instances to abstract schemata, validating the invariant across the set.",
+  "mechanism": "Use {{induction}} to extract shared structure from specific instances. A mapping such as {{analogy_bridge}} can help replace particulars with variables. State the resulting rule and test predictions on fresh instances.",
   "gloss": "Inductive pattern extraction",
   "failure_modes": [
     "Overfitting: the extracted pattern includes noise or coincidence from the instances it was drawn from.",
     "Over-generalisation: the rule covers the instances and also cases it should exclude."
   ],
   "invariants": [
-    "The abstract rule covers every instance it was drawn from.",
-    "Drawn from at least `min_instances` instances.",
-    "Tested against instances not used to form it."
+    "Account for every instance the rule was drawn from. The rule covers it or records it as an exception.",
+    "The rule covers at least `min_instances` of the instances it was drawn from.",
+    "Test the resulting rule on instances used neither to form it nor to select or revise it. Report the results with the rule."
   ],
   "preconditions": [
     "Set of specific instances"
   ],
   "postconditions": [
-    "General principle extracted"
+    "A general rule is stated with its exceptions and its results on fresh instances."
   ],
   "_meta": {
     "tier": 1,
     "related": [
       "Specialize",
-      "Almostnot#4d07"
+      "Almostnot"
     ],
     "ring": 2,
     "supersedes": [
       "sema:Generalize#mh:SHA-256:17c94171f5f8f82695fc6dfb89eac6aad8adedf46545e3d48e799056ec132941",
       "sema:Generalize#mh:SHA-256:78cbd8c531e0daa24d78be404ae40023b9ae598b6b0642e925756b1822145ccf",
-      "sema:Generalize#mh:SHA-256:251f07a282bc1b83a737977141d164311e3334d50b555400970928758153289d"
+      "sema:Generalize#mh:SHA-256:251f07a282bc1b83a737977141d164311e3334d50b555400970928758153289d",
+      "sema:Generalize#mh:SHA-256:29f133fe83dfe2cd7d2b432390f59e3a64a84866b964a2ca6199f8134ba64e7e"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Three of my houseplants died the same way, so is there a common rule?",
+      "The agent solved five similar tickets and wants one reusable rule for future ones.",
+      "The rule fits every example we learned from but fails on new cases."
     ]
   },
   "parameters": [
     {
       "name": "min_instances",
       "type": "PositiveInteger",
-      "range": "[2, 100]",
-      "description": "Instances required before a shared structure counts as a pattern."
+      "range": ">= 2",
+      "description": "Fewest covered source instances needed before a shared structure counts as a pattern."
     }
   ],
-  "sema_id": "sema:Generalize#mh:SHA-256:29f133fe83dfe2cd7d2b432390f59e3a64a84866b964a2ca6199f8134ba64e7e",
-  "sema_ref": "Generalize#29f1",
-  "sema_stub": "29f1",
+  "sema_id": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574",
+  "sema_ref": "Generalize#94ca",
+  "sema_stub": "94ca",
   "dependencies": {
     "references": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:cf62f5ead4f1aaa93a26feb06a9546035a93d1103cca1fccb1d4de5f08babc4a",
-      "induction": "sema:Induction#mh:SHA-256:1b39044c28c83bf79a7bfe108d0edaf616724b3cc0e9fec93086913101fc1530",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
+      "induction": "sema:Induction#mh:SHA-256:2853d25501ad84d91c6405ccb9bade7725a3c4d8775590560835e9398a0bf3af"
     }
   },
   "sema_layer": "Mind",

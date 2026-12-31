@@ -12,13 +12,13 @@ formal proof that no validator exists outside the table.
 |---|------|-------------|-------------|
 | 1.1 | **JSON Validity** | File must be valid JSON | YES |
 | 1.2 | **Required Fields** | Must contain: `handle`, `mechanism`, `_meta` | YES |
-| 1.3 | **Handle Format** | Must be CamelCase: `^[A-Z][a-zA-Z0-9]+$` | YES |
+| 1.3 | **Handle Format** | Must be CamelCase with 2 to 50 characters: `^[A-Z][a-zA-Z0-9]+$` | YES |
 | 1.4 | **Path Root Enum** | `_meta.path[0]` ∈ {Physics, Mind, Society, Infrastructure} | YES |
 | 1.5 | **Tier Enum** | `_meta.tier` ∈ {0, 1, 2, 3} | YES |
 | 1.6 | **Ring Enum** | `_meta.ring` ∈ {0, 1, 2} | YES |
 | 1.7 | **Taxonomy Path Valid** | `_meta.path` must be one of the valid taxonomy paths | YES |
-| 1.8 | **No Empty Fields** | Empty arrays `[]` or objects `{}` must be omitted, not present | YES |
-| 1.9 | **No Null Values** | Null values forbidden in hashed fields | YES |
+| 1.8 | **No Empty Fields** | Empty arrays `[]` and empty dependency categories must be omitted, not present | YES |
+| 1.9 | **No Null Values** | Null values forbidden in hashed fields | Rust and Rattle. Python accepts them in optional fields other than `dependencies` and `extends` |
 
 ---
 
@@ -63,7 +63,7 @@ formal proof that no validator exists outside the table.
 |---|------|-------------|-------------|
 | 5.1 | **Data Structures Require Schema** | If `_meta.path` ends in `"Data Structures"`, `data_schema` MUST exist | YES |
 | 5.2 | **Valid JSON Schema** | `data_schema` must be a valid JSON Schema object | YES |
-| 5.3 | **Non-Empty Schema** | `data_schema` must not be empty `{}` | YES |
+| 5.3 | **Non-Empty Schema** | `data_schema` should not be empty `{}`, which accepts every payload | NO |
 
 ---
 
@@ -73,7 +73,7 @@ formal proof that no validator exists outside the table.
 |---|------|-------------|-------------|
 | 6.1 | **Syntax** | Each signature must match: `^[A-Z][A-Za-z]*\(.+\)$` | YES |
 | 6.2 | **No Bare Names** | Signatures cannot be bare names (e.g., `"Check"` invalid, `"Check(Proof)"` valid) | YES |
-| 6.3 | **Explicit Wiring** | Signature types must appear in dependencies (enforces implementation) | YES |
+| 6.3 | **Explicit Wiring** | Every name in a signature must be a dependency key in snake case. This rules out nested forms | YES |
 
 ---
 
@@ -99,7 +99,7 @@ formal proof that no validator exists outside the table.
 | 8.3 | **Directory Support** | Can add all `*.json` files from a directory | YES |
 | 8.4 | **Round-Trip Preservation** | Export → Remove → Add preserves all metadata and hashes | YES |
 | 8.5 | **Combined Remove+Add Preflight** | A replacement's removals and additions are validated as one projected batch | YES |
-| 8.6 | **Pull Rollback** | Pull restores its pre-write SQLite backup on mutation or verification failure | YES |
+| 8.6 | **Atomic Pull** | Pull makes all changes in one SQLite transaction and drops them if a change or the check fails | YES |
 
 ---
 
@@ -110,7 +110,7 @@ formal proof that no validator exists outside the table.
 | 9.1 | **Dependency/Related Separation** | Patterns in `dependencies` must not also appear in `_meta.related` | YES |
 | 9.2 | **Forbidden Extra Fields** | Only allowed top-level fields permitted (extra='forbid' in Pydantic) | YES |
 | 9.3 | **Whitespace Normalization** | Strings are NFC normalized and whitespace-collapsed before hashing | YES |
-| 9.4 | **Novelty Check** | Mechanism similarity > 0.92 triggers duplicate warning | YES |
+| 9.4 | **Novelty Check** | A mechanism close to that of another word should trigger a duplicate warning. Search before you mint | NO |
 | 9.5 | **Merkle DAG Cascade** | Updating a pattern cascades hash updates through ordinary dependency edges; exact specialization pins do not move implicitly | YES |
 | 9.6 | **Handle Extraction** | Correctly extracts handle from `sema:Handle#mh:SHA-256:...` format | YES |
 
@@ -128,7 +128,7 @@ formal proof that no validator exists outside the table.
 | 10.6 | **Reviewed Retarget** | `--retarget-extends` changes staged cards only | YES |
 | 10.7 | **Legacy Dual Read** | `derived_from` remains hash-verifiable under its authored key but gains no `IS_A`, ordering, or active-parent semantics | YES |
 
-Every rule listed above has an implemented enforcement point. The executable
+Every rule marked YES has an implemented enforcement point. The executable
 tests and source remain authoritative when this coverage map drifts.
 
 ---

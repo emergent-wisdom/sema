@@ -1,7 +1,7 @@
 {
   "handle": "Status",
-  "mechanism": "The graded verification outcome type: Verified (the check passed), Falsified (the check failed), or Unknown (the check could not reach a definitive answer). Carries an optional reason field explaining the outcome. Distinct from Boolean (strict two-valued, no Unknown) and from Decision (three-valued with proceed/halt/debt operational semantics).",
-  "gloss": "Graded verification outcome: Verified, Falsified, or Unknown",
+  "mechanism": "A check returns Verified when it finds that its condition holds, Falsified when it finds that the condition does not hold, or Unknown when it cannot decide. A run that breaks off without a finding is Unknown. A reason may accompany the outcome. This result carries no routing instruction.",
+  "gloss": "Verification outcome of Verified, Falsified or Unknown",
   "data_schema": {
     "type": "object",
     "required": [
@@ -25,7 +25,7 @@
   },
   "invariants": [
     "Tri-valued: exactly one of {Verified, Falsified, Unknown}.",
-    "Unknown is not a failure: it is an honest absence of evidence, distinct from Falsified."
+    "Unknown records an inconclusive check and is distinct from Falsified."
   ],
   "_meta": {
     "tier": 0,
@@ -33,11 +33,19 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80"
+    ],
+    "situations": [
+      "The home test was inconclusive, so is that a negative?",
+      "A fact checker must say confirmed, refuted, or could not tell.",
+      "The check crashed midway, and the report marked the claim as false."
     ]
   },
-  "sema_id": "sema:Status#mh:SHA-256:8e6f3b6c796ea10bd810932d983144bd3b5b732f0dca26f960df0572c1479c80",
-  "sema_ref": "Status#8e6f",
-  "sema_stub": "8e6f",
+  "sema_id": "sema:Status#mh:SHA-256:583b802ffcf636ca9bbfd01997ec5a8069e0e291fcee8e2a900701cb557c65eb",
+  "sema_ref": "Status#583b",
+  "sema_stub": "583b",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

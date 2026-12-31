@@ -1,36 +1,42 @@
 {
   "handle": "Discover",
-  "mechanism": "A distributed coordination protocol where an agent broadcasts a query to locate external entities matching a {{criteria}}. Uses {{check}} to filter responses. Unlike {{search}}, which scans internal memory, Discover requires another party to answer.",
+  "mechanism": "Query external parties for entities matching {{criteria}}. Unlike a direct {{search}} of a domain, each candidate answer comes from another party. Apply {{check}} to its response.",
   "gloss": "Distributed query for external resources",
   "_meta": {
     "tier": 1,
     "ring": 2,
     "supersedes": [
       "sema:Discover#mh:SHA-256:afa14d67f5837d32ee70ae99c0b625d39864254bafd2b11b0ef690cc8fda5dbc",
-      "sema:Discover#mh:SHA-256:8895070d390ce7493b0534f56d22d9dec6eb341d0865e4214f8f0141dc6f5104"
+      "sema:Discover#mh:SHA-256:8895070d390ce7493b0534f56d22d9dec6eb341d0865e4214f8f0141dc6f5104",
+      "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Does anyone in the neighbourhood have a ladder I could borrow this weekend?",
+      "The agent must ask around the network for a service that can translate audio.",
+      "Nobody replied before the deadline, so we assumed no such supplier exists."
     ]
   },
-  "sema_id": "sema:Discover#mh:SHA-256:f6e09de2a5b38c031651d22539fafaa46e32869b06dae8009bde18cb249da69b",
-  "sema_ref": "Discover#f6e0",
-  "sema_stub": "f6e0",
+  "sema_id": "sema:Discover#mh:SHA-256:7f519cd9abb09058376026eca535947a7277a779a7931209e9531471427a9ee2",
+  "sema_ref": "Discover#7f51",
+  "sema_stub": "7f51",
   "invariants": [
-    "A Discover states when it stops waiting; responses arrive as asynchronous {{signal}}s with no completion of their own.",
+    "State when to stop waiting and which response {{signal}}s fall inside the window.",
     "Responses pass {{check}} against the {{criteria}} before counting as matches."
   ],
   "failure_modes": [
-    "Silence read as absence: the window closed with no match, which licenses only that nothing answered.",
+    "Inferring that no entity exists when no qualifying response arrived within the window.",
     "Response flood: a broad {{criteria}} returns more than the caller can filter; the stop condition bounds time, not volume."
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "search": "sema:Search#mh:SHA-256:1da96800031333016d0be31b6721f15867df62aa9cd93d2a10102efb7d4841a7",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "search": "sema:Search#mh:SHA-256:cbd15e8bb0fdadb71f2867d96dcfbc2a6b77b4c8603c38081a5ccc0d5b299b35",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

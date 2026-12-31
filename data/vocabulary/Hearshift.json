@@ -3,12 +3,13 @@
   "gloss": "Record what each piece of consultation input changed in the decision",
   "mechanism": "When input is gathered before a {{decision}}, the decision record answers each input: what it changed in the decision, its reasoning or the options considered, or that it changed nothing and why.",
   "invariants": [
-    "Each gathered input is answered in the decision record.",
+    "Answer every gathered input in the decision record. Inputs that make the same point may share an answer. Each distinct point receives its own answer.",
     "An answer states what the input changed, or why it changed nothing."
   ],
   "failure_modes": [
     "Consultation theatre: input is gathered and never appears in the record.",
-    "Loudest input: one input changes everything while others are set aside without reasons."
+    "Loudest input: one input changes everything while others are set aside without reasons.",
+    "An input is credited with changing something that was already settled before it arrived."
   ],
   "_meta": {
     "path": [
@@ -21,14 +22,22 @@
       "Reasoncommons",
       "Costeer"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Hearshift#mh:SHA-256:4fcf1ab4c0d840838ab70d67051acd818b02472f15afcd78f27157f10c09161a"
+    ],
+    "situations": [
+      "Residents filled in the survey, but did any comment actually alter the council's plan?",
+      "The agent collected reviewer feedback and must show what each comment changed or why nothing changed.",
+      "The report credits our suggestion for a choice they had already made beforehand."
+    ]
   },
-  "sema_id": "sema:Hearshift#mh:SHA-256:4fcf1ab4c0d840838ab70d67051acd818b02472f15afcd78f27157f10c09161a",
-  "sema_ref": "Hearshift#4fcf",
-  "sema_stub": "4fcf",
+  "sema_id": "sema:Hearshift#mh:SHA-256:8dcacddc99f9926125c61bc7251bcb69375767a94e40a99588dc8b260d204e56",
+  "sema_ref": "Hearshift#8dca",
+  "sema_stub": "8dca",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Society",

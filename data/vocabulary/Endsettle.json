@@ -1,11 +1,12 @@
 {
   "handle": "Endsettle",
   "gloss": "When something ends, close, transfer or release every open obligation before declaring the end",
-  "mechanism": "When an activity, project or role ends, its open obligations are listed: promises, scheduled jobs, held resources and pending replies. Each is closed, transferred by {{handoff}} or explicitly released, and the end is declared only when the list is empty.",
+  "mechanism": "When an activity, project or role is ending, set the point after which it accepts no new work. List the open obligations, including promises, scheduled jobs, held resources and pending replies. Add any found or created during closure. Close each, transfer it by {{handoff}} or obtain its explicit release. Declare the end only when none remains open.",
   "invariants": [
-    "The open obligations are listed when the ending begins.",
+    "Set the cutoff for new work. List all obligations open at the start of settlement and include any accepted, discovered or created before the end is declared.",
     "Each obligation is closed, transferred or explicitly released.",
-    "The end is declared only when the list is empty."
+    "A transfer counts only once the recipient has taken over the obligation. An obligation owed to someone else is released only by that party or under terms that bind them.",
+    "The end is declared only when no listed obligation remains open."
   ],
   "failure_modes": [
     "Zombie obligations: scheduled jobs and promises keep running after the end.",
@@ -20,16 +21,30 @@
     "tier": 2,
     "related": [
       "Successiongift",
-      "TaskLifecycle#5591"
+      "TaskLifecycle"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:Endsettle#mh:SHA-256:d7165f9f862f7001866103ac29399bc7dc4e16c2ee5089b43c049dfd22ee473b"
+    ],
+    "situations": [
+      "I'm leaving the committee, so what about my unanswered emails, keys and promises?",
+      "Before retiring this agent, its scheduled jobs, held locks and pending replies all need somewhere to go.",
+      "The service was shut down last year, yet customers still get its automatic reminders."
+    ],
+    "see_also": [
+      {
+        "handle": "EffectBarrier",
+        "question": "Everyone got the message to lock up, but is every door actually locked before we leave?"
+      }
+    ]
   },
-  "sema_id": "sema:Endsettle#mh:SHA-256:d7165f9f862f7001866103ac29399bc7dc4e16c2ee5089b43c049dfd22ee473b",
-  "sema_ref": "Endsettle#d716",
-  "sema_stub": "d716",
+  "sema_id": "sema:Endsettle#mh:SHA-256:da55343e7ade1a4319a4d6c0b4286678608c113125dcb857327ed2eb330acf19",
+  "sema_ref": "Endsettle#da55",
+  "sema_stub": "da55",
   "dependencies": {
     "references": {
-      "handoff": "sema:Handoff#mh:SHA-256:1323eea000780c4fc715bcc90b5ea28d6353c780ad561e86aeff723855650ab5"
+      "handoff": "sema:Handoff#mh:SHA-256:37916411493cee3cd6dbf6eaa9978a8971d785e856e7184f83cb7af2e924f9cd"
     }
   },
   "sema_layer": "Mind",

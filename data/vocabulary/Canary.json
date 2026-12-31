@@ -1,17 +1,18 @@
 {
   "handle": "Canary",
-  "mechanism": "Expendable {{agent}} tests full coordination path before committing real resources. Spawn CANARY with: limited resources (bounded blast radius), defined scope, telemetry hooks. Canary executes FULL coordination path ({{greet}}\u2192{{probe}}\u2192negotiate\u2192partial-execute). Reports TELEMETRY: {path_viable, latency_profile, error_events, partner_behavior_observations, recommendation: proceed|caution|abort}. Lifecycle options: DESTROY (discard after test), RECYCLE (reset for another test), PROMOTE (canary becomes real {{agent}}, continues {{work}}), ABSORB (real {{agent}} inherits canary's progress). In adversarial environments, canary can run in STEALTH {{mode}} (indistinguishable from real {{agent}}) to prevent partners gaming the test. It extends the logic of a single {{probe}} into a full-lifecycle agent deployment with bounded blast radius.",
+  "mechanism": "Run an expendable {{agent}} on the intended coordination path with defined scope, limited resources and telemetry. Record viability, latency, errors, partner responses and a recommendation. Record any test {{mode}} that makes the trial differ from the live path. Destroy or recycle the trial, promote the agent, or pass its progress to the agent doing the {{work}}.",
   "gloss": "Expendable agent tests the full coordination path before real commit",
   "failure_modes": [
-    "Gaming: the canary is treated differently than a real {{agent}} would be. STEALTH {{mode}} raises the cost of detection without removing it.",
+    "The trial {{agent}} receives special treatment because the partner recognizes its {{mode}}.",
     "Test conditions do not match production conditions.",
     "Cost of the canary exceeds the benefit for simple paths.",
     "Conditions change between the canary test and real execution.",
-    "Canary success does not guarantee real success on non-deterministic paths."
+    "Canary success does not guarantee real success on non-deterministic paths.",
+    "Messages, reservations or partial work from the trial remain after its agent is destroyed or recycled."
   ],
   "invariants": [
-    "The canary completes before real resources are committed.",
-    "The canary exercises the real coordination path \u2014 {{greet}}, {{probe}}, negotiate, partial-execute \u2014 not a simulation.",
+    "Bound the resources at risk during the trial. Complete the trial before any main commitment.",
+    "Use the real coordination path and the stages it has, which can include {{greet}}, {{probe}}, negotiation and partial execution. Report any early stop and every stage of that path not reached.",
     "Telemetry resolves to one of proceed, caution or abort."
   ],
   "preconditions": [
@@ -28,23 +29,29 @@
       "sema:Canary#mh:SHA-256:92d292bbdbb6aac871cdbff1b32a7878d1585750a76511870311159c39e0ee87",
       "sema:Canary#mh:SHA-256:e78e513e7df0ad5a179c62c69261c4ce0d763f18aff8da449b15562522f503e2",
       "sema:Canary#mh:SHA-256:bda6d48ae1b1895bb1ce0fe6012c6fed5baaff392755f2ed802b400481522b5f",
-      "sema:Canary#mh:SHA-256:d7fc49dec224a25b326fefaa0e7f0d3ac70c7b5ae0bfb5af6763d4280f576dbb"
+      "sema:Canary#mh:SHA-256:d7fc49dec224a25b326fefaa0e7f0d3ac70c7b5ae0bfb5af6763d4280f576dbb",
+      "sema:Canary#mh:SHA-256:d38cd019553857aa7518559542b5400b658f87eb08e6f4dae9be4fd496ce691e"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Before moving the whole wedding party, one car drives the route to check it.",
+      "A throwaway agent runs the full handoff with a small budget before the real one.",
+      "The trial run passed only because the partner knew it was a test."
     ]
   },
-  "sema_id": "sema:Canary#mh:SHA-256:d38cd019553857aa7518559542b5400b658f87eb08e6f4dae9be4fd496ce691e",
-  "sema_ref": "Canary#d38c",
-  "sema_stub": "d38c",
+  "sema_id": "sema:Canary#mh:SHA-256:c37ccd4e2081bcd3a946d1da588384eb3b64f2855dcb8154ede43d2555c8d223",
+  "sema_ref": "Canary#c37c",
+  "sema_stub": "c37c",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "greet": "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd",
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-      "probe": "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "greet": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+      "mode": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae",
+      "probe": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Society",

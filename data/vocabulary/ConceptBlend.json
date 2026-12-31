@@ -1,37 +1,40 @@
 {
   "handle": "ConceptBlend",
-  "mechanism": "Forcing the merger of two unrelated graph nodes to find a valid semantic path. Unlike analogy (A is like B), blending creates C (A + B). It extends {{analogy_bridge}} by not just mapping A to B, but fusing them to create C.",
+  "mechanism": "Fuse elements of two distinct concepts into a new one. An {{analogy_bridge}} can help identify correspondences. The blend adds a third concept to the source pair. Where the use needs a feasible result, a {{tri_gate}}({{realizable}}) check can assess it.",
   "gloss": "Atomic fusion of two unrelated concepts into a novel third",
   "invariants": [
     "Inputs are at least `min_distance` apart under {{distance}}.",
-    "The output is distinct from both inputs.",
-    "The output passes a {{tri_gate}}({{realizable}}) check."
+    "The output uses contributions from both inputs and differs from each.",
+    "The output has a coherent reading as one concept."
   ],
   "_meta": {
     "tier": 3,
-    "related": [
-      "sema:AnalogicalMask#mh:SHA-256:4c693894def97c224cf9f9fec71dc4def00c0b8cc6523ccfe5ee5ccddb275c8a"
-    ],
     "ring": 2,
     "supersedes": [
       "sema:ConceptBlend#mh:SHA-256:22f28543dbe747212dc9f189bcd5b5b7b352eb540f8dbb92e8ac40181e8a7ae5",
       "sema:ConceptBlend#mh:SHA-256:6bdf54a2bb0b2e87c01be210c61ed6ccb5521a3ec090969d615d7f2669dda23a",
-      "sema:ConceptBlend#mh:SHA-256:5d261347cdc6f1bc0f810f215d78f7e997c5c25a934abe5a6ea278ea4abe99fb"
+      "sema:ConceptBlend#mh:SHA-256:5d261347cdc6f1bc0f810f215d78f7e997c5c25a934abe5a6ea278ea4abe99fb",
+      "sema:ConceptBlend#mh:SHA-256:4e1a8d331a266c5ff283faba9b1c0d65c943dfa3b0f96f4b7deb5a76f9a171c6"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "What new thing would you get by crossing a library with a gym?",
+      "An ideation agent needs to fuse two distant ideas into one coherent product.",
+      "Our hybrid is really just the original product with decorations from the other."
     ]
   },
-  "sema_id": "sema:ConceptBlend#mh:SHA-256:4e1a8d331a266c5ff283faba9b1c0d65c943dfa3b0f96f4b7deb5a76f9a171c6",
-  "sema_ref": "ConceptBlend#4e1a",
-  "sema_stub": "4e1a",
+  "sema_id": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701",
+  "sema_ref": "ConceptBlend#c8c8",
+  "sema_stub": "c8c8",
   "parameters": [
     {
       "name": "min_distance",
       "type": "Float",
-      "range": "unspecified",
-      "description": "Semantic separation the two inputs must exceed, in the units Distance measures."
+      "range": ">= 0",
+      "description": "Minimum inclusive separation in the units of the selected distance measure."
     }
   ],
   "failure_modes": [
@@ -40,10 +43,10 @@
   ],
   "dependencies": {
     "references": {
-      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:cf62f5ead4f1aaa93a26feb06a9546035a93d1103cca1fccb1d4de5f08babc4a",
-      "distance": "sema:Distance#mh:SHA-256:dfdfe0610f91741e27f87042fc396eab765c4e48aa20fdfc0dfa7152d1333893",
-      "realizable": "sema:Realizable#mh:SHA-256:2ed7d7f05fe50ff38d46631e5334f2229c4c1f1118e0576d88388b23a586d622",
-      "tri_gate": "sema:TriGate#mh:SHA-256:04a9a7cc17d29dab76ee781b7d7a3f557f68d528788da12620a320ce53d6b44c"
+      "analogy_bridge": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
+      "distance": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390",
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b",
+      "tri_gate": "sema:TriGate#mh:SHA-256:ca3fcf04ae63a33f91743b0415b1bc2ec48d5e676826f57d0809bd12a4dbb780"
     }
   },
   "sema_layer": "Mind",

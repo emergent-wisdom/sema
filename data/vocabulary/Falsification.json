@@ -1,39 +1,45 @@
 {
   "handle": "Falsification",
-  "mechanism": "The logical act of proving a {{hypothesis}} false by {{observe}}ing an {{incongruity}} between prediction and observation. It creates specific knowledge by eliminating possibilities.",
-  "gloss": "Proof of falsehood",
+  "mechanism": "Derive a necessary prediction from a {{hypothesis}} and any auxiliary assumptions it needs. Use {{observe}} to establish an {{incongruity}} incompatible with that prediction. Reject the hypothesis by modus tollens once those assumptions are independently established.",
+  "gloss": "Refutation by an observed counterexample",
   "invariants": [
-    "Modus tollens: prediction implies observation; observation fails; therefore not the {{hypothesis}}.",
-    "The prediction follows from the {{hypothesis}} alone, not from auxiliary assumptions.",
-    "Requires an {{observe}}d {{incongruity}}, not an argued one."
+    "The {{hypothesis}}, together with any named auxiliary assumptions, entails the prediction. The observation contradicts that prediction.",
+    "Reject the {{hypothesis}} only when each auxiliary assumption is established on grounds other than this test. Otherwise report that the combination failed.",
+    "Establish the {{incongruity}} by observation."
   ],
   "_meta": {
     "ring": 1,
     "tier": 1,
     "related": [
-      "sema:HypothesisLadder#mh:SHA-256:1e4cd70cfbf442861d0a8d486cc67a7d916354b29b20925cbee2606418c84701"
+      "HypothesisLadder"
     ],
     "supersedes": [
       "sema:Falsification#mh:SHA-256:3e368a58febe7fc02de81df5c2f1ae163c7bfe543200cb2dcbeb7cde50609929",
-      "sema:Falsification#mh:SHA-256:e44f4a50368282b2da7ea5465d1368ca095c1dce2c970f23d5ce39cf1461ce7f"
+      "sema:Falsification#mh:SHA-256:e44f4a50368282b2da7ea5465d1368ca095c1dce2c970f23d5ce39cf1461ce7f",
+      "sema:Falsification#mh:SHA-256:354338d40b319138cd6dc0f9ab5a8a5610ec832afe762f007463bb9d08363b51"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "He says the shop never opens Sundays, but I was served there last Sunday.",
+      "Does one failing input sink the claim that this function always returns sorted output?",
+      "The prediction failed, but maybe the broken sensor was wrong rather than the theory."
     ]
   },
-  "sema_id": "sema:Falsification#mh:SHA-256:354338d40b319138cd6dc0f9ab5a8a5610ec832afe762f007463bb9d08363b51",
-  "sema_ref": "Falsification#3543",
-  "sema_stub": "3543",
+  "sema_id": "sema:Falsification#mh:SHA-256:20def08a730c83753764b6bd1b263bb0744cb5b7942549b6694d7d34b6585b92",
+  "sema_ref": "Falsification#20de",
+  "sema_stub": "20de",
   "failure_modes": [
-    "Auxiliary blame: the prediction rested on a background assumption, so the failed observation falsifies the bundle rather than the hypothesis.",
+    "Auxiliary blame: the prediction rested on an unnamed or unsupported background assumption, so the observation refutes the bundle and a sound hypothesis may be discarded.",
     "Bad observation: the measurement was wrong, and a sound hypothesis is discarded."
   ],
   "dependencies": {
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14",
-      "incongruity": "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879"
     }
   },
   "sema_layer": "Mind",

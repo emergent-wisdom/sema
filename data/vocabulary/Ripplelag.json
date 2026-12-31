@@ -22,14 +22,22 @@
       "EffectDelayCheck",
       "Scaleasynchrony"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Ripplelag#mh:SHA-256:8edf154dc90d80958fc11ce693d79234ac36fafb88d83934b7e61cf3ed45af00"
+    ],
+    "situations": [
+      "The school changed its start time, and local bus crowding shifted only weeks later.",
+      "An upstream schema change broke the downstream reports three days afterwards.",
+      "Nothing happened right after the price change, so we wrongly assumed it had no effect."
+    ]
   },
-  "sema_id": "sema:Ripplelag#mh:SHA-256:8edf154dc90d80958fc11ce693d79234ac36fafb88d83934b7e61cf3ed45af00",
-  "sema_ref": "Ripplelag#8edf",
-  "sema_stub": "8edf",
+  "sema_id": "sema:Ripplelag#mh:SHA-256:c45078df3e55350a916dda4152a37fcf1eeb98afd3682532a8ccb2ad0b6aaf2b",
+  "sema_ref": "Ripplelag#c450",
+  "sema_stub": "c450",
   "dependencies": {
     "references": {
-      "causation": "sema:Causation#mh:SHA-256:ed6cdeb5f2972a180d13c58e1b51957e7309cd78052a029a56e34dad9a8a6850"
+      "causation": "sema:Causation#mh:SHA-256:5a7738ff2dc15d6c4a223f7d11c65c8ebfffe71b7ad06afdad007c9ef90da346"
     }
   },
   "sema_layer": "Physics",

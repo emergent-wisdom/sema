@@ -15,8 +15,8 @@ but drift on the meaning of the words they use. Together, they form a
 reasoning commons that survives across sessions and across agents.
 
 > **A note on the hashes in this doc.** The examples below use live canonical
-> hashes from the current sema vocabulary (`StateLock#c9c2`,
-> `MechanisticDesignProposal#930a`). Refinement can change a hash. If a
+> hashes from the current sema vocabulary (`StateLock#fbdc`,
+> `MechanisticDesignProposal#b1b4`). Refinement can change a hash. If a
 > handshake returns `HALT` instead of `PROCEED`, run `sema show <handle>`
 > to see the current canonical stub — that's the fail-closed protocol
 > working as designed, not a doc bug.
@@ -80,14 +80,14 @@ graph_batch({
     op: "add_concept",
     trigger: "decision",
     title: "Session mutex via StateLock",
-    mechanism: "Use sema://StateLock#c9c2 for session-level mutex.",
+    mechanism: "Use sema://StateLock#fbdc for session-level mutex.",
     explanation: "StateLock gives fail-closed semantics; verified via sema_handshake before commit."
   }]
 })
 ```
 
 Later, any teammate who reads this node can re-run the handshake on
-`StateLock#c9c2` to verify the definition is still the same one the original
+`StateLock#fbdc` to verify the definition is still the same one the original
 architect used.
 
 ## Pattern: discover past uses of a sema pattern
@@ -95,7 +95,7 @@ architect used.
 To find every graph node that has ever referenced a sema pattern:
 
 ```
-graph_semantic_search({ query: "StateLock#c9c2" })
+graph_semantic_search({ query: "StateLock#fbdc" })
 ```
 
 Because sema hashes are content-addressed, you're guaranteed to be reading
@@ -107,7 +107,7 @@ history about the *same* `StateLock`, not a renamed or drifted version.
 
 ```markdown
 1. graph_skeleton() to orient.
-2. Before posting a design, sema_handshake on MechanisticDesignProposal#930a.
+2. Before posting a design, sema_handshake on MechanisticDesignProposal#b1b4.
 3. If PROCEED, write a `decision` node via graph_batch, citing the hash.
 4. If HALT, write a `tension` node and stop.
 ```

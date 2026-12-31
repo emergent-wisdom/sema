@@ -1,19 +1,19 @@
 {
   "handle": "WhyClimb",
-  "mechanism": "A root-cause analysis protocol where the agent iteratively asks 'Why is this a problem?' to {{reframe}} the {{problem}} and ascend the abstraction hierarchy. The goal is to reach the 'Ceiling'\u2014the highest level where the problem is still actionable but the solution space is maximized. Utilizes {{recursive_root_cause}}.",
-  "gloss": "Recursive problem abstraction",
+  "mechanism": "Ask why the {{problem}} matters and use {{reframe}} to propose a wider question that includes it. Compare possible {{solution}}s at each level and repeat from the accepted question until a stopping point is reached. Contrast {{recursive_root_cause}}, which asks what caused the event.",
+  "gloss": "Ask repeatedly why a problem matters to find a wider question that can still be acted on",
   "failure_modes": [
     "Climbing too high (solving 'Entropy' instead of 'Fix Bug')."
   ],
   "invariants": [
-    "Ascension: Scope(Level N+1) > Scope(Level N)",
-    "Stop {{condition}}: Halt when 'Why' leads to a value judgment or physics constraint"
+    "Each accepted step names a broader concern that explains why the previous problem matters. The concern includes that problem and at least one additional case.",
+    "Stop at a value held for its own sake, at a physical constraint, or when no broader actionable frame is available under the declared stopping {{condition}}."
   ],
   "preconditions": [
-    "{{problem}} is well-formed"
+    "The starting {{problem}} and the stopping {{condition}} are stated before the climb begins."
   ],
   "postconditions": [
-    "{{solution}} space expanded"
+    "Report the last actionable frame reached and why the climb ended, or state that no actionable frame was found."
   ],
   "_meta": {
     "tier": 1,
@@ -21,26 +21,34 @@
     "supersedes": [
       "sema:WhyClimb#mh:SHA-256:156aa8762c7c0007b72d0869b470c7c9d31aaf19d0815e51b9bce872d925db4f",
       "sema:WhyClimb#mh:SHA-256:967db2a6f8d61a988615f9212e28e48bbccc525273f3a58da045b26991e09406",
-      "sema:WhyClimb#mh:SHA-256:911fa3e76acd39736746c4139c2f8649cb349c77b34e7c5c97b056484e152eb3"
+      "sema:WhyClimb#mh:SHA-256:911fa3e76acd39736746c4139c2f8649cb349c77b34e7c5c97b056484e152eb3",
+      "sema:WhyClimb#mh:SHA-256:ed20580f4eecde83bd4822747358418d4b4265c40e468f80b870cd63d3817c93"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "I keep rearranging the kitchen, but what am I really trying to make easier?",
+      "The client wants an export button, but what larger need sits behind that request?",
+      "Our questioning went from a broken form to human happiness, leaving nothing we can do."
     ]
   },
-  "sema_id": "sema:WhyClimb#mh:SHA-256:ed20580f4eecde83bd4822747358418d4b4265c40e468f80b870cd63d3817c93",
-  "sema_ref": "WhyClimb#ed20",
-  "sema_stub": "ed20",
+  "sema_id": "sema:WhyClimb#mh:SHA-256:c919e1db41010f2dd4c6d95c0bf0d0a670b36568fb4f305bd568b2809340244c",
+  "sema_ref": "WhyClimb#c919",
+  "sema_stub": "c919",
   "signature": [
     "Reframe(Problem)"
   ],
   "dependencies": {
+    "composes_with": {
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96"
+    },
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:f132a6796ffbbddea29f4fe56ff3f81442c99390999348154b6f4ee146be4ae6",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

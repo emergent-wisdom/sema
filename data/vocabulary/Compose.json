@@ -1,6 +1,6 @@
 {
   "handle": "Compose",
-  "mechanism": "Recursive Assembly: Given solved subproblems, {{combine}} solutions respecting interfaces. {{check}}: does combined solution satisfy original problem constraints? If interaction effects emerge, add coordination layer or revise decomposition. It often employs {{prompt_chain}} to sequentially feed sub-solutions into the integration step.",
+  "mechanism": "Assemble solved parts through compatible interfaces in dependency order. Use {{combine}} for a suitable same-type operation or a {{prompt_chain}} for sequential prompts. Use {{check}} against the original requirements and revise the integration or split if the whole fails.",
   "gloss": "Building complex behavior from simple primitives",
   "failure_modes": [
     "Interface Mismatch: component outputs do not match the expected inputs of downstream components.",
@@ -8,8 +8,8 @@
   ],
   "invariants": [
     "Component outputs match downstream inputs.",
-    "The composition graph is acyclic.",
-    "Verified against the original problem, not only against its interfaces."
+    "The assembly order is acyclic. The finished whole may contain feedback between its parts.",
+    "The version reported as the solution has itself been checked against the original problem as well as its interfaces."
   ],
   "preconditions": [
     "Subproblem solutions available.",
@@ -19,7 +19,7 @@
   "postconditions": [
     "Combined solution satisfies original problem.",
     "No interface violations.",
-    "Emergent interactions handled."
+    "Resolve any interaction that prevents satisfaction of the original requirements before reporting success."
   ],
   "_meta": {
     "tier": 2,
@@ -30,24 +30,27 @@
       "sema:Compose#mh:SHA-256:4fa274d804d83c00006408b8f436aa8c3a6cd60f23c0b3c56ca0ba4a50ff3c23",
       "sema:Compose#mh:SHA-256:57a9ff741d662d36173ef6bf5c5ecf2db16972e5ee9b7bae9559ce1fa24775fa",
       "sema:Compose#mh:SHA-256:70edc4a274d8de877d96b273051c029d9fd706789d785914895132488d5a41fd",
-      "sema:Compose#mh:SHA-256:8c858e91a65a3e1cae80abff8fb909394d69e29dec9e2d9b0c13f6e62903e810"
+      "sema:Compose#mh:SHA-256:8c858e91a65a3e1cae80abff8fb909394d69e29dec9e2d9b0c13f6e62903e810",
+      "sema:Compose#mh:SHA-256:196091975a98531824eec411da641b3e07a8b11d7c807e5f666d45eda717f5f7"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "The flat-pack panels are finished, and now they must join in the right order.",
+      "Subagents solved their pieces, and now the outputs must fit into one working answer.",
+      "Every module passes its own tests, yet the assembled system fails the original requirement."
     ]
   },
-  "signature": [
-    "Combine(PromptChain)"
-  ],
-  "sema_id": "sema:Compose#mh:SHA-256:196091975a98531824eec411da641b3e07a8b11d7c807e5f666d45eda717f5f7",
-  "sema_ref": "Compose#1960",
-  "sema_stub": "1960",
+  "sema_id": "sema:Compose#mh:SHA-256:0a7a3704681f19dfaafcef93bbacaba397c526921fae887574be73a393f31b5c",
+  "sema_ref": "Compose#0a7a",
+  "sema_stub": "0a7a",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "combine": "sema:Combine#mh:SHA-256:5f8bc7d0ef143d4edeeea1ed81c4864a9cde7ded3b3eec2be25db3e9c3f51dc6",
-      "prompt_chain": "sema:PromptChain#mh:SHA-256:02b5f2277c89d51e35336a8735f5a8bf26304332db887961bb23790c8c82b2f9"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "combine": "sema:Combine#mh:SHA-256:cb238cca924e3a7b45eac320df959e9a53a27564ba634b79fa044c89e47a735d",
+      "prompt_chain": "sema:PromptChain#mh:SHA-256:b1de4db5e9f223323f6d97cf9add6e40f89f55475009674f7e6acbdc0ea49132"
     }
   },
   "sema_layer": "Mind",

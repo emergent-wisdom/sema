@@ -1,0 +1,120 @@
+-- Quorum#2a33 and Vote#6ba4. This experiment fixes one binary policy.
+-- The caller fixes a positive integer k when opening the poll. The card's
+-- fractional threshold would need a separate rounding and zero policy.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌<◌, ◌≤◌
+from native.Bool use eqb, leb, ltb
+from native.List use length
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌↔◌
+from std.Path use refl, ◌≡◌
+
+-- The two readings of "exceeds" and "minimum" disagree exactly at k.
+abbrev pub quorum : ℕ → ℕ → Bool
+quorum count k = leb k count
+
+abbrev pub strictQuorum : ℕ → ℕ → Bool
+strictQuorum count k = ltb k count
+
+pub threshold : (count k : ℕ) → (quorum count k ≡ true) ↔ (k ≤ count)
+threshold count k = grind_qf
+
+pub disagreement : (count k : ℕ) →
+    ((quorum count k ≡ true) × (strictQuorum count k ≡ false)) ↔ (count ≡ k)
+disagreement count k = grind_qf
+
+pub monotone : (count more k : ℕ) →
+    quorum count k ≡ true → count ≤ more → quorum more k ≡ true
+monotone count more k met ordered = grind_qf
+
+-- One persistent slot per authenticated member per proposal. A valid slot
+-- is empty (0), against (1), or in favour (2). The deadline is inclusive.
+abbrev pub cast : Bool → ℕ → Bool → ℕ → ℕ → ℕ
+cast eligible prior support arrival deadline =
+    cond (eligible && eqb prior 0 && leb arrival deadline) (cond support 2 1) prior
+
+pub ineligible : (prior : ℕ) (support : Bool) (arrival deadline : ℕ) →
+    cast false prior support arrival deadline ≡ prior
+ineligible prior support arrival deadline = refl
+
+pub late : (eligible : Bool) (prior : ℕ) (support : Bool) (arrival deadline : ℕ) →
+    deadline < arrival → cast eligible prior support arrival deadline ≡ prior
+late eligible prior support arrival deadline after = grind_qf
+
+pub immutable : (eligible : Bool) (prior : ℕ) (support : Bool) (arrival deadline : ℕ) →
+    0 < prior → cast eligible prior support arrival deadline ≡ prior
+immutable eligible prior support arrival deadline taken = grind_qf
+
+pub firstCast : (support : Bool) (arrival deadline : ℕ) →
+    arrival ≤ deadline → cast true 0 support arrival deadline ≡ cond support 2 1
+firstCast support arrival deadline timely = grind_qf
+
+pub noRecast : (first second : Bool) (arrival retry deadline : ℕ) →
+    arrival ≤ deadline →
+    cast true (cast true 0 first arrival deadline) second retry deadline ≡ cond first 2 1
+noRecast first second arrival retry deadline timely = grind_qf
+
+-- Tally after close. 0 = insufficient participation, 1 = reject, 2 = approve.
+-- A tie rejects when the quorum is met. Quorum counts both sides.
+abbrev pub vote : ℕ → ℕ → ℕ → ℕ
+vote ayes nays k = cond (quorum (ayes + nays) k) (cond (ltb nays ayes) 2 1) 0
+
+pub invalidIff : (ayes nays k : ℕ) →
+    (vote ayes nays k ≡ 0) ↔ (ayes + nays < k)
+invalidIff ayes nays k = grind_qf
+
+pub rejectIff : (ayes nays k : ℕ) →
+    (vote ayes nays k ≡ 1) ↔ ((k ≤ ayes + nays) × (ayes ≤ nays))
+rejectIff ayes nays k = grind_qf
+
+pub approveIff : (ayes nays k : ℕ) →
+    (vote ayes nays k ≡ 2) ↔ ((k ≤ ayes + nays) × (nays < ayes))
+approveIff ayes nays k = grind_qf
+
+-- Composition. The host supplies one slot per member, not the event log.
+-- Only cast values 1 and 2 contribute. No list can exceed its membership.
+abbrev pub countOf : ℕ → List ℕ → ℕ
+countOf choice [] = 0
+countOf choice (slot ∷ rest) = cond (eqb slot choice) 1 0 + countOf choice rest
+
+pub tallyBound : (slots : List ℕ) → countOf 2 slots + countOf 1 slots ≤ length slots
+tallyBound [] = omega
+tallyBound (slot ∷ rest) = grind_qf (tallyBound rest)
+
+pub approvalSafe : (slots : List ℕ) (k : ℕ) →
+    vote (countOf 2 slots) (countOf 1 slots) k ≡ 2 →
+    (k ≤ length slots) × (countOf 1 slots < countOf 2 slots)
+approvalSafe slots k outcome =
+    let met = (approveIff (countOf 2 slots) (countOf 1 slots) k).0 outcome
+    in (omega (met.0, tallyBound slots), met.1)
+
+-- Same five members, same ballot history, same k. The third member votes
+-- precisely at the deadline. The fourth is late and the fifth abstains.
+abbrev pub exampleSlots : List ℕ
+exampleSlots = [ cast true 0 true 3 10, cast true 0 true 8 10, cast true 0 false 10 10, cast true 0 true 11 10, 0 ]
+
+pub exampleTally : (length exampleSlots ≡ 5) × (countOf 2 exampleSlots ≡ 2) × (countOf 1 exampleSlots ≡ 1)
+exampleTally = (refl, refl, refl)
+
+pub exampleDisagreement :
+    (vote 2 1 3 ≡ 2) × (quorum (2 + 1) 3 ≡ true) ×
+    (strictQuorum (2 + 1) 3 ≡ false) × (quorum 2 3 ≡ false)
+exampleDisagreement = (refl, refl, refl, refl)
+
+-- The covering preconditions used at the Rattle vote → quorum call.
+-- In particular, the u8 addition is defined before any comparison occurs.
+pub quorumCallSafe : (ayes nays k members : ℕ) →
+    3 ≤ members → members ≤ 100 → 1 ≤ k → k ≤ members → ayes + nays ≤ members →
+    (ayes + nays < 256) × (1 ≤ k) × (k ≤ 100) × (ayes + nays ≤ 100)
+quorumCallSafe ayes nays k members minSize maxSize positive possible bounded =
+    (omega, positive, omega, omega)
+
+-- Closing a poll with one slot per eligible member supplies the tally bound
+-- required by vote. A threshold of zero still needs an explicit policy.
+pub slotsCallSafe : (slots : List ℕ) (k : ℕ) →
+    3 ≤ length slots → length slots ≤ 100 → 1 ≤ k → k ≤ length slots →
+    (countOf 2 slots + countOf 1 slots < 256) ×
+    (1 ≤ k) × (k ≤ 100) × (countOf 2 slots + countOf 1 slots ≤ 100)
+slotsCallSafe slots k low high pos valid =
+    quorumCallSafe (countOf 2 slots) (countOf 1 slots) k (length slots) low high pos valid
+        (tallyBound slots)

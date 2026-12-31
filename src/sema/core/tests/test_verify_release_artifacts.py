@@ -35,8 +35,7 @@ def release(tmp_path, monkeypatch, verifier):
         ".gitignore": b"build/\ndist/\n",
         "pyproject.toml": b'[project]\nname = "semahash"\nversion = "1.2.3"\n',
         "README.md": b"Public readme",
-        "LICENSE": b"Code license",
-        "LICENSE-CONTENT": b"Content license",
+        "LICENSE": b"MIT License",
         "THIRD_PARTY_NOTICES.md": b"Notices",
         "scripts/test_hash_verification.py": b"# hash verification",
         "src/sema/__init__.py": b'__version__ = "1.2.3"',
@@ -46,7 +45,11 @@ def release(tmp_path, monkeypatch, verifier):
         "data/taxonomy.db": b"Database bytes",
         "data/graph.json": b"{}",
         "data/presets/full.txt": b"Example",
+        "verification/rattle/coverage.jsonl": b'{"handle":"Example"}\n',
+        "verification/rattle/skills/coverage.jsonl": b'{"handle":"ExampleSkill"}\n',
         ".claude-plugin/plugin.json": b"{}",
+        "hooks/hooks.json": b"{}",
+        "hooks/ref_gate.py": b"# local reference check",
         "skills/sema-usage/SKILL.md": b"Public instructions",
         "docs/specification/canonicalization-v2-test-vectors.json": b"[]",
         "docs/specification/canonicalization-v3-test-vectors.json": b"[]",
@@ -77,9 +80,13 @@ def release(tmp_path, monkeypatch, verifier):
         "sema/server/static/.gitkeep": b"",
         "sema/data/vocabulary/Example.json": sources["data/vocabulary/Example.json"],
         "sema/data/taxonomy.db": sources["data/taxonomy.db"],
+        "sema/data/coverage.jsonl": sources["verification/rattle/coverage.jsonl"],
+        "sema/data/skills/coverage.jsonl": sources["verification/rattle/skills/coverage.jsonl"],
         "sema/data/graph.json": b"{}",
         "sema/data/presets/full.txt": b"Example",
         "sema/.claude-plugin/plugin.json": b"{}",
+        "sema/hooks/hooks.json": b"{}",
+        "sema/hooks/ref_gate.py": b"# local reference check",
         "sema/skills/sema-usage/SKILL.md": b"Public instructions",
         "sema/specification/canonicalization-v2-test-vectors.json": b"[]",
         "sema/specification/canonicalization-v3-test-vectors.json": b"[]",
@@ -89,9 +96,12 @@ def release(tmp_path, monkeypatch, verifier):
         wheel["sema/server/static/" + name] = content
         sdist["src/sema/server/static/" + name] = content
     info = "semahash-1.2.3.dist-info/"
-    for name in ("LICENSE", "LICENSE-CONTENT", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
         wheel[info + "licenses/" + name] = sources[name]
-    metadata = b"Metadata-Version: 2.4\nName: semahash\nVersion: 1.2.3\n"
+    metadata = (
+        b"Metadata-Version: 2.4\nName: semahash\nVersion: 1.2.3\n"
+        b"License-Expression: MIT\nLicense-File: LICENSE\nLicense-File: THIRD_PARTY_NOTICES.md\n"
+    )
     wheel.update(
         {
             info + "METADATA": metadata,
@@ -112,8 +122,30 @@ def test_complete_matching_release_passes(verifier, release):
     verifier.verify(root, dist)
 
 
+@pytest.mark.parametrize(
+    "old", [b"License-Expression: MIT", b"License-File: THIRD_PARTY_NOTICES.md"]
+)
+def test_missing_license_metadata_fails_even_when_archives_agree(verifier, release, old):
+    root, dist, wheel, sdist = release
+    metadata = sdist["PKG-INFO"].replace(old + b"\n", b"")
+    sdist["PKG-INFO"] = wheel["semahash-1.2.3.dist-info/METADATA"] = metadata
+    write_archives(dist, wheel, sdist)
+    with pytest.raises(ValueError, match="Expected MIT"):
+        verifier.verify(root, dist)
+
+
 @pytest.mark.parametrize("target,prefix", [("wheel", "sema/"), ("sdist", "")])
-@pytest.mark.parametrize("mutation", ["extra", "missing_card", "altered_card", "altered_db"])
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "extra",
+        "missing_card",
+        "altered_card",
+        "altered_db",
+        "missing_coverage",
+        "missing_skill_coverage",
+    ],
+)
 def test_rejects_unapproved_or_incomplete_payload(verifier, release, target, prefix, mutation):
     root, dist, wheel, sdist = release
     files = wheel if target == "wheel" else sdist
@@ -124,6 +156,11 @@ def test_rejects_unapproved_or_incomplete_payload(verifier, release, target, pre
         del files[card]
     elif mutation == "altered_card":
         files[card] = b"{}"
+    elif mutation in {"missing_coverage", "missing_skill_coverage"}:
+        folder = "sema/data" if target == "wheel" else "verification/rattle"
+        if mutation == "missing_skill_coverage":
+            folder += "/skills"
+        del files[folder + "/coverage.jsonl"]
     else:
         files[prefix + "data/taxonomy.db"] = b"Other database"
     write_archives(dist, wheel, sdist)

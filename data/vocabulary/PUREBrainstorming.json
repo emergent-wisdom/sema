@@ -1,10 +1,10 @@
 {
   "handle": "PUREBrainstorming",
-  "mechanism": "The PURE-filtered ideation specialization of the {{p_u_r_e}} framework: a rigorous ideation protocol. Unlike standard brainstorming (which prioritizes quantity), PUREBrainstorming enforces immediate quality filtering. It generates candidate concepts and subjects them to {{pure_check}}. Surviving concepts undergo {{pure_optimization}} to maximize their scores. The process converges only when a concept can be fully articulated as a {{mechanistic_design_proposal}}, ensuring that every idea is backed by a causal mechanism.",
-  "gloss": "Generate -> Check -> Optimize -> Propose",
+  "mechanism": "Within the {{p_u_r_e}} framework, generate candidate concepts and subject each one to {{pure_check}} as it arises. Drop or revise a candidate that fails. Improve surviving concepts through {{pure_optimization}} and check the improved version again. Propose a concept once that version passes and can be stated as a {{mechanistic_design_proposal}}. A session may end with no proposal.",
+  "gloss": "Generate ideas, check and improve them, then propose only a version that passes PURE",
   "invariants": [
-    "Filter-First: No concept moves to the Proposal stage without passing PURECheck.",
-    "Mechanistic Rigor: The final output must match the MechanisticDesignProposal schema."
+    "The version submitted for proposal must have a Verified aggregate from {{pure_check}} before submission.",
+    "Every submitted proposal must match the {{mechanistic_design_proposal}} schema."
   ],
   "_meta": {
     "tier": 2,
@@ -17,26 +17,32 @@
       "sema:PUREBrainstorming#mh:SHA-256:856fb3ca265e03969be3c968cb73c7fb9554d26e8e417c1d4d9276b4b87b141c",
       "sema:PUREBrainstorming#mh:SHA-256:c7c8cb14ebcfd2c1b3d58e0f065f160cadb2591c7116e50c1cd632a29a210f85",
       "sema:PUREBrainstorming#mh:SHA-256:aab7515326933a03b9ee3f5fd20eee1cd5bd90fc949a622072758284d7afbe4a",
-      "sema:PUREBrainstorming#mh:SHA-256:c2dedd01a6cc672eee70dcf57fc52ab1c9a5ffb2b6cd393dbd2e93f909842e18"
+      "sema:PUREBrainstorming#mh:SHA-256:c2dedd01a6cc672eee70dcf57fc52ab1c9a5ffb2b6cd393dbd2e93f909842e18",
+      "sema:PUREBrainstorming#mh:SHA-256:a2629ee21340d0c4993c9e64c6b437d1a0e8208b3537621fd8609ddc3c666d34"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Can we assess ideas as they arise and recheck the best ones after revisions?",
+      "The research agent pitches every invention it dreams up without testing or refining any.",
+      "We polished the concept after it passed review, then pitched the untested version."
     ]
   },
-  "sema_id": "sema:PUREBrainstorming#mh:SHA-256:a2629ee21340d0c4993c9e64c6b437d1a0e8208b3537621fd8609ddc3c666d34",
-  "sema_ref": "PUREBrainstorming#a262",
-  "sema_stub": "a262",
+  "sema_id": "sema:PUREBrainstorming#mh:SHA-256:b952cc8e5978bc06fe45b6afeda5ffc07b2910d29080f360a2cb02ac20d82ead",
+  "sema_ref": "PUREBrainstorming#b952",
+  "sema_stub": "b952",
   "dependencies": {
     "composes_with": {
-      "pure_check": "sema:PURECheck#mh:SHA-256:7149d03ad603bdc29e4bcc3137afdd789074a69441e5ebfffa7d7e82dd81fc30",
-      "pure_optimization": "sema:PUREOptimization#mh:SHA-256:227215f5271a280c7d22f7bf0a3127433076a3acd418c5cd009a798638f4b878"
+      "pure_check": "sema:PURECheck#mh:SHA-256:2600737cf7eb728b8d92363511063d9de83def488145beb557ffd4fb4d314940",
+      "pure_optimization": "sema:PUREOptimization#mh:SHA-256:943e8cb44c1ba52680aea48ba440985a75e1dcae41a73554a822093edfd71c63"
     },
     "references": {
-      "p_u_r_e": "sema:PURE#mh:SHA-256:b65a673f236a094421e8ae7278ca0cc24a1de7b998caf26aef1e2022be1d0efd"
+      "p_u_r_e": "sema:PURE#mh:SHA-256:737da378df408de38dfd6d6f4cefe9ae4a4d03662a6b9a8cf14d71ccfdd1572c"
     },
     "yields": {
-      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:930aebe1a8b00fcfcf7c585e7c49b53f84c39988069e6d8c1721d568afe1a292"
+      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:b1b488a5f21eb95329e8e1ac42d6a35a8fb8d70e72cf56d83124328c2a8fb927"
     }
   },
   "sema_layer": "Mind",

@@ -33,9 +33,17 @@ class Step(NamedTuple):
 
 GENERATED_STEPS = (
     Step(
+        "packaged Bootstrap graph",
+        (sys.executable, "scripts/export/export_graph.py"),
+        (REPO_ROOT / "data" / "graph.json",),
+    ),
+    Step(
         "design manual",
         (sys.executable, "scripts/generate_design_manual.py"),
-        (REPO_ROOT / "docs" / "manuals" / "vocabulary-design.md",),
+        (
+            REPO_ROOT / "docs" / "manuals" / "vocabulary-design.md",
+            REPO_ROOT / "docs" / "manuals" / "agent-skills.md",
+        ),
     ),
     Step(
         "paper pattern-card appendix",

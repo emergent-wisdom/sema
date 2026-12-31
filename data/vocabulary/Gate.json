@@ -1,20 +1,21 @@
 {
   "handle": "Gate",
-  "mechanism": "Evaluates the truth-value of the target {{condition}} and yields a {{decision}}: proceed if the condition holds, halt if not, or debt (proceed with obligation recorded) when configured. Unlike a silent filter, a Gate produces a first-class Decision artifact that downstream systems can route on. Whether a halt stops only the item or the enclosing flow is a descendant's choice.",
-  "gloss": "Filter payload if the target condition is not met",
+  "mechanism": "Evaluate the {{condition}} and return a {{decision}} to proceed when it holds. On failure or uncertainty halt, or proceed with a recorded obligation where policy explicitly allows debt for that case. The caller or a specialized gate sets what a halt stops.",
+  "gloss": "Issue a routing decision for a condition under a failure policy",
   "failure_modes": [
     "Silent Loss: Important data dropped without alerting the operator."
   ],
   "invariants": [
-    "Idempotent: Re-evaluating the gate with the same context yields the same result (within validity window).",
-    "Every evaluation yields a first-class {{decision}}, including a false one."
+    "The same inputs, context and policy within their validity window yield the same routing choice.",
+    "Every evaluation yields a {{decision}}, including when the condition is false or unresolved.",
+    "Proceed without debt only when the condition holds. Otherwise halt unless policy explicitly permits proceeding for this outcome. Before proceeding with debt, record the obligation and name the unmet or unresolved condition."
   ],
   "parameters": [
     {
       "name": "on_failure",
       "type": "Enum",
       "range": "{halt, debt}",
-      "description": "What a false condition yields: halt, or debt where proceeding with a recorded obligation is configured. Both are {{decision}} values the mechanism names."
+      "description": "The {{decision}} when the condition fails. Apply debt to an unresolved condition only if explicitly permitted for that case."
     }
   ],
   "_meta": {
@@ -22,22 +23,28 @@
     "ring": 0,
     "supersedes": [
       "sema:Gate#mh:SHA-256:206dc9be76b20fcc7c96b06c6c9eb8ce243565d02ce064b4206caaa46871a96d",
-      "sema:Gate#mh:SHA-256:bc636a863f99226e579fa58c6016053d5940510270fe7b4f3314a418408728e8"
+      "sema:Gate#mh:SHA-256:bc636a863f99226e579fa58c6016053d5940510270fe7b4f3314a418408728e8",
+      "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Nobody boards without a valid passport, and an unreadable one means stopping too.",
+      "The pipeline has to choose whether this build goes on to production or stops here.",
+      "The test results were inconclusive, and the release went ahead with nobody recording the exception."
     ]
   },
-  "sema_id": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-  "sema_ref": "Gate#664d",
-  "sema_stub": "664d",
+  "sema_id": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+  "sema_ref": "Gate#828c",
+  "sema_stub": "828c",
   "dependencies": {
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Infrastructure",

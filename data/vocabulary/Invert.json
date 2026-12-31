@@ -1,15 +1,15 @@
 {
   "handle": "Invert",
-  "mechanism": "Opposition Solve: Instead of asking \"how do I achieve X?\", ask \"how would I guarantee failure at X?\" or \"how would I achieve NOT-X?\". List answers. Invert each answer to get candidate {{solution}}s for original {{problem}}. Often reveals blind spots. It applies {{reframe}} by negating the goal {{state}}, solving for failure to identify necessary conditions for success.",
+  "mechanism": "Use {{reframe}} to express the negation of the desired {{state}} for the {{problem}}. Enumerate paths to failure. For each, consider a way to block it as a candidate {{solution}}.",
   "gloss": "Solution discovery via negation",
   "failure_modes": [
     "False dichotomy: the opposite of failure is taken for success, when it may only be mediocrity.",
     "Necessary but not sufficient: avoiding every enumerated failure does not produce the goal, only the conditions it needs."
   ],
   "invariants": [
-    "Inversion is logical negation, not merely the opposite.",
-    "Every enumerated failure path is inverted, not just the first.",
-    "Double negation returns the original: Invert(Invert(X)) implies X."
+    "The inverted goal is the logical negation of the desired {{state}} and covers every case in which that state does not hold.",
+    "Every enumerated failure path receives a candidate way to block it or is reported as still open.",
+    "For a two-valued goal, negating the goal statement twice restores its original truth conditions."
   ],
   "_meta": {
     "tier": 2,
@@ -17,24 +17,30 @@
     "supersedes": [
       "sema:Invert#mh:SHA-256:d1b9169d5b598e4f7f3d4d58bc2feea0f45c7830b32445fa6ab2666db271fa42",
       "sema:Invert#mh:SHA-256:5a62fd17178c18fa3a2d3b9aa070f8776f1ad47418b4830dcc685e435eba02d8",
-      "sema:Invert#mh:SHA-256:f60f8f97375b6fe9a0f9dd2aab5cd5775b156f44135ab398f0ebd08a6009ff72"
+      "sema:Invert#mh:SHA-256:f60f8f97375b6fe9a0f9dd2aab5cd5775b156f44135ab398f0ebd08a6009ff72",
+      "sema:Invert#mh:SHA-256:b4be11e1b303c002e83da7be8a0c122e4a894008fd72e71e982b00e9242d73a1"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "What would guarantee this wedding goes wrong, and how could we prevent each thing?",
+      "Stuck on making the service reliable, an agent lists every way to make it crash.",
+      "We avoided every disaster we listed, yet the product still isn't good."
     ]
   },
-  "sema_id": "sema:Invert#mh:SHA-256:b4be11e1b303c002e83da7be8a0c122e4a894008fd72e71e982b00e9242d73a1",
-  "sema_ref": "Invert#b4be",
-  "sema_stub": "b4be",
+  "sema_id": "sema:Invert#mh:SHA-256:51a4643071712a05333e9c5378b26515a9f6b18214936140200bc4b655dbf107",
+  "sema_ref": "Invert#51a4",
+  "sema_stub": "51a4",
   "dependencies": {
     "accepts": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e"
     },
     "references": {
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

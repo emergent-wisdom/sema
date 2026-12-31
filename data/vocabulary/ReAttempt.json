@@ -5,12 +5,12 @@
   "failure_modes": [
     "Uncapped ReAttempt loops amplify transient failures into DoS against rate-limited downstream resources.",
     "Missing jitter causes thundering herd when many agents ReAttempt simultaneously.",
-    "Descendants forget to budget ReAttempt and inherit the primitive's open-ended retry behavior."
+    "When the earlier call took effect but its reply was lost, the repeated call can apply the effect twice."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
-    "caution": "Requires an explicit retry budget; uncapped ReAttempt can amplify transient failures into DoS against downstream resources.",
+    "caution": "This primitive supplies no ceiling. Set a retry budget at the caller and check whether repeating the effect is safe.",
     "path": [
       "Infrastructure",
       "Primitives"
@@ -18,16 +18,22 @@
     "supersedes": [
       "sema:ReAttempt#mh:SHA-256:be449bf89961efce218b58a985fd84f131b324655c10566a8815fceaa647ee06",
       "sema:ReAttempt#mh:SHA-256:39a6d8dc35788fdba9bcb56064f39c16792f921d6db387dee99ebe049dc865ab",
-      "sema:ReAttempt#mh:SHA-256:51f049b421350628f058038e408e1836acaee0d68c0f60b881e2a283210149d6"
+      "sema:ReAttempt#mh:SHA-256:51f049b421350628f058038e408e1836acaee0d68c0f60b881e2a283210149d6",
+      "sema:ReAttempt#mh:SHA-256:18128dc39f9e9174059b4058d4e1419eb6c4ba921dbad355fabc329bc3902c48"
+    ],
+    "situations": [
+      "The call didn't connect, so I'll wait a minute and dial the same number.",
+      "A request timed out, and the client sends the identical one after a short pause.",
+      "Payment went through but the confirmation was lost, so resending charged the customer twice."
     ]
   },
-  "sema_id": "sema:ReAttempt#mh:SHA-256:18128dc39f9e9174059b4058d4e1419eb6c4ba921dbad355fabc329bc3902c48",
-  "sema_ref": "ReAttempt#1812",
-  "sema_stub": "1812",
+  "sema_id": "sema:ReAttempt#mh:SHA-256:92914025193f5fac025234b68aba7887483c148be70de6e7831b1cfcd1cc9e51",
+  "sema_ref": "ReAttempt#9291",
+  "sema_stub": "9291",
   "dependencies": {
     "references": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "retry": "sema:Retry#mh:SHA-256:4f9fdfc5b1dafd31221e9426d62c02af80c6356ef5b446eddd3f50da961d1aa2"
+      "retry": "sema:Retry#mh:SHA-256:df4fce0df4d3105563d3989e4cad4fbc6d1550f67c5d4df247495c795d930ace"
     }
   },
   "sema_layer": "Infrastructure",

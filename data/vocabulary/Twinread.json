@@ -1,11 +1,11 @@
 {
   "handle": "Twinread",
   "gloss": "Keep two interpretations that correct each other's blind spots, without merging them",
-  "mechanism": "Two interpretations of the same material are kept side by side. Each records where it corrects the other, something the other misses or misreads, and both stay in use. Unlike a {{dialectic}}, no synthesis is sought: conflicts between the two are recorded and left open.",
+  "mechanism": "Keep two interpretations of the same material side by side. Each records where it corrects the other, something the other misses or misreads, and both stay in use. A {{dialectic}} seeks a synthesis. Here conflicts stay on record and open until evidence settles the particular claim at issue.",
   "invariants": [
     "Each interpretation names at least one correction it supplies to the other.",
     "No merged interpretation replaces the two.",
-    "Conflicts between the two are recorded, not resolved."
+    "Each conflict is recorded and stays open until evidence settles the particular claim. Settling a claim neither merges nor ranks the two interpretations."
   ],
   "failure_modes": [
     "Premature synthesis: the pair is merged and the corrections are lost.",
@@ -20,20 +20,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "TensionHold#b220",
+      "TensionHold",
       "Twoledger"
     ],
     "minted": "2026-10-05T21:30:54+02:00",
     "supersedes": [
-      "sema:Twinread#mh:SHA-256:c4a5556a1ac0ef14fc2eadcff00c93689f1e28a873c837cfcdaede91f59407bc"
+      "sema:Twinread#mh:SHA-256:c4a5556a1ac0ef14fc2eadcff00c93689f1e28a873c837cfcdaede91f59407bc",
+      "sema:Twinread#mh:SHA-256:81b4b0a4ea1c8394bda2f58ef5283c516925edaecb874559111576192b32f5b8"
+    ],
+    "situations": [
+      "Our two readings of the novel each catch something the other misses.",
+      "The statistics and the interviews explain the users differently, and we need both.",
+      "Combining the two explanations into one summary erased what each had corrected."
     ]
   },
-  "sema_id": "sema:Twinread#mh:SHA-256:81b4b0a4ea1c8394bda2f58ef5283c516925edaecb874559111576192b32f5b8",
-  "sema_ref": "Twinread#81b4",
-  "sema_stub": "81b4",
+  "sema_id": "sema:Twinread#mh:SHA-256:483d90d83f41729ff8d6f991eb9d5fd035157bc6b1219cf5a93b6bacf74f1ec6",
+  "sema_ref": "Twinread#483d",
+  "sema_stub": "483d",
   "dependencies": {
     "references": {
-      "dialectic": "sema:Dialectic#mh:SHA-256:696105a0b4efefd47c871f06f0d4ef644d9ac7b16c4fda301865d79d52448d56"
+      "dialectic": "sema:Dialectic#mh:SHA-256:cb14562a10a493d82467d8482e7f5e677f6e243d35779aa36306f758491a0f0d"
     }
   },
   "sema_layer": "Mind",

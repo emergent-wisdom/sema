@@ -1,6 +1,6 @@
 {
   "handle": "Budget",
-  "mechanism": "A quantified allocation of resources (compute, time, energy) that bounds execution against a finite pool. Whether the bound is enforced strictly or admits overdraft is a descendant concern; what Budget fixes is that consumption is accounted for rather than merely permitted.",
+  "mechanism": "A quantified allocation of resources (compute, time, energy) that bounds execution against a finite pool. The policy that uses the Budget states whether the bound is a strict cap or permits overdraft. Consumption is accounted for in either case.",
   "gloss": "Resource allocation limit",
   "data_schema": {
     "type": "object",
@@ -20,45 +20,48 @@
       },
       "unit": {
         "type": "string",
-        "enum": [
-          "Tokens",
-          "USD",
-          "Ms"
-        ],
-        "description": "The unit of measurement"
+        "minLength": 1,
+        "description": "Unit common to the allocation, balance and transactions"
       }
     }
   },
   "invariants": [
-    "{{conservation}} of account: every change to Remaining corresponds to a recorded consumption or refund."
+    "{{conservation}} of account requires every balance change to equal recorded inflows less recorded outflows in the same unit.",
+    "Record every use that draws on the allocation as an outflow."
   ],
   "preconditions": [
     "Total budget defined"
   ],
   "postconditions": [
-    "Budget decremented by cost"
+    "Remaining equals the previous balance plus recorded inflows minus recorded outflows."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Budget#mh:SHA-256:a7637c4387d834ae190f6c42a2a96914c65294a9f618c4c96adf4ee1d26450e0",
-      "sema:Budget#mh:SHA-256:f2f58874eaeb0600039600ba5b26064164c225fd44482b269ae94e37a9df15b4"
+      "sema:Budget#mh:SHA-256:f2f58874eaeb0600039600ba5b26064164c225fd44482b269ae94e37a9df15b4",
+      "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "Limitlisten#bb16"
+      "Limitlisten"
+    ],
+    "situations": [
+      "I have 400 dollars for groceries this month and need to track what's left.",
+      "The research assistant gets 50,000 tokens in total, and every step draws from that pool.",
+      "Nobody said whether going over the allotted hours was allowed, and the project overran."
     ]
   },
-  "sema_id": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-  "sema_ref": "Budget#4e3e",
-  "sema_stub": "4e3e",
+  "sema_id": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+  "sema_ref": "Budget#9af7",
+  "sema_stub": "9af7",
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2"
+      "conservation": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,32 +1,33 @@
 {
   "handle": "NormativeJudge",
-  "mechanism": "A purely normative {{judge}} module that evaluates static world-states against a weighted {{value}} function. The caller supplies the {{weights}} that shape the value function, so preference structure is visible to the evaluator rather than hidden inside it. To mitigate Goodhart's Law, this pattern should be deployed as an ENSEMBLE (Jury), where multiple judges with slightly perturbed {{value}} constitutions reach {{quorum}} on the {{outcome}}. It aggregates {{value}}s via {{perspective_ensemble}}, optionally escalating to {{human_approve}} for ambiguous edge cases.",
+  "mechanism": "Use a {{perspective_ensemble}} of {{judge}}s with different declared {{value}} constitutions. Evaluate the same state using the supplied {{weights}} and record trade-offs. Establish participation under {{quorum}} and measure agreement on an {{outcome}} separately. Unresolved cases may be escalated through {{human_approve}}.",
   "gloss": "Value-based state evaluation",
   "failure_modes": [
     "Goodhart's Law: the {{weights}} are optimised for rather than the intent behind them.",
     "Collusion between proposer and {{judge}}.",
     "Correlated ensemble: the perturbations are too small, so the {{quorum}} agrees for the same reason a single judge would.",
-    "Unescalated ambiguity: an edge case the ensemble splits on proceeds without {{human_approve}}."
+    "An unresolved assessment is treated as a final verdict.",
+    "Weight shopping: the evaluation is repeated with new {{weights}} until a verdict passes, and only that run is reported."
   ],
   "invariants": [
-    "Evaluates the {{state}}, not the action that produced it.",
-    "The caller supplies the {{weights}}; the value function holds no hidden preference.",
+    "Every jury member evaluates the same description of the {{state}}, not the action that produced it.",
+    "The caller supplies the {{weights}}, and the weights, jury and consensus_threshold are fixed before any member evaluates. The value function holds no hidden preference.",
     "Logs the trade-offs the {{weights}} imply.",
     "Deployed as an ensemble whose members' {{value}} constitutions differ.",
-    "The ensemble reaches `consensus_threshold` on the {{outcome}} before it stands."
+    "Accept a verdict only if the share of the full declared jury agreeing on the same {{outcome}} meets consensus_threshold. Count each member for at most one outcome."
   ],
   "preconditions": [
-    "{{state}} S_prime is descriptively complete"
+    "The description of the {{state}} covers the features that the {{weights}} and {{value}} constitutions refer to, and known gaps are listed."
   ],
   "postconditions": [
-    "Normative verdict rendered"
+    "Report the accepted verdict or an unresolved assessment."
   ],
   "parameters": [
     {
       "name": "consensus_threshold",
       "type": "Float",
-      "range": "[0.5, 1.0]",
-      "description": "Required agreement for Jury"
+      "range": "(0.5, 1.0]",
+      "description": "Minimum fraction of all declared jury members required to agree on a verdict."
     }
   ],
   "_meta": {
@@ -37,33 +38,39 @@
       "sema:NormativeJudge#mh:SHA-256:bd4eceb5c9c9bda592351cd95294bf43b6fa46b249594384dc15e5887c04f3e1",
       "sema:NormativeJudge#mh:SHA-256:598646fa29fe22ba89f08763b692861d081c6e76f3531d63a8b644623e4f722e",
       "sema:NormativeJudge#mh:SHA-256:65d8e53838572b8f4e45ff019b7ee5771c799e859840497ca55cbb2ceb98854c",
-      "sema:NormativeJudge#mh:SHA-256:684f219181e9180ffea6b4ff2947dbdb9d37a12ae690c02c088f58881f9e0726"
+      "sema:NormativeJudge#mh:SHA-256:684f219181e9180ffea6b4ff2947dbdb9d37a12ae690c02c088f58881f9e0726",
+      "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Family members value money, safety and fun differently. Is this living arrangement acceptable?",
+      "Several evaluators with different ethical priorities must rate whether the resulting situation is acceptable.",
+      "They kept adjusting the priority weights until the panel finally approved."
     ]
   },
-  "sema_id": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
-  "sema_ref": "NormativeJudge#b843",
-  "sema_stub": "b843",
+  "sema_id": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+  "sema_ref": "NormativeJudge#84fb",
+  "sema_stub": "84fb",
   "signature": [
     "Judge(Value)"
   ],
   "dependencies": {
     "accepts": {
-      "weights": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+      "weights": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     },
     "composes_with": {
-      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:bf6d57ac23c47fa1ae54be9e4f9e0290c97a7af9f0b86e1c8aa8b8320d9a522c"
+      "perspective_ensemble": "sema:PerspectiveEnsemble#mh:SHA-256:a02d8343895a01a005de8f177a30a54ed91a80b06c088280377e3d29fc558741"
     },
     "references": {
-      "human_approve": "sema:HumanApprove#mh:SHA-256:cf561deb1a5e93a9f221abe2621c8a2bcfebf6863bd1128fa2230ef90237e67d",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "human_approve": "sema:HumanApprove#mh:SHA-256:bf9666f6f029b2ecf8ce97214057dad05c14674f6fec51e35f4304373082c143",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

@@ -1,36 +1,42 @@
 {
   "handle": "Loop",
-  "mechanism": "A control flow structure that repeats a sequence of {{work}} until a specific {{condition}} is met. Essential for feedback, learning, and persistent processes.",
+  "mechanism": "Repeat {{work}} under an exit {{condition}}, or run persistently in explicit daemon mode.",
   "gloss": "Repeated execution cycle",
   "invariants": [
-    "Termination Guarantee: Must have a proven exit condition (or explicit Daemon mode).",
-    "Progress: State must change between iterations to avoid infinite freeze."
+    "Show that an exit {{condition}} will be reached or declare persistent operation in daemon mode.",
+    "Progress: a repeated iteration advances the work or its control state, or waits for a new observation, event or scheduled retry."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Loop#mh:SHA-256:fb2e7eeab0b569d64f7e74defeec56aeccf5abdb6c5cd4a0ce80c397ebc5d593",
-      "sema:Loop#mh:SHA-256:984a20b35090934ca5ea1f97f2026b6be48b3805ddc0802f32ba66fe6bfcaf87"
+      "sema:Loop#mh:SHA-256:984a20b35090934ca5ea1f97f2026b6be48b3805ddc0802f32ba66fe6bfcaf87",
+      "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "PracticeResponseReview#a24f",
-      "Spiralback#f9b7"
+      "PracticeResponseReview",
+      "Spiralback"
+    ],
+    "situations": [
+      "I keep tasting and adding salt until the soup is right.",
+      "The assistant should keep fixing and rerunning tests until they all pass.",
+      "The script repeats the same step forever because nothing tells it when to stop."
     ]
   },
-  "sema_id": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-  "sema_ref": "Loop#37f9",
-  "sema_stub": "37f9",
+  "sema_id": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+  "sema_ref": "Loop#254c",
+  "sema_stub": "254c",
   "dependencies": {
     "accepts": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4"
     },
     "composes_with": {
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Infrastructure",

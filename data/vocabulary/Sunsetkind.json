@@ -1,10 +1,11 @@
 {
   "handle": "Sunsetkind",
-  "extends": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696",
+  "extends": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8",
   "gloss": "A classification that carries the condition under which it stops being used",
-  "mechanism": "A {{category}} defined together with its retirement condition: the observation, or the date, after which members are no longer to be treated as equivalent under it, and what to do with them then. Anyone applying the category checks the condition before relying on the grouping.",
+  "mechanism": "A {{category}} with a retirement condition stated at creation. Check it before relying on the grouping. Stop applying the equivalence on retirement and follow any declared disposition for the members.",
   "invariants": [
     "The retirement condition is stated when the category is defined and can be checked by a party other than its author.",
+    "Changing the retirement condition defines a new category and leaves the original condition in force for the old one.",
     "Once the retirement condition holds, no member is treated as equivalent under the category."
   ],
   "failure_modes": [
@@ -21,7 +22,8 @@
     "properties": {
       "label": {
         "type": "string",
-        "description": "Name of the category"
+        "description": "Name of the category",
+        "pattern": "\\S"
       },
       "parent": {
         "type": "string",
@@ -36,11 +38,13 @@
       },
       "retire_when": {
         "type": "string",
-        "description": "The observation or date after which the category is retired"
+        "description": "The observation or date after which the category is retired",
+        "pattern": "\\S"
       },
       "then": {
         "type": "string",
-        "description": "What replaces the category, or what happens to its members, after retirement"
+        "description": "What replaces the category, or what happens to its members, after retirement",
+        "pattern": "\\S"
       }
     }
   },
@@ -52,18 +56,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Assumption#d99b",
-      "Strategy#3dc5",
-      "Hypothesis#0989"
+      "Assumption",
+      "Strategy",
+      "Hypothesis"
     ],
-    "minted": "2026-10-05T20:03:20+02:00"
+    "minted": "2026-10-05T20:03:20+02:00",
+    "supersedes": [
+      "sema:Sunsetkind#mh:SHA-256:5e6fde064d54045237cba7141efd7a69584a99867f722dcad1ee8d16e99c56f3"
+    ],
+    "situations": [
+      "When should we stop calling these people new customers?",
+      "This triage label needs a built-in test for when it no longer applies.",
+      "The temporary risk tier met its end condition last year but still routes tickets."
+    ]
   },
-  "sema_id": "sema:Sunsetkind#mh:SHA-256:5e6fde064d54045237cba7141efd7a69584a99867f722dcad1ee8d16e99c56f3",
-  "sema_ref": "Sunsetkind#5e6f",
-  "sema_stub": "5e6f",
+  "sema_id": "sema:Sunsetkind#mh:SHA-256:0f9e2f0f1b956375caa55b50cf90f00071a94dfab9be0a7e45bff9673b83a9eb",
+  "sema_ref": "Sunsetkind#0f9e",
+  "sema_stub": "0f9e",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Infrastructure",

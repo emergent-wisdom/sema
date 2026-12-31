@@ -1,19 +1,19 @@
 {
   "handle": "SemanticTabu",
-  "mechanism": "An ideation protocol where the agent explicitly lists existing mechanisms as 'Tabu' (forbidden). It must then solve the problem without using any mechanism on the list. This forces the activation of latent, low-probability pathways in the semantic network. It broadcasts the forbidden list via {{trace}} to ensure the entire swarm respects the constraint.",
-  "gloss": "Constraint-based novelty enforcement",
+  "mechanism": "State the nonempty list of excluded mechanisms and a canonical form. Seek a solution under that restriction and check it against the list. A {{trace}} can record the exclusions and comparison.",
+  "gloss": "Generate an alternative while excluding specified mechanisms",
   "failure_modes": [
     "Paralysis: the tabu list covers every available approach, so no solution remains."
   ],
   "invariants": [
     "{{constraint}} Satisfaction: the output uses no listed mechanism, where sameness is {{equivalence}} under a stated canonical form.",
-    "Explicit Avoidance: Reasoning trace must cite what is being avoided"
+    "Identify the excluded mechanisms in an inspectable record of the check. Exclusions may be added during the search. Removing one or changing the canonical form starts a new attempt."
   ],
   "preconditions": [
-    "Known solutions exist"
+    "At least one mechanism to exclude is identified."
   ],
   "postconditions": [
-    "{{solution}} avoids the listed mechanisms only; distinctness from unlisted known solutions is not established."
+    "Either {{solution}} avoids every listed mechanism or the search reports that no candidate passed. Distinctness from unlisted known solutions is not established."
   ],
   "_meta": {
     "tier": 1,
@@ -22,22 +22,28 @@
       "sema:SemanticTabu#mh:SHA-256:82dd562ed60295db85be7b4dee32caf80fea5c78f6b3930c7f316f2a693e9176",
       "sema:SemanticTabu#mh:SHA-256:3ef0848c060971ade66a53019ee5feec704b52432b5be543fda8ef4cac69d5fc",
       "sema:SemanticTabu#mh:SHA-256:0823fdbdd5e1c8c1d348b1e63f3d569d464e6af15b2848206fc803fd40a38026",
-      "sema:SemanticTabu#mh:SHA-256:984db15d8dd22523e8a99582acef4259512c31c45501c4e150559bcef2e3c5c8"
+      "sema:SemanticTabu#mh:SHA-256:984db15d8dd22523e8a99582acef4259512c31c45501c4e150559bcef2e3c5c8",
+      "sema:SemanticTabu#mh:SHA-256:7a2276861f801d88543e81863a33e894b0c7dd4594644a3b91ad737b4eea8728"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "What could we cook for guests without using the oven or anything fried?",
+      "The agent keeps proposing caching, so what solution works with caching off the table?",
+      "The supposedly different idea was the same banned approach under a new name."
     ]
   },
-  "sema_id": "sema:SemanticTabu#mh:SHA-256:7a2276861f801d88543e81863a33e894b0c7dd4594644a3b91ad737b4eea8728",
-  "sema_ref": "SemanticTabu#7a22",
-  "sema_stub": "7a22",
+  "sema_id": "sema:SemanticTabu#mh:SHA-256:b8e7eac30c9a8359b979b30a64004a5052f32de5fa1e498981cd01ce628fe643",
+  "sema_ref": "SemanticTabu#b8e7",
+  "sema_stub": "b8e7",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "equivalence": "sema:Equivalence#mh:SHA-256:23f09a1881f50a07a5c565897f0837b3cfe4955a3b83250045f94abebf5b058c",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "equivalence": "sema:Equivalence#mh:SHA-256:b27c51a95e2423691534f49e6bacc6720ee59d8012e4afc70c7a078f60c1c394",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

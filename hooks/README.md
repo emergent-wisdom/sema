@@ -3,6 +3,7 @@
 Enforcement hook for the sema Claude Code plugin. It scans each inbound
 message for content-addressed refs (`Handle#stub`), verdicts them against the
 active sema registry, and — depending on mode — annotates or refuses delivery.
+It doesn't look at full IDs. Compare those with `sema_handshake`.
 
 Detection knowledge lives in sema (the registry holds the canonical stubs);
 this hook is the enforcement point, because only the harness can actually
@@ -27,11 +28,16 @@ Registered via [`hooks.json`](./hooks.json) when the plugin is installed:
 | `UNKNOWN` | handle not in registry         | model-visible note, pass    | model-visible note, pass            |
 
 `UNKNOWN` never blocks: the ref pattern can match non-sema text (`PR#12ab`).
-The `STALE` repair message carries the canonical stub and tells the model to
-re-verify with `sema_handshake` / `sema_resolve` before re-issuing the action.
+The `STALE` repair message carries the canonical stub. It tells the model to run
+`sema_handshake`, then to ask the sender for the original card or to agree on the
+current one.
 
 If the registry cannot be loaded, the gate **fails open** (exit 0, with a
 note on stderr) — gate infrastructure must never brick the harness.
+
+The hook needs Python 3.10 or newer. The `python3` that macOS ships is older,
+and with it the hook ends with an error on every prompt. If that is your only
+`python3`, set `SEMA_PYTHON` to a newer one.
 
 ## Configuration
 

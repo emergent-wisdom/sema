@@ -1,0 +1,42 @@
+//! A closed example for the executable verdict. Each nonzero exit names
+//! a failed expectation. The contract requires every check to pass.
+#![targets("x86_64-linux")]
+
+#[total]
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    // Three participants meet an inclusive threshold of three.
+    if !sema_pilot::quorum(3, 3) { return 1; }
+    if sema_pilot::exceeds(3, 3) { return 2; }
+
+    // The third ballot arrives at the deadline. A second cast cannot change it.
+    let third = sema_pilot::cast(true, 0, false, 10, 10);
+    if third != 1 { return 3; }
+    if sema_pilot::cast(true, third, true, 10, 10) != 1 { return 4; }
+    if sema_pilot::vote(2, 1, 3, 5) != 2 { return 5; }
+
+    // Insert 9 ahead of 4 in a priority queue, then remove it.
+    let (n, a, b) = sema_pilot::enqueue(2, 1, 4, 0, 9);
+    let (depth, next, _, removed) = sema_pilot::dequeue(n, a, b);
+    if removed != 9 { return 6; }
+    if depth != 1 { return 7; }
+    if next != 4 { return 8; }
+
+    // A member needs both signatures. A timeout ends that authority.
+    if !sema_pilot::can_write(true, true, true, true) { return 9; }
+    if sema_pilot::can_write(true, true, true, false) { return 10; }
+    let held = sema_pilot::still_held(true, false, true);
+    if sema_pilot::can_write(held, true, true, true) { return 11; }
+
+    // The passage exists, but an independent reviewer found no support.
+    if !sema_pilot::linked(7, 7) { return 12; }
+    if sema_pilot::admit(7, 7, false) { return 13; }
+
+    // A strict peer asks for a full identity. A matching identity alone
+    // cannot settle a disagreement over the executable profile.
+    if sema_pilot::handshake(true, true, true, false, true) != 2 { return 14; }
+    if sema_pilot::negotiate(true, true, true, false, false) != 4 { return 15; }
+    if sema_pilot::negotiate(true, true, true, false, true) != 3 { return 16; }
+    0
+}

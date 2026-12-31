@@ -1,7 +1,7 @@
 {
   "handle": "Verification",
-  "mechanism": "The cognitive process of confirming that a claim or {{artifact}} adheres to its {{spec}} or to reality, regarding an assertion that already exists. Runs via a {{check}}, which may return Unknown. Distinct from {{validate}}, which is syntactic conformance to a schema; Verification is semantic and may reference reality rather than a document.",
-  "gloss": "Confirming alignment with truth or spec",
+  "mechanism": "Apply {{check}} to an existing assertion about a claim or {{artifact}} under an identified {{spec}} or observation. Report the finding. {{validate}} can establish Boolean conformance to a schema or decidable constraints.",
+  "gloss": "Report the result of checking an existing assertion against a named reference",
   "failure_modes": [
     "False positive: artifact accepted despite not meeting spec.",
     "False negative: valid artifact rejected due to overly strict or misapplied criteria."
@@ -13,30 +13,44 @@
       "sema:Verification#mh:SHA-256:eb2838e42803a176654d6c11812568ed34b73f9e6d4a49d3e86e571354ec437c",
       "sema:Verification#mh:SHA-256:9c1ee918c6b8b8d7b787f5ef7ae908aa2ca37b1f9b5dace80fcf261a9c961001",
       "sema:Verification#mh:SHA-256:99a57c2cef1d442480417b63b008e656f2b67f586886666234a41bc9251a4956",
-      "sema:Verification#mh:SHA-256:81fe83ebcbd898595f7969762d70b562ad6bcab08141fc1e88d65f21376600dd"
+      "sema:Verification#mh:SHA-256:81fe83ebcbd898595f7969762d70b562ad6bcab08141fc1e88d65f21376600dd",
+      "sema:Verification#mh:SHA-256:c8de453752e750eb54e0494e7a222377cea99a739b049087ab426cd968b38778"
     ],
     "path": [
       "Mind",
       "Reasoning"
     ],
     "related": [
-      "Leapsettle#3f9f"
+      "Leapsettle"
+    ],
+    "situations": [
+      "The seller says the car passed inspection, so does the certificate bear that out?",
+      "An agent claims the build meets the spec. Has anyone tested that claim?",
+      "The report says checked, but not which statement or against what standard."
+    ],
+    "see_also": [
+      {
+        "handle": "SpecIntentCheck",
+        "question": "Our code passes every requirement, but are the requirements what the client wanted?"
+      }
     ]
   },
   "invariants": [
-    "A verification states what it was checked against \u2014 which {{spec}}, or which observation.",
-    "Where the underlying {{check}} yields Unknown, the verification reports Unknown.",
+    "A verification states which assertion was checked, which {{artifact}} it concerns if any, and which {{spec}} or observation it was checked against.",
+    "Report the actual {{check}} result unchanged, including Verified, Falsified or Unknown.",
     "The assertion under verification exists before the verification runs."
   ],
-  "sema_id": "sema:Verification#mh:SHA-256:c8de453752e750eb54e0494e7a222377cea99a739b049087ab426cd968b38778",
-  "sema_ref": "Verification#c8de",
-  "sema_stub": "c8de",
+  "sema_id": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe",
+  "sema_ref": "Verification#a3be",
+  "sema_stub": "a3be",
   "dependencies": {
+    "composes_with": {
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
+    },
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

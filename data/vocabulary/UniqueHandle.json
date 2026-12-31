@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Single current authority: Exactly one `(holder, generation)` pair is current for each bound {{resource}}; copying a representation does not create authority.",
-    "Current-only authority: Use or transfer is accepted only when the presented holder and generation match the authoritative ownership state and current-holder control is established; the representation alone is insufficient.",
+    "Accept a use or transfer only when the presented holder and generation match the authoritative ownership state and current-holder control is established. The representation alone is insufficient. Work begun under generation g cannot act on the {{resource}} after the transfer to g+1 commits.",
     "Atomic transfer: A transfer conditioned on `(A, g)` either commits `(B, g+1)` completely or leaves `(A, g)` unchanged; at most one transfer from the same generation commits.",
     "Unknown outcome: A caller that did not observe the transfer result resolves the authoritative state before using or retrying the handle."
   ],
@@ -19,19 +19,25 @@
     "supersedes": [
       "sema:UniqueHandle#mh:SHA-256:11e7542d2b43ec0879ae24f91eeeaaf6380cb0c9ec067056eb2d1e4932c0468e",
       "sema:UniqueHandle#mh:SHA-256:9a006e6fd1ca395b18fa7f17f95124c432b111f15cba24fcec039142a3ca539b",
-      "sema:UniqueHandle#mh:SHA-256:88da37fb134c04632530db979115adbb3ca558bdc4f60111df03e9282de8cd3a"
+      "sema:UniqueHandle#mh:SHA-256:88da37fb134c04632530db979115adbb3ca558bdc4f60111df03e9282de8cd3a",
+      "sema:UniqueHandle#mh:SHA-256:185337050ca62b46cf88be534139cf31c2313c660f845daa395507c7faebcb1c"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Someone kept a photocopy of the title, but who actually owns the car now?",
+      "A new worker took over. Can an old worker still write with a stale grant?",
+      "The transfer timed out, and I can't tell whether I still control the asset."
     ]
   },
-  "sema_id": "sema:UniqueHandle#mh:SHA-256:185337050ca62b46cf88be534139cf31c2313c660f845daa395507c7faebcb1c",
-  "sema_ref": "UniqueHandle#1853",
-  "sema_stub": "1853",
+  "sema_id": "sema:UniqueHandle#mh:SHA-256:777e2d044467e869927f6150c4284feb0f62a4bc5df8a7d0a13021ef06423cd0",
+  "sema_ref": "UniqueHandle#777e",
+  "sema_stub": "777e",
   "dependencies": {
     "references": {
-      "resource": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b"
+      "resource": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3"
     }
   },
   "sema_layer": "Society",

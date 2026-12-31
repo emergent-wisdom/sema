@@ -1,9 +1,9 @@
 {
   "handle": "Ledger",
-  "mechanism": "An immutable record of {{value}} transfers, debts, and obligations between {{agent}}s, serving as the shared memory for economic coordination. Because entries are never edited, a wrong entry is corrected by appending an offsetting entry rather than by revision \u2014 the error and its correction both remain visible, which is the property an audit depends on.",
+  "mechanism": "Maintain an append-only history of {{value}} transfers, debts or obligations between {{agent}}s. Correct a mistake by appending an offsetting entry that identifies the original and leaves it intact.",
   "gloss": "Immutable transactional history",
   "invariants": [
-    "Immutability: Past entries cannot be modified.",
+    "Keep every earlier entry in place and unchanged.",
     "Append-Only: New transactions are added to the end."
   ],
   "_meta": {
@@ -12,16 +12,22 @@
     "supersedes": [
       "sema:Ledger#mh:SHA-256:c363289733cce70a458481259762ae79a0419da4ed5c15ad942c4873181ba910",
       "sema:Ledger#mh:SHA-256:bc308b35d2c0be6d4a9159ebe2b3c4989e559628145ba9fccb970d8ec2264b04",
-      "sema:Ledger#mh:SHA-256:625250939255c79bdf29aa6a7b455f0e339f63fd45dcc4222e765005a1db1c28"
+      "sema:Ledger#mh:SHA-256:625250939255c79bdf29aa6a7b455f0e339f63fd45dcc4222e765005a1db1c28",
+      "sema:Ledger#mh:SHA-256:4ddaf2792fd7283ceea0d6b9b01ddfff9b7274dfb1cea2bf23147c21520774e5"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Who owes whom after months of shared rent, groceries and loans between flatmates?",
+      "Agents trade credits and need a permanent record of every transfer and balance owed.",
+      "Someone fixed a wrong payment by overwriting the old line in the books."
     ]
   },
-  "sema_id": "sema:Ledger#mh:SHA-256:4ddaf2792fd7283ceea0d6b9b01ddfff9b7274dfb1cea2bf23147c21520774e5",
-  "sema_ref": "Ledger#4dda",
-  "sema_stub": "4dda",
+  "sema_id": "sema:Ledger#mh:SHA-256:96a37c02f01bb6270f685a1d7eddfe2fd3f7478f3fcb227bea7b5fc0d880d5f0",
+  "sema_ref": "Ledger#96a3",
+  "sema_stub": "96a3",
   "data_schema": {
     "type": "object",
     "required": [
@@ -31,40 +37,82 @@
     "properties": {
       "ledger_id": {
         "type": "string",
-        "description": "Unique identifier"
+        "description": "Unique identifier",
+        "pattern": "\\S"
       },
       "entries": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
+            "entry_id": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "Identifier that later entries can cite."
+            },
             "from_agent": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The party that gives the transferred value or owes the obligation."
             },
             "to_agent": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The party that receives the transferred value or is owed the obligation."
             },
             "amount": {
-              "type": "number"
+              "type": "number",
+              "description": "The quantity transferred, or the quantity owed when obligation is present."
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The currency, asset or measure of amount. Supply it when the ledger does not use one unit throughout."
             },
             "timestamp": {
               "type": "string",
               "format": "date-time"
+            },
+            "obligation": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The commitment this entry records as owed, or a reference to its terms. Omit this field from a payment that settles a commitment."
+            },
+            "corrects": {
+              "type": "string",
+              "pattern": "\\S",
+              "description": "The entry_id or position of the mistaken entry this one offsets."
             }
-          }
+          },
+          "required": [
+            "from_agent",
+            "to_agent"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "amount"
+              ]
+            },
+            {
+              "required": [
+                "obligation"
+              ]
+            }
+          ]
         },
         "description": "Immutable transaction history"
       },
       "balance_snapshot": {
         "type": "object",
-        "description": "Current balances per agent"
+        "description": "Balances derived from the entries. The entries govern if the two disagree."
       }
     }
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Infrastructure",

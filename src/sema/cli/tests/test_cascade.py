@@ -160,7 +160,7 @@ class TestCascadeIntegrity:
         # Alias is preserved verbatim ("patterna") — was previously
         # regenerated as snake_case-of-handle ("pattern_a"), which was a bug.
         patterna_ref = edge_deps["references"].get("patterna")
-        # Now returns full sema_id format per Rule C
+        # Now returns the full sema_id
         assert patterna_ref is not None and patterna_ref.startswith("sema:PatternA#"), (
             f"PatternB should reference PatternA with full sema_id. Got: {edge_deps}"
         )

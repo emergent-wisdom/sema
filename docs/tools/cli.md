@@ -17,7 +17,7 @@ pip install -e ".[full]"
 ## Features
 
 *   **Strict Validation:** Enforces "Truth in Advertising" (dependencies must be used in text), Schema rules, and Taxonomy constraints.
-*   **Atomic Operations:** Validates everything before making any changes.
+*   **Atomic Operations:** Validates everything before making any changes, then makes all of them or none.
 *   **Dependency Checking:** Prevents removing patterns that are still in use.
 
 ## Commands
@@ -233,7 +233,9 @@ sema root --short
 
 ### apply - Atomic Add/Remove
 
-The `apply` command performs atomic add and remove operations. All changes are validated before execution.
+The `apply` command performs atomic add and remove operations. All changes are
+validated before execution. A run that fails or is stopped leaves the library and
+the card files as they were.
 
 ```bash
 # Add a pattern
@@ -245,7 +247,10 @@ sema apply --add patterns/
 # Remove a pattern
 sema apply --remove <Handle>
 
-# Atomic add + remove (e.g., replacing a pattern)
+# Replace a word by a changed card with the same handle
+sema apply --add <path_to_json>
+
+# Atomic add + remove (e.g., a word that gets another name)
 sema apply --add NewPattern.json --remove OldPattern
 
 # Explicitly retarget `extends` on staged cards to current parent IDs
@@ -264,10 +269,33 @@ content store, which the current database does not yet provide.
 is read-only and gets overwritten on upgrade. Run `sema build` + `sema use`
 first to create a writable project database.
 
+An ordinary link always follows the word that is active here. If a card names
+another version of it, apply says so, moves the link and writes the current ID
+into the file. Read that word before you keep the card. `--check` shows the same
+line and changes nothing:
+
+```
+  ↻ NoonVote names another version of Vote. Its links move to the version here. Read that version first.
+```
+
 **Validation:**
 - Patterns to remove must exist
 - Patterns to add must pass schema validation
 - Dependency graph is checked (cannot remove a pattern that others depend on, unless those are also being removed or re-added)
+
+### categorize - Move a Word to Another Category
+
+```bash
+sema categorize Vote --path Society/Governance
+```
+
+Changes where a word of your active vocabulary is filed. Its ID stays the same,
+because the path isn't part of the definition. An unknown path exits with an
+error that lists the valid ones. The move is refused if the word would then
+accept, or compose with, a word of a higher layer, and also if a word of a
+lower layer builds on it in that way. The vocabulary inside an installed
+package can't be changed. Run `sema build my-words.db --preset full` and
+`sema use my-words.db` first to work in a copy of it.
 
 ### search - Search the Vocabulary
 
@@ -287,30 +315,92 @@ sema search --json "verification"
 # Search inside one layer or category (case-insensitive)
 sema search --category verification "release check"
 sema search --layer Mind --category Strategy "stuck on a problem"
+
+# Find a mechanism from an ordinary situation
+sema search --keyword-only --json "reference resolves successfully but reaches wrong destination"
+sema show ReferenceIntegrityCheck
+sema search --keyword-only --json "keeping someone company"
+sema show Care
 ```
 
+If links in a report open the wrong pages, describe what failed.
+Leave report titles and filenames out of the query. A definition you
+already agreed on with another agent should be looked up by its full ID.
+Pass a card ID to search by itself. A stale full ID is refused. A short
+suffix can identify several candidates. In JSON, `_reference_match`
+distinguishes `short` from `full`. Use `sema show --json "$agreed_id"`
+to request the exact card.
 An unknown layer or category exits with an error that lists the valid names.
+
+For keyword results in Python JSON, look for `_matched_terms`,
+`_matched_fields` and an optional `_search_hint`. A `_see_also` question can
+point to a more useful neighbour. Confirm the mechanism in the full card.
+A high score is a reason to read a definition. It says nothing about
+the underlying facts.
+The [native agents](../../rust/README.md#find-a-word) take a single
+query string or JSON argument.
 
 ### resolve - Resolve Dependencies
 
-Shows the dependency subgraph for a pattern. Accepts a bare handle or a
-handle with a stub (`Handle#stub`).
+Shows the dependency subgraph for a pattern. Accepts a bare handle,
+`Handle#stub` or a full ID. A supplied digest is checked before expanding
+the graph. The Python CLI follows direct dependencies, including the
+exact parent named in `extends`. It checks each required ID against the
+local definition and stops if a card is missing or different. A deeper
+dependency still needs its own check. To read the original card while
+recovering a missing dependency, use `sema show --json "$agreed_id"`.
 
 ```bash
 sema resolve <Handle>
-sema resolve 'Stigmergy#dd4f'
+sema resolve 'Stigmergy#cb05'
 ```
 
 ### show - Print Pattern Definition
 
-Prints a pattern's full body: gloss, mechanism, invariants, pre/post
-conditions, failure modes, parameters, and dependencies. The primary
-read-path for "give me the definition behind this inline ref."
+Read the card behind a reference. Use `--json` to send its original
+fields, including the full IDs in its dependencies. The human-readable
+view can expand placeholders and shorten links for reading.
 
 ```bash
 sema show <Handle>
-sema show 'StateLock#c9c2'
+sema show 'StateLock#fbdc'
+sema show --json Care
 ```
+
+For an agreed full ID, use `sema show --json "$agreed_id"`. Both
+`show` and `resolve` exit with an error on a missing or mismatched
+reference. A short stub only compares the prefix. Never remove the
+digest and retry by name to satisfy a pinned request. Ask the sender
+for the exact card, its full ID and the canonicalization version.
+See [how to check the returned card](../../rust/README.md#recover-a-missing-definition).
+
+### coverage - See What a Rule Checks
+
+```bash
+sema coverage Rollout
+sema coverage Rollout --depth 1
+```
+
+Prints the review of a bundled word as JSON. It says for each clause of the
+definition whether the word's rule checks it, checks a part of it or leaves it
+open. `--depth 1` adds the reviews of the words that it uses, and a higher
+number follows their links further. A word of your own has no review. See
+[clause coverage](../../verification/rattle/README.md#clause-coverage) for the
+fields.
+
+### check - Find Outdated References in a Text
+
+```bash
+sema check < message.txt
+sema check --json < message.txt
+```
+
+Reads a text and compares each short reference in it, such as `Vote#78c8`, with
+your active vocabulary. `KNOWN` means that the word is here with this ID.
+`STALE` means that it has another ID here, and `UNKNOWN` that there is no word
+of this name. `--db` names another vocabulary. The command ends with status 0
+if nothing is stale, 3 if something is, and 1 after an error. It doesn't look
+at full IDs. Compare those with `sema_handshake`.
 
 ### skeleton - Graph Overview
 
@@ -452,21 +542,69 @@ consumed by `--undo`; only one snapshot is kept (each successful pull with
 changes replaces the previous). A no-op pull does NOT overwrite the
 snapshot, so running `sema pull` twice in a row is safe.
 
+Undoing a pull also takes away every word that you added after it. The state
+before `--undo` is therefore kept as `<db>.undone`, until the next `--undo`. A
+pull that was killed leaves its snapshot as `<db>.pull_bak`. If the database
+differs from it, the next pull stops. A pull of Sema 0.11.0 or older looks the same
+while it is still running, so let it finish first. If one of those was killed, half
+of its changes can be in the database. In that case run `sema pull --undo`, which
+restores the snapshot and keeps `<db>.undone` in the same way. Otherwise the pull
+made all of its changes or none, so delete the file and pull again.
+
+If the database is missing or can't be read, `--undo` restores it too, and moves a
+damaged file to `<db>.damaged`. While a pull runs, a second pull or an `--undo`
+stops and says so. While an `--undo` runs, a second one stops, and a pull stops or
+waits for its end. An `--undo` also stops if any other program is just writing to
+the database. If you have switched the database to WAL mode, it stops as long as
+another program has it open.
+
 **Behavior contract**
 
 - **User-only patterns are never silently deleted.** Anything in your active
   DB that isn't in upstream stays put — with one explicit exception:
   supersession cleanup (below).
-- **`_meta` is field-merged.** Upstream owns `layer`, `category`, `tier`,
-  `ring`, `supersedes` (taxonomy reorganizations propagate to you). User
-  owns `caution` and `related` (your local annotations survive).
+- **Upstream wins a shared name.** If you wrote or changed a word that upstream
+  also has, the upstream card replaces yours. The preview and the result name
+  every such word, and `sema_pull` lists them in `replaced_local`. To keep your
+  text, save it with `sema show NAME --json > NAME.json` and add it under another
+  name. `--exclude NAME` leaves it in place, and upstream words that use this name
+  then link to your card.
+- **A source can be older.** If it still has versions that your cards replaced,
+  the pull takes these words back and says so (`earlier_version` in `sema_pull`).
+- **`_meta` is field-merged.** Upstream owns `path`, `tier`, `ring` and
+  `supersedes`. Pull preserves local `caution` and additional `related`
+  links. A dependency takes precedence over an old related link to the
+  same handle. Shared related links use the upstream spelling.
+- **Review local annotations.** The preview lists every card whose merged
+  `caution` or `related` field differs from upstream, including skipped
+  cards. After a successful pull, a long list is summarized. Run
+  `sema pull --dry-run` for the full list. The `sema_pull` MCP result
+  includes the same handles in `annotation_differences.caution` and
+  `annotation_differences.related`. Both fields are outside the roots.
 - **Hash cascade is automatic.** When an upstream pattern's hash changes,
   your local patterns that depend on it get re-hashed too.
-- **Atomic.** The active DB is snapshotted via `sqlite3.Connection.backup()`
-  before the loop. Any failure during the pull restores the snapshot — no
-  half-applied state.
-- **Fast-path skip.** Patterns whose stored sema_id already matches upstream
-  are skipped without a write.
+- **A pull can't correct your own words.** The preview and the result name the
+  ones that need it. `layer_conflicts` in `sema_pull` pairs a word of yours with
+  a word that upstream moved to a higher layer. Move yours up with
+  `sema categorize NAME --path LAYER/CATEGORY`, or name the other word under
+  `references`. `wrong_ids` lists words whose ID didn't belong to their text.
+  `sema apply` in 0.11.0 could cause that, because it deleted the links to a word
+  that it replaced. If such a word also uses a changed one, the pull gives it a
+  new ID, but it doesn't bring the link back. After the pull, save the card with
+  `sema show NAME --json > NAME.json`, correct it and run
+  `sema apply --add NAME.json`. As long as the ID is wrong, `sema show` leaves it
+  out and reports an error, and `sema pull --verify` stops.
+- **Atomic.** All writes of a pull are one SQLite transaction, and `--verify`
+  checks them before they are stored. A pull that fails or is stopped changes
+  nothing. Until it ends, other programs read the old state. If they want to
+  write, they wait up to a minute, and their words are then checked against the
+  new state. Sema 0.11.0 and older wait only a few seconds. If one of them stops
+  with `database is locked`, repeat its command after the pull. If a program wrote
+  while the pull was reading, the pull stops and asks you to run it again.
+- **Fast-path skip.** Preview and execution both skip a card when it has
+  upstream's `sema_id`, its stored text gives that ID and its merged metadata
+  match. A metadata-only edit appears under `updated` even if the definition
+  keeps its ID.
 
 **Supersession cleanup**
 
@@ -509,7 +647,9 @@ CLI `--exclude` flags are unioned with the file.
 
 If you exclude a handle but keep your local copy, dependents resolve against
 your local (frozen) version. Useful when you've customized a pattern and
-want upstream changes to propagate everywhere except that one.
+want upstream changes to propagate everywhere except that one. Its text stays
+as it is. Its ID covers the words it uses, so the ID changes when one of them
+does.
 
 **Dependency safety**
 
@@ -523,7 +663,9 @@ for the full conceptual model.
 
 ### serve - Start the Local View and API Server
 
-Starts the REST API server and, when the package includes it, the local view.
+Starts the REST API server and the local view, a web page that the package from
+PyPI includes. A checkout of the repository starts the API only. See
+[Local development](../../CONTRIBUTING.md#local-development) to run the page there.
 Defaults to `127.0.0.1` (loopback only) so local-dev installs are not exposed
 to the LAN. Pass `--host 0.0.0.0` explicitly when you actually want to bind on
 all interfaces (e.g. when running inside a container or on a remote box).
@@ -541,6 +683,23 @@ bundled catalog. It follows a later `sema use`, or an agent's `sema_use`, the
 next time the local view polls; an explicit `SEMA_DB_PATH` pins it. The local
 view checks for new patterns every three seconds, so a graph grows while an
 agent mints.
+
+Search for a word by describing the situation. For example, try
+`Nobody answered when I asked for approval`. Compare the suggested words
+and read the conditions on each card. Examples help with discovery.
+They cannot grant approval. Pasting a full ID requests that definition.
+A short suffix can match more than one definition.
+
+Open **Optional formal checks** to inspect the scope of the rule, the
+clauses it leaves open and the dependencies to review separately.
+**Source JSON** gives the original fields and full dependency IDs.
+**List JSON** contains display fields with abbreviated references.
+
+HTTP clients can request `/api/patterns/{id}/source` and
+`/api/patterns/{id}/coverage?depth=1`. Encode the entire ID as one path
+segment, including `%23` for `#`. A conflict response means the requested
+definition or review could not be matched. Ask for the exact record before
+continuing the step that depends on it.
 
 ### mcp - Start MCP Server
 
@@ -575,7 +734,7 @@ Forward dependency violations: '{{tool_invoke}}' used in 'mechanism' but not dec
 ### Empty Field Violation
 
 ```
-EMPTY FIELD RULE VIOLATION: dependencies = {}
+Empty dependency category 'references'. Omit the field instead of using empty dict.
 ```
 
 **Fix:** Delete the field entirely. If a pattern has no dependencies, omit the `dependencies` block.
@@ -593,4 +752,4 @@ _meta.ring; Field required
 - **Validate first:** Always run with `--check` before applying
 - **Small batches:** Debugging 3 new patterns is easier than 30
 - **Review dependencies:** A dependency is a semantic claim. Don't auto-fix without understanding the relationship
-- **Use staging:** Put work-in-progress patterns in `data/staging/`, move to `data/vocabulary/` when ready
+- **Use staging:** In this repository, put work-in-progress patterns in `data/staging/` and apply them from there. `data/vocabulary/` is exported from the database, so never fill it by hand

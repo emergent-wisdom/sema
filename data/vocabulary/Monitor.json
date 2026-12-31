@@ -1,20 +1,20 @@
 {
   "handle": "Monitor",
-  "gloss": "Continuous observation of state over time",
-  "mechanism": "A persistent process that uses a {{loop}} to repeatedly execute {{observe}} on a target {{system}} or {{state}} at defined intervals. It compares the observed state against a baseline or invariant, emitting a {{signal}} if a deviation ({{anomaly}}) is detected.",
+  "gloss": "Repeated observation that signals deviations",
+  "mechanism": "A persistent process that uses a {{loop}} to repeatedly execute {{observe}} on a target {{system}} or {{state}}, either continuously or at `interval`. It compares the observed state against a baseline or invariant, emitting a {{signal}} if a deviation ({{anomaly}}) is detected.",
   "signature": [
     "Loop(State)"
   ],
   "invariants": [
     "Liveness: runs continuously or at `interval`.",
-    "Perturbs what it observes: repeated {{observe}} consumes resources at the target and leaves records there. The degree varies; the fact does not."
+    "Each {{observe}} preserves the observed value."
   ],
   "parameters": [
     {
       "name": "interval",
       "type": "Duration",
       "range": "unspecified",
-      "description": "Time between observation cycles"
+      "description": "Time between observation cycles when observation is periodic"
     }
   ],
   "_meta": {
@@ -22,33 +22,46 @@
     "ring": 0,
     "supersedes": [
       "sema:Monitor#mh:SHA-256:9a8f8879765fe55f9ab79786671b7e4cf0aa0e61730e20897214b22fb6fa08bb",
-      "sema:Monitor#mh:SHA-256:72e04554c76cd2e06afaeb7284aaab96f37499b0ab3d58c76612819136447f2e"
+      "sema:Monitor#mh:SHA-256:72e04554c76cd2e06afaeb7284aaab96f37499b0ab3d58c76612819136447f2e",
+      "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "DetectorSelfTest#8d48"
+      "DetectorSelfTest"
+    ],
+    "situations": [
+      "The freezer temperature is checked constantly, and an alarm sounds if it drifts.",
+      "An agent keeps checking error rates against normal levels and alerts when they jump.",
+      "The alerts went quiet because the watcher crashed, and everyone thought things were fine."
+    ],
+    "see_also": [
+      {
+        "handle": "DetectorSelfTest",
+        "question": "The smoke alarm has been quiet for years, but would it actually go off?"
+      }
     ]
   },
   "failure_modes": [
     "Monitoring load becomes the {{anomaly}}: the observation cost is large enough to shift the baseline it is measuring against.",
-    "Baseline drift: the target changes legitimately and the unchanged baseline reports it as deviation."
+    "Baseline drift: the target changes legitimately and the unchanged baseline reports it as deviation.",
+    "A stopped loop or failed observation emits no {{signal}}, and the consumer reads the silence as normal operation."
   ],
-  "sema_id": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f",
-  "sema_ref": "Monitor#d316",
-  "sema_stub": "d316",
+  "sema_id": "sema:Monitor#mh:SHA-256:7e452ace5c8ff509afc2b26d526f810188839aa02da719af890a288199db147a",
+  "sema_ref": "Monitor#7e45",
+  "sema_stub": "7e45",
   "dependencies": {
     "composes_with": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "observe": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96"
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "observe": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879"
     },
     "references": {
-      "anomaly": "sema:Anomaly#mh:SHA-256:459522f7c0225dc99953dbd5cd6c9cbb558d914abbd9d4d979e103984e0739cc",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "anomaly": "sema:Anomaly#mh:SHA-256:156e7d1a4c03c60c29d5ca73f8391172547336166cca09cd8487ba0f26f6a990",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,15 +1,15 @@
 {
   "handle": "Scratchpad",
-  "mechanism": "A designated working memory region where the agent can write intermediate calculations, partial results, and notes-to-self during multi-step reasoning. Unlike the main output, scratchpad content is explicitly for the agent's own use and may be hidden from the final response. Prevents context pollution while enabling complex reasoning. It provides the persistence layer for chain-of-thought, storing the intermediate states of the reasoning process.",
+  "mechanism": "A bounded working area for intermediate calculations, partial results and private notes during one task. Keep working material separate from the final output.",
   "gloss": "Working memory for intermediate reasoning steps",
   "failure_modes": [
     "Scratchpad leak: internal working notes reach user-facing output.",
     "Bound reached mid-reasoning: content must be dropped or summarised to continue, so earlier working is lost while the reasoning that depended on it continues."
   ],
   "invariants": [
-    "Bounded by `max_size`, which every scratchpad declares.",
-    "Persistence: contents survive across reasoning steps within a task.",
-    "Separation: scratchpad content is distinct from final output."
+    "Content stays at or below max_size, counted in the declared size_unit.",
+    "Retain content between steps except for explicit edits, summaries or evictions.",
+    "Keep private working material separate. Only evidence and results deliberately selected for release may enter the final output."
   ],
   "_meta": {
     "tier": 2,
@@ -19,17 +19,24 @@
       "Memory"
     ],
     "supersedes": [
-      "sema:Scratchpad#mh:SHA-256:e805c332532cf4a435c48cc87d4db771e1645bb52c47d00dce318e2619ca6749"
+      "sema:Scratchpad#mh:SHA-256:e805c332532cf4a435c48cc87d4db771e1645bb52c47d00dce318e2619ca6749",
+      "sema:Scratchpad#mh:SHA-256:626c5a0a716ab29b51e68429d41e99619201af48d17975d89636b55b8dc852f5"
+    ],
+    "situations": [
+      "I need somewhere to jot rough calculations that won't appear in the finished report.",
+      "The agent needs room for partial results between steps without showing them to the user.",
+      "Rough working notes accidentally ended up in the reply sent to the customer."
     ]
   },
-  "sema_id": "sema:Scratchpad#mh:SHA-256:626c5a0a716ab29b51e68429d41e99619201af48d17975d89636b55b8dc852f5",
-  "sema_ref": "Scratchpad#626c",
-  "sema_stub": "626c",
+  "sema_id": "sema:Scratchpad#mh:SHA-256:0ca57b98cf18a7c879334ea87d6c2a5e4ea7b5efef7e08ad079fba2751b48aeb",
+  "sema_ref": "Scratchpad#0ca5",
+  "sema_stub": "0ca5",
   "data_schema": {
     "type": "object",
     "required": [
       "content",
-      "max_size"
+      "max_size",
+      "size_unit"
     ],
     "properties": {
       "content": {
@@ -38,7 +45,13 @@
       },
       "max_size": {
         "type": "integer",
-        "description": "Maximum allowed size in tokens"
+        "description": "Positive capacity counted in size_unit.",
+        "minimum": 1
+      },
+      "size_unit": {
+        "type": "string",
+        "description": "Unit and counting method for max_size, such as tokens under a named tokenizer, bytes or entries.",
+        "pattern": "\\S"
       },
       "owner_id": {
         "type": "string",

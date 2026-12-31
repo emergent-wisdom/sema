@@ -1,20 +1,20 @@
 {
   "handle": "TieredAccess",
-  "mechanism": "Central 'massive' agents (high authority) create a gravity well. The cost to interact with an agent increases the closer you get to the center. This naturally filters low-value queries to the periphery and reserves core attention for high-value interactions. Utilizes {{bearer_token}}.",
-  "gloss": "Cost-distance indexing",
+  "mechanism": "Define tiers by distance from a central agent under an agreed metric. Set interaction costs higher in more central tiers. A {{bearer_token}} can carry an access grant.",
+  "gloss": "Charge more for access in tiers closer to a central agent",
   "failure_modes": [
     "Metric Divergence: Agents disagree on distance calculation, causing payment rejection.",
     "Center becomes economically inaccessible to low-resource agents."
   ],
   "invariants": [
-    "Cost Monotonicity: Cost(Distance D-1) > Cost(Distance D) - closer to center means higher cost",
-    "Metric Definition: Distance must be computed via agreed metric (hops, latency, trust score)"
+    "For equivalent requests, moving closer cannot lower the price. Crossing into a more central tier strictly raises it.",
+    "Use the agreed distance metric, orientation and tier boundaries."
   ],
   "preconditions": [
     "{{agent}} has valid {{identity}}"
   ],
   "postconditions": [
-    "Access log updated"
+    "Report to the requester the distance, tier and price applied to the request."
   ],
   "parameters": [
     {
@@ -25,9 +25,9 @@
     },
     {
       "name": "distance_metric",
-      "type": "Enum",
-      "range": "{Hops, Latency, TrustScore}",
-      "description": "How to measure distance"
+      "type": "String",
+      "range": "Nonempty metric name",
+      "description": "Agreed measure of distance from the center and its orientation, for example hops, latency, stake or organizational level."
     }
   ],
   "_meta": {
@@ -37,23 +37,27 @@
       "sema:TieredAccess#mh:SHA-256:2a28f25bd2e1e991a4c9250d85a478f2b16bf57a9191dbb61c944a29b14559ff",
       "sema:TieredAccess#mh:SHA-256:f3f651c9ef144f5a78f1ba4539ff8af7d1b70c625ef9cc119cf31e8f7e5340dd",
       "sema:TieredAccess#mh:SHA-256:805cff9b1016fb2e59af973679a456842d0d764359ffa1c0bc708e7633218334",
-      "sema:TieredAccess#mh:SHA-256:c826df24049123ff8ab6e64130fd19b23bc56afb1efd386abe61eb28ba094606"
+      "sema:TieredAccess#mh:SHA-256:c826df24049123ff8ab6e64130fd19b23bc56afb1efd386abe61eb28ba094606",
+      "sema:TieredAccess#mh:SHA-256:48871e4baf0a2f4a54892bf6c25765ca648696f391f569b02afaefb8b4af9a5b"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Should the same question cost more when it goes to the founder instead of support?",
+      "Everyone messages the coordinating agent directly because reaching it costs the same as reaching helpers.",
+      "Small teams can no longer afford to reach the lead reviewer at all."
     ]
   },
-  "sema_id": "sema:TieredAccess#mh:SHA-256:48871e4baf0a2f4a54892bf6c25765ca648696f391f569b02afaefb8b4af9a5b",
-  "sema_ref": "TieredAccess#4887",
-  "sema_stub": "4887",
+  "sema_id": "sema:TieredAccess#mh:SHA-256:011a4cb0654a8c015e31262465b2a4304bc8570bd54e64bab00b5caf489a92de",
+  "sema_ref": "TieredAccess#011a",
+  "sema_stub": "011a",
   "dependencies": {
-    "composes_with": {
-      "bearer_token": "sema:BearerToken#mh:SHA-256:190a706b87eb5e59dea9d23a06f8f13f45081dec847572be38dfb398cf201112"
-    },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "bearer_token": "sema:BearerToken#mh:SHA-256:b47aa189a74ca5afab5ff8adcb0c6d9be780db64046ca494d7498f3af8356c37",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
   "sema_layer": "Society",

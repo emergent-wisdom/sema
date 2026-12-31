@@ -23,28 +23,34 @@
       }
     }
   },
-  "mechanism": "A multi-dimensional array of numbers. The space it indexes is the caller's \u2014 semantic embeddings, statistical samples, geometric coordinates \u2014 and the pattern fixes only that the values are numeric and ordered.",
-  "gloss": "Semantic position array",
+  "mechanism": "An ordered list of numbers and a corresponding list of dimension labels. The caller specifies the space or interpretation.",
+  "gloss": "Ordered numerical components with dimension labels",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "related": [
-      "sema:LatentAttachment#mh:SHA-256:ab684573c68d4eb05cab650f17e6970a22e65e7d989b53db3281422785fbfec4"
+      "LatentAttachment"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Vector#mh:SHA-256:8dacf45514d39fe2fd599b9752f8767acceffe63f4885fc8c53cf0c398809478"
+      "sema:Vector#mh:SHA-256:8dacf45514d39fe2fd599b9752f8767acceffe63f4885fc8c53cf0c398809478",
+      "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+    ],
+    "situations": [
+      "Which of these three numbers is the width, and which is the height?",
+      "Each embedding needs its list of numbers matched with what each position means.",
+      "The feature array has twelve values but only eleven column names."
     ]
   },
-  "sema_id": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993",
-  "sema_ref": "Vector#4268",
-  "sema_stub": "4268",
+  "sema_id": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c",
+  "sema_ref": "Vector#0d29",
+  "sema_stub": "0d29",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures",
   "invariants": [
-    "`dimensions` equals the length of `values`."
+    "The dimensions and values arrays have equal length. Each label names the component at the same index."
   ]
 }

@@ -1,20 +1,21 @@
 {
   "handle": "DemographicTransition",
-  "gloss": "Deaths fall first and births follow after a lag, so a population grows fast until both are low",
-  "mechanism": "In a population where births and deaths are both high, better food supply, sanitation and medicine lower deaths, especially of children. Births fall only later, often a generation or more after deaths, as families respond to more children surviving, to children's work becoming less valuable and their schooling more costly, and to changing ideas about family size. During the lag the population grows quickly and becomes younger; when births have fallen too, growth slows and the population ages. Population change driven by migration, and falls in births that do not follow a fall in deaths, are not instances.",
+  "gloss": "A fall in the death rate precedes a fall in the birth rate, temporarily increasing natural growth",
+  "mechanism": "In a population whose birth and death rates are usually high, the death rate first makes a lasting decline. During the lag the birth rate remains higher and natural increase rises. The birth rate later makes its own lasting decline and the gap narrows or reverses. Migration can change the total population independently.",
   "invariants": [
-    "Deaths fall in a population where births and deaths were both high.",
-    "Births fall after deaths, and during the lag births exceed deaths by more than before.",
-    "Growth slows once births have fallen."
+    "The death rate makes a lasting fall below the levels usual in an initial period of high birth and death rates.",
+    "The birth rate makes a lasting fall later. In the intervening period the birth rate exceeds the death rate and their difference is greater than before.",
+    "After the birth rate falls, the rate of natural increase is lower than during the lag."
   ],
   "failure_modes": [
     "Stages read as law: the sequence is assumed to run on a fixed timetable, when the lag's length and the level births settle at vary widely.",
     "Lag read as ignorance: high births during the lag are blamed on irrationality, when they can follow from what children are worth to families and the risks those families still face.",
-    "End assumed: births are assumed to settle at replacement, when they can fall well below it."
+    "End assumed: births are assumed to settle at replacement, when they can fall well below it.",
+    "A return to the usual death rate after an epidemic, famine or war is mistaken for the start of the sequence."
   ],
-  "sema_id": "sema:DemographicTransition#mh:SHA-256:6e31f50b19556b5b9d064d144b5d38ad11b5035daefc2c7d335a798f6f5e7023",
-  "sema_ref": "DemographicTransition#6e31",
-  "sema_stub": "6e31",
+  "sema_id": "sema:DemographicTransition#mh:SHA-256:a8c1696875773154930d9fd806701ed55f50bf2c77da436d5415deb85d4fb14b",
+  "sema_ref": "DemographicTransition#a8c1",
+  "sema_stub": "a8c1",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -27,6 +28,14 @@
     "related": [
       "MalthusianTrap",
       "Ripplelag"
+    ],
+    "supersedes": [
+      "sema:DemographicTransition#mh:SHA-256:6e31f50b19556b5b9d064d144b5d38ad11b5035daefc2c7d335a798f6f5e7023"
+    ],
+    "situations": [
+      "Why did families stay large for decades after fewer children were dying?",
+      "A population model needs to explain rapid growth after mortality drops but fertility stays high.",
+      "Deaths returned to normal after the famine, and someone called it a lasting population shift."
     ]
   }
 }

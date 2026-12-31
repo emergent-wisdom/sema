@@ -1,32 +1,37 @@
 {
   "handle": "Stigmergy",
-  "mechanism": "Agents MARK a shared environment with structured {{trace}}s instead of sending direct messages. Other agents SENSE traces and respond. Coordination emerges from accumulated trace patterns without any agent-to-agent communication. Persistence is either {{decay}} with reinforcement, or versioning \u2014 the scheme is declared, not assumed.",
-  "gloss": "Indirect coordination via environment modification (Ant Colony)",
+  "mechanism": "Agents mark a shared environment. Others sense marks in their local view and adjust their actions. Persistence can use {{decay}} with reinforcement, versioning or both. A {{trace}} can record the history of edits.",
+  "gloss": "Indirect coordination through marks left in a shared environment",
   "invariants": [
-    "Persistence scheme is declared: either {{decay}} with reinforcement, or versioning.",
-    "Locality: sensing is local to the agent's position.",
-    "No direct channel: coordination passes through the environment, never agent to agent."
+    "Marks remain in the medium after the act that made them. Identify the scheme that governs their persistence, including any reinforcement or versioning rules.",
+    "Sensing stays within the agent\u2019s declared local view of the medium.",
+    "Coordination for the declared interaction goes through the shared environment without direct messages."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:GhostTrail#mh:SHA-256:ec5b2ca0ee009f2aec90a8fb2cec9ee5feb29a1d98f20a7211d973b26a629e6a",
-      "sema:Signal#mh:SHA-256:30401098f53ba595e7f0c0e12b7b233d27cf170436a98f9f153016b7e5db9aa6"
+      "Signal"
     ],
     "ring": 0,
     "supersedes": [
       "sema:Stigmergy#mh:SHA-256:f624f79cc3860686d0278c28c17cfd0e746d8fb2300fa9590ba90f134fee82ed",
       "sema:Stigmergy#mh:SHA-256:628247a1fb4949ebc39836a911d14d0ea963da9cead204c76039ff7339f004af",
-      "sema:Stigmergy#mh:SHA-256:f4336a6aa0e65a271e259d979bc6d5ad84312f6ba85f1262d61504730ed5a1a8"
+      "sema:Stigmergy#mh:SHA-256:f4336a6aa0e65a271e259d979bc6d5ad84312f6ba85f1262d61504730ed5a1a8",
+      "sema:Stigmergy#mh:SHA-256:dd4f5a60a12b6dbe6e4a9a051189088dc0a73ef18b5ef4d9ecc361215e9551cb"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Hikers leave stone piles that guide later walkers they will never meet.",
+      "Agents could coordinate by leaving notes in a shared workspace instead of messaging each other.",
+      "Old markers left on the shared board keep sending people to finished work."
     ]
   },
-  "sema_id": "sema:Stigmergy#mh:SHA-256:dd4f5a60a12b6dbe6e4a9a051189088dc0a73ef18b5ef4d9ecc361215e9551cb",
-  "sema_ref": "Stigmergy#dd4f",
-  "sema_stub": "dd4f",
+  "sema_id": "sema:Stigmergy#mh:SHA-256:cb0519bef6a27f622c1346dca5a1a66607559daf716fba6bee75aa10af96f248",
+  "sema_ref": "Stigmergy#cb05",
+  "sema_stub": "cb05",
   "failure_modes": [
     "Trace pollution: too many traces, and the signal is lost among them.",
     "Namespace collision: unrelated agents mark the same medium and read each other's traces as their own.",
@@ -36,8 +41,8 @@
   ],
   "dependencies": {
     "references": {
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Society",

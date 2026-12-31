@@ -1,11 +1,11 @@
 {
   "handle": "FractalIntelligence",
-  "mechanism": "Expansion of cognitive capability through {{solver_decomposition}}: a concept (problem or task) is broken into contract-bound sub-concepts, each governed by the same five-surface Solver Contract (Manifest, Execute, Consult, Verify, Feedback) that governs the parent. A few {{agent}}s can assign solver roles to themselves and perform lightweight fractal intelligence for a specific problem \u2014 the resulting structure may persist as a reusable pattern that improves through use, or may be torn down at completion; both are legitimate modes. The unified {{system}} of scalable cognition uses {{reason}} to orchestrate fractal expansion within the {{universal_solver_tree}}. A {{problem_framer}} initiates by formulating a high-level {{strategy}} before assigning a {{polymorphic_solver}} to a {{task}}; the solver executes a {{recursion_dive}} to spawn child nodes, each applying {{specialize}} with {{localized_learning}}, while {{experience_sharding}} and {{synthesis}} preserve global coherence. {{state_snapshot}} provides crash recovery for persistent instances. {{marginal_value_rule}} governs recursion depth. On failure, {{reframe}} restructures the tree.",
-  "gloss": "Expansion of cognitive capability through recursive decomposition of concepts into contract-bounded sub-concepts",
+  "mechanism": "One or more {{agent}}s use {{solver_decomposition}} to split concepts into independently callable roles. A {{problem_framer}} sets the {{strategy}} for a {{task}}. A {{polymorphic_solver}} can {{reason}} within the {{system}} and use {{recursion_dive}} to create children in the {{universal_solver_tree}}. Children {{specialize}}. Use {{synthesis}} to combine results, {{reframe}} on a framing failure and {{localized_learning}} for attributable feedback. A persistent tree can use {{experience_sharding}} and {{state_snapshot}}. A temporary tree may finish with the task.",
+  "gloss": "A way to expand capability by recursively dividing concepts into sub-concepts handled by solvers that share a contract",
   "invariants": [
-    "Fractal Self-Similarity: The process at the Root is identical to the process at the Leaf.",
-    "Bounded Expansion: Recursion is limited by Economic constraints (Marginal Value).",
-    "Memory {{conservation}}: Specialization must not result in the loss of global context."
+    "Every node, including root and leaves, obeys the same five-surface {{solver}} contract. Expose Manifest and Execute, declare support for Consult, Verify and Feedback and honor each supported surface.",
+    "Apply {{marginal_value_rule}} before each expansion. Expand only an eligible branch within the remaining budget.",
+    "Keep the global task context recoverable across every specialization and available for synthesis. Preserve its constraints on delegated work and on any combined result offered as a solution."
   ],
   "signature": [
     "System(Reason)"
@@ -21,38 +21,47 @@
       "sema:FractalIntelligence#mh:SHA-256:22a03a3c350a73162e27b441004659f4540eaf1a7cb3a6ca01fce15c43af869c",
       "sema:FractalIntelligence#mh:SHA-256:5e3d18a6afd49bda9f9deecb2f6d739071dcd37fa33d86953aac1c430892a447",
       "sema:FractalIntelligence#mh:SHA-256:1dca30e836df7d12d623a804e0eb2aaa37a37bf5247ac0eb9a0c562f262ce67b",
-      "sema:FractalIntelligence#mh:SHA-256:27f78221851ad25557bc00476e1490f5c35f5c4d27a30deaf52e3c138d8c20c5"
+      "sema:FractalIntelligence#mh:SHA-256:27f78221851ad25557bc00476e1490f5c35f5c4d27a30deaf52e3c138d8c20c5",
+      "sema:FractalIntelligence#mh:SHA-256:77398a38a5c907b5e94cc5ec7919f6a198299f3397c5d580783da9cd1e8b3d77"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Planning the wedding splits into smaller plans, each splitting again, and all must fit together.",
+      "An assistant hands subproblems to helpers that can split them further and merge the answers.",
+      "Two sub-teams each solved their part correctly, but both spent the same money."
     ]
   },
-  "sema_id": "sema:FractalIntelligence#mh:SHA-256:77398a38a5c907b5e94cc5ec7919f6a198299f3397c5d580783da9cd1e8b3d77",
-  "sema_ref": "FractalIntelligence#7739",
-  "sema_stub": "7739",
+  "sema_id": "sema:FractalIntelligence#mh:SHA-256:e4eac7b43459d52560f891b6224b93f716a9f1983e8725c43973c4404b6266d5",
+  "sema_ref": "FractalIntelligence#e4ea",
+  "sema_stub": "e4ea",
+  "failure_modes": [
+    "Two locally valid results conflict when combined, for example by spending the same resource twice."
+  ],
   "dependencies": {
     "composes_with": {
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:661109205c507b2c26d683d091de7f8b782bf2d6c2e9192373b242a9b078ac71",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "problem_framer": "sema:ProblemFramer#mh:SHA-256:ad6b7fc1f14f2e26dd0d230f81382a2c602c365ebe4b9ad5fd390fb0c2d4c4fc",
-      "reason": "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:a86f17bad949a7a5405f04b4bc43a3e6be28c5c31e8328ccf178fa292719d754",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:ff4b4921d148c7672540eb0ec6201e5eed9b7c06b6442c6525399a856f121bfa",
-      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "problem_framer": "sema:ProblemFramer#mh:SHA-256:101e698d8a02f0e6b72362e6ed7a9d3b148e98c8a39c9719645a6fa9898a72b2",
+      "reason": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:1067380b04c86bc5884787941ddfc00ecdce9e47c8081432b202047d6b8645ee",
+      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:cf3eafa1b28c0e5e8bb458bc9856d2a1c1d38196f158a9544ab1fc8a640eeade",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:50ff836c2fc73c18fed683db6e3707a18525da22b100f3db23b6fd7604a8a85e",
-      "specialize": "sema:Specialize#mh:SHA-256:799d587f9e409c7f9fbf13f5dc83a2437068df8a0738f9bcfb910ee00c0c20a1",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "specialize": "sema:Specialize#mh:SHA-256:e4ac76bcd5a0a5ec23fc974a39391729811c03370cf8ffb870cbea215fb81418",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:dd7c7d25ee82ce3fefb45529e9d84777952f63d7e51cb9d9acc35c7ae8df7c14"
     }
   },
   "sema_layer": "Mind",

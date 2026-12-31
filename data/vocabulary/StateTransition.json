@@ -1,34 +1,40 @@
 {
   "handle": "StateTransition",
-  "mechanism": "Finite State Machine. A {{transition}} is defined as T: S x Event -> S. Only valid transitions allowed. Current {{state}} determines available actions.",
+  "mechanism": "A finite-state machine declares a relation between origin {{state}}, event and destination {{state}}. Each permitted move is a {{transition}} in that relation.",
   "gloss": "Explicit finite-state machine governance",
-  "sema_id": "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686",
-  "sema_ref": "StateTransition#bdc0",
-  "sema_stub": "bdc0",
+  "sema_id": "sema:StateTransition#mh:SHA-256:f1279f37ccca78d02cb015a4185b3c810ebcab946f89b0c26e0add55a86b41a8",
+  "sema_ref": "StateTransition#f127",
+  "sema_stub": "f127",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:StateTransition#mh:SHA-256:3737f955afcae13b398c1961722ee8511ea8f737aca133329938de5cfb91bb57",
-      "sema:StateTransition#mh:SHA-256:fa0a59735c22f83a00a12fd79576ebf5cf8609c6cf6206b2b01a15958911c3d2"
+      "sema:StateTransition#mh:SHA-256:fa0a59735c22f83a00a12fd79576ebf5cf8609c6cf6206b2b01a15958911c3d2",
+      "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Can an order go straight from unpaid to shipped, or must payment come first?",
+      "The workflow agent should refuse any status change not listed for the current stage.",
+      "A cancelled ticket was somehow reopened because nobody defined which moves were allowed."
     ]
   },
   "invariants": [
-    "Only declared transitions are permitted; an event with no transition from the current {{state}} is refused, not improvised.",
-    "The available actions are a function of the current {{state}} alone."
+    "Only declared transitions are permitted. An event with no declared transition from the current {{state}} is refused and leaves that {{state}} unchanged.",
+    "The current {{state}} determines which declared transitions start there. Any history that affects whether a move is allowed is part of that {{state}}."
   ],
   "failure_modes": [
-    "Undeclared event: an event arrives that the machine has no transition for, and a caller treats the refusal as a failure of the event rather than of the model.",
-    "Unreachable state: a state is declared with no transition leading to it."
+    "A legitimate event is missing from the model. The caller treats its refusal as proof that the event was invalid.",
+    "A declared state has no permitted path to it from any initial state."
   ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Infrastructure",

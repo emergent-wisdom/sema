@@ -1,33 +1,34 @@
 {
   "handle": "Cooldown",
-  "mechanism": "Minimum Interval Enforcement: After action A, enforce minimum delay D before A can repeat. Attempts during cooldown rejected or queued. Cooldown timer starts on action completion. Different actions can have different cooldowns. It acts as the enforcement mechanism for {{throttle}} policies, rejecting requests until the timer expires.",
+  "mechanism": "Start the timer when an action completes with the configured reset outcome. Reject or queue repeats of that action until the interval expires. A {{throttle}} can impose a separate rate cap.",
   "gloss": "Mandatory delay between repeated actions",
   "failure_modes": [
-    "Deadlock: Critical action needed during cooldown period, system stuck waiting."
+    "An urgent repeat is blocked until expiry.",
+    "Repeats begun before the first one completes, or released together at expiry, run with no gap between them."
   ],
   "invariants": [
-    "Action blocked until T_last + Duration",
+    "Block repetition until the last qualifying completion time plus duration.",
     "Timer is monotonic"
   ],
   "preconditions": [
-    "Action executed",
-    "Rate limit policy"
+    "A qualifying completion has occurred.",
+    "The action scope, duration and reset trigger are defined."
   ],
   "postconditions": [
-    "Ready state restored after delay"
+    "At expiry this timer permits repetition, subject to any other applicable controls."
   ],
   "parameters": [
     {
       "name": "duration",
       "type": "Duration",
-      "range": "[1s, 1h]",
+      "range": "positive durations",
       "description": "Mandatory wait period"
     },
     {
       "name": "reset_trigger",
       "type": "Enum",
       "range": "{Success, Failure, Any}",
-      "description": "What resets the cooldown"
+      "description": "Completion outcome that starts or restarts the timer"
     }
   ],
   "_meta": {
@@ -36,19 +37,25 @@
     "supersedes": [
       "sema:Cooldown#mh:SHA-256:0cde8197149b258f1e6126f179b30468c12cb5e35352fcd0a8ae0bce0823c8ac",
       "sema:Cooldown#mh:SHA-256:6f56ea214e52eab81c0592d4b17ed3da9dc6cbcf3a496a512088c9bc63006f3b",
-      "sema:Cooldown#mh:SHA-256:878c03997b0670f8f217d6f26b6d2a583d15bf11e702346b4e317827dc7cb687"
+      "sema:Cooldown#mh:SHA-256:878c03997b0670f8f217d6f26b6d2a583d15bf11e702346b4e317827dc7cb687",
+      "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "After taking this painkiller, I have to wait six hours before the next dose.",
+      "The button should ignore clicks for five seconds after each successful submission.",
+      "An urgent second alert was blocked because the last one went out a minute ago."
     ]
   },
-  "sema_id": "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df",
-  "sema_ref": "Cooldown#c288",
-  "sema_stub": "c288",
+  "sema_id": "sema:Cooldown#mh:SHA-256:ffee3941ed15f810f7716678ece16325616e372dfb5ae8d0b9e1d29387e06ce2",
+  "sema_ref": "Cooldown#ffee",
+  "sema_stub": "ffee",
   "dependencies": {
     "references": {
-      "throttle": "sema:Throttle#mh:SHA-256:dd626ad2479e5377339f44e77b61a0264591ed21a906556f020fccb98450fe55"
+      "throttle": "sema:Throttle#mh:SHA-256:a3ec77de55f8c9db99efd0fdb866f5659f03204a5dc90fbdda56189eba6fd8df"
     }
   },
   "sema_layer": "Infrastructure",

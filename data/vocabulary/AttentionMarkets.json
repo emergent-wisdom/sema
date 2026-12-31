@@ -1,24 +1,25 @@
 {
   "handle": "AttentionMarkets",
-  "mechanism": "Agents bid for priority in message queues. High-stakes messages pay to jump the line; spam is priced out by congestion pricing. Queue manager runs continuous auction: incoming {{signal}}s include a {{value}} bid, manager sorts by bid/urgency ratio, losers wait or increase bid. Price discovery via second-price auction prevents overpayment. Revenue redistributed to queue participants or burned. It instantiates the {{continuous_resource_auction}} mechanism to continuously price bandwidth availability based on network congestion.",
-  "gloss": "Pricing bandwidth to filter spam",
+  "mechanism": "Sources bid in comparable {{value}} units for processing capacity. Use a {{continuous_resource_auction}} to set a price from demand and rank eligible {{signal}}s by bid within each declared priority class. Allocate available slots under the stated tie and payment rules.",
+  "gloss": "Allocate scarce attention by a congestion-sensitive auction",
   "failure_modes": [
     "Plutocratic Blockage: Wealthy agents monopolize bandwidth, silencing critical low-budget signals (e.g., emergency alerts).",
     "Starvation: Low-value signals never clear the queue during high congestion."
   ],
   "invariants": [
-    "Attention supply is rivalrous (Bandwidth < Demand).",
-    "Price reflects aggregate demand (Congestion Pricing).",
-    "Bid Monotonicity: Higher bid guarantees strictly better or equal placement.",
-    "Clearing: Messages with Bid < CurrentPrice are dropped or buffered."
+    "Allocate at most the available processing capacity per tick.",
+    "Set the price from current demand and capacity. With capacity and pricing rules fixed, added eligible demand never lowers it.",
+    "Within the same tick and priority class, holding other criteria fixed, a higher bid gets at least as good a rank.",
+    "Drop or buffer bids below the current price.",
+    "For the quantity and unit covered by a bid, charge no more than the amount bid."
   ],
   "preconditions": [
     "Limited processing bandwidth",
     "Multiple information sources",
-    "Liquid currency for bidding"
+    "Sources can bid in agreed units."
   ],
   "postconditions": [
-    "Resources allocated to highest-bid signals",
+    "Allocate available slots to eligible bids in priority order, or leave them vacant when no bid clears.",
     "Market price established for current tick"
   ],
   "_meta": {
@@ -28,23 +29,29 @@
       "sema:AttentionMarkets#mh:SHA-256:923679ce8222a914dc75a55824b91d403220b0b3f8943cf0d0d9fc0512c0d20b",
       "sema:AttentionMarkets#mh:SHA-256:45c58856dcc5f1dd258552665a7a9a7c16ee4792d43085bb698223de0494daba",
       "sema:AttentionMarkets#mh:SHA-256:faf81f5f0d5d6d9bf0b6ac33732c08fb90d5574d168377c5c908295f978fcf13",
-      "sema:AttentionMarkets#mh:SHA-256:787e196833bbf6e6f914b37f1097fe555e6d4197a71afe9de60a6772cc41e593"
+      "sema:AttentionMarkets#mh:SHA-256:787e196833bbf6e6f914b37f1097fe555e6d4197a71afe9de60a6772cc41e593",
+      "sema:AttentionMarkets#mh:SHA-256:3b445d35c4faa9f68a66f23068ba3dfa57c12553d72a80d57f1334e350da10fb"
     ],
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "My inbox is overloaded, and senders should pay more when I'm busiest.",
+      "Hundreds of agents compete to have messages processed, with prices rising under congestion.",
+      "Rich senders outbid everyone, and an urgent low-budget alert was never read."
     ]
   },
-  "sema_id": "sema:AttentionMarkets#mh:SHA-256:3b445d35c4faa9f68a66f23068ba3dfa57c12553d72a80d57f1334e350da10fb",
-  "sema_ref": "AttentionMarkets#3b44",
-  "sema_stub": "3b44",
+  "sema_id": "sema:AttentionMarkets#mh:SHA-256:61d061eab616ba4e12f4922617d2c892fe717189383f422fb6db08ebf58f26ab",
+  "sema_ref": "AttentionMarkets#61d0",
+  "sema_stub": "61d0",
   "dependencies": {
     "composes_with": {
-      "continuous_resource_auction": "sema:ContinuousResourceAuction#mh:SHA-256:c725833053eec6c59a6e1cc307abb8176a0efe407e512bf718cf0f1e60a66815"
+      "continuous_resource_auction": "sema:ContinuousResourceAuction#mh:SHA-256:62d7a69876f1a3c88d445cc2c22216f1e1650524ffa4bdf82728188f93815854"
     },
     "references": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Society",

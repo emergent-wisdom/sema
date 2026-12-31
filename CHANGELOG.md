@@ -8,7 +8,184 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ---
 
-## [Unreleased]
+## [0.12.0] - 2026-12-31
+
+Before upgrading, [save the definitions behind existing agreements](docs/guides/bootstrap-review.md#recover-a-decision-made-with-0110).
+Of the 617 words in 0.11.0, 599 have new IDs. The other 18 keep theirs.
+
+### Added
+
+The [Rattle peer](rattle/README.md) can exchange Claims and signed readings
+with Rust on x86-64 Linux with AVX2. Both agents include the same 643 words,
+184 workflow descriptions, clause reviews and 816 experimental Claims.
+The Rattle compiler checked 1,000 predicates, including the 173 additional
+Claims functions, and the three functions that govern the effect gate.
+Two builds produced 270 matching outputs. Rust and Rattle agreed on all
+26,363 replays of the 877 links between words and Claims.
+
+The separate [Claims library](libraries/claims/) has 816 typed questions and
+877 reviewed links to 643 Bootstrap words. A word can have multiple claims
+and a claim can apply to several words. The [Claims manual](docs/manuals/claims.md)
+explains when to use a result, when to ask for evidence and how to add a
+claim without changing a word. Run `./sema --library claims demo`.
+
+In the native `./sema demo` one agent receives a copy of `ObjectionWindow`
+with a sentence missing. The copy still carries the agreed ID, but its text
+gives a different one. The receiver finds the original in its own library.
+`./sema demo library` compares all 643 words and their rules between two
+agents. `./sema demo fourth-clamp` shows two agents exchanging signed
+observations. The
+[claim tools](docs/guides/signed-evidence.md) verify individual sources and
+recompute the inputs to `EffectBarrier`.
+
+The [spending cap example](examples/spending-cap/README.md) puts the contracts
+of two Rattle programs on cards. Both agents hold the same word, but one reads
+the cap as a limit on each payment and would pay twice the limit. They compare
+contracts first and the payment stops. It uses only `sema_mint` and
+`sema_handshake`, so it also runs on 0.11.0.
+
+Bootstrap now has 643 patterns. Three additions cover unaided reading, evaluating an aid and
+ordering dependent decisions. A further 22 include `TargetBinding` and
+`EffectBarrier`, which the [Rust demo](rust/README.md) uses to catch a
+wrong destination and a missing confirmation. The 26th addition,
+`ObjectionWindow`, distinguishes a standing rule for objections from a vote.
+
+The [design manual](docs/manuals/vocabulary-design.md) explains the new
+patterns. The [Agent Skills companion](docs/manuals/agent-skills.md)
+covers 184 optional workflows with separate identities. Each library has
+[Rattle checks](verification/rattle/README.md) with examples and explicit
+limits on what passing establishes.
+
+Rust, Rattle and Python expose [clause coverage](verification/rattle/README.md#clause-coverage)
+for all 643 Bootstrap cards and 184 Agent Skills through the CLI and the `sema_coverage` MCP tool.
+Each review identifies checked, partial and unchecked clauses and links to
+dependency reviews. Native check results show which direct dependencies ran
+separately in the same batch. Reviews leave card IDs and rule digests intact.
+
+### Changed
+
+Rust is the primary agent in the checkout. The Claude Code plugin still
+starts the Python server, now in the plugin's own version, so the skill and
+the server come from the same release. Use Python for existing SQLite
+workspaces, the web service and publishing.
+
+An ID from an older version of a word now gets its own answer. Rust, Rattle
+and Python still stop, name the current full ID and ask for the original card
+or a new agreement. Before, such an ID got the same answer as one that never
+existed. This works for every ID published since 0.3.0. Many IDs from before
+that still count as unknown. The explanation comes from `_meta.supersedes`
+and never changes a verdict. The web viewer shows it too. In Rust and Rattle
+`sema_resolve` also accepts a card ID as `handle`, as the Python server does.
+
+Claims are optional over MCP. Rust and Rattle offer `sema_claims` and
+`sema_replay_claim` only when an operator starts them with
+`mcp --with-claims`. The Claims commands on the command line need no option.
+
+The [MIT License](LICENSE) now covers Sema's language, Bootstrap library,
+code, Rattle rules and first-party documentation. Bootstrap releases
+include the MIT license alongside the archive. The [paper](paper/LICENSE)
+remains under CC BY 4.0. Earlier releases retain their terms. See
+[earlier contributions](CONTRIBUTING.md#earlier-contributions).
+
+After a [manual review](docs/guides/bootstrap-review.md) of the whole
+vocabulary, some words changed ID solely because a word they use changed.
+Check the exact references and renegotiate affected contexts. A strict
+catalog comparison with the old edition halts. The [profile history](verification/rattle/profile-revisions.jsonl)
+records revisions to each primary rule. The [Claims review](docs/guides/claims-review.md)
+explains how to recheck a binding and reconstruct changed inputs.
+
+Rust and Rattle check the Draft 7 constraints used by the 120 Bootstrap data schemas.
+Python and Rust reject links listing the same dependency as a related
+word even when one uses a full ID or a short reference.
+
+A few answers changed for existing Python users:
+
+- Property names and literal values in a `data_schema` must be written the way
+  the hash reads them: in Unicode NFC, with single spaces and no line breaks.
+  Such a card is refused until it is. Its ID stays the same when you correct it.
+  `title`, `description` and `$comment` can run over several lines.
+- `sema_mint` now makes the checks of `sema_validate`. Each link needs the
+  current ID of its word, and a word can't build on a higher layer. If the
+  handle exists, the answer names the ID that the new card replaced.
+- `sema_validate` refuses a card whose `sema_id` doesn't fit its text.
+- `sema_lookup` with a reference and `/api/patterns/{id}/source` return the
+  stored card with full IDs. A reference to another version is an error, over
+  HTTP with status 409.
+- The answer to an older ID gives the current one in `full_sema_id`. It has no
+  `your_hash`, `canonical_hash` or `canonical_ref`.
+- A handshake on one word halts if `your_scheme` is anything but `mh:SHA-256`.
+- A search with a card ID checks that ID. A blank search finds nothing. Use
+  `sema_tree` to list the words of a layer or category.
+- `sema_resolve` stops if a linked word is missing or is another version than
+  the card names.
+
+The compact graph bundled with Python now tracks all 643 words and 1,556
+dependency and specialization links. The vocabulary workflow checks it
+against the exports.
+
+### Fixed
+
+`CostBreakdownTest` checks both measurement counts against the declared
+inventory. `FailureTrace` and `Strategy` flag an unverified specification
+version and missing per-goal evidence as partial coverage. Release metadata
+checks report drift without rewriting files.
+
+`sema pull` now drops an inherited link when it duplicates a dependency.
+A stale local link could block the entire upgrade. `--dry-run` distinguishes
+metadata edits from unchanged cards. Python can also reopen published
+Bootstrap archives and installations from 0.5.0 through 0.11.0 despite
+three redundant navigation hints in those editions, and the libraries that
+others built from them. Such a database can also be the source of a pull. Pull
+now identifies local cautions and related links that differ from upstream, including on cards
+whose hashes match. The CLI and MCP reports give the affected handles without
+copying the notes.
+See the [upgrade instructions](docs/guides/bootstrap-review.md#upgrade-from-0110).
+
+`sema pull` tells you more before and after it writes. It names the words that
+you wrote or changed and that an upstream word of the same name replaces, your
+words that get a new ID, and words that an older source takes back. It also names
+your words that now build on a word in a higher layer, and those whose ID didn't
+belong to their text. If one of your words `extends` a changed word, the refusal
+lists the steps that keep it. All writes of a pull are now one transaction. A pull
+that fails, is stopped with Ctrl+C or is killed changes nothing. Before, it could
+hang or leave half of the changes, and a word that another program added or changed
+meanwhile could be lost or get a wrong ID. Undoing a pull keeps a copy of the
+present state, with every word that you added since, and works when the database is
+missing or damaged. Neither starts while the other runs. A source file that doesn't
+exist and a write-protected database are refused at the start. An upstream word
+whose stored links were lost is restored even if its ID looks right.
+
+A copy that a pull leaves, such as `my.db.undone`, keeps its whole name when you
+open it with `sema use`. Before, it was called `my.db`, and `sema use my.db` then
+opened the copy instead of the database.
+
+`sema build --preset full` made a damaged database if the log of a removed one lay
+beside it. It no longer reads that log.
+
+`sema apply --remove NAME --add NAME.json` replaced a word but deleted the
+links that other words had to it. It now keeps them. `sema apply` also names the
+links that it moves to the current version of a word. A run that fails or is
+stopped now changes nothing. Before, a word that it had already removed was lost.
+Its checks also see what another program has just written, and so do those of
+`sema_mint`. A word minted during a pull could put old texts back or get a wrong ID.
+`sema categorize` stops if the library changed after it read the card.
+A card made from another word no longer fails because it still carries that
+word's ID.
+
+A card with an empty or null `dependencies` field keeps the ID that it was given. A
+handle with a space or line break at its edge is refused, because it stopped the
+roots of the whole library. A refused write no longer locks the database until
+the server restarts.
+
+`sema serve` shows documents only from a checkout of Sema. An installed copy also
+offered the Markdown files of the project it was started in. The page can switch
+databases only when it is opened under a local name such as `localhost`. A card
+without a gloss no longer breaks the word list. From a checkout, `sema serve`
+now says that the page has to be built first instead of opening an old one.
+
+The tables of the [design challenge](experiments/sema_design_challenge/README.md)
+count all fifteen recorded sessions. They said that the design made without Sema
+was rejected, but that session ended with an approval.
 
 ## [0.11.0] - 2026-11-17
 

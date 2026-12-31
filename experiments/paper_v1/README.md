@@ -1,14 +1,19 @@
 # Paper v1 Experiment Artifacts
 
-This directory contains the vocabulary database used for the experiments
-reported in the paper "Sema: When the Hash Is the Word."
+This directory contains the vocabulary database behind the first version of
+the paper "Sema: When the Hash Is the Word."
 
 ## Files
 
 - `taxonomy_v1.db` — The 450-pattern vocabulary (SQLite) against which
-  all experiments in Section 6 were run: hash stability, semantic
+  the first version's experiments were run: hash stability, semantic
   embedding analysis, token compression, Babel test, and multi-agent
   demonstration.
+
+The present paper measures hash stability, embeddings and token compression
+again, on the current library. Only its account of the
+[multi-agent sessions](../sema_design_challenge/README.md) still goes back to
+these definitions.
 
 ## Why a separate DB?
 
@@ -20,10 +25,12 @@ The main vocabulary (`data/taxonomy.db`) was subsequently improved:
 - Category assignments reviewed (Bid remains Society/Economics)
 
 These changes cascade through the Merkle DAG, changing 75% of pattern
-hashes. The experiment results in the paper correspond to the v1 hashes
+hashes. The results of the first version correspond to the v1 hashes
 in this DB, not the current vocabulary.
 
-To reproduce paper experiments, use this DB:
+To look at a word as it was then, use this DB:
 ```bash
-sema serve --db experiments/paper_v1/taxonomy_v1.db
+SEMA_DB_PATH=experiments/paper_v1/taxonomy_v1.db sema show StateLock
 ```
+`sema search` works the same way. `sema skeleton` adds two columns to a
+database of this age, so give it a copy.

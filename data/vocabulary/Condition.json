@@ -23,13 +23,13 @@
       }
     }
   },
-  "mechanism": "A marker interface (Trait). Patterns implementing 'Condition' MUST provide an evaluation logic that returns a strict Boolean (True/False) based on provided context.",
+  "mechanism": "A marker interface for evaluating a predicate in a given context. A successful evaluation returns a Boolean value. Report an evaluation error separately.",
   "gloss": "Interface for patterns that evaluate to a boolean truth-value",
   "failure_modes": [
     "Ambiguity: Returning 'Maybe' or probabilistic float where Boolean is required."
   ],
   "invariants": [
-    "Boolean Output: Result must be binary.",
+    "Return True or False on success. An evaluation error establishes neither value.",
     "Decidability: Must always return a value (or error), never hang."
   ],
   "_meta": {
@@ -38,11 +38,19 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+    ],
+    "situations": [
+      "Is the soil dry enough right now for the sprinkler to run?",
+      "The feature flag needs a test that comes out yes or no for each user.",
+      "The guard clause returned 0.7 when the code needed a plain yes or no."
     ]
   },
-  "sema_id": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-  "sema_ref": "Condition#b480",
-  "sema_stub": "b480",
+  "sema_id": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+  "sema_ref": "Condition#db25",
+  "sema_stub": "db25",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

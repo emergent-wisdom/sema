@@ -1,20 +1,20 @@
 {
   "handle": "AnalogyBridge",
-  "mechanism": "To solve a novel {{problem}}, the {{agent}} uses {{latent_attachment}} to search its embedding space for a structural analogy in a different domain (e.g., 'This architecture problem is like an ant colony'). It maps the {{solution}} from the source domain to the target domain. The result is a mapping from source onto target, not a fusion of the two \u2014 fusing them into a third concept is a different operation, `ConceptBlend`.",
+  "mechanism": "For a novel {{problem}}, the {{agent}} seeks a structural analogy in another domain, optionally through {{latent_attachment}}. Map the source {{solution}} to the target by the relations it depends on. Keep source and target distinct.",
   "gloss": "Mapping to known solutions",
   "failure_modes": [
     "False analogy (mapping superficial similarities)."
   ],
   "invariants": [
-    "The mapping pairs relations with relations; shared object attributes are not evidence of analogy.",
+    "Map relations to relations. Shared object attributes alone do not establish the analogy.",
     "Every relation the transferred {{solution}} depends on is paired with a relation in the target.",
     "The correspondence is written down, relation by relation."
   ],
   "preconditions": [
-    "A searchable body of past {{solution}}s in other domains"
+    "At least one known {{solution}} from another domain is available."
   ],
   "postconditions": [
-    "Inference transferred"
+    "An inference is transferred to the target. Whether it holds there needs evidence beyond the written mapping."
   ],
   "_meta": {
     "tier": 1,
@@ -22,25 +22,31 @@
     "supersedes": [
       "sema:AnalogyBridge#mh:SHA-256:bff72aff9bf79cea5090f67c99e353f967ccbd4a0069173748a043efc6ab14ef",
       "sema:AnalogyBridge#mh:SHA-256:31ef9513c732f2ce013404c38449ddeda5a7d406cf906322faaea0e10b3bd83f",
-      "sema:AnalogyBridge#mh:SHA-256:19ca8985125c0763648986dace3b85d15138e46a05819dec683a651c461ef0bf"
+      "sema:AnalogyBridge#mh:SHA-256:19ca8985125c0763648986dace3b85d15138e46a05819dec683a651c461ef0bf",
+      "sema:AnalogyBridge#mh:SHA-256:cf62f5ead4f1aaa93a26feb06a9546035a93d1103cca1fccb1d4de5f08babc4a"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "Analogysnap#7e95"
+      "Analogysnap"
+    ],
+    "situations": [
+      "Could the way ants find food help us design delivery routes?",
+      "An agent stuck on network congestion borrows a fix from how road traffic is managed.",
+      "The company was compared to a family, but the resemblance was only superficial."
     ]
   },
-  "sema_id": "sema:AnalogyBridge#mh:SHA-256:cf62f5ead4f1aaa93a26feb06a9546035a93d1103cca1fccb1d4de5f08babc4a",
-  "sema_ref": "AnalogyBridge#cf62",
-  "sema_stub": "cf62",
+  "sema_id": "sema:AnalogyBridge#mh:SHA-256:33c84d0eeeeeb6f3c8c9961aa12c8c8a1c09d5e3b863bcfc4a48472986b57185",
+  "sema_ref": "AnalogyBridge#33c8",
+  "sema_stub": "33c8",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:992d55f53109cbc5050a8ed96afe91121a85a664c6178ad136358e792ecbfa20",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "latent_attachment": "sema:LatentAttachment#mh:SHA-256:85e6d9583764c4bab89119373f3c31ae33c1adc6806938f915ece0546084d7d4",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "sema_layer": "Mind",

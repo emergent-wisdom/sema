@@ -1,13 +1,13 @@
 {
   "handle": "AcceptSpec",
-  "mechanism": "A strict, typed {{spec}} defining non-compensatory {{criteria}} and {{constraint}}s at solver boundaries. Each criterion is declared individually and carries a reframing hint for the FrameError emitted if it rejects. AcceptSpec is a Noun \u2014 it describes the contract. The active Verify surface of a Solver consumes the AcceptSpec, evaluates it against a Result, and yields either a Solution (on non-compensatory success) or a FrameError (on failure, carrying the specific rejecting gate and its reframing hint). A single AcceptSpec may be evaluated by multiple Verify surfaces. High quality in one dimension cannot compensate for failure in another.",
-  "gloss": "Non-compensatory acceptance contract; consumer Verify yields Solution or FrameError",
+  "mechanism": "A typed {{spec}} with individual {{criteria}}, their reframing hints and the {{constraint}}s a result must meet. A rejection identifies the failed criterion and its hint, the unmet constraint or the schema mismatch. The consuming procedure selects the response. A solver can report a framing failure when a new approach is needed.",
+  "gloss": "Non-compensatory acceptance contract in which every criterion must pass",
   "failure_modes": [
     "Over-constraining: Setting specs so tight that no solution can pass (Deadlock).",
     "Spec Drift: The spec does not accurately reflect the true goal."
   ],
   "invariants": [
-    "Non-Compensatory: Score(A) = 0 if any(Criterion) == Fail",
+    "Accept only a result that passes every criterion and meets every constraint. Any failure rejects the result and sets any acceptance score to zero. Report an undecided criterion or constraint as such and withhold acceptance.",
     "Typed Output: Result must match schema, not free text"
   ],
   "parameters": [
@@ -21,7 +21,7 @@
       "name": "timeout",
       "type": "Duration",
       "range": "unspecified",
-      "description": "How long evaluation may run before yielding."
+      "description": "How long evaluation may run. A criterion without a finding at the limit is undecided."
     }
   ],
   "_meta": {
@@ -30,11 +30,17 @@
     "supersedes": [
       "sema:AcceptSpec#mh:SHA-256:70ddc45d00abda5ec5b7475b080d252f01c3db589490498563621665444293f1",
       "sema:AcceptSpec#mh:SHA-256:c1565bf022e5596a447f7c9d9687ac3cbf1e6960f871be16f386eec02b5df2c4",
-      "sema:AcceptSpec#mh:SHA-256:a72492b72aac16bd5598ec5bfb9e0dffd7a53039c3217105996fa5cf062568f5"
+      "sema:AcceptSpec#mh:SHA-256:a72492b72aac16bd5598ec5bfb9e0dffd7a53039c3217105996fa5cf062568f5",
+      "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "The rental is cheap and sunny, but failing the no-mold requirement alone should sink it.",
+      "The generated report scored 95 percent overall yet missed one mandatory field. Does it still ship?",
+      "Our release checklist is so strict that no build could ever pass every item."
     ]
   },
   "data_schema": {
@@ -47,37 +53,93 @@
         "type": "array",
         "items": {
           "type": "object",
+          "required": [
+            "name",
+            "rule",
+            "reframing_hint"
+          ],
           "properties": {
             "name": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reframing_hint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
             },
             "threshold": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Minimum acceptable score for this criterion"
+              "description": "Comparison value or set in the metric domain"
             },
             "comparator": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "<",
+                "<=",
+                "=",
+                ">=",
+                ">",
+                "in",
+                "not_in"
+              ],
+              "description": "How to compare against threshold"
             }
+          },
+          "dependencies": {
+            "metric": [
+              "threshold",
+              "comparator"
+            ],
+            "threshold": [
+              "metric",
+              "comparator"
+            ],
+            "comparator": [
+              "metric",
+              "threshold"
+            ]
           }
         },
-        "description": "Non-compensatory acceptance criteria"
+        "description": "Non-compensatory acceptance criteria",
+        "minItems": 1
       },
-      "timeout": {
-        "type": "string",
-        "description": "Max validation wait time"
+      "constraints": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "description": "Further constraints the result must meet, each as binding as a criterion"
+      },
+      "result_schema": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          {
+            "type": "object"
+          }
+        ],
+        "description": "Schema the result must match, or a reference to it. The consuming procedure may supply it when this field is absent."
       }
     }
   },
-  "sema_id": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-  "sema_ref": "AcceptSpec#37fa",
-  "sema_stub": "37fa",
+  "sema_id": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+  "sema_ref": "AcceptSpec#6b7d",
+  "sema_stub": "6b7d",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52"
     }
   },
   "sema_layer": "Infrastructure",

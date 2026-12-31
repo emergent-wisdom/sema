@@ -1,19 +1,19 @@
 {
   "handle": "AntifragileInversion",
-  "mechanism": "A design pattern that inverts the relationship with a stressor. If {{variable}} X causes harm, the {{agent}} redesigns the {{system}} such that {{variable}} X is the input fuel. It mathematically reverses the sign of the exposure {{vector}}. It systematically applies {{reframe}} to the {{system}}'s causal graph, identifying edges where the sign of the relationship between stress and utility can be flipped.",
-  "gloss": "Converting volatility into fuel",
+  "mechanism": "An {{agent}} applies {{reframe}} to the causal path from a stressor {{variable}} to a {{system}} outcome. Redesign the path to use that stressor as an input. In each design, find the stressor's net effect by comparing outcomes with and without the exposure. Compare the two effects under the same stated exposure, period and utility measure.",
+  "gloss": "Redesign a system to benefit from a previously harmful stressor",
   "failure_modes": [
     "Fragility to stability ({{system}} starves without shocks)."
   ],
   "invariants": [
-    "Causal Inversion: The stressor is a required input, not a tolerated noise",
-    "Convexity: Gain(Shock) > Loss(Shock)"
+    "The stressor is an input to the new benefit-producing mechanism.",
+    "For the claimed exposure, the revised design does better with the stressor than without it on the same utility basis, after counting the stressor's costs."
   ],
   "preconditions": [
-    "Stressor is unavoidable"
+    "The specified exposure has a negative net effect in the original design."
   ],
   "postconditions": [
-    "{{system}} utility correlates positively with Stressor"
+    "Report the demonstrated reversal and its conditions or record that the proposed redesign has yet to demonstrate it."
   ],
   "_meta": {
     "tier": 1,
@@ -21,23 +21,28 @@
     "supersedes": [
       "sema:AntifragileInversion#mh:SHA-256:6b0e65ef31a30941d43dd6af0708868326615ff610b5425aed564b306aae304c",
       "sema:AntifragileInversion#mh:SHA-256:4d9e5201408d8057a26ec058a417233254d2e2873628c19a86bb97fe5de62fcc",
-      "sema:AntifragileInversion#mh:SHA-256:fad1f667d578d2590f3705a4160c300d9ba4f894e46771b3c587a217345c4f4b"
+      "sema:AntifragileInversion#mh:SHA-256:fad1f667d578d2590f3705a4160c300d9ba4f894e46771b3c587a217345c4f4b",
+      "sema:AntifragileInversion#mh:SHA-256:a56be34ec0d2ab0462c3513a97c2849fe48f819b5d739510500dbf17eaeaaa7a"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Could customer complaints that used to hurt us become what makes the service better?",
+      "Each attack on the model should leave it stronger than if never attacked.",
+      "We only learned to survive outages, yet called it benefiting from them."
     ]
   },
-  "sema_id": "sema:AntifragileInversion#mh:SHA-256:a56be34ec0d2ab0462c3513a97c2849fe48f819b5d739510500dbf17eaeaaa7a",
-  "sema_ref": "AntifragileInversion#a56b",
-  "sema_stub": "a56b",
+  "sema_id": "sema:AntifragileInversion#mh:SHA-256:0fef61066c5bc53e991dbd287304cd2af73b4d4be21bea7dd3434cd7d1cc98c2",
+  "sema_ref": "AntifragileInversion#0fef",
+  "sema_stub": "0fef",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "variable": "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7",
-      "vector": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "variable": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18"
     }
   },
   "sema_layer": "Mind",

@@ -2,7 +2,7 @@
 
 Fills coverage gaps for:
 - Per-pattern `sema_handshake` paths not covered by the vocab-root PR
-  (unknown handle, embedded ref stub, your_hash + ref_stub precedence)
+  (unknown handle, embedded ref stub, conflicting supplied identities)
 - `_compute_context_hash` algorithm — determinism, order-independence,
   digest length, empty set
 - `sema_propose_context` + `sema_verify_context` end-to-end (matching,
@@ -15,7 +15,7 @@ import hashlib
 import json
 
 from sema.core.actions import _compute_context_hash
-from sema.core.hashing import CATALOG_ROOT_SCHEME
+from sema.core.hashing import CATALOG_ROOT_SCHEME, generate_sema_hash
 
 # ───── Stub registry shared by the MCP-level tests ───────────────────────────
 
@@ -43,15 +43,6 @@ def _install_stub(mcp_server, registry: dict) -> "_StubRegistry":
     return stub
 
 
-def _patched_get_pattern(registry: dict):
-    """Simulate `RegistryManager.get_pattern`, which both context tools use."""
-
-    def get(handle: str):
-        return registry.get(handle)
-
-    return get
-
-
 # ───── Per-pattern handshake: gaps from the vocab-root PR ────────────────────
 
 
@@ -61,18 +52,19 @@ class TestHandshakePatternGaps:
 
         self.mcp_server = mcp_server
         self._real = mcp_server.REGISTRY_MGR
-        _install_stub(
-            mcp_server,
-            {
-                "Alpha": {
-                    "sema_stub": "aaaa",
-                    "sema_ref": "Alpha#aaaa",
-                    "sema_id": "sema:Alpha#mh:SHA-256:" + ("a" * 64),
-                    "invariants": ["must-be-atomic"],
-                    "tier": 1,
-                }
-            },
+        card = {
+            "handle": "Alpha",
+            "mechanism": "Commit the change in one step.",
+            "invariants": ["must-be-atomic"],
+            "tier": 1,
+        }
+        self.digest = generate_sema_hash(card)
+        card.update(
+            sema_id=self.digest["full_id"],
+            sema_ref=self.digest["reference"],
+            sema_stub=self.digest["stub"],
         )
+        _install_stub(mcp_server, {"Alpha": card})
 
     def teardown_method(self):
         self.mcp_server.REGISTRY_MGR = self._real
@@ -85,28 +77,24 @@ class TestHandshakePatternGaps:
         assert "Cannot coordinate" in r["action"]
 
     def test_embedded_ref_stub_is_honored(self):
-        """`sema_handshake(ref="Alpha#aaaa")` with no your_hash should PROCEED.
-
-        The code at mcp/server.py:503 does `compare_hash = your_hash or ref_stub`,
-        so the stub embedded in the ref becomes the comparison value.
-        """
-        r = json.loads(self.mcp_server.sema_handshake(ref="Alpha#aaaa"))
+        """A cooperative handshake can use the prefix embedded in the reference."""
+        r = json.loads(self.mcp_server.sema_handshake(ref=self.digest["reference"]))
         assert r["verdict"] == "PROCEED"
+        assert r["assurance"] == "prefix"
+        assert "Safe to coordinate" not in r["message"]
         assert r["handle"] == "Alpha"
 
         # Wrong embedded stub → HALT
         r = json.loads(self.mcp_server.sema_handshake(ref="Alpha#zzzz"))
         assert r["verdict"] == "HALT"
         assert r["your_hash"] == "zzzz"
-        assert r["canonical_hash"] == "aaaa"
+        assert r["canonical_hash"] == self.digest["stub"]
 
-    def test_your_hash_wins_over_ref_stub(self):
-        """If both an embedded ref_stub AND your_hash are provided, your_hash
-        is preferred. Code: `compare_hash = your_hash or ref_stub`.
-        """
-        # ref has wrong stub, but your_hash is correct → PROCEED
-        r = json.loads(self.mcp_server.sema_handshake(ref="Alpha#zzzz", your_hash="aaaa"))
-        assert r["verdict"] == "PROCEED"
+    def test_separate_digest_must_agree_with_the_reference(self):
+        """A supplied digest may complete a prefix but cannot replace a different pin."""
+        for ref, expected in ((self.digest["reference"], "PROCEED"), ("Alpha#zzzz", "HALT")):
+            response = self.mcp_server.sema_handshake(ref=ref, your_hash=self.digest["hash"])
+            assert json.loads(response)["verdict"] == expected
 
 
 # ───── Algorithm: _compute_context_hash ──────────────────────────────────────
@@ -210,31 +198,17 @@ class TestContextNegotiation:
         self.mcp_server = mcp_server
         self._real = mcp_server.REGISTRY_MGR
 
-        # Three patterns with distinct mechanisms so hashes differ
-        registry = {
-            "Gate": {
-                "mechanism": "gate-mech",
-                "gloss": "allow-or-block",
-                "sema_id": "sema:Gate#mh:SHA-256:" + ("a" * 64),
-                "sema_ref": "Gate#aaaa",
-            },
-            "Vote": {
-                "mechanism": "vote-mech",
-                "gloss": "tally",
-                "sema_id": "sema:Vote#mh:SHA-256:" + ("b" * 64),
-                "sema_ref": "Vote#bbbb",
-            },
-            "Task": {
-                "mechanism": "task-mech",
-                "gloss": "unit-of-work",
-                "sema_id": "sema:Task#mh:SHA-256:" + ("c" * 64),
-                "sema_ref": "Task#cccc",
-            },
-        }
-        stub = _install_stub(mcp_server, registry)
-        # Patch the registry so `sema_propose_context` and `sema_verify_context`
-        # can resolve handles. The MCP tools call REGISTRY_MGR.get_pattern(clean).
-        stub.get_pattern = _patched_get_pattern(registry)
+        registry = {}
+        for handle, gloss in (
+            ("Gate", "allow-or-block"),
+            ("Vote", "tally"),
+            ("Task", "unit-of-work"),
+        ):
+            card = {"handle": handle, "mechanism": f"{handle} mechanism", "gloss": gloss}
+            identity = generate_sema_hash(card)
+            card.update(sema_id=identity["full_id"], sema_ref=identity["reference"])
+            registry[handle] = card
+        _install_stub(mcp_server, registry)
 
     def teardown_method(self):
         self.mcp_server.REGISTRY_MGR = self._real
@@ -259,6 +233,32 @@ class TestContextNegotiation:
         assert verified["verdict"] == "PROCEED"
         assert verified["count"] == 2
         assert verified["root_scheme"] == CATALOG_ROOT_SCHEME
+        assert verified["assurance"] == "prefix" and verified["variant_checked"] is False
+
+    def test_context_checks_every_reference_and_its_original_definition(self):
+        tool = self.mcp_server
+        cards = tool.REGISTRY_MGR.registry
+        gate = cards["Gate"]
+        refs = [gate["sema_id"], cards["Task"]["sema_ref"]]
+        proposal = json.loads(tool.sema_propose_context(refs))
+        digest = proposal["context_hash"]
+        assert digest == json.loads(tool.sema_propose_context(["Task", "Gate"]))["context_hash"]
+
+        def verify(handles):
+            return json.loads(tool.sema_verify_context(handles, digest, CATALOG_ROOT_SCHEME))
+
+        assert verify(refs)["verdict"] == "PROCEED"
+        stale = gate["sema_id"][:-1] + ("0" if gate["sema_id"][-1] != "0" else "1")
+        for bad in (stale, "Gate#", "Gate#xxxx", "Gate#mh:SHA-256:"):
+            handles = [bad, "Task"]
+            for response in (json.loads(tool.sema_propose_context(handles)), verify(handles)):
+                assert response["verdict"] == "HALT"
+                assert "context_hash" not in response
+
+        gate["mechanism"] = "Changed under the original ID."
+        for handles in (refs, ["Gate", "Task"]):
+            assert json.loads(tool.sema_propose_context(handles))["verdict"] == "HALT"
+            assert verify(handles)["verdict"] == "HALT"
 
     def test_verify_different_digest_halts(self):
         """B sends wrong remote_hash → HALT with drift message."""

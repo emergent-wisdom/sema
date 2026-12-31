@@ -1,6 +1,6 @@
 {
   "handle": "Hysteresis",
-  "mechanism": "Asymmetric Thresholds: {{state}} change from A\u2192B requires crossing threshold T_up. {{state}} change from B\u2192A requires crossing lower threshold T_down. Gap between thresholds prevents oscillation near boundary. Thresholds fixed or adaptive. It uses a {{dampen}} effect on state transitions, requiring the signal to cross distinct upper and lower thresholds to switch modes.",
+  "mechanism": "Compare the signal and both thresholds on one declared scale normalized to [0,1]. From {{state}} A switch to B above upper_threshold. From B switch to A below lower_threshold. Otherwise retain the current state. Use the effective thresholds for each comparison.",
   "gloss": "Preventing oscillation via asymmetric thresholds",
   "failure_modes": [
     "Stuck {{state}}: the band is wide enough that the signal never reaches `lower_threshold` again.",
@@ -9,26 +9,26 @@
   "invariants": [
     "`upper_threshold` is strictly greater than `lower_threshold`.",
     "The gap between them is at most `max_gap`.",
-    "A\u2192B needs `upper_threshold` crossed; B\u2192A needs `lower_threshold` crossed."
+    "In {{state}} A switch to B when the signal is strictly above upper_threshold. In B switch to A when it is strictly below lower_threshold. Otherwise keep the current mode."
   ],
   "parameters": [
     {
       "name": "upper_threshold",
       "type": "Float",
-      "range": "[0.0, 1.0]",
+      "range": "(0.0, 1.0)",
       "description": "Level the signal must exceed to switch from A to B."
     },
     {
       "name": "lower_threshold",
       "type": "Float",
-      "range": "[0.0, 1.0]",
+      "range": "(0.0, 1.0)",
       "description": "Level the signal must fall below to switch back from B to A."
     },
     {
       "name": "max_gap",
       "type": "Float",
       "range": "(0.0, 1.0)",
-      "description": "Widest permitted band between the thresholds, so the system can still return."
+      "description": "Largest permitted separation on the same normalized scale."
     }
   ],
   "_meta": {
@@ -36,20 +36,25 @@
     "ring": 0,
     "supersedes": [
       "sema:Hysteresis#mh:SHA-256:78b01a1947793415b84de8f1883f9e3853f08e62b6647a38e51048d4ecbeb33a",
-      "sema:Hysteresis#mh:SHA-256:f1dfdb23e9c63915250dc6ff0b8447d728649aa00a69a0f57b6ce9d0c6f534a7"
+      "sema:Hysteresis#mh:SHA-256:f1dfdb23e9c63915250dc6ff0b8447d728649aa00a69a0f57b6ce9d0c6f534a7",
+      "sema:Hysteresis#mh:SHA-256:c2d174f3fa513ed81bcd5b731aa651a3e4662a671748e514d758582657a5bf9a"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The heater keeps clicking on and off around the temperature I set.",
+      "Autoscaling adds and removes servers every minute because load hovers near one cutoff.",
+      "The gap between on and off levels is so wide that the alarm never clears."
     ]
   },
-  "sema_id": "sema:Hysteresis#mh:SHA-256:c2d174f3fa513ed81bcd5b731aa651a3e4662a671748e514d758582657a5bf9a",
-  "sema_ref": "Hysteresis#c2d1",
-  "sema_stub": "c2d1",
+  "sema_id": "sema:Hysteresis#mh:SHA-256:463ac1278a54cf304c69e6caca7b451e628057e705aab6eab14b56c34f7abfba",
+  "sema_ref": "Hysteresis#463a",
+  "sema_stub": "463a",
   "dependencies": {
     "references": {
-      "dampen": "sema:Dampen#mh:SHA-256:c07e9b7b22cbda8523effcfd455f554578e47081f0d07bf9001e45f2a871b831",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

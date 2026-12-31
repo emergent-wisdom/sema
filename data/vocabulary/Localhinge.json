@@ -1,10 +1,10 @@
 {
   "handle": "Localhinge",
   "gloss": "Link decisions at different scales so that each level can correct the others",
-  "mechanism": "Decisions made at different levels of a {{hierarchy}}, such as team and organisation or local and central, are linked: each level has a stated route for sending corrections to the others, and each correction is answered by the level that receives it.",
+  "mechanism": "Decisions made at different levels of a {{hierarchy}}, such as team and organisation or local and central, are linked. Each level has a stated route for sending corrections to the others. The level a correction is addressed to answers it with a decision and a reason.",
   "invariants": [
     "Each level has a stated route for sending corrections to the other levels.",
-    "Each correction is answered by the receiving level."
+    "For each correction, the level it is addressed to tells the sending level its decision and the reason."
   ],
   "failure_modes": [
     "One-way scale: corrections flow only downward.",
@@ -21,14 +21,22 @@
       "Mosaicmap",
       "Dissentkeep"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Localhinge#mh:SHA-256:7a04e29d03a29b505561e3275ee3f10c6cdf2afcdf92bb71c14919ac6cbe8fa9"
+    ],
+    "situations": [
+      "Our school spotted a flaw in the district plan, but where do we send it?",
+      "Worker agents need a way to challenge the coordinator's plan and get a reasoned reply.",
+      "Headquarters corrects the branches constantly, but branch objections disappear without any answer."
+    ]
   },
-  "sema_id": "sema:Localhinge#mh:SHA-256:7a04e29d03a29b505561e3275ee3f10c6cdf2afcdf92bb71c14919ac6cbe8fa9",
-  "sema_ref": "Localhinge#7a04",
-  "sema_stub": "7a04",
+  "sema_id": "sema:Localhinge#mh:SHA-256:c7e7c44b5fd632f4ae2415cae5da8c4e86b59473fc7d08b8aa47287719f7e55a",
+  "sema_ref": "Localhinge#c7e7",
+  "sema_stub": "c7e7",
   "dependencies": {
     "references": {
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85"
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7"
     }
   },
   "sema_layer": "Society",

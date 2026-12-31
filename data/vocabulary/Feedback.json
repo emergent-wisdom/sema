@@ -1,16 +1,16 @@
 {
   "handle": "Feedback",
-  "mechanism": "Information returned to a system about the effects of its actions, used to adjust future behavior. It closes the loop between output and input, enabling learning and error correction. The feedback {{signal}} contains a {{result}} and a {{metric_reading}} indicating deviation ({{incongruity}}) from the expected outcome.",
-  "gloss": "Error correction signal",
+  "mechanism": "Information returned to a system about the effects of its actions, used to guide future behavior. It closes the loop between output and input, enabling learning and error correction. The feedback {{signal}} concerns a {{result}} and reports how it compares with the expected outcome, including any deviation ({{incongruity}}). A {{metric_reading}} can quantify the comparison. A critique can describe it in words.",
+  "gloss": "Information about an action's effects returned to guide later action",
   "failure_modes": [
     "Signal Noise: Feedback is too noisy to extract actionable information.",
     "Delayed Feedback: Signal arrives too late to correct the error.",
-    "Misattribution: Feedback is routed to the wrong solver."
+    "An effect is credited to the wrong action, or the feedback reaches the wrong recipient."
   ],
   "invariants": [
-    "Directionality: indicates the direction of error, not just magnitude.",
-    "Attribution: traceable to a specific action.",
-    "Names what should change: feedback that identifies an error without indicating an adjustment is a report."
+    "A reported deviation states which way or in what respect the result differs from what was expected. Magnitude alone is insufficient.",
+    "The signal identifies the action, output or course of action it concerns.",
+    "Connect the report to a decision or adjustment it can inform, including a decision to continue unchanged."
   ],
   "_meta": {
     "tier": 1,
@@ -18,31 +18,37 @@
     "supersedes": [
       "sema:Feedback#mh:SHA-256:9b5c7eee86ff79389e6fc9a4cd4e318296ff3e74e3e67514f8193a45be917e15",
       "sema:Feedback#mh:SHA-256:5e6d456e19d4b57377c23d33584271b255557c076b2611c23d23afd1e542eb37",
-      "sema:Feedback#mh:SHA-256:af70f56a4143af711facdbbe5f5c75387a45b522708609c988de2ceba4bf4cae"
+      "sema:Feedback#mh:SHA-256:af70f56a4143af711facdbbe5f5c75387a45b522708609c988de2ceba4bf4cae",
+      "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
     ],
     "related": [
-      "Correctionwelcome#25e5",
-      "Doubleloop#23ac"
+      "Correctionwelcome",
+      "Doubleloop"
+    ],
+    "situations": [
+      "I changed the soup recipe and want to know whether it came out too salty.",
+      "The agent sent its reply, and now learns how it missed so it can adjust.",
+      "Customer reactions reached us too late to change the next version."
     ]
   },
   "signature": [
-    "Signal(Incongruity)"
+    "Signal(Result)"
   ],
-  "sema_id": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d",
-  "sema_ref": "Feedback#8821",
-  "sema_stub": "8821",
+  "sema_id": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d",
+  "sema_ref": "Feedback#d526",
+  "sema_stub": "d526",
   "dependencies": {
     "composes_with": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     },
     "references": {
-      "incongruity": "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc",
-      "metric_reading": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26",
-      "result": "sema:Result#mh:SHA-256:c02a8d6817c2f0e14d5a9360824240f135905e8be25fd659feb76d1f44e274c6"
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290",
+      "metric_reading": "sema:MetricReading#mh:SHA-256:72d2da468ff070dca387940d57db9081c3ae94671b39312f7846f39ef42c0585",
+      "result": "sema:Result#mh:SHA-256:f6bdf2e0108fb991ffa96e1dac598ca28fe34606ea560f8832f5165bb01f5071"
     }
   },
   "sema_layer": "Infrastructure",

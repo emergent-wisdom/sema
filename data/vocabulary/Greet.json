@@ -7,8 +7,8 @@
     "Protocol Mismatch: Agents speak incompatible languages."
   ],
   "invariants": [
-    "Mutual Auth: Both parties must verify each other.",
-    "No-Op on Mismatch: Connection drops if handshake fails."
+    "Connect only after each party has verified that the peer on this connection controls its claimed {{identity}} and compatibility has been established.",
+    "Drop the connection on any failed authentication or compatibility check."
   ],
   "_meta": {
     "tier": 1,
@@ -16,25 +16,31 @@
     "supersedes": [
       "sema:Greet#mh:SHA-256:7ad2382d29cb28ed605b0505374488c7e6dcd1ff8098b63686e83ab7098e2cf6",
       "sema:Greet#mh:SHA-256:58542bc100077ab85299c99424fa0ca7ea8559890678461a0d7f7aaba927c74f",
-      "sema:Greet#mh:SHA-256:b2f05855f3edec9d36341a4e3fb946b16771c55e4625f1dfe05cbbe53c58ef36"
+      "sema:Greet#mh:SHA-256:b2f05855f3edec9d36341a4e3fb946b16771c55e4625f1dfe05cbbe53c58ef36",
+      "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd"
     ],
     "path": [
-      "Infrastructure",
-      "Primitives"
+      "Society",
+      "Protocols"
+    ],
+    "situations": [
+      "At first contact, both callers need to prove who they are and share a language.",
+      "Two agents meeting for the first time need verified identities and a compatible protocol version.",
+      "We connected to a service that checked us, but we never checked who it was."
     ]
   },
-  "sema_id": "sema:Greet#mh:SHA-256:bcb066aa62cec1c03e3fac07b1b199fa8b12ab059d4faaf49374bf4a400941bd",
-  "sema_ref": "Greet#bcb0",
-  "sema_stub": "bcb0",
+  "sema_id": "sema:Greet#mh:SHA-256:575a519c52611f8967c6128c0130caad927fc9fa97e30fd8795cf54c3ee031b4",
+  "sema_ref": "Greet#575a",
+  "sema_stub": "575a",
   "dependencies": {
     "composes_with": {
-      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d"
+      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:f2693dd9b47c20afb8a2a4b467791bde56f0a3b70150a7525b7fda627e3776ae"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a"
     }
   },
-  "sema_layer": "Infrastructure",
-  "sema_category": "Primitives"
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
 }

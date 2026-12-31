@@ -1,0 +1,26 @@
+[package]
+name = "sema-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Native Sema agent runtime and offline Bootstrap demo"
+publish = false
+
+[[bin]]
+name = "sema"
+path = "src/main.rs"
+
+[dependencies]
+sema-claims = { path = "../libraries/claims" }
+ed25519-dalek = { version = "2.2", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-normalization = "=0.1.25"
+
+[build-dependencies]
+sha2 = "0.10"
+
+[profile.release]
+strip = true

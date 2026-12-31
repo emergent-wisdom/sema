@@ -2,28 +2,29 @@
 
 ## System Status
 
-- **Semantic-set Root**: `a6a3d1ff0f982ee30430c5b42f3784c8ec901fd68482cfc1bc30899c1e5e48c5`
+- **Semantic-set Root**: `d82b22077e275266e654a504132ac591836a22b11da9a187ce1c5bcac6f07db7`
 - **Semantic-set Scheme**: `sema-semantic-set-v1`
-- **Catalog Root**: `bd1e476a176f94e0b6c2fad2eb058782e3f0798ba1aedec8822383b187bbd99b`
+- **Catalog Root**: `303011ee07f8720738081ac6567ad6fb1fbe6fc790bdffd1accbaefd3f59167a`
 - **Catalog Scheme**: `sema-catalog-v1`
-- **Pattern Count**: 617
-- **Unique Definition Count**: 617
-- **Verified Against Semantic Root**: `a6a3d1ff0f982ee3…`
+- **Pattern Count**: 643
+- **Unique Definition Count**: 643
+- **Verified Against Semantic Root**: `d82b22077e275266…`
 
 ## Usage
 
 ### Handshake Protocol
 
-Agents use the semantic-set root to compare canonical-v2 definition sets and
+Agents use the semantic-set root to compare sets of definition digests and
 the catalog root when exact handle-to-definition bindings must also agree.
-Because canonicalization v2 hashes target handles in structured references,
-a target rename can also change dependent definition digests:
+Both v2 and v3 include target handles in structured references, so renaming
+a target can change dependent definitions. See the [canonicalization
+rules](../specification/schema.md) for how v3 also preserves placeholder bindings.
 
 ```python
 import json
 
 # Agent A shares semantic-set root + scheme
-semantic_root_A = "a6a3d1ff0f982ee30430c5b42f3784c8ec901fd68482cfc1bc30899c1e5e48c5"
+semantic_root_A = "d82b22077e275266e654a504132ac591836a22b11da9a187ce1c5bcac6f07db7"
 scheme_A = "sema-semantic-set-v1"
 
 # Agent B independently reads its local versioned roots
@@ -41,40 +42,39 @@ else:
 
 Breakdown of patterns by Civilization Layer and Functional Category.
 
-### Physics (22)
+### Physics (19)
 
 | Category | Count |
 | :--- | :---: |
-| Primitives | 15 |
+| Primitives | 13 |
 | Dynamics | 6 |
-| Time | 1 |
 
-### Mind (266)
+### Mind (278)
 
 | Category | Count |
 | :--- | :---: |
-| Strategy | 105 |
-| Reasoning | 102 |
-| Inference | 27 |
-| Memory | 18 |
+| Strategy | 110 |
+| Reasoning | 104 |
+| Inference | 33 |
+| Memory | 17 |
 | Dynamics | 14 |
 
-### Society (156)
+### Society (149)
 
 | Category | Count |
 | :--- | :---: |
-| Protocols | 91 |
+| Protocols | 83 |
 | Governance | 24 |
-| Dynamics | 20 |
-| Coordination | 12 |
+| Dynamics | 19 |
+| Coordination | 14 |
 | Economics | 9 |
 
-### Infrastructure (173)
+### Infrastructure (197)
 
 | Category | Count |
 | :--- | :---: |
-| Data Structures | 101 |
-| Primitives | 54 |
-| Verification | 14 |
-| Dynamics | 3 |
+| Data Structures | 102 |
+| Primitives | 66 |
+| Verification | 24 |
+| Dynamics | 4 |
 | Safety | 1 |

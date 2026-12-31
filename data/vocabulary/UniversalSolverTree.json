@@ -1,6 +1,6 @@
 {
   "handle": "UniversalSolverTree",
-  "mechanism": "The theoretical aggregation of all valid {{solver_tree}}s across all agents in the system. Represents the total epistemological state of {{problem}}-solving knowledge \u2014 the collective wisdom. Any specific problem-solving effort is a traversal or instantiation of a sub-graph within the Universal {{tree}}. The name records decomposition's rooted origin, not the final topology: one {{solver_node}} strategy may serve several parents, so fan-in, deduplication and multi-parent reuse make the aggregate a rooted, acyclic directed graph. Only bounded execution protocols inside it may cycle, as when a generating and a verifying solver iterate until a gate clears; the persistent topology stays acyclic. Enables cross-agent learning: identifying redundant efforts, reusing proven {{solver_node}} strategies, and sharing {{solution}}s. The ground truth against which {{localized_learning}} updates integrate.",
+  "mechanism": "A logical aggregation of {{solver_tree}} instances for {{problem}} solving across agents. Each decomposition starts as a {{tree}}. Reusing a {{solver_node}} across parents yields a rooted acyclic graph. Agents can share a {{solution}}, detect redundant work and integrate {{localized_learning}} under common identifiers.",
   "gloss": "Collective knowledge graph of all problem-solving",
   "failure_modes": [
     "Fragmentation: Parts of the universal tree become inaccessible across agent boundaries.",
@@ -8,8 +8,8 @@
     "Knowledge Silos: Agent-local trees fail to sync with the universal tree."
   ],
   "invariants": [
-    "One namespace: two agents referring to the same {{solver_node}} refer to the same node.",
-    "A detected contradiction is recorded as one. Resolution by synthesis or rejection may be deferred.",
+    "An identifier denotes the same {{solver_node}} for every agent that uses it.",
+    "A detected contradiction is recorded against each conflicting entry. Resolution by synthesis or rejection may be deferred.",
     "Rooted and acyclic: fan-in, deduplication and multi-parent reuse are permitted, and cycles occur only within bounded execution, never in the persistent topology."
   ],
   "_meta": {
@@ -22,11 +22,17 @@
       "sema:UniversalSolverTree#mh:SHA-256:7361e8ea2303b8cd0970fe167548cbf9c86f7f418f175424906f563db22729ae",
       "sema:UniversalSolverTree#mh:SHA-256:a6cba3ba713ffd1c7f97e090ec45e5f1389f55a280847a1b62c56dbe7707106a",
       "sema:UniversalSolverTree#mh:SHA-256:32f92696f93c53120145b8dc786a24571f0114d90ffe472f6484998451553258",
-      "sema:UniversalSolverTree#mh:SHA-256:655a49fa239b7212e4868051ef01f7cfebd032be8ff2226c0beec106086a9fc7"
+      "sema:UniversalSolverTree#mh:SHA-256:655a49fa239b7212e4868051ef01f7cfebd032be8ff2226c0beec106086a9fc7",
+      "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727"
     ],
     "path": [
       "Society",
       "Governance"
+    ],
+    "situations": [
+      "Has anyone anywhere already worked out this piece of our problem?",
+      "Separate agents keep solving the same subproblem because their results live in private stores.",
+      "Two branches of our shared solution map contradict each other, and nobody recorded it."
     ]
   },
   "data_schema": {
@@ -38,9 +44,12 @@
       "trees": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
-        "description": "All SolverTree refs"
+        "description": "SolverTree refs included in this view",
+        "uniqueItems": true,
+        "minItems": 1
       },
       "global_solutions": {
         "type": "array",
@@ -51,17 +60,17 @@
       }
     }
   },
-  "sema_id": "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727",
-  "sema_ref": "UniversalSolverTree#f9fb",
-  "sema_stub": "f9fb",
+  "sema_id": "sema:UniversalSolverTree#mh:SHA-256:dd7c7d25ee82ce3fefb45529e9d84777952f63d7e51cb9d9acc35c7ae8df7c14",
+  "sema_ref": "UniversalSolverTree#dd7c",
+  "sema_stub": "dd7c",
   "dependencies": {
     "references": {
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-      "solver_tree": "sema:SolverTree#mh:SHA-256:e275a01a2ced22c7412f23780f4bfa84ca171e9184f29d65336c24baddcc4052",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "solver_tree": "sema:SolverTree#mh:SHA-256:8ea144033b99447b27a09613fd801f0b82c87e214572b1a57c84ec1c4ef30599",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Society",

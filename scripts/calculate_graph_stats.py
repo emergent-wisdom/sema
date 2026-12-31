@@ -335,6 +335,7 @@ def calculate_stats():
         # per hash: mind/society patterns tend to be denser (invariants,
         # failure modes) while infrastructure patterns are often terser.
         layer_buckets = {"Physics": [], "Infrastructure": [], "Mind": [], "Society": []}
+        identifier_tokens = 0
         for p in patterns:
             handle = p.get("handle")
             layer = p.get("_meta", {}).get("layer") or p.get("sema_layer")
@@ -350,6 +351,7 @@ def calculate_stats():
             full_tokens = len(enc.encode(" ".join(s for s in parts if s)))
             if ref_tokens and full_tokens:
                 layer_buckets[layer].append((ref_tokens, full_tokens))
+                identifier_tokens += len(enc.encode(p["sema_id"]))
 
         for layer, rows in layer_buckets.items():
             if not rows:
@@ -369,9 +371,12 @@ def calculate_stats():
             lib_ref = sum(r[0] for r in all_rows) / len(all_rows)
             lib_full = sum(r[1] for r in all_rows) / len(all_rows)
             lib_ratio = lib_full / lib_ref if lib_ref else 0.0
+            lib_id = identifier_tokens / len(all_rows)
             f.write(f"\\newcommand{{\\semaLibCompRef}}{{{lib_ref:.1f}}}\n")
             f.write(f"\\newcommand{{\\semaLibCompFull}}{{{lib_full:.1f}}}\n")
             f.write(f"\\newcommand{{\\semaLibCompRatio}}{{{lib_ratio:.1f}}}\n")
+            f.write(f"\\newcommand{{\\semaLibIdTokens}}{{{lib_id:.1f}}}\n")
+            f.write(f"\\newcommand{{\\semaLibIdRatio}}{{{lib_full / lib_id:.1f}}}\n")
 
         # Cached PATTERN embeddings from taxonomy.db. The graph-store input
         # text is Handle + Gloss + Mechanism, not mechanism text alone.
@@ -420,7 +425,10 @@ def calculate_stats():
                     raise RuntimeError("Embedding similarity bins do not cover every pair")
 
                 def pct(n: int) -> str:
-                    return f"{n * 100 / total_pairs:.2f}\\%"
+                    share = n * 100 / total_pairs
+                    # Preserve a nonzero tail when only a few pairs qualify.
+                    precision = 4 if 0 < share < 0.01 else 2
+                    return f"{share:.{precision}f}\\%"
 
                 f.write(f"\\newcommand{{\\semaEmbPairs}}{{{total_pairs:,}}}\n")
                 f.write(f"\\newcommand{{\\semaEmbMean}}{{{mean_sim:.2f}}}\n")

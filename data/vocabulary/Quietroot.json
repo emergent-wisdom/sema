@@ -23,7 +23,12 @@
       "Plateauturn",
       "LatentWander"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "situations": [
+      "My piano pieces sound no better, yet my finger independence is improving.",
+      "Benchmark scores are flat, though probes show the model acquiring underlying skills.",
+      "Sponsors nearly cancelled the research because its groundwork didn't show in the results."
+    ]
   },
   "sema_id": "sema:Quietroot#mh:SHA-256:9215269044ece905a789d482720d2ac65bbdf7c2ed57f727fb3e525abe54c34b",
   "sema_ref": "Quietroot#9215",

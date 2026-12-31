@@ -32,7 +32,7 @@ sema use my-project.db
 
 Or use `sema_use(db_path="...")` via MCP.
 
-**3. Offer the UI.** Ask: *"Want to open the Sema UI to watch the patterns appear as they get minted?"* If yes, invoke the `sema-ui` skill. The UI refreshes every 5 seconds locally, so each new pattern appears within a few seconds of being minted.
+**3. Offer the UI.** Ask: *"Want to open the Sema UI to watch the patterns appear as they get minted?"* If yes, invoke the `sema-ui` skill. The UI refreshes every 3 seconds locally, so each new pattern appears within a few seconds of being minted.
 
 ## When to mint
 
@@ -48,13 +48,15 @@ Or use `sema_use(db_path="...")` via MCP.
 
 1. **Parse** — JSON syntax check
 2. **Schema validate** — required fields, handle format, taxonomy path validity
-3. **Dependency wiring** — every `{{placeholder}}` in text must be declared in dependencies; every declared dependency must be used
+3. **Dependency wiring** — every `{{placeholder}}` in text must be declared in dependencies; every declared dependency must be used and give the full ID of the word that is active here
 4. **DAG check** — no cycles in the dependency graph; topological sort
-5. **Layer direction** — lower layers cannot depend on higher layers (Infrastructure < Physics < Mind < Society)
+5. **Layer direction** — a pattern cannot accept, or compose with, one from a higher layer (Infrastructure < Physics < Mind < Society)
 6. **Merkle hash** — hash only the semantic fields to produce the content-addressed identity
 7. **Store** — add to vocabulary database with computed `sema_id`, `sema_ref`, `sema_stub`
 
 If any step fails, the pattern is rejected with an error message. No partial writes.
+
+The Python server replaces a word when you mint another definition under its handle. Its answer names the ID that was replaced, and words that depend on it get new IDs. The Rust and Rattle agents refuse a second definition for a handle that they already hold.
 
 ## Required fields
 
@@ -73,7 +75,7 @@ If any step fails, the pattern is rejected with an error message. No partial wri
 
 | Field | Rules |
 |-------|-------|
-| `handle` | PascalCase, alphanumeric, 1-50 chars. Must be unique in the vocabulary |
+| `handle` | PascalCase, alphanumeric, 2-50 chars. Choose one that the vocabulary doesn't have yet |
 | `mechanism` | How the pattern works. Must reference all dependencies via `{{snake_case_key}}` |
 | `gloss` | One-line summary of what the pattern IS |
 | `_meta.path` | Taxonomy path from layer to category, e.g. `["Mind", "Reasoning"]` |
@@ -101,10 +103,10 @@ The caution sits in `_meta` (unhashed), so it can be revised without changing th
 
 | Layer | Valid second segment |
 |-------|----------------------|
-| Infrastructure | Primitives, Data Structures, Safety, Verification |
+| Infrastructure | Data Structures, Dynamics, Primitives, Safety, Verification |
 | Physics | Dynamics, Primitives, Time |
-| Mind | Inference, Memory, Reasoning, Strategy |
-| Society | Coordination, Economics, Governance, Protocols, Roles |
+| Mind | Dynamics, Inference, Memory, Reasoning, Strategy |
+| Society | Coordination, Dynamics, Economics, Governance, Protocols, Roles |
 
 ## Recommended fields
 
@@ -135,16 +137,16 @@ Each key must be `snake_case` and used as a `{{placeholder}}` in mechanism, inva
 ```json
 "dependencies": {
   "references": {
-    "think": "sema:Think#mh:SHA-256:e1bd..."
+    "think": "sema:Think#mh:SHA-256:2c93..."
   },
   "composes_with": {
-    "reflexion": "sema:Reflexion#mh:SHA-256:51b9..."
+    "reflexion": "sema:Reflexion#mh:SHA-256:e73a..."
   },
   "accepts": {
-    "context": "sema:Context#mh:SHA-256:510a..."
+    "context": "sema:Context#mh:SHA-256:bc50..."
   },
   "yields": {
-    "datum": "sema:Datum#mh:SHA-256:31cf..."
+    "datum": "sema:Datum#mh:SHA-256:f3cf..."
   }
 }
 ```
@@ -154,17 +156,17 @@ Each key must be `snake_case` and used as a `{{placeholder}}` in mechanism, inva
 - **Forward rule**: every `{{key}}` used in text fields MUST be declared in dependencies
 - **Inverse rule**: every key declared in dependencies MUST be used at least once in text fields
 - **Uniqueness**: each key appears in exactly one category
-- **Layer direction**: cannot depend on a pattern from a higher layer
+- **Layer direction**: `accepts` and `composes_with` cannot name a pattern from a higher layer; `references` and `yields` can
 
 ### Getting dependency hashes
 
 Before minting, resolve the full `sema_id` of each dependency:
 
 ```
-sema_resolve("Think")  →  sema_id: "sema:Think#mh:SHA-256:e1bd..."
+sema_resolve("Think")  →  sema_id: "sema:Think#mh:SHA-256:2c93..."
 ```
 
-Use the full `sema_id` as the dependency value. `sema_validate` and `sema_mint` both enforce the full-hash dependency format.
+Use the full `sema_id` as the dependency value. The examples here shorten it. `sema_validate` and `sema_mint` both enforce the full-hash dependency format.
 
 ## The content hash
 
@@ -192,7 +194,7 @@ The hash uses a Merkle tree: strings are NFC-normalized, dicts are sorted by key
 1. **Search three glosses** — `sema_search` with different phrasings. If >80% similar exists, don't mint.
 2. **Resolve dependencies** — `sema_resolve` each pattern you'll reference. Get full `sema_id` values.
 3. **Validate first** — `sema_validate` with your draft JSON. Fix all errors before minting.
-4. **Check layer direction** — your pattern's layer must be >= all dependency layers.
+4. **Check layer direction** — your pattern's layer must be >= the layer of everything it accepts or composes with.
 5. **Wire all placeholders** — every `{{key}}` in text has a dependency; every dependency appears in text.
 6. **No empty fields** — omit rather than `[]` or `{}`.
 
@@ -200,42 +202,41 @@ The hash uses a Merkle tree: strings are NFC-normalized, dicts are sorted by key
 
 ```javascript
 // 1. Search first
-sema_search({ query: "pre-mortem risk analysis" })
-// Nothing close enough — proceed
+sema_search({ query: "rehearse an outage before a rollout" })
+// Deploy and RolloutWatch are related, but neither is this idea — proceed
 
 // 2. Resolve dependencies
-sema_resolve({ handle: "Strategy" })   // → sema_id: "sema:Strategy#mh:SHA-256:47a4..."
-sema_resolve({ handle: "Risk" })       // → sema_id: "sema:Risk#mh:SHA-256:8b2c..."
+sema_resolve({ handle: "Rollout" })    // → sema_id: "sema:Rollout#mh:SHA-256:e290..."
+sema_resolve({ handle: "Risk" })       // → sema_id: "sema:Risk#mh:SHA-256:985d..."
 
 // 3. Validate draft
 sema_validate({ pattern_json: JSON.stringify({
-  "handle": "PreMortem",
-  "mechanism": "Before committing to a {{strategy}}, assume it has already failed. Work backward to identify the most likely {{risk}} factors that caused the failure. Each identified risk becomes an input to mitigation planning.",
-  "gloss": "Assume failure, then find what caused it",
+  "handle": "OutageRehearsal",
+  "mechanism": "Before a {{rollout}}, play through one outage with the people who would handle it. Record where they got stuck. Each recorded {{risk}} gets an owner before the rollout starts.",
+  "gloss": "Play through an outage before the rollout",
   "invariants": [
-    "Must be applied BEFORE commitment, not after",
-    "Every identified {{risk}} must have a corresponding mitigation"
+    "The rehearsal ends before the {{rollout}} starts",
+    "Every recorded {{risk}} has an owner"
   ],
   "failure_modes": [
-    "Anchoring: team fixates on one failure mode and misses others",
-    "Premature closure: stopping after 2-3 obvious {{risk}} factors"
+    "Comfortable script: the group rehearses an outage that it already handles well"
   ],
   "_meta": {
-    "path": ["Mind", "Strategy"],
+    "path": ["Society", "Protocols"],
     "ring": 1,
     "tier": 2
   },
   "dependencies": {
     "references": {
-      "strategy": "sema:Strategy#mh:SHA-256:47a4...",
-      "risk": "sema:Risk#mh:SHA-256:8b2c..."
+      "rollout": "sema:Rollout#mh:SHA-256:e290...",
+      "risk": "sema:Risk#mh:SHA-256:985d..."
     }
   }
 }) })
 
 // 4. Mint
 sema_mint({ pattern_json: "..." })
-// → { success: true, handle: "PreMortem", sema_ref: "PreMortem#e4c2", sema_id: "sema:PreMortem#mh:SHA-256:e4c2..." }
+// → { success: true, handle: "OutageRehearsal", sema_ref: "OutageRehearsal#74b6", sema_id: "sema:OutageRehearsal#mh:SHA-256:74b6..." }
 ```
 
 ## Common errors and fixes

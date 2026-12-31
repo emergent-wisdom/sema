@@ -22,8 +22,8 @@
   "mechanism": "A concrete sequential data structure: a list of linked nodes where each node (except the last) points to exactly one successor. Chain is the instantiated storage object \u2014 distinct from the more abstract {{sequence}} (which describes temporal ordering semantics) and from the branching {{tree}} topology. Chain is the canonical spatial form for strictly sequential, non-branching data.",
   "gloss": "Sequential data container (linked list)",
   "invariants": [
-    "Connectivity: Node(N) must point to Node(N+1).",
-    "Acyclicity: No loops permitted."
+    "Connectivity: following successors from the root visits every node once, in order. Each nonterminal node points to the next and the terminal has no successor.",
+    "Acyclicity: no cycle of successor links is permitted."
   ],
   "_meta": {
     "tier": 1,
@@ -31,20 +31,26 @@
     "supersedes": [
       "sema:Linear#mh:SHA-256:81affcd5f7c1ea56b7572799fc235cf95d4e3c692de77c9eb8c01930b8e1d41c",
       "sema:Chain#mh:SHA-256:57119a990ff1c50eda6cb301dfec09450d2cbb21659ca541560b6bbb2ece0332",
-      "sema:Chain#mh:SHA-256:0bd807adb8a1d11a55f3971e7b6c079301039c8707b9106d871662d25e915e09"
+      "sema:Chain#mh:SHA-256:0bd807adb8a1d11a55f3971e7b6c079301039c8707b9106d871662d25e915e09",
+      "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Each clue in the treasure hunt points to exactly one next clue, until the last.",
+      "The agent stores custody records where every entry links only to its successor.",
+      "A bad pointer in the linked list loops back, so traversal never ends."
     ]
   },
-  "sema_id": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-  "sema_ref": "Chain#3ba0",
-  "sema_stub": "3ba0",
+  "sema_id": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
+  "sema_ref": "Chain#08e9",
+  "sema_stub": "08e9",
   "dependencies": {
     "references": {
-      "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "sequence": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Infrastructure",

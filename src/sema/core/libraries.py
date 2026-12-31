@@ -37,6 +37,7 @@ from pydantic import (
 
 from .dependencies import (
     get_dependencies_handles,
+    restore_empty_dependencies,
     topological_sort,
     validate_acyclic,
     validate_layer_direction,
@@ -473,6 +474,28 @@ def _load_pattern_files(paths: list[Path]) -> dict[str, dict]:
     return patterns
 
 
+def without_repeated_links(patterns: dict[str, dict]) -> dict[str, dict]:
+    """Drop a hint in ``_meta.related`` that repeats a dependency of the same card.
+
+    A new card can't contain such a pair. Releases up to 0.11.0 allowed it when the two
+    links were written differently, so published and personal libraries still do. The
+    hint lies outside the ID and the dependency stays, so nothing else changes.
+    """
+    result = patterns.copy()
+    for handle, pattern in patterns.items():
+        meta = pattern.get("_meta")
+        related = meta.get("related") if isinstance(meta, dict) else None
+        dependencies = pattern.get("dependencies")
+        if not isinstance(related, list) or not isinstance(dependencies, dict):
+            continue
+        linked = get_dependencies_handles({"dependencies": dependencies})
+        rest = [ref for ref in related if clean_handle(ref) not in linked]
+        if rest != related:
+            cleaned = {k: v for k, v in meta.items() if k != "related"}
+            result[handle] = {**pattern, "_meta": cleaned | ({"related": rest} if rest else {})}
+    return result
+
+
 def verify_library_patterns(
     patterns: dict[str, dict], manifest: LibraryManifest
 ) -> VerifiedLibrary:
@@ -481,6 +504,7 @@ def verify_library_patterns(
         raise LibraryError(
             f"Pattern count mismatch: expected {manifest.pattern_count}, found {len(patterns)}"
         )
+    patterns = without_repeated_links(patterns)
     handles = set(patterns)
     errors: list[str] = []
     for handle in sorted(patterns):
@@ -701,7 +725,7 @@ def _database_patterns(path: Path) -> dict[str, dict]:
                 raise LibraryError(
                     f"Compiled pattern node {handle!r} embeds handle {pattern.get('handle')!r}"
                 )
-            if "dependencies" in pattern:
+            if pattern.get("dependencies"):
                 raise LibraryError(
                     f"Compiled pattern {handle!r} stores dependencies outside graph edges"
                 )
@@ -736,6 +760,7 @@ def _database_patterns(path: Path) -> dict[str, dict]:
             bucket[alias] = target_id_value
         for handle, dependencies in dependencies_by_handle.items():
             patterns[handle]["dependencies"] = dependencies
+        restore_empty_dependencies(patterns.values(), database_canonicalization(path))
         return patterns
     except sqlite3.Error as exc:
         raise LibraryError(f"Could not validate compiled database: {exc}") from exc
@@ -1003,7 +1028,7 @@ def package_library(
     if not source.is_file():
         raise LibraryError(f"Source database not found: {source}")
     archive_name = _publication_archive_name(update_url, artifact_url)
-    patterns = _database_patterns(source)
+    patterns = without_repeated_links(_database_patterns(source))
     if not patterns:
         raise LibraryError("Cannot package an empty vocabulary")
 

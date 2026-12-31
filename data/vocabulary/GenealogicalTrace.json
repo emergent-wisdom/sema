@@ -1,13 +1,14 @@
 {
   "handle": "GenealogicalTrace",
-  "mechanism": "An audit protocol that traces a concept, framing, or heuristic back to its historical or institutional origin. The agent identifies the 'Pedigree' of the idea and the 'Interest' it served at its inception (Cui Bono). This distinguishes 'Universal Truths' from 'Inherited Biases' that may no longer be relevant to the current context. It acts as a {{deep}} audit, using {{trace_belief}} to uncover origins and {{cite_back}} to validate the lineage.",
+  "mechanism": "Conduct a {{deep}} review of a concept, framing or heuristic. Use {{cite_back}} for evidence of its origins and interests served. Where versions of a belief are recorded, {{trace_belief}} can trace revisions. Assess current relevance separately.",
   "gloss": "Auditing the historical lineage and incentives of an idea",
   "failure_modes": [
-    "Genetic Fallacy: Dismissing a valid, useful idea solely because of its origin, rather than evaluating its current utility."
+    "An idea is accepted or dismissed solely because of its origin, leaving its present merit unexamined.",
+    "The earliest source found is reported as the origin although it shows only that the idea was in use by then."
   ],
   "invariants": [
-    "Contextualization: Must compare the historical or institutional circumstances at the idea's origin with those of its current use.",
-    "Traceability: Must identify a specific origin point (Era, Author, or Institution)."
+    "Compare the historical or institutional circumstances of each supported origin with those of current use. Where no origin is supported, leave the comparison open.",
+    "Identify supported origins by era, author or institution, or mark gaps in the lineage. Distinguish evidence about interests served from conjecture."
   ],
   "_meta": {
     "tier": 2,
@@ -18,26 +19,32 @@
       "sema:GenealogicalTrace#mh:SHA-256:fa22d007e06944e15621967431b41dad0c282fa75266656f8088396d11f48c9f",
       "sema:GenealogicalTrace#mh:SHA-256:f30f3e798d7f6a8e56ae29f4b365fc0230308b207cfc3722129f5371e201a86b",
       "sema:GenealogicalTrace#mh:SHA-256:ee20e20b3781db94517530eae0e6d7b24eecba674de8860be5b70f3724761950",
-      "sema:GenealogicalTrace#mh:SHA-256:8c7f219eedc7c40e86dc84e0efb9e5890d373ab73fc09731ee21a2fb4183bfe7"
+      "sema:GenealogicalTrace#mh:SHA-256:8c7f219eedc7c40e86dc84e0efb9e5890d373ab73fc09731ee21a2fb4183bfe7",
+      "sema:GenealogicalTrace#mh:SHA-256:67cf4c152809d1f05251a517012b484ab97337d9ca1ff4824312539ab7dd8b13"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
     ],
     "related": [
       "Sideinherit"
+    ],
+    "situations": [
+      "Where did this common health advice come from, and who benefited from spreading it?",
+      "Our agent follows a rule of thumb whose origins and original purpose nobody remembers.",
+      "The team dismissed an idea purely because of who invented it."
     ]
   },
-  "sema_id": "sema:GenealogicalTrace#mh:SHA-256:67cf4c152809d1f05251a517012b484ab97337d9ca1ff4824312539ab7dd8b13",
-  "sema_ref": "GenealogicalTrace#67cf",
-  "sema_stub": "67cf",
+  "sema_id": "sema:GenealogicalTrace#mh:SHA-256:78bee8c79e4b6c5909add576d03d9a909ea2524832c70e7ee4d0d4a65737ff61",
+  "sema_ref": "GenealogicalTrace#78be",
+  "sema_stub": "78be",
   "dependencies": {
     "references": {
-      "cite_back": "sema:CiteBack#mh:SHA-256:b84030c6635efa4b951843dd03918883cf1379fddb4cce9e3d098c19dfd6a604",
-      "deep": "sema:Deep#mh:SHA-256:16b0cb8d6aa42a890215fb7a44e480c27360165de2249d205ee6c1b2d01896bb",
-      "trace_belief": "sema:TraceBelief#mh:SHA-256:5da570bbaa2e2534f643111811fa02ed09cb688ac59aef72c5b53b5c61ff8df2"
+      "cite_back": "sema:CiteBack#mh:SHA-256:366bdb03a10f98f8463f808ad84b94e35c3b068165117653643821ea7fdba86a",
+      "deep": "sema:Deep#mh:SHA-256:a254c409d9f13856f97bef7589708ad9e389034e4f0cab624524fd4adfc7076a",
+      "trace_belief": "sema:TraceBelief#mh:SHA-256:9ad0b72ee2ecf8e15e9b94a682f6c4a533e96a08a6e92a8a2b85657977f635d3"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

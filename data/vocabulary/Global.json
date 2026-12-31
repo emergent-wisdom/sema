@@ -6,18 +6,23 @@
     "tier": 1,
     "ring": 0,
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Primitives"
     ],
     "supersedes": [
       "sema:Global#mh:SHA-256:75a2c7ca14f8dda81f7ee6a935f59e9a921d1467a038545dd78a3a04ade95959"
+    ],
+    "situations": [
+      "Does this house rule cover everyone here, or only the children?",
+      "A configuration setting should apply to every service across the platform.",
+      "People assumed the company-wide policy also bound our partners, who are outside it."
     ]
   },
   "sema_id": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d",
   "sema_ref": "Global#3301",
   "sema_stub": "3301",
-  "sema_layer": "Society",
-  "sema_category": "Protocols",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives",
   "invariants": [
     "The extent of 'global' is the containing context's boundary, which must be identifiable.",
     "Non-instantiable: Global tags another pattern and has no standalone instance."

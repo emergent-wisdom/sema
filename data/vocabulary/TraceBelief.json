@@ -1,6 +1,6 @@
 {
   "handle": "TraceBelief",
-  "mechanism": "A chronological reasoning pattern that tracks the history of a belief. Prevents 'Silent Updating' by forcing the agent to cite the specific past belief node it is revising. Instantiates the {{trace}} primitive on a {{belief}} object. Utilizes {{trace}}, {{surprisal_update}}, {{belief}}, {{time_warp_log}}.",
+  "mechanism": "Apply {{trace}} to successive versions of a {{belief}}. Record each revision with a new version identifier and cite the version being revised. A {{surprisal_update}} can motivate a change and a {{time_warp_log}} can supply recorded history.",
   "gloss": "Belief Provenance (Macro for Trace(Belief))",
   "_meta": {
     "tier": 2,
@@ -12,25 +12,35 @@
       "sema:TraceBelief#mh:SHA-256:bdfa33f15f8f71e3fa221c802b6366c6922de402326dd447841d3258b97bf053",
       "sema:TraceBelief#mh:SHA-256:c4dbe34abd29de43ef700846dff9cc1e02aa9d255320c2029ae4640444207346",
       "sema:TraceBelief#mh:SHA-256:7cccb4842ddb57f7925e00d89af759c7f8ab7e97d49b589dbdf1ddf677cc099d",
-      "sema:TraceBelief#mh:SHA-256:7b8a67006e9e0f510dd1937e9b420fb8cea880ca1fd0d3d1e86ef5bffffa021a"
+      "sema:TraceBelief#mh:SHA-256:7b8a67006e9e0f510dd1937e9b420fb8cea880ca1fd0d3d1e86ef5bffffa021a",
+      "sema:TraceBelief#mh:SHA-256:5da570bbaa2e2534f643111811fa02ed09cb688ac59aef72c5b53b5c61ff8df2"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "When did I change my mind about this diagnosis, and what did I think before?",
+      "How did the agent's bug hypothesis evolve from first guess to current view?",
+      "The old estimate was overwritten, so nobody can see what we previously thought."
     ]
   },
-  "sema_id": "sema:TraceBelief#mh:SHA-256:5da570bbaa2e2534f643111811fa02ed09cb688ac59aef72c5b53b5c61ff8df2",
-  "sema_ref": "TraceBelief#5da5",
-  "sema_stub": "5da5",
+  "sema_id": "sema:TraceBelief#mh:SHA-256:9ad0b72ee2ecf8e15e9b94a682f6c4a533e96a08a6e92a8a2b85657977f635d3",
+  "sema_ref": "TraceBelief#9ad0",
+  "sema_stub": "9ad0",
   "signature": [
     "Trace(Belief)"
   ],
+  "invariants": [
+    "Each recorded revision identifies its actual predecessor and has a fresh identifier in this history.",
+    "A recorded version keeps its content under its identifier. A change to that content is recorded as a new revision."
+  ],
   "dependencies": {
     "references": {
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Mind",

@@ -1,7 +1,7 @@
 {
   "handle": "RealizationProtocol",
   "mechanism": "A standardized {{solver_tree}} that orchestrates one lifecycle run for a user_request executed by a {{polymorphic_solver}}. It enforces a strict transition from Abstract to Concrete and evaluates feasibility before execution. 1. {{request_framing}} converts the request -> {{frame_spec}}. 2. {{manifest_planning}} converts the spec -> {{execution_manifest}}. Before execution, {{realizable}} judges the ExecutionManifest against the stated {{budget}}, and its Value rating must pass the declared {{criteria}}. 3. {{rollout}} executes the ExecutionManifest -> {{rollout_manifest}}. After execution, the protocol reports the resulting real-world effects as the {{outcome}}; the RolloutManifest remains the execution record rather than standing in for those effects.",
-  "gloss": "Standard Interpret-Plan-Rollout workflow to ensure realizability",
+  "gloss": "Frame a request, plan it, judge the plan feasible, then roll it out and report the real-world outcome",
   "failure_modes": [
     "Bureaucracy: Blindly following all steps for trivial tasks.",
     "Admission Rejection: A seam validation fails or the realizability rating does not pass {{criteria}}, and this run halts before the next phase.",
@@ -9,7 +9,7 @@
   ],
   "invariants": [
     "Typed Seams: {{request_framing}} yields {{frame_spec}}, {{manifest_planning}} yields {{execution_manifest}}, and {{rollout}} yields {{rollout_manifest}}.",
-    "Realizability Admission: Before {{rollout}}, {{realizable}} judges the {{execution_manifest}} against the stated {{budget}}, and its Value rating passes the declared {{criteria}}.",
+    "Before {{rollout}}, {{realizable}} judges the {{execution_manifest}} against the stated {{budget}} and its Value rating passes the declared {{criteria}}. Execute only the admitted {{execution_manifest}}.",
     "Non-Compensatory: A failed seam validation or realizability criterion halts this run; iteration requires a new run or an enclosing loop."
   ],
   "preconditions": [
@@ -18,6 +18,7 @@
   ],
   "postconditions": [
     "On successful completion, {{outcome}} is reported separately from the frozen {{rollout_manifest}}.",
+    "Once {{rollout}} has begun, known effects are reported as {{outcome}} even if it stops partway, and effects not yet observed are stated as unknown.",
     "On a rejected seam or failed realizability criterion, this run halts before the next phase."
   ],
   "_meta": {
@@ -30,37 +31,43 @@
       "sema:RealizationProtocol#mh:SHA-256:61aeb4a13ae926423ff59fe2948599ab6eca8deb4713f4952d933b10d5acafc7",
       "sema:RealizationProtocol#mh:SHA-256:02e81a7f17b2ed533765aa8a7e7b8cbe0568fb5e26a516d9a9e6cbd5ecfe5d21",
       "sema:RealizationProtocol#mh:SHA-256:78f170ff700340d41bc9ced304bda7fee7e9c959f3948f965778514e856bb06d",
-      "sema:RealizationProtocol#mh:SHA-256:68fbd05d6135b73ef53db0366e69f4927e5f92f9dd88fa7b79c0a6022e4962ca"
+      "sema:RealizationProtocol#mh:SHA-256:68fbd05d6135b73ef53db0366e69f4927e5f92f9dd88fa7b79c0a6022e4962ca",
+      "sema:RealizationProtocol#mh:SHA-256:c121bb07fab2a211611afe8732867eeba33a1f189e7938518a72bd1fc3bb8f5c"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "We want a vague garden idea specified, planned, costed, then built and its effect reported.",
+      "An agent should turn a request into a spec and affordable plan before executing anything.",
+      "The deployment log says every step ran, but did anything change for customers?"
     ]
   },
   "signature": [
     "SolverTree(Outcome)"
   ],
-  "sema_id": "sema:RealizationProtocol#mh:SHA-256:c121bb07fab2a211611afe8732867eeba33a1f189e7938518a72bd1fc3bb8f5c",
-  "sema_ref": "RealizationProtocol#c121",
-  "sema_stub": "c121",
+  "sema_id": "sema:RealizationProtocol#mh:SHA-256:90d96fd58a010175cf2ad38feb152ddbc51309e84653d7b4dfc29197f6139e3e",
+  "sema_ref": "RealizationProtocol#90d9",
+  "sema_stub": "90d9",
   "dependencies": {
     "composes_with": {
-      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:8bd4fc5ad5c604cd4814a96d23565a07d890e78800281c81abdfeafe02473896",
-      "realizable": "sema:Realizable#mh:SHA-256:2ed7d7f05fe50ff38d46631e5334f2229c4c1f1118e0576d88388b23a586d622",
-      "request_framing": "sema:RequestFraming#mh:SHA-256:2280a35647a93cf3f8b03ee5fb63f8c2ec6faf19ec9627e1d9144ffa231f551e",
-      "rollout": "sema:Rollout#mh:SHA-256:ea8c8bdf3303e53d240d6393a776de33ff7c0980a269539d6eb22a8b35e430b4"
+      "manifest_planning": "sema:ManifestPlanning#mh:SHA-256:542ed5c93969c5e22d99178333ffe8b2917b003f24025b15ebb21e5772d4a368",
+      "realizable": "sema:Realizable#mh:SHA-256:1afa1edd49d902d6b9d180b504160600b400d3bada49b19d41907cdd8da3171b",
+      "request_framing": "sema:RequestFraming#mh:SHA-256:bcdc37122a7d3c356c177b335d9b1745495a357815df911beed6acacc877e3fc",
+      "rollout": "sema:Rollout#mh:SHA-256:e2900d2d6ac03c2c7aa2254f7209075d0bc18a6a67877116118af09702dda67c"
     },
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:fed57d4adcd6d9d1f82c57c3d22724485171672d77a34fdfaf7338a430f5f0b1",
-      "frame_spec": "sema:FrameSpec#mh:SHA-256:3c202cc3416eadb2215857b542e4fc54660d5253fca9c2d42cb999929ad18c42",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10",
-      "solver_tree": "sema:SolverTree#mh:SHA-256:e275a01a2ced22c7412f23780f4bfa84ca171e9184f29d65336c24baddcc4052"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "execution_manifest": "sema:ExecutionManifest#mh:SHA-256:7da5878b63f43298bdc3499cdb990d0d75f58d55dd8f3212c2dba012846565d1",
+      "frame_spec": "sema:FrameSpec#mh:SHA-256:3b4eeccd6fc50c6a37892ddd92556f1f01cdbe079ab62ace1a10c24458a188a1",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:1dfa11c9da651c548a970abf30b7ef79b6453cb7f012075853391e792edc7fcc",
+      "solver_tree": "sema:SolverTree#mh:SHA-256:8ea144033b99447b27a09613fd801f0b82c87e214572b1a57c84ec1c4ef30599"
     },
     "yields": {
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03"
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3"
     }
   },
   "sema_layer": "Society",

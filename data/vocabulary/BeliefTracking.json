@@ -1,23 +1,23 @@
 {
   "handle": "BeliefTracking",
-  "mechanism": "Epistemic Version Control. Enforces a 'Commit Log' for internal knowledge. Before processing new information, the {{agent}} must query and pin its current Priors. If the posterior belief shifts significantly, the {{agent}} creates a new Node connected to the old one via a `supersedes` edge, explicitly noting the 'Surprisal' that caused the shift. It calculates the divergence magnitude via {{surprisal_update}} to determine whether a new node is justified or if the evidence fits the existing model.",
+  "mechanism": "Before processing evidence the {{agent}} pins its current {{belief}}. Record the evidence and the absolute change from prior to candidate confidence in the same proposition. Include the surprisal of the evidence where its probability can be stated. If the change is nonzero and reaches update_threshold, link a new version to the retained prior through supersedes. Otherwise keep the prior and record the observation so it can contribute to a later candidate. A {{surprisal_update}} can separately weight learning.",
   "gloss": "Note what you believed before and after",
   "failure_modes": [
     "Hindsight {{cognitive_bias}}: {{agent}} overwrites prior beliefs with new data, destroying the record of learning.",
     "Epistemic Thrashing: Creating new belief versions for trivial noise (over-sensitivity).",
-    "Silent Update: Changing internal weights/state without creating a graph edge to document it."
+    "A belief changes silently, with no record linking the change to its evidence."
   ],
   "invariants": [
-    "Causal Link: Every update must cite the specific 'Trigger' (Evidence) that caused the shift.",
+    "Each revision cites the evidence behind its change in confidence, including earlier observations that fell below the threshold and contributed to it.",
     "Non-Destructive Update: Old beliefs are never deleted, only Superseded.",
     "Prior Commitment: Must retrieve/state existing beliefs BEFORE ingesting new evidence."
   ],
   "preconditions": [
-    "Existing knowledge graph",
-    "Incoming information stream"
+    "The current {{belief}} and its history can be recorded and retrieved.",
+    "New evidence is available to process."
   ],
   "postconditions": [
-    "{{belief}} graph updated with version history",
+    "The belief history preserves the prior and links any accepted revision to it.",
     "Learning delta recorded"
   ],
   "parameters": [
@@ -25,14 +25,14 @@
       "name": "update_threshold",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "Minimum delta to trigger belief revision"
+      "description": "Minimum absolute change in confidence on the 0 to 1 scale for a nonzero change to trigger revision."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:BayesUpdate#mh:SHA-256:a762656f3df6a4b6322a6da1ae14f3093e675cba380bb5e488f397863f3e8b0a",
-      "Revisance#73f1"
+      "BayesUpdate",
+      "Revisance"
     ],
     "ring": 2,
     "supersedes": [
@@ -42,22 +42,38 @@
       "sema:BeliefTracking#mh:SHA-256:6142b1c96257501505d4af3e9985e1845d80257b9db3d60e7892765373cca398",
       "sema:BeliefTracking#mh:SHA-256:1ae45fb5af911a83c09d9acc4a007b9147dd46c979ae0febc0bee6754f8a224e",
       "sema:BeliefTracking#mh:SHA-256:890a705eecf03acd88de6614e0225f4f910eaf6c5bf19f8852aa0b238d1ab513",
-      "sema:BeliefTracking#mh:SHA-256:c78d68a1f4fe92e2f284e489f6987bc42183245181c6710b9d0c9e582b054e13"
+      "sema:BeliefTracking#mh:SHA-256:c78d68a1f4fe92e2f284e489f6987bc42183245181c6710b9d0c9e582b054e13",
+      "sema:BeliefTracking#mh:SHA-256:e97803a5bd4ce346fc9a3e36fa427dae2cbdf7a4212cab843e8b09ec2184a8fe"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "I want to remember what I predicted before the election results changed my mind.",
+      "A premise was withdrawn. Which beliefs need checking again, and which still have support?",
+      "After hearing the news, everyone claims they knew it all along."
+    ],
+    "see_also": [
+      {
+        "handle": "Revisance",
+        "question": "The agent's theory of the outage changed, so which earlier findings still stand?"
+      },
+      {
+        "handle": "Reasonfade",
+        "question": "The agent\u2019s summary kept the decision but lost its reasons. Can we still rely on it?"
+      }
     ]
   },
-  "sema_id": "sema:BeliefTracking#mh:SHA-256:e97803a5bd4ce346fc9a3e36fa427dae2cbdf7a4212cab843e8b09ec2184a8fe",
-  "sema_ref": "BeliefTracking#e978",
-  "sema_stub": "e978",
+  "sema_id": "sema:BeliefTracking#mh:SHA-256:60130ce90b764daff3c84e29e0d92e71cfc243618d8c4ffd016b8e33ffd85617",
+  "sema_ref": "BeliefTracking#6013",
+  "sema_stub": "6013",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:5e092ac54c497452f0bc1ab93fafa89f7cb3de946a724c4f78479ab2225546b2"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "surprisal_update": "sema:SurprisalUpdate#mh:SHA-256:bc72247e8dec57309ffc1d208cc26b6e69b1f1131aa7824179291112154d075d"
     }
   },
   "sema_layer": "Mind",

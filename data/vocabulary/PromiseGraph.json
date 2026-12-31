@@ -1,14 +1,15 @@
 {
   "handle": "PromiseGraph",
-  "mechanism": "Agents do not trust each other directly; they trust a graph of promises. {{agent}} A accepts a promise from {{agent}} B only if B provides a dependency graph of sub-promises it relies on. A verifies the leaves of the graph or checks B's 'credit score' for fulfilling similar graph structures. It maintains a DAG of trust, validating leaf nodes via {{spot_audit}} and ensuring acyclic dependencies via {{negative_proof}} logic.",
+  "mechanism": "An {{agent}} evaluates a promise using a {{dag}} rooted at that promise. Direct each edge from a promise to one it relies on. Check the dependencies and the evidence for each leaf before relying on this graph. A {{spot_audit}} can supply additional evidence.",
   "gloss": "Recursive trust dependencies modeled as a DAG",
   "failure_modes": [
     "Graph explosion (too much verification overhead)."
   ],
   "invariants": [
-    "Acyclic: Promise dependencies cannot form a loop",
-    "Cycles forbidden.",
-    "Leaf Verification: All leaf promises must be anchored in verified truth"
+    "Promise dependencies are acyclic.",
+    "Identify each promise uniquely. Every edge joins listed promises and every node is reachable from the stated root.",
+    "For acceptance, verify an evidence anchor for each distinct leaf against that leaf\u2019s promise.",
+    "Before acceptance, check each promise for missing dependencies, including any promise presented as a leaf. Report any omission and leave the promise and those that depend on it unsupported until the gap is closed."
   ],
   "_meta": {
     "tier": 2,
@@ -16,21 +17,29 @@
     "supersedes": [
       "sema:PromiseGraph#mh:SHA-256:b71f80814ed80753cff7a03dc7b0969e1afafb207e0eef5edd5dcd74c1eb93ec",
       "sema:PromiseGraph#mh:SHA-256:b671a765bd7d7b02ee4ad3582eb6a8fa7301bae735df912befb8e35c3c4f73a8",
-      "sema:PromiseGraph#mh:SHA-256:6bddbeb9a53a37790eca67d11fdb8d515c8f3c42a173f0a2d7cd191a6fe4a0f0"
+      "sema:PromiseGraph#mh:SHA-256:6bddbeb9a53a37790eca67d11fdb8d515c8f3c42a173f0a2d7cd191a6fe4a0f0",
+      "sema:PromiseGraph#mh:SHA-256:3d396f8f7903b440b517dd7f5711a8da61c0001d77722517a94100252fc0830e"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "The caterer's delivery date depends on a supplier, who depends on someone else's word.",
+      "This package is trusted because others vouch for it, but who vouches for them?",
+      "Everyone trusted the vendor's guarantee until an unlisted subcontractor failed to deliver."
     ]
   },
-  "sema_id": "sema:PromiseGraph#mh:SHA-256:3d396f8f7903b440b517dd7f5711a8da61c0001d77722517a94100252fc0830e",
-  "sema_ref": "PromiseGraph#3d39",
-  "sema_stub": "3d39",
+  "sema_id": "sema:PromiseGraph#mh:SHA-256:0f27561d177bc7294ba7d842889ce1b0081588c37c2eed56737c4a7c8cda0551",
+  "sema_ref": "PromiseGraph#0f27",
+  "sema_stub": "0f27",
   "data_schema": {
     "type": "object",
     "required": [
+      "root_id",
       "nodes",
-      "edges"
+      "edges",
+      "leaf_anchors"
     ],
     "properties": {
       "nodes": {
@@ -39,14 +48,21 @@
           "type": "object",
           "properties": {
             "promise_id": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "promisor": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             }
-          }
+          },
+          "required": [
+            "promise_id",
+            "promisor"
+          ]
         },
-        "description": "Promise nodes"
+        "description": "Promise nodes",
+        "minItems": 1
       },
       "edges": {
         "type": "array",
@@ -54,29 +70,54 @@
           "type": "object",
           "properties": {
             "from": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "to": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             }
-          }
+          },
+          "required": [
+            "from",
+            "to"
+          ]
         },
         "description": "Dependency edges"
       },
       "leaf_anchors": {
         "type": "array",
+        "description": "Evidence references for leaf promises. An incomplete graph can be inspected before acceptance.",
         "items": {
-          "type": "string"
-        },
-        "description": "Verified leaf promises"
+          "type": "object",
+          "required": [
+            "promise_id",
+            "evidence_ref"
+          ],
+          "properties": {
+            "promise_id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "evidence_ref": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      },
+      "root_id": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The promise being assessed."
       }
     }
   },
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "negative_proof": "sema:NegativeProof#mh:SHA-256:1184ac0ee80295c5617be9d08bc656197f7d6f5d38dfee4baee466555bf517b2",
-      "spot_audit": "sema:SpotAudit#mh:SHA-256:d3a9df6a57f06278d581310ad3f0cb57941311ced0fb7360a5041e9093231b8a"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "dag": "sema:DAG#mh:SHA-256:7c9723b9e9d28e78dd5054f2cab2f3fef98868e7bedf758fe41ac7cd658ad638",
+      "spot_audit": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5"
     }
   },
   "sema_layer": "Society",

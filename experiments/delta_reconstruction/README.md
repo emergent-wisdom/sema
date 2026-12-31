@@ -12,7 +12,7 @@ The two tags must exist in the local clone. From the repository root, with the
 project dependencies installed, run:
 
 ```bash
-.venv/bin/python experiments/delta_reconstruction/reproduce.py
+python experiments/delta_reconstruction/reproduce.py
 ```
 
 The script extracts both tags into a temporary directory, performs every

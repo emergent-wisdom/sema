@@ -1,14 +1,24 @@
 """Tests for sema pull (topological DAG walk to update patterns)."""
 
+import io
+import json
 import os
 import shutil
+import sqlite3
+import subprocess
+import sys
 import tempfile
+import threading
+import time
 import unittest
+from contextlib import closing, redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
 
-from sema.cli.main import update_db
+from sema.cli.main import _verify_hashes, apply_changes, show_pattern, undo_pull, update_db
+from sema.core.registry import RegistryManager
 from sema.taxonomy_graph.graph_store import GraphStore, NodeType
 
 
@@ -128,6 +138,7 @@ class TestPull(unittest.TestCase):
 
         self.assertFalse(result["success"])
         self.assertIn("would strand Child", result["error"])
+        self.assertIn("sema apply --add NAME.json --retarget-extends", result["error"])
         self.assertEqual(self._sema_id(self.user_db, "Parent"), parent_v1)
         self.assertEqual(self._sema_id(self.user_db, "Child"), child_v1)
 
@@ -147,6 +158,9 @@ class TestPull(unittest.TestCase):
         result = update_db(dry_run=True)
 
         self.assertTrue(result["success"])
+        self.assertEqual(result["added"], ["Beta"])
+        self.assertEqual(result["updated"], [])
+        self.assertEqual(result["skipped"], ["Alpha"])
         self.assertEqual(self._get_handles(self.user_db), {"Alpha"})
 
     @patch("sema.cli.main.get_default_db_path")
@@ -946,6 +960,8 @@ class TestTaxonomyOverlay(unittest.TestCase):
         # Upstream re-categorizes to Society/Protocols (sema_id unchanged)
         self._add(self.upstream_db, "Foo", layer="Society", category="Protocols")
 
+        preview = update_db(dry_run=True)
+        self.assertEqual(preview["updated"], ["Foo"])
         result = update_db()
         self.assertTrue(result["success"])
 
@@ -985,6 +1001,82 @@ class TestTaxonomyOverlay(unittest.TestCase):
         meta = self._pattern_meta(self.user_db, "Foo")
         self.assertEqual(meta.get("path"), ["Society", "Protocols"])
         self.assertEqual(meta.get("caution"), "user note")
+
+    def test_promoted_related_link_does_not_break_pull_or_restore_stale_duplicates(self):
+        """A 0.11.0 annotation can duplicate an upstream dependency (Retry → Backoff)."""
+        for db in (self.upstream_db, self.user_db):
+            self._add(db, "Backoff")
+        previous = "sema:Backoff#mh:SHA-256:" + "a" * 64
+        self._add(
+            self.user_db,
+            "Retry",
+            meta_extra={
+                "related": [previous, "Backoff#1234", "Delay#5678", "MyLocalNote#abcd"],
+                "caution": "check the cost first",
+            },
+        )
+        upstream = GraphStore(self.upstream_db)
+        result = upstream.add_pattern(
+            {
+                "handle": "Retry",
+                "gloss": "Try again",
+                "mechanism": "Use {{backoff}} before trying again.",
+                "dependencies": {"composes_with": {"backoff": "Backoff"}},
+                "_meta": {**self._pattern_meta(self.upstream_db, "Backoff"), "related": ["Delay"]},
+            }
+        )
+        self.assertTrue(result["success"], result)
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            preview = update_db(source=self.upstream_db, dry_run=True)
+            self.assertIn(previous, self._pattern_meta(self.user_db, "Retry")["related"])
+            applied = update_db(source=self.upstream_db, verify=True)
+            self.assertTrue(applied["success"], applied)
+            self.assertEqual(preview["updated"], applied["updated"])
+            self.assertEqual(applied["updated"], ["Retry"])
+            meta = self._pattern_meta(self.user_db, "Retry")
+            self.assertEqual(meta["related"], ["Delay", "MyLocalNote#abcd"])
+            self.assertEqual(meta["caution"], "check the cost first")
+            self.assertEqual(
+                GraphStore(self.user_db).get_pattern_hash("Retry"),
+                upstream.get_pattern_hash("Retry"),
+            )
+            again = update_db(source=self.upstream_db)
+            self.assertTrue(again["success"], again)
+            self.assertEqual(again["updated"], [])
+            for response in (preview, applied, again):
+                self.assertEqual(
+                    response["annotation_differences"], {"caution": ["Retry"], "related": ["Retry"]}
+                )
+
+    def test_a_hint_in_the_source_that_repeats_a_dependency_is_left_out(self):
+        """Three cards of 0.11.0 have one. A pull takes them as an installation does."""
+        self._add(self.upstream_db, "Backoff")
+        self._add(self.user_db, "Retry", meta_extra={"related": ["MyNote"]})
+        source = GraphStore(self.upstream_db)
+        # Validation refuses this pair in a new card. A low-level write bypasses it.
+        stored = source.add_pattern(
+            {
+                "handle": "Retry",
+                "gloss": "Try again",
+                "mechanism": "Wait for {{backoff}}.",
+                "dependencies": {"references": {"backoff": "Backoff"}},
+                "_meta": {
+                    **self._pattern_meta(self.upstream_db, "Backoff"),
+                    "related": ["Backoff", "Delay"],
+                },
+            }
+        )
+        self.assertTrue(stored["success"], stored)
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            result = update_db(source=self.upstream_db, verify=True)
+        self.assertTrue(result["success"], result)
+        self.assertEqual(self._pattern_meta(self.user_db, "Retry")["related"], ["Delay", "MyNote"])
+        local = GraphStore(self.user_db)
+        self.assertEqual(local.get_pattern_hash("Retry"), source.get_pattern_hash("Retry"))
+        self.assertEqual(
+            local.get_dependencies_from_edges("Retry"),
+            source.get_dependencies_from_edges("Retry"),
+        )
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")
@@ -1469,6 +1561,76 @@ class TestRecovery(unittest.TestCase):
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")
     @patch("sema.cli.main.is_bundled_db")
+    def test_an_interrupted_write_is_rolled_back(self, mock_bundled_check, mock_bundled, mock_db):
+        """Ctrl+C can land between a write and its commit. That connection still holds
+        the lock when the pull restores the database."""
+        import sqlite3
+
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "OnlyMine")
+
+        class Interrupted(sqlite3.Connection):
+            def commit(self):
+                if self.in_transaction:
+                    raise KeyboardInterrupt
+
+        def connect(store):
+            return sqlite3.connect(store.db_path, factory=Interrupted)
+
+        with patch.object(GraphStore, "_connect", connect):
+            result = update_db()
+
+        self.assertIn("interrupted", result["error"])
+        self.assertEqual(self._handles(self.user_db), {"OnlyMine"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
+    def test_undo_restores_the_state_before_a_killed_pull(
+        self, mock_bundled_check, mock_bundled, mock_db
+    ):
+        from sema.cli.main import undo_pull
+
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Oldest")
+        self.assertTrue(update_db()["success"])
+        self._add(self.user_db, "Newer")
+
+        # The next pull is killed after its first word.
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")
+        self._add(self.user_db, "Beta")
+        self._add(self.upstream_db, "Beta")
+        refused = update_db()
+        self.assertFalse(refused["success"])
+        self.assertIn("sema pull --undo", refused["error"])
+        # 0.11.0 holds no lock between its writes. An undo in the middle would mix two states.
+        self.assertIn("still running", refused["error"])
+
+        self.assertTrue(undo_pull())
+        self.assertEqual(self._handles(self.user_db), {"Oldest", "Alpha", "Newer"})
+        self.assertTrue(update_db()["success"])
+        self.assertEqual(self._handles(self.user_db), {"Oldest", "Alpha", "Newer", "Beta"})
+
+    @patch("sema.cli.main.get_default_db_path")
+    def test_an_unfinished_snapshot_never_replaces_the_database(self, mock_db):
+        from sema.cli.main import undo_pull
+
+        mock_db.return_value = self.user_db
+        self._add(self.user_db, "OnlyMine")
+        open(self.user_db + ".pull_bak", "w").close()
+        self.assertFalse(undo_pull())
+        self.assertEqual(self._handles(self.user_db), {"OnlyMine"})
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
     def test_locked_db_does_not_strand_backup(self, mock_bundled_check, mock_bundled, mock_db):
         """If the initial sqlite3.backup() fails (e.g. target DB locked by
         another agent), the partial 0-byte .pull_bak file must be cleaned
@@ -1524,7 +1686,7 @@ class TestPullSupersessionCleanup(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
-    def _add(self, db, handle, mechanism="m", supersedes=None, deps=None, extends=None):
+    def _add(self, db, handle, mechanism="m", supersedes=None, deps=None, extends=None, path=None):
         store = GraphStore(db)
         store.embedding_service.get_embedding = lambda _text: np.zeros(384, dtype=np.float32)
         pat = {
@@ -1532,7 +1694,7 @@ class TestPullSupersessionCleanup(unittest.TestCase):
             "mechanism": mechanism,
             "gloss": f"Gloss {handle}",
             "_meta": {
-                "path": ["Infrastructure", "Primitives"],
+                "path": path or ["Infrastructure", "Primitives"],
                 "ring": 0,
                 "tier": 1,
             },
@@ -1582,6 +1744,783 @@ class TestPullSupersessionCleanup(unittest.TestCase):
         handles = self._handles(self.user_db)
         self.assertNotIn("OldName", handles, "supersession cleanup should remove OldName")
         self.assertIn("NewName", handles, "successor should be present")
+
+    @patch("sema.cli.main.get_default_db_path")
+    @patch("sema.cli.main.get_bundled_db_path")
+    @patch("sema.cli.main.is_bundled_db")
+    def test_pull_names_the_words_of_yours_that_it_replaces(
+        self, mock_bundled_check, mock_bundled, mock_db
+    ):
+        """Upstream can add a word under a name that you already use for another idea."""
+        mock_db.return_value = self.user_db
+        mock_bundled.return_value = self.upstream_db
+        mock_bundled_check.return_value = False
+        self._add(self.user_db, "Taken", "Your own idea.")
+        self._add(self.user_db, "Known", "The text before.")
+        for db, taken in ((self.user_db, "Your own idea."), (self.upstream_db, "Another idea.")):
+            self._add(db, "Taken", taken)
+            ref = self._sema_id(db, "Taken")
+            self._add(db, "Follower", "See {{it}}.", deps={"references": {"it": ref}})
+        self._add(
+            self.upstream_db,
+            "Known",
+            "The text now.",
+            supersedes=[self._sema_id(self.user_db, "Known")],
+        )
+
+        for dry_run in (True, False):
+            with patch("builtins.print") as printed:
+                result = update_db(dry_run=dry_run, exclude=["Taken"])
+            self.assertEqual(result["replaced_local"], [])
+            self.assertNotIn("you wrote", str(printed.call_args_list))
+        self.assertEqual(sorted(result["updated"]), ["Follower", "Known"])
+
+        for dry_run in (True, False):
+            with patch("builtins.print") as printed:
+                result = update_db(dry_run=dry_run)
+            self.assertEqual(result["replaced_local"], ["Taken"])
+            self.assertIn("you wrote", str(printed.call_args_list))
+
+    def _pull(self, **options):
+        """Pull from the upstream database and return the result with the printed text."""
+        with (
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+            patch("sema.cli.main.get_bundled_db_path", return_value=self.upstream_db),
+            patch("sema.cli.main.is_bundled_db", return_value=False),
+            patch("builtins.print") as printed,
+        ):
+            result = update_db(**options)
+        return result, "\n".join(str(call.args[0]) for call in printed.call_args_list if call.args)
+
+    def test_words_that_only_use_a_changed_word_are_not_called_yours(self):
+        """An edit gives every word that uses the edited one another ID, not another text."""
+
+        def edition(db, text, earlier=None):
+            links = {"Middle": ["Base", "Other"], "Top": ["Middle"]}
+            for handle in ("Base", "Other", "Middle", "Top"):
+                self._add(
+                    db,
+                    handle,
+                    " ".join(f"Uses {{{{{link.lower()}}}}}." for link in links.get(handle, []))
+                    + text,
+                    deps={
+                        "references": {
+                            link.lower(): self._sema_id(db, link) for link in links[handle]
+                        }
+                    }
+                    if handle in links
+                    else None,
+                    supersedes=[self._sema_id(earlier, handle)] if earlier else None,
+                )
+
+        edition(self.user_db, "The text before.")
+        edition(self.upstream_db, "The text now.", earlier=self.user_db)
+        self._add(self.user_db, "Base", "Your text.")
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["replaced_local"], ["Base"])
+            self.assertIn("1 word that you wrote or changed", text)
+
+        edition(self.user_db, "The text before.")
+        self._add(self.user_db, "Base", "Your text.")
+        ref = {"references": {"middle": self._sema_id(self.user_db, "Middle")}}
+        self._add(self.user_db, "Top", "Uses {{middle}}. Your text too.", deps=ref)
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], ["Base", "Top"])
+
+    def _lose_the_links_to(self, db, target):
+        """Do what `sema apply --remove NAME --add NAME.json` did to other words in 0.11.0."""
+        with closing(sqlite3.connect(db)) as conn:
+            conn.execute(
+                "DELETE FROM edges WHERE target_id = (SELECT id FROM nodes WHERE text = ?) "
+                "AND edge_type = 'REFERENCES'",
+                (target,),
+            )
+            conn.commit()
+
+    def test_words_that_lost_a_link_are_restored_or_named(self):
+        """The ID stays behind and no longer fits. Upstream only knows its own words."""
+        for db in (self.upstream_db, self.user_db):
+            self._add(db, "Base", "The same text.")
+            ref = {"references": {"it": self._sema_id(db, "Base")}}
+            self._add(db, "Theirs", "Uses {{it}}.", deps=ref)
+        self._add(self.user_db, "Mine", "Uses {{it}} too.", deps=ref)
+        self._lose_the_links_to(self.user_db, "Base")
+        self.assertEqual(sorted(_verify_hashes(self.user_db)), ["Mine", "Theirs"])
+
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertTrue(result["success"])
+            self.assertEqual(result["wrong_ids"], ["Mine"])
+            self.assertEqual(result["cascaded_user"], [])
+            self.assertEqual(result["updated"], ["Theirs"])
+            self.assertIn("Check 1 of your words: Mine", text)
+            self.assertIn("handshakes on Mine and on the whole library stop", text)
+        self.assertEqual(_verify_hashes(self.user_db), ["Mine"])
+
+        # The way out that the message describes.
+        with (
+            patch("sema.cli.main.get_registry", lambda: RegistryManager(db_path=self.user_db)),
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+        ):
+            out, err = io.StringIO(), io.StringIO()
+            with self.assertRaises(SystemExit) as stop, redirect_stdout(out), redirect_stderr(err):
+                show_pattern("Mine", as_json=True)
+            self.assertEqual(stop.exception.code, 1)
+            self.assertIn("does not match its ID", err.getvalue())
+            card = json.loads(out.getvalue())
+            self.assertFalse({"sema_id", "sema_ref", "sema_stub"} & card.keys())
+            card["dependencies"] = ref
+            path = os.path.join(self.temp_dir, "Mine.json")
+            Path(path).write_text(json.dumps(card))
+            with redirect_stdout(io.StringIO()):
+                self.assertTrue(apply_changes(add_files=[path]))
+        self.assertEqual(_verify_hashes(self.user_db), [])
+        self.assertEqual(self._pull(dry_run=True)[0]["wrong_ids"], [])
+
+    def test_a_verified_pull_names_a_word_with_a_wrong_id_and_the_way_out(self):
+        """The upgrade guide runs `--verify`, which can't pass until the word is corrected."""
+        for db in (self.upstream_db, self.user_db):
+            self._add(db, "Base", "The same text.")
+        self._add(self.upstream_db, "New")
+        ref = {"references": {"it": self._sema_id(self.user_db, "Base")}}
+        self._add(self.user_db, "Mine", "Uses {{it}} too.", deps=ref)
+        self._lose_the_links_to(self.user_db, "Base")
+
+        _, text = self._pull(dry_run=True)
+        self.assertIn("After the pull, save the card", text)
+        self.assertIn("`sema pull --verify` stops too, so pull without it", text)
+        result, text = self._pull(verify=True)
+        self.assertEqual(result["invalid_hashes"], ["Mine"])
+        self.assertIn("1 invalid pattern(s): Mine", text)
+        self.assertIn("Pull without `--verify`", text)
+        self.assertEqual(self._handles(self.user_db), {"Base", "Mine"})
+        self.assertTrue(self._pull()[0]["success"])
+        self.assertEqual(self._handles(self.user_db), {"Base", "Mine", "New"})
+
+    def test_a_word_that_lost_a_link_is_named_even_if_it_gets_a_new_id(self):
+        """The new ID belongs to the card without the link, so nothing showed the loss."""
+        self._add(self.user_db, "Helper")
+        self._add(self.user_db, "Base", "The text before.")
+        helper, base = (self._sema_id(self.user_db, name) for name in ("Helper", "Base"))
+        for name, links in (
+            ("Both", {"it": helper, "base": base}),
+            ("OnlyHelper", {"it": helper}),
+        ):
+            self._add(self.user_db, name, "Uses {{it}}.", deps={"references": links})
+        for name, used in (("AboveBoth", "Both"), ("AboveOnly", "OnlyHelper")):
+            ref = {"references": {"it": self._sema_id(self.user_db, used)}}
+            self._add(self.user_db, name, "Uses {{it}}.", deps=ref)
+        self._lose_the_links_to(self.user_db, "Helper")
+        self._add(self.upstream_db, "Base", "The text now.", supersedes=[base])
+
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertTrue(result["success"])
+            self.assertEqual(result["wrong_ids"], ["Both", "OnlyHelper"])
+            self.assertEqual(result["cascaded_user"], ["AboveBoth", "Both"])
+            self.assertIn("handshakes on OnlyHelper and on the whole library stop", text)
+            self.assertRegex(text, "The pull g[ai]ves? Both a new ID")
+        self.assertEqual(self._pull(dry_run=True)[0]["wrong_ids"], ["OnlyHelper"])
+
+    def test_a_word_that_moved_above_yours_is_named(self):
+        """`sema apply` and `sema package` refuse such a word. A pull doesn't touch it."""
+        for handle in ("Moved", "Stays"):
+            self._add(self.user_db, handle)
+        self._add(self.user_db, "Above", path=["Mind", "Reasoning"])
+        for own, bucket, target in (
+            ("Uses", "composes_with", "Moved"),
+            ("Mentions", "references", "Moved"),
+            ("Already", "composes_with", "Above"),
+        ):
+            ref = self._sema_id(self.user_db, target)
+            self._add(self.user_db, own, "Uses {{it}}.", deps={bucket: {"it": ref}})
+        self._add(self.upstream_db, "Moved", path=["Mind", "Reasoning"])
+        self._add(self.upstream_db, "Stays")
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["layer_conflicts"], [["Uses", "Moved"]])
+            self.assertIn("Uses (Infrastructure) uses Moved (Mind)", text)
+            self.assertNotIn("Already (", text)
+        self.assertEqual(self._pull()[0]["layer_conflicts"], [])
+
+    def test_a_refused_word_is_saved_with_the_words_that_use_it(self):
+        """Removing it alone is refused, and the next message names the words that would go too."""
+        self._add(self.user_db, "Parent", "The text before.")
+        self._add(self.user_db, "Child", extends=self._sema_id(self.user_db, "Parent"))
+        self._add(self.upstream_db, "Parent", "The text now.")
+        result, text = self._pull()
+        self.assertFalse(result["success"])
+        self.assertIn("Do the same with the words that use it", text)
+
+    def test_preview_names_your_words_that_change_or_go(self):
+        """The upgrade guide says to read the preview for these words."""
+        self._add(self.user_db, "Base", "The text before.")
+        self._add(self.user_db, "OldName")
+        for own, target in (("Mine", "Base"), ("MineToo", "Mine")):
+            ref = self._sema_id(self.user_db, target)
+            self._add(self.user_db, own, "Uses {{it}}.", deps={"references": {"it": ref}})
+        self._add(self.user_db, "Unrelated")
+        self._add(
+            self.upstream_db,
+            "Base",
+            "The text now.",
+            supersedes=[self._sema_id(self.user_db, "Base")],
+        )
+        self._add(self.upstream_db, "NewName", supersedes=[self._sema_id(self.user_db, "OldName")])
+
+        preview, text = self._pull(dry_run=True)
+        self.assertEqual(preview["cascaded_user"], ["Mine", "MineToo"])
+        for name in ("Mine", "MineToo", "OldName"):
+            self.assertRegex(text, rf"(?m)^    {name}\b")
+        self.assertNotIn("Unrelated", text)
+        self.assertIn("not in upstream stay: 3", text)
+
+        result, text = self._pull()
+        self.assertEqual(result["cascaded_user"], preview["cascaded_user"])
+        self.assertEqual(result["superseded_removed"], preview["superseded_removed"])
+        self.assertIn("3 local pattern(s) are not in upstream", text)
+
+    def test_an_older_source_is_named_as_such(self):
+        """A shared source that was not updated takes your words back a version."""
+        self._add(self.upstream_db, "Shared", "The text before.")
+        self._add(
+            self.user_db,
+            "Shared",
+            "The text now.",
+            supersedes=[self._sema_id(self.upstream_db, "Shared")],
+        )
+        for dry_run in (True, False):
+            result, text = self._pull(dry_run=dry_run)
+            self.assertEqual(result["earlier_version"], ["Shared"])
+            self.assertEqual(result["replaced_local"], [])
+            self.assertIn("The source is older", text)
+
+    def test_a_source_that_does_not_exist_is_refused(self):
+        self._add(self.user_db, "Mine")
+        missing = os.path.join(self.temp_dir, "typo.db")
+        for dry_run in (True, False):
+            result, _text = self._pull(source=missing, dry_run=dry_run)
+            self.assertFalse(result["success"])
+            self.assertIn("typo.db", result["error"])
+            self.assertFalse(os.path.exists(missing))
+
+    @unittest.skipIf(getattr(os, "geteuid", lambda: 1)() == 0, "root can write anyway")
+    def test_a_write_protected_database_is_refused_before_anything_happens(self):
+        self._add(self.user_db, "Mine")
+        self._add(self.upstream_db, "Alpha")
+        os.chmod(self.user_db, 0o444)
+        result, _text = self._pull()
+        self.assertIn("write-protected", result["error"])
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+        os.chmod(self.user_db, 0o644)
+        result, _text = self._pull()
+        self.assertTrue(result["success"])
+
+    def _undo(self):
+        with (
+            patch("sema.cli.main.get_default_db_path", return_value=self.user_db),
+            patch("sema.cli.main.is_bundled_db", return_value=False),
+            patch("builtins.print") as printed,
+        ):
+            done = undo_pull()
+        return done, "\n".join(str(call.args[0]) for call in printed.call_args_list if call.args)
+
+    def test_undo_keeps_a_copy_of_the_words_added_since(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        self.assertTrue(self._undo()[0])
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
+
+    def test_undo_of_a_killed_pull_keeps_a_copy_too(self):
+        """Nothing but the next pull mentions a killed one. People go on adding words."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")
+        self._add(self.user_db, "Alpha")
+        self._add(self.user_db, "Later")
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertIn(".undone", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Alpha", "Mine", "Later"})
+
+    def test_a_second_undo_never_replaces_the_copy_of_the_first(self):
+        """The copy of the newest words was overwritten with the restored database."""
+        from sema.cli import main
+
+        copy = main._copy_database
+        kept = {"Alpha", "Mine", "Later"}
+
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        with self.subTest("an undo that stopped before it deleted the snapshot"):
+            with patch("sema.cli.main.os.remove", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    self._undo()
+            self.assertEqual(self._handles(self.user_db), {"Mine"})
+            done, text = self._undo()
+            self.assertTrue(done)
+            self.assertIn(".undone", text)
+            self.assertEqual(self._handles(self.user_db + ".undone"), kept)
+            self.assertFalse(os.path.exists(self.user_db + ".pull_previous"))
+
+        os.remove(self.user_db + ".undone")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.user_db, "Later")
+        with self.subTest("an undo while another one runs"):
+            answers = []
+
+            def second(source, target, **options):
+                copy(source, target, **options)
+                if source == self.user_db + ".pull_previous" and not answers:
+                    answers.append(None)
+                    answers.append(self._undo())
+
+            with patch("sema.cli.main._copy_database", second):
+                self.assertTrue(self._undo()[0])
+            self.assertFalse(answers[1][0])
+            self.assertIn("running", answers[1][1])
+            self.assertEqual(self._handles(self.user_db), {"Mine"})
+            self.assertEqual(self._handles(self.user_db + ".undone"), kept)
+            self.assertEqual(self._undo()[0], False)
+            self.assertFalse(os.path.exists(self.user_db + ".pull_previous"))
+
+    def test_an_undo_that_changed_nothing_names_the_way_to_the_pull_before(self):
+        """It said "Restored" after a good pull and a killed one, and the good one stayed."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")  # A kill before any change.
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertIn("already had that state", text)
+        self.assertIn("run `sema pull --undo` again", text)
+        self.assertEqual(self._handles(self.user_db), {"Alpha", "Mine"})
+        done, text = self._undo()
+        self.assertTrue(done)
+        self.assertNotIn("again", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+
+    def test_undo_restores_a_database_that_is_gone_or_damaged(self):
+        """The snapshot is needed most when nothing else is left."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        snapshot = Path(self.user_db + ".pull_previous").read_bytes()
+        whole = Path(self.user_db).read_bytes()
+        damaged = {
+            "gone": None,
+            "empty": b"",
+            "cut off": whole[: len(whole) // 2],
+            "overwritten": whole[:4096] + b"\xff" * 40960 + whole[45056:],
+            "no database": b"This is a text file." * 500,
+        }
+        for name, content in damaged.items():
+            with self.subTest(name):
+                Path(self.user_db + ".pull_previous").write_bytes(snapshot)
+                Path(self.user_db + ".undone").write_bytes(b"an earlier copy")
+                Path(self.user_db + ".damaged").unlink(missing_ok=True)
+                Path(self.user_db).unlink(missing_ok=True)
+                if content is not None:
+                    Path(self.user_db).write_bytes(content)
+                done, text = self._undo()
+                self.assertTrue(done, text)
+                self.assertEqual(self._handles(self.user_db), {"Mine"})
+                kept = Path(self.user_db + ".damaged")
+                self.assertEqual(kept.read_bytes() if kept.exists() else b"", content or b"")
+                self.assertEqual(".damaged" in text, bool(content))
+                self.assertEqual(Path(self.user_db + ".undone").read_bytes(), b"an earlier copy")
+
+    def test_undo_moves_the_log_of_a_missing_database_aside(self):
+        """SQLite replayed the log that was left over the restored words."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        snapshot = Path(self.user_db + ".pull_previous").read_bytes()
+        whole = Path(self.user_db).read_bytes()
+        killed = (
+            "import os, sqlite3, sys\n"
+            "conn = sqlite3.connect(sys.argv[1])\n"
+            "conn.execute('PRAGMA journal_mode=' + sys.argv[2])\n"
+            "conn.execute('PRAGMA wal_autocheckpoint=0')\n"
+            "conn.execute('PRAGMA cache_size=1')\n"
+            "conn.execute('CREATE TABLE filler AS SELECT hex(randomblob(9000)) FROM nodes')\n"
+            "conn.execute('UPDATE nodes SET embedding = randomblob(9000)')\n"
+            "conn.commit() if sys.argv[2] == 'wal' else None\n"
+            "os._exit(9)\n"
+        )
+        for mode, log in (("delete", "-journal"), ("wal", "-wal")):
+            for left in (None, b""):
+                with self.subTest(mode, left=left):
+                    for name in os.listdir(self.temp_dir):
+                        if name.startswith(os.path.basename(self.user_db)):
+                            os.remove(os.path.join(self.temp_dir, name))
+                    Path(self.user_db + ".pull_previous").write_bytes(snapshot)
+                    Path(self.user_db).write_bytes(whole)
+                    ended = subprocess.run([sys.executable, "-c", killed, self.user_db, mode])
+                    self.assertEqual(ended.returncode, 9)
+                    self.assertGreater(os.path.getsize(self.user_db + log), 0)
+                    os.remove(self.user_db)
+                    if left is not None:
+                        Path(self.user_db).write_bytes(left)
+                    done, text = self._undo()
+                    self.assertTrue(done, text)
+                    with closing(sqlite3.connect(self.user_db)) as conn:
+                        self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+                    self.assertEqual(self._handles(self.user_db), {"Mine"})
+                    self.assertEqual(_verify_hashes(self.user_db), [])
+                    if left is None:  # SQLite drops the log of an empty file itself.
+                        self.assertIn(".damaged" + log, text)
+                        self.assertGreater(os.path.getsize(self.user_db + ".damaged" + log), 0)
+
+    def test_a_locked_database_is_not_taken_for_a_damaged_one(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        with patch(
+            "sema.cli.main._copy_database",
+            side_effect=sqlite3.OperationalError("database is locked"),
+        ):
+            done, text = self._undo()
+        self.assertFalse(done)
+        self.assertIn("locked", text)
+        self.assertEqual(self._handles(self.user_db), {"Alpha", "Mine"})
+        self.assertTrue(self._undo()[0])
+
+    def test_nothing_interferes_with_a_running_pull(self):
+        """An undo in the middle restored the old words, and the pull went on over them."""
+        from sema.core import mint
+
+        for handle in ("First", "Second", "Third"):
+            self._add(self.user_db, handle, "The text before.")
+            self._add(self.upstream_db, handle, "The text now.")
+        real, answers = mint.mint_pattern, []
+
+        def interrupted(pattern, store, **options):
+            if pattern["handle"] == "Second":
+                answers.append(self._undo())
+                answers.append((self._pull()[0]["error"], ""))
+            return real(pattern, store, **options)
+
+        with patch("sema.core.mint.mint_pattern", interrupted):
+            result, text = self._pull()
+        self.assertTrue(result["success"])
+        self.assertEqual(answers[0][0], False)
+        self.assertIn("A pull or another undo is running", answers[0][1])
+        self.assertIn("Another pull or an undo is running", answers[1][0])
+        self.assertIn("snapshot saved", text)
+        self.assertEqual(_verify_hashes(self.user_db), [])
+        done, _text = self._undo()
+        self.assertTrue(done)
+        mechanisms = {
+            card["metadata"]["pattern"]["mechanism"]
+            for _, card in GraphStore(self.user_db).get_nodes_by_type(NodeType.PATTERN)
+        }
+        self.assertEqual(mechanisms, {"The text before."})
+
+    def test_other_programs_wait_until_a_pull_has_finished(self):
+        """The pull wrote its old copy over a word that they changed meanwhile."""
+        from sema.core import mint
+
+        for handle in ("First", "Second"):
+            self._add(self.user_db, handle, "The text before.")
+            self._add(self.upstream_db, handle, "The text now.")
+        real, seen = mint.mint_pattern, []
+
+        def watched(pattern, store, **options):
+            with closing(sqlite3.connect(self.user_db, timeout=0)) as other:
+                rows = other.execute(
+                    "SELECT json_extract(metadata, '$.pattern.mechanism') FROM nodes "
+                    "WHERE node_type = 'PATTERN'"
+                )
+                texts = {text for (text,) in rows}
+                try:
+                    other.execute("BEGIN IMMEDIATE")
+                    seen.append((texts, "free"))
+                except sqlite3.OperationalError as error:
+                    seen.append((texts, str(error)))
+            return real(pattern, store, **options)
+
+        with patch("sema.core.mint.mint_pattern", watched):
+            self.assertTrue(self._pull()[0]["success"])
+        self.assertEqual(seen, [({"The text before."}, "database is locked")] * 2)
+
+    def test_a_pull_stops_if_another_program_wrote_while_it_read(self):
+        from sema.cli import main
+
+        def change(text):
+            ref = self._sema_id(self.user_db, "Shared")
+            self._add(self.user_db, "Mine", text, deps={"references": {"it": ref}})
+
+        self._add(self.user_db, "Shared", "The text before.")
+        self._add(self.upstream_db, "Shared", "The text now.")
+        change("My text. See {{it}}.")
+        project, late = main._specialization_projection_errors, ["My new text. See {{it}}."]
+
+        def projection(*args, **options):
+            found = project(*args, **options)
+            if late:
+                change(late.pop())
+            return found
+
+        with patch("sema.cli.main._specialization_projection_errors", projection):
+            result, text = self._pull()
+        self.assertFalse(result["success"])
+        self.assertIn("Another program changed this library", result["error"])
+        self.assertIn("Nothing was changed", text)
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+        self.assertTrue(self._pull()[0]["success"])
+        mine = {
+            data["text"]: data["metadata"]["pattern"]["mechanism"]
+            for _, data in GraphStore(self.user_db).get_nodes_by_type(NodeType.PATTERN)
+        }
+        self.assertEqual(mine, {"Shared": "The text now.", "Mine": "My new text. See {{it}}."})
+        self.assertEqual(_verify_hashes(self.user_db), [])
+
+    def test_a_pull_does_not_start_while_an_undo_runs(self):
+        """It replaced the snapshot that the undo was about to restore."""
+        from sema.cli import main
+
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        self._add(self.upstream_db, "Beta")
+        compare, answers = main._same_content, []
+
+        def slow(*databases):
+            answers.append(self._pull()[0])
+            return compare(*databases)
+
+        with patch("sema.cli.main._same_content", slow):
+            done, text = self._undo()
+        self.assertTrue(done, text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertIn("undo is running", answers[0]["error"])
+
+    def test_an_undo_does_not_start_while_another_program_writes(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        with closing(sqlite3.connect(self.user_db)) as other:
+            other.execute("BEGIN IMMEDIATE")
+            done, text = self._undo()
+        self.assertFalse(done)
+        self.assertIn("Another program is writing", text)
+        self.assertTrue(self._undo()[0])
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+
+    def test_a_pull_that_was_killed_does_not_block_the_next_one(self):
+        """It changed nothing. The way back would take away words that were added since."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        shutil.copy(self.user_db, self.user_db + ".pull_bak")
+        result, text = self._pull()
+        self.assertTrue(result["success"], text)
+        self.assertEqual(self._handles(self.user_db), {"Mine", "Alpha"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+        self.assertEqual(self._handles(self.user_db + ".pull_previous"), {"Mine"})
+
+    def test_a_pull_deletes_no_snapshot_before_it_has_the_library(self):
+        """Until then the snapshot can belong to another pull that has just begun."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        snapshot = self.user_db + ".pull_bak"
+        shutil.copy(self.user_db, snapshot)
+        started, seen = GraphStore.transaction, []
+
+        def begun(store):
+            seen.append(os.path.exists(snapshot))
+            return started(store)
+
+        with patch.object(GraphStore, "transaction", begun):
+            self.assertTrue(self._pull()[0]["success"])
+        self.assertEqual(seen, [True])
+        self.assertFalse(os.path.exists(snapshot))
+
+    def test_nobody_sees_a_pull_that_fails_its_check(self):
+        """The check ran after the commit. Restoring the snapshot then took away what
+        another program had written meanwhile."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        seen = []
+
+        def failing(*_library):
+            with closing(sqlite3.connect(self.user_db, timeout=0)) as other:
+                words = other.execute("SELECT text FROM nodes WHERE node_type = 'PATTERN'")
+                seen.append([text for (text,) in words])
+                try:
+                    other.execute("BEGIN IMMEDIATE")
+                except sqlite3.OperationalError as error:
+                    seen.append(str(error))
+            return ["Alpha"]
+
+        with patch("sema.cli.main._verify_hashes", failing):
+            result, text = self._pull(verify=True)
+        self.assertEqual(seen, [["Mine"], "database is locked"])
+        self.assertEqual(result["invalid_hashes"], ["Alpha"])
+        self.assertNotIn("without `--verify`", text)
+        self.assertIn("Nothing was changed", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+    def test_the_check_of_a_pull_reads_what_the_pull_wrote(self):
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        mint = GraphStore.add_pattern
+
+        def damage(store, pattern, **options):
+            result = mint(store, pattern, **options)
+            with store._write() as conn:
+                conn.execute(
+                    "UPDATE nodes SET metadata = replace(metadata, 'Gloss Alpha', 'Other')"
+                )
+            return result
+
+        with patch.object(GraphStore, "add_pattern", damage):
+            result, text = self._pull(verify=True)
+        self.assertEqual(result["invalid_hashes"], ["Alpha"], text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+
+    def test_an_interrupt_after_the_commit_leaves_a_whole_pull(self):
+        """Ctrl+C during the commit arrives when SQLite has finished it."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+
+        class Interrupted(sqlite3.Connection):
+            def commit(self):
+                writing = self.in_transaction
+                super().commit()
+                if writing:
+                    raise KeyboardInterrupt
+
+        def connect(store):
+            return sqlite3.connect(store.db_path, factory=Interrupted)
+
+        with patch.object(GraphStore, "_connect", connect):
+            result, text = self._pull()
+        self.assertIn("interrupted", result["error"])
+        self.assertIn("sema pull --undo", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine", "Alpha"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+        self.assertTrue(self._undo()[0])
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+
+    def test_a_pull_that_cannot_commit_changes_nothing(self):
+        """Another program that still reads keeps the commit out."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+
+        def connect(store):
+            return sqlite3.connect(store.db_path, timeout=0)
+
+        with closing(sqlite3.connect(self.user_db)) as reader:
+            reader.execute("BEGIN")
+            reader.execute("SELECT text FROM nodes").fetchall()
+            with patch.object(GraphStore, "_connect", connect):
+                result, text = self._pull()
+        self.assertIn("locked", result["error"])
+        self.assertIn("Nothing was changed", text)
+        self.assertNotIn("CRITICAL", text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+        self.assertTrue(self._pull()[0]["success"])
+
+    def test_nobody_writes_while_an_undo_copies_the_present_state(self):
+        """Such a word was in neither file afterwards."""
+        from sema.cli import main
+
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        copy, seen = main._copy_database, []
+
+        def watched(source, target, **options):
+            for moment in ("before", "after"):
+                if moment == "after":
+                    copy(source, target, **options)
+                with closing(sqlite3.connect(self.user_db, timeout=0)) as other:
+                    try:
+                        other.execute("BEGIN IMMEDIATE")
+                        seen.append("free")
+                    except sqlite3.OperationalError as error:
+                        seen.append(str(error))
+
+        with patch("sema.cli.main._copy_database", watched):
+            self.assertTrue(self._undo()[0])
+        # Also between the copy and the restore, where another program had its chance.
+        self.assertEqual(seen, ["database is locked"] * 4)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Mine", "Alpha"})
+
+    def test_an_undo_lets_a_program_finish_that_is_writing(self):
+        """Each of the two kept what the other one waited for."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        writing, answers = threading.Event(), []
+
+        def write():
+            with closing(sqlite3.connect(self.user_db, timeout=2)) as other:
+                try:
+                    other.execute("BEGIN IMMEDIATE")
+                    other.execute("UPDATE nodes SET text = 'Beta' WHERE text = 'Alpha'")
+                    writing.set()
+                    time.sleep(0.3)
+                    other.commit()
+                    answers.append("written")
+                except sqlite3.OperationalError as error:
+                    answers.append(str(error))
+
+        program = threading.Thread(target=write)
+
+        def compared(*_paths):
+            program.start()
+            self.assertTrue(writing.wait(10))
+            return False
+
+        with patch("sema.cli.main._same_content", compared):
+            done, text = self._undo()
+        program.join()
+        self.assertEqual(answers, ["written"])
+        self.assertTrue(done, text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        self.assertEqual(self._handles(self.user_db + ".undone"), {"Mine", "Beta"})
+
+    def test_a_removed_link_to_the_parent_is_a_change_of_yours(self):
+        for db in (self.user_db, self.upstream_db):
+            self._add(db, "Parent")
+            self._add(db, "Child", extends=self._sema_id(db, "Parent"))
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], [])
+        with closing(sqlite3.connect(self.user_db)) as conn:
+            conn.execute("DELETE FROM edges")
+            conn.execute("DELETE FROM nodes WHERE text = 'Child'")
+            conn.commit()
+        self._add(self.user_db, "Child")
+        self.assertEqual(self._pull(dry_run=True)[0]["replaced_local"], ["Child"])
+
+    def test_a_fragment_of_a_snapshot_does_not_block_the_way(self):
+        """Sema 0.11.0 wrote straight to this file. A kill during the copy left a part."""
+        self._add(self.upstream_db, "Alpha")
+        self._add(self.user_db, "Mine")
+        self.assertTrue(self._pull()[0]["success"])
+        fragment = Path(self.user_db + ".pull_bak")
+        for content in (b"", Path(self.user_db).read_bytes()[:12288]):
+            fragment.write_bytes(content)
+            result, _text = self._pull()
+            self.assertFalse(result["success"])
+            self.assertIn("incomplete", result["error"])
+            self.assertNotIn("--undo", result["error"])
+        done, text = self._undo()
+        self.assertTrue(done, text)
+        self.assertEqual(self._handles(self.user_db), {"Mine"})
+        fragment.unlink()  # as the refusal advises
+        self.assertTrue(self._pull()[0]["success"])
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

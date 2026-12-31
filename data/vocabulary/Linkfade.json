@@ -1,7 +1,7 @@
 {
   "handle": "Linkfade",
   "gloss": "Connections weaken while the participants keep their individual capacities",
-  "mechanism": "Relations that carried interaction, access or support become less effective, although the connected participants can still perform the relevant activities on their own. The weakening is between participants, not in their individual capacities. Reduced traffic by agreement, or fewer messages needed after a shared convention, is not an instance.",
+  "mechanism": "Relations that carried interaction, access or support become less effective while each connected participant can still do its own part. A jointly agreed reduction in traffic or fewer messages enabled by a shared convention alone does not establish a weaker link.",
   "invariants": [
     "A relation between participants weakens for the activity considered.",
     "The participants' relevant individual capacities are retained."
@@ -22,11 +22,19 @@
       "Syncdrift",
       "Decay"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Linkfade#mh:SHA-256:fb825a2e9e2720c42837187e7c9551bfe074e138ecab34cb4a92c06ebccbec83"
+    ],
+    "situations": [
+      "Both friends are doing well individually, but they can hardly rely on each other anymore.",
+      "Each service works perfectly alone, yet handoffs between them keep getting less dependable.",
+      "Every department is highly skilled, so management overlooks that they barely cooperate now."
+    ]
   },
-  "sema_id": "sema:Linkfade#mh:SHA-256:fb825a2e9e2720c42837187e7c9551bfe074e138ecab34cb4a92c06ebccbec83",
-  "sema_ref": "Linkfade#fb82",
-  "sema_stub": "fb82",
+  "sema_id": "sema:Linkfade#mh:SHA-256:cff1716941fcb9374df43e6e4a929c7edc8a235e8b9d0c17aeca8a89c3f188ac",
+  "sema_ref": "Linkfade#cff1",
+  "sema_stub": "cff1",
   "sema_layer": "Society",
   "sema_category": "Dynamics"
 }

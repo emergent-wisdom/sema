@@ -1,6 +1,6 @@
 {
   "handle": "ConstraintFirst",
-  "mechanism": "The agent first generates the 'negative space' (the {{constraint}}s, safety rules, and format requirements), defining a rigid container. Only THEN does it generate the content to fill that container. It separates 'form' from 'function'. This prevents the generation of content that is creative but invalid.",
+  "mechanism": "Set the {{constraint}}s for the pass before producing content. Generate within those boundaries. A constraint revision starts a new pass.",
   "gloss": "Defining boundaries before content",
   "failure_modes": [
     "Over-constraining the solution space.",
@@ -8,7 +8,8 @@
   ],
   "invariants": [
     "The {{constraint}} set is generated before any content.",
-    "Constraints are fixed for the duration of a generation pass; revising them starts a new pass."
+    "Constraints stay fixed for a generation pass. Revising them starts a new pass.",
+    "When returning content, identify any unmet or unchecked constraints."
   ],
   "_meta": {
     "tier": 2,
@@ -18,15 +19,21 @@
       "Strategy"
     ],
     "supersedes": [
-      "sema:ConstraintFirst#mh:SHA-256:10b8fcc765c09236232529dc50ab31552658027fe8df05d72bbf5c22725a7fa7"
+      "sema:ConstraintFirst#mh:SHA-256:10b8fcc765c09236232529dc50ab31552658027fe8df05d72bbf5c22725a7fa7",
+      "sema:ConstraintFirst#mh:SHA-256:7d699d6c7f5c44f16125377bb24781286e9fec56f46a307130e6c8ae13473b4d"
+    ],
+    "situations": [
+      "Before designing the kitchen, what budget, size and safety limits are fixed?",
+      "The writing agent drafts freely, then discovers the word limit and banned topics.",
+      "We loosened the requirements halfway through so the draft we liked would pass."
     ]
   },
-  "sema_id": "sema:ConstraintFirst#mh:SHA-256:7d699d6c7f5c44f16125377bb24781286e9fec56f46a307130e6c8ae13473b4d",
-  "sema_ref": "ConstraintFirst#7d69",
-  "sema_stub": "7d69",
+  "sema_id": "sema:ConstraintFirst#mh:SHA-256:9f2b18d4e54b0e0d5d23dbf0ff236aaf083fd0ec17be7df97d146a97117268ea",
+  "sema_ref": "ConstraintFirst#9f2b",
+  "sema_stub": "9f2b",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0"
     }
   },
   "sema_layer": "Mind",

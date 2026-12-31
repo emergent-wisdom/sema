@@ -1,39 +1,45 @@
 {
   "handle": "OpportunityCost",
-  "mechanism": "Alternative Valuation: Cost of any choice includes value of best forgone alternative. Don't just ask \"Is this good?\" Ask \"Is this better than what else I could do with same resources?\" Time/money/attention spent here can't be spent elsewhere. It explicitly deducts the value of the foregone alternative from the {{budget}} calculation.",
+  "mechanism": "Identify the best feasible alternative displaced by a choice. Assess its foregone net {{value}} over the same baseline and horizon. Include that opportunity cost in the decision comparison. Record actual resource use separately in the {{budget}}.",
   "gloss": "Comparative valuation against the best alternative",
   "failure_modes": [
     "Analysis Paralysis: Infinite search for the perfect alternative prevents any action."
   ],
   "invariants": [
-    "Cost includes the {{value}} of the best forgone alternative, not only the resources consumed."
+    "Count the value of the best feasible excluded use once. Do not count any resource cost twice."
   ],
   "preconditions": [
     "Choice set > 1",
     "Resource constraint"
   ],
   "postconditions": [
-    "Implicit cost made explicit"
+    "Name the alternatives considered and the best excluded use among them. State its contribution to the comparison separately from expenditure."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
     "supersedes": [
       "sema:OpportunityCost#mh:SHA-256:1c66f1b8317b3a67b9b8d9f75aee7499244c105ab54012f7d7964af111da897e",
-      "sema:OpportunityCost#mh:SHA-256:ab1b4c48b8b40b35607e94fa11f1488c23b07b4c846daca0aef109b8a55cd357"
+      "sema:OpportunityCost#mh:SHA-256:ab1b4c48b8b40b35607e94fa11f1488c23b07b4c846daca0aef109b8a55cd357",
+      "sema:OpportunityCost#mh:SHA-256:7f526c52acf919aabffa14287cd4ed442fb4c419a6ad78cfe0de1cf19d6146da"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "If I spend Saturday painting, what's the best thing I'm giving up?",
+      "Running this job on the only GPU means a more valuable one can't run.",
+      "The project looks profitable, but nobody asked what else the money could have earned."
     ]
   },
-  "sema_ref": "OpportunityCost#7f52",
-  "sema_id": "sema:OpportunityCost#mh:SHA-256:7f526c52acf919aabffa14287cd4ed442fb4c419a6ad78cfe0de1cf19d6146da",
-  "sema_stub": "7f52",
+  "sema_ref": "OpportunityCost#f607",
+  "sema_id": "sema:OpportunityCost#mh:SHA-256:f60746f5e8a50cc512cf444ac7d31cedb52e80fb680835df903d4c774f69820e",
+  "sema_stub": "f607",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

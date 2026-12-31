@@ -1,11 +1,11 @@
 {
   "handle": "GraphOfThought",
-  "mechanism": "The canonical implementation of graph-structured reasoning. Instantiates the {{think}} primitive with a {{d_a_g}} topology so that inference steps can have multiple predecessors and multiple successors \u2014 nodes that converge from different reasoning branches can unify mid-computation without forcing a tree shape. Complements ChainOfThought (linear), TreeOfThoughts (branching without merge), and SkeletonOfThought (outline-parallel expansion). Used when distinct lines of reasoning should feed into shared intermediate conclusions \u2014 common in proof assistants, complex debugging, and multi-hypothesis analysis where evidence from branch A refines node X shared with branch B.",
+  "mechanism": "Structure reasoning by applying {{think}} over a {{d_a_g}}. Each node is an inference, and each edge carries a result to an inference that uses it. A node may draw on several predecessors and inform several successors, so separate lines of reasoning can meet in a shared intermediate conclusion.",
   "gloss": "Graph-structured reasoning (Macro for Think(DAG))",
   "invariants": [
     "Acyclicity inherited from {{d_a_g}}: no reasoning step is its own ancestor.",
     "Fan-in permitted: a node may have multiple parent inferences, modeling evidence convergence.",
-    "Each node applies {{think}} once; repeated re-evaluation is a caller concern, not a topology property."
+    "In each pass evaluate every node once with {{think}}, after all its predecessors have supplied their results."
   ],
   "_meta": {
     "tier": 2,
@@ -17,19 +17,29 @@
     "supersedes": [
       "sema:GraphOfThought#mh:SHA-256:ccee7b6c5ea42d243d5921a7dfbf074ef9aba5212cff0714e4ce9019077c907d",
       "sema:GraphOfThought#mh:SHA-256:d1d584dba2c12ecbe922171f0519cc97d54fd4b04ffe8d2810122480e64c38b9",
-      "sema:GraphOfThought#mh:SHA-256:aff044b7909bc26511c42ece0cf090bd4d1f82431a5728e94fedcd2ad9733160"
+      "sema:GraphOfThought#mh:SHA-256:aff044b7909bc26511c42ece0cf090bd4d1f82431a5728e94fedcd2ad9733160",
+      "sema:GraphOfThought#mh:SHA-256:220a276fa1e3f9d6da5e5605b234003ed952eba67f83788962dd567fd56efdaa"
+    ],
+    "situations": [
+      "Several separate clues each lead somewhere, then combine into one conclusion about the leak.",
+      "The agent's debugging has parallel lines of inference that must merge at shared intermediate results.",
+      "An early assumption changed, but the conclusions built on it were never worked out again."
     ]
   },
   "signature": [
     "Think(DAG)"
   ],
-  "sema_id": "sema:GraphOfThought#mh:SHA-256:220a276fa1e3f9d6da5e5605b234003ed952eba67f83788962dd567fd56efdaa",
-  "sema_ref": "GraphOfThought#220a",
-  "sema_stub": "220a",
+  "sema_id": "sema:GraphOfThought#mh:SHA-256:65197db5ae4a6c73f7f54ad46f939ef9a5a4b0005f583b17a7e43e42a380f8c3",
+  "sema_ref": "GraphOfThought#6519",
+  "sema_stub": "6519",
+  "failure_modes": [
+    "Branches that rest on the same premise or source are merged as independent support.",
+    "A premise changes and a conclusion that depends on it is reused without another evaluation."
+  ],
   "dependencies": {
     "composes_with": {
-      "d_a_g": "sema:DAG#mh:SHA-256:0c8ae9f4ab979af72ccf01ea840861e6e8473459598901236faf05294d5cb22b",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "d_a_g": "sema:DAG#mh:SHA-256:7c9723b9e9d28e78dd5054f2cab2f3fef98868e7bedf758fe41ac7cd658ad638",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

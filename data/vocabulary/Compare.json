@@ -1,6 +1,6 @@
 {
   "handle": "Compare",
-  "mechanism": "Evaluate relation between two values: Equal, Less, Greater, Incomparable.",
+  "mechanism": "Evaluate the relation between two values under a declared comparison rule, returning Equal, Less, Greater or Incomparable.",
   "gloss": "Relational check",
   "invariants": [
     "Single outcome: Compare(A, B) returns exactly one of Equal, Less, Greater, or Incomparable.",
@@ -16,19 +16,25 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:Compare#mh:SHA-256:ebab280da9048edf2cc508cf0e554b153e3afd516056b4c2ae51ca85ec6ad2e1"
+      "sema:Compare#mh:SHA-256:ebab280da9048edf2cc508cf0e554b153e3afd516056b4c2ae51ca85ec6ad2e1",
+      "sema:Compare#mh:SHA-256:15a079e73bd3c280efbe2b35ab4b082b2302ab65e5dd5eb1c4fba1a5f554cebe"
     ],
     "related": [
-      "Webtrace#8a90"
+      "Webtrace"
+    ],
+    "situations": [
+      "Is this flat better, worse, the same, or just not rankable against that one?",
+      "The sorting agent needs a consistent answer about which of two items ranks higher.",
+      "A matches B and B matches C within tolerance, yet A and C differ."
     ]
   },
   "failure_modes": [
     "Tolerance chaining: under near-equality A\u2248B and B\u2248C without A\u2248C, so grouping by equality becomes order-dependent.",
     "Undeclared coercion: values are converted by a rule the comparator did not declare, producing Equal, Less, or Greater where its declared relation would return Incomparable."
   ],
-  "sema_id": "sema:Compare#mh:SHA-256:15a079e73bd3c280efbe2b35ab4b082b2302ab65e5dd5eb1c4fba1a5f554cebe",
-  "sema_ref": "Compare#15a0",
-  "sema_stub": "15a0",
+  "sema_id": "sema:Compare#mh:SHA-256:5ce79c32e85f316115cd36578755e3dc52effa37b65ae6f4b4880a500a37bdaa",
+  "sema_ref": "Compare#5ce7",
+  "sema_stub": "5ce7",
   "sema_layer": "Infrastructure",
   "sema_category": "Primitives"
 }

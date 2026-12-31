@@ -1,11 +1,11 @@
 {
   "handle": "Burdenlight",
   "gloss": "List who bears the costs of a decision and who receives its benefits, and say where they differ",
-  "mechanism": "Before a decision is taken, its costs are listed by who bears them and its benefits by who receives them, extending the {{trade_off}} with who pays. Where the two lists name different parties, the decision record says so.",
+  "mechanism": "Before a decision is taken, its costs are listed by who bears them and its benefits by who receives them, extending the {{trade_off}} with who pays. Where the two lists name different parties or give the same parties different shares, the decision record says so.",
   "invariants": [
-    "Costs are listed with the parties who bear them.",
-    "Benefits are listed with the parties who receive them.",
-    "Where cost bearers and beneficiaries differ, the record states it."
+    "List costs by bearer before the decision, without netting against benefits.",
+    "List benefits by recipient before the decision, without netting against costs.",
+    "Where cost bearers and beneficiaries differ, or the same parties hold different shares of each, the record states it."
   ],
   "failure_modes": [
     "Hidden payer: costs fall on parties the analysis never names.",
@@ -20,16 +20,24 @@
     "tier": 2,
     "related": [
       "Absentseat",
-      "OpportunityCost#7f52"
+      "OpportunityCost"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Burdenlight#mh:SHA-256:ce67b135689d54cef000c6ac0e038e71a956b7b508b0a64df7de6ddf4f559320"
+    ],
+    "situations": [
+      "The new road saves commuters time, but who lives with the noise?",
+      "One agent gets faster answers while others absorb the extra compute load.",
+      "The net benefit looks positive, which hides that one group pays for everything."
+    ]
   },
-  "sema_id": "sema:Burdenlight#mh:SHA-256:ce67b135689d54cef000c6ac0e038e71a956b7b508b0a64df7de6ddf4f559320",
-  "sema_ref": "Burdenlight#ce67",
-  "sema_stub": "ce67",
+  "sema_id": "sema:Burdenlight#mh:SHA-256:09575317fd8d3a4d2d6317518d2894d7be47e6a61f657149e533acd4cc81832a",
+  "sema_ref": "Burdenlight#0957",
+  "sema_stub": "0957",
   "dependencies": {
     "references": {
-      "trade_off": "sema:TradeOff#mh:SHA-256:7ed66791e094b316654a0bc85ebcc2d2cfb20686013c7d6fd8f0a79aaea4c169"
+      "trade_off": "sema:TradeOff#mh:SHA-256:21df6974ab2994be8ed19e02f054918b6913237a9fe0beef0fde647946c39621"
     }
   },
   "sema_layer": "Society",

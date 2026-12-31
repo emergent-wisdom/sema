@@ -24,23 +24,31 @@
       },
       "purpose": {
         "type": "string",
-        "description": "The function or goal of the system"
+        "description": "The function or goal of the system, when it has one"
       }
     }
   },
-  "mechanism": "A set of interacting or interdependent component parts forming a complex/intricate whole. Systems have boundaries, structure, and purpose (or function) expressed in their interactions.",
-  "gloss": "Complex whole of interacting parts",
+  "mechanism": "Interacting or interdependent parts form a whole. A boundary marks what belongs to the system. Relations among the parts give it structure. A system may serve a purpose or function.",
+  "gloss": "Whole made of interacting parts",
   "_meta": {
     "tier": 1,
     "ring": 0,
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+    ],
+    "situations": [
+      "Changing one part of the garden affects the soil, insects and plants together.",
+      "The services look fine individually, but the behavior comes from how they interact.",
+      "We replaced a single component without noticing what else was connected to it."
     ]
   },
-  "sema_id": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-  "sema_ref": "System#f8eb",
-  "sema_stub": "f8eb",
+  "sema_id": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+  "sema_ref": "System#1276",
+  "sema_stub": "1276",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

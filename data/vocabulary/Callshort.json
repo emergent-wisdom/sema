@@ -1,19 +1,20 @@
 {
   "handle": "Callshort",
   "gloss": "A perceived shortfall in the thinking a situation calls for, read as unwilling, unable, or deliberately undeclared",
-  "mechanism": "The perceiver notices an {{incongruity}} between the thinking a situation calls for and the thinking another party shows in it, and records one reading of why. Unwilling: the effort was available in this situation and was not spent. Unable: the effort was not available in this situation. Undeclared: one of the two, with the choice deliberately withheld. The reading is held as a {{hypothesis}} about this situation, not as a finding about the party. If the shortfall disappears when the question is put differently, or comes from the parties holding different premises, the callshort is withdrawn rather than re-read.",
+  "mechanism": "The perceiver notices an {{incongruity}} between the thinking a situation calls for and what another party shows. Record a {{hypothesis}} about this situation. An unwilling reading suggests available effort was withheld. An unable reading suggests the effort was unavailable. An undeclared reading still claims that effort fell short and deliberately withholds which of the two applies. Withdraw the reading if reframing, different premises or work left out of the answer explains the apparent shortfall.",
   "invariants": [
     "Carries exactly one reading: unwilling, unable, or undeclared.",
-    "An undeclared reading attributes the shortfall to neither will nor capacity.",
+    "An undeclared reading does not say whether will or capacity accounts for the shortfall.",
     "The reading is about this situation and makes no claim about the party's general willingness or ability.",
-    "Quotes the observable the perception rests on."
+    "Quotes or points to the observable the perception rests on."
   ],
   "failure_modes": [
     "Default unwilling: unwilling is read with no observable that separates it from unable.",
     "Rift misread: the shortfall came from differing premises or from how the question was put, not from effort.",
     "Projection: the perceiver's own effort or limits at that point are read into the other party.",
     "Veiled accusation: an undeclared reading is delivered in a way that imputes unwillingness.",
-    "Trait drift: readings about separate situations are summed into a claim about the party."
+    "Trait drift: readings about separate situations are summed into a claim about the party.",
+    "Thinking that was done and left out of the answer is read as thinking that was not done."
   ],
   "data_schema": {
     "type": "object",
@@ -26,11 +27,13 @@
     "properties": {
       "situation": {
         "type": "string",
-        "description": "The situation and the thinking it called for"
+        "description": "The situation and the thinking it called for",
+        "pattern": "\\S"
       },
       "observable": {
         "type": "string",
-        "description": "The quoted or pointed-to evidence of the shortfall"
+        "description": "The quoted or pointed-to evidence of the shortfall",
+        "pattern": "\\S"
       },
       "step": {
         "type": "string",
@@ -46,7 +49,8 @@
       },
       "would_tell_against": {
         "type": "string",
-        "description": "An observation that would tell against the reading. For an undeclared reading, an observation that would show the shortfall is not one of effort."
+        "description": "An observation that would tell against the reading. For an undeclared reading, an observation that would show the shortfall is not one of effort.",
+        "pattern": "\\S"
       }
     }
   },
@@ -58,19 +62,27 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "EmpathySim#33c4",
-      "Abduction#e738",
-      "Check#6890"
+      "EmpathySim",
+      "Abduction",
+      "Check"
     ],
-    "minted": "2026-10-05T20:03:20+02:00"
+    "minted": "2026-10-05T20:03:20+02:00",
+    "supersedes": [
+      "sema:Callshort#mh:SHA-256:95258b0368b6bbb08b65a09c3e4274c0cbded3452418db036be54234482ff0ff"
+    ],
+    "situations": [
+      "My colleague gave a shallow answer, and I suspect they simply didn't bother.",
+      "A reviewing agent flags thin reasoning but deliberately won't say whether effort or ability was missing.",
+      "I assumed the student was lazy, but the question had been worded confusingly."
+    ]
   },
-  "sema_id": "sema:Callshort#mh:SHA-256:95258b0368b6bbb08b65a09c3e4274c0cbded3452418db036be54234482ff0ff",
-  "sema_ref": "Callshort#9525",
-  "sema_stub": "9525",
+  "sema_id": "sema:Callshort#mh:SHA-256:441de3f2093f7d8d1e1d53259b7a6a1e908d157df1344a86b532f81746fc48a7",
+  "sema_ref": "Callshort#441d",
+  "sema_stub": "441d",
   "dependencies": {
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14",
-      "incongruity": "sema:Incongruity#mh:SHA-256:479ed6c65501ca52ea6149d3e47638291f40158f4e73d8a5c2d71869da4006dc"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910",
+      "incongruity": "sema:Incongruity#mh:SHA-256:e71042468aaade8913bf7cc1d58725b9568b606756d0b49d21e564c0d7bbc290"
     }
   },
   "sema_layer": "Mind",

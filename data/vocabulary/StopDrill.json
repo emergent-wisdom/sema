@@ -1,11 +1,11 @@
 {
   "handle": "StopDrill",
   "gloss": "Exercise the means of stopping an activity while it runs, so that it still works when needed",
-  "mechanism": "The means of stopping or slowing an ongoing activity, such as a {{circuit_breaker}}, a kill switch or a rollback, is exercised on a stated schedule while the activity runs, and the time it takes to stop is recorded. If stopping takes longer than the stated limit, the activity does not grow until the stop is repaired.",
+  "mechanism": "Exercise the means of stopping or slowing the running activity on the declared schedule, for example a {{circuit_breaker}} or rollback. Define the stop condition and measure from the request until that condition holds.",
   "invariants": [
     "The stop is exercised on a stated schedule.",
-    "The measured time to stop is recorded and compared with a stated limit.",
-    "When the limit is exceeded, the activity does not grow until the stop is repaired."
+    "Record the means exercised and compare its measured time to stop with the stated limit in common units. Record failure to stop or inability to measure explicitly.",
+    "If a scheduled drill is missed, or the stop fails, cannot be confirmed in time or exceeds the limit, prohibit growth until any fault is repaired and timely stopping is established."
   ],
   "failure_modes": [
     "Untested brake: the stop exists on paper and fails when it is needed.",
@@ -23,14 +23,22 @@
       "DetectorSelfTest",
       "Brakefade"
     ],
-    "minted": "2026-10-05T22:01:01+02:00"
+    "minted": "2026-10-05T22:01:01+02:00",
+    "supersedes": [
+      "sema:StopDrill#mh:SHA-256:dcfbfbf008197ff98cd87c9750daf4a8fbff691cd733431c1d0965e0947dbfe6"
+    ],
+    "situations": [
+      "Has anyone actually pressed the emergency button on this machine while it was running?",
+      "We can supposedly halt the training run, but how long does that really take?",
+      "The rollback existed on paper and failed the first time we needed it."
+    ]
   },
-  "sema_id": "sema:StopDrill#mh:SHA-256:dcfbfbf008197ff98cd87c9750daf4a8fbff691cd733431c1d0965e0947dbfe6",
-  "sema_ref": "StopDrill#dcfb",
-  "sema_stub": "dcfb",
+  "sema_id": "sema:StopDrill#mh:SHA-256:c5ac01cfd3527a2e6724e0db244bfb99985ae97ab88225bdfeae525c911c7ed7",
+  "sema_ref": "StopDrill#c5ac",
+  "sema_stub": "c5ac",
   "dependencies": {
     "references": {
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76"
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597"
     }
   },
   "sema_layer": "Mind",

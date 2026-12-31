@@ -1,0 +1,35 @@
+{
+  "handle": "EffectBarrier",
+  "gloss": "Wait for separate evidence of every required effect before a dependent step",
+  "mechanism": "Before issuing parallel operations, list the effects the next step requires. For each, specify the observation that will establish it and the deadline. Hold that step until observations from outside command delivery establish every required effect for this run.",
+  "invariants": [
+    "Require at least one effect. Each observation identifies the run, target and required effect.",
+    "An acknowledgement that a command arrived earns no credit for its effect.",
+    "Duplicate observations cannot replace a missing effect. Unresolved contradictory evidence keeps the barrier closed."
+  ],
+  "postconditions": [
+    "Release the waiting step only on complete, current evidence within the deadline. Otherwise report unresolved effects and keep the step blocked."
+  ],
+  "failure_modes": [
+    "A late receipt from the preceding run releases a new operation.",
+    "A dashboard reports the desired settings even while one device remains unchanged."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Everyone got the message to lock up, but is every door actually locked before we leave?",
+      "All storage sites must show the data actually written before the original copy is deleted.",
+      "Every device acknowledged the shutdown command, so maintenance began while one was still running."
+    ]
+  },
+  "sema_id": "sema:EffectBarrier#mh:SHA-256:5a303e4ed54f87b7e8c4193f8a91624e49969de8a2843b2ba3032bbbf8111db7",
+  "sema_ref": "EffectBarrier#5a30",
+  "sema_stub": "5a30",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

@@ -1,9 +1,9 @@
 {
   "handle": "Induction",
-  "mechanism": "Moving from specific observations ({{datum}}) to general rules. The conclusion is probable, not certain. Induction has no formal justification and never acquires one, so what the pattern requires is disclosure rather than soundness.",
-  "gloss": "Specific to general logic",
+  "mechanism": "Infer a rule from specific observations ({{datum}}) for a wider set of cases. Disclose the evidence, its range and the uncertainty of the extension.",
+  "gloss": "Infer a provisional general rule from specific observations",
   "invariants": [
-    "A conclusion states the observations it generalises from and their range.",
+    "State the observations used, any known observations that conflict with the rule, their range and the provisional character of the generalization.",
     "Generalization: the output rule covers more cases than the input {{datum}}."
   ],
   "_meta": {
@@ -14,19 +14,25 @@
       "Reasoning"
     ],
     "supersedes": [
-      "sema:Induction#mh:SHA-256:abe3ea1b875d069d84888fdcdf27d52e8ad3e974e42d97d1c5da39d80a162707"
+      "sema:Induction#mh:SHA-256:abe3ea1b875d069d84888fdcdf27d52e8ad3e974e42d97d1c5da39d80a162707",
+      "sema:Induction#mh:SHA-256:1b39044c28c83bf79a7bfe108d0edaf616724b3cc0e9fec93086913101fc1530"
+    ],
+    "situations": [
+      "Every bakery I've tried here closes on Mondays, so probably they all do.",
+      "An agent saw twelve failed logins after updates and suspects updates generally cause them.",
+      "We only surveyed happy customers, then assumed everyone feels that way."
     ]
   },
-  "sema_id": "sema:Induction#mh:SHA-256:1b39044c28c83bf79a7bfe108d0edaf616724b3cc0e9fec93086913101fc1530",
-  "sema_ref": "Induction#1b39",
-  "sema_stub": "1b39",
+  "sema_id": "sema:Induction#mh:SHA-256:2853d25501ad84d91c6405ccb9bade7725a3c4d8775590560835e9398a0bf3af",
+  "sema_ref": "Induction#2853",
+  "sema_stub": "2853",
   "failure_modes": [
-    "Unbounded extrapolation: the rule is applied outside the range the observations covered.",
-    "Unrepresentative sample: the rule is well supported and the range was never the right one."
+    "Extrapolation beyond the observed range is reported as if it were directly supported throughout.",
+    "The examples fit the rule, but the way they were selected makes them a poor guide to other cases."
   ],
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Mind",

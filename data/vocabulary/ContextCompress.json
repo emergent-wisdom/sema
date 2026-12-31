@@ -1,25 +1,31 @@
 {
   "handle": "ContextCompress",
-  "mechanism": "A memory management primitive that uses {{compress}} to reduce the token footprint of a {{context}} while preserving critical {{state}}. It explicitly retains active {{constraint}}s and unresolved goals.",
+  "mechanism": "Use {{compress}} to reduce a {{context}} while preserving critical {{state}}, including active {{constraint}}s and unresolved goals. If no adequate reduction is found, report that and keep the original available.",
   "gloss": "Semantic compression for long-running contexts",
-  "sema_id": "sema:ContextCompress#mh:SHA-256:0bf5ce89d0ad9cac74bb69f253f06331989714d3c34bb0b385f9674439ce30b0",
-  "sema_ref": "ContextCompress#0bf5",
-  "sema_stub": "0bf5",
+  "sema_id": "sema:ContextCompress#mh:SHA-256:7501f27206a9e6c952507e6af613c95137829f72794244274d9dd71fff3157d7",
+  "sema_ref": "ContextCompress#7501",
+  "sema_stub": "7501",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:ContextCompress#mh:SHA-256:6dbdad39d305207e19f80a38fbb7622505d35259338335493053eb49cfe4d817",
-      "sema:ContextCompress#mh:SHA-256:81bff304fb7fe57e71c152ac04faa987e06787468369ea65ab3cd2339c8739cb"
+      "sema:ContextCompress#mh:SHA-256:81bff304fb7fe57e71c152ac04faa987e06787468369ea65ab3cd2339c8739cb",
+      "sema:ContextCompress#mh:SHA-256:0bf5ce89d0ad9cac74bb69f253f06331989714d3c34bb0b385f9674439ce30b0"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "This long project chat needs a shorter recap that keeps every open question.",
+      "The agent is running out of context window but still has unfinished goals.",
+      "After the conversation was summarized, the assistant forgot the user's no-dairy rule."
     ]
   },
   "invariants": [
-    "Reduces the {{context}}'s token footprint by at least `min_reduction`.",
-    "Retains every active {{constraint}} and every unresolved goal.",
+    "A successful pass reduces the {{context}} token count by at least min_reduction as a fraction of the original, using the same counting method.",
+    "Retains every active {{constraint}} and every unresolved goal without changing what it requires.",
     "Re-evaluates which constraints are active and which goals unresolved on each pass."
   ],
   "parameters": [
@@ -31,15 +37,15 @@
     }
   ],
   "failure_modes": [
-    "Silent over-compression: a discarded {{constraint}} surfaces only when a later step violates it.",
+    "Silent over-compression: a discarded or weakened {{constraint}} surfaces only when a later step violates it.",
     "Stale activeness: a pass reuses an earlier pass's list of active constraints instead of recomputing it, so a lapsed constraint is preserved and a new one is dropped."
   ],
   "dependencies": {
     "references": {
-      "compress": "sema:Compress#mh:SHA-256:b585b8c462691d24d55deee575c5ade6d6510d9f99f9c59c38d2ff025ad3721c",
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "compress": "sema:Compress#mh:SHA-256:7c93cb54d17f3af45322a2ecb42864de07b959c0935ef88b5ceceb3c9b5d1b2a",
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Mind",

@@ -1,6 +1,6 @@
 {
   "handle": "Judge",
-  "mechanism": "Qualitative Evaluation. Evaluates the structural merit or quality of a {{subject}} on a continuous scale [0.0, 1.0]. Unlike {{check}} (which validates binary truth) or {{validate}} (which checks schema), Judge evaluates {{gradient}}s of quality by applying a {{scoring_function}} that encodes the {{criteria}}, yielding a {{score}}.",
+  "mechanism": "Apply a {{scoring_function}} encoding the {{criteria}} to a {{subject}} and return a {{score}} on [0,1]. A {{check}} reports a three-valued finding and {{validate}} reports binary conformance.",
   "gloss": "Scalar evaluation of merit",
   "failure_modes": [
     "Subjectivity Creep: {{criteria}} drift from objective to subjective without detection",
@@ -8,7 +8,8 @@
   ],
   "invariants": [
     "Scores on [0.0, 1.0]. An accepted {{scoring_function}} declaring a different range is normalised, and the normalisation is stated.",
-    "Determinism: the same input context yields the same score."
+    "Determinism: the same input context yields the same score.",
+    "A higher score means the {{subject}} meets the {{criteria}} more fully."
   ],
   "parameters": [
     {
@@ -24,30 +25,35 @@
     "supersedes": [
       "sema:Judge#mh:SHA-256:d84f449a90c6cdbe8e9bf7a8dcecd7369bb87cdab6880a1faa0dfe949584ae56",
       "sema:Judge#mh:SHA-256:24016b1994d525fa1ff75ec9066fc2044284a90a1fe1b6336898bc79237e7f90",
-      "sema:Judge#mh:SHA-256:74de8ea8c2fb87fe5b8591a08d17bcd5658149b2f29d2133ccd3f47f212ffe13"
+      "sema:Judge#mh:SHA-256:74de8ea8c2fb87fe5b8591a08d17bcd5658149b2f29d2133ccd3f47f212ffe13",
+      "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "How good is this photo, on a scale from zero to one?",
+      "Generated answers need a repeatable quality rating against the same criteria.",
+      "The agent learned to barely clear the cutoff instead of producing better answers."
     ]
   },
-  "sema_id": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-  "sema_ref": "Judge#704c",
-  "sema_stub": "704c",
+  "sema_id": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1",
+  "sema_ref": "Judge#def9",
+  "sema_stub": "def9",
   "dependencies": {
     "accepts": {
-      "scoring_function": "sema:ScoringFunction#mh:SHA-256:c6042940db8c3238b948c7851aa315defbe31e1639dba718fcce0e38523e8d50",
-      "subject": "sema:Subject#mh:SHA-256:433d8e6354d25b4350f39a8c2b06f29beac943adb62b677efa3bbb9bb5d0802c"
+      "scoring_function": "sema:ScoringFunction#mh:SHA-256:fcf1638b7fa020021dc0f9ecdecc549659da9563d7975bb819ba0b1ecd8f7709",
+      "subject": "sema:Subject#mh:SHA-256:87c43b869ade1663e789fb4c085c6d4a04c2ec21a50455bdb364e1188b59d151"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "gradient": "sema:Gradient#mh:SHA-256:ecfc2cd2d9eb95778ef04ede8a7e872c33822f174a9e3273fa7bba92b3a30e36",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     },
     "yields": {
-      "score": "sema:Score#mh:SHA-256:bb1228afa932e0908754faf55d782b4f0b14c9c95f124481774ea2ccbe44470c"
+      "score": "sema:Score#mh:SHA-256:c3eb48260a884433a2058d95aafe3dcf23efc3f8c76848bf905fb8b06384a15b"
     }
   },
   "sema_layer": "Infrastructure",

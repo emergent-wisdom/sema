@@ -1,38 +1,45 @@
 {
   "handle": "Care",
-  "mechanism": "The application of {{work}} to reduce a target's {{entropy}} without an explicit {{value}} extraction. It creates a buffer against volatility.",
-  "gloss": "Non-transactional maintenance energy",
+  "mechanism": "Attend to the condition of a person, community, place or thing. Respond with time, attention or {{work}} to sustain, restore or support them. This can mean keeping someone company when nothing can be fixed.",
+  "gloss": "Effort guided by what someone or something needs",
   "invariants": [
-    "Reduces the target's {{entropy}}.",
-    "Requires {{work}}; it is not free.",
-    "Extracts no {{value}} from the target in return."
+    "The carer attends to a specific need. When a response challenges the help, the carer reconsiders whether to change or stop it.",
+    "The carer gives time, attention or effort in response to that need.",
+    "When a return of {{value}} to the carer conflicts with the need being served, that return does not decide the response.",
+    "Care alone establishes neither permission to intervene nor that the effort helped."
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
     "supersedes": [
       "sema:Care#mh:SHA-256:cdfae572389ee7b84aa847b9320c072053f25827a7b06891cb08cd8d18aef40b",
-      "sema:Care#mh:SHA-256:413702da5928490b73e9aad2760480d231f2c40cf4c30a7d298ab118581ff20c"
+      "sema:Care#mh:SHA-256:413702da5928490b73e9aad2760480d231f2c40cf4c30a7d298ab118581ff20c",
+      "sema:Care#mh:SHA-256:8b8f5e78e6b66790e450d7ff0ed3a757248423b4f63d00879d1b26c7ff333661"
     ],
     "path": [
-      "Infrastructure",
-      "Primitives"
+      "Mind",
+      "Strategy"
+    ],
+    "situations": [
+      "My friend is grieving and nothing can fix it, but I can sit with her.",
+      "The old codebase needs tending even though the work ships no new features.",
+      "He keeps helping his way, even though she says that isn't what she needs."
     ]
   },
-  "sema_id": "sema:Care#mh:SHA-256:8b8f5e78e6b66790e450d7ff0ed3a757248423b4f63d00879d1b26c7ff333661",
-  "sema_ref": "Care#8b8f",
-  "sema_stub": "8b8f",
+  "sema_id": "sema:Care#mh:SHA-256:26c8a382d62ee0113da1b461dc7a9bf3b5cbd56dd287f79b1f9f2ba5312b8254",
+  "sema_ref": "Care#26c8",
+  "sema_stub": "26c8",
   "failure_modes": [
-    "Transactional drift: the carer begins expecting return, which makes it an exchange rather than care.",
-    "Unsustainable upkeep: entropy is reduced at a Work cost the carer cannot maintain."
+    "An expected return begins to decide what is done, or something is taken from the target under the name of help.",
+    "The carer acts on an assumed need and disregards the target's response.",
+    "The effort exceeds what the carer can sustain."
   ],
   "dependencies": {
     "references": {
-      "entropy": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
-  "sema_layer": "Infrastructure",
-  "sema_category": "Primitives"
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
 }

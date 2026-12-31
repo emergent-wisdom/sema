@@ -1,26 +1,26 @@
 {
   "handle": "Fermi",
-  "mechanism": "Decomposed Estimation: break unknown quantity into factors you can {{estimate}}. Multiply factors. Accept order-of-magnitude accuracy. Example: \"pianos in Chicago\" = population \u00d7 household fraction \u00d7 piano-owning fraction. Errors often cancel across factors. It invokes {{decompose}} to break an unknown quantity into estimable sub-factors.",
+  "mechanism": "Use {{decompose}} to express an unknown quantity as a product of estimable factors. Approximate each factor and multiply to obtain an order of magnitude. For task costs the result can inform {{estimate}}.",
   "gloss": "Estimation via decomposition",
   "failure_modes": [
     "Correlated Error Stacking: If all sub-estimates are biased in the same direction (e.g., all optimistic), the errors compound rather than cancel."
   ],
   "invariants": [
-    "Error Cancellation: Overestimation in sub-factors tends to cancel underestimation",
-    "Geometric Mean: Final estimate is geometric mean of bounds"
+    "Use at least two factors whose units combine to the target unit.",
+    "Report the product of the stated factor estimates at a declared precision no finer than those estimates support. State assumptions behind any interval or cancellation of errors."
   ],
   "parameters": [
     {
       "name": "confidence_interval",
       "type": "Percentage",
-      "range": "[50%, 95%]",
-      "description": "Target coverage of true value"
+      "range": "(0%, 100%)",
+      "description": "Optional target coverage for a reported interval. Requires a stated uncertainty model."
     },
     {
       "name": "decomposition_depth",
       "type": "Integer",
-      "range": "[2, 6]",
-      "description": "Estimation chain length"
+      "range": "[2, \u221e)",
+      "description": "Number of factors in the product."
     }
   ],
   "_meta": {
@@ -30,20 +30,28 @@
       "sema:Fermi#mh:SHA-256:1e06d04bfff04954ad09852a7a4b1b583acc76c431dc926b4afe3cce5abfe210",
       "sema:Fermi#mh:SHA-256:128b7131810fba03748bcc5dce657248d5547beeb23e87750cd76e6e59a80bd5",
       "sema:Fermi#mh:SHA-256:964a2d4f8166deefb544d347da4f4c36b2c32885bb24f2f3e36cd3361638c9c2",
-      "sema:Fermi#mh:SHA-256:688559c783f162aee4fc61fd380bd30094219d76a844a6a9efce9ae1feeaf622"
+      "sema:Fermi#mh:SHA-256:688559c783f162aee4fc61fd380bd30094219d76a844a6a9efce9ae1feeaf622",
+      "sema:Fermi#mh:SHA-256:f206e74f19af3eb55825b02c2192779a627ddff7b1c465a09d73431b863232db"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Roughly how many pizzas does our city eat each year, with no data available?",
+      "A back-of-envelope guess at yearly inference cost from users, requests and tokens per request.",
+      "Every rough factor was optimistic, so the multiplied guess came out wildly too high."
     ]
   },
-  "sema_id": "sema:Fermi#mh:SHA-256:f206e74f19af3eb55825b02c2192779a627ddff7b1c465a09d73431b863232db",
-  "sema_ref": "Fermi#f206",
-  "sema_stub": "f206",
+  "sema_id": "sema:Fermi#mh:SHA-256:f265009639a086e9a45688b98b19ef328291988f80ff5810718436043de6bc92",
+  "sema_ref": "Fermi#f265",
+  "sema_stub": "f265",
   "dependencies": {
     "composes_with": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "estimate": "sema:Estimate#mh:SHA-256:3bacc0606623a0603b271a835b54157c2e86389c4282af86d88cd1ddd9ecf917"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a"
+    },
+    "references": {
+      "estimate": "sema:Estimate#mh:SHA-256:de163f1b2449a29cc9b36b01d1a8ae318da81d960da0278d4346c27c27197354"
     }
   },
   "sema_layer": "Mind",

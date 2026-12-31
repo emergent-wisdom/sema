@@ -10,9 +10,9 @@
   ],
   "invariants": [
     "Exclusivity: at most one {{actor}} owns the mutex at a time.",
-    "Acquire-before-access: an {{actor}} enters the protected section only after successful acquisition.",
+    "An {{actor}} enters the protected section only after successful acquisition and retains access only while it owns the grant.",
     "Owner-only release: only the current owner may perform an ordinary release.",
-    "Release-after-use: the owner releases the mutex after leaving the protected section."
+    "End the ownership grant after the owner leaves the last protected section for that grant."
   ],
   "preconditions": [
     "A shared {{resource}} and protected section exist.",
@@ -31,24 +31,30 @@
       "sema:Mutex#mh:SHA-256:0586e1f0cdc4324c2c846715464a128e9d07dd27312d56828739153ec826a8c7",
       "sema:Mutex#mh:SHA-256:58bad5fd876ab54e26c1bb6882ca10aadc55681be7b443a0fb89239b184a6866",
       "sema:Mutex#mh:SHA-256:8dd85c0416d43c4ab968b319b446b7c5d4ff388f01e672d2557658009540772c",
-      "sema:Mutex#mh:SHA-256:d9da0ec55a6d14140ae31a4e65652489310350cc52caca6a61258e42abc6b204"
+      "sema:Mutex#mh:SHA-256:d9da0ec55a6d14140ae31a4e65652489310350cc52caca6a61258e42abc6b204",
+      "sema:Mutex#mh:SHA-256:b031c2dc75f23526ac765e042cd1ff77f66f0a7a23d57e480b30da0a8343e18e"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Only whoever took the single bathroom key can hand it back for the next person.",
+      "Two threads update the same balance, and one overwrites the other's change.",
+      "A worker crashed while holding exclusive access, and everyone else is stuck waiting."
     ]
   },
-  "sema_id": "sema:Mutex#mh:SHA-256:b031c2dc75f23526ac765e042cd1ff77f66f0a7a23d57e480b30da0a8343e18e",
-  "sema_ref": "Mutex#b031",
-  "sema_stub": "b031",
-  "extends": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
+  "sema_id": "sema:Mutex#mh:SHA-256:4bb702c6b34d1095c340ecaf012fab42b3bf2679c509a2f868ceada974ce28bf",
+  "sema_ref": "Mutex#4bb7",
+  "sema_stub": "4bb7",
+  "extends": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
   "dependencies": {
     "accepts": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5"
     },
     "references": {
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "resource": "sema:Resource#mh:SHA-256:0e5e5e6735fa9ee49f7e623029d977e435625b8ad05b28f83f962683a0ebb19b"
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+      "resource": "sema:Resource#mh:SHA-256:26d5542fbc4bd89fe84231c015d8e120782b396cbe3c77aca619c345e3372eb3"
     }
   },
   "sema_layer": "Infrastructure",

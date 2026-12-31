@@ -1,18 +1,18 @@
 {
   "handle": "Aggregate",
-  "mechanism": "A deterministic function that maps a {{vector}} of inputs to a single Scalar {{value}}. Implements standard statistical operations (Mean, Mode, Median) to compress signal bandwidth. When the caller supplies {{weights}} alongside the vector, the reduction becomes a weighted one. It serves as the computational backbone for consensus mechanisms.",
-  "gloss": "Reduce a set to a summary statistic",
+  "mechanism": "Apply the declared function to a numeric {{vector}}. If supplied, use the aligned {{weights}}. Fix the function\u2019s domain, normalization and tie rules before reducing to one number.",
+  "gloss": "Reduce numeric inputs to one scalar summary",
   "failure_modes": [
-    "Type Mismatch: Input list contains incomparable types (e.g., Integers mixed with Strings).",
-    "Empty Set: Attempting to aggregate a list with length 0 (Undefined for Mean/{{mode}}).",
+    "Mixing unconverted units, such as seconds and milliseconds in an average, distorts the summary.",
+    "The selected statistic is undefined on the input or weights.",
     "Overflow: Sum of inputs exceeds maximum integer size (if strictly typed)."
   ],
   "invariants": [
-    "Determinism: F(Input) always yields the same Output.",
-    "Yields one scalar {{value}} whatever the input length, including length one."
+    "Identical inputs, weights and reduction rules yield the same result.",
+    "Yield one scalar for every valid input, including a singleton when the function permits it."
   ],
   "preconditions": [
-    "All elements in list share a comparable type",
+    "Inputs and any weights satisfy the chosen reduction\u2019s domain. Put quantities on a common scale where that reduction requires it.",
     "Input list is non-empty"
   ],
   "postconditions": [
@@ -33,26 +33,26 @@
       "sema:Aggregate#mh:SHA-256:af54a8a31d6e7ed0c6d7bdfb51935655b0a66d299bddb352dbff9f4a789e7486",
       "sema:Aggregate#mh:SHA-256:4861bd34b2e422951e42b0fd804dab73daa2753ea746c0141927c3e5c6ea8f4b",
       "sema:Aggregate#mh:SHA-256:d1d523ccf371305ebfbd971b5b6630a517bfcb0217ff4639d2db12a01bc181a8",
-      "sema:Aggregate#mh:SHA-256:2db6858c061515fa2257c96f4a6e4392164e9a118adc6874c69cf2279b877077"
+      "sema:Aggregate#mh:SHA-256:2db6858c061515fa2257c96f4a6e4392164e9a118adc6874c69cf2279b877077",
+      "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Five judges gave different scores and the scoreboard needs one number.",
+      "An ensemble returns ten numeric predictions that must be combined into a single average.",
+      "The weighted mean broke because the weights added up to zero."
     ]
   },
-  "sema_id": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21",
-  "sema_ref": "Aggregate#bb80",
-  "sema_stub": "bb80",
+  "sema_id": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+  "sema_ref": "Aggregate#c8fa",
+  "sema_stub": "c8fa",
   "dependencies": {
     "accepts": {
-      "vector": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993",
-      "weights": "sema:Vector#mh:SHA-256:426835100cd1b60d25e87518ba77200fc7b7ec87b917448e09fc03b1087f6993"
-    },
-    "references": {
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800"
-    },
-    "yields": {
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "vector": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c",
+      "weights": "sema:Vector#mh:SHA-256:0d29f6dec131b26ae3fa3858391ed65fc84115dd3fc3caaae34205014bd99e7c"
     }
   },
   "sema_layer": "Infrastructure",

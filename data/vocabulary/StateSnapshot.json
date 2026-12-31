@@ -1,17 +1,17 @@
 {
   "handle": "StateSnapshot",
-  "mechanism": "Periodic serialization of internal volatile {{state}} to durable storage to enable crash recovery. Unlike distributed checkpoints (which requires consensus), {{snapshot}} is a local or unilateral durability guarantee. It enables 'Resume' functionality. Utilizes {{trace}}, {{idempotent_write}}.",
+  "mechanism": "On request or on a schedule, serialize volatile {{state}} to durable storage as a local {{snapshot}} for recovery. A {{trace}} can identify the captured operation and {{idempotent_write}} can protect repeated publication.",
   "gloss": "Durable persistence of volatile state",
   "invariants": [
     "Atomicity: {{snapshot}} is either fully written or discarded (no partial corruption)",
-    "Roundtrip Integrity: Deserialize(Serialize(S)) must equal S"
+    "For a published checkpoint, reconstruction with its required base and decoder reproduces the {{state}} held at one capture point within the stated scope."
   ],
   "preconditions": [
     "Serializable {{state}}",
     "Write access to durable storage"
   ],
   "postconditions": [
-    "Resume point established"
+    "Successful publication leaves the checkpoint and any base it needs on durable storage and establishes a new resume point. A discarded attempt is reported without advertising a new resume point."
   ],
   "_meta": {
     "tier": 1,
@@ -22,25 +22,33 @@
       "sema:StateSnapshot#mh:SHA-256:5791e43fad7e1f42cb7451eec53c6bfa9fef567b30a14d05be269116203e5848",
       "sema:StateSnapshot#mh:SHA-256:53b2f1c57a571f308d8ce1686edf0fbbbc178bf35d96b2a445bcebeda01208aa",
       "sema:StateSnapshot#mh:SHA-256:56fe3bd8ddf82906d7a28b5e978207b6224227f51a6a2c6dfcdc14fafdd5f05b",
-      "sema:StateSnapshot#mh:SHA-256:0a0fee933e452552f3128e0f5491a74cdb132c8417dfc3cf2e6f1e2141e0b21b"
+      "sema:StateSnapshot#mh:SHA-256:0a0fee933e452552f3128e0f5491a74cdb132c8417dfc3cf2e6f1e2141e0b21b",
+      "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "I want to save my game so a power cut doesn't lose my progress.",
+      "The agent's working memory should survive a crash so it can pick up where it stopped.",
+      "The process crashed mid-save and left a half-written file that couldn't be restored."
     ]
   },
   "signature": [
-    "State(Snapshot)"
+    "Snapshot(State)"
   ],
-  "sema_id": "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636",
-  "sema_ref": "StateSnapshot#d757",
-  "sema_stub": "d757",
+  "sema_id": "sema:StateSnapshot#mh:SHA-256:cf3eafa1b28c0e5e8bb458bc9856d2a1c1d38196f158a9544ab1fc8a640eeade",
+  "sema_ref": "StateSnapshot#cf3e",
+  "sema_stub": "cf3e",
   "dependencies": {
     "references": {
-      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:7226e14f5caed42394b33c28989972451a03b43ba531e8cb6a9975a0fee4ab2c",
-      "snapshot": "sema:Snapshot#mh:SHA-256:390d2ec2934136d534f969b4039e6b899d2ed3956ddd8aa0ca4754068ed8d133",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "idempotent_write": "sema:IdempotentWrite#mh:SHA-256:f7165eb6a348bbc1073a965b88a0ea8ec5a3c1895361569a214fd34afd824e58",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
+    },
+    "yields": {
+      "snapshot": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c"
     }
   },
   "sema_layer": "Infrastructure",

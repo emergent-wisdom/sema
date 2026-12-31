@@ -1,6 +1,6 @@
 {
   "handle": "Estimate",
-  "mechanism": "The predictive {{think}} process of calculating the probable {{value}} cost of a {{task}} before execution. Two modes: {{heuristic_snap}} for fast rough estimates, {{simulation}} for accurate expensive ones. Outputs a {{bid}} carrying an interval, its coverage, and the reference class it was drawn from. Consumes {{budget}}.",
+  "mechanism": "Use {{think}} to forecast the resource cost of a {{task}} in declared units before execution. Methods include {{heuristic_snap}} and {{simulation}}. Report a cost {{value}} interval with target_coverage and disclose the reference class. An estimate can inform a {{bid}}. Charge estimation to the {{budget}}.",
   "gloss": "Predictive resource costing",
   "signature": [
     "Think(Value)"
@@ -9,12 +9,12 @@
     "Overconfidence: intervals narrower than the evidence supports.",
     "Anchoring: estimates biased by irrelevant prior information.",
     "Planning Fallacy: systematic underestimation of time and cost.",
-    "Allowance exhausted: returns a wide interval a caller may read as a point estimate."
+    "Allowance exhausted: an interval from unfinished estimation is read as a finished forecast or collapsed to a point."
   ],
   "invariants": [
-    "The interval states the coverage it claims.",
+    "The interval has ordered endpoints in the same cost unit and states the coverage it claims.",
     "The estimate names its reference class, or records that it had none.",
-    "The estimator is given its allowance from {{budget}} before starting, and returns on reaching it."
+    "The estimator is given its allowance from {{budget}} before starting, and stops and returns on reaching it. An estimate cut short by the allowance says so."
   ],
   "_meta": {
     "tier": 1,
@@ -23,16 +23,22 @@
       "sema:Estimate#mh:SHA-256:bb3078fc4f974c17821e162f0034230b653c9ebd70c4655e86924d1292b1d449",
       "sema:Estimate#mh:SHA-256:28d2e9662fc904a5d5662b8b532a2c14a7ed47f8cda950a58875e07f249207df",
       "sema:Estimate#mh:SHA-256:ae720093041b7c69a7131328b912157311dc43e4491a2125c5da449482c77b94",
-      "sema:Estimate#mh:SHA-256:0f4428479417ff278eec7ffe9149e65049956fe2f4bfd5d3f8ebdd0b708428fd"
+      "sema:Estimate#mh:SHA-256:0f4428479417ff278eec7ffe9149e65049956fe2f4bfd5d3f8ebdd0b708428fd",
+      "sema:Estimate#mh:SHA-256:3bacc0606623a0603b271a835b54157c2e86389c4282af86d88cd1ddd9ecf917"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "How much will the kitchen renovation cost, and how wide should the range be?",
+      "Before bidding, the agent needs a forecast of tokens and hours the job will take.",
+      "We always think projects will finish sooner and cheaper than similar ones actually did."
     ]
   },
-  "sema_ref": "Estimate#3bac",
-  "sema_id": "sema:Estimate#mh:SHA-256:3bacc0606623a0603b271a835b54157c2e86389c4282af86d88cd1ddd9ecf917",
-  "sema_stub": "3bac",
+  "sema_ref": "Estimate#de16",
+  "sema_id": "sema:Estimate#mh:SHA-256:de163f1b2449a29cc9b36b01d1a8ae318da81d960da0278d4346c27c27197354",
+  "sema_stub": "de16",
   "parameters": [
     {
       "name": "estimation_allowance",
@@ -49,19 +55,17 @@
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "composes_with": {
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "heuristic_snap": "sema:HeuristicSnap#mh:SHA-256:d683f415a9eabd2639464e981993ed784e7f9aed6800f92abe66182df817696f",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
-    },
-    "yields": {
-      "bid": "sema:Bid#mh:SHA-256:647f5a901a75ad0c5535dd1a16a2e2eb1f4295d88e55b592f101ea393c9d23b1"
+      "bid": "sema:Bid#mh:SHA-256:77de079cf90471d2df2b1994abefbeba6fc597079e7c6d981a58ba3b1d2aba50",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "heuristic_snap": "sema:HeuristicSnap#mh:SHA-256:43b6a012fa6789add21178347dd80f7576ffb9fef46ed2672ffddf04c353f1a8",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

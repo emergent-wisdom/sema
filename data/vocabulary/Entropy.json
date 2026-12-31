@@ -1,28 +1,34 @@
 {
   "handle": "Entropy",
-  "mechanism": "A quantitative measure of disorder, uncertainty, or information content in a {{system}} or {{message}}.",
-  "gloss": "Measure of disorder",
+  "mechanism": "A quantitative measure of disorder or uncertainty under a stated model of a {{system}}, such as a distribution over possible {{message}}s.",
+  "gloss": "Measure of disorder or uncertainty under a specified model",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "related": [
-      "sema:EntropyPump#mh:SHA-256:4009135f0c832faa6a21bada63f9513d84219f3e36357f5a53c184323a41fcf4"
+      "EntropyPump"
     ],
     "path": [
       "Physics",
       "Primitives"
     ],
     "supersedes": [
-      "sema:Entropy#mh:SHA-256:323fd687b530ceedeeb7b7399fc4227f8181da3193c85afab0d66e26914a3749"
+      "sema:Entropy#mh:SHA-256:323fd687b530ceedeeb7b7399fc4227f8181da3193c85afab0d66e26914a3749",
+      "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae"
+    ],
+    "situations": [
+      "How unpredictable is the next card when some of the deck is already gone?",
+      "The model spreads its probability across many next words, so how unsure is it?",
+      "The password looks random, but people pick that pattern often enough to guess it."
     ]
   },
-  "sema_id": "sema:Entropy#mh:SHA-256:d5f7482e6c06a1e48eadbf28e6dca0cc0eb176bf75c70e7e467284f656d20bae",
-  "sema_ref": "Entropy#d5f7",
-  "sema_stub": "d5f7",
+  "sema_id": "sema:Entropy#mh:SHA-256:95a239d176aeb947485725947d8158580f1d371fe227ee5ab23b487d5923c8e8",
+  "sema_ref": "Entropy#95a2",
+  "sema_stub": "95a2",
   "dependencies": {
     "references": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Physics",

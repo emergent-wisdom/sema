@@ -105,11 +105,10 @@ def main():
     print("PHASE 3: PATTERN-LEVEL VERIFICATION")
     print("─" * 70)
 
-    agent_log("B", "HANDSHAKE", "Verifying each pattern individually...")
-    for pattern in context_patterns:
-        result = json.loads(sema_handshake(pattern))
-        stub = result.get("canonical_stub", result.get("verified_ref", "?"))
-        print(f"  {pattern}#{stub}: {result['verdict']}")
+    agent_log("B", "HANDSHAKE", "Verifying each reference from the Architect...")
+    for ref in proposal["patterns"]:
+        result = json.loads(sema_handshake(ref))
+        print(f"  {ref}: {result['verdict']}")
 
     # Demonstrate HALT on wrong hash
     agent_log("B", "HANDSHAKE (adversarial)", "Testing with wrong hash...")
@@ -189,11 +188,10 @@ def main():
             }
         ],
         "_meta": {
-            "layer": "Infrastructure",
-            "category": "Verification",
+            "path": ["Infrastructure", "Verification"],
             "tier": 1,
             "ring": 2,
-            "related": ["ChaosDrift#3805", "Canary#f9d7"]
+            "related": ["Canary"]
         }
     })
 

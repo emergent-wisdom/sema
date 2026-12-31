@@ -1,6 +1,6 @@
 {
   "handle": "Solver",
-  "mechanism": "The abstract {{trait}} exposing the five-surface Solver Contract \u2014 Manifest (what can you do?), Execute (perform the {{task}}), Consult (cost/quality/rationale), Verify (post-execution assurance), and Feedback (emits a typed {{performance_signal}} \u2014 structured evaluation, or a FrameError escalation). Manifest and Execute are mandatory; Consult/Verify/Feedback are optional but strongly recommended at hard seams. Accepts a typed Task and yields a typed {{solution}}. Solver is an interface, not a class: any {{agent}} can take on the role of a Solver for the duration of a Task. The \"[descriptor]Solver\" naming convention is the library's construction pattern \u2014 DiagnosticSolver, PlanningSolver, ReduceSolver, PUREOptimizationSolver, and so on are all minted by appending \"Solver\" to a domain descriptor, each specialising the contract. The same agent can wear many solver roles simultaneously or sequentially; lightweight roles (Manifest + Execute only) scale up to permanent instances as tasks compound. Recursion follows naturally: when a Solver decomposes its Task, it becomes the root of a sub-tree whose children are themselves Solvers \u2014 the mechanism that gives the UniversalSolverTree its fractal shape.",
+  "mechanism": "An {{agent}} can implement this {{trait}} in one or more roles. Manifest declares capabilities. Execute accepts a typed {{task}} and yields a typed {{solution}} on success. Optional surfaces include Consult for cost and rationale, Verify for assurance, and Feedback for a {{performance_signal}} reporting acceptance, a score or a framing failure. A solver may delegate subtasks to other solvers.",
   "gloss": "Abstract five-surface contract: Manifest, Execute, Consult, Verify, Feedback",
   "signature": [
     "Trait(Task)"
@@ -13,33 +13,39 @@
       "sema:Solver#mh:SHA-256:b7f9e18fec50d288ea829a21a59de02f65cf1ffe3eef07142389d659bd421d02",
       "sema:Solver#mh:SHA-256:04b58c815005971905e3d430112a06fb76b727882204a80fe58ace79b066a1d6",
       "sema:Solver#mh:SHA-256:a9ecf615e1964f937986b1972f498ad6d00137dd8b069ddeaf4106704845f054",
-      "sema:Solver#mh:SHA-256:1f06eef94b1ee0c75628274a0f80d3348b6def7cdf42ae072ec203346c3d9241"
+      "sema:Solver#mh:SHA-256:1f06eef94b1ee0c75628274a0f80d3348b6def7cdf42ae072ec203346c3d9241",
+      "sema:Solver#mh:SHA-256:a4478611882cced1b069f8dc551d401c74b35cefe02ed67d37d1aa135e19825b"
     ],
     "path": [
-      "Mind",
-      "Strategy"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "situations": [
+      "Can a person and a program take the same job through one interface?",
+      "Every agent has a different interface for listing abilities, running tasks and returning typed results.",
+      "The worker advertises a cost quote function, but calling it silently does nothing."
     ]
   },
-  "sema_id": "sema:Solver#mh:SHA-256:a4478611882cced1b069f8dc551d401c74b35cefe02ed67d37d1aa135e19825b",
-  "sema_ref": "Solver#a447",
-  "sema_stub": "a447",
+  "sema_id": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+  "sema_ref": "Solver#6a7b",
+  "sema_stub": "6a7b",
   "invariants": [
     "Every surface it declares is callable; Manifest and Execute are mandatory.",
-    "A declared surface reports its own unavailability rather than failing silently."
+    "Report the unavailability of a declared surface and any known failure of a call, including an Execute that ends without a solution."
   ],
   "dependencies": {
     "accepts": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:9dfb41dd2ac3f271ca5d4a3ab67219a5a18aa8dbd970cdb410e7c9c1ec85488c",
-      "trait": "sema:Trait#mh:SHA-256:e415fe6619857f831d831228b5532ea64d4a6a222773c828098f30d36f450b20"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "performance_signal": "sema:PerformanceSignal#mh:SHA-256:e990965d7cbe4a126ec29a88f4b198a8744bac98abab27ce04337691257067bf",
+      "trait": "sema:Trait#mh:SHA-256:37fce55c2f6459edad3f2399fafa7eef9d681d32c56368ac0ea688e1b3b60ac9"
     },
     "yields": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
-  "sema_layer": "Mind",
-  "sema_category": "Strategy"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

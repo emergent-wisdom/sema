@@ -1,11 +1,11 @@
 {
   "handle": "AtomicBid",
-  "mechanism": "A coordination primitive that bundles a {{bid}} (intent/cost) and an {{act}} (execution) into a single, indivisible turn. Unlike a standard {{bid}} which halts for approval, AtomicBid treats the Bid as an immutable {{audit}} log entry and proceeds immediately to execution. Similar to {{lazy_consensus}} for state, it assumes optimistic permission but remains subject to retroactive {{compensate}} if the Bid is rejected post-hoc.",
+  "mechanism": "Under a policy permitting immediate execution, record a {{bid}} before the {{act}} in one turn. Preserve the offer for {{audit}}. As with {{lazy_consensus}}, a later objection is possible. On rejection use {{compensate}} for reversible effects and report any irreversible remainder.",
   "gloss": "Declaration and execution in a single turn",
   "invariants": [
-    "Turn Indivisibility: The Bid and the Tool Call MUST occur in the same message/turn.",
-    "Auditability: The Bid MUST precede the Action in the log.",
-    "Revocability: The Action must be reversible (or low-stakes) to allow for Compensation."
+    "Record the {{bid}} before the {{act}} in the same message or turn.",
+    "The log records the offer before execution. The action stays within the offered scope.",
+    "The governing policy permits immediate execution of the action. The action is also reversible or explicitly accepted as low stakes under that policy."
   ],
   "failure_modes": [
     "Permission Race: Executing an irreversible high-stakes action before the Orchestrator can veto.",
@@ -20,25 +20,31 @@
       "sema:AtomicBid#mh:SHA-256:9c0c78d25ef587cbb5802e4e9243055062fa27a45f30d46896d464c840a35fcd",
       "sema:AtomicBid#mh:SHA-256:33e1d5689a56922e56ffedb768c82621a62e207160fc4f97228e5dddac588d65",
       "sema:AtomicBid#mh:SHA-256:820c7c2788d8bfc50cb80d142201f63fc726823c60e34e1c8567e4f66c72c8c1",
-      "sema:AtomicBid#mh:SHA-256:005abad4abe486ee0be82fdf09f7e4787c05ae1bc7326442bf8834cca4856cd3"
+      "sema:AtomicBid#mh:SHA-256:005abad4abe486ee0be82fdf09f7e4787c05ae1bc7326442bf8834cca4856cd3",
+      "sema:AtomicBid#mh:SHA-256:5ac637b4b3d74bfaea558ee36b1ee6ffcaf46fe26ac988b524e46faf9821535e"
     ],
     "path": [
       "Society",
       "Economics"
+    ],
+    "situations": [
+      "I announced I'd fix the typo and fixed it in the same message.",
+      "Waiting for approval on every tiny reversible edit is slowing our parallel agents down.",
+      "The bot made the change but never logged its intent beforehand."
     ]
   },
-  "sema_ref": "AtomicBid#5ac6",
-  "sema_id": "sema:AtomicBid#mh:SHA-256:5ac637b4b3d74bfaea558ee36b1ee6ffcaf46fe26ac988b524e46faf9821535e",
-  "sema_stub": "5ac6",
+  "sema_ref": "AtomicBid#f0d7",
+  "sema_id": "sema:AtomicBid#mh:SHA-256:f0d790ca01824150cd119a5ab54cdbffca80134b697fd9bc92e396d5783096ef",
+  "sema_stub": "f0d7",
   "dependencies": {
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "bid": "sema:Bid#mh:SHA-256:647f5a901a75ad0c5535dd1a16a2e2eb1f4295d88e55b592f101ea393c9d23b1",
-      "compensate": "sema:Compensate#mh:SHA-256:4b87623f38564fcc95b87d2cbf5df2f5ff41ef27e617ccafd76c7b7896b144e7"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "bid": "sema:Bid#mh:SHA-256:77de079cf90471d2df2b1994abefbeba6fc597079e7c6d981a58ba3b1d2aba50",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972"
     },
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77",
-      "lazy_consensus": "sema:LazyConsensus#mh:SHA-256:76f5f9d3c8e5301625d4732cc79aaacf4174d411ff1fd81c0fe67f8f78382789"
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "lazy_consensus": "sema:LazyConsensus#mh:SHA-256:8acb3a1f02b5e96eecac07237895db68c35d6579f4680b70334369eb08c0e2bf"
     }
   },
   "sema_layer": "Society",

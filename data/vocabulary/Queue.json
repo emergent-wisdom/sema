@@ -1,20 +1,26 @@
 {
   "handle": "Queue",
-  "mechanism": "A linear container holding {{task}}s or {{message}}s under an explicit ordering discipline (FIFO, LIFO, or Priority). Consumers dequeue one element at a time; producers enqueue at the discipline-dictated position. Distinct from a {{stream}} (continuous, unbounded, with no single consumer) and from a plain list (no consumer semantics).",
+  "mechanism": "Buffer items such as {{task}}s or {{message}}s under one declared policy. A successful enqueue adds one item. A successful dequeue removes one item, the oldest under FIFO, the newest under LIFO or, under Priority, a highest-priority item by the declared priority rule. A {{stream}} can feed the buffer.",
   "gloss": "Ordered container with FIFO/LIFO/priority discipline and explicit dequeue semantics",
-  "sema_id": "sema:Queue#mh:SHA-256:5689d2db87dd8752019da54910f7be96929ff84baf09cdadd2c6826b01ea5420",
-  "sema_ref": "Queue#5689",
-  "sema_stub": "5689",
+  "sema_id": "sema:Queue#mh:SHA-256:2a15af694453b3a4cc6fafe49e520aaa3b0905b1daf6c87f91943b20833d83f1",
+  "sema_ref": "Queue#2a15",
+  "sema_stub": "2a15",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:Queue#mh:SHA-256:2ec3531a8c5711e281ab2913646d9f46dad05140fea7ceb6966bfa62d745bc9b",
-      "sema:Queue#mh:SHA-256:52224702509927c0b69df5580e0554e4ca381f93d291a08d7b2e8d4eaf04cdb2"
+      "sema:Queue#mh:SHA-256:52224702509927c0b69df5580e0554e4ca381f93d291a08d7b2e8d4eaf04cdb2",
+      "sema:Queue#mh:SHA-256:5689d2db87dd8752019da54910f7be96929ff84baf09cdadd2c6826b01ea5420"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Who gets served next at the clinic, the earliest arrival or the most urgent?",
+      "Jobs arrive faster than workers can take them, so they wait in a set order.",
+      "Urgent requests keep jumping ahead, and older tasks never get picked up."
     ]
   },
   "data_schema": {
@@ -26,13 +32,14 @@
     ],
     "properties": {
       "queue_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "items": {
         "type": "array",
+        "description": "Queued items. Under FIFO or LIFO, list them from oldest to newest.",
         "items": {
-          "type": "object",
-          "description": "Enqueued Task or Message objects"
+          "description": "One queued item."
         }
       },
       "policy": {
@@ -44,17 +51,26 @@
         ],
         "default": "FIFO"
       },
+      "priority_rule": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "How two items compare in priority. Declare it when policy is Priority."
+      },
       "capacity": {
-        "type": "integer"
+        "type": "integer",
+        "minimum": 0,
+        "description": "Most items the queue may hold. Omit when no bound is declared."
       },
       "metrics": {
         "type": "object",
         "properties": {
           "depth": {
-            "type": "integer"
+            "type": "integer",
+            "minimum": 0
           },
           "average_wait_time": {
-            "type": "number"
+            "type": "number",
+            "minimum": 0
           }
         }
       }
@@ -62,9 +78,9 @@
   },
   "dependencies": {
     "references": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "stream": "sema:Stream#mh:SHA-256:ffa6e636cc2ca9f13c23f5862e60aceb0885a35686fb60f12da157316b159b53",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "stream": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     }
   },
   "sema_layer": "Infrastructure",

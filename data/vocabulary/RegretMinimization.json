@@ -1,33 +1,39 @@
 {
   "handle": "RegretMinimization",
-  "mechanism": "{{decision}}-making based on minimizing the maximum possible loss (emotional safety/Minimax) rather than maximizing expected value (Utility/Kelly). Useful for survival-critical contexts. It factors {{opportunity_cost}} into the loss function, selecting the path with the least damaging worst-case scenario.",
-  "gloss": "Safety-first decision making based on loss avoidance",
+  "mechanism": "Compare feasible choices under the same scenarios and declared loss function. State whether loss measures absolute damage or regret relative to the best feasible option in each scenario. For regret, specify which options serve as the comparison set. Count any {{opportunity_cost}} once. Exclude from selection any choice whose worst absolute damage reaches the catastrophe limit. For the {{decision}}, take a minimum among the worst losses of those that remain.",
+  "gloss": "Minimize worst loss subject to a stated catastrophe limit",
   "invariants": [
-    "Pessimism: Assume worst-case outcome for each branch",
-    "Safety Floor: Never choose option with catastrophic worst-case"
+    "Use each choice\u2019s maximum loss across the stated scenarios. A selected choice must attain the lowest such maximum among the choices that satisfy the catastrophe limit.",
+    "Only select a choice whose worst absolute damage is strictly below the declared catastrophe limit, including when regret ranks the choices. If none qualifies, report no admissible choice."
   ],
   "_meta": {
     "tier": 3,
     "related": [
-      "sema:PreMortem#mh:SHA-256:6ef6ac14740e5ba8e300b71892dc48d4c2f493ed00139aee45d327bce195dd2d"
+      "PreMortem"
     ],
     "ring": 2,
     "supersedes": [
       "sema:RegretMinimization#mh:SHA-256:4a570e1a52413390bf1d3773f73317af065ce06c807764ab0d1958aa77f1260a",
-      "sema:RegretMinimization#mh:SHA-256:67cf65e0135da11b92eb57178fd5d9270aae532c4a9c3964c2d7adc4f60c1e0a"
+      "sema:RegretMinimization#mh:SHA-256:67cf65e0135da11b92eb57178fd5d9270aae532c4a9c3964c2d7adc4f60c1e0a",
+      "sema:RegretMinimization#mh:SHA-256:134e31b7a7bbaa07777f1cd7f8a9eafe0c367a4ea287a93a4d9b6caf61c24ab2"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Which savings option hurts least in the worst case without ever risking our home?",
+      "An agent must pick a route with unknown odds, ruling out any that could be ruinous.",
+      "The plan with the best average result could bankrupt us in one scenario."
     ]
   },
-  "sema_id": "sema:RegretMinimization#mh:SHA-256:134e31b7a7bbaa07777f1cd7f8a9eafe0c367a4ea287a93a4d9b6caf61c24ab2",
-  "sema_ref": "RegretMinimization#134e",
-  "sema_stub": "134e",
+  "sema_id": "sema:RegretMinimization#mh:SHA-256:38014a3c50c58c77603d18f8c6563d36b6e5f3c6550bffcb0b6f88fda59ab3f5",
+  "sema_ref": "RegretMinimization#3801",
+  "sema_stub": "3801",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
-      "opportunity_cost": "sema:OpportunityCost#mh:SHA-256:7f526c52acf919aabffa14287cd4ed442fb4c419a6ad78cfe0de1cf19d6146da"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "opportunity_cost": "sema:OpportunityCost#mh:SHA-256:f60746f5e8a50cc512cf444ac7d31cedb52e80fb680835df903d4c774f69820e"
     }
   },
   "sema_layer": "Mind",

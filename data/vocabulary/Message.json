@@ -32,15 +32,15 @@
       },
       "signature": {
         "type": "string",
-        "description": "Sender verification"
+        "description": "Optional evidence for checking the declared sender. Verify it and establish the binding to the sender before relying on it."
       }
     }
   },
   "mechanism": "A structured container for a {{signal}}, adding Metadata (Sender, Recipient, Timestamp) to the raw emission.",
   "gloss": "Structured signal container",
   "invariants": [
-    "Immutability: once sent, the message content cannot be changed.",
-    "Addressed: carries sender, recipient and timestamp. Without a recipient it is a {{signal}} with metadata, which is what this pattern exists to be distinct from."
+    "Immutability: once sent, the body, sender, recipient and timestamp are fixed. A version that changes any of them is a different message.",
+    "Addressed: carries sender, recipient and timestamp. The recipient can be a party, a group or a named topic. Without a recipient it is a {{signal}} with metadata."
   ],
   "_meta": {
     "tier": 1,
@@ -50,18 +50,24 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Message#mh:SHA-256:b17515adef760297f0374e7cfcf4a7b3cc4f5f2c21ab0c0295285545c60482ea"
+      "sema:Message#mh:SHA-256:b17515adef760297f0374e7cfcf4a7b3cc4f5f2c21ab0c0295285545c60482ea",
+      "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237"
     ],
     "related": [
-      "Nuancefilter#d36a"
+      "Nuancefilter"
+    ],
+    "situations": [
+      "A note on the fridge never says who wrote it, when, or for whom.",
+      "An agent receives a request but cannot tell who sent it or when.",
+      "Someone edited an already sent email and treated it as the same one."
     ]
   },
-  "sema_id": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-  "sema_ref": "Message#bf6d",
-  "sema_stub": "bf6d",
+  "sema_id": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+  "sema_ref": "Message#ecda",
+  "sema_stub": "ecda",
   "dependencies": {
     "references": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Infrastructure",

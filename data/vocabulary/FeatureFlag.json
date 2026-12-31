@@ -6,25 +6,31 @@
     "ring": 1,
     "tier": 1,
     "supersedes": [
-      "sema:FeatureFlag#mh:SHA-256:9464b708479fc75cc5d825850393199c41c35e06f20a2861954e98f8edcfa8a8"
+      "sema:FeatureFlag#mh:SHA-256:9464b708479fc75cc5d825850393199c41c35e06f20a2861954e98f8edcfa8a8",
+      "sema:FeatureFlag#mh:SHA-256:dd1786602a5f6a608ac5a4ee986715239a7ee218ef831eb350d9f1dcf563da3b"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "situations": [
+      "Can we ship the new checkout code now but switch it on next week?",
+      "Operators need to turn off an agent's new tool instantly without redeploying.",
+      "Old on-off switches from finished experiments still clutter the code with dead branches."
     ]
   },
-  "sema_id": "sema:FeatureFlag#mh:SHA-256:dd1786602a5f6a608ac5a4ee986715239a7ee218ef831eb350d9f1dcf563da3b",
-  "sema_ref": "FeatureFlag#dd17",
-  "sema_stub": "dd17",
+  "sema_id": "sema:FeatureFlag#mh:SHA-256:cff5ca350e7e3114f9b67b5cce3862ae0f987c88485d74fb29d54e21d3a1ca90",
+  "sema_ref": "FeatureFlag#cff5",
+  "sema_stub": "cff5",
   "failure_modes": [
     "Flag outlives its purpose, accumulating unused conditional branches.",
     "Flag state inconsistent across distributed evaluators."
   ],
   "dependencies": {
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

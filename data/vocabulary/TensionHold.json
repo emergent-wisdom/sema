@@ -1,6 +1,6 @@
 {
   "handle": "TensionHold",
-  "mechanism": "Cognitive Suspension protocol. When two high-confidence inputs conflict (A \u22a5 B), the {{agent}} instantiates a {{tension}} object that binds them together. This blocks downstream decision-making until a reconciling insight (Pattern C) is found via {{dialectic}} or {{synthesis}}, or until the hold timeout expires.",
+  "mechanism": "The {{agent}} records two conflicting high-confidence inputs as a {{tension}} and blocks decisions that depend on resolving the conflict. Seek evidence, use {{dialectic}} or explore a {{synthesis}} until resolution or timeout.",
   "gloss": "Maintain contradictions without premature resolution",
   "failure_modes": [
     "Premature Convergence: {{agent}} resolves {{tension}} by arbitrarily discarding one side to reduce cognitive load.",
@@ -9,23 +9,22 @@
     "Timeout Waste: Hold expires without resolution, forcing fallback when more time would have yielded insight."
   ],
   "invariants": [
-    "No Selection: Output cannot be simply 'A' or 'B' (must be {{tension}}{A,B}).",
-    "Persistence: {{tension}} object remains active until explicitly resolved via {{synthesis}}, Falsification, or timeout expiry."
+    "While unresolved, retain both inputs and withhold decisions that require resolving them.",
+    "Close the hold by documented synthesis, falsification or timeout. On timeout keep the unresolved conflict on record and apply the declared fallback without inferring authorization."
   ],
   "preconditions": [
-    "Mutually exclusive valid inputs identified",
-    "Resolution threshold not met"
+    "Two high-confidence inputs conflict, and the available evidence does not yet settle the conflict."
   ],
   "postconditions": [
-    "Execution flow diverted to Information Retrieval (to break the tie)",
-    "{{tension}} object created in Graph"
+    "Report the resolution with its evidence or identify the unresolved conflict and fallback.",
+    "Keep the {{tension}} record for any unresolved case."
   ],
   "parameters": [
     {
       "name": "timeout",
       "type": "Duration",
-      "range": "[5m, 48h]",
-      "description": "Maximum hold duration before fallback to Yield, Compromise, or Escalation"
+      "range": "(0, \u221e)",
+      "description": "Maximum waiting period before applying the caller\u2019s fallback."
     }
   ],
   "_meta": {
@@ -36,24 +35,30 @@
       "sema:TensionHold#mh:SHA-256:b084d63bf87e2b0ed75f9e27f7a3271fd30707373faa297dbdbb778b497d032e",
       "sema:TensionHold#mh:SHA-256:ee6ff4d56abe608f928e89556e344a901b59a24afd511db625aaccb001105017",
       "sema:TensionHold#mh:SHA-256:9fb9a1e99253fed3c57921cf020b9868adfb26e15103e5417d78e9aa8e6d0419",
-      "sema:TensionHold#mh:SHA-256:b220760e24a7814387f787ab1274c6ab6a57f0ba3e9844d9f8b0fb234d14a934"
+      "sema:TensionHold#mh:SHA-256:b220760e24a7814387f787ab1274c6ab6a57f0ba3e9844d9f8b0fb234d14a934",
+      "sema:TensionHold#mh:SHA-256:7c542e3602e776c05851940ad8dd5ee26884398313e31f8b2e134e63e7c50724"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Two trusted doctors disagree, and surgery depends on which one is right.",
+      "Two reliable sensors contradict each other, so can the agent proceed yet?",
+      "We dropped one of the conflicting reports just to get the meeting finished."
     ]
   },
-  "sema_ref": "TensionHold#7c54",
-  "sema_id": "sema:TensionHold#mh:SHA-256:7c542e3602e776c05851940ad8dd5ee26884398313e31f8b2e134e63e7c50724",
-  "sema_stub": "7c54",
+  "sema_ref": "TensionHold#62f9",
+  "sema_id": "sema:TensionHold#mh:SHA-256:62f92b29fdfb44c67015c5d901a01e0ff803d7df5fae631b278f884a7a1e96bd",
+  "sema_stub": "62f9",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "dialectic": "sema:Dialectic#mh:SHA-256:696105a0b4efefd47c871f06f0d4ef644d9ac7b16c4fda301865d79d52448d56",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "dialectic": "sema:Dialectic#mh:SHA-256:cb14562a10a493d82467d8482e7f5e677f6e243d35779aa36306f758491a0f0d",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "yields": {
-      "tension": "sema:Tension#mh:SHA-256:66f5bedc62819d945081d5107391fe98a2073d1f427d78186824ab1095ee0653"
+      "tension": "sema:Tension#mh:SHA-256:421656af3b9926a7e9ac9b88e14d4886d333384ce26ab1d567548b78ab2ef742"
     }
   },
   "sema_layer": "Mind",

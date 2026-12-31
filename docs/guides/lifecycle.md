@@ -17,7 +17,7 @@ Write a new pattern as a JSON file in `data/staging/`:
 data/staging/MyPattern.json
 ```
 
-The file must conform to the [Pattern Card schema](../specification/schema.md). At minimum it needs: `handle`, `mechanism`, `gloss`, `dependencies` (or omit if none), `signature`, and `_meta` with a valid `path`, `ring`, and `tier`.
+The file must conform to the [Pattern Card schema](../specification/schema.md). At minimum it needs: `handle`, `mechanism`, `gloss`, `dependencies` (or omit if none), and `_meta` with a valid `path`, `ring`, and `tier`.
 
 See the [Pattern Authoring Guide](authoring.md) for the full workflow.
 
@@ -29,14 +29,15 @@ Run a dry-run check before committing anything to the database:
 sema apply --check --add data/staging/MyPattern.json
 ```
 
-The validator enforces all [Validation Rules](../specification/validation.md):
+The validator enforces these of the [Validation Rules](../specification/validation.md).
+The others need a reader:
 
 - **Schema conformance** — required fields, correct types, valid enums
 - **Explicit Dependency Standard** — every `{{key}}` in text must be declared; every declared key must be used
 - **Cycle detection** — topological sort over the full dependency graph
 - **Layer direction** — dependencies should flow from specific to general
 - **Complete categorization** — each dependency in exactly one category (`accepts`, `yields`, `composes_with`, `references`)
-- **Empty field rule** — no `[]`, `{}`, or `null`; omit instead
+- **Empty field rule** — no empty list and no empty dependency category; omit them instead. Rust and Rattle also refuse `null`
 
 If any check fails, nothing is applied. Fix and re-run.
 
@@ -103,12 +104,12 @@ Supersession is a two-sided convention. The author side — what you do when you
 - **Rename + content edit** — one entry suffices; list the single prior sema_id.
 - **No change since last release** — no `_meta.supersedes` entry is needed; the hash still matches.
 
-`_meta.supersedes` is a flat list of full sema_id strings (`"sema:Handle#mh:SHA-256:..."`), pointing back to the **last public release**. Intermediate, unreleased sema_ids from a local rebuild must not appear — downstream consumers never saw them, so referencing them is meaningless. When a pattern goes through multiple public releases with changes in each, each release appends its own prior sema_id; the list grows over time and acts as the versioning chain.
+`_meta.supersedes` is a flat list of full sema_id strings (`"sema:Handle#mh:SHA-256:..."`), pointing back to the **last public release**. Intermediate, unreleased sema_ids from a local rebuild must not appear — downstream consumers never saw them, so referencing them is meaningless. When a pattern goes through multiple public releases with changes in each, each release appends its own prior sema_id; the list grows over time and acts as the versioning chain. In the bundled vocabulary these lists are complete from 0.3.0 on. Many IDs from before that are in none of them.
 
 **Why it matters.** Consumers running `sema pull` rely on `_meta.supersedes` to map their pinned hashes forward. Without it:
 
 - A rename silently leaves the old handle in the consumer's DB as an orphan alongside the new one. Dependents keep resolving to the frozen old pattern. Drift accumulates.
-- A content edit makes the consumer's `sema pull --verify` report a hash mismatch but offers no path to recognize the replacement. The consumer can't distinguish "the pattern changed" from "the pattern was corrupted."
+- A content edit looks like the consumer's own change. `sema pull` brings the new text and warns that it replaced a word "that you wrote or changed". An agent that still cites the old ID gets `SEMANTIC DRIFT DETECTED` where it would have been told `OLDER VERSION`. It can't distinguish "the pattern changed" from "the pattern was corrupted."
 
 With `_meta.supersedes` populated correctly, pull acts cleanly: removes the old local copy, adds the replacement, preserves dependent wiring via hash-cascade.
 
@@ -116,7 +117,7 @@ With `_meta.supersedes` populated correctly, pull acts cleanly: removes the old 
 
 This is deliberate for now — the project is small enough that author discipline and CHANGELOG review cover the gap — but a future `sema apply` could grow a `--check-supersedes` gate that cross-references the bundled DB. If that lands, it will be additive; existing patterns won't be revalidated.
 
-**What does use it.** `sema pull` is the consumer-side reader (§9). `sema pull --verify` re-hashes every stored pattern and flags mismatches but does not separately verify that `_meta.supersedes` is correctly populated. The MCP `sema_pull` tool exposes the same supersedes-based cleanup.
+**What does use it.** `sema pull` is the consumer-side reader (§9). `sema pull --verify` re-hashes every stored pattern and flags mismatches but does not separately verify that `_meta.supersedes` is correctly populated. The MCP `sema_pull` tool exposes the same supersedes-based cleanup. Comparison, lookup and search read the field to explain why they refuse a replaced ID and to name the current word.
 
 **Batch population when you missed it.** If you ship a release whose patterns don't yet carry the prior release's sema_ids, you can populate them after the fact by diffing the current staging tree against the previous public release's DB. A one-shot script (see `scripts/` history around the 0.2.0 release) reads `{handle: prior_sema_id}` from the prior DB, walks staging, and appends the prior sema_id to each pattern whose current sema_id differs from prior. Because `_meta.supersedes` is not hashed, running this does not cascade new hashes through the DAG.
 
@@ -177,8 +178,10 @@ The first command retains regenerated manuals, audit reports, vocabulary
 information, and current documentation hash references. The second is
 non-destructive and verifies those artifacts, all exported hashes, clean
 staging, database/export parity, and deterministic reconstruction. CI runs the
-same check command, so local and remote vocabulary gates cannot silently
-diverge.
+same check command. It also compares every word with its checked rule, clause
+review and Claims, which a new or changed card still lacks.
+[Contributing](../../CONTRIBUTING.md#2-validate-locally) says what to do about
+that.
 
 ## 7. Distribution
 
@@ -264,12 +267,19 @@ pattern into the active DB. It does **not** wipe the target — it reconciles.
 
 - **User-only patterns are preserved.** If you've minted local patterns,
   pull won't touch them (unless they're explicitly superseded; see below).
+- **Upstream wins a shared name.** A new upstream word can have the name of a
+  word that you minted. The upstream card then replaces yours. The preview and
+  the result name every word of yours that this happens to. Save it first with
+  `sema show NAME --json > NAME.json` and add it under another name, or leave it
+  in place with `--exclude NAME`.
 - **Hash cascade flows automatically.** When an upstream pattern's hash
   changes, your local patterns that depend on it get re-hashed too. Their
   identity stays mathematically consistent with the new upstream.
 - **Metadata is field-merged.** Upstream owns `_meta.path`, `tier`,
-  `ring`, `supersedes` — taxonomy reorganizations propagate. You
-  own `_meta.caution` and `_meta.related` — your local annotations survive.
+  `ring` and `supersedes`. Pull keeps your `_meta.caution` and additional
+  `_meta.related` links. If a link now names a dependency, the dependency
+  takes its place. If both lists name the same word, the upstream spelling
+  wins. This comparison uses the handle even for a stub or a full ID.
 
 ### Supersession cleanup
 
@@ -317,13 +327,16 @@ the handle in `$XDG_CONFIG_HOME/sema/excluded` (defaults to
 The exclusion mechanism has an emergent property: **if you exclude a handle
 but keep your local copy, dependents resolve against the local (frozen)
 version.** This acts as a per-pattern version pin against upstream changes.
+The pin holds the text. The ID also covers the words that the pattern uses,
+so it changes when one of them does.
 
 ### Failure semantics
 
-The pull is atomic via SQLite's native backup API
-(`sqlite3.Connection.backup()`). The active DB is snapshotted before the
-loop; on any failure the snapshot is restored. There is no partial-apply
-state.
+The pull is atomic. It makes all its changes in one SQLite transaction and
+checks them before they are stored, so a pull that fails or is stopped changes
+nothing. The snapshot serves `sema pull --undo`. A pull that is killed leaves
+its snapshot behind. If the database differs from it, the next pull stops and
+says what to do.
 
 A pre-flight pruning step skips upstream patterns whose dependencies are
 missing from both the target DB and the upstream batch. This prevents the
@@ -333,20 +346,23 @@ upstream releases that ship with dangling dep refs.
 
 ## 10. Rebuild
 
-If the database is lost or you need to regenerate it from the vocabulary JSON files:
+To regenerate the repository's database from the vocabulary JSON files:
 
 ```bash
-./scripts/rebuild_db.sh
+python scripts/rebuild_vocabulary.py --replace
 ```
 
 This script:
-1. Backs up the existing `taxonomy.db`
-2. Deletes it
-3. Runs `sema apply --add data/vocabulary/` to ingest all patterns
+1. Backs up the existing `data/taxonomy.db`
+2. Applies all cards in `data/vocabulary/` to a fresh database
+3. Compares every ID with the exported card
+4. Keeps the new database, or restores the backup if the rebuild failed
 
-You can also dry-run (`--dry-run`) or validate-only (`--check`).
+Without `--replace` it only proves that the rebuild gives the same IDs and then
+restores the original. `--check` changes nothing. If the database is missing,
+run `git restore data/taxonomy.db` first.
 
-**Bidirectional recovery:** Because either direction can rebuild the other — DB → JSON via `export_sema.py`, JSON → DB via `rebuild_db.sh` — no single failure destroys the vocabulary.
+**Bidirectional recovery:** Because either direction can rebuild the other — DB → JSON via `export_sema.py`, JSON → DB via `rebuild_vocabulary.py` — no single failure destroys the vocabulary.
 
 ## Summary
 
@@ -363,4 +379,4 @@ You can also dry-run (`--dry-run`) or validate-only (`--check`).
 | Install | `sema install` | published `library.json` asset URL | registered read-only library |
 | Update | `sema update <name>` | recorded remote update URL | verified replacement snapshot |
 | Pull | `sema pull` | source DB | reconciled writable local DB |
-| Rebuild | `scripts/rebuild_db.sh` | `data/vocabulary/*.json` | `taxonomy.db` |
+| Rebuild | `scripts/rebuild_vocabulary.py --replace` | `data/vocabulary/*.json` | `taxonomy.db` |

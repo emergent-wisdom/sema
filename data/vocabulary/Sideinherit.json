@@ -23,7 +23,12 @@
       "MemeticSeed",
       "Normance"
     ],
-    "minted": "2026-10-06T04:14:59+02:00"
+    "minted": "2026-10-06T04:14:59+02:00",
+    "situations": [
+      "My family picked up a holiday custom from the neighbours.",
+      "The same bug appears in two unrelated codebases because someone copied a snippet across.",
+      "Two models share a quirk through copied outputs, yet people assume a common ancestor."
+    ]
   },
   "sema_id": "sema:Sideinherit#mh:SHA-256:45d582ef05e58d8839249550ecddd86802cc695cbadfea5b67b710e514fb120f",
   "sema_ref": "Sideinherit#45d5",

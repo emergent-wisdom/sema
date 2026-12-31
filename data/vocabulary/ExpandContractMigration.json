@@ -5,6 +5,7 @@
   "invariants": [
     "At every point in the transition, every inventoried producer-consumer pair can interoperate in each direction in which it communicates.",
     "The old form is removed only after an inventory of its remaining consumers comes back empty, with the inventory's scope recorded.",
+    "Confirm that stored data consumers still need is readable and current in the new form before removing the old form.",
     "A change of meaning under an unchanged name or position is treated as a removal plus an addition, never as compatible."
   ],
   "failure_modes": [
@@ -22,19 +23,27 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Rollout#ea8c",
-      "Deploy#bc5c",
-      "FeatureFlag#dd17",
-      "TranslationProxy#1db2"
+      "Rollout",
+      "Deploy",
+      "FeatureFlag",
+      "TranslationProxy"
+    ],
+    "supersedes": [
+      "sema:ExpandContractMigration#mh:SHA-256:14c61a53ba4bbc21a5a0f6b43c4510a812ce04b3ada87bf378ded624b9135e7f"
+    ],
+    "situations": [
+      "How can we rename a database column while old and new app versions both run?",
+      "Two services deploy separately, and the message format between them has to change without downtime.",
+      "We deleted the old API field, then discovered a forgotten partner still reading it."
     ]
   },
-  "sema_id": "sema:ExpandContractMigration#mh:SHA-256:14c61a53ba4bbc21a5a0f6b43c4510a812ce04b3ada87bf378ded624b9135e7f",
-  "sema_ref": "ExpandContractMigration#14c6",
-  "sema_stub": "14c6",
+  "sema_id": "sema:ExpandContractMigration#mh:SHA-256:ead69adab67121d31132c49c8db3c4a73f9de7caeeb0e1fc22eeb1e54040ffd2",
+  "sema_ref": "ExpandContractMigration#ead6",
+  "sema_stub": "ead6",
   "dependencies": {
     "references": {
-      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:7f70838f05f3aad069b89dcbc705283872f66fde4bc95c6bfa0dc917955e050d",
-      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:b1e06b26420768c8bb55aa8d13a1f3b8a719111364f28c4c6b2175f4f50f2369"
+      "compatibility_check": "sema:CompatibilityCheck#mh:SHA-256:f2693dd9b47c20afb8a2a4b467791bde56f0a3b70150a7525b7fda627e3776ae",
+      "meaning_change_sweep": "sema:MeaningChangeSweep#mh:SHA-256:67520b8f6f2c2d42c20dedb705d8408192b1891914199b14d2c3706520b217c4"
     }
   },
   "sema_layer": "Infrastructure",

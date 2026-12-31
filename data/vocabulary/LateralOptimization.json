@@ -1,22 +1,21 @@
 {
   "handle": "LateralOptimization",
-  "mechanism": "A {{creative}} problem-solving loop to {{think}} and escape local optima by shifting domains. \n1. {{reframe}}: Transform the problem P into a mapped domain P' (e.g., Code -> Biological {{system}}).\n2. {{optimize}}: Solve or improve P' to get {{solution}} S' using domain-specific heuristics of the new frame to reach {{global}} maxima.\n3. {{translate}}: Map S' back to the original domain to get {{solution}} S.\nThis technique leverages the fact that different domains have different 'easy' problems and optimization landscapes.",
-  "gloss": "Reframe -> Optimize -> Translate loop",
+  "mechanism": "Use {{think}} to seek a {{creative}} transfer. Apply {{reframe}} to express the problem in another domain, for example as a biological {{system}}. Use {{optimize}} there, then {{translate}} a candidate {{solution}} back for testing against the original problem.",
+  "gloss": "Search in another domain and test the result back in the original one",
   "failure_modes": [
     "Translation Loss: The metaphor breaks down, and the solution S' cannot be mapped back to S.",
     "Hallucination: The analogy introduces features that don't exist in the original problem.",
     "Complexity Overhead: The cost of mapping outweighs the gain in solution quality."
   ],
   "invariants": [
-    "Analogy Coherence: The mapping between domains must be structurally consistent.",
-    "{{solution}} Validity: The final output must satisfy the original constraints."
+    "Name the relations the transfer preserves and check them again on return to the original domain.",
+    "Accept a {{solution}} only after rechecking every original constraint and finding them all satisfied. Score it by the original objective."
   ],
   "preconditions": [
-    "Hard problem (Local Optimum reached)",
-    "Available Analogy/Frame"
+    "The original objective and constraints are stated before the transfer begins."
   ],
   "postconditions": [
-    "Novel solution found",
+    "Report the transferred candidate and its evaluation or state that no valid transfer was found.",
     "Perspective shift recorded"
   ],
   "_meta": {
@@ -29,32 +28,36 @@
       "sema:LateralOptimization#mh:SHA-256:5350ae13501544830ea8db150d55264a15e06ac1d231c16d02207ae0b48eadba",
       "sema:LateralOptimization#mh:SHA-256:2bdbd09ab93650640efab3e086f47aa1caaeaa95eb789a7f39e6e89400637d6f",
       "sema:LateralOptimization#mh:SHA-256:348a71d7d19a098a80f35cd8787e42ad1291e850c9f932e5b352e89bbe8da938",
-      "sema:LateralOptimization#mh:SHA-256:c2da6f1b0e7cd05f1cac28da758ce5d1b505cc7bc3308abb12e7658c5faeff2f"
+      "sema:LateralOptimization#mh:SHA-256:c2da6f1b0e7cd05f1cac28da758ce5d1b505cc7bc3308abb12e7658c5faeff2f",
+      "sema:LateralOptimization#mh:SHA-256:168e22fe88101fc8256a1eb40041bda926ae521ccb74f94794aa597cfac32aa4"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Could the way ants find food help us plan better delivery routes?",
+      "An agent recasts scheduling as heat flow, solves that, then maps the answer back.",
+      "The nature-inspired design was elegant but broke a requirement of the actual building."
     ]
   },
-  "sema_id": "sema:LateralOptimization#mh:SHA-256:168e22fe88101fc8256a1eb40041bda926ae521ccb74f94794aa597cfac32aa4",
-  "sema_ref": "LateralOptimization#168e",
-  "sema_stub": "168e",
+  "sema_id": "sema:LateralOptimization#mh:SHA-256:1101d95962c2cdf92f368adef2c1e35a8e91ca728e11efd8f9742dbb19787597",
+  "sema_ref": "LateralOptimization#1101",
+  "sema_stub": "1101",
   "signature": [
-    "Think(Creative)",
-    "Optimize(Global)"
+    "Optimize(Solution)"
   ],
   "dependencies": {
     "composes_with": {
-      "optimize": "sema:Optimize#mh:SHA-256:38771f5e8f583966cfb8af8ff0d2e6737c8d0bf87329ddc49d8049450e852674",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea"
+      "optimize": "sema:Optimize#mh:SHA-256:5dd579c02a986fdf53150ea047e32602ae92b784b141973621a1abacf368ac0f",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf"
     },
     "references": {
-      "creative": "sema:Creative#mh:SHA-256:dff62d74e319c3783737ccf166914278660fc7de3967e4ae1d5cf251968599c2",
-      "global": "sema:Global#mh:SHA-256:330166f5c16b13500d92d26d0e58ad24657bebccbe295ff8108f363d3539034d",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "creative": "sema:Creative#mh:SHA-256:67cb02386fbfa3edb366eb5ed4b0f22bd4588d48fd71362bf1d6550d43cba2d8",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     }
   },
   "sema_layer": "Mind",

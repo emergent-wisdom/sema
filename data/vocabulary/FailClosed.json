@@ -1,20 +1,20 @@
 {
   "handle": "FailClosed",
-  "mechanism": "Safety Default. If an operation fails, times out, or returns an ambiguous result, the system MUST treat it as a Negative (Deny/Stop/Reject). Prevents 'bypass on error' vulnerabilities. It acts as the wrapper for input guarding, {{output_guard}}, and {{circuit_breaker}}, enforcing a default-deny policy on any error or ambiguity.",
+  "mechanism": "Guard an operation, including an {{output_guard}} or {{circuit_breaker}} check. Withhold permission on a missing decision, error, timeout, ambiguity or partial failure. For a timeout use timeout_action. Retry only within the configured limit when safe to repeat and require a definitive success before proceeding.",
   "gloss": "Default-deny policy for uncertain states",
   "failure_modes": [
     "Availability Hit: {{system}} shuts down during minor outages (False Positive Denial).",
     "Dependency Deadlock: a non-critical dependency fails and the system locks up; compounds along a chain of fail-closed dependencies."
   ],
   "invariants": [
-    "Default Deny: Ambiguity == Rejection.",
-    "Error Atomicity: Partial failure = Total failure (Transaction Rollback)."
+    "Reject a terminal error, timeout, missing decision or unresolved outcome. No fallback may bypass the guard.",
+    "Treat partial failure as failure. Block further protected work on unresolved effects. Fulfil any required rollback before declaring cleanup complete."
   ],
   "preconditions": [
-    "Fallible operation initiated"
+    "An operation depends on a check or step that can fail."
   ],
   "postconditions": [
-    "{{system}} state remains invariant (no side effects) OR Operation succeeds"
+    "The {{system}} has a definitive success or denies continuation of the guarded operation. On rejection report any residual or uncertain effects and incomplete recovery."
   ],
   "parameters": [
     {
@@ -27,7 +27,7 @@
       "name": "retry_limit",
       "type": "PositiveInteger",
       "range": "[1, 10]",
-      "description": "Attempts before Rejecting when timeout_action is BoundedRetry."
+      "description": "Maximum total attempts including the initial attempt in bounded retry mode."
     }
   ],
   "_meta": {
@@ -38,7 +38,8 @@
       "sema:FailClosed#mh:SHA-256:eae70da02880916a695d85d3752a59e16201c9f81b8a9af238d31863b3b6b157",
       "sema:FailClosed#mh:SHA-256:408814ddae0d3fa2b4022f997c1feab5eef743a155cdedeba75bc42d26e467ac",
       "sema:FailClosed#mh:SHA-256:ac1b0e4a6452ffc852d32a25914ef7907a49428004765f92e68ac7d232530ad0",
-      "sema:FailClosed#mh:SHA-256:d23bf6663e53ecbee5c12a120f4fe379c1dfe8bc05f0b9bf2250703d4131faaf"
+      "sema:FailClosed#mh:SHA-256:d23bf6663e53ecbee5c12a120f4fe379c1dfe8bc05f0b9bf2250703d4131faaf",
+      "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066"
     ],
     "path": [
       "Infrastructure",
@@ -46,16 +47,27 @@
     ],
     "related": [
       "ErrorCostAsymmetry"
+    ],
+    "situations": [
+      "If the badge reader cannot confirm who I am, should the door stay locked?",
+      "The permission check timed out, so is the agent allowed to go ahead?",
+      "The payment went through because the fraud check crashed instead of returning a refusal."
+    ],
+    "see_also": [
+      {
+        "handle": "ContingencyPlan",
+        "question": "The check is down. Did we prepare a fallback for the rest of the service?"
+      }
     ]
   },
-  "sema_id": "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066",
-  "sema_ref": "FailClosed#dfbc",
-  "sema_stub": "dfbc",
+  "sema_id": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+  "sema_ref": "FailClosed#11d5",
+  "sema_stub": "11d5",
   "dependencies": {
     "references": {
-      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:3caa9c387c04bb2ac66ec35a6cfe2665e11339f0d47576b96d68229226580c76",
-      "output_guard": "sema:OutputGuard#mh:SHA-256:3618ee4d6aa243c10c16af73e4a385a6fa0c60ee193edb0a67d23e2c8d57f93e",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "circuit_breaker": "sema:CircuitBreaker#mh:SHA-256:211b2ab1f3fe2f6c723ca39947c22c1b2c718c805bc691a3d9a501a6d6e11597",
+      "output_guard": "sema:OutputGuard#mh:SHA-256:f125bee2679a127b3b123e4dbc46756c2c4b1c61c2aab58b40a8ccc4dd75f98e",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

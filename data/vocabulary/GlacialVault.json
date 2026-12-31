@@ -1,33 +1,37 @@
 {
   "handle": "GlacialVault",
-  "mechanism": "Information is encrypted such that it physically cannot be decrypted until a certain amount of time has passed (using Verifiable Delay Functions). No keyholder can rush it. It incorporates a {{decay}} function into the encryption scheme, ensuring decryption is computationally impossible before the delay period.",
-  "gloss": "Time-locked storage",
+  "mechanism": "Use a time-lock construction with a verifiable delay function. Bind the required work to the sealed item. Specify the assumptions under which opening requires the delay and record any target release time separately.",
+  "gloss": "Sealed storage with a fixed sequential work requirement for release",
   "failure_modes": [
-    "Hardware speedups reduce the delay."
+    "The same amount of work finishes sooner than the target duration on different hardware.",
+    "A retained key, trapdoor or unsealed copy reveals the contents before the work is done.",
+    "Nobody performs the work, so the item remains sealed after the target date."
   ],
   "invariants": [
-    "Delay time immutable."
+    "The required sequential work is positive, bound to the sealed item and fixed at sealing.",
+    "No holder has a privileged early release path under the declared policy. Disclose the existence of any retained access or other copy that could expose the contents early."
   ],
   "_meta": {
     "tier": 2,
     "ring": 2,
     "supersedes": [
       "sema:GlacialVault#mh:SHA-256:f521c96b7e3037f39724b9a723f707ec195074f3099f6b0db122271de96d5677",
-      "sema:GlacialVault#mh:SHA-256:2b9fb3dcc823fcfb25fcf08b01812ecb31a9f584670c9978d0b81e3537ad578c"
+      "sema:GlacialVault#mh:SHA-256:2b9fb3dcc823fcfb25fcf08b01812ecb31a9f584670c9978d0b81e3537ad578c",
+      "sema:GlacialVault#mh:SHA-256:17355c2dc0e9ce3adeaa9062efb0a49d7c4b4f44c6921e4ce103d8e9e9bfbc99"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "situations": [
+      "Can I lock a message so that nobody, including me, can open it early?",
+      "Agents submit sealed bids that open only after lengthy computation, with no trusted keyholder.",
+      "Faster hardware finished the unlocking puzzle months before the intended opening date."
     ]
   },
-  "sema_id": "sema:GlacialVault#mh:SHA-256:17355c2dc0e9ce3adeaa9062efb0a49d7c4b4f44c6921e4ce103d8e9e9bfbc99",
-  "sema_ref": "GlacialVault#1735",
-  "sema_stub": "1735",
-  "dependencies": {
-    "references": {
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
-    }
-  },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_id": "sema:GlacialVault#mh:SHA-256:add5ef6f1e363badd858261645616e37fe607267925f25cd86a4c2adfd727a17",
+  "sema_ref": "GlacialVault#add5",
+  "sema_stub": "add5",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

@@ -4,7 +4,10 @@ Extracts dependency graph from patterns and enforces acyclic ordering.
 """
 
 from collections import defaultdict, deque
+from collections.abc import Iterable
+from itertools import combinations
 
+from .hashing import generate_sema_hash
 from .validator import clean_handle
 
 # Layer ordering: lower index = more fundamental (Rule 7.6)
@@ -21,11 +24,42 @@ LAYER_ORDER = {
 def get_layer(pattern: dict) -> str | None:
     """Extract layer from pattern _meta. Layer is path[0] in the path-based
     schema; falls back to legacy `_meta.layer` for pre-migration patterns."""
-    meta = pattern.get("_meta") or {}
+    meta = pattern.get("_meta") or pattern.get("meta") or {}  # The schema takes both names.
     path = meta.get("path")
     if path and isinstance(path, list) and path:
         return path[0]
     return meta.get("layer")
+
+
+_CATEGORIES = ("accepts", "yields", "composes_with", "references")
+# Every way to write `dependencies` without a link that Sema 0.11.0 took. Null counts:
+# the ID covers what the card said.
+_WITHOUT_LINKS = [{}, None] + [
+    dict.fromkeys(names) for count in range(1, 5) for names in combinations(_CATEGORIES, count)
+]
+
+
+def restore_empty_dependencies(cards: Iterable[dict], canonicalization: int) -> None:
+    """Put back a ``dependencies`` field without links that a card's ID covers.
+
+    A database keeps links as edges. Sema 0.11.0 and earlier therefore left the field
+    out of the stored card, also when it held no link.
+    """
+
+    def fits(card: dict) -> bool:
+        try:
+            full_id = generate_sema_hash(card, canonicalization=canonicalization)["full_id"]
+        except (ValueError, TypeError, AttributeError):
+            return False
+        return card.get("sema_id") == full_id
+
+    for card in cards:
+        if "dependencies" in card or fits(card):
+            continue
+        for empty in _WITHOUT_LINKS:
+            if fits({**card, "dependencies": empty}):
+                card["dependencies"] = empty
+                break
 
 
 def get_dependencies_handles(p: dict) -> set[str]:
@@ -43,10 +77,10 @@ def get_dependencies_handles(p: dict) -> set[str]:
     historical card as a checked `IS_A` claim.
     """
     deps = set()
-    d = p.get("dependencies", {})
+    d = p.get("dependencies") or {}
 
     # Categorized
-    for cat in ["accepts", "yields", "composes_with", "references"]:
+    for cat in _CATEGORIES:
         if cat in d and isinstance(d[cat], dict):
             for val in d[cat].values():
                 h = clean_handle(val)
@@ -80,7 +114,7 @@ def get_layer_checked_handles(p: dict) -> set[str]:
     production (yields) or citation (references).
     """
     deps = set()
-    d = p.get("dependencies", {})
+    d = p.get("dependencies") or {}
     for cat in _LAYER_CHECKED_BUCKETS:
         if cat in d and isinstance(d[cat], dict):
             for val in d[cat].values():

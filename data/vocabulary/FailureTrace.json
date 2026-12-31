@@ -1,19 +1,19 @@
 {
   "handle": "FailureTrace",
-  "mechanism": "A structured, verifiable record of a downstream consumer's claim that an artifact violates a specific clause of the {{accept_spec}} it was measured against. When a consumer returns a rejection through a Solver's Feedback surface, the rejection carries a FailureTrace naming the clause, citing evidence, identifying the evaluator, and carrying a {{sign}} proof bound to the trace's content. The upstream Solver can therefore distinguish attributable, unaltered feedback from anonymous, forged, or modified traces. Invalid clause or evidence references, or a signature that does not verify for this trace, cause the feedback to be dropped. The record proves attribution and content integrity, not that the cited evidence entails the claimed violation.",
+  "mechanism": "Record one claimed violation of an {{accept_spec}} clause on an identified artifact. Include the evaluator, the cited evidence and signing time. Use {{sign}} to bind the complete payload. Drop feedback if the references or signature fail verification.",
   "gloss": "Signed, clause-specific rejection evidence",
   "invariants": [
-    "Clause-specific: the trace names exactly one {{accept_spec}} clause per violation, not a generic 'doesn't meet bar'.",
-    "Evidence-bound: the violation claim is paired with citeable evidence from the artifact.",
+    "Each trace claims one violation of exactly one {{accept_spec}} clause. The clause and the evidence together let a recipient identify what is claimed to be wrong.",
+    "Cited evidence must be checkable for the identified artifact version and cited against the identified specification version and clause. It may be content in that artifact, a required part reported absent from it, or a recorded observation of that version.",
     "Content-bound and timed: the trace carries the evaluator's identity, a signing-time assertion, and a {{sign}} proof over every other field; altering any covered field invalidates the proof."
   ],
   "failure_modes": [
-    "Ghost clauses: the trace cites an AcceptSpec clause that does not exist (detectable via schema lookup).",
-    "Evidence fabrication: the trace cites evidence the artifact does not contain (detectable via content hash).",
+    "The trace cites a ghost clause that does not exist in the named specification version. The data schema cannot detect this. Looking the clause up in that version can.",
+    "The cited evidence does not check out for the named artifact version. Quoted content is missing, a part reported absent is present, or an observation record cannot be retrieved or concerns another version.",
     "Signature failure: the evaluator identity is forged or a valid signature is attached to different trace content (detectable because the signature must verify for this trace).",
     "Duplicate replay: an unchanged, valid trace is resubmitted; content binding provides integrity, not freshness or deduplication.",
     "Clause-dancing: the consumer rejects for clause A while the real objection is clause B they did not invoke \u2014 no trace schema catches this by itself.",
-    "Evidence too weak to entail: the cited evidence exists and does not establish the violation. All three invariants pass \u2014 they establish that citations resolve, not that they entail."
+    "Evidence too weak to entail. The cited evidence exists and the signature verifies, yet the evidence does not establish the violation."
   ],
   "data_schema": {
     "type": "object",
@@ -23,24 +23,29 @@
       "evidence",
       "evaluator_ref",
       "signed_at",
-      "trace_signature"
+      "trace_signature",
+      "artifact_ref"
     ],
     "properties": {
       "accept_spec_ref": {
         "type": "string",
-        "description": "sema_id of the AcceptSpec the artifact was measured against"
+        "pattern": "\\S",
+        "description": "Exact instance and version of the acceptance specification applied."
       },
       "violated_clause": {
         "type": "string",
-        "description": "Identifier of the specific clause claimed violated"
+        "description": "Identifier of the specific clause claimed violated",
+        "pattern": "\\S"
       },
       "evidence": {
         "type": "object",
-        "description": "Citeable evidence from the artifact supporting the violation claim"
+        "description": "Checkable evidence for the violation claim. Give the location of content in the artifact, the required part reported absent, or a reference to a recorded observation of that artifact version.",
+        "minProperties": 1
       },
       "evaluator_ref": {
         "type": "string",
-        "description": "Evaluator identity and verification-key reference"
+        "description": "Evaluator identity and verification-key reference",
+        "pattern": "\\S"
       },
       "severity": {
         "type": "string",
@@ -57,7 +62,13 @@
       },
       "trace_signature": {
         "type": "string",
-        "description": "A {{sign}} proof binding evaluator_ref to every other field in this FailureTrace; changing any other field invalidates the proof"
+        "description": "A {{sign}} proof binding evaluator_ref to every other field in this FailureTrace; changing any other field invalidates the proof",
+        "pattern": "\\S"
+      },
+      "artifact_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Exact version of the rejected artifact."
       }
     }
   },
@@ -70,16 +81,22 @@
     ],
     "supersedes": [
       "sema:FailureTrace#mh:SHA-256:416b450eb20e20b2b24b71d19b0bd43da9e9a7c0249dbdc2973797f68deb392f",
-      "sema:FailureTrace#mh:SHA-256:967649a371e7b5262536ec16d0556dde9447070001b841eab18734a93a8a0dbd"
+      "sema:FailureTrace#mh:SHA-256:967649a371e7b5262536ec16d0556dde9447070001b841eab18734a93a8a0dbd",
+      "sema:FailureTrace#mh:SHA-256:8085febc5bf923c52ce1856893c7739e5d9be3bdc021767766ad949f717a974e"
+    ],
+    "situations": [
+      "The inspector rejected my extension and cited the exact rule broken, with signed photo evidence.",
+      "An evaluator agent rejects a deliverable and needs to record which requirement failed, with proof.",
+      "My submission was turned down with only a vague note that it wasn't good enough."
     ]
   },
-  "sema_id": "sema:FailureTrace#mh:SHA-256:8085febc5bf923c52ce1856893c7739e5d9be3bdc021767766ad949f717a974e",
-  "sema_ref": "FailureTrace#8085",
-  "sema_stub": "8085",
+  "sema_id": "sema:FailureTrace#mh:SHA-256:b23b9aece90fb6bd55cf56feca52f543ba49e6c074f53004c7e208245e4ce27c",
+  "sema_ref": "FailureTrace#b23b",
+  "sema_stub": "b23b",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "sign": "sema:Sign#mh:SHA-256:b2020447ec4c2725a139c6117c764cf464643e6e83379e86263267f95e4965ee"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd"
     }
   },
   "sema_layer": "Infrastructure",

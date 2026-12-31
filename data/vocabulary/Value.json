@@ -8,12 +8,36 @@
     ],
     "properties": {
       "magnitude": {
-        "type": "number",
-        "description": "Scalar utility or worth"
+        "description": "Magnitude or label on the named scale, or components on a declared vector scale.",
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "unit": {
         "type": "string",
-        "description": "Currency, energy, or utility metric"
+        "description": "Unit or scale used to interpret and compare magnitudes.",
+        "minLength": 1
       },
       "context": {
         "type": "string",
@@ -21,7 +45,7 @@
       }
     }
   },
-  "mechanism": "A quantitative or qualitative measure of utility, worth, or priority assigned to a {{state}} or resource.",
+  "mechanism": "A quantitative or qualitative measure of utility, worth or priority assigned to a subject, such as a {{state}}, resource, task or option.",
   "gloss": "A measure of utility",
   "_meta": {
     "tier": 1,
@@ -29,14 +53,25 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+    ],
+    "situations": [
+      "How much is an extra free afternoon worth to me compared with overtime pay?",
+      "The agent needs a number for how desirable each option is to its goal.",
+      "We added star ratings to dollars as if they were on one scale."
     ]
   },
-  "sema_id": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-  "sema_ref": "Value#37fd",
-  "sema_stub": "37fd",
+  "sema_id": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+  "sema_ref": "Value#3436",
+  "sema_stub": "3436",
+  "invariants": [
+    "Order or combine magnitudes only as their scale permits. A comparison across scales requires a declared conversion or comparison rule."
+  ],
   "dependencies": {
     "references": {
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

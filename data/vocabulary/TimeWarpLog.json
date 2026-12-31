@@ -1,26 +1,28 @@
 {
   "handle": "TimeWarpLog",
-  "mechanism": "Events are not ordered by wall-clock time but by 'causal cones'. An {{agent}} accepts an event from the 'past' if it doesn't contradict its current causal cone. The log's append position is driven by a {{monotonic_counter}} so that once an event is admitted to a cone, no earlier-sequenced event can supersede it. Allows for massive latency tolerance. Utilizes {{world_reversible}}, {{causal_barrier}}.",
-  "gloss": "Handling relativistic event ordering",
+  "mechanism": "An {{agent}} appends an event, even a late one, only when consistent with its causal predecessors. Give each append a fresh increasing position from a {{monotonic_counter}}. The position records admission and need not match event order. A {{causal_barrier}} can enforce processing order. To seek a retained time, replay the history of the {{system}} up to that time with each recorded cause before its effects. A separate restore may use {{world_reversible}}.",
+  "gloss": "Append-only event history replayed in causal order",
   "failure_modes": [
-    "User confusion about 'when' things happened."
+    "Append order is mistaken for event order, so a late cause is replayed after its effect.",
+    "Retention discards the earlier state needed to reconstruct a time still offered for seeking."
   ],
   "invariants": [
-    "Immutability: past entries cannot be modified.",
-    "Indexability within retention: Seek(T) returns deterministic {{state}}(T) for any T inside `retention_window`.",
-    "Causal consistency: events are accepted only if they do not contradict the current causal cone."
+    "Immutability: past entries cannot be modified. An entry is removed only under the declared retention policy.",
+    "For a fixed log version, resolution and ordering of concurrent events, Seek(T) returns the same {{state}} for each retained time T.",
+    "An admitted event contradicts no causal relation already recorded, and replay applies each recorded cause before its effects.",
+    "Retain the base state or earlier history needed to reconstruct every time still offered for seeking."
   ],
   "preconditions": [
     "Storage supports append-only writes"
   ],
   "postconditions": [
-    "{{system}} state matches T_target"
+    "A successful seek returns the reconstructed {{state}} for its retained target time."
   ],
   "parameters": [
     {
       "name": "granularity",
       "type": "Duration",
-      "range": "[1ms, 1min]",
+      "range": "positive duration up to retention_window",
       "description": "Resolution of time travel"
     },
     {
@@ -32,37 +34,43 @@
     {
       "name": "retention_window",
       "type": "Duration",
-      "range": "[1h, 30d]",
-      "description": "How far back to retain"
+      "range": "positive duration at least granularity",
+      "description": "How far back seeks are supported. Keep the base state or earlier entries needed to reconstruct the oldest retained time."
     }
   ],
   "_meta": {
     "tier": 1,
     "ring": 0,
-    "caution": "Causal cone is only as trustworthy as the identities signing events. Unsigned or weakly-authenticated events can rewrite perceived history.",
+    "caution": "Consistent replay can reproduce a false history. Verify the origin and integrity of events and inspect gaps separately.",
     "supersedes": [
       "sema:TimeWarpLog#mh:SHA-256:d9386c726ba1c96bfae61549b82b16d1137d59b1f2129a19a24568f3117a4720",
       "sema:TimeWarpLog#mh:SHA-256:c60901d1796a1284a17cd5c97604718bd08428a7a9691a7f225c57195efe0a96",
       "sema:TimeWarpLog#mh:SHA-256:2a101afbc167bce00efa25a0439774ab1b30ef094facfaf2b8f9a5edb1b54269",
       "sema:TimeWarpLog#mh:SHA-256:e26edd5011e4842730b23fb11a2d5efaff9a52112e8081f5856893c9c4ce99ff",
-      "sema:TimeWarpLog#mh:SHA-256:7fd7d546477d4389a8c63cde58b1d4a02d20e8a44ac22f7975fa77292c595790"
+      "sema:TimeWarpLog#mh:SHA-256:7fd7d546477d4389a8c63cde58b1d4a02d20e8a44ac22f7975fa77292c595790",
+      "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "What did the shared account look like last Tuesday, including entries that arrived late?",
+      "An agent must rebuild yesterday's system from past events, causes before effects.",
+      "Replaying events in arrival order applied the refund before the purchase."
     ]
   },
-  "sema_id": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4",
-  "sema_ref": "TimeWarpLog#755f",
-  "sema_stub": "755f",
+  "sema_id": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24",
+  "sema_ref": "TimeWarpLog#be06",
+  "sema_stub": "be06",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "causal_barrier": "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809",
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:d0d3ce256be4bc080a29eab7fda36381a4352a280d9a12d59179c60e71cf9bd0",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "world_reversible": "sema:WorldReversible#mh:SHA-256:462e0937acf2ebdd37d4da4048487b92495b86cb663ec5badb91c747c3373566"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "causal_barrier": "sema:CausalBarrier#mh:SHA-256:fdac822c34483932f44f0a8d7f2317012e809fa5df0e504ec45cc057d38fc9df",
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:9bc17f03af1c0f72030fa80a16d8379eeb293c27c3968615100880a60850c486",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "world_reversible": "sema:WorldReversible#mh:SHA-256:9689591bd99e938aebd331576ba7e1a06d520ff646b915e149420cfa52d357d8"
     }
   },
   "sema_layer": "Infrastructure",

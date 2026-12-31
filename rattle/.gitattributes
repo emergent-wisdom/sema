@@ -1,0 +1,5 @@
+*.rt text eol=lf
+*.antt text eol=lf
+*.py text eol=lf
+*.bazel text eol=lf
+sema-rattle text eol=lf

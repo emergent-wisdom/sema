@@ -1,17 +1,17 @@
 {
   "handle": "HypothesisLadder",
-  "mechanism": "The agent explicitly lists its current hypotheses about the world state and assigns probabilities. As new data arrives, it updates these probabilities using {{bayes_update}}. It acts on the highest-probability {{hypothesis}} but keeps others alive. It structures {{abduction}} into falsifiable rungs, climbing to higher certainty only when an {{experiment}} validates the current level.",
+  "mechanism": "Structure {{abduction}} into rungs of testable alternatives. Assign probabilities and apply {{bayes_update}} on new data. Start with a highest-probability {{hypothesis}}, retain the other live candidates and prepare an {{experiment}} to test the current rung.",
   "gloss": "Bayesian belief updating via falsification rungs",
   "failure_modes": [
     "Clinging to low-probability priors."
   ],
   "invariants": [
-    "Ascension Rule: Cannot move to {{hypothesis}}(N+1) until {{hypothesis}}(N) is validated by evidence.",
-    "Exclusivity: Hypotheses at the same rung must be mutually exclusive (required for Bayesian probability assignment).",
+    "Build a further {{hypothesis}} on the current one only once evidence meets the stated condition for advancing. If evidence rules it out or displaces it, turn to another live candidate on that rung or revise the rung.",
+    "Within each rung use mutually exclusive alternatives. Account for unlisted possibilities when normalizing probabilities.",
     "Falsifiability: Each rung must have a testable disprove condition."
   ],
   "preconditions": [
-    "Data is valid"
+    "Identify the data, the alternatives, the conditioning assumptions and the evidence required to advance."
   ],
   "postconditions": [
     "{{experiment}} defined"
@@ -24,24 +24,30 @@
       "sema:HypothesisLadder#mh:SHA-256:b8cd4534d34515209818259fc96a079f2813f4673326b4b844d53780a3f5c4e1",
       "sema:HypothesisLadder#mh:SHA-256:5f0c04b152f81423c0ed9daa5433cd2d0be8413c6d5790c4cee54ea54ab488b5",
       "sema:HypothesisLadder#mh:SHA-256:fac9530cb1134c155f1ef116fd84ee6d4f8b076222be67f7292384efce8e4381",
-      "sema:HypothesisLadder#mh:SHA-256:cbd75b0550a7903a8d7a8a24d9b06bbb61b52d52035608ba89617b42330ba9fe"
+      "sema:HypothesisLadder#mh:SHA-256:cbd75b0550a7903a8d7a8a24d9b06bbb61b52d52035608ba89617b42330ba9fe",
+      "sema:HypothesisLadder#mh:SHA-256:58b55c2c1b13ca27b222e139e54f0ee01116e8f3706428654aaa551b08cccfc8"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Several illnesses fit these symptoms, and each test result should shift the odds.",
+      "An agent ranks rival bug causes by likelihood and tests the strongest first.",
+      "The analyst keeps defending the original theory although new evidence made it improbable."
     ]
   },
-  "sema_id": "sema:HypothesisLadder#mh:SHA-256:58b55c2c1b13ca27b222e139e54f0ee01116e8f3706428654aaa551b08cccfc8",
-  "sema_ref": "HypothesisLadder#58b5",
-  "sema_stub": "58b5",
+  "sema_id": "sema:HypothesisLadder#mh:SHA-256:f06fa1e94618b0722ebcae0faccbbe1b807e91fbc4548c8f4b6abc6c4f88b83d",
+  "sema_ref": "HypothesisLadder#f06f",
+  "sema_stub": "f06f",
   "dependencies": {
     "composes_with": {
-      "experiment": "sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748"
+      "experiment": "sema:Experiment#mh:SHA-256:0ea3427ad2492051e1405d9f9cc718309c96995060e1e45876edfa2b38664e0e"
     },
     "references": {
-      "abduction": "sema:Abduction#mh:SHA-256:e738d3035534bba0a6b165325ba64818abb897a0f6b9848bc00c7c17ca146921",
-      "bayes_update": "sema:BayesUpdate#mh:SHA-256:865637baf030de8ee9babd2a2fdddbf68d99353516aa86eef07cf6bc1e8a5d38",
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14"
+      "abduction": "sema:Abduction#mh:SHA-256:e2f20854fe1b1d1fad174826ea83d65acd8cec2846fc553993b9996d92f0810a",
+      "bayes_update": "sema:BayesUpdate#mh:SHA-256:24b4bbfab4f2e4f8ccd0f7885cf47c234c0cb3aaeca6851e2964f3c3d54f1cb2",
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
   "sema_layer": "Mind",

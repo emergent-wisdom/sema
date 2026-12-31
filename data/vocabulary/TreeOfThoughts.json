@@ -1,48 +1,56 @@
 {
   "handle": "TreeOfThoughts",
-  "mechanism": "The canonical implementation of branching reasoning. Instantiates the '{{think}}' primitive with a branching '{{tree}}' topology. Enables exploration of multiple reasoning paths with backtracking or pruning. Utilizes {{tree}}, {{chain_of_thought}}, {{think}}.",
-  "gloss": "Branching exploration (Macro for Think(Tree))",
+  "mechanism": "Apply {{think}} at nodes of a {{tree}} of candidate continuations. Evaluate alternatives to decide what to expand, prune or revisit. An individual path can use {{chain_of_thought}}. With the outcome, state whether pruning or a limit left continuations unexamined.",
+  "gloss": "Explore branching lines of thought and evaluate which to expand, prune or revisit",
   "parameters": [
     {
       "name": "breadth",
       "type": "PositiveInteger",
       "range": "unspecified",
-      "description": "Maximum parallel reasoning branches per node"
+      "description": "Maximum children per node, regardless of execution order."
     },
     {
       "name": "depth",
-      "type": "Integer",
-      "range": "[1, 20]",
-      "description": "Maximum reasoning tree depth"
+      "type": "PositiveInteger",
+      "range": "unspecified",
+      "description": "Maximum path depth in edges from the root for this search."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:RecursionDive#mh:SHA-256:21c78ad8cc5e658fd19356cec9b998d9af1b02c54eaa96ce2d2f0ec4d8a75639"
+      "RecursionDive"
     ],
     "ring": 2,
     "supersedes": [
       "sema:TreeOfThoughts#mh:SHA-256:581a1251e9eb48d2d2d5871c6c94ea26094c4ec99c2aea33ab22d30d0a351ded",
       "sema:TreeOfThoughts#mh:SHA-256:a86a20f5654f270627909d673ca57344cf1a84eb866d38d8424e650e4d18806d",
-      "sema:TreeOfThoughts#mh:SHA-256:2abaddf003c5d94d9f39eec376a7de8adfd1c7f5c8e2cd8a82cae9c2ead3e53b"
+      "sema:TreeOfThoughts#mh:SHA-256:2abaddf003c5d94d9f39eec376a7de8adfd1c7f5c8e2cd8a82cae9c2ead3e53b",
+      "sema:TreeOfThoughts#mh:SHA-256:8b8c49c9d68b7b09e89b3c4f98d1c66d20dce23c0f2838ba90633aa51114ef9b"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Several routes could solve this puzzle, and I may need to back up and switch.",
+      "Which of the agent's partial solutions deserve expanding, and which are dead ends?",
+      "The solver committed to its first idea and never went back to alternatives."
     ]
   },
-  "sema_id": "sema:TreeOfThoughts#mh:SHA-256:8b8c49c9d68b7b09e89b3c4f98d1c66d20dce23c0f2838ba90633aa51114ef9b",
-  "sema_ref": "TreeOfThoughts#8b8c",
-  "sema_stub": "8b8c",
+  "sema_id": "sema:TreeOfThoughts#mh:SHA-256:004a8b6dae081c78aa58544fedb656634feb1af6910e1d16fea1773f6bed73ba",
+  "sema_ref": "TreeOfThoughts#004a",
+  "sema_stub": "004a",
   "signature": [
     "Think(Tree)"
   ],
   "dependencies": {
+    "composes_with": {
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
+    },
     "references": {
-      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:2990d2897dd2db2db3f3d2d4df5edb53e55ef2bf66794bde5cb7153d1978af0c",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

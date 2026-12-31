@@ -1,11 +1,11 @@
 {
   "handle": "Conservation",
-  "mechanism": "An invariant quantity preserved under the transformations of a closed system \u2014 no process within the system creates or destroys the conserved quantity; transformations only redistribute it. Substrate law: energy is conserved in closed physical systems; probability mass is conserved in stochastic systems; in coordination contexts, a token supply or attention budget that is conserved cannot be counterfeited mid-process. The boundary matters: conservation is defined relative to a closure; crossing the boundary violates the invariant within the enclosed system. Conservation is distinct from an authored budget constraint: budgets are engineered ceilings on consumption, while conservation is the substrate property that the sum-over-the-closed-system is invariant under the system's own dynamics.",
+  "mechanism": "A quantity whose total is preserved under transformations within a specified closed system. Internal processes can redistribute it. Transfers across the boundary fall outside that claim. Examples include energy in an isolated system, probability mass under a stochastic transition and a fixed token supply.",
   "gloss": "An invariant quantity preserved under a closed system's transformations \u2014 a substrate law",
   "invariants": [
     "Invariance: the conserved quantity's total value is unchanged by any transformation confined to the system.",
     "Closure scope: conservation is defined relative to a boundary; the invariant holds strictly within the enclosed system, not across the boundary.",
-    "Redistribution only: transformations can move the quantity between parts of the system, never create or destroy it."
+    "Internal changes can move the quantity between parts or convert it between forms. They cannot create or destroy it."
   ],
   "_meta": {
     "tier": 1,
@@ -13,11 +13,19 @@
     "path": [
       "Physics",
       "Primitives"
+    ],
+    "supersedes": [
+      "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2"
+    ],
+    "situations": [
+      "Moving money between my own accounts doesn't change how much I have overall.",
+      "Tokens transferred between wallets should never change the total supply.",
+      "The total shrank and we suspected a bug, but some had left through an outside transfer."
     ]
   },
-  "sema_id": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-  "sema_ref": "Conservation#0b32",
-  "sema_stub": "0b32",
+  "sema_id": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab",
+  "sema_ref": "Conservation#165c",
+  "sema_stub": "165c",
   "sema_layer": "Physics",
   "sema_category": "Primitives"
 }

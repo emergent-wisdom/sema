@@ -1,0 +1,922 @@
+{
+  "AccessibleInterfaceAudit": {
+    "sema_id": "sema:AccessibleInterfaceAudit#mh:SHA-256:4534ebd1fbe5d6d337b4a53247653e92743ca223875244ae159f4f8efc982b94",
+    "probe": "Open the dialog by keyboard, close it and note where focus lands. Focus dropped at the page top can pass a scan yet strand a keyboard user.",
+    "judgment": "Naming the browser and screen-reader pairing that represents real users is your call."
+  },
+  "ActivationJourney": {
+    "sema_id": "sema:ActivationJourney#mh:SHA-256:a952b7f497777c09a2be654749b4f4bed27d01b897530dfaec4a88ae265851e4",
+    "probe": "Exclude last week’s signups from the week-four retention denominator. They have yet to reach the point where you can observe the outcome.",
+    "judgment": "Pick a retention window that matches how often a healthy user would naturally return."
+  },
+  "AdCreativeTestBrief": {
+    "sema_id": "sema:AdCreativeTestBrief#mh:SHA-256:a5cc2d7a875d5334211c5cc4af86e48d1c3a7494b2f3bc2d492dddfdbfe4fb6a",
+    "probe": "Ask what result would make the team drop each angle. A hypothesis that survives every possible outcome was a preference dressed as a prediction.",
+    "judgment": "You pick the metric that defines winning, since clicks and purchases can crown different angles."
+  },
+  "AnalyticsChangeBrief": {
+    "sema_id": "sema:AnalyticsChangeBrief#mh:SHA-256:4e81afe125a8d54117384fb3907de59ee72e0f44e1970a21062c384e050f0bc2",
+    "probe": "Read each scope line as a sentence starting with a user. Anything that only names a file, like a renamed handler, describes the diff without any behavior.",
+    "judgment": "Choose a base revision that captures the whole feature while excluding unrelated changes."
+  },
+  "AnalyticsEventDiscovery": {
+    "sema_id": "sema:AnalyticsEventDiscovery#mh:SHA-256:ffae76a9023b1b332fcbf841cd581baef7fd682a4df7f252c7edb64400dff0f1",
+    "probe": "Trace a save that the server rejects. Record the tap as an attempt and count a completed save only after confirmation.",
+    "judgment": "Ranking which product questions deserve the highest priority is a judgment about the business."
+  },
+  "AnalyticsInstrumentationPlan": {
+    "sema_id": "sema:AnalyticsInstrumentationPlan#mh:SHA-256:01b80e4f0b200203cff3720bd5725e4b80b80b565ff321b7a04fcf85602c4783",
+    "probe": "Trace one planned call through its wrapper to the destination project. Could the team measuring this funnel see it there?",
+    "judgment": "Select the properties each event truly needs to answer its product question."
+  },
+  "AnalyticsTaxonomyAudit": {
+    "sema_id": "sema:AnalyticsTaxonomyAudit#mh:SHA-256:346f9c836ebe7ca279caf4b02fc80ebafc37d7331f39f746f71fb8a6eb8921a0",
+    "probe": "Find an event fired twenty times a month and look at what queries it. If it marks enterprise contract signings, low volume was the wrong reason to cut it.",
+    "judgment": "Of two names with one meaning, you decide which survives as the standard."
+  },
+  "AnalyticsTrackingConventions": {
+    "sema_id": "sema:AnalyticsTrackingConventions#mh:SHA-256:ea9110a0c2e01f1054dcfd55ab4fcf9c33c83c137eb15eba6c48c9d418671b42",
+    "probe": "Check where your sample events came from. If the names all match what the SDK emits on its own, you have documented the vendor's style and missed the team's.",
+    "judgment": "Where two wrappers coexist, someone must say which one new events should follow."
+  },
+  "AnimationFrameBudget": {
+    "sema_id": "sema:AnimationFrameBudget#mh:SHA-256:32ef33ebca09432d562abe585c21ee5d082ff058dd7878e01d5ec859b60c408c",
+    "probe": "A fix that looks smooth on a development laptop may only be hiding behind fast hardware. Repeat the same interaction on the original test device and compare frame times.",
+    "judgment": "Which hardware counts as representative is for you to say, and it sets how strict the budget is."
+  },
+  "AppStoreListingAudit": {
+    "sema_id": "sema:AppStoreListingAudit#mh:SHA-256:dc4ca76768ba574d57a6c02cecebb912fc9d5b54cbcd87be26f90dcc13c7a100",
+    "probe": "For each proposed change, name the funnel step it should affect and the metric that would reveal the effect.",
+    "judgment": "Which competing listings form the fair comparison set for this audience remains your call."
+  },
+  "ApplicationInsightsSetupGuide": {
+    "sema_id": "sema:ApplicationInsightsSetupGuide#mh:SHA-256:a59084770ef488064a4e9c6ef49d1ca5a9306023b2a910f747a78c88407a113f",
+    "probe": "Follow one known request. If you see duplicate records, check for overlapping instrumentation. If the request is missing, check sampling and delivery.",
+    "judgment": "Where automatic instrumentation is supported, you still choose whether application changes are worth making."
+  },
+  "ArchitectureDecisionRecord": {
+    "sema_id": "sema:ArchitectureDecisionRecord#mh:SHA-256:d384af29ab8b634c21f4137c2ca8a13d33a39e97f5a8d7c4ee429a299d174976",
+    "probe": "Read only the consequences section and ask what future fact would reopen the choice. A record listing benefits alone gives a maintainer no trigger for revisiting it.",
+    "judgment": "Whether a choice is consequential enough to earn a record is left to you."
+  },
+  "ArchitectureOpportunityReview": {
+    "sema_id": "sema:ArchitectureOpportunityReview#mh:SHA-256:634e2da5fc1bf9f647905a1f831d1f0362b39d144a402fcb60634f1da1153ebd",
+    "probe": "Walk one real caller through both interfaces. Which decisions move behind the proposed boundary, and which does the caller still make?",
+    "judgment": "You and the maintainer still weigh whether the migration cost is worth the complexity each candidate hides."
+  },
+  "AzureArchitectureDiagram": {
+    "sema_id": "sema:AzureArchitectureDiagram#mh:SHA-256:73df3c1f7b5183b3efefef8b960606e90781dc183da17976d9666347e3912108",
+    "probe": "Point at any edge and ask which setting holds the other resource's identifier. An edge with no such setting and no inference mark is a guess drawn as fact.",
+    "judgment": "Functional groupings are an editorial choice, and yours will shape how readers understand the system."
+  },
+  "AzureComputeSizing": {
+    "sema_id": "sema:AzureComputeSizing#mh:SHA-256:2fea4852a9777d72a7a97256cdfd831da381df66bef0ed9083965a9d67015575",
+    "probe": "A cheapest-option table looks decisive. Ask whether the chosen family is actually obtainable in the requested region, because a price for unavailable capacity compares nothing.",
+    "judgment": "Ranking the constraints is yours, since CPU, memory, region and availability rarely all win at once."
+  },
+  "AzureDeploymentPlan": {
+    "sema_id": "sema:AzureDeploymentPlan#mh:SHA-256:5baa59e4bea61361566d339b4e974eba9916d0e380a4bea32f6f13cc253f15ea",
+    "probe": "Trace one request from the app's start command through each planned service. If the runtime needs a worker or database the plan omits, valid infrastructure still cannot host it.",
+    "judgment": "Agree on the target architecture and provisioning approach before generating application and infrastructure configuration."
+  },
+  "AzureDeploymentPreflight": {
+    "sema_id": "sema:AzureDeploymentPreflight#mh:SHA-256:a1f06e3b48b571561dbbb92f57d1dc6e491fdea050f6b199069fbbd20e3b58f3",
+    "probe": "Match the plan’s validation status to the results recorded for this configuration. Look for an environment change since the last check.",
+    "judgment": "After a repair, you decide which checks the change touched and must run again."
+  },
+  "AzureMessageDiagnosis": {
+    "sema_id": "sema:AzureMessageDiagnosis#mh:SHA-256:dc4e3cfbf81a8962962a61379a64537e2d83543d17a8ff3217d6b99a7c95c90a",
+    "probe": "Compare handler duration with the lock duration. A Service Bus message redelivered after a handler that outlasts its lock points at renewal, and no checkpoint setting explains it.",
+    "judgment": "Which observation would convince you that normal processing has returned is yours to specify."
+  },
+  "AzureQuotaHeadroom": {
+    "sema_id": "sema:AzureQuotaHeadroom#mh:SHA-256:1f8b575894d826d4370998d90a6dab7210544b4bb4f8f0a2e3d39c65613c60f3",
+    "probe": "Read the quota name beside the number. Forty free cores in one VM family say nothing about the family you requested, even in the same region and subscription.",
+    "judgment": "You decide whether to wait on a quota increase or move to a region with headroom."
+  },
+  "AzureReliabilityAssessment": {
+    "sema_id": "sema:AzureReliabilityAssessment#mh:SHA-256:808ca6eff0840a2ea56c257f88ce94591e4e6cd29c0a2c3f638748b0f5bdce17",
+    "probe": "Take two apps in the same zone-capable region on different plans. An assessment giving both one verdict without citing each plan's zone setting has read only the region.",
+    "judgment": "Which applications justify the cost of redundancy, and which may knowingly stay single-zone, is yours to settle."
+  },
+  "AzureResourceInventory": {
+    "sema_id": "sema:AzureResourceInventory#mh:SHA-256:8c32c21d2184e9c5a77d2af473fe9ecd18cfbbceecc35a8fb7db19241841ae8f",
+    "probe": "When three subscriptions were requested, the result should account for all three, even with zero matches. A tidy list from one reads as complete while omitting the others.",
+    "judgment": "The resource types or tags that define a match are your choice and shape everything returned."
+  },
+  "AzureServiceDiagnosis": {
+    "sema_id": "sema:AzureServiceDiagnosis#mh:SHA-256:b0fac25494416998d6d29bde1774927b8b691617806a7d49e320d2d731636250",
+    "probe": "Compare the symptom timeline with changes on the resource and its dependencies. Look for a link to the failing requests before naming a cause.",
+    "judgment": "Naming a cause requires your judgment that the correlated evidence is strong enough."
+  },
+  "AzureStorageSelection": {
+    "sema_id": "sema:AzureStorageSelection#mh:SHA-256:0d3332182094262c43f3c1d89e1df3a77b8116d9580e60a85d4056d2133dedd7",
+    "probe": "Ask which clients must share files and which locking semantics they require. Check that the proposed service supports those operations.",
+    "judgment": "You weigh retention and availability needs when choosing an access tier and a redundancy level."
+  },
+  "AzureValidatedDeployment": {
+    "sema_id": "sema:AzureValidatedDeployment#mh:SHA-256:20d8154764f46a36522a178721f461327ef7bd30b5ba612a2f265c3c431e0f61",
+    "probe": "A green deployment says the command ran. Check the subscription and environment of the resource that answers against the plan, since success elsewhere looks identical in the log.",
+    "judgment": "What response from the endpoint counts as the application behaving as expected is for you to define."
+  },
+  "BehaviorTestSlices": {
+    "sema_id": "sema:BehaviorTestSlices#mh:SHA-256:22556b25c367366959f1bb71872ddec154bef9c8e50b8c239efe78f6e9c0b3f6",
+    "probe": "Rename a private helper. If the test breaks, check whether it relied on implementation details. Trace its expected value back to an independent example.",
+    "judgment": "Choose a small observable behavior that makes the next test meaningful."
+  },
+  "BranchIntegrationChoice": {
+    "sema_id": "sema:BranchIntegrationChoice#mh:SHA-256:7e44738a7d5657209699efc96141ec184c8bb1d874bc86ef3f305478f5fc6cc4",
+    "probe": "Checks that passed on the branch prove little once the base has moved. The good result is green on the merged state, which the branch alone cannot show.",
+    "judgment": "The maintainer picks the outcome from the options presented, and passing checks never make that choice."
+  },
+  "BrowserPerformanceAudit": {
+    "sema_id": "sema:BrowserPerformanceAudit#mh:SHA-256:80ceee4fd584dfd4a529f0bfb6fd54bb1b4253da711ab05a1d9230b877c629ed",
+    "probe": "Repeat the same load before and after the change. If ordinary variation could explain the improvement, collect more samples before claiming a speedup.",
+    "judgment": "You define a representative load, including the device, the network and whether the cache starts warm."
+  },
+  "BrowserSnapshotActions": {
+    "sema_id": "sema:BrowserSnapshotActions#mh:SHA-256:94e150dc22c4b16b97ea009385a6371863400c2e80738b39f695ace85c92468a",
+    "probe": "Sort a shopping cart by price. Check whether the reference for the third item still selects the same product before changing its quantity.",
+    "judgment": "Choose a stable product identifier and an observable sign that the update succeeded."
+  },
+  "BuyerSpecificSalesMaterials": {
+    "sema_id": "sema:BuyerSpecificSalesMaterials#mh:SHA-256:09dd0e6feaa7dfabbba63d989b7407a8319454e1c4e8f7ffebb979479e5ea9ed",
+    "probe": "Look for the paragraph saying when another option fits better. A battle card without one reads as confident and collapses the moment a buyer raises that exact case.",
+    "judgment": "You pick which segment's wins and losses are relevant enough to compare for this buyer."
+  },
+  "CloudflareCliOperation": {
+    "sema_id": "sema:CloudflareCliOperation#mh:SHA-256:db53aa3643e7024a8383b63666250de0c6e2de8c3c51f06d79e818e78433076d",
+    "probe": "Read the dry-run preview for the account identifier before anything else. A flawless request aimed at a personal account when you meant the company one still previews cleanly.",
+    "judgment": "Authorization to move from preview to applied change must come from you."
+  },
+  "CloudflareWorkerReview": {
+    "sema_id": "sema:CloudflareWorkerReview#mh:SHA-256:61e78090f999b13de97cc5a4e6bc1dbed2a8a824f2086b7c4f5384413e74a372",
+    "probe": "Find a handler that starts a log write and returns without anything holding that promise. The response looks correct while the background work may never complete.",
+    "judgment": "Which API behaviors are uncertain enough to check against the matching documentation is a reviewer's judgment."
+  },
+  "CollectWritingFragments": {
+    "sema_id": "sema:CollectWritingFragments#mh:SHA-256:9141a64f54244e946ac883bc43a7ab1edbcbc890600069912dadc64516e27fbf",
+    "probe": "Read three saved fragments back to the author. If each could illustrate the same point interchangeably, the file holds one example in three wordings.",
+    "judgment": "Verify the wording against the source. Decide which details to preserve in the author’s own words."
+  },
+  "CompletionEvidence": {
+    "sema_id": "sema:CompletionEvidence#mh:SHA-256:2564a2170dd80b35ace7bd393939bbcb8d1975946c5e3bfe5fc46486ea34ea13",
+    "probe": "Ask what the check would print if the claim were false. Test results from before your last edit would look the same, so they describe an earlier state.",
+    "judgment": "Limit the claim to what the current check demonstrates and state what remains untested."
+  },
+  "ConversationToSpec": {
+    "sema_id": "sema:ConversationToSpec#mh:SHA-256:58f50931e09b5939f87fdc58a06db180310e1a39df64c0f4c6433931b23e7364",
+    "probe": "Strike every sentence that names a file, class or library. If no user outcome survives, the draft transcribed implementation guesses and a contributor cannot tell what done means.",
+    "judgment": "Sorting discussed ideas into scope and exclusions is a decision the draft cannot make for you."
+  },
+  "ConversionExperiment": {
+    "sema_id": "sema:ConversionExperiment#mh:SHA-256:06690fa4e4fbe462a33265a5c7ae3efbc7e61dda8cf4843a7a094b92dc4afb63",
+    "probe": "Before reading any outcome, compare the visitor counts in each arm against the planned split. A lopsided assignment makes even a significant lift untrustworthy.",
+    "judgment": "The smallest effect worth acting on is a business judgment that no formula derives from the data."
+  },
+  "ConvexComponentBoundary": {
+    "sema_id": "sema:ConvexComponentBoundary#mh:SHA-256:a375ddf88252ebe54c5dd83e00db4cc32b2a22cab955c5169d43734f2c3dd6d2",
+    "probe": "Imagine renaming a table inside the component. If any host file would need editing, the boundary is a folder convention and the API is wider than it looks.",
+    "judgment": "Ownership is the open question, namely which tables move into the component and which stay with the host."
+  },
+  "ConvexLocalPrototype": {
+    "sema_id": "sema:ConvexLocalPrototype#mh:SHA-256:e818c6e84a9a73d120e75f69fc350fb81573f8abbf3f66ee3ed55319651f58ee",
+    "probe": "Write a distinctive test value through the local app and verify it directly in the intended development backend. A reload could serve cached data.",
+    "judgment": "You name the first feature to add, ideally the smallest one that would test the idea."
+  },
+  "CopyEditingPasses": {
+    "sema_id": "sema:CopyEditingPasses#mh:SHA-256:59fd1ad134de174eedbdc711a345620fa9d009a2787b901897d7e333a057a202",
+    "probe": "Lay the source and revision side by side and hunt for vanished qualifiers. An edit that shortened 'most customers' to 'customers' reads smoother and promises more than the evidence allows.",
+    "judgment": "How far the requested scope extends when fixing one line exposes its neighbor is yours to rule on."
+  },
+  "CourseExerciseScaffold": {
+    "sema_id": "sema:CourseExerciseScaffold#mh:SHA-256:d81c2cf77c0fa8d6d3d5f242468db8510aef683668756be4e3d98d5023bcc24a",
+    "probe": "Walk the tree in numeric order and read only the readme titles aloud. A sound scaffold retells the course plan in sequence, with no variant skipped or doubled.",
+    "judgment": "An ambiguous plan entry needs your ruling on how it splits into variants."
+  },
+  "CustomerEvidenceSynthesis": {
+    "sema_id": "sema:CustomerEvidenceSynthesis#mh:SHA-256:b0c6838a97f2dd6ceee3573b66a31eb7df5bede91faa0cc243b73503899aee4c",
+    "probe": "Trace a theme back to distinct customers. Look for accounts that contradict it and preserve the conditions under which they differ.",
+    "judgment": "You name the decision the research serves, which determines what counts as relevant material."
+  },
+  "DatedCompetitorProfiles": {
+    "sema_id": "sema:DatedCompetitorProfiles#mh:SHA-256:ea6970194feafc43c079006e6b3248f73b7e5b1e72b7877f65068b53883ef787",
+    "probe": "Check the dates on a price comparison. One figure from this quarter beside another from two years ago looks like a gap and may only show time passing.",
+    "judgment": "You write the question list, and it should be one every chosen competitor can be asked."
+  },
+  "DecisionQuestionnaire": {
+    "sema_id": "sema:DecisionQuestionnaire#mh:SHA-256:a8283a21f5b6f027085a735dc5885e156ca8fffdeeffdf5bd0a69eafc1ce4920",
+    "probe": "For each question, imagine two answers that would send the decision different ways. A question where every answer leads to the same choice is background.",
+    "judgment": "You judge how much context the respondent needs and how many questions they will tolerate."
+  },
+  "DecisionTicketMap": {
+    "sema_id": "sema:DecisionTicketMap#mh:SHA-256:04aa3edb5e41a8853130601003b1526122a2d79d8837fb50b0d836dadd03832b",
+    "probe": "A ticket to build the sync worker, written before anyone chose push or polling, treats a guess as settled. It belongs on the map as an open question.",
+    "judgment": "You judge when an unknown has become specific enough to deserve its own ticket."
+  },
+  "DeepModuleDesign": {
+    "sema_id": "sema:DeepModuleDesign#mh:SHA-256:a65b2c2e3b78ea7e20d1f52bbcb705c4e5a62944a6ee9cf6098a2dbf591842d4",
+    "probe": "A function with seven optional flags can look small on paper. Count the decisions a caller makes to use it, and the flags reveal every internal choice.",
+    "judgment": "You choose which decisions callers genuinely need to control and which the module should own."
+  },
+  "DesignDecisionInterview": {
+    "sema_id": "sema:DesignDecisionInterview#mh:SHA-256:f4b53295b1fabc690f7de8194ab6800674be7541dbe775e1878f2f1f60bd591d",
+    "probe": "Ask whether caching is warranted before comparing cache providers. If the answer is no, the second decision disappears.",
+    "judgment": "Choose which open decisions are independent enough to settle together."
+  },
+  "DesignPlayback": {
+    "sema_id": "sema:DesignPlayback#mh:SHA-256:a8ed26dc39c9886412dd93f5f097501a4c3efacb41bcf658cbd0fc697dbf3146",
+    "probe": "Show the requester the proposed design alongside the main alternative. Confirm that agreement covers the specific trade-off before planning.",
+    "judgment": "You judge how much detail the written design needs before planning can safely begin."
+  },
+  "DesignQuestionPrototype": {
+    "sema_id": "sema:DesignQuestionPrototype#mh:SHA-256:a6434d7b1ca8e49e5d5afaa0792cf3dd3ad6ba49dec4007dde6ae630b226bbb7",
+    "probe": "Name the result that would overturn your preferred design. A demo in which every outcome supports the same decision is a showcase that settles no question.",
+    "judgment": "The single disputed case the demonstration must make easy to exercise is yours to pick."
+  },
+  "DevelopAnArticle": {
+    "sema_id": "sema:DevelopAnArticle#mh:SHA-256:62168a3cbd5f709fa70c0a0d4e79adf1e63465c2044ca544acfb7a5ae07dd2c7",
+    "probe": "Ask a reader to state the thesis supported by the body. If it differs from the opening’s promise, identify where the argument changes direction.",
+    "judgment": "You still choose whether a strong fragment serving a rejected thesis gets cut or reshaped."
+  },
+  "DocumentedDesignInterview": {
+    "sema_id": "sema:DocumentedDesignInterview#mh:SHA-256:0b90cb548e4d09389ac1cdee7651cb039e298e93d1a6c8e3a9ecf14c749110ef",
+    "probe": "Hand the decision to someone who missed the conversation. If they must ask what a key word meant, the glossary entry is missing even though the interview finished.",
+    "judgment": "Which trade-offs are consequential enough to earn a decision record is a threshold you set."
+  },
+  "DocumentedResearchReproduction": {
+    "sema_id": "sema:DocumentedResearchReproduction#mh:SHA-256:85930e7bf1f14b7bc912f7c4a675cc4dd6358d3c12e038f4c2ed2b2f94fe4445",
+    "probe": "Suppose the run reports 71.9 against a documented 72.4. Without a stated tolerance fixed beforehand, calling that a match is a judgment made after seeing the number.",
+    "judgment": "You decide which recorded deviations are tolerable for your purpose and which end the comparison."
+  },
+  "DomainGlossary": {
+    "sema_id": "sema:DomainGlossary#mh:SHA-256:ae406a247bd3e3cecf17ac5168a3ce283f858aa171a58b377bf92233e9dd7bbe",
+    "probe": "Ask whether a cancelled order that was later refunded counts as an order. If two readers of the new definition still answer differently, the entry is unfinished.",
+    "judgment": "When code and proposed meaning disagree, you decide which one should move."
+  },
+  "DurableObjectCoordination": {
+    "sema_id": "sema:DurableObjectCoordination#mh:SHA-256:ccbdf6b86f30bfd73d5f7b12badd65e7a4ee63f77353fa6745eba4c847060f46",
+    "probe": "A counter held in an instance field passes every repeated request until the object is evicted. Check that the value read back comes from object storage.",
+    "judgment": "You choose the unit of coordination, trading stricter ordering within it against throughput across it."
+  },
+  "EditorialTopicPortfolio": {
+    "sema_id": "sema:EditorialTopicPortfolio#mh:SHA-256:631894b8b9354ddf8dbab8961f331c911db3b82e90eabf2b1bab0ed652dd7f4b",
+    "probe": "Swap two scheduled items and ask whether anything is lost. If the calendar survives any shuffle, its ordering carries no reasoning about buyer stage or dependency.",
+    "judgment": "The caller sets how customer impact trades against effort when a high-value topic is expensive to produce."
+  },
+  "EventMeasurementPlan": {
+    "sema_id": "sema:EventMeasurementPlan#mh:SHA-256:0cbaa8bef5b2ad4e52395a41fe502a656667f2326768e471ccf214ce4671bbe5",
+    "probe": "Simulate a purchase in a test environment and reload the confirmation page. Check for a second purchase event with the same transaction ID.",
+    "judgment": "The denominator is yours to choose, whether per visitor, per session or per eligible account."
+  },
+  "ExpoNativeDevelopmentBuild": {
+    "sema_id": "sema:ExpoNativeDevelopmentBuild#mh:SHA-256:f2a1cfd5fa755af98bb05b2de72ac099e7580b1f4bdf98383e1946260b5d4f49",
+    "probe": "If a native module is missing after a JavaScript reload, check whether the installed client includes it. Rebuild with the dependency and exercise the feature again.",
+    "judgment": "You weigh whether a simulator suffices or the capability demands a physical device."
+  },
+  "FacilitatedDocumentDraft": {
+    "sema_id": "sema:FacilitatedDocumentDraft#mh:SHA-256:314a00d855e381f7ab4ff94333661f09905b405d2c91f8f2d41fbad012e6c95a",
+    "probe": "Trace a sentence that sounds like a settled decision to the expert’s confirmation or a source. Mark it as open if neither supports it.",
+    "judgment": "The expert rules on which open questions must close before the reader can act."
+  },
+  "FacilitatedIdeaGeneration": {
+    "sema_id": "sema:FacilitatedIdeaGeneration#mh:SHA-256:ca413e6105bc0846a485f520f1b45d16e5c6524fae14da86e60977f2028d9452",
+    "probe": "Compare the initial notes with the shortlist. Did anyone discard ideas for cost or feasibility before the participants agreed to narrow the field?",
+    "judgment": "Only the participant can say when generating has run its course and narrowing may begin."
+  },
+  "FindAgentSkills": {
+    "sema_id": "sema:FindAgentSkills#mh:SHA-256:f8c299d1dfffbba19119af2dfaae5ceb70d183edd0f81eeb6ec0e23c7327c5d3",
+    "probe": "Ask whether the user could tell two skills called pdf-tools apart from your report alone, using only the publisher, source link and install line you gave.",
+    "judgment": "Weighing adoption evidence against a closer fit from a lesser-known publisher is a judgment you must own."
+  },
+  "FirebaseAuthentication": {
+    "sema_id": "sema:FirebaseAuthentication#mh:SHA-256:c06ce1977ec7c7335e899a91e141801876a27ff0042d550c4f6bc31d7926cb33",
+    "probe": "Use two test accounts and synthetic records. Confirm the owner can read a protected record and that fresh requests from the other account and a signed-out client fail.",
+    "judgment": "You define which records belong to which user, since rules can only enforce an ownership model you chose."
+  },
+  "FirebaseCrashReporting": {
+    "sema_id": "sema:FirebaseCrashReporting#mh:SHA-256:5b93ffd2d9356036c955d7f92b04ef502752803ef0170ab37350617ab6a3b9e0",
+    "probe": "A test crash can appear promptly yet sit under last month's version number. Confirm the event's version matches the build you just made before trusting the pipeline.",
+    "judgment": "Which contextual keys earn a place is your call, weighing diagnostic value against what users would want recorded."
+  },
+  "FirebaseFullStackHosting": {
+    "sema_id": "sema:FirebaseFullStackHosting#mh:SHA-256:171461675757db2a51c41f22010b27dfd5379e432c1b59d9d5ed050354721102",
+    "probe": "Fetch the raw HTML of a server-rendered route. Vary a harmless test input and verify the expected change before client JavaScript runs.",
+    "judgment": "You choose between deploying from local source and connecting a repository, which shapes every later rollout."
+  },
+  "FirebaseMobileEventVerification": {
+    "sema_id": "sema:FirebaseMobileEventVerification#mh:SHA-256:1f355346357964d226cb62514e258e7514c0106a322e8b94758a4a92a726c3b4",
+    "probe": "Tap once and find the event in the intended property’s DebugView. Check the device, event name, parameter values and whether the same tap produced a duplicate.",
+    "judgment": "Pick the screen or event representative enough to stand for the whole integration."
+  },
+  "FirebaseProjectSetup": {
+    "sema_id": "sema:FirebaseProjectSetup#mh:SHA-256:503d9525cf1a9c6ac26ca7ec9bc9b3d4cd36c5e07aabd8f7b29a52963b8f0e1b",
+    "probe": "A config with the right project identifier can still carry the app identifier of a sibling registration, such as the Android entry in a web build. Match both.",
+    "judgment": "Reusing an existing app registration or creating a new one for this platform is a decision you own."
+  },
+  "FirebaseRemoteConfiguration": {
+    "sema_id": "sema:FirebaseRemoteConfiguration#mh:SHA-256:ae971759f1749d0c5e0c1f23415ad4e27dcca236e9302cd8c1ec1523b09b68b6",
+    "probe": "Start a fresh install offline and inspect the parameter before any fetch. Confirm the screen uses the intended in-app default.",
+    "judgment": "The moment of activation is your choice, weighing fresher values against a screen that changes under the user."
+  },
+  "FirebaseStaticHosting": {
+    "sema_id": "sema:FirebaseStaticHosting#mh:SHA-256:1bb18c0b6cf649f400ceb9d735e8d9baeaeacc262971300289da2ce72fdddead",
+    "probe": "Request a route two segments deep on the preview and watch the stylesheet load. Relative asset paths that work at the root break silently at depth.",
+    "judgment": "Unknown paths can fall through to the app shell or return a missing page, and you choose which."
+  },
+  "FirestoreAccessRules": {
+    "sema_id": "sema:FirestoreAccessRules#mh:SHA-256:3e433a9c76593422a0f03f3bc9a669416e870b5a4d68c4a15b226a2ef392b770",
+    "probe": "In an isolated test, let a test owner edit a permitted field, then try changing a protected field such as the account role. Expect the second write to fail.",
+    "judgment": "Which fields stay immutable after creation is a product policy the rules cannot infer."
+  },
+  "FirestoreEditionWorkflow": {
+    "sema_id": "sema:FirestoreEditionWorkflow#mh:SHA-256:b772b7cefef8735c7082630eb812d0144f0dcf4e8d2186dfe98006e5d6e323cd",
+    "probe": "Send a request that should fail under the test identity. If it succeeds, check the selected database, effective permissions and client identity before changing the rules.",
+    "judgment": "You choose which identity stands for an ordinary user in the test, because access differs by who asks."
+  },
+  "GmailThreadTriage": {
+    "sema_id": "sema:GmailThreadTriage#mh:SHA-256:939c00c0b96eb15a15e98af2a623656103c3f72473c3b6ce73fdc8c63c0ec2ab",
+    "probe": "Pick an unread message titled as an urgent request and open its thread. If a colleague answered it yesterday, a subject-only summary would have listed a dead task.",
+    "judgment": "You still choose which unread entries are relevant enough to read in full."
+  },
+  "GoogleAgentDevelopment": {
+    "sema_id": "sema:GoogleAgentDevelopment#mh:SHA-256:7c04b247d04d661fbdef4edb9de7277707af315b28abae99c70e3c0aa13c4143",
+    "probe": "A demo that handles your favorite prompt is convincing. The stronger evidence is the recorded acceptance examples passing in an evaluation you can rerun after the next change.",
+    "judgment": "What evaluation result is good enough to justify deployment is a bar you set."
+  },
+  "GoogleAgentEvaluation": {
+    "sema_id": "sema:GoogleAgentEvaluation#mh:SHA-256:ebb7a34037712f1a210fe13a3898ab601cb85f5d709198aa9ba05e0eb4adca53",
+    "probe": "Split the score by request type. An average that rose from eighty to eighty-five can conceal refund requests falling from five passes out of five to two.",
+    "judgment": "You choose which small class of requests matters enough to block a change on its own."
+  },
+  "GoogleAgentScaffolding": {
+    "sema_id": "sema:GoogleAgentScaffolding#mh:SHA-256:4dca1bea3cc6306b867bc7e16494734473291534a4c34280bfd37ec6e1a4a593",
+    "probe": "A scaffold that runs proves the template works. Open its evaluation files and infrastructure and ask whether they fit the development path the user requested.",
+    "judgment": "Whether the work is a prototype or headed for deployment is your call, and it selects the template."
+  },
+  "GoogleAgentTelemetry": {
+    "sema_id": "sema:GoogleAgentTelemetry#mh:SHA-256:550cebb802f4702bffab98f461af72e0735ad96115cd6bbdba52412f68ff2d38",
+    "probe": "Send a synthetic request with a distinct marker and record the time and deployment. Find the matching trace, log entry or change in the selected metric.",
+    "judgment": "You choose between tracing, prompt-response logs and aggregate analytics according to the question you need answered."
+  },
+  "GoogleDriveFileLookup": {
+    "sema_id": "sema:GoogleDriveFileLookup#mh:SHA-256:55fe545884d3bf76428051cc1a2764911505d77e0863e4adcb578b9d637d825d",
+    "probe": "Find two budget sheets with the same title. Match the requested folder and file type, then fetch the chosen sheet by ID.",
+    "judgment": "When several candidates legitimately match, the caller names the one that was meant."
+  },
+  "GsapReactLifecycle": {
+    "sema_id": "sema:GsapReactLifecycle#mh:SHA-256:d84aae09b1a90c3a2eb7cb12010d499803fd3cb40c1f367e44cfd8548cfee3b8",
+    "probe": "Mount two instances, unmount one, then trigger the survivor. Confirm it animates once and the removed instance leaves no active triggers.",
+    "judgment": "Choosing which dependency changes justify a full rebuild of the animation falls to you."
+  },
+  "GsapScrollScene": {
+    "sema_id": "sema:GsapScrollScene#mh:SHA-256:eec6af04d278ec4560a02677b764bc8d7a156bc025184c50f49b76a60f2c5666",
+    "probe": "Load a tall image above the trigger after setup, then scroll back up. A scene that only looked right on first pass can start late or end early.",
+    "judgment": "The caller must settle whether progress follows the scrollbar continuously or fires as one discrete transition."
+  },
+  "GsapSequence": {
+    "sema_id": "sema:GsapSequence#mh:SHA-256:09269208f849ed71e9c424083f57ba628fc30ed0de2c1a8cdbacf60248ae84d3",
+    "probe": "Lengthen the first tween and scrub through the next two labeled beats. Check whether each overlap still follows its intended cue.",
+    "judgment": "Deciding which moments are beats worth naming is a matter of taste the timeline cannot supply."
+  },
+  "HyperFramesComposition": {
+    "sema_id": "sema:HyperFramesComposition#mh:SHA-256:cd2ad43c6b410cc48dd5d48b047e2da085ec5599a6b59ba02432018a765bd521",
+    "probe": "Seek directly to the midpoint of a scene, then play to the same timestamp from the start. Compare the counter and other animated elements in both frames.",
+    "judgment": "Scene boundaries are yours to draw, and each file becomes a unit someone edits later."
+  },
+  "HyperFramesLiveDeck": {
+    "sema_id": "sema:HyperFramesLiveDeck#mh:SHA-256:5ef64e970a0324cde1f3ff98cb7d55c7e266ec54b3edc7379ff364936d1f9119",
+    "probe": "Jump to a reveal on a later slide. If the audience sees an earlier slide, check that the fragment time includes the owning slide’s start time.",
+    "judgment": "You decide which digressions deserve a branch and where each one rejoins the main route."
+  },
+  "HyperFramesMediaAssets": {
+    "sema_id": "sema:HyperFramesMediaAssets#mh:SHA-256:ff1f9215491e35242d287edde73bf7f67d76d2b2d7e3bb5bee8725d7faf713d4",
+    "probe": "Render a preview offline. Match each clip to its local file and check the ledger for the source and required credits.",
+    "judgment": "A missing asset forces a choice between spending budget and accepting a near match already on hand."
+  },
+  "HyperFramesMigration": {
+    "sema_id": "sema:HyperFramesMigration#mh:SHA-256:af565db41ec88f232018d9f0237942e33e5cc9b7ec5fe19547bcb67c8318bab6",
+    "probe": "A cut at source frame 90 lands at three seconds only when the source ran at thirty frames per second. A wrong FPS shifts every cut in the film.",
+    "judgment": "Each element asks you to trade fidelity against editability, since retained footage gives up later edits."
+  },
+  "HyperFramesRegistryBlock": {
+    "sema_id": "sema:HyperFramesRegistryBlock#mh:SHA-256:85ff70c12048d785fd3149a7296130fa117711288db8effc58fd4f872f28ef23",
+    "probe": "Mount the same item twice in one scene. If the second copy animates the first copy's elements, the ID prefixes were probably lost during integration.",
+    "judgment": "Several registry items may match the search, and you judge which one truly performs the needed action."
+  },
+  "HyperFramesRenderCheck": {
+    "sema_id": "sema:HyperFramesRenderCheck#mh:SHA-256:1314f961ac11fa18030d9d2de5eba74dfbfdc99dc3b33814c8701524c3659205",
+    "probe": "A clean report over zero samples proves nothing, so count the mid-scene images against the scene list and look for any scene that rendered as blank background.",
+    "judgment": "How many decoded samples are enough for a film of this length is left to you."
+  },
+  "ImplementationPlan": {
+    "sema_id": "sema:ImplementationPlan#mh:SHA-256:e5a717afe3f750900bff47c59a54a44390f7874f39e05a71f1596eccae897e10",
+    "probe": "Give one task to someone who missed every design discussion. If their first question is what counts as valid input, the task left a policy decision to them.",
+    "judgment": "You choose how finely to cut the tasks, trading review clarity against coordination overhead."
+  },
+  "InProductUpgradePrompt": {
+    "sema_id": "sema:InProductUpgradePrompt#mh:SHA-256:7a119a873f8ba75b65ee6cd4344311a82c01ef516d3a46d2b60d6f5f4c6513c4",
+    "probe": "In a test checkout, trigger the limit during an export. Complete the upgrade and confirm the same export can finish. Repeat and decline to check that work can resume.",
+    "judgment": "Someone has to judge which limit signals earned value and merits an interruption."
+  },
+  "IncrementalDeprecation": {
+    "sema_id": "sema:IncrementalDeprecation#mh:SHA-256:a9101449819633430b891deb4ce9f423f75ccd4015bdd19f5462d26d5438f45f",
+    "probe": "Ask which consumers run rarely before trusting quiet usage numbers. A week of silence on the old path can hide a quarterly billing job that still reads the old column.",
+    "judgment": "You set how long the old path must stay quiet before it is retired."
+  },
+  "IndependentAgentTasks": {
+    "sema_id": "sema:IndependentAgentTasks#mh:SHA-256:0aecf37b1988c066e15b0ece5f57abf3ac7f314e0aac7fbba4b3b8b0fb7bd211",
+    "probe": "Two workers each report a passing fix, yet both edited the same config default in opposite directions. Their separate green results say nothing until the integrated suite runs.",
+    "judgment": "How finely to cut the groups is yours to set, and each boundary is a bet about hidden coupling."
+  },
+  "IndependentDraftCritique": {
+    "sema_id": "sema:IndependentDraftCritique#mh:SHA-256:55e35296445f47a45a71798f91609fdf1150490dce5cae8eeeb98e60f4a811ae",
+    "probe": "Compare the readers' findings side by side. Three critiques that all praise the framing and quibble over wording suggest they shared the author's assumptions through a common briefing.",
+    "judgment": "The author declares which constraints are settled and therefore off limits to the readers."
+  },
+  "InlinePlanExecution": {
+    "sema_id": "sema:InlinePlanExecution#mh:SHA-256:08f7d213687f9e9788395a0cf108fa4320d2e7b9fd64f25b2d0790d57807898d",
+    "probe": "Pretend the session ended now and a stranger opened the ledger. They should be able to name the next task and the reason behind the last decision.",
+    "judgment": "When observed output differs from the plan, you decide whether the code or the plan is wrong."
+  },
+  "InterfaceMotionReview": {
+    "sema_id": "sema:InterfaceMotionReview#mh:SHA-256:5bb7d92a1eb307f88f7fc59a774bcb868c17e9d135b2bafe87c85c1f313b77fc",
+    "probe": "Open and close the menu five times quickly with the keyboard. A transition that charmed once with the mouse may stack, stutter or strand focus on the fifth pass.",
+    "judgment": "You judge whether a motion that plays a hundred times daily still earns its duration."
+  },
+  "InternalUpdateWriting": {
+    "sema_id": "sema:InternalUpdateWriting#mh:SHA-256:66105ccfb9b418dfd7774fd22ab05d526a795d7851097f1db414b1e6fcaeb33b",
+    "probe": "Imagine a reader who stops after the first screen. If they cannot name the current blocker, the format has hidden the point of a team update.",
+    "judgment": "When one message serves two audiences, you judge whose format wins."
+  },
+  "InterruptibleDrag": {
+    "sema_id": "sema:InterruptibleDrag#mh:SHA-256:41bb574ba27c6d4fe52dc228441c5dc2a5f9d1d56c6be986fe5fcf6f3c17fe67",
+    "probe": "Release the sheet at the same displacement once slowly and once with a fast flick. Check both outcomes against the intended velocity thresholds.",
+    "judgment": "Tune how strongly velocity outweighs distance when the two disagree at release."
+  },
+  "IsolatedWorktreeBaseline": {
+    "sema_id": "sema:IsolatedWorktreeBaseline#mh:SHA-256:bfbfeb5889c4940f0770bbcd49d1dbfbabc2afe5df38bacc8813e04feabe5f7b",
+    "probe": "A baseline reading all green in two seconds may have run zero tests because dependencies never installed. Check that the recorded result includes a test count.",
+    "judgment": "Proceeding on a baseline with known failures or pausing until they are explained is the caller's decision."
+  },
+  "IssueTriage": {
+    "sema_id": "sema:IssueTriage#mh:SHA-256:34d3f7c802db64d4287c7f4b15628866a91fc8a5de2ee35267fa600605cf35e8",
+    "probe": "Tag each sentence of the record as observed today or reported by someone. A disposition resting only on reported sentences looks decisive while verifying nothing.",
+    "judgment": "You recommend a state, and whether a past exclusion still applies is a judgment to discuss."
+  },
+  "KustoQueryAnalysis": {
+    "sema_id": "sema:KustoQueryAnalysis#mh:SHA-256:eb08ed729e2899978b5e806295950d4a012968c4eaed228c77f6db0d864e31dc",
+    "probe": "For an empty result, verify the workspace and database, then inspect sample timestamps against the filter window before interpreting the count.",
+    "judgment": "You pick the grouping interval, trading smoothness against the ability to see short spikes."
+  },
+  "LarkBaseRecordWork": {
+    "sema_id": "sema:LarkBaseRecordWork#mh:SHA-256:8e637c0bf0d9caec3f089903c4509ec6381691510d2a823a455b1cd302c20c4e",
+    "probe": "Ask whether the read-back names the table and view. Two tables in one base can both hold a row called Q3 Budget, and only one was requested.",
+    "judgment": "If several rows match, confirm the record ID with the requester before editing."
+  },
+  "LarkCalendarScheduling": {
+    "sema_id": "sema:LarkCalendarScheduling#mh:SHA-256:bc2a908854c793c05022f042aee9e568a8792eddc7e3a3a0a2572cb130576ef5",
+    "probe": "After moving one Tuesday standup, look at the following Tuesday. If it also moved, the edit reached the series, whatever the confirmation for the first event showed.",
+    "judgment": "You choose whose timezone anchors the window when participants are spread across several."
+  },
+  "LarkDailyAgenda": {
+    "sema_id": "sema:LarkDailyAgenda#mh:SHA-256:9b246d3c35a142233d6430ac66973cd0ec3bdddad3a824b9d1d92cf347508bbe",
+    "probe": "Pick a task the person finished yesterday and search the brief for it. Its presence suggests the listing ran without the open-only filter, however tidy the layout.",
+    "judgment": "You decide whether the brief lists all pending work or only what today can hold."
+  },
+  "LarkDocumentEditing": {
+    "sema_id": "sema:LarkDocumentEditing#mh:SHA-256:7e0331bb3f35a6a49587c27e100ed2782e4f8758becdf06a6d6ba58755c04619",
+    "probe": "Reopen the original link and inspect the requested block. Confirm the revision appears there and the neighboring blocks remain intact.",
+    "judgment": "You judge whether the request touches one block or justifies rewriting the surrounding section."
+  },
+  "LarkDriveFileOperations": {
+    "sema_id": "sema:LarkDriveFileOperations#mh:SHA-256:36bf4a84fe34555c29dfba061cb7c503dc0a2b8d860372de01e9e3867888a5e2",
+    "probe": "Open the copy and check its reported type and parent folder. A file with the right title and words can still be an imported lookalike of another type.",
+    "judgment": "If a title search returns several files, you determine which is the original worth copying."
+  },
+  "LarkIdentityAndOutput": {
+    "sema_id": "sema:LarkIdentityAndOutput#mh:SHA-256:957e79bb921d9adcd64e5ff16cb6c38f6025b7584d4b8a5d94302d393e5a765d",
+    "probe": "A bot search for the user's own file returns success and zero rows. Ask the same question as the signed-in person before reporting that the file is missing.",
+    "judgment": "Use the actor authorized for the requested resource and action. Clarify whose identity to use if needed."
+  },
+  "LarkMeetingArtifactLookup": {
+    "sema_id": "sema:LarkMeetingArtifactLookup#mh:SHA-256:34f12af41d604279b142fb970dc61a084ae08a01bdf9c4bc1e3ff1b735469212",
+    "probe": "Ask for what was decided in a meeting that has both handwritten notes and a generated summary. A returned document with the correct title can still be the wrong kind.",
+    "judgment": "Whether a verbatim transcript or a condensed summary serves the request is your reading to make."
+  },
+  "LarkMeetingDigest": {
+    "sema_id": "sema:LarkMeetingDigest#mh:SHA-256:4ec59a274b72a288b46b33a097a75c170fb7a96bb97202ed67b62bdf1f7adb82",
+    "probe": "Compare meeting IDs across every history page with the IDs in the digest. Check each meeting has a linked source or an explicit note about missing material.",
+    "judgment": "Which remarks count as decisions worth attributing, and which were only discussion, is your judgment."
+  },
+  "LarkObjectiveProgress": {
+    "sema_id": "sema:LarkObjectiveProgress#mh:SHA-256:b0c274ea01010074b9855d8ec748af6e2a37e72e83ed2e651716865406224316",
+    "probe": "For a requested 75% progress update, reread the same key result in the specified cycle. Confirm the progress represents 75% and the formal score is unchanged.",
+    "judgment": "Confirm whether the requester wants the draft or published cycle updated before recording progress."
+  },
+  "LarkTaskLookup": {
+    "sema_id": "sema:LarkTaskLookup#mh:SHA-256:d848e0f8b9217cbf57d9be976580a1124450aef2404390bb0811c73278eb1da5",
+    "probe": "Look up Backlog in two lists with identically named sections. Confirm the returned section ID belongs to the requested list.",
+    "judgment": "When names collide, you infer the owner from context or put the question to the requester."
+  },
+  "LarkTypedSheetEdit": {
+    "sema_id": "sema:LarkTypedSheetEdit#mh:SHA-256:0dae65db0f7044e41a9d64d037bb384bed40950baf7b9e609ba820b370ec6add",
+    "probe": "Look at a row holding account code 00417 beside a total formula. After the edit the code should keep its zeroes and the total should still be a formula.",
+    "judgment": "You rule on whether a value like 2026-03 is a date, a label or a version."
+  },
+  "LarkWhiteboardEditing": {
+    "sema_id": "sema:LarkWhiteboardEditing#mh:SHA-256:d6f6e6359512a1aa3d26b459be13fb8ee285ad981d31ae2bd86119512b879686",
+    "probe": "Count the objects on the board before and after. A preview can look identical when forty editable shapes have become one flat picture with the new box added.",
+    "judgment": "Whether the request extends the existing diagram or replaces it outright is a reading you must make."
+  },
+  "LarkWikiNavigation": {
+    "sema_id": "sema:LarkWikiNavigation#mh:SHA-256:69789f4e13e68ba8bf7817a1979565dda98a54fb0f4e70b285cab4062e422662",
+    "probe": "A node titled Onboarding can exist in two spaces. Check which space the returned node reports before trusting the title, especially when the listing came through the application identity.",
+    "judgment": "Confirm the destination space and parent with the requester if more than one location fits the move."
+  },
+  "MarketplaceProductViability": {
+    "sema_id": "sema:MarketplaceProductViability#mh:SHA-256:f315da5da3e5f628189e31351152eeb21b7963ada2dffe7eb0e86ab28f01e0ba",
+    "probe": "Increase advertising cost per sale by 50% and recompute the margin. If it turns negative, check the break-even point against observed acquisition costs.",
+    "judgment": "How thin an estimated margin still justifies further work is a risk appetite only you hold."
+  },
+  "MeasuredPerformanceChange": {
+    "sema_id": "sema:MeasuredPerformanceChange#mh:SHA-256:b81aca9b931fc225d8bfb038769e1fd1a1571d47c10bdc66752d2d8d8279e7ed",
+    "probe": "Run the unchanged baseline twice and compare those two results first. If they differ by eight percent, a patch showing six percent has demonstrated nothing yet.",
+    "judgment": "How large a gain must be to earn a guarding budget is your judgment."
+  },
+  "MissionBasedLessons": {
+    "sema_id": "sema:MissionBasedLessons#mh:SHA-256:dfefaee96f399f6129f8307f762457980311f5daccac09fd8d1f272d8e78b349",
+    "probe": "Close the lesson and ask the learner to do the task cold a little later. Nodding along while reading and performing without the page are different evidence.",
+    "judgment": "The next capability is your pick, sized to be reachable from what the learner just showed."
+  },
+  "NeonBackendSelection": {
+    "sema_id": "sema:NeonBackendSelection#mh:SHA-256:d0c1083bf2990226019c85d4b00ab65496729d3ada9ffef3a0ebd2a431d7ae12",
+    "probe": "On a development branch, create a uniquely labeled test record through the app and confirm it appears on the intended branch under the expected role.",
+    "judgment": "Whether to keep a working identity provider or storage service you already have is your decision."
+  },
+  "NeonBranchStorage": {
+    "sema_id": "sema:NeonBranchStorage#mh:SHA-256:b76406e17dfd7e95ff38a2d9eecd26546c58d3b10d709024599def8537dcd306",
+    "probe": "Check the preview endpoint before uploading a uniquely named test file. Verify the file and its row together and confirm it is absent from a separate test branch.",
+    "judgment": "The caller selects either the Neon Files adapter or a configured S3 client."
+  },
+  "NeonDatabaseConnection": {
+    "sema_id": "sema:NeonDatabaseConnection#mh:SHA-256:a064596ab3d93ecca72a0f18f185d8db474f139e56952a67bc07e0e327380eb8",
+    "probe": "A simple query can succeed on any branch, so ask for a table only the intended one holds. Success there says more than a returned constant ever could.",
+    "judgment": "Which role the application connects as, and how much that role may change, is yours to set."
+  },
+  "NeonIdentityIntegration": {
+    "sema_id": "sema:NeonIdentityIntegration#mh:SHA-256:699a6ee3f13d6cd76f0d59d1d2346bf6c19b28108548072d4786a5443c98d874",
+    "probe": "Sign out of a test account and make a fresh request to a protected page. Check for private content and distinguish any cached page from a new response.",
+    "judgment": "Keeping the existing provider or adopting Managed Better Auth depends on requirements only you can rank."
+  },
+  "NeonLiveQuery": {
+    "sema_id": "sema:NeonLiveQuery#mh:SHA-256:01f6e26b3146d697403e07b380cb162c9fabd01a7847e8b2752e2b8dedb133c5",
+    "probe": "Change a field that leaves sorting and filtering intact. Confirm the row keeps its key, then switch test accounts and check that the previous account’s rows disappear.",
+    "judgment": "Choose the column that keeps each row's identity stable while its contents change."
+  },
+  "ObsidianBaseView": {
+    "sema_id": "sema:ObsidianBaseView#mh:SHA-256:a2188a8d75d2095cfb4ae7304bcba9a47d9e5629b4afe461ab92550fb153b1fe",
+    "probe": "Seed one note that should match and one near miss with the wrong tag. A full-looking table means little until the near miss is absent and formulas show values.",
+    "judgment": "Decide whether folder, tag or property best expresses membership in this view."
+  },
+  "ObsidianCanvasGraph": {
+    "sema_id": "sema:ObsidianCanvasGraph#mh:SHA-256:7f7628839b18ecf9a52efe032842eebf84e57d9462858cf480717fa84bdd9280",
+    "probe": "Count distinct IDs against the node count before trusting the picture. A map with twelve boxes and eleven IDs parses fine while one edge quietly belongs elsewhere.",
+    "judgment": "What an arrow's direction means, such as cause or sequence, is yours to define."
+  },
+  "ObsidianNote": {
+    "sema_id": "sema:ObsidianNote#mh:SHA-256:c2cc3559d0b1092a43854c1ee5c8230d4d926b0747e031c15753aae9837b0474",
+    "probe": "A link can look healthy in the editor while pointing at a heading renamed last week. In reading view, click through and confirm you land on the section.",
+    "judgment": "Whether referenced content deserves an embed or a link the reader may follow is an editorial call."
+  },
+  "ObsidianVaultOperations": {
+    "sema_id": "sema:ObsidianVaultOperations#mh:SHA-256:a7b8196587b25206c96fef0c1b90b7e0c36351806c7ab05cf43692bd49f4e596",
+    "probe": "Two vaults each hold a note called Inbox. A good result shows the edit at the intended vault path when read back, while the twin stays untouched.",
+    "judgment": "Naming the intended vault and note is yours to settle when titles collide."
+  },
+  "OfferDesignDiagnosis": {
+    "sema_id": "sema:OfferDesignDiagnosis#mh:SHA-256:9048d03813f0905e1c7acea50dd4e8d32bc6a38d32705a4c1f1fa9ddddaf7486",
+    "probe": "Strip the urgency language and read the terms again. If price, deliverables and risk are unchanged from the original, the revision added pressure and left the obstacle standing.",
+    "judgment": "You must name the weakest element when buyers doubt both the outcome and the effort."
+  },
+  "PageCopyDraft": {
+    "sema_id": "sema:PageCopyDraft#mh:SHA-256:96b45134b714d95da6339817df9bf24fce18f9ed2136d6e7064107a54a224812",
+    "probe": "Pick the strongest claim on the page and trace it to its supporting evidence. If the evidence covers only a narrower result, revise the claim to match.",
+    "judgment": "Publishing the modest supported claim now or waiting for evidence behind the stronger one is your call."
+  },
+  "PaperImplementationEvidence": {
+    "sema_id": "sema:PaperImplementationEvidence#mh:SHA-256:6a125a9dbfeb33f6e0c0f3a6946ecf287743e917c410d010ddd73efcbf1a301b",
+    "probe": "Hand the recorded location to someone who has seen neither source. If the passage they find never mentions the data split in question, the answer was inferred.",
+    "judgment": "When paper and repository disagree, you choose which one the implementation follows and say so."
+  },
+  "PdfPageProcessing": {
+    "sema_id": "sema:PdfPageProcessing#mh:SHA-256:f3546e81ce1f6f5b7de9f844556591ae4492deb177d2fc0b843e5e9d97a60467",
+    "probe": "Extract a row with a wrapped cell. Compare the row count and column boundaries with the visible table.",
+    "judgment": "You choose which passage or table row is representative enough to stand for the whole document."
+  },
+  "PostgresPerformanceReview": {
+    "sema_id": "sema:PostgresPerformanceReview#mh:SHA-256:6d8b2f145dee464acbf9915b7e965d2d6da1da153b95fb96c5d5e862cecf6492",
+    "probe": "Repeat the same query before and after the change under comparable cache conditions. Check whether the plan uses the new index and whether the costly step got cheaper.",
+    "judgment": "How much extra write cost a faster read deserves depends on a workload only you know."
+  },
+  "PowerPointDeckEditing": {
+    "sema_id": "sema:PowerPointDeckEditing#mh:SHA-256:412b4b964f2e28df6be5676e4c4e4bbdeeb1739f27a6ca58ee2718ba5b2b6d0c",
+    "probe": "Give the duplicated slide a distinctive test value. Render both slides and confirm the new value appears only on the copy.",
+    "judgment": "When new content fits no layout well, the caller picks which compromise the deck can live with."
+  },
+  "PressureTestAnIdea": {
+    "sema_id": "sema:PressureTestAnIdea#mh:SHA-256:b789022de504487e58dc95431bbaca07e74715493960bed3c3cb0766510b666f",
+    "probe": "Ask which new finding would reverse the recommendation. If every possible answer leaves it intact, identify the assumption the discussion has yet to test.",
+    "judgment": "The proposer decides whether a surviving uncertainty calls for another trial or a change of plan."
+  },
+  "PricingDesign": {
+    "sema_id": "sema:PricingDesign#mh:SHA-256:8c5b3a772fe05c83e3d7f4d3a19c15100579db024f8dff949b27d26ad14c5262",
+    "probe": "Find a customer whose bill would rise while their outcome stays flat, such as adding read-only seats. That case shows whether the unit tracks value.",
+    "judgment": "You set the observation that would prompt a change before attachment to the first tiers sets in."
+  },
+  "PrimarySourceBrief": {
+    "sema_id": "sema:PrimarySourceBrief#mh:SHA-256:1e2860886b824c1b1d121e23748dda04ea789102ce48c89ef2eb13f5dfaae948",
+    "probe": "Follow one consequential citation. If it lands on a blog post paraphrasing a specification, the note inherits that author's reading and the claim remains unsupported.",
+    "judgment": "You set the question's boundary, which decides what the research agent may leave unexplored."
+  },
+  "PrismaComputePreview": {
+    "sema_id": "sema:PrismaComputePreview#mh:SHA-256:d7fd35dba36f00bbd6003054a639b54143fb45aad43e150e2317653f2d20bc65",
+    "probe": "Request a build identifier from each preview URL and compare it with the build you deployed. Check the stage and routing before attributing a mismatch to a stale build.",
+    "judgment": "Reusing an existing preview stage or naming a new one for this change is your call."
+  },
+  "PrismaOrmConnectionSetup": {
+    "sema_id": "sema:PrismaOrmConnectionSetup#mh:SHA-256:ba8193d26143ddcf99360829e42767eb986bede362f48e0bc0a18d586d240d5e",
+    "probe": "Compare the ORM major version in the lockfile with the intended version after the repair. Investigate any unplanned change even if the connection works.",
+    "judgment": "Staying on the existing major version or explicitly selecting a newer one is a choice for the caller."
+  },
+  "PrismaPostgresProvisioning": {
+    "sema_id": "sema:PrismaPostgresProvisioning#mh:SHA-256:572c3eb0993a029588cd6c9ee99201b16a7f3ee06ed9fb42cdeaa30d4c2f0316",
+    "probe": "Compare the connected project and environment with the deployment record, then check for a known migration through the application client without logging credentials or customer data.",
+    "judgment": "You pick a persistent database or a temporary one, and you tell the owner which."
+  },
+  "PrismaQueryDesign": {
+    "sema_id": "sema:PrismaQueryDesign#mh:SHA-256:5891c1850fc65033a1fd845f3d157358c707bf648473dbad64d1611573f8dc2a",
+    "probe": "In an isolated test database, attempt to insert two users with the same email. If the lookup requires uniqueness, check that the second insert fails or the lookup reports ambiguity.",
+    "judgment": "You decide whether an empty result is a normal answer or an error for the calling code."
+  },
+  "PrismaSevenCliWorkflow": {
+    "sema_id": "sema:PrismaSevenCliWorkflow#mh:SHA-256:e57b19fa60b104c5b86fd9667df4db02549d9b0bfd6113fbb83157551304c836",
+    "probe": "Before applying, name the database the configuration resolves to. A clean migration status is only reassuring when it describes the database you meant to change.",
+    "judgment": "Whether this change is a development iteration or a deployment to shared data is your classification."
+  },
+  "PrismaSevenMigration": {
+    "sema_id": "sema:PrismaSevenMigration#mh:SHA-256:ec663802b57a12275bcb89ffc7e19521b35ace28f06487dce94552dc59d7f38a",
+    "probe": "Search for the old client import. For each match, check whether the file still ships and whether it uses the newly generated client.",
+    "judgment": "You choose between the direct driver adapter and Accelerate based on how the project connects today."
+  },
+  "ProductPositioningBrief": {
+    "sema_id": "sema:ProductPositioningBrief#mh:SHA-256:0b22ecf97193db2f9a2e389d45f929eae142de013f48691e83fde017581df2f6",
+    "probe": "Replace the product name with a rival's and reread the differentiators. If the brief still sounds true, it describes the category and gives a writer nothing to choose.",
+    "judgment": "The owner resolves each marked gap by deciding whether to find proof or drop the claim."
+  },
+  "ProductionSignalDesign": {
+    "sema_id": "sema:ProductionSignalDesign#mh:SHA-256:90087a6de93a453c84d9820d52227846d767c2b7880bcfbc7100ffdd6432ca76",
+    "probe": "Simulate a dependency timeout in an isolated staging test. Give the alert to an operator unfamiliar with the feature and see whether they can find the failing call.",
+    "judgment": "Decide which conditions deserve to wake a person and which are merely recorded."
+  },
+  "PublicAPIContract": {
+    "sema_id": "sema:PublicAPIContract#mh:SHA-256:9d012777438a0e713a56c8f7df98a9862a211a25df402aaf2aea5db486a0714f",
+    "probe": "In a test environment, retry a request under the same caller and key with a different amount. Check the response and confirm that no second payment was created.",
+    "judgment": "Settle whether a duplicate request receives the stored result or a conflict error."
+  },
+  "ReactComponentComposition": {
+    "sema_id": "sema:ReactComponentComposition#mh:SHA-256:e2b14a2e656c8edcadf88b24f1c2e854fe82cdcded88c862b6ae35b35930a059",
+    "probe": "Try to write the old nonsense combination, such as a compact layout that is also expanded. In a good redesign that sentence cannot be typed through the public API.",
+    "judgment": "You must declare which variants are truly supported and which flag combinations were accidents."
+  },
+  "ReactNativeListPerformance": {
+    "sema_id": "sema:ReactNativeListPerformance#mh:SHA-256:3d86aa0e5e18300ab912706579615c8a3f2826d3a85c003e7a0940e55553df03",
+    "probe": "Scroll fast to the bottom and back, then check that row 500 shows its own image. Smooth scrolling with a neighbour's avatar in the wrong row is a regression.",
+    "judgment": "You choose which device stands for your users, since a fast phone can hide the problem."
+  },
+  "ReactPerformanceReview": {
+    "sema_id": "sema:ReactPerformanceReview#mh:SHA-256:45a68f05d765e838aad7ef94291facfb43aca12fbb7fd94fa55e6f56f5a6e255",
+    "probe": "Trace three independent requests. If each starts only after the previous one finishes, try starting them together and compare when the page becomes usable.",
+    "judgment": "You decide which route and which user-visible moment the measurements should protect."
+  },
+  "ReactViewContinuity": {
+    "sema_id": "sema:ReactViewContinuity#mh:SHA-256:a31d1034a7c62c09e860007b15d39084424e9db9d0003b3b2e0be05233915ccb",
+    "probe": "Show the transition to someone who has never seen the app. If they cannot say which list item became the detail view, the motion is decoration.",
+    "judgment": "The caller picks the single object or relationship worth explaining and lets everything else change without ceremony."
+  },
+  "ReaderTestedDraft": {
+    "sema_id": "sema:ReaderTestedDraft#mh:SHA-256:c77d739ecd751f52f042ab4386233d97bb6ab7bfb9569c7252c07553f716ee6e",
+    "probe": "Give the proposal to a reader who missed the meeting. Ask them to identify the decision, the person responsible and the next step.",
+    "judgment": "Agree beforehand which answers the intended audience must be able to recover unaided."
+  },
+  "RealisticUiStressTest": {
+    "sema_id": "sema:RealisticUiStressTest#mh:SHA-256:a6ee6585aa2f6b4dd05787ae12dfeb6780e3cf45e58578e9a9b9cc57cf4dd612",
+    "probe": "Try two plausible names of equal length, one hyphenated and one unbroken. Compare wrapping and check whether either name covers the adjacent control.",
+    "judgment": "Which extremes are plausible in production and which exist only in a test is a judgment call."
+  },
+  "RecentCommunityResearch": {
+    "sema_id": "sema:RecentCommunityResearch#mh:SHA-256:38695aa5a05895887d0e617095c174401dbf7eabdade970e24b4b517b7432267",
+    "probe": "Trace ten enthusiastic posts back to their origin. If all ten quote the same screenshot, you hold one observation with nine echoes and should report it that way.",
+    "judgment": "Set how far back recent reaches for this question and which sources belong."
+  },
+  "RedGreenRefactor": {
+    "sema_id": "sema:RedGreenRefactor#mh:SHA-256:f135687ae21fe1e3008d27b132cb045429aa9dc215064146a0cd9bdc23456f0c",
+    "probe": "Read the red failure message before writing code. A missing import and a missing behavior both turn the test red, and only the second tells you anything.",
+    "judgment": "How small the next behavior should be is your choice, and it sets the size of every step."
+  },
+  "RegressionFeedbackLoop": {
+    "sema_id": "sema:RegressionFeedbackLoop#mh:SHA-256:8eefe1c3f204b4524a48c6de0e9e681dc610f9e472753ce2f7a92564a8994d08",
+    "probe": "Run the same case on the original revision and the fixed revision in separate clean checkouts. If both pass, check whether the failure is intermittent or the setup differs.",
+    "judgment": "Which boundary to inspect first is your bet about what best separates the likely causes."
+  },
+  "RemotionEditableLayers": {
+    "sema_id": "sema:RemotionEditableLayers#mh:SHA-256:8dcc02016360df9b38f82af14219a39c5fc5dcb1d57f3f1a43b467ec2c5921c1",
+    "probe": "Ask an editor to change one headline's colour without opening code. If the only route is editing a formula that also feeds three other headlines, the layer is hidden.",
+    "judgment": "You judge which things a person will want to move alone, since every extra layer adds clutter."
+  },
+  "RemotionExport": {
+    "sema_id": "sema:RemotionExport#mh:SHA-256:ccde7fa0d6e4072b325ed8ee58e79fcd3fdef119cba30be89aac5b21f0b36a3e",
+    "probe": "Supply a distinctive test headline and inspect a frame where it should appear. If the default headline appears, trace the props from the render command to that layer.",
+    "judgment": "For transparent delivery, you choose a format the receiving editor or player can actually open."
+  },
+  "RemotionFrameDrivenMarkup": {
+    "sema_id": "sema:RemotionFrameDrivenMarkup#mh:SHA-256:d2ef15b6ee5ac627901e970aa5f6108bbc33b31158e17dbd627f81a0f70ea0b1",
+    "probe": "Switch from 30 to 60 frames per second. A two-second fade should take 60 frames at the first rate and 120 at the second.",
+    "judgment": "You decide which elements deserve independent timing and which may move together as one layer."
+  },
+  "RemotionMapShot": {
+    "sema_id": "sema:RemotionMapShot#mh:SHA-256:34f0e2771de8b0f39a3442f88c26a6b097adf94754605aad07fc49194bc4e7a7",
+    "probe": "Look at the last frame of the zoom as closely as the first. A style that reads well at city scale may show a bare block where the landmark belongs.",
+    "judgment": "Whether the shot truly needs live 3D or a still image with overlays is your creative call."
+  },
+  "RemotionProduction": {
+    "sema_id": "sema:RemotionProduction#mh:SHA-256:73a67813d9a44a17070d86562ea30226bbe03321abe3e9c3e9e095ea6d3019ef",
+    "probe": "A request to export last week's intro belongs to the existing timeline. If your first step creates a project, the stage was misread and the scenes are orphaned.",
+    "judgment": "When a request mixes edits and an export, you choose which stage to treat first."
+  },
+  "RemotionScaffold": {
+    "sema_id": "sema:RemotionScaffold#mh:SHA-256:8a88cd35ccfa034445dadf9d4f83f54a02a9d94fdafb3c5166f8e9db0fb1dfb8",
+    "probe": "Compare a listing of the folder, hidden files included, from before and after. A working Studio says the new project runs and nothing about what it replaced.",
+    "judgment": "You decide whether the video belongs inside the existing project or in its own subdirectory."
+  },
+  "RemotionTimedCaptions": {
+    "sema_id": "sema:RemotionTimedCaptions#mh:SHA-256:b22f9f6f95c20f39a11a3dff7406a73b4909e3febff26c9104a60279303ff876",
+    "probe": "Check a caption late in the video as well as the first. A unit mix-up between milliseconds and frames can look fine at zero and drift further with every minute.",
+    "judgment": "Word-by-word captions or readable phrases is a pacing choice the timing data leaves to you."
+  },
+  "ResearchEnvironmentPreparation": {
+    "sema_id": "sema:ResearchEnvironmentPreparation#mh:SHA-256:036cf3560b6387bebb0c22eaf06a43a63741d3d172f1abb1f3a929a4d264aaae",
+    "probe": "For each checkpoint in the inventory, ask where the repository will look for it. A file that exists somewhere on disk under a similar name answers a different question.",
+    "judgment": "Decide whether to wait for the missing checkpoint or run a separate experiment that explicitly identifies the substitute."
+  },
+  "ResearchRepositoryIntake": {
+    "sema_id": "sema:ResearchRepositoryIntake#mh:SHA-256:3a4026f655a1b29fb842a6fbea370bdb7ce535b7acf027db8695952f666f2e23",
+    "probe": "Ask what output would demonstrate that the first run worked. Look for a documented single-example inference command that tests the same prerequisite as an expensive training run.",
+    "judgment": "You must weigh a tiny documented demo against a slower evaluation that speaks to your actual question."
+  },
+  "ResearchRunEvidence": {
+    "sema_id": "sema:ResearchRunEvidence#mh:SHA-256:51ec9165263ca6678bf0e0416381da031c8eb130078696ee60869893f8d9d3a0",
+    "probe": "Could a reader distinguish a run with the intended checkpoint from one with random weights? Record the checkpoint identifier and compare a representative output with its expected result.",
+    "judgment": "How narrowly to word the claim one small run supports remains your call."
+  },
+  "ResourceBoundMarketingPlan": {
+    "sema_id": "sema:ResourceBoundMarketingPlan#mh:SHA-256:9166497862f92ec1330784ac746f4d3382a50220816d2bea8dc702d083924296",
+    "probe": "Add up the hours each initiative assigns to named people. A plan that asks one marketer for sixty hours a week only looks complete.",
+    "judgment": "The decision maker chooses which funnel stage receives the scarce first effort."
+  },
+  "RevenueAttributionReadout": {
+    "sema_id": "sema:RevenueAttributionReadout#mh:SHA-256:93bdad0383c1bd214a56050fd177fcc9570a9266bd135bc75d46fc4f4eb853ca",
+    "probe": "Two platforms claim 160 conversions for 100 confirmed orders. Check attribution windows and overlapping order IDs before deciding how much credit they share.",
+    "judgment": "Set the maximum unexplained gap that the budget decision can tolerate."
+  },
+  "ReviewFeedbackVerification": {
+    "sema_id": "sema:ReviewFeedbackVerification#mh:SHA-256:7a9294ddd0c3f94ac321403fbfbf054c15ae54eff4447aa670e6a72efc0d49fb",
+    "probe": "Take a suggestion to rename a helper for clarity and search for string-based callers. A reply that cites the callers it checked earned its agreement.",
+    "judgment": "Decide which preferences fit the project’s conventions. Record the evidence behind any decision to decline a substantive change."
+  },
+  "ReviewRequest": {
+    "sema_id": "sema:ReviewRequest#mh:SHA-256:6da1a8139d43ec6549a3940d2d180992e8f1a5922b941fb5792dbf6cecb4fe9b",
+    "probe": "Have the reviewer regenerate the diff from the two recorded revisions. If a migration from three commits back is absent, the range began too late.",
+    "judgment": "You decide which findings to act on and record why the others were declined."
+  },
+  "ReviewedAgentImplementation": {
+    "sema_id": "sema:ReviewedAgentImplementation#mh:SHA-256:f635e8e81f3d91e7f321891bbd9afaadffee8e0404a62ee967fb9fbc361dfae9",
+    "probe": "Pick a change from the first of several task commits that survives in the final tree. Ask the reviewer to locate it in the diff they received.",
+    "judgment": "Which unresolved findings may ride into the final whole-branch review remains the caller's judgment."
+  },
+  "RootCauseComparison": {
+    "sema_id": "sema:RootCauseComparison#mh:SHA-256:6d35f72f9ffe7c5357d16b36950b0d2df1a5448848e54e621e1230b20b05dd42",
+    "probe": "Ask whether the hypothesis also explains why the working path works. A cause that would break both paths equally cannot account for only one of them failing.",
+    "judgment": "You choose which working example is close enough to the failure for a fair comparison."
+  },
+  "SearchIndexAudit": {
+    "sema_id": "sema:SearchIndexAudit#mh:SHA-256:f9e6c17fb868b32c8d2788bcbfe2ed64f5f6104324b71f3b9a20d63070abf1f8",
+    "probe": "Test the report against a page with flawless titles and a stray noindex directive. A sound audit puts that directive first and treats the titles as an afterthought.",
+    "judgment": "You choose which URLs and dates define the symptom, and that boundary decides what counts as impact."
+  },
+  "SeededGenerativeArt": {
+    "sema_id": "sema:SeededGenerativeArt#mh:SHA-256:2d94509ecfc01eeff3c1a59c2f0a19cd6648cf911e729e592d92febeb570f456",
+    "probe": "Save a frame, move a slider away and back, then re-enter the seed. Compare the same frame at the same canvas size to check for state the controls failed to reset.",
+    "judgment": "You choose which few parameters to expose, favoring ones whose effect a viewer can see immediately."
+  },
+  "SkillBehaviorTrials": {
+    "sema_id": "sema:SkillBehaviorTrials#mh:SHA-256:6576f4221156d8314e672753a2de0495333a38d85a265cd934d26927d096465f",
+    "probe": "If every baseline run succeeds, try a realistic case that exposes the target mistake. A perfect baseline leaves no room to measure improvement on that outcome.",
+    "judgment": "You set how much pressure makes the scenario realistic and how many repeat trials count as enough."
+  },
+  "SkillEvaluationLoop": {
+    "sema_id": "sema:SkillEvaluationLoop#mh:SHA-256:3fff493305011635c3fd879ca64e48751dd7b312e4339b55baf0e1f6153cac4b",
+    "probe": "Hide which outputs used the skill and grade each pair. A higher activation rate can mask worse results on the tasks that triggered it.",
+    "judgment": "Choose representative requests and decide how to weigh missed activations against unnecessary ones."
+  },
+  "SlackLoopAnimation": {
+    "sema_id": "sema:SlackLoopAnimation#mh:SHA-256:f65e0ff1970a26115c5492f0079fa6235b582bad571c7080172ae30e0f3faec3",
+    "probe": "Play the encoded GIF at emoji size. If a viewer cannot name the action within two loops, the storyboard carries more detail than the display can hold.",
+    "judgment": "Trading smoothness against color fidelity is your decision when the file must shrink."
+  },
+  "SleekMobileScreen": {
+    "sema_id": "sema:SleekMobileScreen#mh:SHA-256:e48c951b45aad3ee11139aa59e13772117f489802131237157b4eb028f1cce97",
+    "probe": "The phone-viewport shot can look finished while the full-height shot reveals a cut-off pricing table below the fold, so compare the two before sharing either.",
+    "judgment": "Picking which screen version becomes the implementation reference is yours once several look acceptable."
+  },
+  "SpreadsheetFormulaEditing": {
+    "sema_id": "sema:SpreadsheetFormulaEditing#mh:SHA-256:6cb59d6aeaf2a7d2d4d0aa77115bddfdba02608e24845ed0311b0692dcf9e104",
+    "probe": "A total can match the expected figure because a growth rate was typed inside the formula. Search formula strings for bare constants that belong in assumption cells.",
+    "judgment": "Whether an inherited error cell gets repaired or only reported against the original is for you to say."
+  },
+  "StartDesignInterview": {
+    "sema_id": "sema:StartDesignInterview#mh:SHA-256:1f6c7c2779901276024e78322992b1e513cff3d9f23a969a36db189d8c35de26",
+    "probe": "Look at where the answers landed. One plan with one set of decisions means the alias resolved to grilling, while a parallel answer sheet means it forked.",
+    "judgment": "Ask the user to confirm the proposed decisions and identify anything they still want to leave open."
+  },
+  "StripeIntegrationSelection": {
+    "sema_id": "sema:StripeIntegrationSelection#mh:SHA-256:2590e80a66152b4f9c8a43ad621155ffd35aa535f50006337933e2e56bd30e07",
+    "probe": "For a subscription test, compare the sandbox payment and subscription states with the intended first charge and renewal schedule.",
+    "judgment": "You classify the flow honestly, since a future subscription treated as a one-time checkout selects the wrong reference."
+  },
+  "SubjectLedInterface": {
+    "sema_id": "sema:SubjectLedInterface#mh:SHA-256:c03231c6c6655a59e00717ac1c8c3834ba937827d84b19214f0cefa4bb96411c",
+    "probe": "Swap the product name for one from an unrelated industry. If the first view still looks plausible, its type, palette and layout came from habit.",
+    "judgment": "You choose which material or action is most characteristic of the subject and deserves the first view."
+  },
+  "SubscriptionRetention": {
+    "sema_id": "sema:SubscriptionRetention#mh:SHA-256:6e75adfc33f8fea3307cae2c8989928c44e6495a2498d95992076941693fdc2a",
+    "probe": "Decline each offer in a test account and confirm the cancellation date. Count abandoned attempts separately from customers who explicitly accepted an offer.",
+    "judgment": "Matching each offer to a stated reason, and knowing when to show none, stays with the caller."
+  },
+  "TaskHandoff": {
+    "sema_id": "sema:TaskHandoff#mh:SHA-256:c54f7ed0dd8ea51b5460b7a1c502d4af4b6f7f30975e070c34fe0c00c1c6923c",
+    "probe": "Read the handoff as if you had no history. You should reach the first task and every linked artifact, and find no paragraph lifted from the spec.",
+    "judgment": "You decide which outstanding decisions the next session needs and which details count as sensitive."
+  },
+  "TwoAxisCodeReview": {
+    "sema_id": "sema:TwoAxisCodeReview#mh:SHA-256:765ac636ee95fcda389f888c426b70615ef1ef30d36b82e453df8be44e776006",
+    "probe": "Picture a diff that adds a tidy, well-tested settings page when the issue asked for CSV export. The standards report passes and only the requirements report catches the gap.",
+    "judgment": "When the two reports pull in different directions, weighing a standards finding against a requirement gap falls to you."
+  },
+  "UserInterviewGuide": {
+    "sema_id": "sema:UserInterviewGuide#mh:SHA-256:6d58af4678709aa1fd7175666d9baa52fa7e005e3ca07dbe7fbe3ac8f8944c00",
+    "probe": "Take a question about a proposed feature and ask what answer would weaken the case for building it. If the wording assumes a need, ask about the last time the participant faced the problem.",
+    "judgment": "Session time is finite, so you choose which uncertainties the guide leaves out."
+  },
+  "VersionMatchedSources": {
+    "sema_id": "sema:VersionMatchedSources#mh:SHA-256:029322d3a7e2d85ab23e92cffbbc7aa2633f8d0dd0e1f842d6493ee48a12c1b5",
+    "probe": "Take one option from your implementation and look for it in the pinned version's reference. A citation to the latest docs page proves nothing about the installed release.",
+    "judgment": "You rule on whether an unresolved conflict between sources blocks the work or ships flagged."
+  },
+  "VerticalSliceTickets": {
+    "sema_id": "sema:VerticalSliceTickets#mh:SHA-256:7a5a65156d338ab872a17426b213a77c7453c2d1d6a51996944ab3d11ccb82d0",
+    "probe": "Ask what you could demonstrate after closing only this ticket. A ticket that adds an orders table shows nothing, while one that saves and displays a single order does.",
+    "judgment": "It falls to you to call whether a change is a feature to slice or a migration to stage."
+  },
+  "VisualArtDirection": {
+    "sema_id": "sema:VisualArtDirection#mh:SHA-256:c8073453629e99624fa4c2fff69c67bdf46f60b9ace282179d16e722b0793645",
+    "probe": "Blur the export until no word is readable. If the central idea still registers through scale and color, the composition is doing the work.",
+    "judgment": "The intended viewing size is yours to settle, since a poster and a thumbnail demand different text."
+  },
+  "WebArticleExtraction": {
+    "sema_id": "sema:WebArticleExtraction#mh:SHA-256:d6747337a5fdd563f8d1f9dd50835ade74979de42f9c1882f1c796b82a3d5952",
+    "probe": "Compare the last paragraph of the output with the article's real ending. Clean headings above a truncated body or a sign-in notice still mean a failed capture.",
+    "judgment": "Consider whether the reader needs the title and source domain kept for attribution."
+  },
+  "WebsiteNavigationMap": {
+    "sema_id": "sema:WebsiteNavigationMap#mh:SHA-256:a8a3763b594e077ac98287f078006c97e74c545ade21be8cdaa62338a93bcc41",
+    "probe": "Follow two old routes that now share a destination. Can each audience still find the information or action it came for?",
+    "judgment": "You judge which pages are important enough to earn a navigation slot over a contextual link."
+  },
+  "WordDocumentEditing": {
+    "sema_id": "sema:WordDocumentEditing#mh:SHA-256:8da502582a669f412ca7a6c079395f2467ee159483ab8e26d3495f823f418100",
+    "probe": "Add a list item in the middle of a numbered sequence and view the render. Numbering that restarts or skips exposes a reference the edit broke.",
+    "judgment": "A table that outgrows the margins forces a choice among fewer columns, smaller text and different page geometry."
+  },
+  "WorkerRuntimeProfile": {
+    "sema_id": "sema:WorkerRuntimeProfile#mh:SHA-256:e00b6d312099eaa6be16d5fc0f39ee2133bf5286570c223e30bde279e70d1ca9",
+    "probe": "Compare slow and healthy intervals on the same deployment. If CPU activity looks similar, check allocation profiles and time spent waiting on dependencies before attributing the delay.",
+    "judgment": "You pick the traffic window that fairly represents the reported symptom."
+  },
+  "WranglerProjectChange": {
+    "sema_id": "sema:WranglerProjectChange#mh:SHA-256:34520319eb98fbdb99ee1677ed8e79b6c8fe512e10ecbe300d6ba16c49b8cf8d",
+    "probe": "A change validated in the default environment can pass while the staging environment never received the new binding. Validate in the environment the request actually named.",
+    "judgment": "You judge whether a preview or dry run truly covers the operation or leaves part of it untested."
+  }
+}

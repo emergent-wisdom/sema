@@ -4,12 +4,14 @@
   "mechanism": "When choosing among routes such as sources, collaborators or projects, the chooser records its current criteria and includes at least one route picked because it could change them, an exploration move in the sense of {{explore_exploit}}. After the route, the criteria are recorded again and any change is noted.",
   "invariants": [
     "The choosing criteria are recorded before the route is taken.",
-    "At least one route is chosen for its potential to change the criteria.",
-    "The criteria are recorded again afterwards."
+    "At least one route is chosen for its potential to change the criteria, and that reason is recorded before the route is taken.",
+    "The criteria are recorded again afterwards.",
+    "Criteria set by another party stay in force until that party accepts a change."
   ],
   "failure_modes": [
     "Comfort routing: only routes that confirm the current criteria are chosen.",
-    "Novelty chase: routes are chosen for being different, and no change in criteria is ever recorded."
+    "Novelty chase: routes are chosen for being different, and no change in criteria is ever recorded.",
+    "Criteria are captured when a route shifts them in its own favour and the shift is adopted without review."
   ],
   "_meta": {
     "path": [
@@ -22,14 +24,22 @@
       "Edgehold",
       "Doubleloop"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Valueprobe#mh:SHA-256:7aa285f32033490cfd7b44a769d799505fb082dd30d2c90cd6685b651c5e84bf"
+    ],
+    "situations": [
+      "Maybe I should read something that could change what I look for in books.",
+      "A research agent picks one source likely to shift how it selects sources.",
+      "Every mentor I choose confirms the standards I already use to choose mentors."
+    ]
   },
-  "sema_id": "sema:Valueprobe#mh:SHA-256:7aa285f32033490cfd7b44a769d799505fb082dd30d2c90cd6685b651c5e84bf",
-  "sema_ref": "Valueprobe#7aa2",
-  "sema_stub": "7aa2",
+  "sema_id": "sema:Valueprobe#mh:SHA-256:9dc09045748314ead2a020f090a01cec8f3c6d5c2d1509b773bd4b6e01802d6b",
+  "sema_ref": "Valueprobe#9dc0",
+  "sema_stub": "9dc0",
   "dependencies": {
     "references": {
-      "explore_exploit": "sema:ExploreExploit#mh:SHA-256:218caa1bcd426b768ebb675c78bc12e55581367814b2b2397383bb3e3e4dcdbc"
+      "explore_exploit": "sema:ExploreExploit#mh:SHA-256:9d6f058436384dba1fd6742019bc8a82fcd2e4ea1bc042387b148403fddbcc66"
     }
   },
   "sema_layer": "Mind",

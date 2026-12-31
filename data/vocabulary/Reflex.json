@@ -1,27 +1,36 @@
 {
   "handle": "Reflex",
-  "mechanism": "Immediate Automatic Response: Stimulus S triggers response R without deliberation. Reflex arc hardcoded. Response latency minimal. No override possible once triggered. Used for safety-critical reactions. It bypasses the slow reasoning entirely, mapping stimulus directly to a pre-computed response.",
-  "gloss": "Hardcoded fast-path responses bypassing deliberation",
+  "mechanism": "Apply a pre-established mapping directly when the stimulus is recognized. A separate interlock may govern the resulting action.",
+  "gloss": "Trigger a fixed response without deliberation",
   "failure_modes": [
-    "Reflex Hijack: Adversary triggers reflex to override deliberate reasoning."
+    "A spurious, look-alike or planted stimulus selects the response and no judgment questions it."
   ],
   "invariants": [
-    "Stimulus-response mapping immutable at runtime."
+    "Stimulus-response mapping immutable at runtime.",
+    "Select the response for a matching stimulus without a deliberative step."
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:HeuristicSnap#mh:SHA-256:6f2b735d0b7733162773dd6f40559acbd482e1fdeebae179b2ed9cc61d2307a7"
+      "HeuristicSnap"
     ],
     "ring": 2,
     "path": [
-      "Mind",
-      "Strategy"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "supersedes": [
+      "sema:Reflex#mh:SHA-256:c1f28a51e99b52c8c0596e8b11ad307874780ab663847369e2333ee667e20893"
+    ],
+    "situations": [
+      "My hand jerks off the hot stove before I think about it.",
+      "The robot must stop instantly when a person enters, with no time for reasoning.",
+      "A lookalike sensor signal set off the automatic shutdown and nothing questioned it."
     ]
   },
-  "sema_id": "sema:Reflex#mh:SHA-256:c1f28a51e99b52c8c0596e8b11ad307874780ab663847369e2333ee667e20893",
-  "sema_ref": "Reflex#c1f2",
-  "sema_stub": "c1f2",
-  "sema_layer": "Mind",
-  "sema_category": "Strategy"
+  "sema_id": "sema:Reflex#mh:SHA-256:d2e0527c37cf528439828ce08705d901632a8003d589fb537aad8f548a0628e8",
+  "sema_ref": "Reflex#d2e0",
+  "sema_stub": "d2e0",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

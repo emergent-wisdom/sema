@@ -32,13 +32,13 @@
   "mechanism": "A directed graph of {{step}}s in which completion or output from one {{solver}} can enable another. It defines the operation topology required to pursue a complex objective and can express branching, parallelism, conditional logic, or declared recursion. An edge may carry a typed {{artifact}} with an {{accept_spec}}, and a step may bind one or more {{role}}s without instantiating performers. Edge payloads, acceptance policy, and role bindings remain optional unless a descendant requires them.",
   "gloss": "Directed graph of operations",
   "failure_modes": [
-    "Unresolved Cycle: A dependency cycle has no declared recursion or daemon semantics and prevents progress.",
+    "A cycle with no initial activation stalls. A cycle without a declared stopping or continuation rule can run indefinitely.",
     "Cascade Failure: One node failure propagates to all dependents.",
-    "Orphan Output: A node produces artifacts that no downstream node consumes."
+    "An output required by a later step has no route to that step."
   ],
   "invariants": [
-    "Causality: Step B cannot start before Step A's prerequisites are met.",
-    "Cycle Declaration: A dependency cycle is permitted only when its recursion or daemon semantics are explicit; otherwise dependencies are acyclic.",
+    "A step may start only when its applicable incoming prerequisites have been met for this activation. A prerequisite edge with a declared {{accept_spec}} is met only when its {{artifact}} passes that specification.",
+    "A dependency cycle is permitted only when the graph declares how its first pass starts and either when it stops or that it runs indefinitely. Otherwise dependencies are acyclic.",
     "Declared Edge Data: When an edge carries data, it names a typed {{artifact}} rather than untyped raw data.",
     "Binding Separation: Any declared role binding names one or more {{role}}s without instantiating performers."
   ],
@@ -50,25 +50,31 @@
       "sema:Workflow#mh:SHA-256:c08269a947e9c4b5dc11979a504aa791196de2cea81245bfb45ede8c781a2586",
       "sema:Workflow#mh:SHA-256:e8ce5c15c37d26e79c0bcb73685b7bee68e9cbe85dae3a0ce0002bb64439e728",
       "sema:Workflow#mh:SHA-256:2b8a81eecc3c3656b624d8cbe2b8b2bbf115b1d045d1b98b277f24a7e94ebdf1",
-      "sema:Workflow#mh:SHA-256:092d027e1770222c8e2420fd7c893f6b0b1ea34042bc9283bce826925e12d3a2"
+      "sema:Workflow#mh:SHA-256:092d027e1770222c8e2420fd7c893f6b0b1ea34042bc9283bce826925e12d3a2",
+      "sema:Workflow#mh:SHA-256:808de72d3285e4ac086b85bfe4ba028ad2904b4088f7a22b60259ff8d8ffe057"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Data Structures"
+    ],
+    "situations": [
+      "Which wedding tasks can happen in parallel, and which must wait for the venue booking?",
+      "Each agent's output feeds the next step, with branches, parallel work and acceptance checks between them.",
+      "The final step is stuck waiting for a file that no earlier step sends it."
     ]
   },
-  "sema_id": "sema:Workflow#mh:SHA-256:808de72d3285e4ac086b85bfe4ba028ad2904b4088f7a22b60259ff8d8ffe057",
-  "sema_ref": "Workflow#808d",
-  "sema_stub": "808d",
+  "sema_id": "sema:Workflow#mh:SHA-256:ec30ba293cec7f94268574de5e7c289012ee970c33fded4810bb3329ef5d1fdb",
+  "sema_ref": "Workflow#ec30",
+  "sema_stub": "ec30",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
-      "role": "sema:Role#mh:SHA-256:262ab6d2c03de5beab24c98cb3168948a3bb043a6a81b68237ab53919d153999",
-      "solver": "sema:Solver#mh:SHA-256:a4478611882cced1b069f8dc551d401c74b35cefe02ed67d37d1aa135e19825b",
-      "step": "sema:Step#mh:SHA-256:fa207e6f70e14a67e3baa7e4ad4df9ece59ba4d07083fbbcc992332959e1520a"
+      "role": "sema:Role#mh:SHA-256:41a777ce7cea2fae492cce92e0a509f9d0335017e758959a5ec26d5c94b927b4",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "step": "sema:Step#mh:SHA-256:1b8b22dd665cf47a750de51d8017469ea0a7a2ecdd69e2868ea6aed7352fd5b5"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Data Structures"
 }

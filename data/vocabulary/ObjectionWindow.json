@@ -1,0 +1,48 @@
+{
+  "handle": "ObjectionWindow",
+  "gloss": "Let an announced action proceed under a prior rule when the objection period ends without a valid objection outstanding",
+  "mechanism": "Those with authority agree in advance which actions can proceed without replies. The rule identifies proposers and those entitled to object, what makes notice effective, the waiting period, how objections count and who resolves disputes. It defines the scope and lifetime of any grant. Check coverage and give notice of the exact action and actor. Wait the full period. Check the objection record through close. If all conditions hold, the rule supplies {{permission}} only for that action and actor within its stated limits.",
+  "invariants": [
+    "Start the period only on effective notice. Count only time during which the agreed route works for everyone entitled to object.",
+    "Before granting permission, account for every objection received through the agreed route by the deadline, including any read later. An outstanding valid objection or an unresolved one blocks the grant.",
+    "Establish authority and coverage at notice and close. Count earlier and pending actions toward any applicable cumulative limit. Withhold permission on any failed or uncertain condition, including receipt, timing or eligibility.",
+    "Confirm the grant is current at use under the agreed terms, including any withdrawal. Hold remaining action if a missed timely objection or a change in authority casts doubt on the grant.",
+    "A change to the announced action or actor requires a fresh scope check, notice and full period.",
+    "Any separate requirement for explicit approval still applies.",
+    "Record a missing reply as missing. Never count it as assent."
+  ],
+  "failure_modes": [
+    "A proposer emails a deadline and treats the absence of replies as permission despite having no prior authority to do so.",
+    "The notice channel works while the only channel for objections is down.",
+    "An objection arrived in time but was still in a queue when the proposer acted.",
+    "Several small actions each qualify even though together they exceed the delegated limit."
+  ],
+  "_meta": {
+    "path": [
+      "Society",
+      "Protocols"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "related": [
+      "Silencevote",
+      "LazyConsensus"
+    ],
+    "minted": "2026-12-22T06:30:21+00:00",
+    "situations": [
+      "Our rule lets us proceed if nobody objects in time. Has the deadline passed?",
+      "A standing rule lets an agent archive files after notice. Has the objection period run?",
+      "The objection arrived on time but the organizer only read it after the deadline."
+    ]
+  },
+  "sema_id": "sema:ObjectionWindow#mh:SHA-256:77fa54914b9c2f7f77af497c4f936ec42afe932c40ed23d840cf570ffad4e14c",
+  "sema_ref": "ObjectionWindow#77fa",
+  "sema_stub": "77fa",
+  "dependencies": {
+    "references": {
+      "permission": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d"
+    }
+  },
+  "sema_layer": "Society",
+  "sema_category": "Protocols"
+}

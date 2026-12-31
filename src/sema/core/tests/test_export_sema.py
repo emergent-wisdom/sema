@@ -1,6 +1,8 @@
 """Tests for the vocabulary export script."""
 
 import importlib.util
+import json
+from collections import Counter
 from pathlib import Path
 
 
@@ -43,6 +45,32 @@ def test_exporter_prioritizes_checkout_source():
     assert Path(export_sema.sys.path[0]).resolve() == repo_root / "src"
     assert Path(export_sema.generate_sema_hash.__code__.co_filename).resolve() == (
         repo_root / "src" / "sema" / "core" / "hashing.py"
+    )
+
+
+def test_packaged_graph_preserves_every_definition_and_typed_binding():
+    data = Path(__file__).resolve().parents[4] / "data"
+    graph = json.loads((data / "graph.json").read_bytes())
+    cards = {p.stem: json.loads(p.read_bytes()) for p in (data / "vocabulary").glob("*.json")}
+    ids = {node["id"]: node["sema_id"] for node in graph["nodes"]}
+    assert len(ids) == len(graph["nodes"]) == graph["stats"]["node_count"]
+    assert ids == {h: card["sema_id"] for h, card in cards.items()}
+    expected = Counter(
+        (h, relation, alias, target)
+        for h, card in cards.items()
+        for relation, links in card.get("dependencies", {}).items()
+        for alias, target in links.items()
+    )
+    expected.update(
+        (h, "extends", "extends", card["extends"]) for h, card in cards.items() if "extends" in card
+    )
+    assert graph["stats"]["edge_count"] == len(graph["edges"])
+    assert (
+        Counter(
+            (edge["source"], edge["relation"], edge["key"], ids[edge["target"]])
+            for edge in graph["edges"]
+        )
+        == expected
     )
 
 

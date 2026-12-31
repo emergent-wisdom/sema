@@ -1,20 +1,20 @@
 {
   "handle": "EventReact",
-  "mechanism": "Event-Driven Response: {{agent}} subscribes to event types. Events queued by priority. Handler invoked per event. Handler execution atomic. Unhandled events logged or escalated. It implements the reactive loop, often triggering a {{re_act}} cycle upon signal reception.",
+  "mechanism": "An {{agent}} subscribes to event types and queues arrivals by priority. Dispatch a matching handler, which may trigger {{re_act}}. Log or escalate events that cannot be handled.",
   "gloss": "Responding to external triggers rather than polling",
   "failure_modes": [
     "Event Storm: Cascade of events overwhelms handler capacity, causing dropped or delayed responses."
   ],
   "invariants": [
-    "Handler matches event type",
-    "Response latency < Max_Latency"
+    "Execute only a matching handler and commit its event update atomically within the declared scope.",
+    "Elapsed time from receipt through handling, logging or escalation is strictly below max_latency."
   ],
   "preconditions": [
     "Event listener active",
     "Trigger event occurs"
   ],
   "postconditions": [
-    "Handler executed"
+    "Each received event has a matching completed handler or an explicit log or escalation for non-handling."
   ],
   "_meta": {
     "tier": 1,
@@ -24,22 +24,36 @@
       "sema:EventReact#mh:SHA-256:a0ef747d97aabc453629d237c4d625d02c26d22515a3f958c1ab261c156a3b56",
       "sema:EventReact#mh:SHA-256:d2e17a1a86ecdfab6743565083d7b92c41df3bc9515560ee73dba34b2a62bedd",
       "sema:EventReact#mh:SHA-256:6f43ed9daa820d62cf2701cd394d4853d5a9d0e527270d11edd8748d624e27a5",
-      "sema:EventReact#mh:SHA-256:f71a4aacd1cedf16a425dea52ea0e712de4617c7d527798e5cd1d0aabf678d17"
+      "sema:EventReact#mh:SHA-256:f71a4aacd1cedf16a425dea52ea0e712de4617c7d527798e5cd1d0aabf678d17",
+      "sema:EventReact#mh:SHA-256:4bad4fe25039564ac25139829244df5133e31cb65e5bd50ddbc953cad0082eb9"
     ],
     "path": [
-      "Mind",
-      "Strategy"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "situations": [
+      "I keep checking the oven when a timer could simply alert me.",
+      "The agent wastes calls asking for new orders instead of waking when one arrives.",
+      "A burst of webhook notifications flooded the handlers and urgent alerts were answered late."
     ]
   },
-  "sema_id": "sema:EventReact#mh:SHA-256:4bad4fe25039564ac25139829244df5133e31cb65e5bd50ddbc953cad0082eb9",
-  "sema_ref": "EventReact#4bad",
-  "sema_stub": "4bad",
+  "sema_id": "sema:EventReact#mh:SHA-256:870f7e363c731c7650ba205b500a536310e1a25e1dc72dd48a0c49ce1e2b5d0c",
+  "sema_ref": "EventReact#870f",
+  "sema_stub": "870f",
+  "parameters": [
+    {
+      "name": "max_latency",
+      "type": "Duration",
+      "range": "positive durations",
+      "description": "Exclusive upper bound from event receipt to disposition."
+    }
+  ],
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "re_act": "sema:ReAct#mh:SHA-256:3361fd75537995da1d70c0f60b9b8bd01c44bad9e2596a81fa059b7c6c3fba83"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "re_act": "sema:ReAct#mh:SHA-256:22fb719e8f658bff220f5917972bc90f45da6d60da79ebddd2bfa69805077959"
     }
   },
-  "sema_layer": "Mind",
-  "sema_category": "Strategy"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

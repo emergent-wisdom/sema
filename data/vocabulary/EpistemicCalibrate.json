@@ -1,46 +1,53 @@
 {
   "handle": "EpistemicCalibrate",
-  "mechanism": "Enforces a {{decay}} function on confidence as the prediction horizon increases. Unlike human intuition which maintains high confidence to signal status, this pattern forces the agent's reported certainty to degrade as the horizon (T) lengthens, down to a declared floor and absent a reset event.",
-  "gloss": "Structural confidence degradation",
+  "mechanism": "Apply {{decay}} to reported confidence as the prediction horizon increases. Stop at floor unless a declared reset event changes the starting confidence. Preserve the probability reserve throughout.",
+  "gloss": "Lower reported confidence as the forecast horizon lengthens and hold back probability for the unmodeled",
   "failure_modes": [
     "Paralysis: confidence reaches `floor` so early that no horizon supports action.",
     "Reset abuse: frequent reset events restore confidence faster than the horizon erodes it, which defeats the decay."
   ],
   "invariants": [
-    "Confidence at T+1 is below confidence at T, absent a reset event.",
-    "Confidence never falls below `floor`.",
-    "Reserves `unmodeled_mass` of the probability for events the model does not represent."
+    "Absent a reset, confidence strictly decreases above floor as the horizon lengthens and stays at floor once reached.",
+    "Decay stops at the floor or at a lower starting confidence. A value already below the floor stays where it is unless evidence supports a reset.",
+    "At every horizon and after any reset, `unmodeled_mass` of the probability stays reserved for events the model does not represent. Confidence never exceeds one minus that share.",
+    "A reset requires new evidence about the prediction."
   ],
   "preconditions": [
     "Base prediction available"
   ],
   "postconditions": [
-    "Confidence score adjusted downward"
+    "Report the adjusted confidence, any reset event and the evidence for it. Do not present the decay as proof of calibration."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:ConfidenceCalibrate#mh:SHA-256:5cf79b805014b4108d7d00bdf0fb6cd7ea9f3da94535d4dbe33c8c278c5cb7b5"
+      "ConfidenceCalibrate"
     ],
     "ring": 2,
     "supersedes": [
       "sema:EpistemicCalibrate#mh:SHA-256:606941a7d67ed0f304f44966e00550480d1ff04f64c8196cf6fe15185a9ef437",
-      "sema:EpistemicCalibrate#mh:SHA-256:a9024e32f3f2d5b1ff0e5bf7361b951acacdc7a359afc8c4ad5823b59738cf65"
+      "sema:EpistemicCalibrate#mh:SHA-256:a9024e32f3f2d5b1ff0e5bf7361b951acacdc7a359afc8c4ad5823b59738cf65",
+      "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "I'm fairly sure about tomorrow's weather, but much less sure about the wedding in three weeks.",
+      "The forecasting agent reports ninety percent confidence for next week and for five years out.",
+      "Our ten-year plan left no probability for surprises nobody had thought of."
     ]
   },
-  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:4d4c4a79c03f1ed0c946e0e21fd76efccf7a5d9fb688f2bb59ab6065e8b1573a",
-  "sema_ref": "EpistemicCalibrate#4d4c",
-  "sema_stub": "4d4c",
+  "sema_id": "sema:EpistemicCalibrate#mh:SHA-256:9d789119ce369f290eb1086df70a2a1e8e50cb4143032a7b686b7415bbae3f2c",
+  "sema_ref": "EpistemicCalibrate#9d78",
+  "sema_stub": "9d78",
   "parameters": [
     {
       "name": "floor",
       "type": "Probability",
       "range": "(0.0, 0.5)",
-      "description": "Confidence level decay may approach but not cross."
+      "description": "Stop decaying at this level. Leave any lower starting confidence unchanged."
     },
     {
       "name": "unmodeled_mass",
@@ -51,7 +58,7 @@
   ],
   "dependencies": {
     "references": {
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a"
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5"
     }
   },
   "sema_layer": "Mind",

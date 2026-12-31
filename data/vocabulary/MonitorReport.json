@@ -13,24 +13,39 @@
       "Primitives"
     ],
     "supersedes": [
-      "sema:MonitorReport#mh:SHA-256:e239e925f7a7aea755f1f1ee2c2b97245ef628ca9647726fc8995ee6e96afa0b"
+      "sema:MonitorReport#mh:SHA-256:e239e925f7a7aea755f1f1ee2c2b97245ef628ca9647726fc8995ee6e96afa0b",
+      "sema:MonitorReport#mh:SHA-256:ef8eb14dc742f1f936915d8d17899e35cb0a400968f7e8c6a150a84fe35422f3"
+    ],
+    "situations": [
+      "The new heating system is running. Did it deliver everything we agreed it would?",
+      "After release, which acceptance criteria do the live metrics confirm, and which went unchecked?",
+      "The launch summary says no problems but never lists what was actually measured."
     ]
   },
-  "sema_id": "sema:MonitorReport#mh:SHA-256:ef8eb14dc742f1f936915d8d17899e35cb0a400968f7e8c6a150a84fe35422f3",
-  "sema_ref": "MonitorReport#ef8e",
-  "sema_stub": "ef8e",
+  "sema_id": "sema:MonitorReport#mh:SHA-256:ff45f8feab15f3f12d76b2d227f028b6cdf2d1e7d26b4f20af271676424b1b57",
+  "sema_ref": "MonitorReport#ff45",
+  "sema_stub": "ff45",
   "data_schema": {
     "type": "object",
     "required": [
       "manifest_ref",
+      "observation_period",
       "metrics",
       "definition_of_done",
-      "deviation"
+      "deviation",
+      "checked_criteria",
+      "unchecked_criteria"
     ],
     "properties": {
       "manifest_ref": {
         "type": "string",
-        "description": "Reference to RolloutManifest"
+        "description": "Reference to RolloutManifest",
+        "pattern": "\\S"
+      },
+      "observation_period": {
+        "type": "string",
+        "description": "The time or interval the metrics cover",
+        "pattern": "\\S"
       },
       "metrics": {
         "type": "object",
@@ -38,18 +53,37 @@
       },
       "definition_of_done": {
         "type": "object",
-        "description": "Expected success criteria"
+        "description": "Expected success criteria, with any set or changed after the metrics were seen marked as such",
+        "minProperties": 1
       },
       "deviation": {
         "type": "object",
         "description": "Difference from expected state"
+      },
+      "checked_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true,
+        "description": "Criteria compared with the observed metrics"
+      },
+      "unchecked_criteria": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "uniqueItems": true,
+        "description": "Criteria in the definition of done that were not compared with an observation"
       }
     }
   },
   "invariants": [
-    "Names the {{rollout_manifest}} whose deployment it reports on.",
-    "Carries the definition of done it compared against; a report with no criterion compares nothing.",
-    "States the deviation from expected state, empty if there is none."
+    "Names the {{rollout_manifest}} whose deployment it reports on and the period its metrics cover.",
+    "Place every criterion in the definition of done in exactly one of the checked and unchecked lists. Mark any criterion set or changed after the metrics were seen.",
+    "State observed deviations. An empty deviation record supports full agreement only when every required criterion was checked."
   ],
   "failure_modes": [
     "Criterion drift: the definition of done is rewritten after the metrics arrive, so the comparison always passes.",
@@ -57,7 +91,7 @@
   ],
   "dependencies": {
     "references": {
-      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:248df60c0a8d3d0e73d0dc29ee287c233c5761d610af135bc3baf96e1e556e10"
+      "rollout_manifest": "sema:RolloutManifest#mh:SHA-256:1dfa11c9da651c548a970abf30b7ef79b6453cb7f012075853391e792edc7fcc"
     }
   },
   "sema_layer": "Infrastructure",

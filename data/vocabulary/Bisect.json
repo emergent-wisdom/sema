@@ -1,31 +1,39 @@
 {
   "handle": "Bisect",
-  "mechanism": "Binary Partition: Define the possibility space. Find a question that splits space roughly in half. Ask it. Discard eliminated half. Repeat on remaining half. O(log n) questions to isolate answer. Requires ordered or divisible domain. Often underpins the execution of {{recursive_root_cause}}.",
+  "mechanism": "Partition a finite candidate set with a binary question, aiming for equal parts. Keep the part consistent with the answer and repeat until one candidate remains or no valid split is available. Balanced splits give logarithmic search and can help {{recursive_root_cause}}.",
   "gloss": "Logarithmic search via binary splitting",
   "failure_modes": [
-    "False Negative: Discarding the half that actually contained the answer because the splitting question was flawed."
+    "A faulty question or answer eliminates the true target.",
+    "No starting candidate is the target, and the last one left is reported as the answer.",
+    "Several candidates are targets, and the one found is reported as the only one."
   ],
   "invariants": [
-    "Each question eliminates \u226540% of remaining space."
+    "Each applied split keeps a nonempty proper subset consistent with the answer and preserves every still-possible target."
   ],
   "_meta": {
     "tier": 2,
     "ring": 2,
     "supersedes": [
       "sema:Bisect#mh:SHA-256:88b3085fd8a158f3fa253cbc18eb121c6ea858a1b0fd8045fd4452ae00a81901",
-      "sema:Bisect#mh:SHA-256:419f063fbfe7ac5ecab0b0097fb72b2884685ad6c6fda01a7920be71b69cc8f8"
+      "sema:Bisect#mh:SHA-256:419f063fbfe7ac5ecab0b0097fb72b2884685ad6c6fda01a7920be71b69cc8f8",
+      "sema:Bisect#mh:SHA-256:88a2cebffb3f547904dcaceac95dd302480fe8d45db8b6788eb3e4f04958a8ca"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "One bulb in a long string is dead, and testing half at a time is faster.",
+      "Which of these thousand commits introduced the bug, without checking every one?",
+      "A flaky test gave a wrong answer and ruled out the half containing the culprit."
     ]
   },
-  "sema_id": "sema:Bisect#mh:SHA-256:88a2cebffb3f547904dcaceac95dd302480fe8d45db8b6788eb3e4f04958a8ca",
-  "sema_ref": "Bisect#88a2",
-  "sema_stub": "88a2",
+  "sema_id": "sema:Bisect#mh:SHA-256:2b19caa871142ec09023a3889812aafe8b3baa947294cf9ac8c6c6fb9349b4b4",
+  "sema_ref": "Bisect#2b19",
+  "sema_stub": "2b19",
   "dependencies": {
     "references": {
-      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:f132a6796ffbbddea29f4fe56ff3f81442c99390999348154b6f4ee146be4ae6"
+      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710"
     }
   },
   "sema_layer": "Mind",

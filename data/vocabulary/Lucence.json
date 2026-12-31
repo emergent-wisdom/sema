@@ -20,17 +20,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Translate#31ed",
-      "Summary#105b"
+      "Translate",
+      "Summary"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Lucence#mh:SHA-256:b83de4598a7c11db4d05001f0a9f63a3e67edc615df2788b4d58dfa7353821a8"
+    ],
+    "situations": [
+      "How can I explain my diagnosis to my mother without dropping the crucial nuances?",
+      "An agent must simplify a contract for a client while preserving every distinction that matters.",
+      "The plain-language version reads beautifully because the difficult exception was quietly removed."
+    ]
   },
-  "sema_id": "sema:Lucence#mh:SHA-256:b83de4598a7c11db4d05001f0a9f63a3e67edc615df2788b4d58dfa7353821a8",
-  "sema_ref": "Lucence#b83d",
-  "sema_stub": "b83d",
+  "sema_id": "sema:Lucence#mh:SHA-256:07ed70ffe1ae801f5ebbeb87483fac93489cb637c623f7520244fb605635d918",
+  "sema_ref": "Lucence#07ed",
+  "sema_stub": "07ed",
   "dependencies": {
     "references": {
-      "summarize": "sema:Summarize#mh:SHA-256:98dbf6e131bc82331b818b0b8fe816580020629f334d12e7c4c51b3f93c1c2d5"
+      "summarize": "sema:Summarize#mh:SHA-256:387d6f954c5b67cd828cff831c0aafd726bfd6988af5ada2ec60c7a2473e9409"
     }
   },
   "sema_layer": "Mind",

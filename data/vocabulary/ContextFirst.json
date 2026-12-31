@@ -1,13 +1,14 @@
 {
   "handle": "ContextFirst",
-  "mechanism": "{{prioritize}} the {{context}}. Before generating tokens or taking action, {{agent}} MUST execute a Read operation (e.g., graph_skeleton, search) on the shared state. Blind action is forbidden. It is a mandate for {{solver_node}} to execute a {{warmup}} or read-cycle before attempting any write-action.",
+  "mechanism": "Before an {{agent}} acts on shared {{state}}, read the relevant {{context}} under the applicable freshness policy. A {{solver_node}} can use {{warmup}} or a scoped refresh. A cached read must meet the same policy.",
   "gloss": "Load state before acting",
   "failure_modes": [
     "{{context}} Blindness: {{agent}} acts on stale cached data.",
     "Hallucinated {{state}}: {{agent}} guesses the state instead of looking it up."
   ],
   "invariants": [
-    "Read-Before-Write: Action timestamp > Context_Refresh timestamp."
+    "Complete a read of the target scope before the dependent action.",
+    "At action time the read meets the declared freshness requirement."
   ],
   "_meta": {
     "tier": 1,
@@ -18,27 +19,29 @@
       "sema:ContextFirst#mh:SHA-256:75505829fde04a5838eecbcc83757f2e96bdd064f0aab6eabeccc6e69ce2725a",
       "sema:ContextFirst#mh:SHA-256:a0b6432a809a0c73841202d1802a83018f3db9d5938893415218a383ce151d6a",
       "sema:ContextFirst#mh:SHA-256:9b48f9c973c2cac1a00e7f2d23a97f43e6df3a35caf90294856114633a7a596e",
-      "sema:ContextFirst#mh:SHA-256:76b5d12c19215ed42206f9fb6e2fac0e8a6b820f7d159bcc6a8b32aa9892cafa"
+      "sema:ContextFirst#mh:SHA-256:76b5d12c19215ed42206f9fb6e2fac0e8a6b820f7d159bcc6a8b32aa9892cafa",
+      "sema:ContextFirst#mh:SHA-256:f157ec66ccb7e55eabe7179aeefb0dc4b36bc45e3bbea3073e50d97dab86138b"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Did anyone change the shared calendar since I last checked whether the room was free?",
+      "The coding agent edited a file without reading its current contents.",
+      "It relied on yesterday's cached stock count and sold items we no longer have."
     ]
   },
-  "sema_id": "sema:ContextFirst#mh:SHA-256:f157ec66ccb7e55eabe7179aeefb0dc4b36bc45e3bbea3073e50d97dab86138b",
-  "sema_ref": "ContextFirst#f157",
-  "sema_stub": "f157",
-  "signature": [
-    "Prioritize(Context)"
-  ],
+  "sema_id": "sema:ContextFirst#mh:SHA-256:b76c7ca19ee4bb0c57229510aaf809074b6bb9dc0cb3642d7ab1dd2369bf382c",
+  "sema_ref": "ContextFirst#b76c",
+  "sema_stub": "b76c",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "prioritize": "sema:Prioritize#mh:SHA-256:99f0603f8984f4c94d02384248966603cf86d9ccf95ea62a7c481c3eccb694fd",
-      "solver_node": "sema:SolverNode#mh:SHA-256:f895214a9b07066f4043d55d3b260e8a788bda0150b9d8fda20eafa91b846116",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "warmup": "sema:Warmup#mh:SHA-256:ed16f499e655d6d252a2bae39a8cc87ec8497426107905501920ac47644be9ef"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793",
+      "solver_node": "sema:SolverNode#mh:SHA-256:3d60d3ea7b17655e1faf70cb15099a9f1c8bb2b0164e62e1adf5a1a31e475e2c",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "warmup": "sema:Warmup#mh:SHA-256:003df580336640c75c51c4986cabba546c172fad4d0a81847bf8c6c1427c8359"
     }
   },
   "sema_layer": "Mind",

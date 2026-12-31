@@ -26,7 +26,7 @@
       }
     }
   },
-  "mechanism": "Ordered execution: A then B. Output of A available to B.",
+  "mechanism": "Execute steps in the declared order. Each step finishes before its successor starts, and its outputs are available to later steps.",
   "gloss": "Sequential ordering",
   "_meta": {
     "tier": 1,
@@ -34,11 +34,19 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a"
+    ],
+    "situations": [
+      "The primer has to dry before the paint goes on.",
+      "The summary stage needs the extraction stage's finished output before it can begin.",
+      "The second job started before the first had finished and read missing data."
     ]
   },
-  "sema_id": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a",
-  "sema_ref": "Sequence#0cae",
-  "sema_stub": "0cae",
+  "sema_id": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656",
+  "sema_ref": "Sequence#b6a3",
+  "sema_stub": "b6a3",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

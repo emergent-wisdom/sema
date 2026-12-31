@@ -1,0 +1,534 @@
+#![dialect(Rust)]
+
+// Identity over Sema v3 export data. Hashes of JSON children are lowercase
+// hex inside cards. Vocabulary roots use raw digest bytes instead.
+use crate::json::Value;
+
+// Portable SHA-256 compression adapted from the 0BSD implementation in
+// anthropics/rattle, antt/third_party/xz/crates/antt-bytes/src/hash.rs
+// (Wei Dai, Lasse Collin and Anthropic). FIPS 180-4, section 6.2.2.
+// This one-shot version handles public content only.
+const K: [u32; 64] = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+const H0: [u32; 8] = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+];
+
+fn digest(data: &[u8]) -> [u8; 32] {
+    let mut padded = data.to_vec();
+    padded.push(0x80);
+    while padded.len() % 64 != 56 {
+        padded.push(0);
+    }
+    padded.extend_from_slice(&((data.len() as u64) * 8).to_be_bytes());
+
+    let mut state = H0;
+    for block in padded.chunks(64) {
+        let mut words = [0u32; 64];
+        for i in 0..16 {
+            let j = 4 * i;
+            words[i] = u32::from_be_bytes([block[j], block[j + 1], block[j + 2], block[j + 3]]);
+        }
+        for i in 16..64 {
+            let x = words[i - 15];
+            let y = words[i - 2];
+            let s0 = x.rotate_right(7) ^ x.rotate_right(18) ^ (x >> 3);
+            let s1 = y.rotate_right(17) ^ y.rotate_right(19) ^ (y >> 10);
+            words[i] = words[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(words[i - 7])
+                .wrapping_add(s1);
+        }
+
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut h] = state;
+        for i in 0..64 {
+            let big1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let t1 = h
+                .wrapping_add(big1)
+                .wrapping_add(g ^ (e & (f ^ g)))
+                .wrapping_add(K[i])
+                .wrapping_add(words[i]);
+            let big0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let t2 = big0.wrapping_add((a & b) ^ (c & (a ^ b)));
+            h = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(t1);
+            d = c;
+            c = b;
+            b = a;
+            a = t1.wrapping_add(t2);
+        }
+        let delta = [a, b, c, d, e, f, g, h];
+        for i in 0..8 {
+            state[i] = state[i].wrapping_add(delta[i]);
+        }
+    }
+
+    let mut result = [0u8; 32];
+    for i in 0..8 {
+        result[i * 4..i * 4 + 4].copy_from_slice(&state[i].to_be_bytes());
+    }
+    result
+}
+
+pub fn hex(bytes: &[u8]) -> String {
+    let digits = b"0123456789abcdef";
+    let mut out = String::new();
+    for &byte in bytes {
+        out.push(digits[(byte >> 4) as usize] as char);
+        out.push(digits[(byte & 15) as usize] as char);
+    }
+    out
+}
+
+pub fn sha256(bytes: &[u8]) -> String {
+    hex(&digest(bytes))
+}
+
+mod unicode_data;
+
+// Tables store the search key in the high bits and nonzero data below.
+fn lookup(table: &[u64], key: u64, bits: u32) -> u64 {
+    let mut lo = 0;
+    let mut hi = table.len();
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        let found = table[mid] >> bits;
+        if found < key {
+            lo = mid + 1;
+        } else if found > key {
+            hi = mid;
+        } else {
+            return table[mid] & ((1u64 << bits) - 1);
+        }
+    }
+    0
+}
+
+// Unicode canonical decomposition. Hangul syllables are represented by
+// 19 leading consonants, 21 vowels and 28 possible endings (including none).
+fn decompose(cp: u32, parts: &mut Vec<(u8, u32)>) {
+    if cp < 128 {
+        parts.push((0, cp));
+    } else if cp >= 0xac00 && cp <= 0xd7a3 {
+        let offset = cp - 0xac00;
+        parts.push((0, 0x1100 + offset / 588));
+        parts.push((0, 0x1161 + (offset % 588) / 28));
+        if offset % 28 != 0 {
+            parts.push((0, 0x11a7 + offset % 28));
+        }
+    } else {
+        let mapping = lookup(unicode_data::DECOMPOSITION, cp as u64, 42);
+        if mapping == 0 {
+            let class = lookup(unicode_data::COMBINING_CLASS, cp as u64, 8);
+            parts.push((class as u8, cp));
+        } else {
+            decompose((mapping >> 21) as u32, parts);
+            let second = (mapping & 0x1fffff) as u32;
+            if second != 0 {
+                decompose(second, parts);
+            }
+        }
+    }
+}
+
+fn composite(left: u32, right: u32) -> u32 {
+    if right < 128 {
+        return 0;
+    }
+    if left >= 0x1100 && left <= 0x1112 && right >= 0x1161 && right <= 0x1175 {
+        return 0xac00 + (left - 0x1100) * 588 + (right - 0x1161) * 28;
+    }
+    if left >= 0xac00
+        && left <= 0xd7a3
+        && (left - 0xac00) % 28 == 0
+        && right >= 0x11a8
+        && right <= 0x11c2
+    {
+        return left + (right - 0x11a7);
+    }
+    let key = ((left as u64) << 21) | right as u64;
+    lookup(unicode_data::COMPOSITION, key, 21) as u32
+}
+
+fn nfc(text: &str) -> Option<String> {
+    let mut parts = Vec::new();
+    for ch in text.chars() {
+        decompose(ch as u32, &mut parts);
+    }
+    // Stable ordering of each non-starter run, including any leading marks.
+    let mut start = 0;
+    while start < parts.len() {
+        let mut end = start;
+        while end < parts.len() && parts[end].0 != 0 {
+            end += 1;
+        }
+        if end > start + 1 {
+            parts[start..end].sort_by_key(|part| part.0);
+        }
+        start = end + 1;
+    }
+
+    // Only intervening marks of lower class permit further composition.
+    let mut output: Vec<u32> = Vec::new();
+    let mut starter = None;
+    let mut previous = 0u8;
+    for (class, cp) in parts {
+        if let Some(position) = starter {
+            if previous == 0 || previous < class {
+                let merged = composite(output[position], cp);
+                if merged != 0 {
+                    output[position] = merged;
+                    continue;
+                }
+            }
+        }
+        if class == 0 {
+            starter = Some(output.len());
+        }
+        output.push(cp);
+        previous = class;
+    }
+    let mut out = String::new();
+    for cp in output {
+        out.push(char::from_u32(cp)?);
+    }
+    Some(out)
+}
+
+pub fn normalized(text: &str) -> Option<String> {
+    let composed = if text.is_ascii() {
+        None
+    } else {
+        Some(nfc(text)?)
+    };
+    let input = match &composed {
+        Some(s) => s.as_str(),
+        None => text,
+    };
+    let mut out = String::new();
+    let mut space = false;
+    for ch in input.chars() {
+        let n = ch as u32;
+        // Exact whitespace repertoire from Sema. Collapse interior runs only.
+        if (n >= 9 && n <= 13)
+            || (n >= 28 && n <= 32)
+            || n == 0x85
+            || n == 0xa0
+            || n == 0x1680
+            || (n >= 0x2000 && n <= 0x200a)
+            || n == 0x2028
+            || n == 0x2029
+            || n == 0x202f
+            || n == 0x205f
+            || n == 0x3000
+        {
+            space = !out.is_empty();
+            continue;
+        }
+        if space {
+            out.push(' ');
+            space = false;
+        }
+        out.push(ch);
+    }
+    Some(out)
+}
+
+// The parser supplies strict JSON tokens. Integers keep their full precision,
+// while real tokens are finite binary64 values, including signed zero.
+fn number(text: &str) -> Option<String> {
+    if text == "-0" {
+        return Some("0".to_string());
+    }
+    if !text.contains('.') && !text.contains('e') && !text.contains('E') {
+        return Some(text.to_string());
+    }
+    let value = text.parse::<f64>().ok()?;
+    if !value.is_finite() {
+        return None;
+    }
+
+    // Rattle Debug supplies the shortest digit count and Python's fixed
+    // notation window [-4, 15]. At halfway cases its last digit can differ
+    // from Python's ties-to-even result. Round at that exact precision and
+    // keep the original spelling if the nearest decimal fails to round-trip.
+    let shortest = format!("{:?}", value);
+    let (mantissa, scientific) = match shortest.as_str().split_once('e') {
+        Some((m, _)) => (m, true),
+        None => (shortest.as_str(), false),
+    };
+    let places = mantissa
+        .split_once('.')
+        .map(|parts| parts.1.len())
+        .unwrap_or(0);
+    let nearest = if scientific {
+        format!("{:.*e}", places, value)
+    } else {
+        format!("{:.*}", places, value)
+    };
+    let spelling = if nearest == shortest || nearest.as_str().parse::<f64>().ok()? == value {
+        nearest
+    } else {
+        shortest
+    };
+    if let Some((significand, exponent)) = spelling.as_str().split_once('e') {
+        let mut result = significand.to_string();
+        result.push('e');
+        let digits = if let Some(rest) = exponent.strip_prefix('-') {
+            result.push('-');
+            rest
+        } else {
+            result.push('+');
+            exponent.strip_prefix('+').unwrap_or(exponent)
+        };
+        if digits.len() < 2 {
+            result.push('0');
+        }
+        result.push_str(digits);
+        return Some(result);
+    }
+    Some(spelling)
+}
+
+fn tagged(tag: &str, text: &str) -> String {
+    let mut data = tag.as_bytes().to_vec();
+    data.extend_from_slice(text.as_bytes());
+    sha256(&data)
+}
+
+fn dict_hash(mut entries: Vec<(String, String)>) -> Option<String> {
+    entries.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+    let mut buf = b"d:".to_vec();
+    for i in 0..entries.len() {
+        if i > 0 && entries[i - 1].0 == entries[i].0 {
+            return None;
+        }
+        buf.extend_from_slice(tagged("s:", entries[i].0.as_str()).as_bytes());
+        buf.extend_from_slice(entries[i].1.as_bytes());
+    }
+    Some(sha256(&buf))
+}
+
+fn merkle(value: &Value) -> Option<String> {
+    match value {
+        Value::Null => Some(sha256(b"p:null")),
+        Value::Bool(flag) => Some(if *flag {
+            sha256(b"p:true")
+        } else {
+            sha256(b"p:false")
+        }),
+        Value::Num(num) => Some(tagged("p:", number(num.as_str())?.as_str())),
+        Value::Str(s) => Some(tagged("s:", normalized(s.as_str())?.as_str())),
+        Value::List(items) => {
+            let mut buf = b"l:".to_vec();
+            for item in items {
+                buf.extend_from_slice(merkle(item)?.as_bytes());
+            }
+            Some(sha256(&buf))
+        }
+        Value::Obj(pairs) => {
+            let mut entries = Vec::new();
+            for (key, child) in pairs {
+                entries.push((normalized(key.as_str())?, merkle(child)?));
+            }
+            dict_hash(entries)
+        }
+    }
+}
+
+fn handle_ok(handle: &str) -> bool {
+    let bytes = handle.as_bytes();
+    if bytes.is_empty() || !bytes[0].is_ascii_alphabetic() {
+        return false;
+    }
+    for &byte in bytes {
+        if !byte.is_ascii_alphanumeric() && byte != b'_' && byte != b'-' {
+            return false;
+        }
+    }
+    true
+}
+
+fn fold(name: &str) -> String {
+    let mut out = String::new();
+    for ch in name.chars() {
+        if ch != '_' && ch != '-' {
+            out.push(ch.to_ascii_lowercase());
+        }
+    }
+    out
+}
+
+fn dependencies(value: &Value) -> Option<String> {
+    let Value::Obj(categories) = value else {
+        return merkle(value);
+    };
+    // Placeholders have card-wide scope. The same spelling reused in two
+    // categories is one name, but two distinct spellings may fold together.
+    let mut names = Vec::new();
+    for (_, nested) in categories {
+        if let Value::Obj(items) = nested {
+            for (name, _) in items {
+                names.push((fold(name.as_str()), name.as_str()));
+            }
+        }
+    }
+    let mut result = Vec::new();
+    for (category, nested) in categories {
+        let key = normalized(category.as_str())?;
+        let Value::Obj(items) = nested else {
+            result.push((key, merkle(nested)?));
+            continue;
+        };
+        let mut implied = Vec::new();
+        let mut explicit = Vec::new();
+        for (alias, target) in items {
+            if normalized(alias.as_str())?.as_str() != alias.as_str() {
+                return None;
+            }
+            let Value::Str(raw) = target else { return None };
+            let reference = raw.as_str();
+            let clean = reference.strip_prefix("sema:").unwrap_or(reference);
+            let handle = clean.split_once('#').map(|pair| pair.0).unwrap_or(clean);
+            let folded = fold(alias.as_str());
+            let mut unique = true;
+            for (other_fold, other_alias) in &names {
+                if other_fold == &folded && *other_alias != alias.as_str() {
+                    unique = false;
+                }
+            }
+            if unique && handle_ok(handle) && fold(handle) == folded {
+                implied.push((handle.to_ascii_lowercase(), merkle(target)?));
+            } else {
+                explicit.push((alias.clone(), merkle(target)?));
+            }
+        }
+        if !explicit.is_empty() {
+            implied.push(("@bindings".to_string(), dict_hash(explicit)?));
+        }
+        result.push((key, dict_hash(implied)?));
+    }
+    dict_hash(result)
+}
+
+pub fn card_hash(card: &Value) -> Option<String> {
+    let Value::Obj(fields) = card else {
+        return None;
+    };
+    let mut entries = Vec::new();
+    let mut has_parent = false;
+    for (name, value) in fields {
+        let hash = match name.as_str() {
+            "dependencies" => dependencies(value)?,
+            "signature" | "data_schema" | "mechanism" | "gloss" | "invariants"
+            | "preconditions" | "postconditions" | "parameters" | "failure_modes" => merkle(value)?,
+            "extends" | "derived_from" => {
+                if has_parent {
+                    return None;
+                }
+                has_parent = true;
+                merkle(value)?
+            }
+            _ => continue,
+        };
+        entries.push((name.clone(), hash));
+    }
+    dict_hash(entries)
+}
+
+// RFC 9162, section 2.1.1. The input already consists of framed leaf hashes.
+fn tree(leaves: &[[u8; 32]]) -> [u8; 32] {
+    if leaves.is_empty() {
+        return digest(b"");
+    }
+    if leaves.len() == 1 {
+        return leaves[0];
+    }
+    let mut split = 1;
+    while split * 2 < leaves.len() {
+        split *= 2;
+    }
+    let mut node = vec![1u8];
+    node.extend_from_slice(&tree(&leaves[..split]));
+    node.extend_from_slice(&tree(&leaves[split..]));
+    digest(&node)
+}
+
+fn nibble(ch: u8) -> Option<u8> {
+    if ch.is_ascii_digit() {
+        Some(ch - b'0')
+    } else if ch >= b'a' && ch <= b'f' {
+        Some(ch - b'a' + 10)
+    } else {
+        None
+    }
+}
+
+fn leaf(domain: &[u8], handle: Option<&str>, hash: &str) -> Option<[u8; 32]> {
+    let bytes = hash.as_bytes();
+    if bytes.len() != 64 {
+        return None;
+    }
+    let mut data = vec![0u8];
+    data.extend_from_slice(domain);
+    data.push(0);
+    if let Some(name) = handle {
+        if !handle_ok(name) || name.len() > u32::MAX as usize {
+            return None;
+        }
+        data.extend_from_slice(&(name.len() as u32).to_be_bytes());
+        data.extend_from_slice(name.as_bytes());
+    }
+    for i in 0..32 {
+        data.push((nibble(bytes[2 * i])? << 4) | nibble(bytes[2 * i + 1])?);
+    }
+    Some(digest(&data))
+}
+
+fn checked_roots(bindings: &[(String, String)]) -> Option<(String, String)> {
+    let mut by_handle = bindings.to_vec();
+    by_handle.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+    let mut catalog = Vec::new();
+    let mut hashes = Vec::new();
+    for i in 0..by_handle.len() {
+        let (handle, hash) = &by_handle[i];
+        if i > 0 && by_handle[i - 1].0 == *handle {
+            return None;
+        }
+        catalog.push(leaf(
+            b"sema-catalog-v1",
+            Some(handle.as_str()),
+            hash.as_str(),
+        )?);
+        hashes.push(hash.as_str());
+    }
+
+    // Lowercase hex preserves unsigned byte order. Deduplicate identities
+    // here only. Distinct handles remain independent catalog entries.
+    hashes.sort_unstable();
+    let mut semantic = Vec::new();
+    for i in 0..hashes.len() {
+        if i == 0 || hashes[i - 1] != hashes[i] {
+            semantic.push(leaf(b"sema-semantic-set-v1", None, hashes[i])?);
+        }
+    }
+    Some((hex(&tree(&semantic)), hex(&tree(&catalog))))
+}
+
+// Invalid input returns two empty strings, never a usable digest.
+pub fn roots(bindings: &[(String, String)]) -> (String, String) {
+    match checked_roots(bindings) {
+        Some(pair) => pair,
+        None => (String::new(), String::new()),
+    }
+}

@@ -1,10 +1,11 @@
 {
   "handle": "Correctionwelcome",
   "gloss": "Credit corrections that hold, including those that challenge favoured people or positions",
-  "mechanism": "A group records useful corrections and credits the person who made them, including when the correction challenges a favoured person, position or earlier decision. Whether a correction holds is assessed before the standing of its target is considered; a correction is {{feedback}} about the work, not a move against its author.",
+  "mechanism": "A group records useful corrections and credits the person who made them, including when a correction challenges a favoured person, position or earlier decision. Assess its merits before considering the standing of its target or maker. A correction is {{feedback}} about the work. Treating it as a personal attack can suppress the next one.",
   "invariants": [
-    "A correction that holds is credited to its maker.",
-    "Whether a correction holds is decided before the standing of its target is considered."
+    "Credit the maker of a correction that holds. Do not penalize the maker for making that correction.",
+    "Assess the correction on its merits before any consideration of the standing of its target or maker.",
+    "Carry a correction that holds into the work it concerns or record why the work stays unchanged."
   ],
   "failure_modes": [
     "Messenger penalty: the corrector loses standing for being right about a favoured position.",
@@ -21,14 +22,22 @@
       "Doubtshelter",
       "Revisance"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Correctionwelcome#mh:SHA-256:25e5992d0ac277012a01f3b2c8462c38dedd6e14b3fc21b5ddc0493080ebb6c3"
+    ],
+    "situations": [
+      "Who gets thanked when a child correctly points out a parent's mistake?",
+      "A small helper agent found a real flaw in the lead planner's favourite approach.",
+      "She was right about the director's error, and it cost her standing with the team."
+    ]
   },
-  "sema_id": "sema:Correctionwelcome#mh:SHA-256:25e5992d0ac277012a01f3b2c8462c38dedd6e14b3fc21b5ddc0493080ebb6c3",
-  "sema_ref": "Correctionwelcome#25e5",
-  "sema_stub": "25e5",
+  "sema_id": "sema:Correctionwelcome#mh:SHA-256:e9fe242fa7371c194b0cc1623ec73abadfaea7bc4f5355d3f04793b2de06c13f",
+  "sema_ref": "Correctionwelcome#e9fe",
+  "sema_stub": "e9fe",
   "dependencies": {
     "references": {
-      "feedback": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d"
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d"
     }
   },
   "sema_layer": "Society",

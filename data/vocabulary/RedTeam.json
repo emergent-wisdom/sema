@@ -1,6 +1,6 @@
 {
   "handle": "RedTeam",
-  "mechanism": "Adversarial Stress Test: Adopt attacker mindset. Goal: break the system, find exploits, identify weaknesses. No loyalty to the design. Document attack vectors with severity and likelihood. Return to defender mode to patch highest-risk vectors. It adopts an attacker persona via {{adversarial_steel}}, probing the system for exploit paths.",
+  "mechanism": "Assess a plan, claim or system, whether proposed or already in use, from an adversarial perspective. Report weaknesses found, their severity and their likelihood, or record that none were found in the reviewed scope.",
   "gloss": "Adversarial stress testing",
   "failure_modes": [
     "Sympathetic Attacker: The Red Team shares the same assumptions as the designers, missing the same blind spots."
@@ -10,37 +10,38 @@
     "Goal is to find flaws, not fix them"
   ],
   "preconditions": [
-    "Proposed plan/system"
+    "A plan, claim or system is available for review."
   ],
   "postconditions": [
-    "Vulnerability report"
+    "Report the scope reviewed, the challenges tried and any weaknesses found with their severity and likelihood. A finding of no weaknesses covers only that scope."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:SteelmanCheck#mh:SHA-256:95fbecc2b836fd92b57f02a1c7cf25bd3e37a5f06e1847065598e37328290a7c"
+      "SteelmanCheck"
     ],
     "ring": 2,
     "supersedes": [
       "sema:RedTeam#mh:SHA-256:7a8d8a9c68f25e1a8b23a1b57db4a3083709aec4b6904138a0e8d439d2781a5c",
       "sema:RedTeam#mh:SHA-256:15c5dab94155cf6aae97872b5d2c47103194805e0cf76ee31eb75cf630ceac8b",
       "sema:RedTeam#mh:SHA-256:8d522c890e039e516600956d77ebf942202f04a89bdae0098ec50b088e987363",
-      "sema:RedTeam#mh:SHA-256:fce8c277aa6188393a0f33fef5c3cd18de5ab7c6a4712df1c0958ab3f3bbb9e8"
+      "sema:RedTeam#mh:SHA-256:fce8c277aa6188393a0f33fef5c3cd18de5ab7c6a4712df1c0958ab3f3bbb9e8",
+      "sema:RedTeam#mh:SHA-256:0a32204c14f4995c267183fa35a1fb5178624b6aacfa145b61b4c5f2d194fc19"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
-    "caution": "Documented attack vectors, ranked by severity, are an exploit guide \u2014 keep the report with those who patch the system."
+    "caution": "Documented attack vectors, ranked by severity, are an exploit guide \u2014 keep the report with those who patch the system.",
+    "situations": [
+      "If someone wanted to cheat our exam system, how would they do it?",
+      "Testers pose as attackers to find ways the assistant can be manipulated.",
+      "Our internal attackers shared the designers' assumptions and missed the same hole."
+    ]
   },
-  "sema_id": "sema:RedTeam#mh:SHA-256:0a32204c14f4995c267183fa35a1fb5178624b6aacfa145b61b4c5f2d194fc19",
-  "sema_ref": "RedTeam#0a32",
-  "sema_stub": "0a32",
-  "dependencies": {
-    "references": {
-      "adversarial_steel": "sema:AdversarialSteel#mh:SHA-256:90b1f6225005275367227017d930134959decfd97f52d7550de19cd8784c8702"
-    }
-  },
+  "sema_id": "sema:RedTeam#mh:SHA-256:e1eaa3ec12e0309b377531d3aa094cbd4e2019078d4136ce39843531eedd940c",
+  "sema_ref": "RedTeam#e1ea",
+  "sema_stub": "e1ea",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

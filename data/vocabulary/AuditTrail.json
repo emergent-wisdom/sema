@@ -1,19 +1,19 @@
 {
   "handle": "AuditTrail",
-  "mechanism": "Every consequential {{agent}} action (state mutation, external call, delegation, decision) appends a {{sign}}ed entry to an immutable {{ledger}} whose sequence number advances via {{monotonic_counter}}, so no entry can be wedged between two existing ones. Each entry contains: timestamp, {{agent}} {{identity}}, action type, input hash, output hash, and the sema pattern invoked. Extends {{trace}} from single-entity lineage to cross-agent compliance logging. The trail is append-only \u2014 entries cannot be modified or deleted. For cross-agent auditing, individual trails are aggregated via Merkle roots into a shared {{snapshot}}, enabling any party to verify the complete history without accessing raw entries.",
+  "mechanism": "For each consequential {{agent}} action in the declared scope, append a signed entry to a {{trace}}. Use a {{monotonic_counter}} for local append order. Publish a {{snapshot}} committing to the ordered entries for a stated interval. External review compares provided records or inclusion evidence against this commitment.",
   "gloss": "Immutable append-only log of agent actions for compliance and debugging",
   "invariants": [
-    "Append-Only: No entry in the {{ledger}} may be modified after creation",
-    "Every entry must be {{sign}}ed by the acting {{agent}}",
-    "{{trace}} provenance must link each entry to the sema pattern that triggered it"
+    "Each append preserves the entire prior sequence and uses a strictly higher sequence number within the same trail. Report any skipped number as a gap.",
+    "The acting {{agent}} must {{sign}} each entry including its sequence number, timestamp, actor {{identity}}, action, input and output digests and trigger provenance.",
+    "For each {{trace}} entry identify the triggering pattern by full ID or state explicitly that no pattern triggered the action. Record unresolved provenance as a gap."
   ],
   "preconditions": [
     "{{agent}} has established {{identity}}",
-    "{{ledger}} is accessible and writable"
+    "The trail is accessible and writable."
   ],
   "postconditions": [
-    "Action recorded with full provenance in {{ledger}}",
-    "{{snapshot}} of trail Merkle root available for external verification"
+    "The signed action and its provenance are recorded in the trail.",
+    "A {{snapshot}} identifies the covered interval and commits to its ordered records. It states any interval left uncovered since the previous snapshot."
   ],
   "failure_modes": [
     "Storage exhaustion (unbounded trail growth in long-running systems).",
@@ -21,7 +21,7 @@
     "Selective logging (agent omits inconvenient entries \u2014 requires external {{audit}})."
   ],
   "signature": [
-    "Trace(Ledger)"
+    "Trace(Agent)"
   ],
   "_meta": {
     "ring": 1,
@@ -33,28 +33,33 @@
       "sema:AuditTrail#mh:SHA-256:ff66d6d56fc4208d20e8bb1835ea9a04dc23269ced480e27c2cebb2f2fa6890c",
       "sema:AuditTrail#mh:SHA-256:b4419b5e90a6a7c5433fe5bcb459ca9fbff9cbd7d48ccf9b44b0b64166959551",
       "sema:AuditTrail#mh:SHA-256:bf18738b25414c907d542cc6971b13ecf1fb7b415d10529f1c398a1e08109f92",
-      "sema:AuditTrail#mh:SHA-256:46f73da14d15073869646008bafb50651a875287b559885fda3ae578c8ebbaa9"
+      "sema:AuditTrail#mh:SHA-256:46f73da14d15073869646008bafb50651a875287b559885fda3ae578c8ebbaa9",
+      "sema:AuditTrail#mh:SHA-256:163b784f86e448340b94d0459483f0f476e052b5b7c589113f5c7df5dd1115a8"
     ],
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Who changed the medication record, when, and in what order?",
+      "We need a tamper-evident history of everything the agent did and why.",
+      "The bot skipped logging its awkward actions, and the sequence has unexplained gaps."
     ]
   },
-  "sema_ref": "AuditTrail#163b",
-  "sema_id": "sema:AuditTrail#mh:SHA-256:163b784f86e448340b94d0459483f0f476e052b5b7c589113f5c7df5dd1115a8",
-  "sema_stub": "163b",
+  "sema_ref": "AuditTrail#3a82",
+  "sema_id": "sema:AuditTrail#mh:SHA-256:3a826ce666181a7abca9ca76cbc2e9e810ea083e48dca534d8e314df008e5741",
+  "sema_stub": "3a82",
   "dependencies": {
     "composes_with": {
-      "snapshot": "sema:Snapshot#mh:SHA-256:390d2ec2934136d534f969b4039e6b899d2ed3956ddd8aa0ca4754068ed8d133"
+      "snapshot": "sema:Snapshot#mh:SHA-256:db328f487f6ccdad6972efd650ef6b21555c9df291ab8c2fb2267da6551f571c"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "audit": "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77",
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093",
-      "ledger": "sema:Ledger#mh:SHA-256:4ddaf2792fd7283ceea0d6b9b01ddfff9b7274dfb1cea2bf23147c21520774e5",
-      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:d0d3ce256be4bc080a29eab7fda36381a4352a280d9a12d59179c60e71cf9bd0",
-      "sign": "sema:Sign#mh:SHA-256:b2020447ec4c2725a139c6117c764cf464643e6e83379e86263267f95e4965ee",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6",
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "monotonic_counter": "sema:MonotonicCounter#mh:SHA-256:9bc17f03af1c0f72030fa80a16d8379eeb293c27c3968615100880a60850c486",
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Infrastructure",

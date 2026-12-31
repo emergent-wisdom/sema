@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate `docs/manuals/vocabulary-design.md` from pattern files + design sidecar.
 
-The manual is fully auto-generated. Everything editable lives in two places:
+The Bootstrap manual uses two editable sources:
 
   - **Pattern definitions** — copy canonical exports from `data/vocabulary/`
     to `data/staging/`, edit there, then apply and export through the authoring
@@ -10,18 +10,23 @@ The manual is fully auto-generated. Everything editable lives in two places:
     handle with `motivation`, `usage`, `design` (tensions/tradeoffs/critique),
     and `family_discussion`).
 
-Every run of this script rewrites the manual from scratch. Do not hand-edit
+The companion uses the card exports, introduction and design notes in
+libraries/agent-skills/ and the reviewed rules and clauses in verification/rattle/skills/.
+By default this rewrites both volumes. Use --check to detect drift without writing. Do not hand-edit
 the output file or canonical exports — edit the sidecar or staged cards instead.
 
 Usage:
     python scripts/generate_design_manual.py
+    python scripts/generate_design_manual.py --check
 
 Writes:
     docs/manuals/vocabulary-design.md
+    docs/manuals/agent-skills.md (from libraries/agent-skills/)
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -30,6 +35,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 VOCAB_DIR = REPO_ROOT / "data" / "vocabulary"
 STAGING_DIR = REPO_ROOT / "data" / "staging"
+SKILL_RULES = REPO_ROOT / "verification" / "rattle" / "skills" / "variants.jsonl"
 SIDECAR = REPO_ROOT / "data" / "design_critique.json"
 OUTPUT = REPO_ROOT / "docs" / "manuals" / "vocabulary-design.md"
 
@@ -40,11 +46,11 @@ LAYER_ORDER = ["Physics", "Infrastructure", "Mind", "Society"]
 GOVERNING_PRINCIPLES = """\
 ## Governing principles
 
-These are the rules a new pattern must pass before it enters the default library.
-They are stated here forward-looking — as requirements for future mints — rather
-than as history. All four are enforced or validated at mint time through
-`sema apply` checks and the pattern-authoring review workflow, with the design
-manual itself (this document) as the primary review surface.
+Use these principles to review a proposed pattern before adding it to
+the default library. `sema apply` checks structure and references. Reviewers
+use this manual to judge whether the definition works in the situations
+it claims to cover. See the [Bootstrap review](../guides/bootstrap-review.md)
+for examples and the limits of the available evidence.
 
 ### A card is payload, not documentation
 
@@ -268,6 +274,25 @@ The discipline prevents two failure modes simultaneously: a mechanism overfit
 to the author's first use case (too specific, breaks legitimate variants) and
 a mechanism so generic it has no teeth (too vague, underconstrains the concept).
 
+A familiar name can hide a narrower meaning. State the distinguishing limit
+in the gloss. For example, Sema uses `DAG` for a **rooted** dependency graph
+and `GracefulDegradation` for recovery of missing definitions. Test the
+ordinary reading against the mechanism before borrowing the name.
+
+### Helping another agent find a word
+
+Describe a situation the agent would recognize before it knows the name.
+Try a second context and a case that a neighboring word handles better.
+Keep the question short, in the language of the person facing the decision.
+Use `_meta.situations` for search examples. In `_meta.see_also`, point to
+a neighbor with a question from that neighbor’s own situations. Keep a link
+only if answering that question changes which word the reader should open.
+
+Try `./sema search "retry without charging twice"` and inspect the match.
+Read the candidate and check the boundary against the neighboring case.
+Search examples and cross-references sit outside the hash. They create no
+dependency, establish no fact and grant no permission.
+
 ### The constraint-placement test (what belongs in the hash)
 
 Breadth is required of the reusable ancestry spine, not of every leaf. A
@@ -300,6 +325,48 @@ abstract nouns, and extension points may intentionally omit contracts that
 would merely restate the mechanism or narrow legitimate composition. Audit the
 reason for the omission; do not optimize for the number of populated fields.
 
+### When a rule and a word differ
+
+**Use the agreed definition for meaning. Use the agreed check for the
+specific claim it tests.** A Rattle proof can establish that a program meets
+a specification while the specification captures only one use of a word.
+The proof can be sound even when the choice of specification needs revision.
+
+Apply the broad-use test to a proposed rule before relying on it.
+
+1. Find a case that passes while a required part of the task is missing.
+   A fast stop can leave a broken rollback undiscovered. A pass for
+   `Brakefade` signals a warning on the tested control. A negative result
+   on that control leaves the other controls open.
+2. Find a legitimate use that this check might exclude. `Budget` permits
+   an overdraft policy. Its unsigned ledger check cannot express a negative
+   remaining balance. `StopDrill` requires repair before growth resumes.
+   A timed live retest is one specific standard of evidence for repair.
+   It remains binding in an operation whose parties required that test.
+3. Ask the sender to name the exact claim, definition ID, rule digest,
+   observations and conditions the next action relies on. Check the
+   evidence and each relevant dependency. A required failure, an unresolved
+   disagreement or missing evidence holds that action. Continue independent
+   work. A clause irrelevant to this claim need not be proved to use the word.
+4. Keep a narrower procedure with a declared rule or caller policy. Give a
+   reusable specialization a child definition when it needs its own meaning.
+   A revision to a review changes its review digest. A new check needs a new
+   rule digest and agreement. A changed definition needs a new ID and a review
+   of dependents that will adopt it. Preserve the earlier bindings for replay.
+
+**Verification of the full definition is incomplete for every word in this
+edition.** Each entry with a matching rule starts its verification notes
+with the current interpretation. When the rule's original scope differs,
+it follows under *Recorded Rattle scope*. That wording travels with the
+rule. It can describe an older definition or a narrower use. Read the
+current card and clause review before using the result. A fresh mint or an
+edited draft may have no matching review. A missing label gives no assurance.
+
+A narrower check can still settle a useful question. If the task requires
+four distinct confirmations, three are insufficient. Once all four arrive,
+their existence alone cannot tell you whether the observations were accurate.
+See [failure cases and recovery](../guides/verification-gaps.md).
+
 ### Reading the design commentary
 
 The sidecar is review evidence, not a normative extension of the pattern. Its
@@ -307,6 +374,14 @@ broad-use intersection is a hypothesis to test against the canonical
 definition, and its critique identifies questions and risks for reviewers. A
 listed diagnostic does not imply that a matching invariant or failure mode
 belongs in the parent hash.
+
+An extension shape suggests a possible specialization. Check that the
+named card exists and read its exact `extends` field before claiming
+inheritance. A family comparison can describe a use or analogy without
+introducing a dependency. The dependency table records the actual bindings.
+Where a broad-use intersection is absent, use the existing tensions and
+tradeoffs and identify the gap. A proposed repair cannot serve as its own
+evidence.
 
 Useful commentary names the likely placement of a concern: parent identity,
 parameter, descendant strategy, caller policy, or reviewer diagnostic. Counts
@@ -406,7 +481,42 @@ def _pattern_location(pattern: dict) -> tuple[str, str]:
     return layer, category
 
 
-def render_pattern_entry(pattern: dict, commentary: dict | None) -> str:
+def reviewed_bootstrap(patterns: dict[str, dict]) -> dict[str, tuple[int, str, str]]:
+    """Only attach a reviewed scope to the same card and rule, even during staging."""
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+    from sema.core.coverage import _reviews
+    from sema.core.hashing import generate_sema_hash
+
+    rules = {
+        row["handle"]: row
+        for row in map(
+            json.loads, (SKILL_RULES.parent.parent / "variants.jsonl").read_bytes().splitlines()
+        )
+    }
+    out = {}
+    for number, (name, review) in enumerate(_reviews().items(), 1):
+        card = patterns.get(name)
+        rule = rules.get(name)
+        if not card or not rule or card.get("sema_id") != review["ref"]:
+            continue
+        if "/staging/" in card.get("_manual_source_path", ""):
+            continue
+        if generate_sema_hash(card, canonicalization=3)["full_id"] != review["ref"]:
+            continue
+        if (
+            review["definition_verification"] == "incomplete"
+            and rule["variant_sha256"] == review["variant_sha256"]
+            and rule["variant"]["ref"] == review["ref"]
+            and rule["variant"]["scope"] == review["scope"]
+        ):
+            mechanism = next(c for c in review["clauses"] if c["path"] == "/mechanism")
+            out[name] = (number, review["scope"], mechanism["note"])
+    return out
+
+
+def render_pattern_entry(
+    pattern: dict, commentary: dict | None, review: tuple[int, str, str] | None = None
+) -> str:
     meta = pattern.get("_meta") or {}
     layer, category = _pattern_location(pattern)
     tier = meta.get("tier")
@@ -446,6 +556,9 @@ def render_pattern_entry(pattern: dict, commentary: dict | None) -> str:
     lines.append("")
     if gloss:
         lines.append(f"**Gloss.** {gloss}")
+        lines.append("")
+    if meta.get("caution"):
+        lines.append(f"**Caution (guidance).** {meta['caution']}")
         lines.append("")
     if signature:
         lines.append(f"**Signature.** `{', '.join(signature)}`")
@@ -571,6 +684,22 @@ def render_pattern_entry(pattern: dict, commentary: dict | None) -> str:
         lines.append(f"**In the family.** {family}")
         lines.append("")
 
+    if review:
+        number, scope, note = review
+        lines.extend(
+            [
+                f"**Current review of the Rattle check**  {note}",
+                "",
+                *([f"**Recorded Rattle scope**  {scope}", ""] if note != scope else []),
+                f"[Clause review](../../verification/rattle/coverage.jsonl#L{number}) · "
+                f"`./sema coverage {pattern['handle']}` · "
+                f"`./sema claims {pattern['handle']}`",
+                "",
+            ]
+        )
+    else:
+        lines.extend(["**Verification status unknown.** No matching review for this draft.", ""])
+
     # Lineage.
     if extends:
         lines.append(f"**Extends (exact parent).** `{extends}`")
@@ -609,7 +738,18 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "tradeoffs, critique, and where it sits in its family. Machine validation "
         "checks structure, references, and hashes; the meaning and adequacy of "
         "the contracts require review. Source links point to the rendered card, "
-        "including its staging copy when present.",
+        "including its staging copy when present. Cautions come from the card's "
+        "metadata. They sit outside the definition hash. A missing caution gives "
+        "no assurance that a use is safe.",
+        "",
+        "The [Claims manual](claims.md) covers the separate rules an agent can "
+        "select for one word. Use `./sema claims WORD` to see the reviewed links, "
+        "scope and open clauses. The links do not change the word's identity.",
+        "",
+        "The [Agent Skills companion](agent-skills.md) covers 184 additional workflows "
+        "in a separate library. See [the patterns drawn from skills](agent-skills.md#what-entered-bootstrap) "
+        "for their review criteria and [Rattle](../../verification/rattle/README.md) "
+        "for the limits of the executable checks.",
         "",
         "See also: `docs/core/philosophy.md` for the protocol-level principles, "
         "`docs/guides/lifecycle.md` for pull / refinement / distribution workflows.",
@@ -623,6 +763,7 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
         "",
     ]
 
+    reviews = reviewed_bootstrap(patterns) if patterns else {}
     body: list[str] = []
     by_layer: dict[str, dict[str, list[str]]] = {layer: {} for layer in LAYER_ORDER}
     unknown: list[str] = []
@@ -646,7 +787,9 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
             body.append(f"### {layer}/{category} ({len(handles)})")
             body.append("")
             for handle in handles:
-                body.append(render_pattern_entry(patterns[handle], sidecar.get(handle)))
+                body.append(
+                    render_pattern_entry(patterns[handle], sidecar.get(handle), reviews.get(handle))
+                )
                 body.append("")
 
     if unknown:
@@ -659,7 +802,150 @@ def render_manual(patterns: dict[str, dict], sidecar: dict[str, dict]) -> str:
     return "\n".join(header) + "\n".join(body) + "\n"
 
 
-def main() -> int:
+def render_skill_manual(directory: Path) -> str:
+    """Bind the commentary to the same skill edition the native runtime uses."""
+    rows = (directory / "cards.jsonl").read_text(encoding="utf-8").splitlines()
+    cards = [json.loads(row) for row in rows]
+    notes = json.loads((directory / "design.json").read_text(encoding="utf-8"))
+    rows_by_name = {card["handle"]: i for i, card in enumerate(cards, 1)}
+    by_id = {card["sema_id"]: card["handle"] for card in cards}
+    if (
+        len(by_id) != len(rows)
+        or len(notes) != len(rows)
+        or set(notes) != {card["handle"] for card in cards}
+    ):
+        raise ValueError("Skill definitions and design notes must correspond one to one")
+    topics: dict[str, list[dict]] = {}
+    for card in cards:
+        name = card["handle"]
+        note = notes[name]
+        if note["sema_id"] != card["sema_id"] or not all(
+            note[key].strip() for key in ("probe", "judgment")
+        ):
+            raise ValueError(f"Missing or outdated skill commentary for {name}")
+        topics.setdefault(card["_meta"]["skill_category"], []).append(card)
+
+    groups: dict[str, list[str]] = {"mechanical": [], "assisted": [], "judgment": []}
+    rules = {}
+    records = []
+    for i, row in enumerate(SKILL_RULES.read_text(encoding="utf-8").splitlines(), 1):
+        record = json.loads(row)
+        name, rule = record["handle"], record["variant"]
+        if (
+            name in rules
+            or by_id.get(rule["ref"]) != name
+            or rule["kind"] not in groups
+            or not rule["scope"].strip()
+        ):
+            raise ValueError(f"Invalid or stale skill rule for {name}")
+        rules[name] = (i, rule)
+        records.append(record)
+        groups[rule["kind"]].append(name)
+    if rules.keys() != rows_by_name.keys():
+        raise ValueError("Skill definitions and rules must correspond one to one")
+
+    # Read the same pinned annotations the agents use. Never attach a stale verdict
+    # to a new card or a revised check just because the handle still matches.
+    sys.path.insert(0, str(REPO_ROOT))
+    from verification.rattle.clause_coverage import verify_coverage
+
+    data = SKILL_RULES.with_name("coverage.jsonl").read_bytes()
+    verify_coverage(data, {c["handle"]: c for c in cards}, records, skills=True)
+    reviews = {
+        row["handle"]: (index, row["clauses"])
+        for index, row in enumerate(map(json.loads, data.splitlines()), 1)
+    }
+
+    def link(handle: str) -> str:
+        return f"[{handle}](#{handle.lower()})"
+
+    lines = [
+        "<!-- Generated with scripts/generate_design_manual.py from the skills library and Rattle rules. -->",
+        "",
+        (directory / "introduction.md").read_text(encoding="utf-8").strip(),
+        "",
+        "| Check type | Skills | What a passing result establishes |",
+        "| --- | ---: | --- |",
+        f"| Mechanical | {len(groups['mechanical'])} | The supplied measurements meet the stated test. |",
+        f"| Assisted | {len(groups['assisted'])} | The measurable conditions hold, subject to review. |",
+        f"| Judgment | {len(groups['judgment'])} | There is a record of the process or evidence. |",
+        "",
+        "## Where judgment is essential",
+        "",
+        "A passing check for any of the following skills only establishes that the listed "
+        "process or evidence conditions hold. A person still has to assess the outcome.",
+        "",
+    ]
+    for topic, group in sorted(topics.items()):
+        names = [c["handle"] for c in group if c["handle"] in groups["judgment"]]
+        if names:
+            lines.append(f"- **{topic}** · " + " · ".join(map(link, sorted(names))))
+    lines.extend(["", "## Browse by domain", ""])
+    for topic, group in sorted(topics.items()):
+        anchor = topic.lower().replace(" ", "-")
+        lines.append(f"- [{topic}](#{anchor}) ({len(group)})")
+    for topic, group in sorted(topics.items()):
+        lines.extend(["", f"## {topic}", "", " · ".join(link(c["handle"]) for c in group)])
+        for card in sorted(group, key=lambda row: row["handle"]):
+            name = card["handle"]
+            note = notes[name]
+            line, rule = rules[name]
+            coverage_line, clauses = reviews[name]
+            meta = card["_meta"]
+            source = meta["source"]
+            mechanism = card["mechanism"]
+            for alias, ref in card.get("dependencies", {}).get("references", {}).items():
+                mechanism = mechanism.replace("{{" + alias + "}}", link(by_id[ref]))
+            if "{{" in mechanism:
+                raise ValueError(f"Unresolved skill dependency for {name}")
+            lines.extend(
+                [
+                    "",
+                    f"### {name}",
+                    "",
+                    f"`{card['sema_ref']}` · {card['gloss']}",
+                    "",
+                    mechanism,
+                    "",
+                    "**Completion**  " + " ".join(card["postconditions"]),
+                    "",
+                    "**Common failure**  " + " ".join(card["failure_modes"]),
+                    "",
+                    "**Try this**  " + note["probe"],
+                    "",
+                    "**Caller judgment**  " + note["judgment"],
+                    "",
+                    f"**Rattle check · {rule['kind']}**  {rule['scope']}",
+                    "",
+                    *(
+                        f"- **{label}** · `{clause['status']}` · {clause['note']}"
+                        for label, clause in zip(
+                            ("Workflow", "Completion", "Failure"), clauses, strict=True
+                        )
+                    ),
+                    "",
+                    f"[Rule and specification](../../verification/rattle/skills/variants.jsonl#L{line}) · "
+                    f"[Clause inputs](../../verification/rattle/skills/coverage.jsonl#L{coverage_line}) · "
+                    f"`./sema --library agent-skills coverage {name}`",
+                    "",
+                ]
+            )
+            if meta.get("related"):
+                related = " · ".join(link(by_id[ref]) for ref in meta["related"])
+                lines.extend([f"**Related skills**  {related}", ""])
+            lines.append(
+                f"[{source['repo']} / {source['slug']}]({source['url']}) · "
+                f"[Full card and identity](../../libraries/agent-skills/cards.jsonl#L{rows_by_name[name]})"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate the two Sema design manuals.")
+    parser.add_argument(
+        "--check", action="store_true", help="Compare both volumes without writing."
+    )
+    check = parser.parse_args(argv).check
     if not VOCAB_DIR.exists():
         print(f"error: {VOCAB_DIR} not found", file=sys.stderr)
         return 1
@@ -667,8 +953,21 @@ def main() -> int:
     sidecar = load_sidecar(SIDECAR)
 
     content = render_manual(patterns, sidecar)
+    companion = render_skill_manual(REPO_ROOT / "libraries" / "agent-skills")
+    if check:
+        stale = [
+            p.name
+            for p, text in ((OUTPUT, content), (OUTPUT.with_name("agent-skills.md"), companion))
+            if not p.is_file() or p.read_bytes() != text.encode("utf-8")
+        ]
+        if stale:
+            print("Regenerate " + ", ".join(stale), file=sys.stderr)
+            return 1
+        print("Both design manuals match their sources.")
+        return 0
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(content, encoding="utf-8")
+    OUTPUT.with_name("agent-skills.md").write_text(companion, encoding="utf-8")
 
     def _fill_stat(attr_path: tuple) -> int:
         n = 0

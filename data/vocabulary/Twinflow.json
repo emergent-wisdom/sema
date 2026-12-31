@@ -1,7 +1,7 @@
 {
   "handle": "Twinflow",
   "gloss": "The links that carry goods, people and ideas between regions also carry disease, pests and conflict",
-  "mechanism": "When regions are joined by trade, migration, pilgrimage or conquest, the same routes and contacts carry what the parties seek, such as goods, crops, techniques and ideas, and what no one sends on purpose, such as pathogens, pests, invasive species and the spread of conflict. The gains usually accumulate over many exchanges, while the harms often arrive as shocks when something dangerous first crosses the link. Denser and faster links raise both flows, and regions joined for the first time meet both at once. Harms or gains that travel by routes other than the link in question are not instances.",
+  "mechanism": "When regions are joined by trade, migration, pilgrimage or conquest, the same routes and contacts can carry what the parties seek, such as goods, crops, techniques and ideas, and what no one sends on purpose, such as pests and the spread of conflict. Gains often accumulate over many exchanges while harm can arrive suddenly. Denser links tend to increase both flows, though inspection can reduce one while the other grows. Gains and harms on different routes fall outside this pattern.",
   "invariants": [
     "A link between regions carries flows the parties seek.",
     "The same link carries flows no party sends on purpose, which harm at least one party."
@@ -11,9 +11,9 @@
     "Isolation prescribed: cutting the link is proposed to remove a harm, ignoring the gains lost and the harms already established.",
     "Carriers blamed: a harm that crossed the link is blamed on the traders, migrants or minorities who travel it."
   ],
-  "sema_id": "sema:Twinflow#mh:SHA-256:947477acf8435fa11be8a39a4d344d688445401036944becd6af0636d8f705f0",
-  "sema_ref": "Twinflow#9474",
-  "sema_stub": "9474",
+  "sema_id": "sema:Twinflow#mh:SHA-256:c458097d82b6b77b2db5b489c01f0acc85cc2c1d33521d0bd7e45294dcc2b912",
+  "sema_ref": "Twinflow#c458",
+  "sema_stub": "c458",
   "sema_layer": "Society",
   "sema_category": "Dynamics",
   "_meta": {
@@ -28,6 +28,14 @@
       "InnovationDiffusion",
       "Coflourish",
       "Linkfade"
+    ],
+    "supersedes": [
+      "sema:Twinflow#mh:SHA-256:947477acf8435fa11be8a39a4d344d688445401036944becd6af0636d8f705f0"
+    ],
+    "situations": [
+      "The new airport route brought tourists, jobs and a mosquito we never had before.",
+      "A shipping model counts the trade gains but ignores pests riding in the cargo.",
+      "People blamed the merchants for the plague that travelled along the trade road."
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "handle": "Roadmap",
-  "mechanism": "A strategic {{plan}} defined over a temporal dimension. Unlike a linear {{plan}} which details a single execution path, a Roadmap outlines key {{goal}}s (milestones) and direction over time, often allowing for flexibility in the specific steps between milestones.",
+  "mechanism": "Place strategic {{goal}}s as milestones on a time horizon using dates or relative order. A detailed {{plan}} can specify steps between them.",
   "gloss": "Strategic plan over time",
   "_meta": {
     "ring": 2,
@@ -8,23 +8,29 @@
     "supersedes": [
       "sema:Roadmap#mh:SHA-256:0018ef2b157d795566b45e40f8a760ec90ac0d0b00d4ffd272556df824880b7c",
       "sema:Roadmap#mh:SHA-256:0b5462ac9b1e19485b00034979890684ce7782ea71af6dc97f3db0bdf23f468e",
-      "sema:Roadmap#mh:SHA-256:062bd20d601f75cacd94049e8cc370b592fc937579bc200382801f2849cf6fd4"
+      "sema:Roadmap#mh:SHA-256:062bd20d601f75cacd94049e8cc370b592fc937579bc200382801f2849cf6fd4",
+      "sema:Roadmap#mh:SHA-256:959d72fa090e38c0600aa4fc3db975a0a957b94913638a70da91351a18e733ae"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "HorizonReview#9fd6"
+      "HorizonReview"
+    ],
+    "situations": [
+      "We know our big goals but not which should land in which quarter.",
+      "A research team needs its major milestones laid out across the next three years.",
+      "The long-term timeline lists daily tasks but never shows when major goals should be reached."
     ]
   },
-  "sema_id": "sema:Roadmap#mh:SHA-256:959d72fa090e38c0600aa4fc3db975a0a957b94913638a70da91351a18e733ae",
-  "sema_ref": "Roadmap#959d",
-  "sema_stub": "959d",
+  "sema_id": "sema:Roadmap#mh:SHA-256:92b414ef73653f3536f32000860da0ccb34d1f27ebc18eecf231f0a6a9e44c0c",
+  "sema_ref": "Roadmap#92b4",
+  "sema_stub": "92b4",
   "dependencies": {
     "references": {
-      "goal": "sema:Goal#mh:SHA-256:986beec5f7aea2c89962d1e93806de83c61eee9bd7364d9ce1d20bd479fa5e70",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "goal": "sema:Goal#mh:SHA-256:82edb6992117dbcda1f5ade2021090513ae0b5a43692ab72290ec71aea4123b1",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

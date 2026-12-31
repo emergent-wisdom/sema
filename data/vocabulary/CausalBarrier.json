@@ -1,33 +1,29 @@
 {
   "handle": "CausalBarrier",
-  "mechanism": "A middleware layer that buffers incoming messages and releases them to the agent ONLY when all their causal dependencies are met. Guarantees the agent never sees an 'impossible' state. It maintains a {{state_lock}} on the event processing queue, releasing it only when all causal predecessors have been observed.",
-  "gloss": "Enforcing strict event ordering",
+  "mechanism": "Buffer each incoming event for the {{agent}} until all its causal predecessors have been processed. Allow unrelated events and missing predecessors to proceed when ready. Apply the declared timeout policy to a blocked event.",
+  "gloss": "Release events only after their causal predecessors are processed",
   "failure_modes": [
-    "Buffer overflow if dependencies never arrive."
+    "Buffer overflow if dependencies never arrive.",
+    "An omitted predecessor permits premature release. A cyclic dependency can block progress.",
+    "A dropped event can leave its successors blocked unless it is recovered and processed."
   ],
   "invariants": [
     "Causal Ordering: Event E cannot be processed until all Dependencies(E) are processed",
-    "Events before barrier cannot affect events after.",
-    "No Impossible States: {{agent}} state never violates causal consistency"
+    "An event counts as processed only once its processing has finished. Starting, timing out, dropping or escalating it does not count.",
+    "Release respects every causal edge in the supplied dependency graph."
   ],
   "parameters": [
     {
       "name": "on_undeliverable",
       "type": "Enum",
       "range": "{block, drop, escalate}",
-      "description": "What happens to a buffered message whose dependencies never arrive. The barrier never releases it out of order \u2014 that would breach causal ordering \u2014 so the choice is how long to hold it and what to do instead."
-    },
-    {
-      "name": "party_count",
-      "type": "Integer",
-      "range": "[2, 100]",
-      "description": "Participants tracked"
+      "description": "What happens to an event still blocked at the timeout. No choice permits release before its predecessors are processed."
     },
     {
       "name": "timeout",
       "type": "Duration",
-      "range": "[1s, 1h]",
-      "description": "How long a message waits before on_undeliverable applies"
+      "range": "> 0",
+      "description": "How long an event waits before on_undeliverable applies"
     }
   ],
   "_meta": {
@@ -38,22 +34,27 @@
       "sema:CausalBarrier#mh:SHA-256:d1b20d964f273174495ad103b4c7b31ae747e4ad56de14d9e935ca1705088c5d",
       "sema:CausalBarrier#mh:SHA-256:9e178f07d754eefadad17a92a84f76badce58bd00571dca64b37e83176a57e94",
       "sema:CausalBarrier#mh:SHA-256:39b3168c5b9bad18505b7af584fbb24b80ba7c5bf90e6ff0611fc2cd405f0178",
-      "sema:CausalBarrier#mh:SHA-256:a6d8167a05ffab8cf5fda4da7a81e2c196de8a182f0673b9a8a5cbf189222dfc"
+      "sema:CausalBarrier#mh:SHA-256:a6d8167a05ffab8cf5fda4da7a81e2c196de8a182f0673b9a8a5cbf189222dfc",
+      "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809"
     ],
     "path": [
-      "Physics",
-      "Time"
+      "Infrastructure",
+      "Primitives"
+    ],
+    "situations": [
+      "The reply showed up in the chat before the message it was answering.",
+      "An update refers to a record my replica hasn't received yet, so it should wait.",
+      "One lost message is holding up everything, even updates that never depended on it."
     ]
   },
-  "sema_id": "sema:CausalBarrier#mh:SHA-256:cf54b35c9236d8fd2db3ca4f35ab5bdaac79c17052d9095aaa5fa6f143507809",
-  "sema_ref": "CausalBarrier#cf54",
-  "sema_stub": "cf54",
+  "sema_id": "sema:CausalBarrier#mh:SHA-256:fdac822c34483932f44f0a8d7f2317012e809fa5df0e504ec45cc057d38fc9df",
+  "sema_ref": "CausalBarrier#fdac",
+  "sema_stub": "fdac",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "state_lock": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68"
     }
   },
-  "sema_layer": "Physics",
-  "sema_category": "Time"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Primitives"
 }

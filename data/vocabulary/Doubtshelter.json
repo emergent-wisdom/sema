@@ -1,16 +1,17 @@
 {
   "handle": "Doubtshelter",
   "gloss": "Make voicing uncertainty or asking for evidence cost no standing in a group",
-  "mechanism": "Before a group records agreement, each member is asked for remaining doubts, and each doubt is recorded beside the agreement, scoped to the specific point it concerns. A point for which evidence is absent is marked {{uncertain}}. Voicing a doubt, or asking for clarification or evidence, is answered on its merits and never treated as a fault.",
+  "mechanism": "Before a group records agreement, each member is asked for remaining doubts and given a chance to answer. Each doubt voiced is recorded beside the agreement, scoped to the specific point it concerns. A point left open by an evidence gap is marked {{uncertain}}. Voicing a doubt, or asking for clarification or evidence, is answered on its merits and never treated as a fault.",
   "invariants": [
-    "Before agreement is recorded, each member is asked for remaining doubts.",
-    "Each doubt is recorded beside the agreement, scoped to the point it concerns.",
+    "Before agreement is recorded, each member is asked for remaining doubts and given a chance to answer.",
+    "Each doubt voiced is recorded beside the agreement, scoped to the point it concerns.",
+    "A doubt, or a request for clarification or evidence, is answered on its merits. The answer may leave the point open.",
     "Voicing a doubt, or requesting clarification or evidence, is never itself treated as a fault."
   ],
   "failure_modes": [
     "Doubthush: members withhold uncertainty because the group seems more certain than they privately are.",
     "Questiontoll: asking for clarification or evidence costs the asker standing.",
-    "Doubt theatre: doubts are invited and recorded but never change anything."
+    "Doubt theatre invites and records doubts but never considers them on their merits."
   ],
   "_meta": {
     "path": [
@@ -20,17 +21,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "DissentSeek#cbe1",
+      "DissentSeek",
       "Silencevote"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Doubtshelter#mh:SHA-256:62d8aa0f38d4f248e11950ce3a715fb659c9bd24cbe4b434e9776d85a5667b41"
+    ],
+    "situations": [
+      "I wasn't sure about the holiday plan but stayed quiet because everyone else seemed certain.",
+      "Before the agents record consensus, each should be able to voice reservations without being marked down.",
+      "Asking for evidence in that meeting got me labelled as difficult."
+    ]
   },
-  "sema_id": "sema:Doubtshelter#mh:SHA-256:62d8aa0f38d4f248e11950ce3a715fb659c9bd24cbe4b434e9776d85a5667b41",
-  "sema_ref": "Doubtshelter#62d8",
-  "sema_stub": "62d8",
+  "sema_id": "sema:Doubtshelter#mh:SHA-256:3d2c3df46f37578251a3a573bed04fe502918951b568c7713edd22b387a64cb0",
+  "sema_ref": "Doubtshelter#3d2c",
+  "sema_stub": "3d2c",
   "dependencies": {
     "references": {
-      "uncertain": "sema:Uncertain#mh:SHA-256:91b56e39fe4ccec7c6c80c865e8f679178293e85ec208eaceb9c814a9ca4bd53"
+      "uncertain": "sema:Uncertain#mh:SHA-256:f4aa93242268925906730ca98a9b18c770c611c614bad279d36b5441f89818ca"
     }
   },
   "sema_layer": "Society",

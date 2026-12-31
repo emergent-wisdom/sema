@@ -1,0 +1,35 @@
+{
+  "handle": "ConditionalFeasibilityTest",
+  "gloss": "Test the rest of a plan before committing to its hardest missing part",
+  "mechanism": "Name one unresolved prerequisite and state exactly what success there would supply. Substitute that result at its boundary. Attempt the remaining work with the other constraints intact and identify any further obstacle.",
+  "invariants": [
+    "The substitute supplies only the declared result, with its promised limits.",
+    "Keep the other constraints intact for the intended test. Record any extra relaxation. Success with it establishes success only under the relaxed conditions.",
+    "Do not count the substituted step as demonstrated."
+  ],
+  "postconditions": [
+    "Report the part exercised and remaining obstacles. If the substitute is invalid or a constraint was relaxed, leave the intended result open unless the obstacle is shown to hold with a valid substitute under the intended constraints."
+  ],
+  "failure_modes": [
+    "A stand-in supplies richer data than the planned component could return.",
+    "The rehearsal removes a time cost that would make the rest of the plan impossible."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Supposing we got the visa, would the rest of the move actually work?",
+      "With a stand-in for the unsolved model component, does the remaining pipeline hold up?",
+      "The placeholder returned richer data than the real part could, so the rehearsal misled us."
+    ]
+  },
+  "sema_id": "sema:ConditionalFeasibilityTest#mh:SHA-256:1ecf6b3166ac7f1c2f50ef142b0d59458dc667d1ec15593b84478aed27e9b51d",
+  "sema_ref": "ConditionalFeasibilityTest#1ecf",
+  "sema_stub": "1ecf",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

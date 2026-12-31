@@ -1,29 +1,30 @@
 {
   "handle": "DepthGovernor",
-  "mechanism": "Entropy-Bounded Recursion: Decomposition depth is not fixed but governed by informational entropy. {{agent}} measures uncertainty of current {{plan}}. If entropy exceeds `entropy_threshold`, {{decompose}} further; below it, execute. Stop thinking when uncertainty drops below action cost. Depth is a function of ambiguity, bounded by `max_depth` only as a backstop. It acts as the termination {{condition}} for {{recursion_dive}}, halting descent when informational entropy drops below the threshold.",
+  "mechanism": "The {{agent}} measures normalized uncertainty for the current {{plan}}. For each step of {{recursion_dive}}, use this {{condition}} to {{decompose}} further only when uncertainty exceeds entropy_threshold and the current depth is below max_depth. Stop descent otherwise and report why.",
   "gloss": "Entropy-based stopping condition for recursion",
   "failure_modes": [
-    "Ambiguity {{loop}}: entropy never drops because the {{problem}} is inherently subjective, so descent runs to `max_depth` and acts on an unresolved plan.",
+    "An ambiguous {{problem}} keeps uncertainty high and runs the {{loop}} to the cap with an unresolved plan.",
     "Miscalculated entropy leads to premature action.",
     "Estimation overhead: measuring entropy costs more than the decomposition it avoids."
   ],
   "invariants": [
     "The governor cannot be bypassed.",
     "Descends only while entropy exceeds `entropy_threshold`.",
-    "Never descends past `max_depth`, whatever the entropy."
+    "Never descends past `max_depth`, whatever the entropy.",
+    "Report why descent stopped, including any applicable threshold, depth cap or missing estimate."
   ],
   "parameters": [
     {
       "name": "entropy_threshold",
       "type": "Float",
-      "range": "[0.1, 0.5]",
-      "description": "Stop when uncertainty below this"
+      "range": "[0, 1]",
+      "description": "Normalized uncertainty at or below which descent stops."
     },
     {
       "name": "max_depth",
       "type": "Integer",
-      "range": "[3, 20]",
-      "description": "Hard limit on recursion"
+      "range": "[0, \u221e)",
+      "description": "Greatest reachable depth, counting the root as zero."
     }
   ],
   "_meta": {
@@ -35,25 +36,31 @@
       "sema:DepthGovernor#mh:SHA-256:a3e937d651c99333315d333034b3a3be136376bfc1a5139cc758f218640cfc87",
       "sema:DepthGovernor#mh:SHA-256:96cf874e588e4260c67abf3b8cdca5a0234d9b6a637e1c7981b7f77025668c93",
       "sema:DepthGovernor#mh:SHA-256:8ffa2c512f4ac7e6b51a53adf4e8208e6dff587c4d954294b0f4cc35ab8f9e89",
-      "sema:DepthGovernor#mh:SHA-256:c4ad7271dc734ab16e034e854231c12d64be68f37860b1f8f2d9e11324ab1b8e"
+      "sema:DepthGovernor#mh:SHA-256:c4ad7271dc734ab16e034e854231c12d64be68f37860b1f8f2d9e11324ab1b8e",
+      "sema:DepthGovernor#mh:SHA-256:5b24d810ede53e7e6716e3e20e7c28cf578f171845af2358344c25f0c56b7b75"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "How far should I break down this project before I just start?",
+      "The solver keeps splitting subproblems, and it should stop once it is certain enough.",
+      "An ambiguous question kept the recursion going until it hit the maximum level unresolved."
     ]
   },
-  "sema_id": "sema:DepthGovernor#mh:SHA-256:5b24d810ede53e7e6716e3e20e7c28cf578f171845af2358344c25f0c56b7b75",
-  "sema_ref": "DepthGovernor#5b24",
-  "sema_stub": "5b24",
+  "sema_id": "sema:DepthGovernor#mh:SHA-256:b078980d44c57dc089056892678c7370bf186461db789ac3250facaceb7f168f",
+  "sema_ref": "DepthGovernor#b078",
+  "sema_stub": "b078",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:a86f17bad949a7a5405f04b4bc43a3e6be28c5c31e8328ccf178fa292719d754"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a"
     }
   },
   "sema_layer": "Mind",

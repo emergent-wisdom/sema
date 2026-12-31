@@ -1,10 +1,11 @@
 {
   "handle": "Absentseat",
   "gloss": "Represent affected parties who cannot take part, and keep the representation open to correction",
-  "mechanism": "When a decision affects parties who cannot take part, a {{role}} is assigned to represent each of them. The representative states the party's interests explicitly, and the statement stays open to correction by the party or its advocates when they can be reached.",
+  "mechanism": "When a decision affects parties who cannot take part, a {{role}} is assigned to represent each of them. The representative states the party's interests explicitly, with the grounds for attributing them to the party. The decision makers receive the statement before deciding and record how the decision answers it. The statement stays open to correction by the party or its advocates when they can be reached.",
   "invariants": [
     "Each absent affected party has a named representative.",
-    "The represented interests are stated explicitly.",
+    "The represented interests are stated explicitly, with the grounds for attributing them to the party.",
+    "The decision makers receive the stated interests before deciding and record how the decision answers them.",
     "The statement stays open to correction by the party or its advocates."
   ],
   "failure_modes": [
@@ -22,14 +23,22 @@
       "Futureclaim",
       "Burdenlight"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Absentseat#mh:SHA-256:d6ab5c37a7f855568d7bd85dc78b01952df51a6f3abed10ae7fe67760cf61706"
+    ],
+    "situations": [
+      "We're choosing care for a grandparent who can no longer speak for herself.",
+      "Agents are reallocating shared storage while one affected agent is offline and unheard.",
+      "The person speaking for future tenants kept pushing his own preferences as theirs."
+    ]
   },
-  "sema_id": "sema:Absentseat#mh:SHA-256:d6ab5c37a7f855568d7bd85dc78b01952df51a6f3abed10ae7fe67760cf61706",
-  "sema_ref": "Absentseat#d6ab",
-  "sema_stub": "d6ab",
+  "sema_id": "sema:Absentseat#mh:SHA-256:2a7e363bf7c103663524717f44992e5a07dc6d155495247dc0c5ae18b8660ef3",
+  "sema_ref": "Absentseat#2a7e",
+  "sema_stub": "2a7e",
   "dependencies": {
     "references": {
-      "role": "sema:Role#mh:SHA-256:262ab6d2c03de5beab24c98cb3168948a3bb043a6a81b68237ab53919d153999"
+      "role": "sema:Role#mh:SHA-256:41a777ce7cea2fae492cce92e0a509f9d0335017e758959a5ec26d5c94b927b4"
     }
   },
   "sema_layer": "Society",

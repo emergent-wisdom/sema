@@ -1,6 +1,6 @@
 {
   "handle": "CognitiveBias",
-  "mechanism": "A structural error definition describing a specific distortion in information processing. The 'lens' is curved, distorting the interpretation of {{datum}}.",
+  "mechanism": "Name a systematic tendency to distort interpretation of a {{datum}} and describe how the interpretation departs from its reference.",
   "gloss": "Structural processing error definition",
   "data_schema": {
     "type": "object",
@@ -10,10 +10,12 @@
     ],
     "properties": {
       "name": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "distortion_type": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S"
       },
       "correction_strategy": {
         "type": "string"
@@ -26,14 +28,22 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387"
+    ],
+    "situations": [
+      "The first price I heard keeps pulling every later estimate towards it.",
+      "The model reviewer consistently favours whichever answer appears first, regardless of quality.",
+      "One bad guess was labelled a systematic thinking error without any repeated pattern."
     ]
   },
-  "sema_id": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-  "sema_ref": "CognitiveBias#c8a4",
-  "sema_stub": "c8a4",
+  "sema_id": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+  "sema_ref": "CognitiveBias#3d9a",
+  "sema_stub": "3d9a",
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,7 +1,7 @@
 {
   "handle": "Nestmap",
   "gloss": "Name the larger situations a moment sits inside, and what each one constrains",
-  "mechanism": "For a moment that matters, such as a conversation, a request or a decision, the enclosing situations are named from nearest to widest: this talk, inside this disagreement, inside this working relationship. Each layer is treated as a {{context}} whose constraints the inner ones inherit, and the constraint each layer places on the moment is stated.",
+  "mechanism": "Name the situations enclosing a moment from nearest to widest. State what each one constrains and which limits carry into the inner situations. An execution {{context}} can carry inherited constraints in agent work.",
   "invariants": [
     "The enclosing situations are named from nearest to widest.",
     "Each named layer states the constraint it places on the moment."
@@ -21,14 +21,22 @@
       "Situfit",
       "Framecapture"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Nestmap#mh:SHA-256:8b8f409b40e98c43817e4ee50d81d4c93ac62a614cb89ddb34087ddb0aef6437"
+    ],
+    "situations": [
+      "This argument about dishes sits inside a move, a layoff and a strained marriage.",
+      "Which limits from the company, contract and project apply to this one support reply?",
+      "The manager handled the outburst as isolated, forgetting the merger and deadline around it."
+    ]
   },
-  "sema_id": "sema:Nestmap#mh:SHA-256:8b8f409b40e98c43817e4ee50d81d4c93ac62a614cb89ddb34087ddb0aef6437",
-  "sema_ref": "Nestmap#8b8f",
-  "sema_stub": "8b8f",
+  "sema_id": "sema:Nestmap#mh:SHA-256:53b69d5ff358af504d3599855c63eedd3a0658380d396a643442ad48dba8ff4d",
+  "sema_ref": "Nestmap#53b6",
+  "sema_stub": "53b6",
   "dependencies": {
     "references": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Mind",

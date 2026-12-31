@@ -4,11 +4,12 @@
   "mechanism": "After an exchange, the parties record what they can now do together that they could not before, such as a shared term, a {{contract}}, an agreed procedure or a fact each knows the other knows. Each capacity is tested by naming a joint action it enables.",
   "invariants": [
     "Each new capacity is named with a joint action it enables.",
-    "A capacity counts only if it needs every party; an individual gain does not."
+    "Name the parties each capacity joins. It counts only if the joint action needs all of them and each of them confirms the capacity. An individual gain does not count."
   ],
   "failure_modes": [
     "Information mistaken for capacity: facts were transferred, but nothing can be done together that could not be done before.",
-    "Unused capacity: the capacity is recorded but never exercised."
+    "Unused capacity: the capacity is recorded but never exercised.",
+    "One party records a capacity that the others do not recognize."
   ],
   "_meta": {
     "path": [
@@ -21,14 +22,22 @@
       "Coflourish",
       "Jointscape"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Cocapacity#mh:SHA-256:0924cffc9a46023862f0a81ad3c96c35111fd246c6de483789a120f1b4774fdc"
+    ],
+    "situations": [
+      "After the neighbours' meeting, what can we do together that was impossible before?",
+      "Two agents swapped data, but can they now carry out a handoff neither could alone?",
+      "We shared plenty of information in the workshop and still can't act as a team."
+    ]
   },
-  "sema_id": "sema:Cocapacity#mh:SHA-256:0924cffc9a46023862f0a81ad3c96c35111fd246c6de483789a120f1b4774fdc",
-  "sema_ref": "Cocapacity#0924",
-  "sema_stub": "0924",
+  "sema_id": "sema:Cocapacity#mh:SHA-256:00cc4f06ada59b945fbe13db1e28d9315fcbec8d31c9fd3c2f759b50690366d1",
+  "sema_ref": "Cocapacity#00cc",
+  "sema_stub": "00cc",
   "dependencies": {
     "references": {
-      "contract": "sema:Contract#mh:SHA-256:98747322ee31ffa265a8dfd6609d726e0dcba9c513e5ec85742c6c04e4afaa26"
+      "contract": "sema:Contract#mh:SHA-256:281fcd59a874bc681cc01474c868b611537987bd9de3065493b914c51499e325"
     }
   },
   "sema_layer": "Society",

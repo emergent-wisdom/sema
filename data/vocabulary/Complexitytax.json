@@ -1,10 +1,10 @@
 {
   "handle": "Complexitytax",
   "gloss": "Before dismissing a distinction as too complicated, state what decision it would change",
-  "mechanism": "A distinction proposed for dismissal as too complicated is first tested: state which {{decision}} or prediction would change if it were kept. A distinction that changes nothing may be dropped; one that changes something is kept, whatever it costs to state.",
+  "mechanism": "For a distinction proposed for removal to simplify an account, name the intended scope. Compare the relevant {{decision}} or prediction with and without the distinction. Record what changes or that nothing changes.",
   "invariants": [
-    "A dismissed distinction carries a statement of what it would have changed.",
-    "A distinction that would change a decision or prediction is not dismissed for its length."
+    "When dropping a distinction for simplicity, record the scope and the comparison showing no relevant change. When several are dropped, make that comparison with all of them removed.",
+    "Retain a distinction for that use if a relevant decision or prediction changes or the comparison remains unresolved."
   ],
   "failure_modes": [
     "Slogan win: the shorter account is preferred because it is shorter.",
@@ -21,14 +21,22 @@
       "Lucence",
       "Farsimple"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Complexitytax#mh:SHA-256:fb091fe7a20913cdbec3d4e3af7165ffac1731b750c8511a102e649dd714e6a0"
+    ],
+    "situations": [
+      "Does it matter which kind of flour, or can the recipe leave that out?",
+      "Can the summary merge these two error types without altering what the reader would do?",
+      "The simpler policy won because it was shorter, though it dropped an exception that mattered."
+    ]
   },
-  "sema_id": "sema:Complexitytax#mh:SHA-256:fb091fe7a20913cdbec3d4e3af7165ffac1731b750c8511a102e649dd714e6a0",
-  "sema_ref": "Complexitytax#fb09",
-  "sema_stub": "fb09",
+  "sema_id": "sema:Complexitytax#mh:SHA-256:fca86aa1bc3b84763b6ba715b4e526b23ea9cb8301f3a121dc49fa1bd758ab2a",
+  "sema_ref": "Complexitytax#fca8",
+  "sema_stub": "fca8",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

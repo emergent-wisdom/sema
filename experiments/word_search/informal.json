@@ -1,0 +1,22 @@
+[
+  ["Care", "someone just wants company even when I cannot fix their problem"],
+  ["Brakefade", "veto used so often people start ignoring it"],
+  ["ActionConvergence", "agents agree what to do for different reasons"],
+  ["FractalIntelligence", "split hard work among smaller agents that each do the same"],
+  ["QuestionSubstitution", "answered an easier question without noticing"],
+  ["StopDrill", "practice stopping while nothing is going wrong"],
+  ["Blindmark", "say what was left out of the report"],
+  ["FreshReaderTest", "can a new reader understand the instructions without hints"],
+  ["PerspectiveEnsemble", "several independent points of view before a joint decision"],
+  ["Anomaly", "a value is outside the normal range"],
+  ["Incongruity", "gap between what I expected and what actually happened"],
+  ["IdempotentWrite", "retry a payment safely without charging twice"],
+  ["Quorum", "enough people to make a decision"],
+  ["HumanApprove", "wait for someone to say yes before going ahead"],
+  ["CiteBack", "does the source actually support this statement"],
+  ["SelectiveAidEvaluation", "does advice help compared with working alone"],
+  ["PatternDiscovery", "is there already a word for this"],
+  ["Twinread", "two agents disagree on what the same instruction means"],
+  ["DependencyOrderedInterview", "which questions have to be answered before the others"],
+  ["StateLock", "two people must approve the same change to the record"]
+]

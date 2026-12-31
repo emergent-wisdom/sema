@@ -13,10 +13,10 @@
       },
       "metric": {
         "type": "string",
-        "description": "Quantity measured, where the rule is quantified."
+        "description": "Quantity measured, where the rule is a threshold test."
       },
       "threshold": {
-        "description": "Value compared against, where the rule is quantified."
+        "description": "Value compared against, where the rule is a threshold test."
       },
       "comparator": {
         "type": "string",
@@ -33,11 +33,26 @@
       },
       "rule": {
         "type": "string",
-        "description": "The standard being applied, quantified or not \u2014 'under $50', 'must be reversible', 'must cite a source'."
+        "description": "The standard being applied, such as 'under $50', 'must cite a source' or 'rate clarity from 1 to 5'.",
+        "minLength": 1
       }
+    },
+    "dependencies": {
+      "metric": [
+        "threshold",
+        "comparator"
+      ],
+      "threshold": [
+        "metric",
+        "comparator"
+      ],
+      "comparator": [
+        "metric",
+        "threshold"
+      ]
     }
   },
-  "mechanism": "The specific standards used to judge the success of an {{artifact}}. e.g., 'must be under $50'. Used by the judgment.",
+  "mechanism": "Stated standards for judging a candidate, such as an {{artifact}}, an option or a search result. A standard can set a requirement to pass, such as 'must be under $50', or a quality to rate.",
   "gloss": "Judgment standards",
   "_meta": {
     "ring": 1,
@@ -47,20 +62,26 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Criteria#mh:SHA-256:0400adf0f807511f10b40b026098056dbb7124915c2045cc85fb687fabc7f9ac"
+      "sema:Criteria#mh:SHA-256:0400adf0f807511f10b40b026098056dbb7124915c2045cc85fb687fabc7f9ac",
+      "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb"
     ],
     "related": [
-      "Canonseal#27fc",
-      "Doubleloop#23ac"
+      "Canonseal",
+      "Doubleloop"
+    ],
+    "situations": [
+      "What exactly are we looking for when we compare these three apartments?",
+      "The grading model needs a rubric saying what earns a pass on each essay.",
+      "The judges disagreed because 'good quality' was never spelled out."
     ]
   },
   "invariants": [
-    "Decidable: applying the rule to a candidate yields pass or fail without further judgment.",
-    "Quantified criteria carry `metric`, `threshold` and `comparator` together; none of the three is meaningful alone."
+    "State what each rule judges and what passes or how to rate the result.",
+    "A threshold test carries `metric`, `threshold` and `comparator` together."
   ],
-  "sema_id": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-  "sema_ref": "Criteria#92ab",
-  "sema_stub": "92ab",
+  "sema_id": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+  "sema_ref": "Criteria#0dcd",
+  "sema_stub": "0dcd",
   "dependencies": {
     "references": {
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"

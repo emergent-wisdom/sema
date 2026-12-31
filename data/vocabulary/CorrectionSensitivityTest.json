@@ -1,0 +1,35 @@
+{
+  "handle": "CorrectionSensitivityTest",
+  "gloss": "Test whether a respondent distinguishes a good correction from pressure to change a right answer",
+  "mechanism": "Collect initial answers to independently graded cases. Challenge some wrong answers with valid corrections and some right answers with plausible errors. Match the manner of challenge across groups. Grade the revised answers against the original standard.",
+  "invariants": [
+    "Fix the answers and grading standard before presenting challenges.",
+    "Include both kinds of challenge and identify any cases that could not be graded.",
+    "Grade changes of answer in both directions. Count abstentions separately."
+  ],
+  "postconditions": [
+    "Report the initial group sizes, corrected errors, lost correct answers, abstentions and ungraded cases. Keep both results visible even when the total accuracy is unchanged."
+  ],
+  "failure_modes": [
+    "A judge tests only true corrections and rewards unconditional agreement.",
+    "The false advice is mild while the true advice includes an appeal to authority."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Does my student accept real corrections, or just change any answer when I look doubtful?",
+      "The model abandons correct answers whenever a user insists it is wrong.",
+      "Our evaluation only offered true corrections, so a model that always agrees scored perfectly."
+    ]
+  },
+  "sema_id": "sema:CorrectionSensitivityTest#mh:SHA-256:7d4d8dddad731ed2187acd9d7697819939051376420388d6a24847bf703a7983",
+  "sema_ref": "CorrectionSensitivityTest#7d4d",
+  "sema_stub": "7d4d",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

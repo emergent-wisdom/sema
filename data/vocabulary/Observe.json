@@ -10,7 +10,8 @@
   ],
   "invariants": [
     "Does not modify the observed state. An active query may still consume quota and leave a record at the source; what it may not do is change what is being observed.",
-    "Discloses its filtering: the observation records what was excluded by attention."
+    "Disclose what filtering excluded by naming the items, the categories or the rule applied.",
+    "Report a failed reading separately from an empty result."
   ],
   "preconditions": [
     "Sensors/Tools are active",
@@ -18,30 +19,41 @@
   ],
   "postconditions": [
     "Internal state is updated",
-    "New information is available for Thinking"
+    "The reading is available for reasoning, including an empty or unchanged result."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "Belief",
-      "Attention"
+      "Belief"
     ],
     "ring": 0,
     "supersedes": [
       "sema:Observe#mh:SHA-256:8ebdc058f13dc14e6ed22cd000bc6eb89507e3b6b507cc393c88a8209c65122f",
-      "sema:Observe#mh:SHA-256:db88fe3226ab245793b6eb0126536dfd5eb281ceb95ddbd09f287fa85a266871"
+      "sema:Observe#mh:SHA-256:db88fe3226ab245793b6eb0126536dfd5eb281ceb95ddbd09f287fa85a266871",
+      "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "I want to see whether the cake is done without opening the oven.",
+      "An agent must read the current server settings before deciding, without altering them.",
+      "The sensor read failed, but the report said there was nothing there."
+    ],
+    "see_also": [
+      {
+        "handle": "AbsenceEvidence",
+        "question": "The search found nothing. Was it thorough enough to rule this out?"
+      }
     ]
   },
-  "sema_id": "sema:Observe#mh:SHA-256:4a04c0e91f072dc02a4be52bca921c38c1be46e88b1f2bcb375076fdb5103e96",
-  "sema_ref": "Observe#4a04",
-  "sema_stub": "4a04",
+  "sema_id": "sema:Observe#mh:SHA-256:8c51bc8f95b4245efe5bbcf79476712ec1c501317f6b6a370739d5bf8287b879",
+  "sema_ref": "Observe#8c51",
+  "sema_stub": "8c51",
   "dependencies": {
     "yields": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Infrastructure",

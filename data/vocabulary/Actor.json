@@ -7,11 +7,17 @@
     "tier": 0,
     "supersedes": [
       "sema:Actor#mh:SHA-256:69261bc3b260a9235b8d5fbef8b0c53c9773e60ed6d4df04babfffffd2897a89",
-      "sema:Actor#mh:SHA-256:1ecd855bdf9fc33f99840af8b53729d917355fb151d36ff21947885fac5c5907"
+      "sema:Actor#mh:SHA-256:1ecd855bdf9fc33f99840af8b53729d917355fb151d36ff21947885fac5c5907",
+      "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The vending machine dispenses whatever is pressed and has no aims of its own.",
+      "We need to list what this serverless function may execute, without treating it as a decision-maker.",
+      "People questioned the script's motives when it only ran the command it was given."
     ]
   },
   "data_schema": {
@@ -45,7 +51,7 @@
         "items": {
           "type": "string"
         },
-        "description": "List of supported tool/protocol hashes"
+        "description": "Supported actions identified by a tool or protocol hash or another unambiguous shared description"
       },
       "endpoint": {
         "type": "string",
@@ -61,20 +67,20 @@
       }
     }
   },
-  "sema_ref": "Actor#86fc",
-  "sema_id": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8",
-  "sema_stub": "86fc",
+  "sema_ref": "Actor#d32e",
+  "sema_id": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+  "sema_stub": "d32e",
   "invariants": [
     "Executes without intent: an Actor performs an {{act}} it is asked to perform and does not originate one.",
     "Capability-bounded: an {{act}} outside the declared capability set is refused, not attempted."
   ],
   "dependencies": {
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b"
     },
     "references": {
-      "identity": "sema:Identity#mh:SHA-256:b24a57fdd59ebf2ef019be30af8fa10fc127f61d346a74ab0b49f729b4e32093",
-      "nature": "sema:Nature#mh:SHA-256:9ac1fd9a3449747d2f605067023df9e13d7a60c15e556d376272266f95cfaf37"
+      "identity": "sema:Identity#mh:SHA-256:227ab5fc8c90678fd448372a5303e69fabea30b4604ed2bdc8d06778b43fc60a",
+      "nature": "sema:Nature#mh:SHA-256:79e46531cf509c05f6ef62d66d3b1346cd4ee4e8180ad76924306521e3700711"
     }
   },
   "sema_layer": "Infrastructure",

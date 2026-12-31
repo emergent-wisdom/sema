@@ -4,7 +4,7 @@
   "mechanism": "A stated boundary stays in force on paper while its practical application varies, erodes or becomes unclear, so the statement no longer reliably settles where the operative boundary lies. An isolated, recognised breach is not an instance, nor are stated exceptions applied consistently, nor an open revision applied consistently, which changes the boundary rather than blurring it. The boundary can be personal, organisational or technical.",
   "invariants": [
     "A boundary is still stated.",
-    "Its practical application becomes less consistent or less determinate over the interval considered."
+    "Over the interval considered, its practical application varies, erodes or becomes unclear, so the statement no longer reliably settles how cases are treated."
   ],
   "failure_modes": [
     "Breach read as blur: a single recognised breach is taken to show that the boundary has blurred.",
@@ -23,11 +23,19 @@
       "Constraint",
       "ScopeFreeze"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "supersedes": [
+      "sema:Limitblur#mh:SHA-256:d7728fa2f384fc8612baa8f6d09eb4af8d3e71065366eb20b899c79a064511ac"
+    ],
+    "situations": [
+      "We officially don't work weekends, but lately nobody knows whether that still applies.",
+      "The access policy is unchanged, yet similar requests get different answers every week.",
+      "One person broke the rule once, and everyone claims the rule has collapsed."
+    ]
   },
-  "sema_id": "sema:Limitblur#mh:SHA-256:d7728fa2f384fc8612baa8f6d09eb4af8d3e71065366eb20b899c79a064511ac",
-  "sema_ref": "Limitblur#d772",
-  "sema_stub": "d772",
+  "sema_id": "sema:Limitblur#mh:SHA-256:b967612aa79883b61ce9bc9d114db0718c71b5f6bc0189b4f8e88d465c9b2773",
+  "sema_ref": "Limitblur#b967",
+  "sema_stub": "b967",
   "sema_layer": "Infrastructure",
   "sema_category": "Dynamics"
 }

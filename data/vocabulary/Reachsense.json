@@ -1,10 +1,10 @@
 {
   "handle": "Reachsense",
   "gloss": "Before planning, list what is reachable now with the position and tools at hand",
-  "mechanism": "Before a {{plan}} is made, the actions reachable from the current position are listed: the tools available, their preconditions, and which preconditions are met now. The plan is built from reachable actions, or it includes the steps that extend reach.",
+  "mechanism": "Before a {{plan}} is made, survey the tools and access at hand and list the actions reachable from the current position, with their preconditions and which of them are met now. State how far the survey went. The plan is built from reachable actions, or it includes the steps that extend reach.",
   "invariants": [
-    "The reachable actions are listed, with their preconditions, before planning.",
-    "Every planned step is reachable now or follows a step that makes it reachable."
+    "Before planning, the reachable actions found are listed with their preconditions, together with the scope that was surveyed. Actions outside that scope count as unexamined.",
+    "For each planned step, show how its preconditions hold at its position on each applicable path, accounting for the effects of earlier steps."
   ],
   "failure_modes": [
     "Wishful plan: steps assume tools or access that are not there.",
@@ -18,17 +18,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "ToolDiscovery#b165",
+      "ToolDiscovery",
       "Limitlisten"
     ],
-    "minted": "2026-10-05T22:08:39+02:00"
+    "minted": "2026-10-05T22:08:39+02:00",
+    "supersedes": [
+      "sema:Reachsense#mh:SHA-256:f71cb6c4378b9d00403fde6aa3ebef85212a37c7437108cd7b1fe911a473ef29"
+    ],
+    "situations": [
+      "Stranded at a station, what can I do with only cash and a phone?",
+      "An agent drafted ten steps before checking which tools and permissions it has.",
+      "Our repair plan assumed database access nobody on shift actually had."
+    ]
   },
-  "sema_id": "sema:Reachsense#mh:SHA-256:f71cb6c4378b9d00403fde6aa3ebef85212a37c7437108cd7b1fe911a473ef29",
-  "sema_ref": "Reachsense#f71c",
-  "sema_stub": "f71c",
+  "sema_id": "sema:Reachsense#mh:SHA-256:b5f46b9baeaf42dd8acf53340750b4300d7e69523e376af5514c002600ae811f",
+  "sema_ref": "Reachsense#b5f4",
+  "sema_stub": "b5f4",
   "dependencies": {
     "references": {
-      "plan": "sema:Plan#mh:SHA-256:246db278c5db286fcd78d824d85054fafb3348565ef584599b63900000c43b32"
+      "plan": "sema:Plan#mh:SHA-256:17a9e008e981daea93edb49e16dc14cb227c0d4307727981378ec72c970906f8"
     }
   },
   "sema_layer": "Mind",

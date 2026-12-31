@@ -1,16 +1,16 @@
 {
   "handle": "Prioritize",
-  "mechanism": "Impact-Effort Ranking: List all options. Score each on impact ({{value}} if done) and effort (cost to do). Compute ratio. Sort by ratio descending. {{work}} top-down. Re-score periodically as information changes. Pareto principle: 20% of {{work}} yields 80% of {{value}}. It applies {{rank}} to the candidate set based on an Impact/Effort ratio.",
-  "gloss": "Ordering tasks by importance and urgency",
+  "mechanism": "Score the impact ({{value}} if done) and effort of each option. Use {{rank}} on descending impact-to-effort ratios. Start {{work}} at the top and rescore as information changes.",
+  "gloss": "Order options by impact relative to effort",
   "failure_modes": [
     "Priority Inversion: Low-priority {{task}} blocks high-priority {{task}} due to resource dependency."
   ],
   "invariants": [
-    "Completeness: output contains every input item.",
+    "The output preserves the input items and their multiplicities.",
     "Ordering: sorted by descending impact-to-effort ratio."
   ],
   "preconditions": [
-    "Items are comparable"
+    "Impacts and efforts are comparable across options. Resolve any zero-effort cases under a stated policy before taking ratios."
   ],
   "postconditions": [
     "Set ordered"
@@ -20,27 +20,33 @@
     "ring": 2,
     "supersedes": [
       "sema:Prioritize#mh:SHA-256:dd165fed938b9e9d4072846d09081f3ac1ab5c278c5abc5e5b0b7bd84fafcd62",
-      "sema:Prioritize#mh:SHA-256:8028bf196f44e09cb60a59a1a067b57c3de28c2d41ad9a600a6797c335567458"
+      "sema:Prioritize#mh:SHA-256:8028bf196f44e09cb60a59a1a067b57c3de28c2d41ad9a600a6797c335567458",
+      "sema:Prioritize#mh:SHA-256:99f0603f8984f4c94d02384248966603cf86d9ccf95ea62a7c481c3eccb694fd"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "StalledDirectionReview#aa6a"
+      "StalledDirectionReview"
+    ],
+    "situations": [
+      "Which home repairs give the biggest payoff for the least work?",
+      "An agent has forty backlog tickets and wants quick wins done first.",
+      "We spent months on a hard feature that hardly anyone benefited from."
     ]
   },
-  "sema_id": "sema:Prioritize#mh:SHA-256:99f0603f8984f4c94d02384248966603cf86d9ccf95ea62a7c481c3eccb694fd",
-  "sema_ref": "Prioritize#99f0",
-  "sema_stub": "99f0",
+  "sema_id": "sema:Prioritize#mh:SHA-256:c0fa1703e9283d5fc245824661dae29bb3ba8c902bf62743f08bd2024e0218bc",
+  "sema_ref": "Prioritize#c0fa",
+  "sema_stub": "c0fa",
   "dependencies": {
     "composes_with": {
-      "rank": "sema:Rank#mh:SHA-256:67c6fb568c5fdcfbd0de64b8a5413e943378d421dee9d5614c827e3c539bde3f"
+      "rank": "sema:Rank#mh:SHA-256:134c5fdd527623f4f2af0dba32e746e6a8623f63da6cdfb68e38eb875553f7b8"
     },
     "references": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "work": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "work": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206"
     }
   },
   "sema_layer": "Mind",

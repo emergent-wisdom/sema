@@ -5,7 +5,7 @@
   "invariants": [
     "Every candidate runs from the starting state recorded for the original failing case.",
     "Every kept candidate reproduces the original failure signature, not merely some failure.",
-    "The result states its failure signature and whether it stopped because no candidate kept the failure or because the budget ran out.",
+    "The result states its failure signature and whether it stopped because no candidate kept the failure or because the budget ran out. For an intermittent failure it also states how many trials of the reduced case were run and how many failed the same way.",
     "The reduced case is reported as sufficient to trigger the failure, not as its cause."
   ],
   "failure_modes": [
@@ -23,17 +23,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "DistinguishingTest#0439",
-      "RecursiveRootCause#f132"
+      "DistinguishingTest",
+      "RecursiveRootCause"
+    ],
+    "supersedes": [
+      "sema:FailurePreservingReduction#mh:SHA-256:51d4b787f4351dc74899a24a880f2cae1509c591fc77bad1f8cffbdeb3302e76"
+    ],
+    "situations": [
+      "My huge spreadsheet crashes, so which few rows are enough to trigger the same crash?",
+      "A forty-step agent run fails, and we want the shortest sequence that still fails identically.",
+      "We trimmed the bug report until it crashed for a completely different reason."
     ]
   },
-  "sema_id": "sema:FailurePreservingReduction#mh:SHA-256:51d4b787f4351dc74899a24a880f2cae1509c591fc77bad1f8cffbdeb3302e76",
-  "sema_ref": "FailurePreservingReduction#51d4",
-  "sema_stub": "51d4",
+  "sema_id": "sema:FailurePreservingReduction#mh:SHA-256:c1f6c511c7b6416520181652a824e89e982ca1f1c0b1ae3f32c38fedf03d7a47",
+  "sema_ref": "FailurePreservingReduction#c1f6",
+  "sema_stub": "c1f6",
   "dependencies": {
     "references": {
-      "bisect": "sema:Bisect#mh:SHA-256:88a2cebffb3f547904dcaceac95dd302480fe8d45db8b6788eb3e4f04958a8ca",
-      "parsimony": "sema:Parsimony#mh:SHA-256:4df866b08c5797a42a104097a24ea332aa3f4dfeccd73e38f27564cdb7cc6c9e"
+      "bisect": "sema:Bisect#mh:SHA-256:2b19caa871142ec09023a3889812aafe8b3baa947294cf9ac8c6c6fb9349b4b4",
+      "parsimony": "sema:Parsimony#mh:SHA-256:19a4dc856c73511c5f6fea8a8cbc35c3d1ddb7ad0360d6b09751f3023e08e894"
     }
   },
   "sema_layer": "Infrastructure",

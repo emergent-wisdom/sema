@@ -1,10 +1,10 @@
 {
   "handle": "SpecializationEdge",
   "gloss": "A link stating that a child concept is a kind or realization of its parent, forming the route by which problems are located",
-  "mechanism": "A specialization edge records that one concept is a kind or realization of another: the parent names a genus, and the child is set apart within it by a stated differentia, as a sushi bar is a kind of restaurant. These edges are what a concrete problem climbs to locate itself, from its most specific capability up to the root, and the current topology profile requires them to form a rooted, acyclic kind-of {{hierarchy}}. Kinds are open-world: the children under a parent are those found so far, and a sibling search never claims to have found them all. Because the relation belongs to the edge rather than to the node, one concept may be a kind of several parents where the graph allows multi-parent reuse. A part of what makes the parent work is not one of its kinds.",
+  "mechanism": "A specialization edge records that one concept is a kind or realization of another. The parent names a genus, and the child is set apart within it by a stated differentia, as a sushi bar is a kind of restaurant. A concrete problem climbs these edges to locate itself, from its most specific capability toward broader kinds. The edges form an acyclic kind-of {{hierarchy}}. A graph may also declare a common root. Kinds are open-world, so the children under a parent are those found so far, and a sibling search never claims to have found them all. Because the relation belongs to the edge rather than to the node, one concept may be a kind of several parents where the graph allows multi-parent reuse. A part of what makes the parent work is not one of its kinds.",
   "invariants": [
-    "The child is a kind or realization of the parent, with a stated differentia that distinguishes it within the parent's genus.",
-    "In the current topology profile, specialization edges followed upward reach the root without a cycle.",
+    "The child is a kind or realization of the parent, so every case of the child is a case of the parent. A stated differentia distinguishes it within the parent's genus.",
+    "Following specialization edges upward never returns to the starting concept. Where the graph declares a common root, every concept reaches it.",
     "A parent's specialization children claim no completeness."
   ],
   "failure_modes": [
@@ -26,7 +26,15 @@
       "CompositionEdge",
       "MandatoryAbstraction"
     ],
-    "minted": "2026-10-06T22:20:11+02:00"
+    "minted": "2026-10-06T22:20:11+02:00",
+    "supersedes": [
+      "sema:SpecializationEdge#mh:SHA-256:4d203b9383c917cc241dc8b4ab9cf6a48eb0113f86b60a0dda5cf3defb8b3017"
+    ],
+    "situations": [
+      "Is a cello a kind of string instrument, and what sets it apart from the others?",
+      "An agent needs to link a specific skill to the broader kind it belongs under.",
+      "The engine was filed as a type of car when it is really a part."
+    ]
   },
   "data_schema": {
     "type": "object",
@@ -38,15 +46,18 @@
     "properties": {
       "parent": {
         "type": "string",
-        "description": "The genus: the more general concept the child is a kind of"
+        "description": "The genus: the more general concept the child is a kind of",
+        "pattern": "\\S"
       },
       "child": {
         "type": "string",
-        "description": "The kind or realization"
+        "description": "The kind or realization",
+        "pattern": "\\S"
       },
       "differentia": {
         "type": "string",
-        "description": "What sets the child apart from its siblings within the parent's genus"
+        "description": "What sets the child apart from its siblings within the parent's genus",
+        "pattern": "\\S"
       },
       "role": {
         "type": "string",
@@ -54,12 +65,12 @@
       }
     }
   },
-  "sema_id": "sema:SpecializationEdge#mh:SHA-256:4d203b9383c917cc241dc8b4ab9cf6a48eb0113f86b60a0dda5cf3defb8b3017",
-  "sema_ref": "SpecializationEdge#4d20",
-  "sema_stub": "4d20",
+  "sema_id": "sema:SpecializationEdge#mh:SHA-256:51015668db94f94a3f91d7c19ac41bac70bcc27fcb7a3f8cefb4ddb23196241b",
+  "sema_ref": "SpecializationEdge#5101",
+  "sema_stub": "5101",
   "dependencies": {
     "references": {
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85"
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7"
     }
   },
   "sema_layer": "Infrastructure",

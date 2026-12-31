@@ -10,15 +10,18 @@
     "properties": {
       "proposal_id": {
         "type": "string",
-        "description": "Unique identifier"
+        "description": "Unique identifier",
+        "pattern": "\\S"
       },
       "action": {
         "type": "string",
-        "description": "The proposed action or transition"
+        "description": "The proposed action or transition",
+        "pattern": "\\S"
       },
       "justification": {
         "type": "string",
-        "description": "Why this action should be taken"
+        "description": "Why this action should be taken",
+        "pattern": "\\S"
       },
       "proposer_id": {
         "type": "string",
@@ -38,24 +41,36 @@
     "tier": 1,
     "supersedes": [
       "sema:Proposal#mh:SHA-256:48400f03d012e37914685f66064ccd4c3875efb0bb4dff24d88c8f1ca9aa247d",
-      "sema:Proposal#mh:SHA-256:5e96c86b24df6ee2910c5d4c8cc75531e10e402d2867bb68ed5dc04606e538f4"
+      "sema:Proposal#mh:SHA-256:5e96c86b24df6ee2910c5d4c8cc75531e10e402d2867bb68ed5dc04606e538f4",
+      "sema:Proposal#mh:SHA-256:5d0a98055eef6c963d4c9ec0403cac243720ce8927398032c19b4f5d8cc94506"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Costeer#eeda"
+      "Costeer"
+    ],
+    "situations": [
+      "I want the committee to consider moving the meeting day, with my reasons attached.",
+      "An agent submits a suggested configuration change and its justification for others to vote on.",
+      "Someone asked for a change but never said why, so nobody could decide."
+    ],
+    "see_also": [
+      {
+        "handle": "HumanApprove",
+        "question": "Does a person have to say yes before the agent can deploy?"
+      }
     ]
   },
-  "sema_id": "sema:Proposal#mh:SHA-256:5d0a98055eef6c963d4c9ec0403cac243720ce8927398032c19b4f5d8cc94506",
-  "sema_ref": "Proposal#5d0a",
-  "sema_stub": "5d0a",
+  "sema_id": "sema:Proposal#mh:SHA-256:813a02c9987d8dfcbf300dd10a9568cc24dbf58c87f830a73447dadcf7906a34",
+  "sema_ref": "Proposal#813a",
+  "sema_stub": "813a",
   "dependencies": {
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "transition": "sema:Transition#mh:SHA-256:9b62398c6edcd43ad2af8ec1df8186ece2b4f697772b3872227f4d9d8390e328"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "transition": "sema:Transition#mh:SHA-256:62b32315131b1fd1beeb53f4707c21567f3229e03a1fa229042976b8da445645"
     }
   },
   "sema_layer": "Infrastructure",

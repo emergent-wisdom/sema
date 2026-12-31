@@ -1,21 +1,21 @@
 {
   "handle": "AdversarialProof",
-  "mechanism": "Cognitively-enriched {{negative_proof}} that invokes {{red_team}} logic to exhaustively search for prohibited data. The adversarial mindset ensures blind spots are probed. Treats failure-to-find-despite-adversarial-effort as high-confidence proof of absence.",
-  "gloss": "Adversarial proof of absence",
+  "mechanism": "Use {{red_team}} to challenge the domain, detection method and search for a specified item. Record the cases examined, misses, matches and unresolved challenges. If a commitment exists, {{negative_proof}} can separately establish non-membership in that snapshot.",
+  "gloss": "Challenge an absence claim within a declared closed domain",
   "failure_modes": [
     "Sympathetic Attacker: RedTeam shares assumptions with defenders, missing the same blind spots.",
-    "Computational expense of adversarial exhaustive search."
+    "An incomplete sweep is presented as exhaustive after resources run out."
   ],
   "invariants": [
-    "Adversarial intent maintained throughout search",
-    "Search space fully covered with hostile probing"
+    "Record how the review challenged the coverage and detection assumptions.",
+    "Conclude absence only after an exhaustive search with established detection for the target, no hits and no unresolved coverage or detection challenge."
   ],
   "preconditions": [
-    "Closed world assumption",
-    "{{hypothesis}} H to disprove"
+    "A closed search domain is declared.",
+    "The {{hypothesis}} states that a specified item is present in that domain."
   ],
   "postconditions": [
-    "H proved false with adversarial confidence"
+    "Report the scoped absence, a counterexample to absence or an inconclusive search, with supporting observations."
   ],
   "_meta": {
     "tier": 2,
@@ -24,25 +24,31 @@
       "sema:AdversarialProof#mh:SHA-256:2a0f68fabd8276b169195d0f4d502049e0690343fbb6d7dd1e3d6b6f487581e9",
       "sema:AdversarialProof#mh:SHA-256:80dd24874000f0095c6bbfb987d088a14db80022a5ea1950679f9ae8118cb731",
       "sema:AdversarialProof#mh:SHA-256:5a48a377246a3e731f3a7a0a7c6f477fec6822ffdd5fedc23837b7e38ebbd9bd",
-      "sema:AdversarialProof#mh:SHA-256:dce72db8bf7158256418e2a4cfd10b51553df52c158e06738b18c9eeb48d7d59"
+      "sema:AdversarialProof#mh:SHA-256:dce72db8bf7158256418e2a4cfd10b51553df52c158e06738b18c9eeb48d7d59",
+      "sema:AdversarialProof#mh:SHA-256:36b42360b5690b7744c1ab52317a9186bc1d770f313598663a5067f1c42f3c73"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
+    ],
+    "situations": [
+      "Someone should try to poke holes in our claim that no copies remain.",
+      "Who could independently challenge our claim that the archive has no missing files?",
+      "The second reviewer shared our blind spots and also missed the misplaced records."
     ]
   },
-  "sema_id": "sema:AdversarialProof#mh:SHA-256:36b42360b5690b7744c1ab52317a9186bc1d770f313598663a5067f1c42f3c73",
-  "sema_ref": "AdversarialProof#36b4",
-  "sema_stub": "36b4",
+  "sema_id": "sema:AdversarialProof#mh:SHA-256:0a6ec2e7d91e144c02c9fdbee71de9073539c1a0d83f825fcd5550453112962e",
+  "sema_ref": "AdversarialProof#0a6e",
+  "sema_stub": "0a6e",
   "dependencies": {
     "composes_with": {
-      "negative_proof": "sema:NegativeProof#mh:SHA-256:1184ac0ee80295c5617be9d08bc656197f7d6f5d38dfee4baee466555bf517b2",
-      "red_team": "sema:RedTeam#mh:SHA-256:0a32204c14f4995c267183fa35a1fb5178624b6aacfa145b61b4c5f2d194fc19"
+      "negative_proof": "sema:NegativeProof#mh:SHA-256:fd72b988006d53fa48483242285e8e73ba181bff8a1203e8baef26cbaef32e81",
+      "red_team": "sema:RedTeam#mh:SHA-256:e1eaa3ec12e0309b377531d3aa094cbd4e2019078d4136ce39843531eedd940c"
     },
     "references": {
-      "hypothesis": "sema:Hypothesis#mh:SHA-256:09894332330937ab8ffd172087883db3adeddf6b7d4ca2befe31832416dedc14"
+      "hypothesis": "sema:Hypothesis#mh:SHA-256:e2c834ee483f348150a41142de3e5f0efa5b3d76f5aee2ee635af59d82770910"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

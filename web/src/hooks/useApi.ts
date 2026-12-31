@@ -154,9 +154,55 @@ export function usePatterns() {
 export function usePattern(id: string | null) {
   return useQuery({
     queryKey: queryKeys.pattern(id || ''),
-    queryFn: () => fetchJson<PatternWithRelated>(`/api/patterns/${id}`),
+    queryFn: () => fetchJson<PatternWithRelated>(`/api/patterns/${encodeURIComponent(id!)}`),
     enabled: !!id,
+    retry: false,
     staleTime: 30000,
+  });
+}
+
+export function usePatternSource(fullId: string) {
+  return useQuery({
+    queryKey: [...queryKeys.pattern(fullId), 'source'],
+    queryFn: async ({ signal }) => {
+      const source = await fetchJson<Record<string, unknown>>(
+        `/api/patterns/${encodeURIComponent(fullId)}/source`, { signal },
+      );
+      if (source.sema_id !== fullId) throw new Error('The active definition changed.');
+      return source;
+    },
+    enabled: !!fullId,
+    retry: false,
+  });
+}
+
+interface ClauseReview {
+  ref: string;
+  definition_verification: string;
+  scope: string;
+  predicate: string;
+  clauses: {
+    path: string;
+    value: string | Record<string, unknown>;
+    status: 'checked' | 'partial' | 'unchecked';
+    note: string;
+  }[];
+  dependencies: { handle: string; ref: string }[];
+}
+
+export function useClauseReview(fullId: string) {
+  return useQuery({
+    queryKey: [...queryKeys.pattern(fullId), 'coverage'],
+    queryFn: async ({ signal }) => {
+      const report = await fetchJson<{ root: string; records: Record<string, ClauseReview> }>(
+        `/api/patterns/${encodeURIComponent(fullId)}/coverage`, { signal },
+      );
+      const row = report.records[report.root];
+      if (row?.ref !== fullId) throw new Error('No matching review.');
+      return row;
+    },
+    enabled: !!fullId,
+    retry: false,
   });
 }
 
@@ -169,19 +215,22 @@ export interface SearchResult {
   sema_ref: string;
   source: 'keyword' | 'semantic';
   score: number;
+  matched_terms?: string[];
+  search_hint?: string;
+  see_also?: { handle: string; question: string }[];
 }
 
-export function useSearchPatterns(query: string, limit = 48) {
+export function useSearchPatterns(query: string, limit = 48, layer?: string | null, semantic = true) {
   const normalizedQuery = query.trim();
+  const params = new URLSearchParams({ q: normalizedQuery, limit: String(limit), semantic: String(semantic) });
+  if (layer) params.set('layer', layer);
 
   return useQuery({
-    queryKey: [...queryKeys.search(normalizedQuery), limit],
+    queryKey: [...queryKeys.search(normalizedQuery), limit, layer, semantic],
     queryFn: ({ signal }) =>
-      fetchJson<SearchResult[]>(
-        `/api/search?q=${encodeURIComponent(normalizedQuery)}&limit=${limit}`,
-        { signal },
-      ),
+      fetchJson<SearchResult[]>(`/api/search?${params}`, { signal }),
     enabled: normalizedQuery.length >= 3,
+    retry: false,
     staleTime: 10000,
   });
 }

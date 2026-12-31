@@ -1,37 +1,36 @@
 {
   "handle": "PropheticQuorum",
-  "mechanism": "A two-stage consensus protocol. Phase 1 (reality {{check}}): Agents receive a proposed action. Each runs a local {{simulation_trace}} to predict the outcome {{state}}. They vote to confirm they share the SAME prediction. If predictions diverge, the protocol halts for model alignment. Phase 2 ({{value}} judgment): Only after predictions match do agents vote on whether the predicted {{state}} is desirable. This ensures consensus is based on shared reality, not just shared language. It splits consensus into two phases: reality {{check}} (via regime sensing) and {{value}} judgment (via {{normative_judge}}).",
+  "mechanism": "Each participant forecasts the {{state}} after the same proposed action, for instance by {{simulation}} or a {{simulation_trace}}. Run a {{vote}} to {{check}} agreement on an outcome. Halt for model alignment on failure. Only after agreement vote on the {{value}} of that outcome. A {{normative_judge}} may inform the second phase.",
   "gloss": "Aligning predictions before aligning votes",
   "failure_modes": [
     "Model divergence (agents cannot agree on what will happen, so they never get to vote on the plan).",
     "High compute cost (N agents running N simulations)."
   ],
   "invariants": [
-    "Prediction Precedence: {{vote}} (reality) must pass before {{vote}} (desirability)",
-    "Shared Vision: Action cannot proceed if >X% of agents predict different outcomes"
+    "A valid prediction vote meeting prediction_threshold must precede the desirability vote on the same proposal and predicted outcome. Proceed only if both votes pass.",
+    "The fraction of distinct prediction participants reporting the chosen outcome must reach prediction_threshold. Confidence weights cannot replace this headcount."
   ],
   "preconditions": [
-    "Determinism level of {{simulation}} engine is high"
+    "At least two participants share the proposal, forecast horizon and a declared test for matching outcomes. The test distinguishes the consequences that the desirability vote will weigh."
   ],
   "parameters": [
     {
       "name": "confidence_weighting",
       "type": "Boolean",
       "range": "{true, false}",
-      "description": "Weight votes by stated confidence"
+      "description": "Apply stated confidence in vote tallies under a declared rule, retaining the separate prediction headcount."
     },
     {
       "name": "prediction_threshold",
       "type": "Probability",
       "range": "[0.6, 0.95]",
-      "description": "Agreement level for valid prediction"
+      "description": "Minimum fraction of prediction participants matching the same outcome, inclusive."
     }
   ],
   "_meta": {
     "tier": 1,
     "related": [
       "Quorum",
-      "sema:SimulationTrace#mh:SHA-256:e778ab4f3e22ce60d3f822aeb249ae83007ad8cc505e476b01b4356f984aebd3",
       "RegimeSense"
     ],
     "ring": 1,
@@ -41,25 +40,31 @@
       "sema:PropheticQuorum#mh:SHA-256:1091d4dbc1638dc67cda263e645f50bda77352363ce4ea5dbf24c281781401ba",
       "sema:PropheticQuorum#mh:SHA-256:83cc35fdf3dbd331b9c44c9c7d34a0db335d339ecd75d62ad5923fb83e9b7503",
       "sema:PropheticQuorum#mh:SHA-256:fb6b841338e2ec6f9e0ad6afab1eb7b37128a778ce618fb95aebdbefdb791b57",
-      "sema:PropheticQuorum#mh:SHA-256:f7fff3a87881c7f923e067c30eee122443ae6ab47c2831edac0eccc1f1e01230"
+      "sema:PropheticQuorum#mh:SHA-256:f7fff3a87881c7f923e067c30eee122443ae6ab47c2831edac0eccc1f1e01230",
+      "sema:PropheticQuorum#mh:SHA-256:48dff35f7dffc84527caaa9f8a14dbeb6cae073db881d6863594ef75a57c2aff"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "We're fighting over the new curfew but don't even agree what it would cause.",
+      "Do the agents expect the same outcome before voting on whether they want it?",
+      "The committee approved the investment, though members each pictured a completely different result."
     ]
   },
-  "sema_id": "sema:PropheticQuorum#mh:SHA-256:48dff35f7dffc84527caaa9f8a14dbeb6cae073db881d6863594ef75a57c2aff",
-  "sema_ref": "PropheticQuorum#48df",
-  "sema_stub": "48df",
+  "sema_id": "sema:PropheticQuorum#mh:SHA-256:2793ec3eb63cf834a37c1d5c15cb34fb43c93150f1bb037048f2f914feba14c7",
+  "sema_ref": "PropheticQuorum#2793",
+  "sema_stub": "2793",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
-      "simulation": "sema:Simulation#mh:SHA-256:1058e7090079e846251ed480d7afec0328809d22bebb6b205425b2de614787c3",
-      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:e18789d2ae0413d7f4a4429598f9a12c6f2b9fe4b515eef176d855dcadc0d987",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8",
-      "vote": "sema:Vote#mh:SHA-256:6ba4208c942c637524fe4461b98d12fcdaae97eac84b07ddaeff170a16761b53"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+      "simulation": "sema:Simulation#mh:SHA-256:f26ad59a0cac6dcbfbed66eccfbe419ad5a6bf38bf2c283ed55907305b72d81f",
+      "simulation_trace": "sema:SimulationTrace#mh:SHA-256:47ae89b89b84162358321194b83a3f8ff61e9c41ecacd52e70f1a9b26432634a",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85",
+      "vote": "sema:Vote#mh:SHA-256:78c8726742c36ed3e8ab35f24afa7a4ceddd5bd1f50fc784ca486ccc33ca195f"
     }
   },
   "sema_layer": "Society",

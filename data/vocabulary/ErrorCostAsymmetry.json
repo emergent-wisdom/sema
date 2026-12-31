@@ -1,10 +1,10 @@
 {
   "handle": "ErrorCostAsymmetry",
   "gloss": "When one kind of mistake costs far more than the other, the decision leans away from it, so the likeliest answer is not always the right action",
-  "mechanism": "A decision can go wrong in two directions, such as acting on a false alarm or ignoring a real one, shipping a defect or delaying a sound release, and the two mistakes cost very different amounts. Choosing by which outcome is most probable ignores that difference. The threshold for acting instead moves toward avoiding the costlier mistake: an unlikely but catastrophic failure can justify caution, and a likely but trivial one may not. The costs, and how far they differ, are stated so that the threshold can be checked and revised. Where the two mistakes cost about the same, this asymmetry does not apply.",
+  "mechanism": "A decision can go wrong in more than one direction, such as acting on a false alarm or ignoring a real one, shipping a defect or delaying a sound release, and the mistakes cost very different amounts. Choosing by which outcome is most probable ignores that difference. The costs move the threshold for acting away from the costlier mistake, and the choice weighs each mistake by its cost and its probability. An unlikely but catastrophic failure can justify caution, and a likely but trivial one may not. The costs, and how far they differ, are stated so that the threshold can be checked and revised. Where the mistakes cost about the same, this asymmetry does not apply.",
   "invariants": [
     "A decision can err in two or more directions whose costs are stated and differ substantially.",
-    "The threshold for acting is set from those costs together with the probabilities, not from the probabilities alone."
+    "Weigh each possible mistake by its cost and probability. With other factors fixed, increasing the cost of one mistake shifts the decision threshold towards avoiding it."
   ],
   "failure_modes": [
     "Probability-only choice: the likeliest outcome is acted on although the other mistake costs far more.",
@@ -26,11 +26,19 @@
       "Satisfice",
       "Risk"
     ],
-    "minted": "2026-10-06T23:39:36+02:00"
+    "minted": "2026-10-06T23:39:36+02:00",
+    "supersedes": [
+      "sema:ErrorCostAsymmetry#mh:SHA-256:b5424bc4f5a8c260efaf1dfb1e7b1a6b675f155fd7c16ad54dd57bd8db8008f8"
+    ],
+    "situations": [
+      "The lump is probably harmless, but missing a cancer costs far more than an extra biopsy.",
+      "How sure should a fraud agent be before freezing an account, given unequal harms?",
+      "We shipped because failure was unlikely, ignoring how expensive that failure would be."
+    ]
   },
-  "sema_id": "sema:ErrorCostAsymmetry#mh:SHA-256:b5424bc4f5a8c260efaf1dfb1e7b1a6b675f155fd7c16ad54dd57bd8db8008f8",
-  "sema_ref": "ErrorCostAsymmetry#b542",
-  "sema_stub": "b542",
+  "sema_id": "sema:ErrorCostAsymmetry#mh:SHA-256:0774453ad5a55f8cd13eb15887d3763006f2bd8a6f65c0c8e0dcf2c099b17ce0",
+  "sema_ref": "ErrorCostAsymmetry#0774",
+  "sema_stub": "0774",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

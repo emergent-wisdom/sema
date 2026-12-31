@@ -1,35 +1,35 @@
 {
   "handle": "RegimeSense",
-  "mechanism": "An anomaly detector that continuously tracks divergence between the agent's internal model predictions and observed reality. It calculates a Regime Stability Score (RSS) as the rolling average of prediction accuracy over a window. High surprisal (low accuracy) indicates regime instability. When RSS drops below threshold, it signals that the underlying generative process has changed. It continuously monitors prediction error via {{drift_watch}}, triggering {{ontology_adapt}} or {{quorum}} if the error signal crosses the regime-change threshold.",
-  "gloss": "Detecting structural breaks in reality",
+  "mechanism": "Compare an {{agent}}\u2019s predictions with observations over a rolling window. Compute the Regime Stability Score (RSS) as mean prediction accuracy on [0,1] under a fixed scoring rule. A low RSS can indicate a shift. {{drift_watch}} can supply monitoring and {{ontology_adapt}} is one possible response.",
+  "gloss": "Signal a possible regime shift from falling prediction accuracy",
   "failure_modes": [
     "False Positives: {{noise}} spikes triggering unnecessary accommodations.",
     "Lag: RSS is a trailing indicator, so regime shifts are detected after-the-fact.",
-    "Threshold Gaming: Setting threshold too high causes missed shifts; too low causes constant alerts."
+    "Too low a threshold can miss shifts. Too high a threshold can produce frequent false alarms."
   ],
   "invariants": [
-    "Stability {{break}}: RSS below `stability_threshold` across the window signals a regime break.",
-    "The RSS window is `window_size` observations, fixed in advance rather than chosen per evaluation."
+    "Signal a possible regime shift exactly when the full window\u2019s RSS is strictly below stability_threshold.",
+    "Fix window_size and the scoring rule in advance. Set stability_threshold for each window before observing its newest outcome. Compute each RSS over window_size observations."
   ],
   "preconditions": [
     "{{agent}} has a predictive model generating expectations",
-    "Observations are timestamped and comparable to predictions"
+    "Observations are timestamped and comparable to predictions made without access to them"
   ],
   "postconditions": [
-    "Alert raised if regime break detected",
-    "RSS score computed for current window"
+    "Report the alert decision for the current window, or report that the window is not yet full.",
+    "RSS score computed when the current window is full"
   ],
   "parameters": [
     {
       "name": "stability_threshold",
       "type": "Float",
       "range": "[0.0, 1.0]",
-      "description": "RSS threshold below which regime break is detected"
+      "description": "Raise an alert below this accuracy. A threshold of zero disables the alert."
     },
     {
       "name": "window_size",
       "type": "Integer",
-      "range": "[10, 1000]",
+      "range": "[2, \u221e)",
       "description": "Number of observations in the rolling average window"
     }
   ],
@@ -41,27 +41,31 @@
       "sema:RegimeSense#mh:SHA-256:430bf5a5fcfe1796a400eda12608fed3600ecb00ec50ef3f4c8934db5065a2a0",
       "sema:RegimeSense#mh:SHA-256:56eccdcf5c9e28545cb3ad569f86ec1bf3dec5e2eb4f9620f980da72b11937cf",
       "sema:RegimeSense#mh:SHA-256:78eb98733d417ff23bf44f527a4bc2ed225100b4d4b182f0cbed36df7b36c687",
-      "sema:RegimeSense#mh:SHA-256:50396d316674bf65b204938ee8cecc48cf294223cdb90c9789d6a72bb542cb07"
+      "sema:RegimeSense#mh:SHA-256:50396d316674bf65b204938ee8cecc48cf294223cdb90c9789d6a72bb542cb07",
+      "sema:RegimeSense#mh:SHA-256:8bba125c54467eac428d5257f67617a947a4041c04da0bdcb2ade774056b0e14"
     ],
     "path": [
       "Mind",
       "Inference"
     ],
     "related": [
-      "Edgehold#4035"
+      "Edgehold"
+    ],
+    "situations": [
+      "My usual guesses about sales have been wrong lately, has the market changed?",
+      "A forecasting model's recent accuracy fell below its limit, suggesting the world has shifted.",
+      "A brief noisy spell set off the alarm, though nothing fundamental had changed."
     ]
   },
-  "sema_id": "sema:RegimeSense#mh:SHA-256:8bba125c54467eac428d5257f67617a947a4041c04da0bdcb2ade774056b0e14",
-  "sema_ref": "RegimeSense#8bba",
-  "sema_stub": "8bba",
+  "sema_id": "sema:RegimeSense#mh:SHA-256:5ec60c2b8c73caad9a169ca4bd452ab56d34f70026d2909f99c087db7bc31d92",
+  "sema_ref": "RegimeSense#5ec6",
+  "sema_stub": "5ec6",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "break": "sema:Break#mh:SHA-256:5003e128ac02e7835d2094d72dc929ce4c96819b56ef167c2ca8da9f16aa402a",
-      "drift_watch": "sema:DriftWatch#mh:SHA-256:29131d6f9346a5c367020dd9251cbf8a1401c46b0118c2e58c20f152fbb72f95",
-      "noise": "sema:Noise#mh:SHA-256:fd120b472352611acc251c4c87b08d06ae1187f9f4775d8a69b4ff9b326d2569",
-      "ontology_adapt": "sema:OntologyAdapt#mh:SHA-256:a541f46f3c1ffe236a27dfaafaffd0d3dc76bf7c3fa086b5e9bcf1a945c85e63",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "drift_watch": "sema:DriftWatch#mh:SHA-256:a1eb8f493414b8d6fbf05d7cfcf8dae6aaf8b1da10761854e80f06052a51b7a2",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "ontology_adapt": "sema:OntologyAdapt#mh:SHA-256:6e746d0445b2c198d2a7b0c77e8eb42d6977bc17ee64ad401a6bf09a3a07497e"
     }
   },
   "sema_layer": "Mind",

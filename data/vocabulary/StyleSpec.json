@@ -1,7 +1,7 @@
 {
   "handle": "StyleSpec",
-  "mechanism": "A structured {{spec}} defining the required {{aesthetics}} and formatting rules. It serves as the reference standard for passes in a {{phased_refinement}} loop focused on polish. Unlike functional requirements, this spec targets the subjective and presentational layer.",
-  "gloss": "Codified aesthetic standards",
+  "mechanism": "Define a fixed version of a presentation {{spec}}. State testable formatting or style requirements as rules or as a test against examples. A requirement can name an {{aesthetics}} rating and its scale. A {{phased_refinement}} pass can use this standard.",
+  "gloss": "Codified aesthetic and formatting standards",
   "signature": [
     "Spec(Aesthetics)"
   ],
@@ -12,11 +12,17 @@
       "sema:StyleSpec#mh:SHA-256:ec7bae21530d0d22601723e69b9a9a5d0a0cbe26ad8814539a10c800bec37928",
       "sema:StyleSpec#mh:SHA-256:08003149b098fcb0c5dc93eda6111254cb101969d9576f5c592284286b12b3eb",
       "sema:StyleSpec#mh:SHA-256:225dbf07d4721115a98a58a1db740455b8307ec45d54df3934f52d59e39aa64a",
-      "sema:StyleSpec#mh:SHA-256:ee8fe8b71b71c5612c93edeb3718786076458eab061989fc99ba0335909275b1"
+      "sema:StyleSpec#mh:SHA-256:ee8fe8b71b71c5612c93edeb3718786076458eab061989fc99ba0335909275b1",
+      "sema:StyleSpec#mh:SHA-256:00a327cf91f7e5b428ad319f96a2ceb57069126a0924d7da8049dd3506e20a2a"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Every newsletter contributor capitalizes headings differently and uses a different date format.",
+      "The model's reports keep changing tone, heading levels and layout between runs.",
+      "Reviewers keep saying it looks off-brand, but nobody can point to a written rule."
     ]
   },
   "data_schema": {
@@ -27,27 +33,49 @@
     ],
     "properties": {
       "style_id": {
-        "type": "string"
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Identifies one fixed version. A change to its rules, examples or example test requires a new style_id."
       },
       "rules": {
         "type": "array",
         "items": {
-          "type": "string"
-        }
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minItems": 1
       },
       "examples": {
-        "type": "array"
+        "type": "array",
+        "minItems": 1
+      },
+      "example_test": {
+        "type": "string",
+        "pattern": "\\S"
       }
-    }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "rules"
+        ]
+      },
+      {
+        "required": [
+          "examples",
+          "example_test"
+        ]
+      }
+    ]
   },
-  "sema_ref": "StyleSpec#00a3",
-  "sema_id": "sema:StyleSpec#mh:SHA-256:00a327cf91f7e5b428ad319f96a2ceb57069126a0924d7da8049dd3506e20a2a",
-  "sema_stub": "00a3",
+  "sema_ref": "StyleSpec#0279",
+  "sema_id": "sema:StyleSpec#mh:SHA-256:0279448f9a5544847fab5dd24091c547f36f5768a715c00588ac614f6fa0c320",
+  "sema_stub": "0279",
   "dependencies": {
     "references": {
-      "aesthetics": "sema:Aesthetics#mh:SHA-256:6f6de47c2320dbffb7fb264ddeddbedaed8017e8601a6ffd50826e10e5d24a67",
-      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:54f23b7e6f3657988dffc1ec8b3df73f08b1f54849d20fa4a71ea203ff49f492",
-      "spec": "sema:Spec#mh:SHA-256:c9537551b2bfa2639c15270994fdbb5a52a41d098f499c5ed5d61945a7c50da7"
+      "aesthetics": "sema:Aesthetics#mh:SHA-256:ed5b9fdfd1f84c530f798a0615312be227f80518683f65873d7e76d5ed334b31",
+      "phased_refinement": "sema:PhasedRefinement#mh:SHA-256:ca9fdaf548d1246d9af99d38942c691621b497594fe96d8c7af49e6f11ff345f",
+      "spec": "sema:Spec#mh:SHA-256:d097c3980fd76f924da8e264359e12cd81551ec0197d8b3a16560c444e6d7f52"
     }
   },
   "sema_layer": "Infrastructure",

@@ -25,7 +25,18 @@
       "Brakegrow",
       "Reversibility"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "situations": [
+      "Every month the renovation goes on, backing out gets harder and more expensive.",
+      "The training run keeps going, but the people who knew how to halt it have left.",
+      "Production looks great, so nobody noticed the rollback procedure stopped working months ago."
+    ],
+    "see_also": [
+      {
+        "handle": "StopDrill",
+        "question": "Has anyone actually pressed the emergency button on this machine while it was running?"
+      }
+    ]
   },
   "sema_id": "sema:Brakefade#mh:SHA-256:764a4addf9c36ad86e2039e19ebe9a0146b560938b7fbc13bad2def47b79b188",
   "sema_ref": "Brakefade#764a",

@@ -1,10 +1,10 @@
 {
   "handle": "ArchiveServingFrontier",
   "gloss": "Keep evaluated structures in three layers: an inclusive archive, a selective serving layer and an experimental frontier",
-  "mechanism": "Solved structures, meaning their decompositions, routes, outputs, gate results, provenance and observed outcomes, stay addressable after a task ends, but persistence does not make a carve canonical. Memory is therefore held as a portfolio in three layers. An inclusive archive retains evaluated solution graphs, failed routes included when they carry negative knowledge. A selective serving layer promotes recurrent, validated or niche-leading nodes and subgraphs into active use, and {{pathway_memory}} learns when to route through each. An experimental frontier receives a bounded budget for fresh, convention-resistant carves when similarity is low, routing confidence is poor, frame errors recur, stakes are high or an exploration schedule fires. Exclusion from the serving layer does not discard an archived alternative, so later evidence can promote it. Familiar problems normally use one evidence-backed incumbent rather than every retained carve, and retention stays subject to permissions, expiry and deletion requirements.",
+  "mechanism": "Evaluated structures, meaning their decompositions, routes, outputs, gate results, provenance and observed outcomes, stay addressable after a task ends, but persistence does not make a carve canonical. Memory is therefore held as a portfolio in three layers. An inclusive archive retains evaluated solution graphs, failed routes included when they carry negative knowledge. A selective serving layer promotes recurrent, validated or niche-leading nodes and subgraphs into active use, and {{pathway_memory}} learns when to route through each. An experimental frontier holds fresh, convention-resistant carves and labelled alternatives open to further testing. It receives a bounded budget when similarity is low, routing confidence is poor, frame errors recur, stakes are high or an exploration schedule fires. Exclusion from the serving layer does not discard an archived alternative, so later evidence can promote it. Familiar problems normally use one evidence-backed incumbent rather than every retained carve, and retention stays subject to permissions, expiry and deletion requirements.",
   "invariants": [
-    "Evaluated structures are retained in the archive whether or not they are served, failed routes included when they carry negative knowledge.",
-    "Only recurrent, validated or niche-leading structures are promoted to the serving layer.",
+    "Retain evaluated structures within the retention policy, including failed routes carrying negative knowledge. End retention and serving when permission expires or deletion is required.",
+    "Promote only permitted structures meeting the declared recurrence, validation or niche leadership criteria. Evidence that a served structure no longer meets them reopens its promotion.",
     "The frontier's budget is bounded."
   ],
   "failure_modes": [
@@ -26,14 +26,22 @@
       "StateSnapshot",
       "OntologyAdapt"
     ],
-    "minted": "2026-10-06T23:39:36+02:00"
+    "minted": "2026-10-06T23:39:36+02:00",
+    "supersedes": [
+      "sema:ArchiveServingFrontier#mh:SHA-256:27653c08dbb23917a945b15020bbdabae18ccc9256dda0d2249354896d4a4313"
+    ],
+    "situations": [
+      "Our test kitchen keeps every recipe tried, serves proven ones and reserves time for experiments.",
+      "Which stored solution routes should agents use by default, keep shelved or still trial?",
+      "The default design became the only one considered, though old alternatives now look better."
+    ]
   },
-  "sema_id": "sema:ArchiveServingFrontier#mh:SHA-256:27653c08dbb23917a945b15020bbdabae18ccc9256dda0d2249354896d4a4313",
-  "sema_ref": "ArchiveServingFrontier#2765",
-  "sema_stub": "2765",
+  "sema_id": "sema:ArchiveServingFrontier#mh:SHA-256:8c13232ff22dd104d7d005ae6dcc2bfd8275e839d3ba8d9b60ab54b3fd0cd66c",
+  "sema_ref": "ArchiveServingFrontier#8c13",
+  "sema_stub": "8c13",
   "dependencies": {
     "references": {
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722"
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d"
     }
   },
   "sema_layer": "Mind",

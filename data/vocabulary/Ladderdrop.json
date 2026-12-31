@@ -1,14 +1,15 @@
 {
   "handle": "Ladderdrop",
-  "gloss": "A tool that states the sign that it has done its job, and is withdrawn when the sign appears",
-  "mechanism": "A tool introduced to build a capacity, such as a scaffold, checklist, template or framework, states the observable sign that the capacity is built. When the sign appears, the tool is withdrawn or its continued use is justified anew. It is the move a {{sunsetkind}} makes for categories, applied to tools and triggered by success.",
+  "gloss": "Set a sign of success for a temporary aid, then withdraw it or justify keeping it.",
+  "mechanism": "A tool introduced to build a capacity, such as a scaffold, checklist, template or framework, states the observable sign that the capacity holds without the tool's support. When the sign appears, the tool is withdrawn or its continued use is justified anew. It is the move a {{sunsetkind}} makes for categories, applied to tools and triggered by success.",
   "invariants": [
-    "The tool states the observable sign that its purpose is achieved.",
+    "The tool states an observable sign that the capacity holds without the tool's support.",
     "When the sign appears, the tool is withdrawn or its continued use is justified anew."
   ],
   "failure_modes": [
     "Permanent scaffold: the tool stays after the capacity is built and becomes a crutch.",
-    "Premature removal: the tool is withdrawn before the sign appears."
+    "Premature removal: the tool is withdrawn before the sign appears.",
+    "Performance with the tool in place is taken as proof that the capacity is built."
   ],
   "_meta": {
     "path": [
@@ -20,14 +21,22 @@
     "related": [
       "Brakegrow"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Ladderdrop#mh:SHA-256:5927c606ecd086377bcc73861af9985470de08bc23591b22f035fcc64b9f212d"
+    ],
+    "situations": [
+      "How will we know when she can ride without the training wheels?",
+      "The agent now performs reliably without the prompt template, so why keep it?",
+      "Why do veteran staff still follow the beginner checklist years after mastering the job?"
+    ]
   },
-  "sema_id": "sema:Ladderdrop#mh:SHA-256:5927c606ecd086377bcc73861af9985470de08bc23591b22f035fcc64b9f212d",
-  "sema_ref": "Ladderdrop#5927",
-  "sema_stub": "5927",
+  "sema_id": "sema:Ladderdrop#mh:SHA-256:8b7e7b2185c82f4162511acd1e6229eb2920c43f611cee65f8d75f547871db11",
+  "sema_ref": "Ladderdrop#8b7e",
+  "sema_stub": "8b7e",
   "dependencies": {
     "references": {
-      "sunsetkind": "sema:Sunsetkind#mh:SHA-256:5e6fde064d54045237cba7141efd7a69584a99867f722dcad1ee8d16e99c56f3"
+      "sunsetkind": "sema:Sunsetkind#mh:SHA-256:0f9e2f0f1b956375caa55b50cf90f00071a94dfab9be0a7e45bff9673b83a9eb"
     }
   },
   "sema_layer": "Mind",

@@ -1,12 +1,12 @@
 {
   "handle": "EthicalReasoningProtocol",
-  "mechanism": "Applies {{conceptual_decomposition}} to right-action, producing a non-entangled pipeline that prevents the is-ought entanglement that corrupts monolithic moral reasoning. Operationalizes Hume's is-ought distinction as an architectural boundary: calculate, then think. A prediction solver outputs a typed prediction ledger (branching future states with causal mechanisms and confidence envelopes) \u2014 constrained to pure description, no single point forecast. Downstream, a valuation solver evaluates 'which causal pathways matter, at what confidence, over what horizon' and emits a typed score sheet \u2014 quantitative ranking no normative consideration has yet touched. Crucially, a principle solver acts as both an acceptance gate and a formal override: if a top-ranked option trips a sacred value, a catastrophic tail risk, or a procedural precedent, it emits a typed judgment note overriding the numerical scoring. The final decision record has two distinct layers \u2014 quantitative base and qualitative override \u2014 segregated and independently auditable. This is the contract's override-with-documentation mechanism applied to ethics: the override is not an escape from the architecture but a first-class artifact within it. Composes with {{deliberative_align}} for constitutional grounding.",
+  "mechanism": "Apply {{conceptual_decomposition}} to a decision. Forecast branching outcomes, causal mechanisms and confidence ranges in a typed prediction ledger. Value the pathways over a stated horizon and rank options in a typed score sheet. A principle review accepts the ranking or overrides it, optionally drawing on {{deliberative_align}}.",
   "gloss": "Separate prediction (is) from valuation (ought) from principle (override), each behind a typed boundary \u2014 the decision record has auditable empirical and normative layers",
   "invariants": [
-    "Is-ought boundary: the prediction stage's output is constrained to pure description; no normative consideration contaminates the empirical forecast.",
-    "Override-as-first-class: principle overrides do not adjust prediction weights silently \u2014 they emit a typed judgment note that appears in the auditable decision record.",
-    "Two-layer record: the empirical base (what the forecast said) and the qualitative override (why we diverged) remain independently inspectable; no collapse into a single verdict.",
-    "Bounded override: an override must cite the specific sacred value, tail risk, or procedural precedent it invokes. An override citing none is undocumented, and a protocol that overrides every ranking has replaced its own scoring rather than gating it."
+    "Keep empirical forecasts descriptive and distinct from the values used to rank them.",
+    "Record every override in a typed judgment note and leave the forecast and valuation it overrides unchanged. Record any correction to either as a separate revision and rank again.",
+    "Keep the quantitative base (forecast and valuation) and the principle decision independently inspectable.",
+    "Override only on a specific cited value, tail risk or procedural precedent that applies to the ranked option. A blanket rule to override every ranking is invalid."
   ],
   "_meta": {
     "tier": 2,
@@ -21,18 +21,24 @@
       "sema:EthicalReasoningProtocol#mh:SHA-256:8e7bda8878e1d77c14f93c10f31422b635d2ce79511a0360322d01e35577ce56",
       "sema:EthicalReasoningProtocol#mh:SHA-256:e18bfc6dc7576b7dbfc6f4d4a3f7ec4c959c8cf9d5b4b9e2df3e682a7e12a9ae",
       "sema:EthicalReasoningProtocol#mh:SHA-256:aec8ae3203837c25ede7e3a4f742b14495b0de44e5e8203cba00ba15dfa49125",
-      "sema:EthicalReasoningProtocol#mh:SHA-256:bf96bc8c01223f3ddbfc86b373e40a327f590f08c8b58c2282de748c35bde19a"
+      "sema:EthicalReasoningProtocol#mh:SHA-256:bf96bc8c01223f3ddbfc86b373e40a327f590f08c8b58c2282de748c35bde19a",
+      "sema:EthicalReasoningProtocol#mh:SHA-256:ee5d0dd9dd7779976d299bfa0ad1721c120b0c1a64fdd1c46299356fb5aa9c8e"
+    ],
+    "situations": [
+      "Our hospital debate keeps mixing what will happen with what we think is right.",
+      "An agent's recommendation must show its predictions, value scores and any principled veto separately.",
+      "Someone quietly lowered the forecast because they morally disliked the top-ranked option."
     ]
   },
-  "sema_id": "sema:EthicalReasoningProtocol#mh:SHA-256:ee5d0dd9dd7779976d299bfa0ad1721c120b0c1a64fdd1c46299356fb5aa9c8e",
-  "sema_ref": "EthicalReasoningProtocol#ee5d",
-  "sema_stub": "ee5d",
+  "sema_id": "sema:EthicalReasoningProtocol#mh:SHA-256:dff93ae1dbb068ffb88fe07c0dabcff88da4171c10dd70ac48849120baaa8d99",
+  "sema_ref": "EthicalReasoningProtocol#dff9",
+  "sema_stub": "dff9",
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3"
     },
     "references": {
-      "deliberative_align": "sema:DeliberativeAlign#mh:SHA-256:dc9e3078f126856429b1372620bce9fecd733f71c1429fcd1c0332908355051e"
+      "deliberative_align": "sema:DeliberativeAlign#mh:SHA-256:9b8ef18f5415c14c7dff4a8a51b07a8600729fbf11680e992ce68dae9894a587"
     }
   },
   "sema_layer": "Mind",

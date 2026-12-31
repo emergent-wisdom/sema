@@ -5,7 +5,7 @@
   "invariants": [
     "Each step adds a harm sign for the direction or sharpens an existing one.",
     "Every recorded sign is observable during the work.",
-    "When a recorded sign appears, the direction is reviewed before the next step."
+    "Review the direction before the next step when a recorded sign appears, and before any recorded sign is loosened or dropped."
   ],
   "failure_modes": [
     "Momentum blindness: steps continue while no harm sign is recorded.",
@@ -19,17 +19,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "MarginalValueRule#3499",
-      "OptimalStop#975a"
+      "MarginalValueRule",
+      "OptimalStop"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Brakegrow#mh:SHA-256:2b56da17a8f8cc38a9a2f80c45c71acd6a38ea9f35745c1a1e14fedc37c4e876"
+    ],
+    "situations": [
+      "My running mileage keeps rising, but which aches would mean I'm overdoing it?",
+      "Each tuning round improves the score without revealing what overtuning would look like.",
+      "Growth continued for months before anyone asked which signs would mean we'd gone too far."
+    ]
   },
-  "sema_id": "sema:Brakegrow#mh:SHA-256:2b56da17a8f8cc38a9a2f80c45c71acd6a38ea9f35745c1a1e14fedc37c4e876",
-  "sema_ref": "Brakegrow#2b56",
-  "sema_stub": "2b56",
+  "sema_id": "sema:Brakegrow#mh:SHA-256:6d3eb306c6dab59e15d940bf6ddf8abff0eace8bfb742a3b34d4276c3c1a816c",
+  "sema_ref": "Brakegrow#6d3e",
+  "sema_stub": "6d3e",
   "dependencies": {
     "references": {
-      "risk": "sema:Risk#mh:SHA-256:e7f601ff0058d606ea87ab5f196f78f469a3133f8324617ff8a25d8072422e91"
+      "risk": "sema:Risk#mh:SHA-256:985d00033853d71e6c4ef98759e5dd6388fb410cbf59b4df7c46a7ccae3355d1"
     }
   },
   "sema_layer": "Mind",

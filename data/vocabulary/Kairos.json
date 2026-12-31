@@ -1,10 +1,11 @@
 {
   "handle": "Kairos",
-  "mechanism": "Aggregates environmental signals (receptivity, system load, friction) to calculate a 'Readiness Potential'. Returns TRUE if the potential exceeds the sensitivity threshold.",
+  "mechanism": "For a proposed action combine current signals such as receptivity, load and friction over the observation window into readiness in [0,1]. Orient each signal so that favorable conditions increase readiness and obstacles decrease it. Return true when sensitivity is zero or readiness strictly exceeds sensitivity.",
   "gloss": "Sensing the opportune moment",
   "invariants": [
     "Ephemerality: A True result at t=0 implies nothing about t+1.",
-    "Non-Compensatory: If the moment is wrong, more effort cannot fix it."
+    "Effort alone cannot change the verdict for a given observation and threshold. Reassess when conditions change.",
+    "Missing signals add no readiness. Name them with the verdict."
   ],
   "parameters": [
     {
@@ -16,7 +17,7 @@
     {
       "name": "window",
       "type": "Duration",
-      "range": "unspecified",
+      "range": "positive durations",
       "description": "Observation window for aggregating readiness signals"
     }
   ],
@@ -26,11 +27,19 @@
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "supersedes": [
+      "sema:Kairos#mh:SHA-256:c2974af7b4373bf066234b570699ff073e652f6e9eb72b43e9e544b9045fab05"
+    ],
+    "situations": [
+      "Is now a good time to raise this with her, or is she overwhelmed?",
+      "An assistant weighs user focus and workload before deciding whether to interrupt.",
+      "The team was ready yesterday, so he assumed the window was still open today."
     ]
   },
-  "sema_id": "sema:Kairos#mh:SHA-256:c2974af7b4373bf066234b570699ff073e652f6e9eb72b43e9e544b9045fab05",
-  "sema_ref": "Kairos#c297",
-  "sema_stub": "c297",
+  "sema_id": "sema:Kairos#mh:SHA-256:3d4cd7930125b99722f97a154abbd7bed46c90497b4079c590a5361f7de2f78e",
+  "sema_ref": "Kairos#3d4c",
+  "sema_stub": "3d4c",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

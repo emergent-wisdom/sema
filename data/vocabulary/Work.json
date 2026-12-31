@@ -16,24 +16,30 @@
       },
       "effort_cost": {
         "type": "object",
-        "description": "Resources consumed (tokens, time)"
+        "description": "Resources consumed (tokens, time)",
+        "minProperties": 1
       },
       "timestamp": {
         "type": "string",
         "format": "date-time"
+      },
+      "goal": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Identified goal when the enclosing task does not already supply it"
       }
     }
   },
-  "mechanism": "The primitive representation of directed effort. It represents the expenditure of resources (Compute, Time, Energy) to transform a {{task}} from an 'Open' state to a 'Solved' state (reducing local entropy). Work is the bridge between Intent (thinking) and Reality ({{act}}). Work is validated against an acceptance criteria.",
-  "gloss": "The application of effort to reduce entropy",
+  "mechanism": "Directed effort spends resources such as time, energy or computation toward a {{task}} or other goal. It can connect an intention to the {{act}} that carries it out. Failed and discarded attempts still count. Completion of a {{task}} is judged against its acceptance criteria.",
+  "gloss": "Directed expenditure of resources toward a goal",
   "failure_modes": [
     "Thrashing: Expending resources without making progress toward the goal.",
     "Burnout: Exhausting the {{budget}} before the task is complete.",
     "Busywork: Performing valid actions that do not contribute to the objective function."
   ],
   "invariants": [
-    "Cost: Work always consumes resources (Time/Tokens > 0).",
-    "Directionality: Work must be vector-aligned with a Goal (otherwise it is just 'Heat')."
+    "Cost: Work consumes a positive amount of at least one resource.",
+    "Directionality: The effort is aimed at an identified goal, whether or not it succeeds."
   ],
   "_meta": {
     "tier": 1,
@@ -43,23 +49,29 @@
     "ring": 0,
     "supersedes": [
       "sema:Work#mh:SHA-256:aaad0ca428ad22dd8f5941f56b4425ddf62180752cfd6d5d8145419c8a6ac90b",
-      "sema:Work#mh:SHA-256:e574aab6ce5d94ab4e9acb6d92531441f46ff05ed1c2ba0a99e0d08b59f30523"
+      "sema:Work#mh:SHA-256:e574aab6ce5d94ab4e9acb6d92531441f46ff05ed1c2ba0a99e0d08b59f30523",
+      "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "I spent all Saturday on the fence and it still isn't standing.",
+      "The agent burned thousands of tokens on failed attempts, and that effort still counts.",
+      "Everyone was busy all week, but none of it moved us toward the goal."
     ]
   },
-  "sema_id": "sema:Work#mh:SHA-256:f0c3ba2d663c900244d2ed814ed3682c56a867aa32bc3c4dfd1b19fe311aa2c6",
-  "sema_ref": "Work#f0c3",
-  "sema_stub": "f0c3",
+  "sema_id": "sema:Work#mh:SHA-256:e5dee93b4765555d545d34987419f27af1de476f95484027dc575db370fd5206",
+  "sema_ref": "Work#e5de",
+  "sema_stub": "e5de",
   "dependencies": {
     "composes_with": {
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d"
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e"
     }
   },
   "sema_layer": "Infrastructure",

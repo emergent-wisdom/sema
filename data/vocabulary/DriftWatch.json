@@ -1,7 +1,7 @@
 {
   "handle": "DriftWatch",
-  "mechanism": "Reputation via micro-deviation detection. 1. Baseline: establish behavioral frequency over `window_size` samples. 2. Sample: continuous high-resolution observation. 3. Detect: alert when {{distance}}(Current, Baseline) exceeds `threshold`. 4. Witness: aggregated peer reports. Tracks behavioral consistency against a baseline {{aggregate}} of historical actions.",
-  "gloss": "Reputation scoring via behavioral deviation from baseline (2-sigma alert)",
+  "mechanism": "Establish a baseline for a subject\u2019s behavior using an {{aggregate}} of window_size samples. Monitor the {{agent}} over time. Compare {{distance}} from the baseline with threshold. Rebuild according to recompute_interval. Peer observations can supplement the evidence.",
+  "gloss": "Alert on behavioral deviation from a declared baseline",
   "failure_modes": [
     "Baseline walked: the subject changes more slowly than the baseline recomputes, so no alert fires.",
     "Witness collusion: coordinated false drift reports.",
@@ -16,7 +16,7 @@
     "Alert when {{distance}}(Current, Baseline) > `threshold`, in the units {{distance}} returns."
   ],
   "preconditions": [
-    "Baseline state is established"
+    "Samples of the subject\u2019s behavior can be observed and compared with a baseline under one {{distance}}."
   ],
   "parameters": [
     {
@@ -28,13 +28,13 @@
     {
       "name": "window_size",
       "type": "Integer",
-      "range": "[10, 10000]",
+      "range": "[1, inf)",
       "description": "Samples forming the baseline"
     },
     {
       "name": "recompute_interval",
       "type": "Integer",
-      "range": "[0, 100000]",
+      "range": "[0, inf)",
       "description": "Samples between baseline rebuilds; 0 pins it permanently."
     }
   ],
@@ -45,21 +45,27 @@
       "sema:DriftWatch#mh:SHA-256:a20dcee6f5453e3b61973fcf01aebd6a5ed4cfb97d1402a4ed970d8629a55a69",
       "sema:DriftWatch#mh:SHA-256:49b6f6d68dbda93034116865bb93a7bd08eff23de49a2eef87af80a40fe4a9f5",
       "sema:DriftWatch#mh:SHA-256:37cf935687877e2a31c4cd75287e2bc7c814b49a3569203021854988f39abe9e",
-      "sema:DriftWatch#mh:SHA-256:b696959258eb3c48ce11055634b107451d5a500bc8ba19693db4c30b5f5033bf"
+      "sema:DriftWatch#mh:SHA-256:b696959258eb3c48ce11055634b107451d5a500bc8ba19693db4c30b5f5033bf",
+      "sema:DriftWatch#mh:SHA-256:29131d6f9346a5c367020dd9251cbf8a1401c46b0118c2e58c20f152fbb72f95"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Dad's daily routine no longer matches his usual pattern, and I want a warning.",
+      "The deployed agent is behaving differently from last month, and nobody got an alert.",
+      "The monitor keeps relearning what normal looks like, so gradual change never triggers it."
     ]
   },
-  "sema_id": "sema:DriftWatch#mh:SHA-256:29131d6f9346a5c367020dd9251cbf8a1401c46b0118c2e58c20f152fbb72f95",
-  "sema_ref": "DriftWatch#2913",
-  "sema_stub": "2913",
+  "sema_id": "sema:DriftWatch#mh:SHA-256:a1eb8f493414b8d6fbf05d7cfcf8dae6aaf8b1da10761854e80f06052a51b7a2",
+  "sema_ref": "DriftWatch#a1eb",
+  "sema_stub": "a1eb",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "aggregate": "sema:Aggregate#mh:SHA-256:bb809289d74615fd774f32704d3857a5e4d45480ad5b68de8f995e0c9e445d21",
-      "distance": "sema:Distance#mh:SHA-256:dfdfe0610f91741e27f87042fc396eab765c4e48aa20fdfc0dfa7152d1333893"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "aggregate": "sema:Aggregate#mh:SHA-256:c8fa17ced519b4a7f39747cf52d674c66d66c90cd238e500d2922f50f55dddf8",
+      "distance": "sema:Distance#mh:SHA-256:dea65d18dd7a6bf174e82f95749dd151cd1bd89902bc6df6659dc71c1308f390"
     }
   },
   "sema_layer": "Society",

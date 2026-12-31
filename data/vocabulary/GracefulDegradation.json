@@ -1,38 +1,38 @@
 {
   "handle": "GracefulDegradation",
-  "mechanism": "Resolution Fallback {{strategy}}. When a Pattern_ID is not found in local storage, the system attempts to resolve it via secondary channels (Inline Payload -> Network Request) rather than halting immediately. Crucially, any definition acquired this way must be cryptographically verified against the requested Pattern_ID. It defaults to {{fail_closed}} if verification fails, but attempts to parse verified inline definitions to maintain continuity.",
-  "gloss": "When verification fails, fall back to inline definition",
+  "mechanism": "When a local lookup misses, use a fallback {{strategy}} such as an inline definition or a remote request. Enforce the size and depth limits while acquiring each candidate. Verify it against the requested full identity and validate it before use. Apply {{fail_closed}} to a candidate that exceeds a limit or fails either check.",
+  "gloss": "Recover a missing definition through another channel and verify its exact identity before use",
   "failure_modes": [
     "Hash Mismatch: Inline definition claims to be Pattern#X but hashes to Pattern#Y (Spoofing).",
     "DoS via Definition: Sender includes massive multi-megabyte 'definition' to exhaust receiver memory.",
-    "Dependency Hell: Inline definition references other unknown patterns, triggering recursive lookups."
+    "Each supplied definition references more missing patterns, exhausting the lookup budget."
   ],
   "invariants": [
     "A definition enters local storage only if it validates fully.",
     "An externally acquired definition is hashed and verified against the requested ID before loading.",
-    "Rejects definitions larger than `max_def_size`.",
-    "Expands inline definitions no deeper than `max_recursion_depth`.",
-    "Defaults to {{fail_closed}} when verification fails."
+    "Stops acquiring a candidate once it exceeds `max_def_size` and refuses it.",
+    "Follows missing definitions referenced by a candidate no deeper than `max_recursion_depth`, whichever channel supplies them.",
+    "Applies {{fail_closed}} to any candidate that exceeds a limit or fails verification or validation."
   ],
   "preconditions": [
-    "{{message}} contains fallback data OR sender is reachable",
+    "An inline {{message}} or another resolution channel may supply the missing definition.",
     "Pattern lookup failed"
   ],
   "postconditions": [
-    "Pattern resolved and locally minted OR Transaction aborted"
+    "The requested definition has been verified and resolved, or the operation has been refused."
   ],
   "parameters": [
     {
       "name": "max_def_size",
       "type": "PositiveInteger",
-      "range": "unspecified",
-      "description": "Largest inline definition accepted, in bytes. Deliberately uncapped; default 100KB."
+      "range": "> 0",
+      "description": "Maximum accepted definition size in bytes, chosen by the caller."
     },
     {
       "name": "max_recursion_depth",
       "type": "Integer",
-      "range": "[1, 5]",
-      "description": "Depth of inline-definition expansion permitted before the chain is refused."
+      "range": "[1, \u221e)",
+      "description": "Finite nesting depth chosen by the caller. The requested definition is depth one."
     }
   ],
   "_meta": {
@@ -43,21 +43,27 @@
       "sema:GracefulDegradation#mh:SHA-256:1a82403193308a36bfe7623bdbd9e98dd611761e086b0e038ced0655e8db0336",
       "sema:GracefulDegradation#mh:SHA-256:84362d70dbeb585179a9adc7352dcd96d5edd14a611ee6c7d2400a4d78395eec",
       "sema:GracefulDegradation#mh:SHA-256:f10808f46c43a5c56cc2c16b27de525604b7888f232240cb742f276e089d4781",
-      "sema:GracefulDegradation#mh:SHA-256:b5fb816bf7d74fb14b80795841d2043f22ac266873f442fce51c163346dc5a85"
+      "sema:GracefulDegradation#mh:SHA-256:b5fb816bf7d74fb14b80795841d2043f22ac266873f442fce51c163346dc5a85",
+      "sema:GracefulDegradation#mh:SHA-256:6633433b9b713c199d43b085ec6e07183544183c507e5c9673aafa0518135df9"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "My copy of the referenced standard is missing, so can I trust one a colleague sends?",
+      "An agent meets an unknown term and must fetch its definition and check the hash.",
+      "The attached definition claimed the right identifier, but its contents did not match."
     ]
   },
-  "sema_id": "sema:GracefulDegradation#mh:SHA-256:6633433b9b713c199d43b085ec6e07183544183c507e5c9673aafa0518135df9",
-  "sema_ref": "GracefulDegradation#6633",
-  "sema_stub": "6633",
+  "sema_id": "sema:GracefulDegradation#mh:SHA-256:05ee1f27a8817b44ee1df705adb58ea389b3ee8541d19dec6a245fff1bd9779a",
+  "sema_ref": "GracefulDegradation#05ee",
+  "sema_stub": "05ee",
   "dependencies": {
     "references": {
-      "fail_closed": "sema:FailClosed#mh:SHA-256:dfbcf50c68d036ae4f18719bf59f41eddd83b5510bd60ff1326f8854240d8066",
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef"
+      "fail_closed": "sema:FailClosed#mh:SHA-256:11d534e6f25398dca557dfc90529e3be4046838d7ae84dab58aa6222ea8e58f6",
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea"
     }
   },
   "sema_layer": "Society",

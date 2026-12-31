@@ -1,38 +1,45 @@
 {
   "handle": "RootHashGossip",
-  "mechanism": "Information spreads like mycelium. Every agent re-transmitting a fact appends their signature to a 'root path'. Receivers trust the data based on the reputation of the path taken, not just the source. Allows filtering out gossip from 'bad neighborhoods'.",
+  "mechanism": "An origin signs a message. Each relay uses {{sign}} to append an authenticated forwarding record. Receivers verify the origin and relay sequence before assessing the path under a local trust policy.",
   "gloss": "Path-verified information spreading",
   "failure_modes": [
-    "Path explosion (metadata overhead)."
+    "Path explosion (metadata overhead).",
+    "A receiver treats an incomplete record of forwarding as the full route and bases trust on the absence of an intermediary."
   ],
   "invariants": [
-    "{{loop}} Free: Path must not contain duplicate AgentIDs",
-    "Path Verify: Hash(Path + Msg) must match Signature"
+    "An accepted path contains no repeated agent identity, including the origin.",
+    "Verify the origin signature on the message and each relay signature for the same message, the ordered path so far and the forwarding identity under the agreed encoding."
   ],
   "preconditions": [
     "Msg has valid initial signature"
   ],
   "postconditions": [
-    "Msg added to local store with Path appended"
+    "Store an accepted message together with its verified path."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
     "supersedes": [
       "sema:RootHashGossip#mh:SHA-256:ba352d6a3f86388fa901a8b6934e087ec52ebb8ddb7bc8bafd3822381bfbf30a",
-      "sema:RootHashGossip#mh:SHA-256:87c263b8b32c10b73610683d41d32b0b14750edbe32b604b402b95834e7596d8"
+      "sema:RootHashGossip#mh:SHA-256:87c263b8b32c10b73610683d41d32b0b14750edbe32b604b402b95834e7596d8",
+      "sema:RootHashGossip#mh:SHA-256:12ec6a98cbd6c22b940a361a0dc763ba039b200f2fb609e64c8f1c82248d7c6e"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "This rumor passed through five people, and I want proof of who relayed it.",
+      "An agent receives a forwarded report and must verify every signed hop before trusting it.",
+      "Forwarding signatures pile up until the chain of relayers outweighs the message itself."
     ]
   },
-  "sema_id": "sema:RootHashGossip#mh:SHA-256:12ec6a98cbd6c22b940a361a0dc763ba039b200f2fb609e64c8f1c82248d7c6e",
-  "sema_ref": "RootHashGossip#12ec",
-  "sema_stub": "12ec",
+  "sema_id": "sema:RootHashGossip#mh:SHA-256:7a103f3ccfcd8dad0011a8d216ef0e311f07a85ece8b72b3b37a1d234449b539",
+  "sema_ref": "RootHashGossip#7a10",
+  "sema_stub": "7a10",
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603"
+      "sign": "sema:Sign#mh:SHA-256:3f42e6356c4c075e6b48b9be66fba502d5141711efbf99a669cb65fd10eef1dd"
     }
   },
   "sema_layer": "Society",

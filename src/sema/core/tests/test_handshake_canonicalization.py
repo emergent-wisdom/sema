@@ -109,6 +109,79 @@ def test_a_database_without_the_record_answers_as_v2(tmp_path):
     assert workspace.handshake("Review")["canonicalization"] == CANONICALIZATION_V2
 
 
+def test_stored_ids_cannot_vouch_for_an_edited_definition(workspace):
+    root = workspace.root_payload()
+    version = workspace.canonicalization
+    expected = workspace.registry["Review"]["sema_id"]
+    with sqlite3.connect(workspace.db_path) as db:
+        key, metadata = db.execute(
+            "SELECT id, metadata FROM nodes WHERE text = 'Review' AND node_type = 'PATTERN'"
+        ).fetchone()
+        changed = json.loads(metadata)
+        changed["pattern"]["invariants"] = ["A different rule."]
+        db.execute("UPDATE nodes SET metadata = ? WHERE id = ?", (json.dumps(changed), key))
+
+    assert "error" in workspace.lookup(expected)
+    for verifying in (True, False):
+        context = workspace.context_snapshot(["Score", expected], verifying=verifying)
+        assert context["verdict"] == "HALT" and "context_hash" not in context
+    for strict in (True, False):
+        opts = {"strict": strict, "your_canonicalization": version}
+        for reply in (
+            workspace.handshake("Review", **opts),
+            workspace.handshake(expected, **opts),
+            workspace.handshake("vocab", root["hash"], your_scheme=root["root_scheme"], **opts),
+            workspace.handshake(
+                "catalog", root["catalog_root"], your_scheme=root["catalog_root_scheme"], **opts
+            ),
+        ):
+            assert reply["verdict"] == "HALT"
+            assert reply["reason"] == "IDENTITY CHECK FAILED"
+            assert "invariants" not in reply and "full_sema_id" not in reply
+        # A bad card elsewhere does not prevent comparison of this one.
+        score = workspace.registry["Score"]["sema_id"]
+        assert workspace.handshake(score, **opts)["verdict"] == "PROCEED"
+
+    with sqlite3.connect(workspace.db_path) as db:
+        db.execute("UPDATE nodes SET metadata = ? WHERE id = ?", (metadata, key))
+    assert (
+        workspace.handshake(expected, strict=True, your_canonicalization=version)["verdict"]
+        == "PROCEED"
+    )
+    assert workspace.context_snapshot(["Score", expected])["count"] == 2
+
+
+def test_returned_invariants_cannot_edit_the_definition(workspace):
+    expected = workspace.registry["Review"]["sema_id"]
+    answer = workspace.handshake(
+        expected, strict=True, your_canonicalization=workspace.canonicalization
+    )
+    answer["invariants"].clear()
+    assert workspace.registry["Review"]["invariants"]
+
+
+@pytest.mark.parametrize("scope", ["Review", "vocab", "catalog"])
+def test_a_separate_digest_cannot_override_a_pin(workspace, scope):
+    data = workspace.handshake(scope)
+    ref = data["full_sema_id"]
+    digest = ref.rsplit(":", 1)[1]
+    stale = ref[:-1] + ("0" if ref[-1] != "0" else "1")
+    opts = {
+        "your_scheme": data.get("root_scheme"),
+        "your_canonicalization": workspace.canonicalization,
+    }
+    for strict in (True, False):
+        assert workspace.handshake(ref, digest, strict=strict, **opts)["verdict"] == "PROCEED"
+        stub = scope + "#" + data["canonical_stub"]
+        assert workspace.handshake(stub, digest, strict=strict, **opts)["verdict"] == "PROCEED"
+        for wrong in (stale, scope + "#", scope + "#mh:SHA-256:"):
+            for other in (digest, data["canonical_stub"]):
+                result = workspace.handshake(wrong, other, strict=strict, **opts)
+                assert result["verdict"] == "HALT"
+                assert "invariants" not in result
+        assert workspace.handshake(ref, " ", strict=strict, **opts)["verdict"] == "HALT"
+
+
 def test_strict_mode_halts_on_a_declared_difference(workspace):
     digest = _digest(workspace, "Review")
     answer = workspace.handshake(
@@ -243,6 +316,16 @@ def test_a_workspace_without_a_recorded_version_cannot_match_a_declared_one():
     answer = workspace.handshake("Solo", "a" * 64, strict=True, your_canonicalization=3)
     assert answer["verdict"] == "HALT"
     assert "does not record" in answer["action"]
+    workspace.registry["Solo"]["sema_stub"] = "bbbb"
+    assert workspace.handshake("Solo", "a" * 64, strict=True)["verdict"] == "HALT"
+
+
+def test_pattern_rejects_an_aggregate_scheme(workspace):
+    kwargs = {"strict": True, "your_canonicalization": workspace.canonicalization}
+    ref = workspace.registry["Score"]["sema_id"]
+    assert workspace.handshake(ref, your_scheme="mh:SHA-256", **kwargs)["verdict"] == "PROCEED"
+    other = workspace.root_payload()["root_scheme"]
+    assert workspace.handshake(ref, your_scheme=other, **kwargs)["verdict"] == "HALT"
 
 
 def test_the_case_the_declaration_exists_for(tmp_path):

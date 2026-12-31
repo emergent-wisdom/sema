@@ -113,6 +113,21 @@ def test_hosted_workspace_pattern_resolve_and_root(monkeypatch):
     assert "db_path" not in root.json()
 
 
+def test_hosted_workspace_explains_a_reference_it_cannot_search(monkeypatch):
+    catalog = make_catalog()
+
+    def refuse(query, use_semantic=True):
+        raise ValueError("Pattern 'Gamma' not found.")
+
+    catalog.resolve("team-a").registry_manager.search = refuse
+    monkeypatch.setattr(api, "workspace_catalog", catalog)
+
+    response = TestClient(api.app).get("/api/workspaces/team-a/search", params={"q": "Gamma#1234"})
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Pattern 'Gamma' not found."
+
+
 def test_hosted_workspace_returns_404_without_cross_tenant_fallback(monkeypatch):
     monkeypatch.setattr(api, "workspace_catalog", make_catalog())
     client = TestClient(api.app)

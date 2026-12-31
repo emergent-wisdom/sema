@@ -23,11 +23,11 @@
       },
       "predicted_outcome": {
         "type": "string",
-        "description": "Simulation result if this option is chosen"
+        "description": "Expected result if this option is chosen"
       }
     }
   },
-  "mechanism": "A discrete, actionable alternative within a decision space. An Option must be fully specified (executable) and mutually exclusive from other options in the same set. It represents a valid path for state transition.",
+  "mechanism": "An actionable alternative in a decision. An option can preserve the current state or change it.",
   "gloss": "A discrete, executable alternative",
   "_meta": {
     "ring": 1,
@@ -37,20 +37,26 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Option#mh:SHA-256:b099a885b070faa10168a2edff0671cd773d31c0cc5fb0e775521a12444c1135"
+      "sema:Option#mh:SHA-256:b099a885b070faa10168a2edff0671cd773d31c0cc5fb0e775521a12444c1135",
+      "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0"
     ],
     "related": [
-      "Canonseal#27fc",
-      "Jointscape#8aca"
+      "Canonseal",
+      "Jointscape"
+    ],
+    "situations": [
+      "Repair the old car, buy another, or keep driving it as is?",
+      "An agent proposes three database designs, and only one can be built.",
+      "One choice on the shortlist is too vague for anyone to carry out."
     ]
   },
   "invariants": [
-    "Fully specified: an Option is executable as written, not a direction requiring further choice.",
-    "Mutually exclusive: selecting one Option in a set excludes the others in that set."
+    "The option can be carried out as written. Resolving details left open cannot change which option was chosen.",
+    "Selecting an option excludes the others in the same set for that decision."
   ],
-  "sema_id": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0",
-  "sema_ref": "Option#134b",
-  "sema_stub": "134b",
+  "sema_id": "sema:Option#mh:SHA-256:a8a31784bae571325b5d0e9b70529b61159e62722d471550f5603401bd4d1a89",
+  "sema_ref": "Option#a8a3",
+  "sema_stub": "a8a3",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

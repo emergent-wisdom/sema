@@ -1,0 +1,35 @@
+{
+  "handle": "DeclaredInputReplay",
+  "gloss": "Recreate a result from declared inputs while changing the surrounding execution history",
+  "mechanism": "Define the result to preserve and its equivalence rule. Route relevant variation through explicit inputs, including the starting state and external observations. Recreate the result in a fresh execution using that record. Vary an unlisted influence that might have supplied hidden state and repeat the comparison.",
+  "invariants": [
+    "Pin the computation version and the declared inputs across trials.",
+    "Record the unlisted influence varied between trials. Keep the saved output out of the computation being tested.",
+    "Judge each regenerated result against the same prior equivalence rule."
+  ],
+  "postconditions": [
+    "Report the recorded inputs, the influences varied and the observed matches or differences. Bound any claim of independence to the trials performed."
+  ],
+  "failure_modes": [
+    "The seed is fixed but the computation reads a live clock.",
+    "A replay returns the cached answer without exercising the operation."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "The same spreadsheet shows a different total each day, though nobody changed any numbers.",
+      "Does the simulation still match on a clean machine with the same seed and recorded observations?",
+      "The rerun matched perfectly, but it had only returned the cached answer."
+    ]
+  },
+  "sema_id": "sema:DeclaredInputReplay#mh:SHA-256:db47626c3d55d771eb933214412d3b4da3e2040c9c757b36e84050525c6ce9f6",
+  "sema_ref": "DeclaredInputReplay#db47",
+  "sema_stub": "db47",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

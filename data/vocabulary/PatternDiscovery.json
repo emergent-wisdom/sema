@@ -8,7 +8,7 @@
     "Fragmentation: A covering or unresolved candidate is ignored and an overlapping pattern enters the registry."
   ],
   "invariants": [
-    "Search Record: Scope, method, candidates, and dispositions are recorded; no-match means none found under that search, not global absence.",
+    "Search Record: Record the registry state searched, its scope, the method, candidates and dispositions. No match means none was found by that search and does not establish global absence. Compare entries added or changed since that state before relying on the {{decision}}.",
     "Semantic Gate: Halt if any candidate covers the proposal's mechanism and boundary. Proceed requires either no candidate under the declared search or, for every resolved candidate, evidence of a material structural delta it does not cover.",
     "Uncertainty: An unresolved comparison yields halt or debt, never unqualified proceed."
   ],
@@ -25,24 +25,30 @@
       "sema:PatternDiscovery#mh:SHA-256:f6678026193a09006dd0ced5877ca8bc97939b3df41d9cd71d7b59d969100cea",
       "sema:PatternDiscovery#mh:SHA-256:abed85333f7639dc232f4bca888a78a9595059c67596331c6f6eeac73b7b3239",
       "sema:PatternDiscovery#mh:SHA-256:f3a44176623cf57ec1cefc74f35944c2bd3fdbe658b31307755a8ae865532894",
-      "sema:PatternDiscovery#mh:SHA-256:8ff484bd61105aee7eb4e3e24475faf27e55c0b76faf4388907734110d914023"
+      "sema:PatternDiscovery#mh:SHA-256:8ff484bd61105aee7eb4e3e24475faf27e55c0b76faf4388907734110d914023",
+      "sema:PatternDiscovery#mh:SHA-256:742a4d59a47458bf5ba632097b9cc410228dbedc941a561e7cfa70f2c63cd602"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Before we add a new house rule, don't we already have one covering this?",
+      "An agent wants to register a workflow that may already exist under another name.",
+      "The duplicate got in because our search used different words for the same mechanism."
     ]
   },
-  "sema_id": "sema:PatternDiscovery#mh:SHA-256:742a4d59a47458bf5ba632097b9cc410228dbedc941a561e7cfa70f2c63cd602",
-  "sema_ref": "PatternDiscovery#742a",
-  "sema_stub": "742a",
+  "sema_id": "sema:PatternDiscovery#mh:SHA-256:521b44b6a00c86afd226f380377abfb0761565639fc599a0d6ff32af4265a6db",
+  "sema_ref": "PatternDiscovery#521b",
+  "sema_stub": "521b",
   "dependencies": {
     "composes_with": {
-      "gate": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-      "novelty": "sema:Novelty#mh:SHA-256:954f66918110b3dbbfadd1f47dd27ae095a8727113dce1c45d34931cf517d94a",
-      "search": "sema:Search#mh:SHA-256:1da96800031333016d0be31b6721f15867df62aa9cd93d2a10102efb7d4841a7"
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "novelty": "sema:Novelty#mh:SHA-256:1e979c3face6d8daabdcf6b41594eb5e52b68a9c21a6b8d44797bbdfcb06c4bb",
+      "search": "sema:Search#mh:SHA-256:cbd15e8bb0fdadb71f2867d96dcfbc2a6b77b4c8603c38081a5ccc0d5b299b35"
     },
     "yields": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51"
     }
   },
   "sema_layer": "Mind",

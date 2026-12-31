@@ -10,11 +10,11 @@
       "level": {
         "type": "integer",
         "minimum": 1,
-        "description": "Abstraction level (1 = meta, 2 = meta-meta, etc.)"
+        "description": "Number of steps above the object level (1 = meta, 2 = meta-meta, etc.)"
       },
       "target": {
         "type": "string",
-        "description": "ID or type of the entity being abstracted over"
+        "description": "ID or type of the entity one level below that this is about or operates on"
       },
       "description": {
         "type": "string",
@@ -22,19 +22,27 @@
       }
     }
   },
-  "mechanism": "A higher-order modifier indicating self-reference or abstraction (Thinking about Thinking).",
-  "gloss": "Higher-order abstraction",
+  "mechanism": "A modifier for something that concerns an underlying process or representation itself, such as a check of a check or a prompt about prompts. A broader question about the original subject can stay at the same level.",
+  "gloss": "About the process or representation one level below",
   "_meta": {
     "tier": 1,
     "ring": 0,
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079"
+    ],
+    "situations": [
+      "The meeting is now about how we run our meetings.",
+      "An agent is asked to improve the prompt that writes its other prompts.",
+      "We wanted to review the review process but just reviewed the document again."
     ]
   },
-  "sema_id": "sema:Meta#mh:SHA-256:f277723b905f6c94549f27f7eb58597096f3052165f5ad90af8b273188cee079",
-  "sema_ref": "Meta#f277",
-  "sema_stub": "f277",
+  "sema_id": "sema:Meta#mh:SHA-256:3147698a418123e05503a1199b8822aca324cb30236bcf857485a15631818b98",
+  "sema_ref": "Meta#3147",
+  "sema_stub": "3147",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

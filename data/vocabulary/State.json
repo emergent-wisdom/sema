@@ -18,15 +18,18 @@
       "timestamp": {
         "type": "string",
         "format": "date-time",
-        "description": "When this state was captured"
+        "description": "Time the state describes, whether past, present or future."
+      },
+      "view": {
+        "type": "string",
+        "description": "The variables included and their source, such as a replica, forecast or target."
       }
     }
   },
-  "mechanism": "The stored information representing the current {{condition}} of a {{system}}.",
+  "mechanism": "The condition of a {{system}} at a given time within one view. A view identifies the variables and the source of their values, such as a replica, a forecast or a target.",
   "gloss": "System condition at time T",
   "invariants": [
-    "Persistence: State remains constant unless acted upon.",
-    "Uniqueness: At time T, the system has exactly one State."
+    "Uniqueness: for a given system, view and time there is exactly one state."
   ],
   "_meta": {
     "tier": 1,
@@ -34,15 +37,22 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+    ],
+    "situations": [
+      "Was the front door locked or unlocked when we left at noon?",
+      "Two replicas disagree about the order, so whose view at that moment counts?",
+      "The app showed the target temperature as though the room had already reached it."
     ]
   },
-  "sema_id": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2",
-  "sema_ref": "State#4f25",
-  "sema_stub": "4f25",
+  "sema_id": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a",
+  "sema_ref": "State#dd7a",
+  "sema_stub": "dd7a",
   "dependencies": {
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Infrastructure",

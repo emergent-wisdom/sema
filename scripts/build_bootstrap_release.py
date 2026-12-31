@@ -186,10 +186,19 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    # Keep the archive restricted to pattern JSON and its identity stable.
+    license_path = args.output_dir / "LICENSE"
+    notice = (REPO_ROOT / "LICENSE").read_bytes()
+    if license_path.is_symlink() or (license_path.exists() and license_path.read_bytes() != notice):
+        parser.error("Output directory already contains a different LICENSE")
     release = build_bootstrap_release(args.output_dir, version=args.version)
+    if not license_path.exists():
+        with license_path.open("xb") as stream:
+            stream.write(notice)
     print(f"Built bootstrap library {args.version} with {release.pattern_count} patterns")
     print(f"  Manifest:      {release.manifest_path}")
     print(f"  Pattern ZIP:   {release.archive_path}")
+    print(f"  MIT license:   {license_path}")
     print(f"  Semantic root: {release.semantic_root}")
     print(f"  Catalog root:  {release.catalog_root}")
     return 0

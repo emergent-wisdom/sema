@@ -1,19 +1,19 @@
 {
   "handle": "NormCheck",
-  "mechanism": "A {{check}} filter that scans the Prophet's descriptive output for normative adjectives (e.g., 'dangerous', 'unfortunate', 'unfair') that masquerade as objective facts. Detected adjectives are handled according to `action_on_detect` \u2014 marked, rewritten out, or the text rejected \u2014 preserving the separation of Is (Prophet) and Ought ({{judge}} of {{value}}). Utilizes {{quorum}}, {{prophet_fan_out}}, {{normative_judge}}.",
-  "gloss": "Detection of value-laden facts",
+  "mechanism": "Apply {{check}} to a descriptive {{datum}}, for example text from {{prophet_fan_out}}. Identify normative language that the text uses in its own voice, under the declared sensitivity. Apply action_on_detect to findings. Keep a {{value}} judgment by a {{normative_judge}} separate.",
+  "gloss": "Check descriptive text for detected normative language",
   "failure_modes": [
     "Strips relevant safety warnings that were actually factual."
   ],
   "invariants": [
-    "Fact Preservation: under Rewrite, the rewritten text preserves every causal claim of the input.",
-    "Neutral Tone: no text passes as certified descriptive while carrying a detected normative adjective."
+    "A rewrite preserves each factual claim of the input, including causal claims and warnings, and adds none.",
+    "Do not certify text as descriptive while it carries detected normative language in its own voice. An identified attribution reports someone else\u2019s judgment. Clearing such a report does not establish that the attribution is accurate."
   ],
   "preconditions": [
     "Text claims to be descriptive"
   ],
   "postconditions": [
-    "Text is certified neutral, marked, or rejected."
+    "Report the disposition as marked, rejected or cleared and state which kinds of language were checked. Identify any rewritten version that was checked."
   ],
   "parameters": [
     {
@@ -37,27 +37,32 @@
       "sema:NormCheck#mh:SHA-256:b3a0c556a3b52cdd3b366f6494e2d93b3a105434f18f5b913f53164d02868424",
       "sema:NormCheck#mh:SHA-256:9077cda7709406a5f39f88e39966c5fb26a845c1171d1d14616e17ed5fb9eeba",
       "sema:NormCheck#mh:SHA-256:984facf56bbaf948280c3d37d1b84a7d4f46f35ef27b3c813ecaca39693634cc",
-      "sema:NormCheck#mh:SHA-256:39ba24a3792c16fb8689bfd5bd0093d7f43b13e276fccc1d2b3e97fa20682603"
+      "sema:NormCheck#mh:SHA-256:39ba24a3792c16fb8689bfd5bd0093d7f43b13e276fccc1d2b3e97fa20682603",
+      "sema:NormCheck#mh:SHA-256:244704aa19f21488415691529f8ff6a2f4d8f3f46a8d63dcffb42739dc776e76"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "My news report was meant to be neutral, but words like reckless slipped in.",
+      "A forecasting agent's scenario summaries keep hinting at which outcome is preferable.",
+      "The neutrality edit removed a factual safety warning because it sounded judgmental."
     ]
   },
-  "sema_id": "sema:NormCheck#mh:SHA-256:244704aa19f21488415691529f8ff6a2f4d8f3f46a8d63dcffb42739dc776e76",
-  "sema_ref": "NormCheck#2447",
-  "sema_stub": "2447",
+  "sema_id": "sema:NormCheck#mh:SHA-256:d47ba26cc3ca3d01cf15b91b38c729cdd0bc2f477300a22f5e202d921f703d4b",
+  "sema_ref": "NormCheck#d47b",
+  "sema_stub": "d47b",
   "signature": [
-    "Check(Value)"
+    "Check(Datum)"
   ],
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c",
-      "normative_judge": "sema:NormativeJudge#mh:SHA-256:b843fda7056db0e5647cca7522b306dd868a02a43e2d425566455f5c17950ed6",
-      "prophet_fan_out": "sema:ProphetFanOut#mh:SHA-256:8711a210c6c58ed39519c2b470b5dde7b20dc5175dd903764105ba37360776cc",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "normative_judge": "sema:NormativeJudge#mh:SHA-256:84fbca136736fc4130be6fcc2c4dc6c1d19b283335cca3cea856fb7a2969fce1",
+      "prophet_fan_out": "sema:ProphetFanOut#mh:SHA-256:92e9ce0b998072d17b70ec6987bd969785108febfe84dbaa516fea0a0c4a5332",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

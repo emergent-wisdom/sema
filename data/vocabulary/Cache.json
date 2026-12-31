@@ -1,36 +1,42 @@
 {
   "handle": "Cache",
-  "mechanism": "A temporary keyed storage layer for keeping frequently accessed {{datum}} or {{state}} alongside the inputs that produced them, so repeat lookups bypass re-computation. Read-through, write-behind, and invalidation discipline are descendant concerns; the foundation is the keyed lookup that returns a stored value if present.",
+  "mechanism": "Store a {{datum}} or {{state}} by key for reuse. Return the stored value on a valid, unexpired hit. Otherwise report a miss or obtain a fresh value.",
   "gloss": "Keyed storage for reusing previously obtained values",
   "failure_modes": [
     "Staleness: Serving outdated data after the source has changed.",
-    "Thrashing: Frequent evictions due to insufficient size."
+    "Thrashing: Frequent evictions due to insufficient size.",
+    "The value depends on an input the key omits, so a hit returns an answer meant for a different request."
   ],
   "invariants": [
-    "Consistency: Cache(Key) == Source(Key) if valid.",
-    "Freshness: Expired items must not be returned."
+    "On a hit, return the value for that key from the observation used to store or validate the entry.",
+    "Never return an expired or invalidated entry."
   ],
   "preconditions": [
-    "Key is hashable",
-    "Value is serializable"
+    "Key is hashable"
   ],
   "postconditions": [
     "On a cache hit, the stored value for the requested key is returned without requiring recomputation."
   ],
-  "sema_id": "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3",
-  "sema_ref": "Cache#465f",
-  "sema_stub": "465f",
+  "sema_id": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273",
+  "sema_ref": "Cache#d2e4",
+  "sema_stub": "d2e4",
   "_meta": {
     "ring": 0,
     "tier": 1,
     "supersedes": [
       "sema:Cache#mh:SHA-256:1ea9ba40ef01b9f6072ae6bb93d37096c11655bb43a5bebe172d50365dde1073",
       "sema:Cache#mh:SHA-256:30c9445ad9acaafbda91309d2ac5da1b52aec6d5e7fee8c097fd666cb11cefa5",
-      "sema:Cache#mh:SHA-256:55e2dfe59df3e261e74c0ecdafa7216cf6fea44e60692125499924c7a8104771"
+      "sema:Cache#mh:SHA-256:55e2dfe59df3e261e74c0ecdafa7216cf6fea44e60692125499924c7a8104771",
+      "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "I keep looking up the same phone number, so I wrote it by the phone.",
+      "An agent keeps recomputing the same embeddings for identical documents.",
+      "The page still shows yesterday's price because an old saved copy was served."
     ]
   },
   "data_schema": {
@@ -46,7 +52,7 @@
       },
       "hit": {
         "type": "boolean",
-        "description": "Whether the key was found on lookup"
+        "description": "Whether a valid, unexpired entry was returned for the requested key."
       }
     },
     "required": [
@@ -56,8 +62,8 @@
   },
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,14 +1,16 @@
 {
   "handle": "FirstPrinciples",
-  "mechanism": "Axiomatic Reconstruction: Strip away {{assumption}}s until reaching fundamental truths that cannot be deduced from anything else. Rebuild solution from these {{axiom}}s only. Reject inherited solutions; derive from scratch. It rebuilds the argument from bedrock using {{chain_of_thought}}, explicitly rejecting any cached or inherited {{assumption}}s.",
-  "gloss": "Axiomatic reconstruction of truth",
+  "mechanism": "Identify inherited {{assumption}}s. State the {{axiom}}s accepted within the current frame and rebuild the argument from them under its inference rules.",
+  "gloss": "Rebuild an argument from stated starting premises",
   "failure_modes": [
-    "Infinite Regress: Wasting resources proving 1+1=2 instead of solving the actual logistics problem."
+    "Infinite regress keeps questioning each premise without fixing a starting set, so the reconstruction never begins.",
+    "Circular rebuilding admits the inherited conclusion as an {{axiom}} in other words and then derives it."
   ],
   "invariants": [
-    "{{axiom}}s cannot be derived from other statements.",
+    "Identify the frame in which each {{axiom}} is accepted as a starting premise.",
     "Stripping stops at a stated axiom set, not at whatever feels self-evident.",
-    "The solution is rebuilt from those {{axiom}}s only; no inherited {{assumption}} is carried in."
+    "Every premise used in the reconstruction must be a stated {{axiom}} or derived from the stated set.",
+    "A conclusion that appears among the starting premises, even reworded, is reported as assumed and does not count as rebuilt."
   ],
   "_meta": {
     "tier": 2,
@@ -16,21 +18,26 @@
     "supersedes": [
       "sema:FirstPrinciples#mh:SHA-256:c379f7e5629befb5ccbee33b6fccbc3c4f5ec181b2704c4f82064d5cdc810f61",
       "sema:FirstPrinciples#mh:SHA-256:4844b2a6e6d0199f1833caaeba9ae1ffdad7be8cb88a012bb42cf2310d609bbb",
-      "sema:FirstPrinciples#mh:SHA-256:8cf87ac255bd98d0a8707915742e57de6b4523ef8dffc33e735cdb75c38d642b"
+      "sema:FirstPrinciples#mh:SHA-256:8cf87ac255bd98d0a8707915742e57de6b4523ef8dffc33e735cdb75c38d642b",
+      "sema:FirstPrinciples#mh:SHA-256:337221accd9aac33800d03f92127e0eeec9573b81902046b9b2fd447c731067b"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Everyone says houses must cost this much, but what follows from materials and labor alone?",
+      "The agent inherited an architecture, and nobody knows which basic requirements actually lead to it.",
+      "We claimed to start from scratch, but slipped the old conclusion into our assumptions."
     ]
   },
-  "sema_id": "sema:FirstPrinciples#mh:SHA-256:337221accd9aac33800d03f92127e0eeec9573b81902046b9b2fd447c731067b",
-  "sema_ref": "FirstPrinciples#3372",
-  "sema_stub": "3372",
+  "sema_id": "sema:FirstPrinciples#mh:SHA-256:6e2afb4fbf4905ca279ce7b8dd13a5b05e912d8fc61a1fdc82898e390a8bf0d3",
+  "sema_ref": "FirstPrinciples#6e2a",
+  "sema_stub": "6e2a",
   "dependencies": {
     "references": {
-      "assumption": "sema:Assumption#mh:SHA-256:d99bf34ffd59aa1c8ca25f5477b1df297b8a2f9cf992c242de73d13aef88a097",
-      "axiom": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c",
-      "chain_of_thought": "sema:ChainOfThought#mh:SHA-256:27ad1f2386f58e1f9e1983c97f6dbeb8f1345e1d9b9e00af30871b97d21e0c95"
+      "assumption": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76",
+      "axiom": "sema:Axiom#mh:SHA-256:8b1ca0bfefdb4954778b4074a3164934cb3a7e01be32aeb488b284dd81e5879c"
     }
   },
   "sema_layer": "Mind",

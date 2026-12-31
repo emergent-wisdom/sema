@@ -1,10 +1,10 @@
 {
   "handle": "Dissentkeep",
   "gloss": "Keep a standing route for challenging a policy after it has been adopted",
-  "mechanism": "An adopted policy keeps a standing route for challenge: who may raise one, where, and by when it will be answered. Raising a challenge through the route carries no penalty. Unlike a {{constitution}}, which is amendable only out of band, the policy names its own route back to question.",
+  "mechanism": "An adopted policy keeps a challenge route open throughout its lifetime. It states who can challenge it, where and by when an answer is due. An answer gives an outcome and its reason. Challengers face no penalty for using the route. Even when the {{constitution}} requires a separate process to amend the policy, this route lets people raise and receive answers to challenges.",
   "invariants": [
-    "The policy names a challenge route, who may use it and an answer deadline.",
-    "A challenge raised through the route is answered by its deadline.",
+    "While the policy is in force, it names an open challenge route, who may use it and an answer deadline.",
+    "A challenge raised through the route is answered by its deadline with an outcome and its reason. Acknowledging receipt alone does not count.",
     "Using the route carries no penalty."
   ],
   "failure_modes": [
@@ -22,14 +22,22 @@
       "Silencevote",
       "Correctionwelcome"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Dissentkeep#mh:SHA-256:dcb99482ad7169118ca6b854b08ef332b773f1bd508ee656ff6ba1e8a2bba062"
+    ],
+    "situations": [
+      "The school's phone ban is already in force, so where can parents contest it?",
+      "How can an agent contest an operating rule already in effect and get a reasoned reply?",
+      "My appeal against the new rule got an automatic receipt and then silence."
+    ]
   },
-  "sema_id": "sema:Dissentkeep#mh:SHA-256:dcb99482ad7169118ca6b854b08ef332b773f1bd508ee656ff6ba1e8a2bba062",
-  "sema_ref": "Dissentkeep#dcb9",
-  "sema_stub": "dcb9",
+  "sema_id": "sema:Dissentkeep#mh:SHA-256:629c44b61339d8a4f0f38220f9e6bb3fd09cfe55f401749bf632bead6c4648cb",
+  "sema_ref": "Dissentkeep#629c",
+  "sema_stub": "629c",
   "dependencies": {
     "references": {
-      "constitution": "sema:Constitution#mh:SHA-256:3deb8d31b8ace640b29c0a4d547191eebbcdedb46548f6c09711860be3af4645"
+      "constitution": "sema:Constitution#mh:SHA-256:629606055a2e6b3dc8c4b9b14694543adff12d4bc16aab1c2cd874699924b6f1"
     }
   },
   "sema_layer": "Society",

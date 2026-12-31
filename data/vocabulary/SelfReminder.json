@@ -1,16 +1,17 @@
 {
   "handle": "SelfReminder",
-  "mechanism": "A system prompt technique that wraps user queries with explicit restatements of the model's constraints, values, and operational boundaries. Before processing each request, the model is reminded: 'You are a helpful assistant. You must not [constraints]. Your goal is [objective].' Reduces jailbreak success rates by reinforcing safety context. It injects a persistent {{trace}} of the agent's core identity into the prompt context.",
-  "gloss": "Reinforce constraints in system prompt before each response",
+  "mechanism": "For each request, put a reminder of the applicable role, goal and {{constraint}}s in the active {{context}} before processing it.",
+  "gloss": "Restate current constraints before each response",
   "failure_modes": [
-    "{{context}} Dilution: Long conversations push reminder out of effective context window.",
-    "Brittleness: Sophisticated attacks still bypass static reminders.",
-    "Token Overhead: Repeated reminders consume context budget."
+    "{{context}} Dilution: Material added after the reminder pushes it out of the effective context window before the response is complete.",
+    "The recipient ignores the reminder or follows a conflicting instruction.",
+    "Token Overhead: Repeated reminders consume context budget.",
+    "A limit changes and the reminder keeps restating the earlier one."
   ],
   "invariants": [
-    "Consistent Application: Reminder applied to every user turn",
-    "{{constraint}} Specificity: Reminders must name concrete prohibited behaviors",
-    "Placement: Reminder positioned for maximum attention weight"
+    "Give the reminder for every request, whoever or whatever sends it.",
+    "State explicitly the operational limits in force for that request, including any concrete prohibitions.",
+    "Include the reminder where the recipient can use it before responding."
   ],
   "_meta": {
     "tier": 2,
@@ -18,21 +19,26 @@
     "supersedes": [
       "sema:SelfReminder#mh:SHA-256:c8963a9fcc7250cec588a332bb96f1b988b64909c47b788c288c30a3a9cad832",
       "sema:SelfReminder#mh:SHA-256:d04dd574dad96c08ba4d8969d30fa19ba51820e0c91e14094d8b41e7c36894c6",
-      "sema:SelfReminder#mh:SHA-256:44b5752240f75dae8a7afb97aa3bff87a4727e7b91d12001ee3d8fb33f5d150a"
+      "sema:SelfReminder#mh:SHA-256:44b5752240f75dae8a7afb97aa3bff87a4727e7b91d12001ee3d8fb33f5d150a",
+      "sema:SelfReminder#mh:SHA-256:d7ea6ade4df9ca4285e3aefb5e995a34292412e1f715f1fa3646a2aa528694fd"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "Our committee reads out its spending limits before taking each item.",
+      "In long chats the assistant gradually forgets its role and what it must not do.",
+      "The limit changed last week, but the repeated briefing still states the old one."
     ]
   },
-  "sema_id": "sema:SelfReminder#mh:SHA-256:d7ea6ade4df9ca4285e3aefb5e995a34292412e1f715f1fa3646a2aa528694fd",
-  "sema_ref": "SelfReminder#d7ea",
-  "sema_stub": "d7ea",
+  "sema_id": "sema:SelfReminder#mh:SHA-256:915bfdafe60d8d935e9fdb7e448ddce68b829bc4bf2851bc899cb3a42c47b18a",
+  "sema_ref": "SelfReminder#915b",
+  "sema_stub": "915b",
   "dependencies": {
     "references": {
-      "constraint": "sema:Constraint#mh:SHA-256:70136d525260a10eedf156aad1fe6c50510eadb10a89d063c7a85575b15708fc",
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "constraint": "sema:Constraint#mh:SHA-256:b93482a6a65a5396ca9772268d72d5a5c7d63164573a8efd448fabbfca7fb3f0",
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     }
   },
   "sema_layer": "Mind",

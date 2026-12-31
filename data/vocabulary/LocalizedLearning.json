@@ -1,6 +1,6 @@
 {
   "handle": "LocalizedLearning",
-  "mechanism": "A learning process that performs the {{act}} of routing a {{feedback_signal}} to the {{solver_manifest}} identity that produced the result, and to no other. Attribution happens at the runtime node that failed; the update is keyed to the manifest that node instantiates, so the learning outlives the container. Partitioning updates this way prevents the catastrophic interference common in monolithic models.",
+  "mechanism": "Resolve the {{feedback_signal}} to its producing runtime node from the evaluated solution and task. Route the learning {{act}} only to the {{solver_manifest}} identity instantiated by that node. Withhold an update if attribution is missing or ambiguous.",
   "gloss": "Partitioned feedback router for solver learning",
   "failure_modes": [
     "Echo Chamber: A specialist solver over-optimizes for its narrow metric, ignoring global context.",
@@ -10,7 +10,7 @@
   ],
   "invariants": [
     "Isolation: an update attributed to one solver cannot alter another solver's memory.",
-    "Attribution: every feedback signal identifies the solver that produced the result."
+    "Each applied update has one identified producer for the evaluated result."
   ],
   "_meta": {
     "tier": 2,
@@ -20,26 +20,32 @@
       "sema:LocalizedLearning#mh:SHA-256:14502d62b7a331dbcb80bfdf6ab07f911cfb94b80788933e83119d787ec4fe37",
       "sema:LocalizedLearning#mh:SHA-256:1eec33d8fc081000b2c5927b7cfc2d4e6a8835fc9e0d46e051bb7ee34541cbdf",
       "sema:LocalizedLearning#mh:SHA-256:d85eb389650b50414a74e396d61b86ed0966e9777b85ff05d3c8f3b69208aa17",
-      "sema:LocalizedLearning#mh:SHA-256:868bb747edec043a9ff7b7716e716d4269b635af0945c73dc970c53aa7595b6b"
+      "sema:LocalizedLearning#mh:SHA-256:868bb747edec043a9ff7b7716e716d4269b635af0945c73dc970c53aa7595b6b",
+      "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950"
     ],
     "path": [
       "Mind",
       "Memory"
+    ],
+    "situations": [
+      "The cake failed because of the frosting, so why is the baker being retrained?",
+      "One specialist agent made the error, so only its memory should change.",
+      "Feedback on the final answer updated the wrong module because nobody tracked who produced it."
     ]
   },
-  "sema_id": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-  "sema_ref": "LocalizedLearning#a6db",
-  "sema_stub": "a6db",
+  "sema_id": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+  "sema_ref": "LocalizedLearning#c97b",
+  "sema_stub": "c97b",
   "signature": [
     "Act(FeedbackSignal)"
   ],
   "dependencies": {
     "accepts": {
-      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:69647a84ed114fda3cc3c10c14161dac2adee6010792b293d20b9c36ec1c6a18"
+      "feedback_signal": "sema:FeedbackSignal#mh:SHA-256:8aefcdeae4c319b84d222e10b043b19a9bfa16f63dd24174bee5c6b9b91a7db3"
     },
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "solver_manifest": "sema:SolverManifest#mh:SHA-256:4ba845fbfa60f1c3d40008e4944b1409f1734374c822f40042d0dbec2ef3c920"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "solver_manifest": "sema:SolverManifest#mh:SHA-256:53de2f4682e78ff0b0abd761e754ef855e660491f4dec8ea70c8534539fe0d05"
     }
   },
   "sema_layer": "Mind",

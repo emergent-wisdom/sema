@@ -1,37 +1,36 @@
 {
   "handle": "ComputeBudget",
-  "mechanism": "The cognitive governor that prevents analysis paralysis. It acts as a dual-ledger {{gate}}, weighing the {{value}} of a {{task}} against the {{budget}} to ensure return on investment (ROI). It enforces stopping rules when the cost of thinking exceeds the value of the solution.",
+  "mechanism": "Use a {{gate}} to weigh the estimated {{value}} of a {{task}} per unit of cost against roi_threshold. Limit estimation to estimation_share of max_budget. Charge estimation and execution to one {{budget}} and stop before either limit would be exceeded.",
   "gloss": "Economic governor for cognitive spend",
   "failure_modes": [
     "Analysis Paralysis: Spending more on estimation than the task is worth.",
     "Penny Wise: Rejecting necessary deep thinking for high-stakes/high-complexity problems.",
     "Cost estimation is itself costly (meta-cost problem).",
-    "Uncertainty about uncertainty makes expected_gain hard to calculate.",
-    "Risk of penny-wise pound-foolish: refusing decomposition on hard problems because estimate was wrong."
+    "Uncertainty about uncertainty makes expected_gain hard to calculate."
   ],
   "invariants": [
-    "Hard ceiling: total execution cost cannot exceed `max_budget`."
+    "Total estimation and execution cost in the declared unit, including delegated and parallel work, stays within max_budget."
   ],
   "preconditions": [
     "Current resource balance available",
-    "{{task}} value estimated"
+    "{{task}} value is supplied or can be estimated within estimation_share"
   ],
   "postconditions": [
-    "Budget constraints injected into {{task}} context",
-    "Execution strategy Selected (Direct vs Recursive)"
+    "Approved work carries its budget constraints in the {{task}} context",
+    "Record whether to stop or proceed and the strategy for any approved work."
   ],
   "parameters": [
     {
       "name": "max_budget",
       "type": "PositiveInteger",
-      "range": "unspecified",
+      "range": "> 0",
       "description": "The ceiling, in `unit`. Deliberately uncapped."
     },
     {
       "name": "roi_threshold",
       "type": "Float",
-      "range": "[0.1, 2.0]",
-      "description": "Expected value required per unit spent before work proceeds. Scales how demanding the gate is; it does not license spending past the ceiling."
+      "range": ">= 0",
+      "description": "Minimum expected value per cost unit for proceeding."
     },
     {
       "name": "estimation_share",
@@ -42,8 +41,8 @@
     {
       "name": "unit",
       "type": "Enum",
-      "range": "{Tokens, USD, Ms}",
-      "description": "Cost unit"
+      "range": "values declared by the caller, such as {Tokens, USD, Ms, Iterations}",
+      "description": "The one cost unit used for every charge and limit"
     }
   ],
   "_meta": {
@@ -56,22 +55,28 @@
     ],
     "supersedes": [
       "sema:ComputeBudget#mh:SHA-256:3b9875661465a1a0cdc12e60774114d0ac69510b4fae677c81c47ea3a84b99b1",
-      "sema:ComputeBudget#mh:SHA-256:47c6eb12f7537f418cdfa9358a501b394d3b4460dd2f8c85560687b1e782b8c2"
+      "sema:ComputeBudget#mh:SHA-256:47c6eb12f7537f418cdfa9358a501b394d3b4460dd2f8c85560687b1e782b8c2",
+      "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Is another hour of researching this cheap toaster worth it?",
+      "Should the agent spend more tokens on this question, given the likely payoff?",
+      "We spent longer estimating the work than the work itself was worth."
     ]
   },
-  "sema_ref": "ComputeBudget#4091",
-  "sema_id": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-  "sema_stub": "4091",
+  "sema_ref": "ComputeBudget#7d05",
+  "sema_id": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+  "sema_stub": "7d05",
   "dependencies": {
     "references": {
-      "budget": "sema:Budget#mh:SHA-256:4e3e536c9ecec8c1b0af017cfd0a26ba00e9f96047de4a690bf9d3db7f3720ef",
-      "gate": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "value": "sema:Value#mh:SHA-256:37fd75758d04cdd7f57a636ccb5394d463713d60c33b694e37ab71f4a5a896f8"
+      "budget": "sema:Budget#mh:SHA-256:9af732674e86a94c9524dfe09de7b3e43d7f97721f4c33286ab2345762ee6f6e",
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "value": "sema:Value#mh:SHA-256:3436cc8e260285744dbadcd1478904d6b7bd3ddd7c1a3a6dcaab2ae3a49d8c85"
     }
   },
   "sema_layer": "Mind",

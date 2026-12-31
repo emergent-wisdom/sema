@@ -1,12 +1,12 @@
 {
   "handle": "TruthseekingProtocol",
-  "mechanism": "A protocol for evaluating factual claims through layered epistemic decomposition, where each verified claim persists as a content-addressed record that later checks can reuse, so the store of verified claims expands through use (the accretion loop). Unlike monolithic claim evaluation (which entangles source credibility, logical consistency, and cross-referencing in one pass, letting strong evidence on any one axis suppress scrutiny on the others), the protocol applies {{conceptual_decomposition}} to verification-depth, producing five layers governed by {{marginal_value_rule}}: Layer 0 cache (has this exact claim been verified? a cached verdict is reused only when its recorded scope, time and provenance fit and no superseding evidence is known), Layer 1 structural coherence (does this contradict the verified cache?), Layer 2 epistemic decomposition (ClaimExtractorSolver isolates falsifiable statements, ProvenanceSolver evaluates source independent of content, CoherenceSolver checks internal consistency independent of source, CorrespondenceSolver queries external data, ContestabilitySolver constructs the strongest counter-case), Layer 3 cross-domain specialists in the Cognitive Commons, Layer 4 empirical verification via primary data gathering. Each layer's Solvers operate behind the contract, blind to the others' outputs until they compose at a typed boundary. A claim that survives deep verification is recorded as a content-addressed verified-claim entry, with its verification provenance and boundary conditions, and enters the Layer 0 cache. Only recurring verification strategies are promoted to Sema patterns; individual claims accrete as records. Composes with {{validate}} at each layer boundary.",
-  "gloss": "Layered epistemic verification (cache \u2192 coherence \u2192 decomposition \u2192 specialists \u2192 empirical), with verified claims persisting as content-addressed records \u2014 the accretion loop",
+  "mechanism": "At layer 0 check reusable records. On a miss examine coherence with prior findings, then use {{conceptual_decomposition}} to separate testable statements, provenance, internal consistency, external correspondence and counterevidence. Further layers consult specialists and gather primary evidence. Use {{marginal_value_rule}} to choose depth and {{validate}} at each typed boundary. Store qualified findings as records distinct from reusable checking procedures.",
+  "gloss": "Check factual claims in layers and reuse applicable evidence records",
   "invariants": [
-    "Layer-blind composition: Solvers within a layer do not see each other's outputs until they compose at a typed boundary \u2014 no suppression of scrutiny by a strong signal on a parallel axis.",
-    "Accretion: a claim that survives deep verification enters the Layer-0 cache as a content-addressed record of the claim, its verification provenance and its boundary conditions. A record whose verdict no longer qualifies stays as history and is not reused.",
-    "Conditional reuse: a cached verdict is reused only while its recorded scope, time and provenance fit and no superseding evidence is known; a claim whose cached verdict does not qualify is checked again through the layers.",
-    "Marginal-value depth: an eligible cached verdict resolves a claim at Layer 0; any other claim continues past it, and {{marginal_value_rule}} sets how deep it goes.",
+    "Solvers within a layer do not see each other's outputs until they compose at a typed boundary.",
+    "A finding that completes deep verification, whether it supports or refutes the claim, enters the Layer-0 cache as a content-addressed record of the claim, the verdict, its verification provenance and its boundary conditions. A record whose verdict no longer qualifies stays as history and is not reused.",
+    "Reuse a verdict only for the same proposition, under compatible conditions, scope, validity period and accepted provenance with no known superseding evidence. Reassess any ineligible case. Reuse adds no new support for the claim.",
+    "Resolve an eligible match at layer 0. Otherwise route to further review under {{marginal_value_rule}}, reporting any shortfall if review cannot proceed.",
     "Typed outcome: a check may stop without a verdict, and its typed output then reports the warrant deficit, the support still missing, not proof that the claim is false."
   ],
   "_meta": {
@@ -21,20 +21,28 @@
       "sema:TruthseekingProtocol#mh:SHA-256:e2d334636485fc094f00ec9849be6666150c73786e9a0e458520ac2a660ee29f",
       "sema:TruthseekingProtocol#mh:SHA-256:0113cc785baf80552fb83dae96a2d543aeb0685143ce64a938531f71b04ce225",
       "sema:TruthseekingProtocol#mh:SHA-256:78d5075d794539cc1ca06606ad9c1d8e09364259443c3a80e30777ef472d8bd5",
-      "sema:TruthseekingProtocol#mh:SHA-256:9f5ad2c0f22e1e623e5f289f0ff8bb1b909d7cc3ee0a758feb6e5ee408ad044b"
+      "sema:TruthseekingProtocol#mh:SHA-256:9f5ad2c0f22e1e623e5f289f0ff8bb1b909d7cc3ee0a758feb6e5ee408ad044b",
+      "sema:TruthseekingProtocol#mh:SHA-256:8e4f01c73a2bb4e0989ceb100c74c4703a99437fbc55fc1d5cb4238bcd257c30"
     ],
-    "caution": "Contamination vector \u2014 one mis-verified claim recorded in the shared Layer-0 cache persists and later checks defer to it; gate recording on independent re-verification."
+    "caution": "Reusing an inapplicable or outdated verdict can spread an error. Recheck the proposition, validity period, scope and provenance of each match.",
+    "situations": [
+      "Has someone already fact-checked this viral claim, and does that verdict still apply?",
+      "How deeply should an agent investigate this claim after finding no earlier verdict?",
+      "Three fact-checkers agreed, but all of them relied on the same article."
+    ]
   },
-  "sema_id": "sema:TruthseekingProtocol#mh:SHA-256:8e4f01c73a2bb4e0989ceb100c74c4703a99437fbc55fc1d5cb4238bcd257c30",
-  "sema_ref": "TruthseekingProtocol#8e4f",
-  "sema_stub": "8e4f",
+  "sema_id": "sema:TruthseekingProtocol#mh:SHA-256:8ba18bd714d7cb73f3051cd4166ed281b5d0ce48881722bf7706cf58d138ecd4",
+  "sema_ref": "TruthseekingProtocol#8ba1",
+  "sema_stub": "8ba1",
+  "failure_modes": [
+    "A wrong verdict stays eligible within its recorded scope and settles every later check of the same claim until superseding evidence is found.",
+    "Separate solvers rely on the same record or source and their agreement is counted as independent support."
+  ],
   "dependencies": {
     "composes_with": {
-      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:f1f430fc38f3944d3a02b34e0ae04d4004a002795b375b665f1ebb7a4e57b264",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:661109205c507b2c26d683d091de7f8b782bf2d6c2e9192373b242a9b078ac71"
-    },
-    "references": {
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "conceptual_decomposition": "sema:ConceptualDecomposition#mh:SHA-256:c243238cbcb8d38d388f5d2bd04b9d9b31a691b461110dee91009971bcd937c3",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

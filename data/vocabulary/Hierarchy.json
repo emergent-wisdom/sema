@@ -13,7 +13,7 @@
       },
       "relationships": {
         "type": "object",
-        "description": "Parent-Child map"
+        "description": "Map from each parent to its direct children"
       },
       "root_id": {
         "type": "string",
@@ -22,32 +22,39 @@
     }
   },
   "mechanism": "The vertical ranking of {{category}}s or objects: every pair related by the ranking stands in an Upper/Lower relation. What the ranking *carries* varies by kind \u2014 a class hierarchy carries inheritance, an organisational one carries authority, a containment one carries neither \u2014 so those are implementer concerns rather than part of the ranking itself.",
-  "gloss": "Vertical rank ordering with Upper/Lower relations, inheritance, and authority",
+  "gloss": "Vertical rank ordering with upper and lower relations",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "supersedes": [
       "sema:Hierarchy#mh:SHA-256:aa9bec7346dca2ce2e83a70fc352825aa78c907cd82a8306f7e6856e42ef245c",
-      "sema:Hierarchy#mh:SHA-256:80394d9e6f07112954f1c2d203eaf6095df4d4569a890a9c6ca8b9c9b534ba3d"
+      "sema:Hierarchy#mh:SHA-256:80394d9e6f07112954f1c2d203eaf6095df4d4569a890a9c6ca8b9c9b534ba3d",
+      "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Localhinge#7a04"
+      "Localhinge"
+    ],
+    "situations": [
+      "Who is above whom in this organization, and does anyone report in a circle?",
+      "Our categories need levels, with broader ones on top and narrower ones underneath.",
+      "The chart shows two departments each sitting above the other, which makes no sense."
     ]
   },
   "invariants": [
-    "Acyclicity: no node is above itself, directly or transitively \u2014 a cycle leaves the ranking undefined.",
-    "Antisymmetry: if A is Upper to B then B is not Upper to A."
+    "No node is above itself, directly or transitively.",
+    "Antisymmetry: if A is Upper to B then B is not Upper to A.",
+    "Every upper node is at a higher level than each node below it in the relation."
   ],
-  "sema_id": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85",
-  "sema_ref": "Hierarchy#5951",
-  "sema_stub": "5951",
+  "sema_id": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7",
+  "sema_ref": "Hierarchy#367f",
+  "sema_stub": "367f",
   "dependencies": {
     "references": {
-      "category": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+      "category": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8"
     }
   },
   "sema_layer": "Infrastructure",

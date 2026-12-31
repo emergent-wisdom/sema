@@ -1,11 +1,11 @@
 {
   "handle": "Assumption",
-  "mechanism": "A gap-filler used when {{datum}} is missing; treated as true temporarily to allow thinking to proceed. Must be tracked and validated.",
+  "mechanism": "Temporarily treat an unverified premise as true to fill a missing {{datum}} or judgment. Track it until it is validated, replaced or withdrawn.",
   "gloss": "Provisional truth",
   "invariants": [
     "Provisionality: must be explicitly flagged as unverified.",
     "Tracking: must name what it stands in for \u2014 a missing {{datum}}, or a judgment not made.",
-    "Discharge: must carry a validation deadline or an invalidation trigger."
+    "State a validation deadline or an invalidation trigger. When it arrives, validate, replace, withdraw or explicitly renew the premise on stated grounds with a deadline or trigger still ahead before relying on it again."
   ],
   "_meta": {
     "ring": 1,
@@ -15,30 +15,38 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Assumption#mh:SHA-256:46479820ecd594cd6c789bae96a1eb67b14d6b04d2e4371913852292c0a402a0"
+      "sema:Assumption#mh:SHA-256:46479820ecd594cd6c789bae96a1eb67b14d6b04d2e4371913852292c0a402a0",
+      "sema:Assumption#mh:SHA-256:d99bf34ffd59aa1c8ca25f5477b1df297b8a2f9cf992c242de73d13aef88a097"
     ],
     "related": [
-      "Leapdebt#0bcd",
-      "Reasonfade#3ac3"
+      "Leapdebt",
+      "Reasonfade"
+    ],
+    "situations": [
+      "The guest count is unknown, so we are planning for fifty until replies arrive.",
+      "An agent lacks the user's time zone and proceeds with a flagged guess.",
+      "Nobody rechecked the placeholder figure, and the whole budget now depends on it."
     ]
   },
   "data_schema": {
     "type": "object",
     "required": [
       "premise",
-      "risk_level",
-      "criticality"
+      "criticality",
+      "unverified",
+      "gap"
     ],
     "properties": {
       "premise": {
         "type": "string",
-        "description": "The statement treated as temporarily true"
+        "description": "The statement treated as temporarily true",
+        "pattern": "\\S"
       },
       "risk_level": {
         "type": "number",
         "minimum": 0,
         "maximum": 1,
-        "description": "Probability of falsity"
+        "description": "Estimated probability that the premise is false. Omit it when there is no basis for an estimate. Omission means the risk is unknown."
       },
       "criticality": {
         "type": "string",
@@ -52,20 +60,45 @@
       "validation_deadline": {
         "type": "string",
         "format": "date-time"
+      },
+      "unverified": {
+        "type": "boolean",
+        "const": true
+      },
+      "gap": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Missing fact or decision that this premise stands in for."
+      },
+      "invalidation_trigger": {
+        "type": "string",
+        "pattern": "\\S"
       }
-    }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "validation_deadline"
+        ]
+      },
+      {
+        "required": [
+          "invalidation_trigger"
+        ]
+      }
+    ]
   },
   "failure_modes": [
     "Calcified: depended on far downstream from where it was made, with nothing prompting a re-check.",
     "Mutually inconsistent set: two assumptions each close a local gap and contradict each other in the same chain.",
     "Judgment recorded as datum-gap: the premise replaces a decision nobody made rather than a fact nobody has, so validating it has no target."
   ],
-  "sema_id": "sema:Assumption#mh:SHA-256:d99bf34ffd59aa1c8ca25f5477b1df297b8a2f9cf992c242de73d13aef88a097",
-  "sema_ref": "Assumption#d99b",
-  "sema_stub": "d99b",
+  "sema_id": "sema:Assumption#mh:SHA-256:20ff76733b202a1e73c59bd35b982b2bb9fdec12e9a90e3a59c05009d06fea76",
+  "sema_ref": "Assumption#20ff",
+  "sema_stub": "20ff",
   "dependencies": {
     "references": {
-      "datum": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+      "datum": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc"
     }
   },
   "sema_layer": "Infrastructure",

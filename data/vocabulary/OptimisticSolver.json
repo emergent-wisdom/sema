@@ -1,23 +1,27 @@
 {
   "handle": "OptimisticSolver",
-  "mechanism": "A high-velocity implementation of {{polymorphic_solver}} designed for efficient multi-agent coordination. Requires a {{parallel}} runtime (Actor Model with Mailboxes) to prevent serial deadlock. It explicitly couples the standard Solver lifecycle (Reason -> Solution) with the {{atomic_bid}} protocol. Unlike the base abstraction, this pattern MANDATES that the agent plan and execute in a single turn. It relies on {{reflexion}} and {{compensate}} for error correction rather than pre-action permission. Use {{compute_budget}} to bound resource consumption. Contrast with {{rigorous_solver}} which prioritizes safety over speed. A {{pathway_memory}} accumulates across runs so the optimistic route-selection converges on strategies that historically succeeded under similar conditions.",
-  "gloss": "High-velocity solver requiring parallel runtime",
+  "mechanism": "Implement {{polymorphic_solver}} using {{parallel}} message delivery. For eligible work apply {{atomic_bid}} under {{compute_budget}}. Use {{reflexion}} to review errors and {{compensate}} for recoverable effects. Report any remainder. Update {{pathway_memory}} from observed results. A task needing prior review can use {{rigorous_solver}}.",
+  "gloss": "Submit a bid and authorized action in one turn on a nonblocking runtime",
   "preconditions": [
     "Runtime supports Asynchronous/Parallel message delivery (Actor Model).",
-    "Message Bus is non-blocking (Mailbox pattern)."
+    "Message Bus is non-blocking (Mailbox pattern).",
+    "Policy already permits immediate execution of this action. It is reversible or explicitly permitted as low stakes."
   ],
   "invariants": [
-    "Turn Atomicity: Must output [BID] and [TOOL] in the same response.",
-    "Non-Blocking: Cannot wait for Orchestrator approval on standard tasks."
+    "Record the bid before issuing the tool call in the same response.",
+    "Do not wait for additional orchestrator approval on an eligible task. Withhold this execution path for tasks requiring prior approval.",
+    "Expose Manifest and Execute. Support the advertised optional surfaces, report unavailability explicitly and accept subtasks through the same interface.",
+    "Keep the cost within the assigned budget.",
+    "After the action, check its observed result against the task before reporting success. Use {{compensate}} where recovery is needed and possible, and report any effect that remains."
   ],
   "failure_modes": [
     "Over-Eager Execution: Solving the wrong problem efficiently because feedback was skipped.",
-    "Serial Deadlock: If deployed on a single-threaded (Talking Stick) engine, multiple atomic outputs will be dropped, halting the swarm."
+    "A runtime that cannot deliver both outputs can drop one or stall the coordination."
   ],
   "_meta": {
     "tier": 2,
     "ring": 1,
-    "caution": "Executes without pre-action verification. Ensure irreversible actions have compensation or sandboxing, or use RigorousSolver at those boundaries.",
+    "caution": "A same-turn bid permits no shortcut around required approval. Verify existing authority for the exact action and withhold execution if the policy or reversibility is uncertain.",
     "supersedes": [
       "sema:OptimisticSolver#mh:SHA-256:ee29600346db4594152f7d653a9700b4682402249775f5b7f765fbf1759e592d",
       "sema:OptimisticSolver#mh:SHA-256:0074aaa03aa80f73a3950535264a5512e6d6674d58bc9b3ac55a24699ac088b8",
@@ -25,29 +29,35 @@
       "sema:OptimisticSolver#mh:SHA-256:f664c4e84cbf04e0c16b1fcac7c2662b4b35f4b474b76a2a47e129b36a3dc639",
       "sema:OptimisticSolver#mh:SHA-256:0dcabc92d9b6bbac524d5e7445ecd0590872956e3e392304e6de24655dbea4f7",
       "sema:OptimisticSolver#mh:SHA-256:e24845caf8d2f00f90715e2cbf5a5ed3525bfb8ee9e6d2c23731ada2427163b2",
-      "sema:OptimisticSolver#mh:SHA-256:63aaa2e083c615a967019ce3aa709f431ff624aafce8b90ed6229144c102fda8"
+      "sema:OptimisticSolver#mh:SHA-256:63aaa2e083c615a967019ce3aa709f431ff624aafce8b90ed6229144c102fda8",
+      "sema:OptimisticSolver#mh:SHA-256:1e7272dcb783bde00719114714447261d80110e0f9983372e1453cbbe6d6ef1c"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Can I claim the small chore and finish it now, then fix any mistakes afterward?",
+      "Waiting for the coordinator's go-ahead on every low-risk task is slowing our agents down.",
+      "The agent claimed and ran the job instantly, but solved the wrong problem."
     ]
   },
-  "extends": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-  "sema_id": "sema:OptimisticSolver#mh:SHA-256:1e7272dcb783bde00719114714447261d80110e0f9983372e1453cbbe6d6ef1c",
-  "sema_ref": "OptimisticSolver#1e72",
-  "sema_stub": "1e72",
+  "extends": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+  "sema_id": "sema:OptimisticSolver#mh:SHA-256:8e5fddbda0f3230b200d824b48ee72af10e7ba83cfd6c36b8028a5e107c1a6b8",
+  "sema_ref": "OptimisticSolver#8e5f",
+  "sema_stub": "8e5f",
   "dependencies": {
     "composes_with": {
-      "atomic_bid": "sema:AtomicBid#mh:SHA-256:5ac637b4b3d74bfaea558ee36b1ee6ffcaf46fe26ac988b524e46faf9821535e",
-      "compensate": "sema:Compensate#mh:SHA-256:4b87623f38564fcc95b87d2cbf5df2f5ff41ef27e617ccafd76c7b7896b144e7",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722",
-      "reflexion": "sema:Reflexion#mh:SHA-256:81eb9140703ea95f53556741df731af84c1cada66cc1e0f3a1d88e4de5fe54d8"
+      "atomic_bid": "sema:AtomicBid#mh:SHA-256:f0d790ca01824150cd119a5ab54cdbffca80134b697fd9bc92e396d5783096ef",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42"
     },
     "references": {
-      "parallel": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:d3e3625a3e5a7fc0da9ec67377e8e60c0dd76d730afd053af02d5833e947ea39"
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:20059e62c200c10fa148a6b2791eb9cc1790fffc7d02d3797bd464305b01d805"
     }
   },
   "sema_layer": "Society",

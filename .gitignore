@@ -10,6 +10,7 @@ venv/
 .env
 .mcp.json
 .pytest_cache/
+.local-work/
 .lake/
 
 # LaTeX build artifacts

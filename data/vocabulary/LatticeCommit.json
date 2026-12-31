@@ -1,43 +1,52 @@
 {
   "handle": "LatticeCommit",
-  "mechanism": "Agents are arranged in a virtual lattice. A {{state_transition}} is only valid if it is cryptographically signed by the agent AND its immediate geometric neighbors (Up, Down, Left, Right). {{quorum}} is local, not global. It requires a localized {{quorum}} of geometric neighbors to validate {{state_transition}}s.",
-  "gloss": "Geometric neighbor consensus",
+  "mechanism": "Arrange agents in a lattice with a declared neighborhood relation. For a {{state_transition}}, require the initiating node and its immediate neighbors to sign the same proposal. This uses a local {{quorum}}.",
+  "gloss": "Commit a local change only when the initiator and every immediate lattice neighbor sign it",
   "failure_modes": [
-    "Fracture of the lattice isolates clusters."
+    "Fracture of the lattice isolates clusters.",
+    "One unavailable neighbor blocks the commit.",
+    "Initiators with no shared signer commit different states under one version."
   ],
   "invariants": [
-    "Local {{quorum}}: Commit requires signatures from defined Geometric Neighbors",
-    "Progress must be monotonic - no backtracking.",
-    "{{topology}} {{check}}: Node degree must match Lattice definition (e.g. 4 for 2D grid)"
+    "For this {{quorum}} require valid signatures from the initiator and every distinct immediate neighbor on the same transition, version and lattice. Require at least one neighbor.",
+    "Each proposal names the state whose version it advances. That version cannot move backward or identify two different committed states.",
+    "Initiators that can advance the same state share at least one required signer. A signer never approves two conflicting transitions that could both commit.",
+    "Use {{check}} to compare the actual neighbor identities and degree with the declared {{topology}} for this node before commit."
   ],
   "preconditions": [
-    "Network topology is static/known"
+    "A lattice version and neighbor relation are known and fixed for the proposal."
   ],
   "_meta": {
     "tier": 1,
     "related": [
-      "sema:RootHashGossip#mh:SHA-256:145cec2ca1c4d328da0256b0a245eadda7da63a6a77083405220c432d2210438"
+      "RootHashGossip"
     ],
     "ring": 2,
     "supersedes": [
       "sema:LatticeCommit#mh:SHA-256:3c5d08275e421050d0fe9b753bd142328109463adbadc2beb50600bed0f2c9c0",
       "sema:LatticeCommit#mh:SHA-256:667592b99ed2c9b29b4e071b38ac960b911e36aa8f2ac73a8a3285d4e5277403",
-      "sema:LatticeCommit#mh:SHA-256:74db69a4c37ebbc4996db3ccd03a5cfcbd2ab54abecb6a408dbb7db5a36de30f"
+      "sema:LatticeCommit#mh:SHA-256:74db69a4c37ebbc4996db3ccd03a5cfcbd2ab54abecb6a408dbb7db5a36de30f",
+      "sema:LatticeCommit#mh:SHA-256:488aef6c5b623b424066249025e3d9fd441e6d232467ad8d5862337f6f092ba7"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Moving a garden fence needs signatures from me and every adjoining plot holder.",
+      "A mesh node may update its state only after all adjacent nodes approve.",
+      "One adjacent node went offline, and now this local update cannot go through."
     ]
   },
-  "sema_id": "sema:LatticeCommit#mh:SHA-256:488aef6c5b623b424066249025e3d9fd441e6d232467ad8d5862337f6f092ba7",
-  "sema_ref": "LatticeCommit#488a",
-  "sema_stub": "488a",
+  "sema_id": "sema:LatticeCommit#mh:SHA-256:5d830dd8459a2b5dcccc4a8f6f3db8bce1f6f7e13587632af2f882bf18049a44",
+  "sema_ref": "LatticeCommit#5d83",
+  "sema_stub": "5d83",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "state_transition": "sema:StateTransition#mh:SHA-256:bdc0c1988a26e15a4e90bb79b214e4bebe630bc53f758ca67c6e1148aa802686",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "state_transition": "sema:StateTransition#mh:SHA-256:f1279f37ccca78d02cb015a4185b3c810ebcab946f89b0c26e0add55a86b41a8",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8"
     }
   },
   "sema_layer": "Society",

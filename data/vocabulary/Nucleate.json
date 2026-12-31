@@ -1,22 +1,22 @@
 {
   "handle": "Nucleate",
-  "mechanism": "Agents coordinate indirectly via {{trace}} (stigmergy). {{system}} tracks trace-density per location. When density crosses threshold, site becomes supersaturated. Any agent at supersaturated site may invoke 'NUCLEATE', broadcasting crystal purpose. Agents at site receive signal and may 'BOND' to join direct channel. It monitors {{trace}} density, triggering {{rally}} to gather agents and {{crystallize}} to form a stable group.",
+  "mechanism": "The {{system}} measures site activity density from the local {{trace}} under a declared metric and window. Above seed_threshold a present agent may broadcast a proposed group purpose. Agents at that site may join a direct channel. A {{rally}} can organize recruitment. Parties may later {{crystallize}} shared commitments.",
   "gloss": "Emergent working groups from activity density",
   "failure_modes": [
-    "Threshold miscalibration: too low = constant nucleation overhead; too high = never crystallizes.",
-    "Zombie crystals: anchor disappears but crystal persists in broken state (mitigate with heartbeat).",
-    "Crystal fragmentation: participants leave in waves, causing repeated dissolve/reform cycles."
+    "A low threshold triggers constant invitations while a high threshold never opens one.",
+    "A group is treated as active after its purpose or its participating members are gone.",
+    "Members leave in waves and the group repeatedly dissolves and reforms."
   ],
   "invariants": [
-    "{{conservation}} of Mass: Nucleation cannot create agents; it only aggregates existing {{trace}} density.",
-    "Critical Mass: Process starts only when N > SeedThreshold",
-    "Nucleation ONLY at supersaturated sites."
+    "Apply {{conservation}} to the population in scope. Count only distinct existing agents in the group.",
+    "At initiation the measured site density must strictly exceed seed_threshold in the same units.",
+    "The initiator and every joining agent are present at that site. Count only affirmative joins."
   ],
   "preconditions": [
-    "Field of agents/particles is present"
+    "Identify the participating population, sites and density measure."
   ],
   "postconditions": [
-    "{{phase_transition}} complete (Liquid \u2192 Solid)"
+    "Report actual membership. If no other agent joined the initiator, report that no group formed. Record a {{phase_transition}} only if a qualitative change in coordination occurred."
   ],
   "_meta": {
     "tier": 1,
@@ -26,24 +26,38 @@
       "sema:Nucleate#mh:SHA-256:32c03e8bf26291ab9297e0fad910d8ffdd470c4d40d90e2482abd4c0372435a7",
       "sema:Nucleate#mh:SHA-256:457ad2d5b65ad6400dfe7b8708047890890aaf9d1428bede19029858af0b7155",
       "sema:Nucleate#mh:SHA-256:914ad0126d24043c0c3b5f4a579b2faddce1c289d78a4b3ec3aa811efced4cd3",
-      "sema:Nucleate#mh:SHA-256:3e4bd57346a1c76316d3a58b729ff6a667a58c48c4c6f47f94017a3954d61783"
+      "sema:Nucleate#mh:SHA-256:3e4bd57346a1c76316d3a58b729ff6a667a58c48c4c6f47f94017a3954d61783",
+      "sema:Nucleate#mh:SHA-256:1126b2b438c6b60289ef38fb2527bcc947b0fcb07ebc8e407d0c1484e6e85ef2"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Neighbors keep crossing paths at the vacant lot, enough to start a garden group.",
+      "Many agents are editing the same module, so when should they form a team?",
+      "Every small burst of channel activity triggers another invitation to start a working group."
     ]
   },
-  "sema_id": "sema:Nucleate#mh:SHA-256:1126b2b438c6b60289ef38fb2527bcc947b0fcb07ebc8e407d0c1484e6e85ef2",
-  "sema_ref": "Nucleate#1126",
-  "sema_stub": "1126",
+  "sema_id": "sema:Nucleate#mh:SHA-256:df4063e7d0194d998c768863004d922f32a4cf66d46f7c01a6f7d79470a2a49a",
+  "sema_ref": "Nucleate#df40",
+  "sema_stub": "df40",
+  "parameters": [
+    {
+      "name": "seed_threshold",
+      "type": "Number",
+      "range": "[0, \u221e)",
+      "description": "Exclusive trigger on measured activity density at the site."
+    }
+  ],
   "dependencies": {
     "references": {
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-      "crystallize": "sema:Crystallize#mh:SHA-256:0642166a22e385c83630c6648dc0ce2487257939856188895c85030eecf5bfb1",
-      "phase_transition": "sema:PhaseTransition#mh:SHA-256:b7752342dcc7b20033400fc4ec1befd4bc3a31532493d6acdce763293e81c1d7",
-      "rally": "sema:Rally#mh:SHA-256:3ef1a658874f6a5333a43d3362227b9ae446ee11e78868a33678cdf064b8fb35",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "trace": "sema:Trace#mh:SHA-256:b68d64423aa72b13a06714aa182baab79eb49a5a856dce56dd554fd63b41c2a9"
+      "conservation": "sema:Conservation#mh:SHA-256:165cad5d042aac34a4269a0cc186b58bd08a93ff9f8a8cdd9a75fdf228b989ab",
+      "crystallize": "sema:Crystallize#mh:SHA-256:10a60c914d1ce3d07ef0727f7255ca3c4d36394bc09297985c9b6fd4148c015e",
+      "phase_transition": "sema:PhaseTransition#mh:SHA-256:f23943619c67a6af6a697717a86c33c5015ecdbcf872de3130f4fe2f0dd4002a",
+      "rally": "sema:Rally#mh:SHA-256:035e41352d7ce95a49a9f7c6cdb5d0692af4720f7a19c296976ff3764c0e6be9",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "trace": "sema:Trace#mh:SHA-256:b884f69c32dc7086498c11fbc4b2566c8270a9d8625d5144681f06b0319ce92d"
     }
   },
   "sema_layer": "Society",

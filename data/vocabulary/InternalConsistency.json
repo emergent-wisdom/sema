@@ -1,13 +1,13 @@
 {
   "handle": "InternalConsistency",
-  "mechanism": "A {{check}} that validates whether the components of an {{artifact}} adhere to the Principle of Non-Contradiction. It ensures that no two propositions within the {{artifact}} conflict with each other. Distinct from external {{validate}} (checking against a schema) or fact-checking (checking against reality).",
+  "mechanism": "Use {{check}} to assess whether the assertions of an {{artifact}} can hold together under the same interpretation. Distinguish the scopes, times and alternatives being compared. A separate {{validate}} can establish schema conformance.",
   "gloss": "Checking for self-contradiction",
   "signature": [
     "Check(Artifact)"
   ],
   "invariants": [
-    "Non-Contradiction: No two propositions within the artifact can logically negate each other.",
-    "Completeness: All reachable nodes in the artifact are visited."
+    "Report a contradiction with the jointly incompatible assertions that produce it. Report consistency only after showing that the assertions in scope can all hold together. Otherwise report unknown.",
+    "State the scope of the review and cover every assertion in it for a complete review. Identify any part left unchecked."
   ],
   "_meta": {
     "ring": 2,
@@ -16,25 +16,31 @@
       "sema:InternalConsistency#mh:SHA-256:862f24b8dcbc229acfc3d2ced93ceec3b6abf982a0de4cd63b4960c077c1c7e7",
       "sema:InternalConsistency#mh:SHA-256:5e8f63a779b9918f3d1c75a4ea5b8988b025218f0f67aed0b7d6198deadf57d9",
       "sema:InternalConsistency#mh:SHA-256:6f33a1418829c1f1fe761bd533eaa78daeca78c25bdbef94d03db04fe5b10ef7",
-      "sema:InternalConsistency#mh:SHA-256:35d2b8f7b3eaa3a769b3a85a455729f7460b780a726ac5306e88affc04a19750"
+      "sema:InternalConsistency#mh:SHA-256:35d2b8f7b3eaa3a769b3a85a455729f7460b780a726ac5306e88affc04a19750",
+      "sema:InternalConsistency#mh:SHA-256:497b37316c47ad9deaedae0ebff8a7d269a3a3dafbe4175493b164f29ba032a4"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Reasoning"
+    ],
+    "situations": [
+      "Page two of the lease allows pets, but page nine seems to forbid them.",
+      "Can all the statements in this model's long answer be true together?",
+      "The report's claims never clash, so someone wrongly concludes they must be factually correct."
     ]
   },
-  "sema_ref": "InternalConsistency#497b",
-  "sema_id": "sema:InternalConsistency#mh:SHA-256:497b37316c47ad9deaedae0ebff8a7d269a3a3dafbe4175493b164f29ba032a4",
-  "sema_stub": "497b",
+  "sema_ref": "InternalConsistency#ba0d",
+  "sema_id": "sema:InternalConsistency#mh:SHA-256:ba0d3ad4ff82c49e3ca0e83cea9d982c9bb94b7370423d15d8dbea9552910c46",
+  "sema_stub": "ba0d",
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
     },
     "references": {
-      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"
+      "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Reasoning"
 }

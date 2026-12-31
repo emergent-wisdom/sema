@@ -12,6 +12,11 @@
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "The line is busy, so I'll wait a bit longer each time before calling again.",
+      "Thousands of clients reconnect at the same instant after an outage and knock the server down again.",
+      "Our script hammers the API again immediately after every rate-limit error."
     ]
   },
   "sema_id": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",

@@ -57,6 +57,22 @@ def test_search_clamps_non_positive_limit(monkeypatch):
     assert len(response.json()) == 1
 
 
+@pytest.mark.parametrize("path", ["/api/search", "/api/patterns"])
+def test_search_explains_an_id_that_it_cannot_look_up(monkeypatch, path):
+    class OldId(StubRegistry):
+        def search(self, query: str, use_semantic: bool = True) -> list[dict]:
+            raise ValueError("Exact card not found.")
+
+    monkeypatch.setattr(api, "registry", OldId())
+    monkeypatch.setattr(api, "_follow_active_db", lambda: None)
+    monkeypatch.setattr(OldId, "refresh", lambda self: None, raising=False)
+
+    response = TestClient(api.app).get(path, params={"q": "Nope#1234"})
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Exact card not found."
+
+
 def test_search_reports_an_unknown_category(monkeypatch):
     class ScopedRegistry:
         def search(self, query, use_semantic=True, *, layer=None, category=None):

@@ -30,7 +30,8 @@
     "Definition Conformance: `value` conforms to the `value_schema` declared by the definition identified by `metric_ref`."
   ],
   "failure_modes": [
-    "Definition Mismatch: a value produced under one {{metric}} definition is interpreted or compared under another."
+    "Definition Mismatch: a value produced under one {{metric}} definition is interpreted or compared under another.",
+    "A value read for one period, group or condition is interpreted or compared as if it covered another."
   ],
   "_meta": {
     "ring": 1,
@@ -38,11 +39,19 @@
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26"
+    ],
+    "situations": [
+      "My blood pressure was 128 this morning, measured the way my clinic specifies.",
+      "An agent logs 340 milliseconds and needs it tied to the right latency definition.",
+      "Last month's churn figure was compared with one calculated under a different formula."
     ]
   },
-  "sema_id": "sema:MetricReading#mh:SHA-256:56a9f18faad70147312f12c1cdb1bcea9cb5d1d61042831d1fe6bfa11414ab26",
-  "sema_ref": "MetricReading#56a9",
-  "sema_stub": "56a9",
+  "sema_id": "sema:MetricReading#mh:SHA-256:72d2da468ff070dca387940d57db9081c3ae94671b39312f7846f39ef42c0585",
+  "sema_ref": "MetricReading#72d2",
+  "sema_stub": "72d2",
   "dependencies": {
     "references": {
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230"

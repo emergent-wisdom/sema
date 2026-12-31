@@ -1,12 +1,12 @@
 {
   "handle": "Validate",
-  "mechanism": "Syntactic Verification. Checks if a data artifact conforms to a predefined structure (Schema) or set of constraints. Yields a {{boolean}} \u2014 strict pass/fail with no middle ground, unlike {{check}} which yields the richer Status (Verified/Falsified/Unknown). Rejects malformed inputs before processing. Utilizes {{accept_spec}}. Distinct from {{check}} (richer truth-valued) and quality scoring (Judge, which yields a continuous Score).",
-  "gloss": "Verifying inputs conform to expected schema",
+  "mechanism": "Test a payload against a declared schema or decidable constraints and return a {{boolean}}. A nonconforming payload fails. This can check the structural part of an {{accept_spec}}. A {{check}} can also report uncertainty.",
+  "gloss": "Test whether a payload conforms to a declared schema or constraints",
   "failure_modes": [
-    "Validator Bypass: Attacker finds encoding that passes validation but exploits downstream parser."
+    "The validator and a downstream reader parse the same payload differently, so a passing payload can carry content the schema would reject."
   ],
   "invariants": [
-    "Binary Result: Pass or Fail.",
+    "Return true exactly when the payload conforms to the declared schema or constraints. Return false on nonconformance.",
     "Side-Effect Free: Validation must not alter the payload."
   ],
   "_meta": {
@@ -15,23 +15,29 @@
     "supersedes": [
       "sema:Validate#mh:SHA-256:3de24fbfc5dade5aeabd857010aaeff7529bdab8c152f164897aa411d868c619",
       "sema:Validate#mh:SHA-256:337ce6c03c892bd0d326d81a8ae3a51e76557391240cf9a1694ff85458fe358e",
-      "sema:Validate#mh:SHA-256:bd940dda8b0a752e49b4fe86b8f0d8ce077eb47cc93c54e39989ace4969ea4eb"
+      "sema:Validate#mh:SHA-256:bd940dda8b0a752e49b4fe86b8f0d8ce077eb47cc93c54e39989ace4969ea4eb",
+      "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
     ],
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "The online form rejects my date because it expects a different format.",
+      "Does this config file have every required field and the right types?",
+      "The payload passed inspection, but the next service parsed it differently."
     ]
   },
-  "sema_id": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed",
-  "sema_ref": "Validate#ffd1",
-  "sema_stub": "ffd1",
+  "sema_id": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c",
+  "sema_ref": "Validate#1972",
+  "sema_stub": "1972",
   "dependencies": {
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
     },
     "yields": {
-      "boolean": "sema:Boolean#mh:SHA-256:981efb73fe1629d491f83db8c4b9bbc05284d7ddb76e71222d83be8d2176d9be"
+      "boolean": "sema:Boolean#mh:SHA-256:c6c06a0c39aa25693da5632cdccba62051fad67009b89bd210d4a56ba0d82a26"
     }
   },
   "sema_layer": "Infrastructure",

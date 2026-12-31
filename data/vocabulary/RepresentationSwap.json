@@ -1,12 +1,12 @@
 {
   "handle": "RepresentationSwap",
-  "mechanism": "A verification protocol where information is transcoded into a strictly orthogonal modality (e.g., Text -> Flowchart, Code -> Plain English, Table -> Narrative) to reveal structural errors. The agent must successfully map the original concept to the new format. Gaps, ambiguities, or 'impossible geometries' in the new format indicate flaws in the original logic. It forces a lossless transcoding of the concept into an orthogonal format, often using {{concept_blend}} mechanics to map between modalities.",
+  "mechanism": "Re-express information in a modality that imposes different constraints, such as a flowchart for prose. Inspect gaps and ambiguities. {{concept_blend}} can help compare structures.",
   "gloss": "Exposing hidden errors by changing the data modality",
   "failure_modes": [
     "Smoothing: The agent unconsciously fixes the errors during translation (hallucinating a coherent flowchart from incoherent text) rather than reporting the failure."
   ],
   "invariants": [
-    "Lossless Intent: The core meaning must survive the swap.",
+    "Preserve core meaning wherever mapped. Report unmapped or ambiguous parts explicitly without silently completing or correcting them.",
     "Orthogonality: The target modality must constrain different dimensions than the source (e.g., Text is linear; Graphs are topological)."
   ],
   "_meta": {
@@ -15,23 +15,29 @@
     "supersedes": [
       "sema:RepresentationSwap#mh:SHA-256:1409e377e3904e4d36d64389fe7d8735975a2d526a9f0812005f2403f81348c3",
       "sema:RepresentationSwap#mh:SHA-256:68abf1cec2d1903c2a0b5a7ccb525695a0b4277b849efbed15967903101d29ca",
-      "sema:RepresentationSwap#mh:SHA-256:52ffc66f64ca80e155be3febd152c51811ecee8d3d4e2739125b090f301c0d3d"
+      "sema:RepresentationSwap#mh:SHA-256:52ffc66f64ca80e155be3febd152c51811ecee8d3d4e2739125b090f301c0d3d",
+      "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e"
     ],
     "path": [
       "Mind",
       "Strategy"
     ],
     "related": [
-      "Lossprint#34c2",
-      "Roundtrace#8fd7"
+      "Lossprint",
+      "Roundtrace"
+    ],
+    "situations": [
+      "Drawing the written procedure as a flowchart showed a step that leads nowhere.",
+      "An agent turns code into plain English to spot logic that doesn't add up.",
+      "The diagram looked clean because the converter silently filled gaps in the original text."
     ]
   },
-  "sema_id": "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e",
-  "sema_ref": "RepresentationSwap#3253",
-  "sema_stub": "3253",
+  "sema_id": "sema:RepresentationSwap#mh:SHA-256:5dccbf65cdd401674ea5ccfe27db183bd9bf623eb8d2a3d071b3780803daebe8",
+  "sema_ref": "RepresentationSwap#5dcc",
+  "sema_stub": "5dcc",
   "dependencies": {
     "references": {
-      "concept_blend": "sema:ConceptBlend#mh:SHA-256:4e1a8d331a266c5ff283faba9b1c0d65c943dfa3b0f96f4b7deb5a76f9a171c6"
+      "concept_blend": "sema:ConceptBlend#mh:SHA-256:c8c89caaaf89ca053446882a94259f4b7d6d92e0b112d371da5e273ddb5fa701"
     }
   },
   "sema_layer": "Mind",

@@ -4,7 +4,8 @@
   "mechanism": "A relayed {{message}} carries a record of which parts of the original it leaves out. Omissions that would change the message's force for its new audience, such as qualifiers, conditions or counter-evidence, are named rather than merely counted.",
   "invariants": [
     "A relayed message records what was left out of the original.",
-    "An omission that changes the message's force is named."
+    "An omission that changes the message's force is named.",
+    "When a relayed message is relayed again, the omissions already named stay named."
   ],
   "failure_modes": [
     "Position filter: only the parts that fit the relayer's group survive the relay.",
@@ -18,17 +19,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Summarize#98db",
+      "Summarize",
       "Lucence"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Nuancefilter#mh:SHA-256:d36af5fce6b82880c7451d81e22c9aa1e86d5f8ec7a5034ba91e850906d9ce35"
+    ],
+    "situations": [
+      "I'm passing on the doctor's advice but skipping some conditions she mentioned.",
+      "An agent forwards a shortened finding, and readers can't tell which caveats were dropped.",
+      "The headline sounds far more certain than the study because the qualifiers vanished."
+    ]
   },
-  "sema_id": "sema:Nuancefilter#mh:SHA-256:d36af5fce6b82880c7451d81e22c9aa1e86d5f8ec7a5034ba91e850906d9ce35",
-  "sema_ref": "Nuancefilter#d36a",
-  "sema_stub": "d36a",
+  "sema_id": "sema:Nuancefilter#mh:SHA-256:d8269fc64db9ab6e69fdb18635d91d03697d21edfdd32866880c49d61dea41b9",
+  "sema_ref": "Nuancefilter#d826",
+  "sema_stub": "d826",
   "dependencies": {
     "references": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d"
     }
   },
   "sema_layer": "Society",

@@ -1,6 +1,6 @@
 {
   "handle": "InvariantFilter",
-  "mechanism": "A strict communication firewall that intercepts {{message}}s (incoming or outgoing) and evaluates them against an explicit set of {{predicates}} (Invariants). If a {{message}} satisfies all predicates, it is permitted to pass. If it fails even one, it is blocked, dropped, or flagged for review. This enforces 'Contractual Safety' on the communication channel. It inspects every {{message}} via a rigorous {{check}} against defined predicates before allowing transit.",
+  "mechanism": "Intercept each {{message}} and use {{check}} against the fixed {{predicates}} for this boundary. Apply action_on_fail for a violation. Flagging holds the message for review.",
   "gloss": "Rule-based message filtering",
   "failure_modes": [
     "Incomplete Invariants: If the filter does not catch a specific edge case, bad data leaks through.",
@@ -8,24 +8,23 @@
     "Latency: Complex predicate evaluation slowing down high-throughput streams."
   ],
   "invariants": [
-    "Atomic Blocking: If Predicate(M) is False, M is NOT forwarded.",
-    "Fail-Closed: If evaluation errors (e.g. timeout), default to BLOCK.",
+    "Forward only the checked message version, and only if every required predicate passed.",
+    "Block on missing policy, missing results, unknowns, timeouts and evaluation errors.",
     "Isolation: The protected agent state is not mutated by evaluation."
   ],
   "preconditions": [
-    "A defined Invariant Set (Predicates)",
+    "A nonempty rule set is bound to the check.",
     "A {{message}} or {{stream}} to evaluate"
   ],
   "postconditions": [
-    "Only compliant messages reach the destination",
-    "Blocked messages are logged (optional)"
+    "Only messages that passed every required check on the forwarded version are delivered."
   ],
   "parameters": [
     {
       "name": "action_on_fail",
       "type": "Enum",
       "range": "[DROP, REJECT, FLAG]",
-      "description": "What happens when a message violates a predicate"
+      "description": "Disposition on a failed predicate. All choices withhold the message."
     }
   ],
   "_meta": {
@@ -35,26 +34,32 @@
       "sema:InvariantFilter#mh:SHA-256:a541049098acbba01ebe35ee9c23ebbdaf9d34e252b1b69f97daa87b3e96eea2",
       "sema:InvariantFilter#mh:SHA-256:cc3794d06d91be2bd2371c18fcdddc379e5001aa4864f6f3fea1fb3b037bd2b2",
       "sema:InvariantFilter#mh:SHA-256:5e4da90216dd412c9acc3258da818ffe31965d54ba79cbd966a193563e9c2329",
-      "sema:InvariantFilter#mh:SHA-256:212b8b7a75ea69b22561e19191aa5cb630aaf75f4e4229e03db798338ab00a8e"
+      "sema:InvariantFilter#mh:SHA-256:212b8b7a75ea69b22561e19191aa5cb630aaf75f4e4229e03db798338ab00a8e",
+      "sema:InvariantFilter#mh:SHA-256:06cd61a5aac3f903998318dd4f8f95b4c76c420a41d127dc32a646cb4c641160"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Infrastructure",
+      "Verification"
+    ],
+    "situations": [
+      "Outgoing emails containing patient details should be stopped before they leave the clinic.",
+      "Every request between agents must pass fixed rules at the boundary before delivery.",
+      "The rule checker timed out, and the unchecked message was delivered anyway."
     ]
   },
-  "sema_id": "sema:InvariantFilter#mh:SHA-256:06cd61a5aac3f903998318dd4f8f95b4c76c420a41d127dc32a646cb4c641160",
-  "sema_ref": "InvariantFilter#06cd",
-  "sema_stub": "06cd",
+  "sema_id": "sema:InvariantFilter#mh:SHA-256:2201aed719aefa7ab47ef1a85b2da957fcd9cbb58d2d26e01265238f3a1a401c",
+  "sema_ref": "InvariantFilter#2201",
+  "sema_stub": "2201",
   "dependencies": {
     "accepts": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237",
-      "predicates": "sema:RuleSet#mh:SHA-256:7ebf36ad0634307d189aa0545d3424f0d0783bf2a0df04dfafdecf64e0cc9146"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d",
+      "predicates": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c"
     },
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "stream": "sema:Stream#mh:SHA-256:ffa6e636cc2ca9f13c23f5862e60aceb0885a35686fb60f12da157316b159b53"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "stream": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
 }

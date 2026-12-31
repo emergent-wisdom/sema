@@ -39,7 +39,12 @@
       "Data Structures"
     ],
     "related": [
-      "Metricmirror#c7c5"
+      "Metricmirror"
+    ],
+    "situations": [
+      "Two gyms report active members, but each counts them differently.",
+      "What exactly does response time cover, how is it calculated, and in which units?",
+      "The dashboard shows 42 for engagement, and nobody knows what that number means."
     ]
   },
   "sema_id": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230",

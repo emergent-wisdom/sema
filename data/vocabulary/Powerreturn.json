@@ -1,10 +1,10 @@
 {
   "handle": "Powerreturn",
   "gloss": "Return concentrated authority when the reason for concentrating it has ended",
-  "mechanism": "Authority concentrated for a reason, such as an emergency or a deadline, states the reason and the observable sign that it has ended. When the sign appears, the authority returns to where it came from, and holding it longer needs a fresh grant. Unlike an {{expiring_token}}, which lapses by time, the return is triggered by the reason ending.",
+  "mechanism": "Authority concentrated for a reason, such as an emergency or deadline, states the reason and the observable sign that it has ended. When the sign appears, authority returns to its source. Holding it longer needs a fresh grant from that source or its previously designated delegate. An {{expiring_token}} lapses by time. Here the reason ending triggers the return.",
   "invariants": [
-    "Concentrated authority states its reason and the sign that the reason has ended.",
-    "When the sign appears, the authority is returned or freshly granted."
+    "When authority is concentrated, state its reason and a sign that the reason has ended. Someone other than the holder must be able to check the sign.",
+    "When the sign appears, return the authority or obtain a fresh grant from its source or a party that source named in advance. The holder cannot renew its own authority or change the sign."
   ],
   "failure_modes": [
     "Emergency creep: temporary powers outlast the emergency.",
@@ -21,14 +21,22 @@
       "Ladderdrop",
       "Sunsetkind"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Powerreturn#mh:SHA-256:2a84d48f13458d5fb68fa39838396186b9168c3d665cbed920f77eb120a2b26e"
+    ],
+    "situations": [
+      "My sister took over our mother's finances during the illness, but she has recovered.",
+      "The incident is resolved, yet the response agent still controls every deployment.",
+      "Who decides the crisis is over when the person in charge benefits from it?"
+    ]
   },
-  "sema_id": "sema:Powerreturn#mh:SHA-256:2a84d48f13458d5fb68fa39838396186b9168c3d665cbed920f77eb120a2b26e",
-  "sema_ref": "Powerreturn#2a84",
-  "sema_stub": "2a84",
+  "sema_id": "sema:Powerreturn#mh:SHA-256:f9419882c4c0f859dcc596e2a310d9c2a9009c54a8afe40fe1bccdcf297cd0cb",
+  "sema_ref": "Powerreturn#f941",
+  "sema_stub": "f941",
   "dependencies": {
     "references": {
-      "expiring_token": "sema:ExpiringToken#mh:SHA-256:6ccee8101ea0c081947b221568ce55d3b727412df9015a4ac8e876dc956efcaf"
+      "expiring_token": "sema:ExpiringToken#mh:SHA-256:4b57e8e65a4750069533c92119680a964f70c065984a1e2ba1a24c305673b6ac"
     }
   },
   "sema_layer": "Society",

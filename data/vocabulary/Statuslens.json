@@ -3,7 +3,7 @@
   "gloss": "Assess checkable reasoning the same way whoever offers it; let the speaker matter only for testimony",
   "mechanism": "When a statement is judged, its checkable reasoning is assessed as if it were anonymous, before the speaker is considered. Who said it may then adjust the weight of testimony, the claims taken on the speaker's word, through {{source_evaluate}}, but never the assessment of reasoning that can be checked.",
   "invariants": [
-    "Checkable reasoning is assessed before, and independently of, the speaker's identity.",
+    "Separate checkable reasoning from testimony and assess that reasoning before weighing the speaker. Do both independently of the speaker\u2019s identity.",
     "The speaker's identity adjusts only the weight of testimony."
   ],
   "failure_modes": [
@@ -21,14 +21,22 @@
       "Prestigeloan",
       "Motivejump"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Statuslens#mh:SHA-256:0c70df4b827787a896c15ba16dcc60280c08805dbd719389c75ffe8d043b328c"
+    ],
+    "situations": [
+      "The intern's argument was dismissed until the director repeated it word for word.",
+      "Would this proof look as convincing if the author's name were hidden?",
+      "We accepted a famous expert\u2019s claim without examining the reasoning."
+    ]
   },
-  "sema_id": "sema:Statuslens#mh:SHA-256:0c70df4b827787a896c15ba16dcc60280c08805dbd719389c75ffe8d043b328c",
-  "sema_ref": "Statuslens#0c70",
-  "sema_stub": "0c70",
+  "sema_id": "sema:Statuslens#mh:SHA-256:664c29a911eb9ee0808b55fd289af3badd5d00d6994203536cef6acdb657ee7d",
+  "sema_ref": "Statuslens#664c",
+  "sema_stub": "664c",
   "dependencies": {
     "references": {
-      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:24f610415c3d55de5161b2816f2c9f24275388972b0a68f897cedf8c4b67dc58"
+      "source_evaluate": "sema:SourceEvaluate#mh:SHA-256:45f0428912176670f0d24b157279e0985da2d7974af0b65d023f11ecf0bfb683"
     }
   },
   "sema_layer": "Mind",

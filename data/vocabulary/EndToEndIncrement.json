@@ -1,0 +1,35 @@
+{
+  "handle": "EndToEndIncrement",
+  "gloss": "Divide work so each increment demonstrates a narrow outcome through the parts it needs",
+  "mechanism": "Pick a narrow result an intended user can observe. Include the changes needed across the relevant parts to demonstrate that result. Identify prerequisites already available and keep enabling work without its own user result visible as such.",
+  "invariants": [
+    "Name the starting condition, observable result and demonstration for each proposed increment.",
+    "A demonstration may rely only on the work of the increment and on declared prerequisites that are in place before it runs.",
+    "A prerequisite shared by several increments is named wherever required."
+  ],
+  "postconditions": [
+    "Report which increments can demonstrate a result, their dependencies and any enabling work that remains."
+  ],
+  "failure_modes": [
+    "Every layer is marked complete while no request reaches the recipient.",
+    "The demonstration depends on a later increment."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Strategy"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Could the cafe serve one drink from order to table before the full menu is built?",
+      "Which thin slice through interface, service and database would let a user finish one real task?",
+      "The database, backend and interface are each marked done, but no user can send a message."
+    ]
+  },
+  "sema_id": "sema:EndToEndIncrement#mh:SHA-256:3541b10700f6fadf357c5f6a371721c7dd848a0ff39fab2c94200774af146a37",
+  "sema_ref": "EndToEndIncrement#3541",
+  "sema_stub": "3541",
+  "sema_layer": "Mind",
+  "sema_category": "Strategy"
+}

@@ -1,0 +1,35 @@
+{
+  "handle": "DecisionRedistributionTest",
+  "gloss": "Find out where decisions move when a shared service is removed",
+  "mechanism": "Choose a service and a representative target outcome. Trace each participant\u2019s decisions. Propose an alternative that removes or bypasses the service. Attempt to reconstruct the same outcome and trace the required decisions again.",
+  "invariants": [
+    "Keep the target outcome and relevant constraints fixed across the alternatives.",
+    "Account for every decision the outcome requires in either design, whether kept in place, absorbed by another party, repeated by individual users, eliminated, newly created or left without an owner.",
+    "If the second design cannot meet the standard, identify the gap before comparing burdens."
+  ],
+  "postconditions": [
+    "Report who must know or decide what under each design, where repeated, new or unassigned decisions appear and any part of the target outcome left unmet."
+  ],
+  "failure_modes": [
+    "An apparent simplification excludes the extra decisions now made by every customer.",
+    "A redesign drops a required service and takes credit for the work it saved."
+  ],
+  "_meta": {
+    "path": [
+      "Mind",
+      "Reasoning"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "If we drop the travel agent, who ends up choosing flights, insurance and connections?",
+      "Removing the shared login service looks simpler until every team must choose its own token rules.",
+      "The redesign claims savings, but customers now make choices the help desk used to handle."
+    ]
+  },
+  "sema_id": "sema:DecisionRedistributionTest#mh:SHA-256:aa41312bbde5e3b5718c786852d10b9f522dc22521d08ac20e276897a19bee8b",
+  "sema_ref": "DecisionRedistributionTest#aa41",
+  "sema_stub": "aa41",
+  "sema_layer": "Mind",
+  "sema_category": "Reasoning"
+}

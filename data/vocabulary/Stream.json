@@ -24,11 +24,11 @@
       }
     }
   },
-  "mechanism": "An ordered, potentially unbounded sequence of Messages. Represents real-time data pipes, log feeds, or conversational histories. Streams support operations like mapping, filtering, and backpressure. Utilizes {{message}}.",
-  "gloss": "Continuous data flow",
+  "mechanism": "An ordered, potentially unbounded sequence of {{message}}s. It can represent real-time data pipes, log feeds or conversational histories. A reader can process messages in order as they become available.",
+  "gloss": "Ordered flow of messages, possibly without end",
   "invariants": [
-    "Ordering: Messages M_n and M_n+1 maintain relative sequence.",
-    "Causality: Effects cannot precede causes in the stream."
+    "Ordering: the relative order of messages is preserved within the declared stream.",
+    "Where causal order is promised, each declared cause must precede its effect."
   ],
   "preconditions": [
     "A Source emitting Messages"
@@ -41,15 +41,24 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Stream#mh:SHA-256:6b47aafa55e0339455fa2d82d2077ffbf2c2dea744bd7034a99a3b77cfacfaec"
+      "sema:Stream#mh:SHA-256:6b47aafa55e0339455fa2d82d2077ffbf2c2dea744bd7034a99a3b77cfacfaec",
+      "sema:Stream#mh:SHA-256:ffa6e636cc2ca9f13c23f5862e60aceb0885a35686fb60f12da157316b159b53"
+    ],
+    "situations": [
+      "I want to follow the live match commentary line by line as it arrives.",
+      "An agent handles tokens in order without knowing when the last will come.",
+      "The feed went quiet, and the reader assumed it was over."
     ]
   },
-  "sema_id": "sema:Stream#mh:SHA-256:ffa6e636cc2ca9f13c23f5862e60aceb0885a35686fb60f12da157316b159b53",
-  "sema_ref": "Stream#ffa6",
-  "sema_stub": "ffa6",
+  "sema_id": "sema:Stream#mh:SHA-256:17fe44c13ad04d1a48baf5e5b7ae1095cd95bddea786093c98e01d7cfc6a91c4",
+  "sema_ref": "Stream#17fe",
+  "sema_stub": "17fe",
+  "failure_modes": [
+    "A pause or lost connection is mistaken for the end of the sequence."
+  ],
   "dependencies": {
     "references": {
-      "message": "sema:Message#mh:SHA-256:bf6d3d4643c881a8c245617c3603b13ffef26026304fc7e7c384a80cf25fd237"
+      "message": "sema:Message#mh:SHA-256:ecda60e026bc82072751e92eb8601b93447c00d985e299b5458e91277160206d"
     }
   },
   "sema_layer": "Infrastructure",

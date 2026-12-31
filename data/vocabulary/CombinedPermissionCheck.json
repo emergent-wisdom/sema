@@ -1,0 +1,35 @@
+{
+  "handle": "CombinedPermissionCheck",
+  "gloss": "Check what a new grant would enable together with existing access",
+  "mechanism": "Evaluate the rights a recipient could exercise together or in sequence after a proposed grant. Include the grant itself, existing rights and delegated and inherited access in scope. Check this combined set against the current forbidden combinations.",
+  "invariants": [
+    "Treat a forbidden set as present even when additional rights are available.",
+    "Count rights the recipient could use together or one after another to complete a forbidden combination. Leave a right out only when scope, expiry or an enforced exclusion prevents that completion.",
+    "Issue only against the same grant, recipient, policy and effective rights state evaluated. Recheck on changes through issuance."
+  ],
+  "postconditions": [
+    "Withhold the grant on a forbidden combination or an incomplete inventory. Otherwise record which policy and state permitted it."
+  ],
+  "failure_modes": [
+    "Two concurrent approvals each rely on the same incomplete view.",
+    "Separate role names conceal that one recipient can exercise both rights."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "Should the treasurer who approves payments also be allowed to create them?",
+      "An agent already has read access to secrets, and now it's requesting network access.",
+      "Each approval looked harmless alone, but together they let one person bypass review."
+    ]
+  },
+  "sema_id": "sema:CombinedPermissionCheck#mh:SHA-256:ea2f0102a00ba2d78b1260b45d81944623236eb5f78de751229a852d9a3155dd",
+  "sema_ref": "CombinedPermissionCheck#ea2f",
+  "sema_stub": "ea2f",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

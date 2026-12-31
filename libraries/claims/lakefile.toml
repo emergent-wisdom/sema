@@ -1,0 +1,12 @@
+name = "claimsCards"
+version = "0.1.0"
+defaultTargets = ["card-proof"]
+
+[[lean_lib]]
+name = "Typed"
+srcDir = "proof"
+
+[[lean_exe]]
+name = "card-proof"
+root = "CardProof"
+srcDir = "proof"

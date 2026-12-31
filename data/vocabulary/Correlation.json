@@ -5,16 +5,19 @@
     "required": [
       "variable_a",
       "variable_b",
-      "coefficient"
+      "coefficient",
+      "method"
     ],
     "properties": {
       "variable_a": {
         "type": "string",
-        "description": "First variable ID"
+        "description": "First variable ID",
+        "pattern": "\\S"
       },
       "variable_b": {
         "type": "string",
-        "description": "Second variable ID"
+        "description": "Second variable ID",
+        "pattern": "\\S"
       },
       "coefficient": {
         "type": "number",
@@ -24,11 +27,19 @@
       },
       "p_value": {
         "type": "number",
-        "description": "Statistical significance of the correlation"
+        "description": "Optional p-value under the specified statistical test.",
+        "minimum": 0,
+        "maximum": 1
       },
       "sample_size": {
         "type": "integer",
-        "description": "Number of observations"
+        "description": "Number of observations",
+        "minimum": 1
+      },
+      "method": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "Selected association measure, including any relevant direction or lag."
       }
     }
   },
@@ -39,11 +50,17 @@
     "tier": 1,
     "supersedes": [
       "sema:Correlation#mh:SHA-256:091fbf1f3baec2028bbd64c9d2ff335ef41d9ec6ec992e1967c5bca02c777625",
-      "sema:Correlation#mh:SHA-256:3e6845523b8166fa55b82ef6ecd1ae129688fae1507fc6b4f92b9bc662936f42"
+      "sema:Correlation#mh:SHA-256:3e6845523b8166fa55b82ef6ecd1ae129688fae1507fc6b4f92b9bc662936f42",
+      "sema:Correlation#mh:SHA-256:3bd8ecb518efc816c4c986e434afb9b2c3d3801b8099e008c15b70e305bd3043"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "How strongly do my coffee intake and bad sleep move together?",
+      "The feature rises and falls with the target, but how tightly are they linked?",
+      "Ice cream sales and drownings rise together, so someone blamed the ice cream."
     ]
   },
   "invariants": [
@@ -55,13 +72,13 @@
     "Source ambiguity: direct causation, reverse causation, confounding, and selection can produce similar coefficients, which correlation alone cannot distinguish.",
     "Method blindness: dependence outside the selected method's sensitivity yields a weak coefficient that is read as independence."
   ],
-  "sema_id": "sema:Correlation#mh:SHA-256:3bd8ecb518efc816c4c986e434afb9b2c3d3801b8099e008c15b70e305bd3043",
-  "sema_ref": "Correlation#3bd8",
-  "sema_stub": "3bd8",
+  "sema_id": "sema:Correlation#mh:SHA-256:22ad880509b3725e6b4b42f96e7496ffc04be307d555f793d84e364afcb22895",
+  "sema_ref": "Correlation#22ad",
+  "sema_stub": "22ad",
   "dependencies": {
     "references": {
-      "causation": "sema:Causation#mh:SHA-256:ed6cdeb5f2972a180d13c58e1b51957e7309cd78052a029a56e34dad9a8a6850",
-      "variable": "sema:Variable#mh:SHA-256:5333c0009a269825753bf5470554844285c46920c32e3d46ed71403090224dc7"
+      "causation": "sema:Causation#mh:SHA-256:5a7738ff2dc15d6c4a223f7d11c65c8ebfffe71b7ad06afdad007c9ef90da346",
+      "variable": "sema:Variable#mh:SHA-256:21972e1c3f6767dfeb1310e9fb02182138c142650e04c4b4a449118b507cae18"
     }
   },
   "sema_layer": "Infrastructure",

@@ -1,12 +1,14 @@
 """Tests for the `sema_pull` MCP tool and its env-var opt-out."""
 
 import importlib.util
+import io
 import json
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -72,7 +74,7 @@ class TestSemaPullOutput(unittest.TestCase):
 
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
-    def _add_pattern(self, db_path, handle, supersedes=None, mechanism="mechanism text"):
+    def _add_pattern(self, db_path, handle, supersedes=None, mechanism="mechanism text", **meta):
         from sema.taxonomy_graph.graph_store import GraphStore
 
         store = GraphStore(db_path)
@@ -84,6 +86,7 @@ class TestSemaPullOutput(unittest.TestCase):
                 "path": ["Infrastructure", "Primitives"],
                 "ring": 0,
                 "tier": 1,
+                **meta,
             },
         }
         if supersedes:
@@ -127,6 +130,7 @@ class TestSemaPullOutput(unittest.TestCase):
             "added",
             "updated",
             "skipped",
+            "annotation_differences",
             "cascaded_user",
             "superseded_removed",
             "superseded_kept_orphan",
@@ -167,16 +171,6 @@ class TestSemaPullOutput(unittest.TestCase):
         mock_bundled.return_value = self.upstream_db
         mock_bundled_check.return_value = False
 
-        real_vocabulary_info = hashing.vocabulary_info
-        call_count = 0
-
-        def fail_post_pull_fingerprint(db_path):
-            nonlocal call_count
-            call_count += 1
-            if call_count == 3:
-                raise ValueError("malformed post-pull catalog")
-            return real_vocabulary_info(db_path)
-
         zero_embedding = np.zeros(384, dtype=np.float32)
         with patch(
             "sema.taxonomy_graph.embedding_service.EmbeddingService.get_embedding",
@@ -192,8 +186,8 @@ class TestSemaPullOutput(unittest.TestCase):
 
             with patch.object(
                 hashing,
-                "vocabulary_info",
-                side_effect=fail_post_pull_fingerprint,
+                "vocabulary_root",
+                side_effect=ValueError("malformed post-pull catalog"),
             ):
                 result = json.loads(_sema_pull(source=self.upstream_db))
 
@@ -202,6 +196,30 @@ class TestSemaPullOutput(unittest.TestCase):
         self.assertIn("Post-pull aggregate-root verification failed", result["error"])
         self.assertEqual(self._sema_id(self.user_db, "Existing"), before_id)
         self.assertFalse(os.path.exists(self.user_db + ".pull_bak"))
+
+    def test_matching_roots_can_hide_different_annotations(self):
+        from sema.mcp.server import _sema_pull
+
+        for handle in ("Zeta", "Alpha", "Same"):
+            self._add_pattern(self.upstream_db, handle, caution="Shared warning")
+        for handle in ("Zeta", "Alpha"):
+            self._add_pattern(self.user_db, handle, caution="Private warning")
+        self._add_pattern(self.user_db, "Same", caution="Shared warning", related=["PrivateHint"])
+        with patch("sema.cli.main.get_default_db_path", return_value=self.user_db):
+            for dry_run in (True, False):
+                log = io.StringIO()
+                with redirect_stdout(log):
+                    raw = _sema_pull(source=self.upstream_db, dry_run=dry_run)
+                response = json.loads(raw)
+                self.assertTrue(response["success"], response)
+                self.assertEqual(response["updated"], [])
+                self.assertEqual(
+                    response["annotation_differences"],
+                    {"caution": ["Alpha", "Zeta"], "related": ["Same"]},
+                )
+                self.assertIn("Review _meta.caution on 2 cards", log.getvalue())
+                self.assertIn("Review _meta.related on 1 card", log.getvalue())
+                self.assertNotIn("Private", raw + log.getvalue())
 
     @patch("sema.cli.main.get_default_db_path")
     @patch("sema.cli.main.get_bundled_db_path")

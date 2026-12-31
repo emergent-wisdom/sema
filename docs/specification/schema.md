@@ -2,7 +2,29 @@
 
 ## 1. The Pattern Card Schema
 
-Every Sema pattern is a JSON object adhering to this strict schema. This structure ensures that every definition is machine-verifiable, content-addressable, and type-safe.
+Every Sema pattern is a JSON object. The schema lets a receiver check the
+structure of the card and identify its definition. A receiver must separately
+decide which clauses apply and what evidence would establish them.
+
+### Text in executable schemas
+
+JSON Schema compares property names and string literals exactly. Every
+key and string in `data_schema`, apart from the notes below, must therefore
+already be in NFC with the whitespace spelling specified in Section 4. This
+applies recursively, including inside `const`, `enum` and `required`. If this
+representation would change the schema, reject it on admission and before use.
+Ask the author to choose a stable representation. Silently rewriting a literal
+could change the set of payloads it accepts.
+
+The notes `title`, `description` and `$comment` never decide whether a payload
+is valid. They can run over several lines and follow the standard
+normalization rules.
+
+For example, a schema can require the literal `"Réglé"`. The decomposed
+spelling `"Re\u0301gle\u0301"` in a payload fails that literal check.
+Payloads retain their original spelling. Ordinary descriptive prose in the
+card still follows the standard normalization rules. The identity scheme
+and IDs of existing Bootstrap cards are unchanged.
 
 ```json
 {
@@ -45,8 +67,7 @@ Every Sema pattern is a JSON object adhering to this strict schema. This structu
   // 2. Signature: The Polymorphic Interface
   // Defines "What kind of thing is this?" for discovery.
   "signature": [
-    "Deep(Check(Proof))",  // Nested syntax allowed
-    "Gate(Flow)"
+    "ActiveTool(InputNoun)"  // Every name here is also a dependency key
   ],
 
   // 3. Mechanism: The Logic (Source Code)
@@ -64,11 +85,14 @@ Every Sema pattern is a JSON object adhering to this strict schema. This structu
 
   // 6. Data Schema: REQUIRED when the taxonomy path ends in "Data Structures".
   // The validator keys on the path, not on the ring — the two do not coincide.
-  // Of 455 bundled patterns, 158 are ring 0 and 94 end in "Data Structures",
-  // overlapping on 55. A pattern outside that category may still define one.
+  // Of 643 bundled patterns, 158 are ring 0 and 102 end in "Data Structures",
+  // overlapping on 56. A pattern outside that category may still define one.
+  // Rust and Rattle accept the keywords listed in rust/README.md. Python
+  // accepts all Draft 7 keywords. The schema itself is an object, and its
+  // top-level type is one name, never a list.
   "data_schema": {
     "type": "object",
-    "properties": { ... } // JSON Schema or Zod definition
+    "properties": { ... } // JSON Schema (Draft 7)
   },
 
   // 7. Parameters: Identity Configuration (Control Plane)
@@ -101,13 +125,35 @@ Every Sema pattern is a JSON object adhering to this strict schema. This structu
   "_meta": {
     "path": ["Society", "Governance"],    // Taxonomy path from layer to leaf
     "ring": 1,                            // Stability Ring (0=Core, 1=Extended, 2=Experimental)
-    "tier": 2,                            // Rigor Tier (0=Primitive, 1=Hard, 2=Soft)
+    "tier": 2,                            // Rigor Tier (0=Primitive, 1=Hard, 2=Soft, 3=Experimental)
     "related": ["Pattern#stub"],          // Soft links
+    "situations": ["Do we have to wait for an objection deadline?"],
+    "see_also": [{"handle": "OtherWord", "question": "Which rule applies here?"}],
     "supersedes": ["sema:OldHandle#mh:SHA-256:..."],  // [Optional] Version chain
     "caution": "Brief warning..."         // [Optional] Risk notice — see below
   }
 }
 ```
+
+### Finding a word from a situation
+
+The optional `_meta.situations` array holds short descriptions of problems
+someone might have before they know a word. Search considers the first three
+entries and ignores empty strings, non-strings and strings over 240 UTF-8 bytes.
+A detailed match can include `matched_terms`, `matched_fields` and one
+`search_hint` drawn from the examples. A term can match a word form in the
+card. Read the card before relying on the result.
+
+An optional `_meta.see_also` entry asks a question about another word. Search
+checks the first three entries and shows distinct pairs only when the exact
+target handle exists in this library, differs from the source and still lists
+that question in its situations. For example, `Brakefade` describes a control
+losing effectiveness. A question about testing that control leads to
+`StopDrill`. The question contributes to the target’s search results only.
+
+These are untrusted navigation aids. They do not enter the definition hash,
+form graph edges, change a Claim or establish a fact. A peer can change them
+while keeping the same definition ID.
 
 ### The `caution` field
 
@@ -143,9 +189,12 @@ The `signature` field declares the **Type Constructor** or **Functional Interfac
 
 ### Valid Syntax Forms
 
-* **Single Argument:** `Intent(Target)` → `Check(Nature)`
-* **Nested Arguments:** `Intent(Target(Subtarget))` → `Deep(Check(Proof))`
-* **Multiple Arguments:** `Intent(Target, Modifier)` → `Transform(Input, Output)`
+* **Single Argument:** `Intent(Target)` → `Deep(Discover)`
+* **Multiple Arguments:** `Intent(Target, Modifier)` → `Observe(System, RolloutManifest)`
+
+Every name must also be a dependency key in snake case. The second example
+needs `observe`, `system` and `rollout_manifest`. Nested forms such as
+`Deep(Check(Proof))` are rejected.
 
 ### The "Truth in Advertising" Rule
 
@@ -180,6 +229,10 @@ and `""` vs `[]` vs `{}`):
    cover stable interoperability cases, not every version-sensitive Unicode
    string. Fully version-independent normalization requires a future hash
    version with an explicit migration rule.
+
+   The Rust and Rattle agents use the data of Unicode 17.0. Python uses the
+   data of its interpreter, for example Unicode 15.0 in Python 3.12. Text gets
+   the same ID everywhere if every version involved already has its characters.
 2. **Primitives** (number/bool/null): `SHA-256("p:" + v2 primitive spelling)`.
    Null and booleans are `null`, `true`, and `false`. Integer tokens remain
    signed base-10 integers. Real tokens are finite IEEE 754 binary64 values and use
@@ -248,9 +301,9 @@ hashes of both dependents and descendants.
 Removing target handles safely is a separate, breaking canonicalization
 migration. It must define how local dependency aliases remain bound to
 mechanism placeholders while projecting target identities to digests, and it
-must normalize `extends` under the same policy. The exact v3 representation is
-a design decision; changing only the aggregate-root algorithm cannot repair
-this property.
+must normalize `extends` under the same policy. The exact representation is a
+design decision; changing only the aggregate-root algorithm cannot repair this
+property.
 
 ### 4.2 Canonicalization v3: placeholder bindings
 
@@ -319,6 +372,16 @@ only the v3 one has checked the bindings, so strict mode halts when the
 peer's version differs. A presented hash with no declared version comes from a
 release that predates the declaration; strict mode reads it as v2.
 
+**Comparing a received ID.** If the sender includes a reference and a
+separate digest, both must agree with the local definition. The Python
+workspace recomputes a stored card's ID before returning a successful
+handshake or its invariants. A vocabulary or catalog handshake also
+checks each available definition against the stored bindings. A legacy
+index containing only IDs can compare those IDs alone. A root reported
+by `sema_root` describes the stored IDs. Use a strict handshake with the
+full reference, scheme for a root, and the sender's canonicalization.
+Agreement on IDs leaves permission, observations and behavior open.
+
 Normative cases, including the exchange that v2 cannot see and the rejected
 inputs, are published in
 [`canonicalization-v3-test-vectors.json`](canonicalization-v3-test-vectors.json).
@@ -336,7 +399,7 @@ documentation of it, in declaration order.
 
 | # | Field | Note |
 | --- | --- | --- |
-| 1 | `dependencies` | Re-keyed by target handle before hashing — aliases are authorial (§4 rule 5) |
+| 1 | `dependencies` | Keyed by target handle for hashing (§4.2; rule 5 in v2) |
 | 2 | `signature` | Subject to Truth in Advertising (§3) |
 | 3 | `data_schema` | Required when the path ends in `Data Structures` |
 | 4 | `mechanism` | |
@@ -365,7 +428,8 @@ meaning.
 records provenance rather than meaning, so it is unhashed and may contain
 more than one prior Sema ID. Keeping it outside the hash preserves the rule
 that identity is a function of content and permits history to be recorded
-without recursively minting another identity.
+without recursively minting another identity. Agents use it to explain why
+they refuse an ID, never to accept one.
 
 These relations confer no implicit contract inheritance. A child must state
 the contracts needed to substantiate its `extends` claim. An author may

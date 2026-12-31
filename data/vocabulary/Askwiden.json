@@ -1,10 +1,10 @@
 {
   "handle": "Askwiden",
   "gloss": "Record when another perspective changes which questions can be asked, not just which answers are given",
-  "mechanism": "Before consulting another perspective, the agent writes down its open questions, and afterwards it compares. An askwiden is recorded for each new question that uses a term or distinction the earlier list lacked; a new answer to an old question is not one. The new questions are candidates for a {{reframe}}.",
+  "mechanism": "Write down open questions before consulting another perspective. Compare the questions available afterwards with that list. Record each new question with the previously absent term or distinction from the consultation that enabled it. The result may be empty. Any new questions are candidates for a {{reframe}}.",
   "invariants": [
     "The question list is written before the other perspective is consulted.",
-    "An askwiden is claimed only for a question that uses a term or distinction absent from the earlier list."
+    "Count only a substantively new question enabled by a term or distinction that the consultation introduced and the earlier list lacked. Exclude rewordings and new answers to existing questions."
   ],
   "failure_modes": [
     "Answer taken for question: a new answer to an old question is recorded as a new question.",
@@ -18,17 +18,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "StepBack#f345",
-      "PerspectiveEnsemble#4afd"
+      "StepBack",
+      "PerspectiveEnsemble"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Askwiden#mh:SHA-256:819d9a81e9e27f91531d3194b8aad264cb3526d1db1fa14aa8dbe07f9568bedc"
+    ],
+    "situations": [
+      "After talking with a nurse, I'm asking things I couldn't have thought to ask before.",
+      "Did consulting a second model open new questions or just give different answers?",
+      "The expert's new answer to our old question was logged as a fresh question."
+    ]
   },
-  "sema_id": "sema:Askwiden#mh:SHA-256:819d9a81e9e27f91531d3194b8aad264cb3526d1db1fa14aa8dbe07f9568bedc",
-  "sema_ref": "Askwiden#819d",
-  "sema_stub": "819d",
+  "sema_id": "sema:Askwiden#mh:SHA-256:d8b57bc981332eb61b3fa7cff19296c498f3018ffafa8130b923a3b292c2257c",
+  "sema_ref": "Askwiden#d8b5",
+  "sema_stub": "d8b5",
   "dependencies": {
     "references": {
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a"
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96"
     }
   },
   "sema_layer": "Mind",

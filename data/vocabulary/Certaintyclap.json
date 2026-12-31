@@ -1,10 +1,11 @@
 {
   "handle": "Certaintyclap",
   "gloss": "Credit claims by their calibration, not by the confidence of their delivery",
-  "mechanism": "A group records each claim with the confidence its speaker stated, scores claims against outcomes as in {{confidence_calibrate}}, and gives credit by that score. Confident delivery earns nothing by itself.",
+  "mechanism": "Before outcomes are known, a group records claims, stated confidence, how each claim will be settled and a scoring rule. Compare with outcomes under that rule, using {{confidence_calibrate}} for assessments across forecasts. Award credit from the result.",
   "invariants": [
-    "Claims are recorded with their stated confidence.",
-    "Credit follows calibration against outcomes, not the confidence of delivery."
+    "Before the outcome is known, fix the claim, its stated confidence, how it will be settled and the scoring rule.",
+    "Use a scoring rule that gives no expected advantage for stating more or less confidence than the speaker holds.",
+    "Score every recorded claim that settles and award credit from those scores. Award no calibration credit for delivery style or an unresolved outcome."
   ],
   "failure_modes": [
     "Bluster reward: confident delivery earns credit that calibration would not.",
@@ -18,17 +19,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "EpistemicCalibrate#4d4c",
+      "EpistemicCalibrate",
       "Doubtshelter"
     ],
-    "minted": "2026-10-05T21:38:21+02:00"
+    "minted": "2026-10-05T21:38:21+02:00",
+    "supersedes": [
+      "sema:Certaintyclap#mh:SHA-256:5dcc5a44c6cb9fb0a92dc41f728a4bd472ed24158761b3ae52c3391ca7d3a108"
+    ],
+    "situations": [
+      "The loudest person in meetings gets believed, though their predictions rarely come true.",
+      "Which forecasting agent deserves more weight once its stated probabilities meet actual outcomes?",
+      "Vague predictions keep earning praise because nobody can ever show they were wrong."
+    ]
   },
-  "sema_id": "sema:Certaintyclap#mh:SHA-256:5dcc5a44c6cb9fb0a92dc41f728a4bd472ed24158761b3ae52c3391ca7d3a108",
-  "sema_ref": "Certaintyclap#5dcc",
-  "sema_stub": "5dcc",
+  "sema_id": "sema:Certaintyclap#mh:SHA-256:8130d8a8ed6edbf63f0813974a7469c50b14cbc3a3c28d4e0c3f02b606d26d34",
+  "sema_ref": "Certaintyclap#8130",
+  "sema_stub": "8130",
   "dependencies": {
     "references": {
-      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:e3570290d420b5bf59848ccc1d269530bbb3124b2e1a4583e62dc2a901ab16ac"
+      "confidence_calibrate": "sema:ConfidenceCalibrate#mh:SHA-256:ef9adb82574dc54ae091162a195a8fdc6e7277b7f8f9f8a25790bfe8909797fe"
     }
   },
   "sema_layer": "Society",

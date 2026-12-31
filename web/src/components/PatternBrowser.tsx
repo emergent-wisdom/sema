@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   Check,
@@ -11,9 +12,12 @@ import {
   X,
 } from 'lucide-react'
 import { usePattern } from '@/hooks/useApi'
+import { useWordMatches } from '@/hooks/useWordMatches'
+import { matchesReference } from '@/lib/patternSearch'
 import type { Pattern } from '@/types/taxonomy'
 import { LAYER_COLORS, RING_LABELS, TIER_LABELS } from '@/types/taxonomy'
-import { ParsedText } from '@/components/DetailsPanel'
+import { ParsedText, PatternSource } from '@/components/DetailsPanel'
+import { DefinitionCoverage } from '@/components/DefinitionCoverage'
 import { cn } from '@/lib/utils'
 
 /**
@@ -38,7 +42,8 @@ export function PatternBrowser({
   const [domainFilter, setDomainFilter] = useState<string | null>(null)
   const [jsonView, setJsonView] = useState(false)
   const [patternView, setPatternView] = useState<PatternView>('cards')
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selected, setSelected] = useState<Pattern | null>(null)
+  const selectedId = selected?.id ?? null
   const listScrollY = useRef(0)
 
   // The narrow-screen detail pane is a modal over the list. Lock the page
@@ -78,21 +83,29 @@ export function PatternBrowser({
     [patterns],
   )
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    let base = layerFilter ? patterns.filter((p) => p.layer === layerFilter) : patterns
-    if (domainFilter) base = base.filter((p) => p.domain === domainFilter)
-    if (q.length < 2) return base
-    return base.filter(
-      (p) =>
-        p.id.toLowerCase().includes(q) ||
-        p.gloss?.toLowerCase().includes(q) ||
-        p.mechanism?.toLowerCase().includes(q) ||
-        p.category?.toLowerCase().includes(q),
-    )
-  }, [patterns, query, layerFilter, domainFilter])
+  const scoped = useMemo(
+    () => patterns.filter((p) =>
+      (!layerFilter || p.layer === layerFilter) && (!domainFilter || p.domain === domainFilter),
+    ),
+    [patterns, layerFilter, domainFilter],
+  )
+  const { matches: filtered, reasons, waiting, pinned, isError, explanation } = useWordMatches(scoped, query, layerFilter)
+  const searching = query.trim().length >= 2
+  const first = filtered[0]
+  const reason = first && reasons.get(first.id)
+  const hidden = pinned && !filtered.length && patterns.some((p) => matchesReference(p, query))
+  useLayoutEffect(() => {
+    if (selected && !filtered.some((p) => p.hash === selected.hash)) setSelected(null)
+  }, [selected, filtered])
+  const changeQuery = (text: string) => {
+    setSelected(null)
+    setQuery(text)
+  }
 
   const byLayer: PatternGroups = useMemo(() => {
+    if (searching) {
+      return [['Search results', new Map([[pinned ? 'Matching reference' : 'Best matches first', filtered]])]]
+    }
     const layers = new Map<string, Map<string, Pattern[]>>()
     for (const p of filtered) {
       const layer = p.layer || 'Unknown'
@@ -106,12 +119,20 @@ export function PatternBrowser({
         (LAYER_ORDER.indexOf(a) + 99 * +(LAYER_ORDER.indexOf(a) < 0)) -
         (LAYER_ORDER.indexOf(b) + 99 * +(LAYER_ORDER.indexOf(b) < 0)),
     )
-  }, [filtered])
+  }, [filtered, searching, pinned])
 
   const selectPattern = (id: string) => {
-    const clean = id.split('#')[0]
-    setSelectedId(clean)
-    document.getElementById(`pat-${clean}`)?.scrollIntoView({ block: 'nearest' })
+    const target = patterns.find((p) => p.id === id || p.handle === id || p.hash === id)
+    if (!target) return
+    setJsonView(false)
+    // A linked word may sit outside the current query or layer.
+    if (!filtered.includes(target)) {
+      setLayerFilter(null)
+      setDomainFilter(null)
+      setQuery(target.hash)
+    }
+    setSelected(target)
+    requestAnimationFrame(() => document.getElementById(`pat-${target.id}`)?.scrollIntoView({ block: 'nearest' }))
   }
 
   return (
@@ -121,15 +142,15 @@ export function PatternBrowser({
           <Search className="h-4 w-4 shrink-0 text-zinc-500" aria-hidden="true" />
           <input
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search this vocabulary…"
+            onChange={(event) => changeQuery(event.target.value)}
+            placeholder="Describe a situation, word or ID…"
             aria-label="Search this vocabulary"
             className="w-full bg-transparent text-sm outline-none placeholder:text-zinc-600"
           />
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => changeQuery('')}
               aria-label="Clear search"
               className="text-zinc-500 hover:text-zinc-300"
             >
@@ -139,7 +160,7 @@ export function PatternBrowser({
         </div>
         <button
           type="button"
-          onClick={() => setLayerFilter(null)}
+          onClick={() => { setSelected(null); setLayerFilter(null) }}
           className={cn(
             'rounded-full px-3 py-1 text-xs transition-colors',
             layerFilter === null
@@ -153,7 +174,7 @@ export function PatternBrowser({
           <button
             key={layer}
             type="button"
-            onClick={() => setLayerFilter(layerFilter === layer ? null : layer)}
+            onClick={() => { setSelected(null); setLayerFilter(layerFilter === layer ? null : layer) }}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-colors',
               layerFilter === layer
@@ -172,7 +193,7 @@ export function PatternBrowser({
               <button
                 key={domain}
                 type="button"
-                onClick={() => setDomainFilter(domainFilter === domain ? null : domain)}
+                onClick={() => { setSelected(null); setDomainFilter(domainFilter === domain ? null : domain) }}
                 className={cn(
                   'rounded-full px-3 py-1 text-xs transition-colors',
                   domainFilter === domain
@@ -229,7 +250,7 @@ export function PatternBrowser({
         <button
           type="button"
           aria-pressed={jsonView}
-          onClick={() => setJsonView((value) => !value)}
+          onClick={() => { setSelected(null); setJsonView((value) => !value) }}
           className={cn(
             'ref-mono rounded-lg px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60',
             jsonView
@@ -237,36 +258,72 @@ export function PatternBrowser({
               : 'border border-zinc-800 text-zinc-400 hover:text-zinc-200',
           )}
         >
-          JSON
+          List JSON
         </button>
       </div>
 
+      {searching && (
+        <div className="mt-4 text-sm leading-6 text-zinc-400" role="status">
+          {waiting ? 'Looking for words…' : isError ? 'Search unavailable. Showing local text matches.' :
+            hidden ? (
+              <>
+                A filter hides this reference.{' '}
+                <button className="text-emerald-300 underline underline-offset-4"
+                  onClick={() => { setLayerFilter(null); setDomainFilter(null) }}>
+                  Clear filters and show matches
+                </button>
+              </>
+            ) : pinned ? 'Use the full ID to agree on a definition. A short suffix is a lookup hint.' :
+            reason && (
+              <>
+                {reason.search_hint && (
+                  <p><span className="text-emerald-300">Example from {first.id}</span> · {reason.search_hint}</p>
+                )}
+                {!!reason.matched_terms?.length && (
+                  <p className="text-xs">Matched words · {reason.matched_terms.join(' · ')}</p>
+                )}
+                {reason.see_also?.map(({ handle, question }) => (
+                  <p key={handle}>
+                    <span className="text-zinc-300">A different situation</span> · “{question}”{' '}
+                    <button className="text-emerald-300 underline underline-offset-4" onClick={() => selectPattern(handle)}>
+                      Compare {handle}
+                    </button>
+                  </p>
+                ))}
+              </>
+            )}
+        </div>
+      )}
       <div className="mt-8 min-w-0">
-        {jsonView ? (
-          <pre className="ref-mono overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-xs leading-5 text-zinc-400">
-            {JSON.stringify(filtered, null, 2)}
-          </pre>
+        {hidden ? null : jsonView ? (
+          <>
+            <p className="mb-3 text-sm text-zinc-400">This list contains display fields. Open a card for its original JSON.</p>
+            <pre className="ref-mono overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-xs leading-5 text-zinc-400">
+              {JSON.stringify(filtered, null, 2)}
+            </pre>
+          </>
         ) : filtered.length === 0 ? (
-          <p className="py-16 text-center text-sm text-zinc-500">
-            {query.trim() ? `No patterns match “${query.trim()}”.` : 'No patterns match these filters.'}
+          <p className="py-16 text-center text-sm text-zinc-400 [overflow-wrap:anywhere]">
+            {waiting ? 'Searching…' : pinned ? explanation ?? 'No matching ID in this selection. Ask for the original JSON and full ID.' :
+              query.trim() ? `No patterns match “${query.trim()}”.` : 'No patterns match these filters.'}
           </p>
         ) : patternView === 'cards' ? (
           <PatternCards
             groups={byLayer}
-            selectedId={selectedId}
+            selected={selected}
             arrivedIds={arrivedIds}
-            onSelect={(id) => setSelectedId((current) => (current === id ? null : id))}
+            onSelect={(id) => selectedId === id ? setSelected(null) : selectPattern(id)}
             onRef={selectPattern}
-            onClose={() => setSelectedId(null)}
+            onClose={() => setSelected(null)}
           />
         ) : (
           <PatternList
             groups={byLayer}
-            selectedId={selectedId}
+            selected={selected}
             arrivedIds={arrivedIds}
-            onSelect={setSelectedId}
+            onSelect={selectPattern}
             onRef={selectPattern}
-            onClose={() => setSelectedId(null)}
+            onClose={() => setSelected(null)}
           />
         )}
       </div>
@@ -284,14 +341,14 @@ function NewMark() {
 
 function PatternCards({
   groups,
-  selectedId,
+  selected: active,
   arrivedIds,
   onSelect,
   onRef,
   onClose,
 }: {
   groups: PatternGroups
-  selectedId: string | null
+  selected: Pattern | null
   arrivedIds: Set<string>
   onSelect: (id: string) => void
   onRef: (handle: string) => void
@@ -320,7 +377,7 @@ function PatternCards({
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {items.map((pattern) => {
-                    const selected = selectedId === pattern.id
+                    const selected = active?.hash === pattern.hash
                     return (
                       <PatternCard
                         key={pattern.id}
@@ -330,7 +387,7 @@ function PatternCards({
                         onSelect={() => onSelect(pattern.id)}
                       >
                         {selected ? (
-                          <DetailPane selectedId={selectedId} onRef={onRef} onClose={onClose} embedded />
+                          <DetailPane selectedId={pattern.hash} onRef={onRef} onClose={onClose} embedded />
                         ) : null}
                       </PatternCard>
                     )
@@ -439,19 +496,20 @@ function PatternCard({
 
 function PatternList({
   groups,
-  selectedId,
+  selected,
   arrivedIds,
   onSelect,
   onRef,
   onClose,
 }: {
   groups: PatternGroups
-  selectedId: string | null
+  selected: Pattern | null
   arrivedIds: Set<string>
   onSelect: (id: string) => void
   onRef: (handle: string) => void
   onClose: () => void
 }) {
+  const selectedId = selected?.id
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)]">
       <div className="scroll-slim min-w-0 lg:sticky lg:top-[76px] lg:h-[calc(100vh-92px)] lg:overflow-y-auto lg:pr-3">
@@ -503,7 +561,7 @@ function PatternList({
         ))}
       </div>
 
-      <DetailPane selectedId={selectedId} onRef={onRef} onClose={onClose} />
+      <DetailPane key={selected?.hash} selectedId={selected?.hash ?? null} onRef={onRef} onClose={onClose} />
     </div>
   )
 }
@@ -535,11 +593,11 @@ function DetailPane({
   }
 
   const layerColor = pattern ? LAYER_COLORS[pattern.layer] || '#71717a' : '#71717a'
-  const handle = pattern ? `${pattern.id}#${pattern.stub}` : selectedId
   const relatedPatterns = pattern?.relatedPatterns ?? []
 
-  const copyHandle = async () => {
-    await navigator.clipboard.writeText(handle)
+  const copyFullId = async () => {
+    if (!pattern) return
+    await navigator.clipboard.writeText(pattern.hash)
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }
@@ -565,13 +623,13 @@ function DetailPane({
 
       {isLoading ? (
         <p className="py-16 text-center text-sm text-zinc-500">Loading pattern…</p>
-      ) : !pattern ? (
-        <p className="py-16 text-center text-sm text-zinc-500">Pattern details are not available.</p>
+      ) : !pattern || pattern.hash !== selectedId ? (
+        <p className="py-16 text-center text-sm text-zinc-400">This exact definition is unavailable. Ask for the original card.</p>
       ) : (
         <>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 [overflow-wrap:anywhere]">
                 <h2 className="text-2xl font-medium tracking-tight text-zinc-50">{pattern.id}</h2>
                 <code className="ref-mono text-emerald-400/90">#{pattern.stub}</code>
               </div>
@@ -584,11 +642,14 @@ function DetailPane({
                   <span className="ml-3">Ring {pattern.meta.ring}: {RING_LABELS[pattern.meta.ring] || '—'}</span>
                 )}
                 {pattern.meta?.tier !== undefined && (
-                  <span className="ml-3">Tier {pattern.meta.tier}: {TIER_LABELS[pattern.meta.tier] || '—'}</span>
+                  <span className="ml-3">Design tier {pattern.meta.tier} · {TIER_LABELS[pattern.meta.tier] || '—'}</span>
                 )}
               </p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Link className="px-1 text-xs text-emerald-300 hover:underline" to={`/graph?node=${encodeURIComponent(pattern.hash)}`}>
+                View in graph
+              </Link>
               <button
                 type="button"
                 onClick={() => setShowJson((value) => !value)}
@@ -597,28 +658,32 @@ function DetailPane({
                   showJson ? 'bg-zinc-800 text-zinc-100' : 'border border-zinc-800 text-zinc-400 hover:text-zinc-200',
                 )}
               >
-                json
+                {showJson ? 'Show card' : 'Source JSON'}
               </button>
               <button
                 type="button"
-                onClick={copyHandle}
+                onClick={copyFullId}
+                title={pattern.hash}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? 'Copied' : handle}
+                {copied ? 'Copied' : 'Copy full ID'}
               </button>
             </div>
           </div>
 
           {showJson ? (
-            <pre className="ref-mono mt-6 overflow-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4 text-xs leading-5 text-zinc-400">
-              {JSON.stringify(pattern, null, 2)}
-            </pre>
+            <PatternSource fullId={pattern.hash} />
           ) : (
             <>
-              <p className="mt-5 text-base leading-7 text-zinc-300">
-                <ParsedText text={pattern.gloss} onPatternClick={onRef} />
-              </p>
+              {pattern.gloss && (
+                <p className="mt-5 text-base leading-7 text-zinc-300">
+                  <ParsedText text={pattern.gloss} onPatternClick={onRef} />
+                </p>
+              )}
+              <div className="mt-4">
+                <DefinitionCoverage fullId={pattern.hash} onRef={onRef} />
+              </div>
 
               {pattern.mechanism && (
                 <DetailSection label="Mechanism">
@@ -656,7 +721,7 @@ function DetailPane({
                       <button
                         key={related.id}
                         type="button"
-                        onClick={() => onRef(related.id)}
+                        onClick={() => onRef(related.handle)}
                         className="ref-mono rounded-md bg-white/[0.04] px-2 py-1 text-xs text-zinc-300 transition-colors hover:bg-white/[0.08] hover:text-zinc-100"
                       >
                         {related.id}

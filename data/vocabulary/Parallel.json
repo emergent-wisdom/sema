@@ -7,23 +7,30 @@
     "ring": 0,
     "supersedes": [
       "sema:Parallel#mh:SHA-256:6272e213685ff8b1c909c783ae0859f93c55d3423c4278661a4b601ddf07d7a3",
-      "sema:Parallel#mh:SHA-256:e799c1986d62c4a052090842aabe144193587f8a4d8dd23617d027b2e9b85098"
+      "sema:Parallel#mh:SHA-256:e799c1986d62c4a052090842aabe144193587f8a4d8dd23617d027b2e9b85098",
+      "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "situations": [
+      "Laundry and dishwasher can both run, and it doesn't matter which finishes first.",
+      "Several tool calls are in flight, and any of them may return first.",
+      "The code works only when the first thread happens to finish before the second."
     ]
   },
-  "sema_id": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-  "sema_ref": "Parallel#d58d",
-  "sema_stub": "d58d",
+  "sema_id": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+  "sema_ref": "Parallel#b1b0",
+  "sema_stub": "b1b0",
   "data_schema": {
     "type": "object",
     "description": "A parallel topology \u2014 independent branches executed concurrently with a join point.",
     "properties": {
       "branches": {
         "type": "array",
-        "description": "Independent execution branches"
+        "description": "Independent execution branches",
+        "minItems": 2
       },
       "join_semantics": {
         "type": "string",
@@ -40,12 +47,12 @@
     ]
   },
   "invariants": [
-    "No result may depend on the order branches were entered or completed. A branch set with an order requirement is a {{chain}}.",
-    "Each declared branch is attempted. How outcomes combine is `join_semantics` and varies."
+    "Every permitted branch order must satisfy the declared result contract. Do not rely on a specific branch running or finishing first. Use a {{chain}} when a particular sequence is required.",
+    "Each declared branch is attempted, unless the declared join has already settled and the skipped branch is reported. How outcomes combine is `join_semantics` and varies."
   ],
   "dependencies": {
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb"
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f"
     }
   },
   "sema_layer": "Infrastructure",

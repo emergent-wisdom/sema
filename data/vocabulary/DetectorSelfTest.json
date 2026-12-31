@@ -1,10 +1,11 @@
 {
   "handle": "DetectorSelfTest",
   "gloss": "Test the detectors that guard a process, so their silence is not mistaken for health",
-  "mechanism": "On a stated schedule, known faults are injected or replayed, and each {{monitor}} or check that guards a process is confirmed to catch them. A detector that misses a known fault is marked failed and repaired before the process relies on it again.",
+  "mechanism": "On a stated schedule, known faults are injected or replayed, and each {{monitor}} or check that guards a process is confirmed to catch them. A detector that misses a known fault is marked failed. The process relies on it again only after repair and a passing retest.",
   "invariants": [
     "Each detector is tested with a known fault on a stated schedule.",
-    "A detector that misses a known fault is marked failed and is not relied on until it is repaired."
+    "A catch counts only when the response is attributable to the known fault. A detector that fires the same way under the same test conditions without the fault counts as a miss.",
+    "A detector that misses a known fault is marked failed and is not relied on until it is repaired and catches that fault on retest."
   ],
   "failure_modes": [
     "Silent monitor: a detector stops firing and its silence is read as health.",
@@ -24,14 +25,22 @@
       "AbsenceEvidence"
     ],
     "minted": "2026-10-05T22:01:01+02:00",
-    "caution": "Injected or replayed faults can fire the real responses their detectors drive \u2014 keep test faults tagged and isolated from live state."
+    "caution": "Injected or replayed faults can fire the real responses their detectors drive \u2014 keep test faults tagged and isolated from live state.",
+    "supersedes": [
+      "sema:DetectorSelfTest#mh:SHA-256:8d48b9e7f6dbfc6ea93f0de86259339a64d1ad994089f2ff5d8642b1d2cc842a"
+    ],
+    "situations": [
+      "The smoke alarm has been quiet for years, but would it actually go off?",
+      "Planted errors would show whether the agent's guardrail still catches bad outputs.",
+      "No alerts all month turned out to mean the monitoring was broken."
+    ]
   },
-  "sema_id": "sema:DetectorSelfTest#mh:SHA-256:8d48b9e7f6dbfc6ea93f0de86259339a64d1ad994089f2ff5d8642b1d2cc842a",
-  "sema_ref": "DetectorSelfTest#8d48",
-  "sema_stub": "8d48",
+  "sema_id": "sema:DetectorSelfTest#mh:SHA-256:f2d6349dd08cb34d833a77f03c5f59a11697453c5fc2f7df9596939b4be8d687",
+  "sema_ref": "DetectorSelfTest#f2d6",
+  "sema_stub": "f2d6",
   "dependencies": {
     "references": {
-      "monitor": "sema:Monitor#mh:SHA-256:d31621c43589a14a237d53b3ff53c360b841cea6fe8fa8b7dc90724a686fcf8f"
+      "monitor": "sema:Monitor#mh:SHA-256:7e452ace5c8ff509afc2b26d526f810188839aa02da719af890a288199db147a"
     }
   },
   "sema_layer": "Infrastructure",

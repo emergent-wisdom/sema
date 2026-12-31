@@ -13,14 +13,16 @@
       },
       "version": {
         "type": "string",
-        "description": "Semantic version (e.g., '1.0.0')"
+        "description": "Version label in the scheme used by this protocol"
       },
       "rules": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
-        "description": "List of rules defining the protocol"
+        "description": "List of rules defining the protocol",
+        "minItems": 1
       },
       "formats": {
         "type": "object",
@@ -29,7 +31,7 @@
     }
   },
   "mechanism": "A marker interface. A pattern implementing 'Protocol' MUST state a rule set governing an exchange, and the exchange MUST hold between two or more parties \u2014 a procedure a single party runs against itself is a method, not a protocol. Formats, versioning and degree of formality are implementer concerns: HTTP pins all three, a ceremonial protocol pins none.",
-  "gloss": "Communication standard",
+  "gloss": "Rules for an exchange between parties",
   "failure_modes": [
     "Version Drift: Agents attempting to communicate with incompatible protocol versions.",
     "Ambiguous Spec: Rules that allow for multiple valid interpretations."
@@ -42,19 +44,25 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:Protocol#mh:SHA-256:e53765fe6abfb95285f1b698b11cc01ab3f7e1d8f82f57186f60127d92c564db"
+      "sema:Protocol#mh:SHA-256:e53765fe6abfb95285f1b698b11cc01ab3f7e1d8f82f57186f60127d92c564db",
+      "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46"
     ],
     "related": [
-      "Disputelift#b515"
+      "Disputelift"
+    ],
+    "situations": [
+      "Two offices keep talking past each other because nobody agreed who replies first.",
+      "Agents from different vendors need shared conventions for requests, replies and errors.",
+      "One side upgraded its handshake, and the other no longer understands it."
     ]
   },
   "invariants": [
     "Rule set: an implementer must state the rules that govern the exchange.",
     "Inter-party: the exchange must hold between two or more parties."
   ],
-  "sema_id": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-  "sema_ref": "Protocol#f583",
-  "sema_stub": "f583",
+  "sema_id": "sema:Protocol#mh:SHA-256:72834743af4c07716e66fb33972faee477f3cf888b816e73fb673709a0d9d76e",
+  "sema_ref": "Protocol#7283",
+  "sema_stub": "7283",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

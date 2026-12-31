@@ -1,10 +1,10 @@
 {
   "handle": "Spiralback",
   "gloss": "Return to an earlier idea naming what is new since the last visit, or record the return as a repetition",
-  "mechanism": "When an earlier idea is revisited, the return names the tool, knowledge or question that is new since the previous visit and what it changes in the reading. A return that names nothing new is recorded as a repetition, the counterpart for ideas of a {{loop}} iteration that leaves its state unchanged.",
+  "mechanism": "When revisiting an idea, name the tool, knowledge or question that is new since the previous visit and explain its effect on the reading. Record a return with no new input as repetition. A {{loop}} can schedule the visits.",
   "invariants": [
-    "Each return names what is new since the previous visit, or states that nothing is new.",
-    "A return that names nothing new is recorded as a repetition."
+    "On each return, name what is new since the previous visit and its effect on the reading, including no effect, or state that nothing is new. If comparison is impossible, say so.",
+    "Record repetition when the comparison establishes that there was no new input. Leave an unknown comparison open."
   ],
   "failure_modes": [
     "Echo loop: an idea is revisited again and again with nothing new.",
@@ -21,14 +21,22 @@
       "Revisance",
       "Askwiden"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Spiralback#mh:SHA-256:f9b7d63ffeecdc7a9ba56ae26022bab1b40cffc08b7bb2be2e03b31423eb1e10"
+    ],
+    "situations": [
+      "I'm rereading this book ten years later, and what do I bring that's different?",
+      "An agent reopens an old hypothesis and should say whether any fresh evidence prompted it.",
+      "We discuss this same idea every month, and nothing about it ever changes."
+    ]
   },
-  "sema_id": "sema:Spiralback#mh:SHA-256:f9b7d63ffeecdc7a9ba56ae26022bab1b40cffc08b7bb2be2e03b31423eb1e10",
-  "sema_ref": "Spiralback#f9b7",
-  "sema_stub": "f9b7",
+  "sema_id": "sema:Spiralback#mh:SHA-256:8443f32a4b874c65960b5c57a3a8f0039906711afa0240cee032a31133343a8a",
+  "sema_ref": "Spiralback#8443",
+  "sema_stub": "8443",
   "dependencies": {
     "references": {
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603"
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553"
     }
   },
   "sema_layer": "Mind",

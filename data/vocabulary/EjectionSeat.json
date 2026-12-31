@@ -1,16 +1,17 @@
 {
   "handle": "EjectionSeat",
-  "mechanism": "Hardware-interrupt style kill switch allowing human to force-terminate agent swarm regardless of internal consensus state. Operates outside agent communication layer - cannot be blocked, negotiated, or delayed by agents. Implementation: dedicated signal channel (not shared with agent traffic), cryptographic operator key required, cascading shutdown propagates to all connected agents. Three modes: PAUSE (freeze state, resume possible), TERMINATE (graceful shutdown with state dump), EMERGENCY (immediate halt, no cleanup). Agents MUST implement receiver - non-compliance detectable via heartbeat absence. It overrides standard protocols to force a shutdown, triggering best-effort {{compensate}} logic where possible.",
-  "gloss": "Hardware-interrupt kill switch",
+  "mechanism": "An authorized operator sends a stop {{signal}} over an independent channel. The stop path reaches every target in the declared scope, outside agent control. Stop modes may differ in recovery and preservation of work. Attempt {{compensate}} only where compatible with stopping.",
+  "gloss": "Independent emergency stop under human control",
   "failure_modes": [
     "False Positive: operator kills a healthy system during a critical transaction.",
     "Silent unavailability: the channel, key, or operator is absent when the seat is needed, and nothing said so in advance.",
-    "Receiver not implemented: an agent never wired the handler, so cascading shutdown stops at it. Detectable via heartbeat absence, which is a different signal from acknowledgement."
+    "A missing receiver or disconnected target leaves part of the scope running."
   ],
   "invariants": [
-    "Unblockable: the kill {{signal}} bypasses all agent logic and negotiation.",
+    "An authenticated stop {{signal}} bypasses agent approval and execution logic.",
     "Readiness is testable without activation, and the last test is recorded.",
-    "Halts rather than preserves: stopping is guaranteed, in-flight work is not. {{compensate}} is best-effort."
+    "Activation must halt execution for every in-scope target. Preservation and {{compensate}} are best effort.",
+    "Neither a stopped target nor a replacement may resume the work until an authorized operator releases the stop."
   ],
   "_meta": {
     "tier": 1,
@@ -20,21 +21,27 @@
       "sema:EjectionSeat#mh:SHA-256:ef8d130d2b83256b01c3544548b56b475a70ff53fde619bd091587f628a2eb77",
       "sema:EjectionSeat#mh:SHA-256:e8361ca7c2ffb506b32cd36f16addc253ecbc51350f98b983db9c122bb51f106",
       "sema:EjectionSeat#mh:SHA-256:a164bf13e2782b724df3bfd0f3a53c11933d0881a4c1ff0cbef9fd738a871ba4",
-      "sema:EjectionSeat#mh:SHA-256:1f37d50620e134a8db931872b20fc7e112a087df7ab21f479ed104ece4efe6c5"
+      "sema:EjectionSeat#mh:SHA-256:1f37d50620e134a8db931872b20fc7e112a087df7ab21f479ed104ece4efe6c5",
+      "sema:EjectionSeat#mh:SHA-256:a9d5ef5e3e70e5e4732543c2732e312f1efbd881a991b1521594e3b66257a8cb"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
-    "caution": "Unblockable by design \u2014 anyone holding the operator key can halt the whole swarm over its consensus, so scope, audit and protect that key."
+    "caution": "Operator control can halt every target in scope. Protect and audit that authority, test readiness and confirm the actual stop at every target.",
+    "situations": [
+      "Where is the big red button that stops this machine if its controls freeze?",
+      "A runaway agent ignores shutdown requests, and we need a kill switch it cannot block.",
+      "The emergency stop had never been tested, and one disconnected worker kept running."
+    ]
   },
-  "sema_id": "sema:EjectionSeat#mh:SHA-256:a9d5ef5e3e70e5e4732543c2732e312f1efbd881a991b1521594e3b66257a8cb",
-  "sema_ref": "EjectionSeat#a9d5",
-  "sema_stub": "a9d5",
+  "sema_id": "sema:EjectionSeat#mh:SHA-256:a21e5231a7e48a4bc784ab9425c5787de9314f8bc7725137bb7984d94e8aa767",
+  "sema_ref": "EjectionSeat#a21e",
+  "sema_stub": "a21e",
   "dependencies": {
     "references": {
-      "compensate": "sema:Compensate#mh:SHA-256:4b87623f38564fcc95b87d2cbf5df2f5ff41ef27e617ccafd76c7b7896b144e7",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
   "sema_layer": "Society",

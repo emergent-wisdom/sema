@@ -22,7 +22,7 @@
       },
       "resource": {
         "type": "string",
-        "description": "What artifact can be accessed"
+        "description": "What artifact can be accessed. If the action needs an artifact and none is named, none is authorised."
       },
       "granted_at": {
         "type": "string",
@@ -45,27 +45,33 @@
       "sema:Permission#mh:SHA-256:7f7d69e56a0b6bd65577a7fd6e8602f5bb694a647b3493a55823de851a32676f",
       "sema:Permission#mh:SHA-256:4ee0362513125ffdfa6589c4848eb078ac9906acf26057520e000fc070c8cf6d",
       "sema:Permission#mh:SHA-256:f3470b4ff692d65cb74a12a52b69caffdf008e55e1ef0062a9927c6b72877005",
-      "sema:Permission#mh:SHA-256:9c2fc31f5e31473c03834463095e4390750f7fda11f5a1aed2502f855a65dbcf"
+      "sema:Permission#mh:SHA-256:9c2fc31f5e31473c03834463095e4390750f7fda11f5a1aed2502f855a65dbcf",
+      "sema:Permission#mh:SHA-256:dd1d6ae125fa009be9d6fdbf2e036ba382ecf69407f780068cbde55318108b23"
     ],
     "path": [
       "Infrastructure",
       "Data Structures"
     ],
     "related": [
-      "Consentrenew#9da5",
-      "Mandatune#7d34"
+      "Consentrenew",
+      "Mandatune"
+    ],
+    "situations": [
+      "The babysitter may use the car this week, but only for school pickup.",
+      "I can read this calendar. Who authorized me to delete its events?",
+      "A contractor's access still works months after the project ended."
     ]
   },
   "invariants": [
-    "Authorises only what it names: the {{agent}}, and the {{act}} or {{artifact}} identified."
+    "Authorises only what it names: the {{agent}}, and the {{act}} or {{artifact}} identified. Any limit stated in the grant, such as purpose or expiry, also binds."
   ],
-  "sema_id": "sema:Permission#mh:SHA-256:dd1d6ae125fa009be9d6fdbf2e036ba382ecf69407f780068cbde55318108b23",
-  "sema_ref": "Permission#dd1d",
-  "sema_stub": "dd1d",
+  "sema_id": "sema:Permission#mh:SHA-256:8bfca3f1c69d04a05e382b36d5e56de2ac272618f4aece5f50dc7fe10a03973d",
+  "sema_ref": "Permission#8bfc",
+  "sema_stub": "8bfc",
   "dependencies": {
     "references": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
       "artifact": "sema:Artifact#mh:SHA-256:b533ad2674ec00c5e9a5f1e3920f1097e2bc1eea7263f89e8f46563fa319a0ee"
     }
   },

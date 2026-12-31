@@ -1,15 +1,15 @@
 {
   "handle": "AbsenceEvidence",
   "gloss": "Finding nothing counts against something's presence only as far as the search would have found it",
-  "mechanism": "A search, test, check or observation looks for something and finds nothing. That finding counts against the thing's presence only as far as the search would have detected it had it been there, which depends on whether the search's method, coverage and sensitivity reach the place, form and size the thing would take. Disabled logging, tests that never run the path in question, or a literature search in the wrong venues leave the question open however long they run, while a search shown to catch known instances makes its silence evidence. When a {{check}} reports a search that found nothing, Falsified needs that detection capability; without it the outcome is Unknown.",
+  "mechanism": "A search, test or observation finds nothing. Count this against presence only to the extent that the method would have detected the thing sought. When a {{check}} reports the finding, Falsified requires that capability. Otherwise the outcome is Unknown.",
   "invariants": [
     "A search for a specified thing has found nothing.",
-    "The finding counts against the thing's presence no further than the search's capability to detect it, in the place, form and size the thing would take."
+    "The finding counts against the thing's presence no further than the search's capability to detect it, in the place, time, form and size in which the thing would appear."
   ],
   "failure_modes": [
     "Silence read as absence: a search that could not have detected the thing is reported as showing that it is not there.",
     "Absence never credited: a search known to catch the thing finds nothing, and the finding is still treated as showing nothing.",
-    "Reach assumed: a search's detection capability is taken for granted rather than established for this place, form and size, by coverage analysis or by testing on known instances."
+    "A search is assumed to reach the relevant place, time, form and size without evidence from coverage or known instances."
   ],
   "_meta": {
     "path": [
@@ -24,14 +24,22 @@
       "NegativeProof",
       "ConfirmationBlock"
     ],
-    "minted": "2026-10-06T21:57:08+02:00"
+    "minted": "2026-10-06T21:57:08+02:00",
+    "supersedes": [
+      "sema:AbsenceEvidence#mh:SHA-256:10a326360c0d446055ab9a061e45c822d43cf11ce8d6247cd63b6148844b378c"
+    ],
+    "situations": [
+      "The search found nothing. Was it thorough enough to rule this out?",
+      "The scanner reported no malware, but can it even detect this kind?",
+      "The team took an empty log as proof even though logging was off."
+    ]
   },
-  "sema_id": "sema:AbsenceEvidence#mh:SHA-256:10a326360c0d446055ab9a061e45c822d43cf11ce8d6247cd63b6148844b378c",
-  "sema_ref": "AbsenceEvidence#10a3",
-  "sema_stub": "10a3",
+  "sema_id": "sema:AbsenceEvidence#mh:SHA-256:5194280ad09420290360b46c86e3b4ec17ca3d6ec1a2716a29b409cd8b862ad1",
+  "sema_ref": "AbsenceEvidence#5194",
+  "sema_stub": "5194",
   "dependencies": {
     "references": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89"
     }
   },
   "sema_layer": "Mind",

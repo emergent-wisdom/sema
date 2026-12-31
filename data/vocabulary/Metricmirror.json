@@ -4,7 +4,7 @@
   "mechanism": "When a {{metric}} is used to judge work, it is reviewed on a stated schedule for two things: behaviour that has shifted to raise the measure without serving the goal, and valuable activity the measure does not count. Findings are recorded with the metric.",
   "invariants": [
     "The metric is reviewed on a stated schedule.",
-    "Each review records observed gaming and valuable activity the metric misses."
+    "Each review names the goal the metric is meant to serve and examines evidence beyond the metric's own readings. It records what it found about gaming and about valuable activity the metric misses, including when it found none."
   ],
   "failure_modes": [
     "Goodhart drift: work optimises the measure, not the goal.",
@@ -19,13 +19,21 @@
     "tier": 2,
     "related": [
       "Doubleloop",
-      "NormativeJudge#684f"
+      "NormativeJudge"
     ],
-    "minted": "2026-10-05T21:54:54+02:00"
+    "minted": "2026-10-05T21:54:54+02:00",
+    "supersedes": [
+      "sema:Metricmirror#mh:SHA-256:c7c504c58ce43ef3d00812f6045e370a54a168b64289cfd21d08981e5de8c633"
+    ],
+    "situations": [
+      "My step counter has me pacing the hallway while I skip swimming, which it ignores.",
+      "Has our agent's reward signal changed what it does without improving real results?",
+      "Call times dropped, but staff now hang up early and patient help goes unrecorded."
+    ]
   },
-  "sema_id": "sema:Metricmirror#mh:SHA-256:c7c504c58ce43ef3d00812f6045e370a54a168b64289cfd21d08981e5de8c633",
-  "sema_ref": "Metricmirror#c7c5",
-  "sema_stub": "c7c5",
+  "sema_id": "sema:Metricmirror#mh:SHA-256:7767d00b7e526f87c8e88e529e0b876f700903e944814d3ad14cd56ed4a4dbd5",
+  "sema_ref": "Metricmirror#7767",
+  "sema_stub": "7767",
   "dependencies": {
     "references": {
       "metric": "sema:Metric#mh:SHA-256:aa990383741b05e3b798abc7518d9e65c0cc7832b345d4cfed48714ef2501230"

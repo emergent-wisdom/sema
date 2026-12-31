@@ -3,8 +3,8 @@
   "gloss": "Small losses in supporting practices progressively weaken the capabilities that depend on them",
   "mechanism": "Repeated omissions, forgotten skills or deteriorating support reduce the reliability of basic practices, and more advanced activity continues for a time while its dependable conditions erode as the losses accumulate. The practice must still support the capability: a practice retired because a reliable replacement removed the dependency is not an instance.",
   "invariants": [
-    "A supporting practice deteriorates over the interval considered.",
-    "A capability depends on that practice and weakens as it deteriorates."
+    "A supporting practice deteriorates through losses that accumulate over the interval considered.",
+    "A capability still depends on that practice and becomes less dependable as it deteriorates, even if its results have not yet failed."
   ],
   "failure_modes": [
     "Success read as soundness: a few successful advanced performances are taken to show intact foundations.",
@@ -21,11 +21,19 @@
       "Leapdebt",
       "Decay"
     ],
-    "minted": "2026-10-05T22:27:58+00:00"
+    "minted": "2026-10-05T22:27:58+00:00",
+    "supersedes": [
+      "sema:Foundationfray#mh:SHA-256:4f698724ecb7fda74fe7b123b3aabd757c1dff93254e8701054bf04e70a22257"
+    ],
+    "situations": [
+      "The orchestra still performs well, but fewer players practise scales each month.",
+      "Agents keep passing tasks while routine memory cleanup and calibration are skipped more often.",
+      "Recent successes convinced us the basics were fine, although maintenance had been slipping for years."
+    ]
   },
-  "sema_id": "sema:Foundationfray#mh:SHA-256:4f698724ecb7fda74fe7b123b3aabd757c1dff93254e8701054bf04e70a22257",
-  "sema_ref": "Foundationfray#4f69",
-  "sema_stub": "4f69",
+  "sema_id": "sema:Foundationfray#mh:SHA-256:e4e034bd8c69a48a1bc46079dd91c61b810898e4b723a4c167426d5bacb9783e",
+  "sema_ref": "Foundationfray#e4e0",
+  "sema_stub": "e4e0",
   "sema_layer": "Mind",
   "sema_category": "Dynamics"
 }

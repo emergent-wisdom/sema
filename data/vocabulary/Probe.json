@@ -1,6 +1,6 @@
 {
   "handle": "Probe",
-  "mechanism": "An active query that returns verifiable information about system or environment state. Unlike passive observation, a Probe interacts with its target to extract ground truth. It is the primitive mechanism for verification. Probes have cost (resources to execute) and latency (time to return). Stateful probes execute in a {{sandbox}} to prevent production impact.",
+  "mechanism": "Actively query an addressable target for verifiable information about its state. Enclose state-changing trials in a {{sandbox}}.",
   "gloss": "Active verification query",
   "failure_modes": [
     "Observer Effect: Probe changes the state it measures.",
@@ -11,38 +11,38 @@
     "Proxy Failure: Passing the quiz does not guarantee performance on the job."
   ],
   "invariants": [
-    "Reflects the target's state at the instant of the query, not when the result is read.",
-    "Repeatability: the same probe on unchanged state returns the same result.",
+    "A successful reading reflects the target state at query time.",
+    "Apply the same stated measurement procedure and repeatability criterion on an unchanged target.",
     "Completes within `timeout_ms`.",
     "A probe that perturbs its target runs in a {{sandbox}}."
   ],
   "preconditions": [
     "Response timeout defined",
-    "Target agent addressable"
+    "The target is addressable."
   ],
   "postconditions": [
-    "No side effects on production target",
+    "Leave the measured production state unchanged.",
     "Probe cost paid",
-    "Target capability verified OR timeout"
+    "Return a reading, an explicit failure or a timeout."
   ],
   "parameters": [
     {
       "name": "difficulty",
       "type": "Int",
-      "range": "[1-5]",
-      "description": "Complexity of the verification challenge (1 = trivial, 5 = hard)"
+      "range": "[1, 5]",
+      "description": "For challenge probes, complexity from 1 (trivial) to 5 (hard)."
     },
     {
       "name": "timeout_ms",
       "type": "Int",
-      "range": "[100, 30000]",
+      "range": "[1, \u221e)",
       "description": "Maximum milliseconds to wait for probe response"
     },
     {
       "name": "verification_mode",
       "type": "Enum",
       "range": "{StaticVector, Procedural, Sandbox, StakedReport}",
-      "description": "Method used to verify probe response"
+      "description": "Optional method for challenge-response probes."
     }
   ],
   "_meta": {
@@ -50,19 +50,25 @@
     "ring": 0,
     "supersedes": [
       "sema:Probe#mh:SHA-256:9f2bf351c42ae5107e43cced5947ba813d8c1f7bc9f469a2551cbc0425637dfa",
-      "sema:Probe#mh:SHA-256:5392242c37d0e87c203a1cfdfd6a4f15e2e8eed3bd8c7a22db63e07ce48939d8"
+      "sema:Probe#mh:SHA-256:5392242c37d0e87c203a1cfdfd6a4f15e2e8eed3bd8c7a22db63e07ce48939d8",
+      "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224"
     ],
     "path": [
       "Infrastructure",
       "Primitives"
+    ],
+    "situations": [
+      "Is the server actually up right now, or just listed as running?",
+      "An agent sends a small test request to learn whether the tool really responds.",
+      "Testing the valve to see its condition accidentally opened it in production."
     ]
   },
-  "sema_id": "sema:Probe#mh:SHA-256:2bb8a26d43ba0b1975fe2ce4051cfb219a9507140f12e72b819265f4ef98f224",
-  "sema_ref": "Probe#2bb8",
-  "sema_stub": "2bb8",
+  "sema_id": "sema:Probe#mh:SHA-256:98b0b45127b50cbec744beb468570b286ac2429429b426e6f7c0e8d19da5267a",
+  "sema_ref": "Probe#98b0",
+  "sema_stub": "98b0",
   "dependencies": {
     "references": {
-      "sandbox": "sema:Sandbox#mh:SHA-256:7106e315b4bf7c5bd418fbab5c18e54be940367f77b8bde4756d1cb95beaa16b"
+      "sandbox": "sema:Sandbox#mh:SHA-256:87f0789db3467911725c5c7249f49b28f16946dcf43a7be17b9420f441a7cb10"
     }
   },
   "sema_layer": "Infrastructure",

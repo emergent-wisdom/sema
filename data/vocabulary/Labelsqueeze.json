@@ -18,18 +18,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Category#d2db",
-      "OntologyAdapt#a541"
+      "Category",
+      "OntologyAdapt"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Labelsqueeze#mh:SHA-256:5363fd96234c9745a73f11e01c75c07f119428b593daffaf617233a817607ac0"
+    ],
+    "situations": [
+      "This book is both memoir and cookbook, but the shelf system allows one place.",
+      "A support ticket involves billing and security, yet the router must pick one team.",
+      "The complaint was filed as a delay, and its safety aspect simply disappeared."
+    ]
   },
-  "sema_id": "sema:Labelsqueeze#mh:SHA-256:5363fd96234c9745a73f11e01c75c07f119428b593daffaf617233a817607ac0",
-  "sema_ref": "Labelsqueeze#5363",
-  "sema_stub": "5363",
+  "sema_id": "sema:Labelsqueeze#mh:SHA-256:3ffc1035057957c325b7cdd474290a6894e872ac6f171dc7c0df49bd272318b6",
+  "sema_ref": "Labelsqueeze#3ffc",
+  "sema_stub": "3ffc",
   "dependencies": {
     "references": {
-      "mece": "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78",
-      "route": "sema:Route#mh:SHA-256:186c9df2396591a9a71b80e50f3c323e5e0df6ddf64b6552435a0d555b6dbc85"
+      "mece": "sema:MECE#mh:SHA-256:df36ded9a936be73e19bbaf2e40257580300d447bfe661cdded206bc39eaad1d",
+      "route": "sema:Route#mh:SHA-256:28458215996f29a944a169f1ec81dab4dcb626f1f96bd729b0880d885101944d"
     }
   },
   "sema_layer": "Mind",

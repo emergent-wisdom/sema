@@ -1,11 +1,11 @@
 {
   "handle": "Mosaicmap",
   "gloss": "Map an understanding a group holds together but no member holds whole",
-  "mechanism": "A group's shared understanding is mapped by recording which member holds which part, how the parts connect, and which questions need several members to answer. Unlike a {{holographic_shard}}, where each part carries the whole goal, here no member holds the whole, so the map is the only account of it and is kept current.",
+  "mechanism": "Map a group\u2019s distributed understanding when no member holds the whole. Record who knows each part, how the parts connect and which questions need several members. A {{holographic_shard}} may separately carry a shared goal summary.",
   "invariants": [
-    "Each part is attributed to the members who hold it.",
+    "Record the current holders of each part and how the parts connect. Mark a part with no remaining holder as a gap.",
     "Questions that need several members are listed with the members they need.",
-    "The map is updated when a member who holds a part leaves."
+    "Update the holders, gaps and affected questions when a member leaves, stops holding a part or takes one up."
   ],
   "failure_modes": [
     "Single point of knowing: a part held by one member is lost when that member leaves.",
@@ -24,15 +24,21 @@
     ],
     "minted": "2026-10-05T21:48:40+02:00",
     "supersedes": [
-      "sema:Mosaicmap#mh:SHA-256:c51dc7e9da06f179541c49bfc2c8726922a6a72b871ad123ba832af7704d3a9d"
+      "sema:Mosaicmap#mh:SHA-256:c51dc7e9da06f179541c49bfc2c8726922a6a72b871ad123ba832af7704d3a9d",
+      "sema:Mosaicmap#mh:SHA-256:4cffed015df58ad88627242ff08b236ad4674616b58fec502f865221a9704104"
+    ],
+    "situations": [
+      "Each sibling knows part of our father's medical history, but none knows it all.",
+      "Which agents have to be consulted together to explain how this whole system works?",
+      "The only engineer who understood billing just quit, leaving questions we can't answer."
     ]
   },
-  "sema_id": "sema:Mosaicmap#mh:SHA-256:4cffed015df58ad88627242ff08b236ad4674616b58fec502f865221a9704104",
-  "sema_ref": "Mosaicmap#4cff",
-  "sema_stub": "4cff",
+  "sema_id": "sema:Mosaicmap#mh:SHA-256:57a20490169b23c7a7c08730fa256f8cc2c5ac4ccd1633d2bd3460747de84a46",
+  "sema_ref": "Mosaicmap#57a2",
+  "sema_stub": "57a2",
   "dependencies": {
     "references": {
-      "holographic_shard": "sema:HolographicShard#mh:SHA-256:7ac933aea2cb1885dd4cb1e92765c4bb5a1c97f44c3706abe106e6c2e6d0e4c2"
+      "holographic_shard": "sema:HolographicShard#mh:SHA-256:6dbf630c72911eed5fe15de65cd2c4a3b5f2288745ad69e2216ea329d5e0ae3a"
     }
   },
   "sema_layer": "Society",

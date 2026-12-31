@@ -24,7 +24,12 @@
       "Echohollow",
       "Metricmirror"
     ],
-    "minted": "2026-10-05T22:09:36+00:00"
+    "minted": "2026-10-05T22:09:36+00:00",
+    "situations": [
+      "We still hold the weekly family dinner, but it hardly brings us closer anymore.",
+      "The agent keeps producing daily reports that inform fewer and fewer decisions.",
+      "Attendance and output look healthy, so nobody asks whether the programme still helps anyone."
+    ]
   },
   "sema_id": "sema:Meaningthin#mh:SHA-256:8366efb557de67da882c0febf98bc198ad9a3cc830dfd0bcf9f5658740040407",
   "sema_ref": "Meaningthin#8366",

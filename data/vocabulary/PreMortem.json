@@ -13,7 +13,7 @@
     "A contemplated course is identified."
   ],
   "postconditions": [
-    "Course-linked causal failure scenarios, or an explicit none-found result, recorded."
+    "Record the unwanted outcome considered with either course-linked causal failure scenarios or an explicit none-found result limited to that outcome."
   ],
   "_meta": {
     "tier": 1,
@@ -21,16 +21,22 @@
     "supersedes": [
       "sema:PreMortem#mh:SHA-256:f69d7ea1811d52c879c9d45e5546796ca328f8806e322fe42bd3ae2ebfc9dea5",
       "sema:PreMortem#mh:SHA-256:6cc4fa30402760c632af25ea100c15fa3b0191b6a3beae343b84a8162d1123e2",
-      "sema:PreMortem#mh:SHA-256:4c7fe58aa4f9a9e7a319d8eb3ca56e449a390d6b0fa574b258f9cf7a32ef138e"
+      "sema:PreMortem#mh:SHA-256:4c7fe58aa4f9a9e7a319d8eb3ca56e449a390d6b0fa574b258f9cf7a32ef138e",
+      "sema:PreMortem#mh:SHA-256:e4c24813f33aa41fdb183e380d05707fe1fd813c46b4127602449a8988f47964"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Imagine the wedding went badly wrong, what would have caused it?",
+      "Before launch, the team assumes the rollout already failed and explains why.",
+      "Our list of risks was generic doom, unrelated to this actual project."
     ]
   },
-  "sema_id": "sema:PreMortem#mh:SHA-256:e4c24813f33aa41fdb183e380d05707fe1fd813c46b4127602449a8988f47964",
-  "sema_ref": "PreMortem#e4c2",
-  "sema_stub": "e4c2",
+  "sema_id": "sema:PreMortem#mh:SHA-256:a025b53000083328d2aa0f658a5c293df6b4a1cf0df8a402967a2943a220667d",
+  "sema_ref": "PreMortem#a025",
+  "sema_stub": "a025",
   "sema_layer": "Mind",
   "sema_category": "Strategy"
 }

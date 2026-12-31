@@ -1,9 +1,9 @@
 {
   "handle": "OathBind",
-  "mechanism": "An automated binding mechanism where an {{actor}} cryptographically commits to a {{rule_set}}. This creates a self-enforcing constraint where deviation triggers an automatic penalty (defined in the rules) via {{spot_audit}}.",
+  "mechanism": "An {{actor}} signs a fixed {{rule_set}} specifying deviations, corresponding penalties and any dispute procedure. An audit such as {{spot_audit}} can supply evidence. Apply a penalty only when the signed enforcement conditions are met.",
   "gloss": "Pre-commitment to penalties",
   "invariants": [
-    "Penalty execution requires cryptographic evidence of the deviation.",
+    "A penalty requires cryptographic evidence of the deviation and stays within what the signed {{rule_set}} assigns to it.",
     "Immutability: rules cannot be changed after signing."
   ],
   "_meta": {
@@ -14,16 +14,22 @@
       "sema:OathBind#mh:SHA-256:fc9cec2803eb8062d0f7ea99212c62c8a19bb3455b7dd176a7df8c0a78c80036",
       "sema:OathBind#mh:SHA-256:d4e580b1ff7ae2fdb55c4b99a970de1d506e5ec515d29c1d33a3d565e10b6509",
       "sema:OathBind#mh:SHA-256:e5ab61d18a73e5037f5a412f2d99de3e870ee0b28195c6154741a9e620926b0e",
-      "sema:OathBind#mh:SHA-256:7bc93d8ea77a477a8b124b671425a99ee2d7fccebe7bad87f5397e3ba5af888c"
+      "sema:OathBind#mh:SHA-256:7bc93d8ea77a477a8b124b671425a99ee2d7fccebe7bad87f5397e3ba5af888c",
+      "sema:OathBind#mh:SHA-256:a573c2d71a61bdce661f5df9bcc53f862866d98448682d87f69a687e1a496f5d"
     ],
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "Roommates want agreed fines for missed chores that nobody can renegotiate later.",
+      "Validators lock up a deposit that is slashed if signed evidence proves misbehavior.",
+      "The automatic fine fired correctly, but the clause behind it was badly written."
     ]
   },
-  "sema_ref": "OathBind#a573",
-  "sema_id": "sema:OathBind#mh:SHA-256:a573c2d71a61bdce661f5df9bcc53f862866d98448682d87f69a687e1a496f5d",
-  "sema_stub": "a573",
+  "sema_ref": "OathBind#63f6",
+  "sema_id": "sema:OathBind#mh:SHA-256:63f645f6f618c472c45342fcef1c2458d6c9711ac8cd8e9aa660d345ad2dc106",
+  "sema_stub": "63f6",
   "failure_modes": [
     "Penalty severity decoupled from deviation severity.",
     "{{rule_set}} ambiguity triggers an unintended penalty.",
@@ -31,9 +37,9 @@
   ],
   "dependencies": {
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8",
-      "rule_set": "sema:RuleSet#mh:SHA-256:7ebf36ad0634307d189aa0545d3424f0d0783bf2a0df04dfafdecf64e0cc9146",
-      "spot_audit": "sema:SpotAudit#mh:SHA-256:d3a9df6a57f06278d581310ad3f0cb57941311ced0fb7360a5041e9093231b8a"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+      "rule_set": "sema:RuleSet#mh:SHA-256:bde2b9ab1f982cfa82aa401a64a7ec00d0510751f07b5a4b627783a69156ce7c",
+      "spot_audit": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5"
     }
   },
   "sema_layer": "Infrastructure",

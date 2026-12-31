@@ -1,0 +1,36 @@
+{
+  "handle": "AttemptOutcomeAccounting",
+  "gloss": "Account for each attempted action at the point where its outcome becomes known",
+  "mechanism": "Give each attempt an identity. Record initiation separately from evidence of its result. At the observation cutoff, reconcile the attempts with the outcomes from the place where completion or failure is established.",
+  "invariants": [
+    "Use the same unit and scope on both sides. Distinguish a repeated report from a new attempt.",
+    "Classify each attempt once as confirmed success, confirmed failure or unresolved under the declared outcome rule.",
+    "Keep conflicting evidence unresolved until reconciled. Record unmatched outcome reports separately."
+  ],
+  "postconditions": [
+    "Report the three counts and the attempt total they partition. State the cutoff and identify missing, conflicting and unmatched evidence."
+  ],
+  "failure_modes": [
+    "A click that starts a request also increments the completion counter.",
+    "Two notifications of one delivery fill the apparent gap left by a missing delivery.",
+    "An attempt omitted from the initiation record never enters the total. The counts balance without it."
+  ],
+  "_meta": {
+    "path": [
+      "Infrastructure",
+      "Verification"
+    ],
+    "ring": 2,
+    "tier": 2,
+    "situations": [
+      "I mailed forty invitations, so how many arrived, bounced or are still unknown?",
+      "We sent 500 requests. Which actually took effect and which are still unknown?",
+      "A duplicate delivery notice hid the parcel that never arrived."
+    ]
+  },
+  "sema_id": "sema:AttemptOutcomeAccounting#mh:SHA-256:b27b220b9d1052d91b47bfa321deaab33b3afdac15e1afb61b6c84af201c89f0",
+  "sema_ref": "AttemptOutcomeAccounting#b27b",
+  "sema_stub": "b27b",
+  "sema_layer": "Infrastructure",
+  "sema_category": "Verification"
+}

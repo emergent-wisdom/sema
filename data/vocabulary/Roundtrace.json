@@ -1,14 +1,16 @@
 {
   "handle": "Roundtrace",
-  "gloss": "Render a source into another representation and back, and trace each difference to a hidden assumption",
-  "mechanism": "A source is rendered into another representation and then back into its own, and the result is compared with the original. Each difference is traced to an assumption, something the original left implicit that the round trip had to decide, or marked as rendering noise. Unlike a one-way {{representation_swap}}, the comparison is made in the source's own representation.",
+  "gloss": "Compare a round trip with its source and investigate the cause of each difference",
+  "mechanism": "Render the source into a different representation, for example by {{representation_swap}}, then render that back into the original form without consulting the source. Compare with the actual original and trace the differences.",
   "invariants": [
     "The round trip ends in the source's own representation.",
-    "Each difference is traced to the assumption that produced it or marked as rendering noise."
+    "The return is made from the intermediate representation alone, and any access its renderer had to the source is disclosed.",
+    "For each difference name the assumption, representational loss or rendering noise that accounts for it, or explicitly record an unresolved cause."
   ],
   "failure_modes": [
     "Noise as assumption: a difference caused by careless rendering is read as a hidden assumption.",
-    "Shared blind spot: both renderings share an assumption, so the round trip cannot reveal it."
+    "Shared blind spot: both renderings share an assumption, so the round trip cannot reveal it.",
+    "The return is written from memory of the source, so a loss in the intermediate form never shows."
   ],
   "_meta": {
     "path": [
@@ -18,17 +20,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Assumption#d99b",
+      "Assumption",
       "Gainmark"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Roundtrace#mh:SHA-256:8fd71d7efde6a9cc18ed41a33ba0685689449abfb797ead210571c5961cd4062"
+    ],
+    "situations": [
+      "I translated the letter and then translated it back, so why does this sentence differ?",
+      "A spec turned into a diagram and back into text reveals an assumption nobody stated.",
+      "The back-translation matched perfectly because both translators shared the same misunderstanding."
+    ]
   },
-  "sema_id": "sema:Roundtrace#mh:SHA-256:8fd71d7efde6a9cc18ed41a33ba0685689449abfb797ead210571c5961cd4062",
-  "sema_ref": "Roundtrace#8fd7",
-  "sema_stub": "8fd7",
+  "sema_id": "sema:Roundtrace#mh:SHA-256:4bd17b770a4d23e7ce5fc1e993a6f83e75bd180f3257bf2c2b074632fd503be8",
+  "sema_ref": "Roundtrace#4bd1",
+  "sema_stub": "4bd1",
   "dependencies": {
     "references": {
-      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:32532416b2651f7810504240d2e099ac7776f0431bcbdeb8c2d0ef26ff8c735e"
+      "representation_swap": "sema:RepresentationSwap#mh:SHA-256:5dccbf65cdd401674ea5ccfe27db183bd9bf623eb8d2a3d071b3780803daebe8"
     }
   },
   "sema_layer": "Mind",

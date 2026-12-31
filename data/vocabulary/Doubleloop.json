@@ -1,10 +1,11 @@
 {
   "handle": "Doubleloop",
   "gloss": "A feedback loop that can also revise the standard it judges outputs by, recording each revision separately",
-  "mechanism": "A {{feedback}} loop that, besides adjusting outputs, reviews the {{criteria}} it judges them by. When outputs keep failing, or keep passing without serving the goal, the criteria are reviewed, and revised only if the review finds they no longer serve the goal; each review and revision is recorded with its trigger and reason, separately from changes to the outputs.",
+  "mechanism": "A {{feedback}} loop that, besides adjusting outputs, reviews the {{criteria}} it judges them by. When outputs keep failing, or keep passing without serving the goal, the criteria are reviewed. They are revised only if the review finds they do not serve the stated goal. Each review and revision is recorded with its trigger and reason, separately from changes to the outputs. Each result names the version of the criteria that judged it.",
   "invariants": [
-    "Reviews and revisions of the criteria are recorded separately from changes to the outputs, each with its trigger.",
-    "The criteria are revised only after a review on a recorded trigger, never to make the current output pass."
+    "Keep criteria reviews and revisions separate from output changes. Record each trigger and reason.",
+    "Revise criteria only after a review finds they do not serve the stated goal. Never revise them to make the current output pass.",
+    "Each result stays tied to the version of the criteria that judged it."
   ],
   "failure_modes": [
     "Goalpost moving: the criteria are revised to make failing outputs pass.",
@@ -18,18 +19,26 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "EvaluatorOptimizer#ae09",
-      "Reflexion#81eb"
+      "EvaluatorOptimizer",
+      "Reflexion"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Doubleloop#mh:SHA-256:23acb8047086c489b2a8e7eb97c2468278f75b36eb62be16f9bc0844e5ac93c5"
+    ],
+    "situations": [
+      "I hit my fitness targets every week, but are they even the right targets?",
+      "The model passes every evaluation yet users stay unhappy, so the rubric itself needs review.",
+      "They loosened the grading standard just so the failing work would pass."
+    ]
   },
-  "sema_id": "sema:Doubleloop#mh:SHA-256:23acb8047086c489b2a8e7eb97c2468278f75b36eb62be16f9bc0844e5ac93c5",
-  "sema_ref": "Doubleloop#23ac",
-  "sema_stub": "23ac",
+  "sema_id": "sema:Doubleloop#mh:SHA-256:39932d3d3e34a9d02c1a5aa4c50c8c0f0d197f63695d16ac67dce0e779e7ef7d",
+  "sema_ref": "Doubleloop#3993",
+  "sema_stub": "3993",
   "dependencies": {
     "references": {
-      "criteria": "sema:Criteria#mh:SHA-256:92ab804441f5ff5307c6e45905818372e6159c4bd64d264ac7fddd6705de8acb",
-      "feedback": "sema:Feedback#mh:SHA-256:8821fbee51f9b6e495277b161e874a5ba2995bf7ce4fc6e9bc9801798a983c3d"
+      "criteria": "sema:Criteria#mh:SHA-256:0dcddaa8da55c989d91915528cff178b3e50515b6887d0b983d81f1369034688",
+      "feedback": "sema:Feedback#mh:SHA-256:d526a904aa50e4f16cfa87bfcbe64b206989497dabd7229a9fba4a23c628784d"
     }
   },
   "sema_layer": "Mind",

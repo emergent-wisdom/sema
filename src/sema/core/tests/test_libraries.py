@@ -46,6 +46,7 @@ from sema.core.libraries import (
     verify_installed_library,
     verify_library_package,
     verify_library_patterns,
+    without_repeated_links,
 )
 from sema.core.registry import get_configured_active_db, get_library, set_active_db
 
@@ -197,6 +198,30 @@ def _write_release(
     return Release(manifest_path, archive_path, patterns, pattern_bytes, roots)
 
 
+def test_a_repeated_link_is_dropped_from_the_view_only() -> None:
+    backoff = "sema:Backoff#mh:SHA-256:" + "9e" * 32
+    original = {
+        "Retry": {
+            "dependencies": {"references": {"backoff": backoff}},
+            "_meta": {"related": ["Backoff#1234", "Plateau#240d", backoff], "caution": "Keep."},
+        },
+        "OnlyHint": {
+            "dependencies": {"references": {"backoff": backoff}},
+            "_meta": {"related": [backoff], "ring": 1},
+        },
+        "Other": {"_meta": {"related": [backoff]}},
+    }
+    before = copy.deepcopy(original)
+    view = without_repeated_links(original)
+    assert original == before
+    assert view["Retry"]["_meta"] == {"caution": "Keep.", "related": ["Plateau#240d"]}
+    assert view["OnlyHint"]["_meta"] == {"ring": 1}
+    assert view["Other"] == before["Other"]
+    for handle in before:
+        assert view[handle].get("dependencies") == before[handle].get("dependencies")
+    assert without_repeated_links(view) == view
+
+
 def _project_database(directory: Path) -> tuple[Path, dict[str, dict]]:
     """Compile the focused DeFi fixture into the same SQLite shape users package."""
     patterns = _defi_patterns()
@@ -271,6 +296,44 @@ def test_file_install_preserves_source_and_active_and_can_use_by_name(
     assert get_configured_active_db() == record["path"]
 
 
+def test_a_library_from_an_earlier_release_keeps_working_with_a_repeated_link(
+    tmp_path: Path, library_environment: dict[str, Path]
+) -> None:
+    """Sema 0.11.0 shipped three such cards, so every library built on them has the pair."""
+    patterns = _defi_patterns()
+    hint = patterns["AssetPrice"]["sema_id"]
+    patterns["LiquidationGuard"]["_meta"]["related"] = [hint]
+    release = _write_release(tmp_path / "release", patterns=patterns)
+    assert install_remote_library(str(release.manifest_path)) and use_db("defi")
+    # An installation made by that release holds the pair in its database too.
+    installed = Path(get_library("defi")["path"])
+    project, _ = _project_database(tmp_path / "project")
+    installed.chmod(0o644)
+    for database in (installed, project):
+        with sqlite3.connect(database) as connection:
+            connection.execute(
+                "UPDATE nodes SET metadata = json_set(metadata, '$.pattern._meta.related', "
+                "json_array(?)) WHERE node_type = 'PATTERN' AND text = 'LiquidationGuard'",
+                (hint,),
+            )
+    assert use_db("defi")
+    roots = verify_installed_library(get_library("defi"))
+    assert roots["catalog_root"] == release.roots["catalog_root"]
+    update_url, artifact_url = github_release_urls("example/defi", "defi", "1.0.1")
+    package = package_library(
+        project,
+        tmp_path / "package",
+        name="defi",
+        version="1.0.1",
+        update_url=update_url,
+        artifact_url=artifact_url,
+    )
+    with zipfile.ZipFile(package.archive_path) as archive:
+        card = json.loads(archive.read("patterns/LiquidationGuard.json"))
+    assert "related" not in card["_meta"] and hint in str(card["dependencies"])
+    assert card["sema_id"] == patterns["LiquidationGuard"]["sema_id"]
+
+
 def test_bootstrap_release_is_deterministic_root_equivalent_and_installable(
     tmp_path: Path, library_environment: dict[str, Path]
 ) -> None:
@@ -301,6 +364,8 @@ def test_bootstrap_release_is_deterministic_root_equivalent_and_installable(
     manifest = json.loads(first_manifest.read_text())
     bundled = vocabulary_info(str(repository / "data" / "taxonomy.db"))
     assert first_archive.read_bytes() == second_archive.read_bytes()
+    assert (first_dir / "LICENSE").read_bytes() == (repository / "LICENSE").read_bytes()
+    assert (second_dir / "LICENSE").read_bytes() == (repository / "LICENSE").read_bytes()
     assert first_manifest.read_bytes() == second_manifest.read_bytes()
     assert manifest["pattern_count"] == bundled["pattern_count"]
     assert manifest["roots"]["semantic"]["sha256"] == bundled["semantic_root"]

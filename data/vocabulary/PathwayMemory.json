@@ -1,11 +1,12 @@
 {
   "handle": "PathwayMemory",
-  "mechanism": "A {{cache}} of routing outcomes, recording (problem_class, route_chosen, outcome_quality) tuples. Enables a dispatching Solver to learn which routes produce better results for which problem types. The RootSolver's PathwayMemory is the architecture's most consequential site of compounding \u2014 it sees how every problem enters the system, and its accumulated routing decisions determine which reasoning highways densify over time. Every dispatching node has its own PathwayMemory; they are not shared, but can be aggregated for cross-node learning.",
+  "mechanism": "For one dispatching node, record problem class, route chosen and outcome quality. Use this history to guide later routing. A {{cache}} can accelerate lookup. Keep separate owners identifiable when combining observations.",
   "gloss": "Learned routing memory: problem_class \u2192 route \u2192 outcome_quality",
   "data_schema": {
     "type": "object",
     "required": [
-      "entries"
+      "entries",
+      "owner_ref"
     ],
     "properties": {
       "entries": {
@@ -20,50 +21,71 @@
           ],
           "properties": {
             "problem_class": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "route_chosen": {
-              "type": "string"
+              "type": "string",
+              "pattern": "\\S"
             },
             "outcome_quality": {
               "type": "number"
+            },
+            "corrects": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "For a correction, the zero-based position of the earlier entry it corrects in this history."
             }
           }
         }
+      },
+      "owner_ref": {
+        "type": "string",
+        "pattern": "\\S",
+        "description": "The dispatching node that owns this history."
       }
     }
   },
   "invariants": [
-    "Append-only within a session: historical records are not edited, only new entries added.",
-    "Scoped: each PathwayMemory belongs to exactly one dispatching node."
+    "Within a session, entries are only added and past entries are never edited. A correction is a new entry that identifies the entry it corrects.",
+    "Scoped: each PathwayMemory belongs to exactly one dispatching node.",
+    "Record scores for observed outcomes of routes actually taken. Keep a prediction or pending result separate from the outcome.",
+    "Compare scores on a common scale with the same direction of improvement."
   ],
   "failure_modes": [
-    "Poisoned entries (false outcome_quality from compromised writers) silently bias all downstream routing without triggering any failure mode.",
-    "Stale entries reflecting outdated problem distributions mislead current routing; no automatic aging.",
-    "Cross-node aggregation without provenance contaminates local routing with off-domain signal."
+    "False or mistaken outcome records bias later routing without any visible error.",
+    "Stale entries reflecting outdated problem distributions mislead current routing when they keep full weight.",
+    "Cross-node aggregation without provenance contaminates local routing with off-domain signal.",
+    "Only chosen routes gain outcomes, so an early success or failure can leave better alternatives untested."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
-    "caution": "Silent contamination vector \u2014 poisoned entries bias all downstream routing decisions without triggering failure modes. Integrity of writers must be enforced.",
+    "caution": "Unreliable outcome records can distort later choices. Check the writers, provenance and continuing relevance of the examples used.",
     "path": [
       "Mind",
       "Memory"
     ],
     "supersedes": [
       "sema:PathwayMemory#mh:SHA-256:b6a0e82ce9362d546f5ac2da3610ced5e67a516f67fa0756aa90051a74180b82",
-      "sema:PathwayMemory#mh:SHA-256:b15f1dd794db8b776de7646d2431466934bb901c3d443e0c92e85b58ad3c3ca5"
+      "sema:PathwayMemory#mh:SHA-256:b15f1dd794db8b776de7646d2431466934bb901c3d443e0c92e85b58ad3c3ca5",
+      "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722"
     ],
     "related": [
       "ArchiveServingFrontier"
+    ],
+    "situations": [
+      "Last time, this kind of plumbing problem went best with the small local firm.",
+      "Which solver has handled this class of request best when our dispatcher sent it there?",
+      "The router keeps choosing its first lucky success and never tries potentially better specialists."
     ]
   },
-  "sema_id": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722",
-  "sema_ref": "PathwayMemory#ce2e",
-  "sema_stub": "ce2e",
+  "sema_id": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+  "sema_ref": "PathwayMemory#8b46",
+  "sema_stub": "8b46",
   "dependencies": {
     "references": {
-      "cache": "sema:Cache#mh:SHA-256:465f391fb70426b0ec99c724ecf5db549d4f2e8124c821530271124aa10e17f3"
+      "cache": "sema:Cache#mh:SHA-256:d2e449d42badcb21ef0f35066bbb22128fcaf8f28afe085e87d5571b3abfb273"
     }
   },
   "sema_layer": "Mind",

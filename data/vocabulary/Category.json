@@ -23,7 +23,7 @@
       }
     }
   },
-  "mechanism": "A specific grouping or 'bin' for objects. It defines the taxonomy and allows the agent to treat distinct items as equivalent for certain operations.",
+  "mechanism": "A named grouping of objects. Members may be treated alike for the operations the grouping serves.",
   "gloss": "Grouping of objects",
   "_meta": {
     "ring": 1,
@@ -33,16 +33,24 @@
       "Data Structures"
     ],
     "related": [
-      "ClassificationReview#78a5",
-      "Morphproof#f5bb",
-      "Situfit#74e5",
-      "Sunsetkind#5e6f",
-      "Labelloop#1bb2"
+      "ClassificationReview",
+      "Morphproof",
+      "Situfit",
+      "Sunsetkind",
+      "Labelloop"
+    ],
+    "supersedes": [
+      "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696"
+    ],
+    "situations": [
+      "Can I put all these receipts together as travel and handle them the same way?",
+      "The support bot needs to sort tickets into billing, shipping and returns.",
+      "Two products share a label, so both got the same shipping rule despite one being flammable."
     ]
   },
-  "sema_id": "sema:Category#mh:SHA-256:d2db51ecab5ef8f0e434bd592f729c2ba955f0609e68a48aac9a95232447a696",
-  "sema_ref": "Category#d2db",
-  "sema_stub": "d2db",
+  "sema_id": "sema:Category#mh:SHA-256:1a044397e4bbb4ccc341f59e04f4548e4e1be2e34a0c807bd3a04bc5044dfec8",
+  "sema_ref": "Category#1a04",
+  "sema_stub": "1a04",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

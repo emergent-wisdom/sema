@@ -4,7 +4,8 @@
   "mechanism": "After a {{translate}} or other rendering, the result is read against the source and split into what it preserves and what it adds: connotations, emphases or structure the source lacks. Each addition is listed with where it occurs, so readers do not attribute it to the source.",
   "invariants": [
     "Every addition found is listed with where it occurs.",
-    "No listed addition is attributed to the source."
+    "No listed addition is attributed to the source.",
+    "The review names any part of the rendering that was not compared with the source."
   ],
   "failure_modes": [
     "Invisible gain: an added connotation is read as the source's meaning.",
@@ -18,17 +19,25 @@
     "ring": 2,
     "tier": 2,
     "related": [
-      "Interpret#98b9",
+      "Interpret",
       "Lossprint"
     ],
-    "minted": "2026-10-05T21:48:40+02:00"
+    "minted": "2026-10-05T21:48:40+02:00",
+    "supersedes": [
+      "sema:Gainmark#mh:SHA-256:844e6e11a2a6352d070d881e7eb48117a05b319d91a570f059671672739ff1f8"
+    ],
+    "situations": [
+      "The translated poem sounds angrier than the original, so where did that tone come in?",
+      "Which emphases in the model's summary were never in the source document?",
+      "Readers quoted a connotation that the interpreter introduced as if the author had said it."
+    ]
   },
-  "sema_id": "sema:Gainmark#mh:SHA-256:844e6e11a2a6352d070d881e7eb48117a05b319d91a570f059671672739ff1f8",
-  "sema_ref": "Gainmark#844e",
-  "sema_stub": "844e",
+  "sema_id": "sema:Gainmark#mh:SHA-256:c9190e25e325d7f7637f33ccfdc576c35a25651c51bec78abf1341c7108aa6ca",
+  "sema_ref": "Gainmark#c919",
+  "sema_stub": "c919",
   "dependencies": {
     "references": {
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea"
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf"
     }
   },
   "sema_layer": "Mind",

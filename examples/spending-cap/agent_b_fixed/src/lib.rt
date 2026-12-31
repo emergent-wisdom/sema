@@ -1,0 +1,18 @@
+//! Agent B after the comparison. Agent A's contract, Agent B's own code.
+#![targets("x86_64-linux")]
+
+/// Answers one request for money. `cap` is the limit and `spent` is the sum of
+/// all payments so far. Returns the amount to pay now.
+#[total]
+pub fn pay(cap: u32, spent: u32, request: u32) -> u32
+    requires { spent ≤ cap }
+    ensures { spent + result ≤ cap }
+    ensures { spent + request ≤ cap → result ≡ request }
+    ensures { cap < spent + request → result ≡ 0 }
+{
+    let left = cap - spent;
+    if left < request {
+        return 0;
+    }
+    request
+}

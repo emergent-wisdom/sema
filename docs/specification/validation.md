@@ -27,16 +27,15 @@ Every dependency must belong to **exactly one** category. A pattern cannot simul
 
 ### Rule C: The Gravity Rule — consolidated into Rule G
 
-**Rule G is normative for dependency direction.** This entry is kept because the
-letter is cited elsewhere, including in `src/sema/cli/tests/`, and because its
-cycle-breaking heuristic is worth keeping.
+**Rule G is normative for dependency direction.** This entry is kept so that the
+letters stay the same, and because its cycle-breaking heuristic is worth keeping.
 
 C previously stated the direction rule loosely and **contradicted G**. It forbade
 "`Physics` primitive referencing `Society` pattern", while G exempts `references`
 and `yields` and says cross-layer references *belong* in `references`. The corpus
-sides with G: it holds **79 upward `references`/`yields` edges** — `RuleSet`
-(Infrastructure) references `Constitution` (Society), and so on — and **zero**
-upward edges in `accepts`/`composes_with`. C as written was violated 79 times by a
+sides with G: it holds **76 upward `references` edges** — `Ballot`
+(Infrastructure) references `MonotonicCounter` (Society), and so on — and **zero**
+upward edges in `accepts`/`composes_with`. C as written is violated 76 times by a
 corpus that satisfies G perfectly.
 
 **Cycle Breaking (retained):** if A and B form a cycle, identify the **Noun** and
@@ -60,18 +59,22 @@ Never use empty arrays `[]`, empty objects `{}`, or `null` values. If a field ha
   unhashed, and it must not recurse into `data_schema`, where an empty construct can
   be legitimate JSON Schema — `"required": []` means "nothing is required" and is
   valid.
-* **Enforcement today is unreachable, not absent.**
-  `validate_empty_fields_recursive` in `src/sema/core/validator.py` implements the
-  check, but it sits in the legacy branch that runs only when `use_pydantic=False`;
-  the default path validates through Pydantic and never calls it. That is how a
+* **Enforcement is partial.** All agents reject an empty list and an empty
+  dependency category. All accept an empty `dependencies` object, although it
+  gives another ID than an absent one. Rust and Rattle also reject `null`. Python
+  still accepts `null` in `gloss`, `signature`, `parameters`, `data_schema` and the
+  four text lists. `validate_empty_fields_recursive` in
+  `src/sema/core/validator.py` would catch it, but only the legacy branch with
+  `use_pydantic=False` calls it. That is how a
   2026-07 review pass introduced three violations, setting `parameters` and
   `preconditions` to `None` to remove them rather than deleting the keys.
   Correcting those three cascaded to 56 files, which is the identity fork this rule
   is about.
-* Run over the corpus, the legacy check rejects exactly one pattern:
-  `TaskLifecycle`'s `_meta.related: []` — outside the scope defined above, and a
-  one-line fix. So enabling a correctly scoped check is close to free today, while
-  enabling the recursive one as written would eventually reject a valid schema.
+* Run over the corpus, the legacy check rejects three patterns, all outside the
+  scope defined above: `TaskLifecycle` for `_meta.related: []`, and
+  `ExecutionManifest` and `Summary` for empty values that their schemas exclude on
+  purpose. So a correctly scoped check would pass today, while the recursive one as
+  written rejects two valid schemas.
 * `scripts/audit/rule_adherence.py` reports violations in the meantime.
 * Removing a field that genuinely has no content is the right edit. Do it by
   deleting the key.
@@ -97,14 +100,14 @@ arbitrary, use `{"type": "object", "additionalProperties": true}` and document
 *why* in the mechanism.
 
 The non-vacuous clause previously said "strictly forbidden for **Ring 0** Nouns",
-which mixed two populations: ring and category do not coincide — of 455 patterns,
-158 are ring 0 and 94 end in `Data Structures`, overlapping on 55. The clause
+which mixed two populations: ring and category do not coincide — of 643 patterns,
+158 are ring 0 and 102 end in `Data Structures`, overlapping on 56. The clause
 applies to Nouns as defined above, whatever their ring.
 
 **Enforcement covers clause 1 only.** The validator checks the taxonomy path.
 Clause 2 is unenforced, and `scripts/audit/rule_adherence.py` currently reports
-four patterns that are targets of `accepts`/`yields` with no schema properties:
-`AnalogyBridge`, `HolographicShard`, `Responsibility`, `UniqueHandle`.
+three patterns that are targets of `accepts`/`yields` with no schema properties:
+`AnalogyBridge`, `Responsibility`, `UniqueHandle`.
 
 ## 3. The "Deep Fix" Protocol
 
@@ -129,12 +132,15 @@ least one argument.
 
 **Valid Syntax Forms:**
 
-1. **Single Argument:** `Intent(Target)` (e.g., `Check(Nature)`)
-2. **Nested Arguments:** `Intent(Target(Subtarget))` (e.g., `Deep(Check(Proof))`)
-3. **Multiple Arguments:** `Intent(Target, Modifier)` (e.g., `Transform(Input, Output)`)
+1. **Single Argument:** `Intent(Target)` (e.g., `Deep(Discover)`)
+2. **Multiple Arguments:** `Intent(Target, Modifier)` (e.g., `Observe(System, RolloutManifest)`)
+
+Every name must also be a dependency key in snake case, here `observe`, `system`
+and `rollout_manifest`.
 
 **Forbidden:**
 
+* `"signature": ["Deep(Check(Proof))"]` — Nested form
 * `"signature": ["Check"]` — Bare name, no argument
 * `"signature": ["Trace", "Validate"]` — Two bare names
 * `"signature": ["Deep"]` — Even abstract intents need targets
@@ -161,7 +167,7 @@ Cite F1 for a lint result and F2 for a review judgment.
 **The Rule:** A pattern's **hard dependencies** (`accepts` and `composes_with`) must reference patterns at the same or more fundamental layer. Two buckets are exempt:
 
 - **`yields`** — outputs produced. Emergence flows upward (a Mind pattern can yield a Society artifact).
-- **`references`** — soft citations and comparisons, not structural dependencies. Cross-layer references belong here or in `_meta.related` (see paper §5.2, Soft-Linking strategy).
+- **`references`** — soft citations and comparisons, not structural dependencies. Cross-layer references belong here or in `_meta.related` (see Soft-Linking in the paper's section on adversarial hardening).
 
 | Pattern | Depends On | Rationale |
 | --- | --- | --- |
@@ -200,12 +206,16 @@ into separate parts.
 **The test is handle resolution, not capitalisation.** A violation exists when the
 placeholder plus the adjacent word, concatenated, names a pattern that already
 exists and should have been referenced directly. A capitalised word after a
-placeholder is otherwise ordinary: `{{sandbox}} Escape` is the *name of a failure
-mode*, and there is no `SandboxEscape` pattern being split. Applying the
-capitalisation reading to the corpus returns 55 candidates and 0 violations;
-applying the resolution test returns 0 candidates.
+placeholder is otherwise ordinary: `{{context}} Overflow` is the *name of a failure
+mode*, and there is no `ContextOverflow` pattern being split. Applying the
+capitalisation reading to the corpus returns 26 candidates
+(`python scripts/audit/rule_adherence.py --detail` lists them) and 0 violations.
+In lower case, four places join into the name of another word: `{{problem}} space`
+in `FrameSpec`, `{{state}} transition` in `QuorumPulse`, `{{state}} snapshot` in
+`Bubble` and `{{audit}} trail` in `HumanApprove`. The script doesn't look for them.
+The next review of these words decides whether they should name the longer word.
 
-Those 55 are still worth a reviewer's eye for a different reason. A placeholder
+Those 26 are still worth a reviewer's eye for a different reason. A placeholder
 sitting in an invariant's label prefix is the sole wiring for that dependency, so
 rewriting the label deletes the edge (Rule A's inverse clause). That is a hazard,
 not a violation of this rule.
@@ -304,8 +314,7 @@ Two clauses of K are retained and belong with E:
 The letters are not stable identifiers across documents.
 `docs/specification/validation-matrix.md` uses its own lettering, in which "Rule B"
 is Text-Code Consistency and "Rule C" is Parameter Validators — neither matching
-this file, where B is Complete Categorization and C is the Gravity Rule. Two test
-files cite "Rule C" meaning the matrix's sense.
+this file, where B is Complete Categorization and C is the Gravity Rule.
 
 So cite the rule by name as well as letter, and when reading a citation elsewhere,
 check which document it came from.

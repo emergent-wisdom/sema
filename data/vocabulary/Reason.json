@@ -1,11 +1,11 @@
 {
   "handle": "Reason",
-  "mechanism": "Orchestrated cognition that chains multiple {{think}} steps using a specific {{topology}} (e.g., {{chain}} of Thought, {{tree}} of Thoughts). Transforms {{context}} into conclusions, plans, or decisions while respecting {{compute_budget}}. The bridge between atomic thinking and structured problem-solving.",
+  "mechanism": "Combine multiple {{think}} steps over a {{context}} under a chosen {{topology}} and {{compute_budget}}. Linear and branching reasoning may be represented by a {{chain}} or {{tree}}.",
   "gloss": "Execute a cognitive topology",
   "failure_modes": [
     "Analysis Paralysis: too much compute on a decision with diminishing returns.",
     "Circular Reasoning: the thought process loops back to the premise.",
-    "Context Window Overflow: the reasoning trace exceeds memory capacity.",
+    "Available memory cannot hold the relevant context and intermediate results.",
     "Reasoning past the evidence: the {{context}} did not support a conclusion and one was produced."
   ],
   "invariants": [
@@ -18,8 +18,8 @@
     "{{compute_budget}} is available"
   ],
   "postconditions": [
-    "A conclusion, plan, or decision is generated",
-    "The reasoning trace is recorded"
+    "Produce a conclusion, plan or decision. If none is reached, report what prevented it, such as insufficient evidence or an exhausted {{compute_budget}}.",
+    "Record the result and its basis for review."
   ],
   "_meta": {
     "tier": 1,
@@ -30,29 +30,35 @@
     ],
     "supersedes": [
       "sema:Reason#mh:SHA-256:3f246e05b685e54ff927fc1f0ccba1be64078d8aab649145440940a25ceed846",
-      "sema:Reason#mh:SHA-256:c2f279f6def8869e4a54ce61f4cd8b646eaeb6dbaea89c7d9dfd05c6c2bb78ed"
+      "sema:Reason#mh:SHA-256:c2f279f6def8869e4a54ce61f4cd8b646eaeb6dbaea89c7d9dfd05c6c2bb78ed",
+      "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "Should I think this through step by step or compare several branches first?",
+      "A model may spend limited thinking tokens exploring branches before reaching a conclusion.",
+      "My thinking went in circles and ended up assuming what it meant to show."
     ]
   },
-  "sema_id": "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321",
-  "sema_ref": "Reason#81ec",
-  "sema_stub": "81ec",
+  "sema_id": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+  "sema_ref": "Reason#feb6",
+  "sema_stub": "feb6",
   "dependencies": {
     "accepts": {
-      "context": "sema:Context#mh:SHA-256:c1b72256dc4732033ee42cc07ff5d9fb60a7f1a3e5634449c343692a33340756"
+      "context": "sema:Context#mh:SHA-256:bc5052d5652c40e24c25ddde9d207aa815bc3bdcbb128d681685fd09982cd793"
     },
     "composes_with": {
-      "act": "sema:Act#mh:SHA-256:2dfedd75a396f2639ce949b9f5270766350b9c7404d404c11c57140fcf030455",
-      "think": "sema:Think#mh:SHA-256:5177aa242fffd16d7ed24e5f8c3e0d5e86c5a26e299cc2d4b8a07f4756126025"
+      "think": "sema:Think#mh:SHA-256:2c932feb4777ca787c120c6b2ad63f1dbe04a98f7bd407c0e0ad4d9a8d0a3d10"
     },
     "references": {
-      "chain": "sema:Chain#mh:SHA-256:3ba084dba5cf36bbdd43d03306c187ca75a2e3f448b555e257c26aab9b71c4fb",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "topology": "sema:Topology#mh:SHA-256:58ad1ff07863b0fbf1250185232c48d8815752e4ce4f32a971166a56be297467",
-      "tree": "sema:Tree#mh:SHA-256:dd927c24f8165bd3ddc75b29cc96c1e43eb45bdaf084ba1e2bce2b0a71ab05ec"
+      "act": "sema:Act#mh:SHA-256:a7d452801b6f8c7553bd3fd2dbfc9a6f8da8d8ec278dd59d42d6e3ab978a2a0b",
+      "chain": "sema:Chain#mh:SHA-256:08e900047b1c085b9c2b72c481bfafb67f15766a3042c7b8476696bb429b153f",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "topology": "sema:Topology#mh:SHA-256:d601523e83d8e426f7171f589249db2857663f39aabcaec2f01ce0eedb2174b8",
+      "tree": "sema:Tree#mh:SHA-256:db435792565a519f298bb5d84fff3aa875c441204223c338948288c30c4c8c12"
     }
   },
   "sema_layer": "Mind",

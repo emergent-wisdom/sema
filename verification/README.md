@@ -1,4 +1,13 @@
-# Sema formal-verification pilot
+# Sema verification
+
+* [Agent build](../rattle/README.md#rebuild-and-verify) checks the Rattle
+  executable, the effect gate and all 1,000 distinct predicates.
+* [Card verification](rattle/README.md) covers 643 Bootstrap rules and
+  184 Agent Skills. Clause reviews show where the definitions go further.
+* [Claims correspondence](../libraries/claims/README.md#check-the-edition)
+  checks the mathematical meaning of 816 typed questions in Lean.
+
+## Handshake and encoding pilot
 
 This directory contains Sema's first machine-checked safety proofs. The pilot
 uses Lean 4 to verify two properties at the trusted coordination boundary:
@@ -25,8 +34,11 @@ of the entire Python application.
   conformance between the verified model and the Python kernel.
 - `test_hashing.py` checks that the production type-tag bytes remain identical
   to those used by the canonical-encoding proof.
-- Existing workspace and MCP tests exercise that kernel through Sema's public
-  handshake boundary.
+- The [workspace tests](../src/sema/core/tests/test_handshake_canonicalization.py)
+  change a card in a temporary database while keeping its stored ID. The
+  card, vocabulary and catalog handshakes must all halt. Another intact
+  card still compares successfully. [MCP tests](../src/sema/core/tests/test_agent_negotiation.py)
+  also check mismatched references in a proposed context.
 
 `proof-manifest.json` records the verifier version, theorem names, production
 surfaces, conformance tests, and assumptions in a machine-readable form.
@@ -37,7 +49,9 @@ collision-resistance assumption for SHA-256. Comparing a peer's declared
 canonicalization with the workspace's is part of that adapter: in strict mode a
 difference reaches the kernel as an unavailable identity, which
 `unknownAlwaysHalts` covers, but deciding that the versions differ is not
-modeled. The proof does not establish that
+modeled. The adapter also checks the local definition against its stored
+ID and rejects conflicting supplied references. These checks are tested
+outside the Lean decision model. The proof does not establish that
 natural-language pattern invariants are true or that every Sema component is
 formally verified.
 

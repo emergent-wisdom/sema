@@ -679,7 +679,8 @@ class TestComplexDataSchema:
 class TestDependencyRelatedSeparation:
     """Test Rule 9.1: Dependency/Related Separation."""
 
-    def test_dependency_in_related_fails(self):
+    @pytest.mark.parametrize("related", ["Gate", "Gate#1234", "sema:Gate", make_sema_id("Gate")])
+    def test_dependency_in_related_fails(self, related):
         """9.1: Same handle in deps and _meta.related should fail."""
         pattern = {
             "handle": "TestOverlap",
@@ -689,7 +690,7 @@ class TestDependencyRelatedSeparation:
                 "path": ["Infrastructure", "Primitives"],
                 "ring": 0,
                 "tier": 1,
-                "related": ["Gate"],
+                "related": [related],
             },
         }
         with pytest.raises(ValueError, match="Dependency/Related separation"):

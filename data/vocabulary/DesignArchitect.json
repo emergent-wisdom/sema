@@ -1,10 +1,10 @@
 {
   "handle": "DesignArchitect",
-  "mechanism": "The strategic agent responsible for formulating a {{mechanistic_design_proposal}}. It uses the adversarial method to robustify the design: defending it via {{steelman_check}} and attacking it via {{pre_mortem}}. It integrates with {{strategy}} to project future impact and uses {{translate}} and {{summarize}} to refine the final output for clarity.",
+  "mechanism": "Draft a {{mechanistic_design_proposal}}. State its strongest supporting case and project its consequences using {{strategy}}. Use {{pre_mortem}} to identify failure scenarios and {{steelman_check}} to test the conclusion against a strong objection. Adapt the presentation through {{translate}} or {{summarize}} where needed.",
   "gloss": "Agent that architects mechanistic design proposals",
   "invariants": [
-    "Dialectic Rigor: Must apply both Steelman and PreMortem to the design.",
-    "Output Quality: Must produce a valid MechanisticDesignProposal."
+    "Apply {{pre_mortem}} and {{steelman_check}} to the version being released. A later change to the design reopens both. State how each identified failure scenario is handled or accepted. Release only after the conclusion survives adequate opposition with a Verified robustness result.",
+    "Each released output must conform to {{mechanistic_design_proposal}}. Report a blocked proposal when review or validation is unresolved."
   ],
   "_meta": {
     "tier": 2,
@@ -14,26 +14,32 @@
       "sema:DesignArchitect#mh:SHA-256:de8c02a7c8c3f29951d1df4265648ae84cea7039dc73f2c0e9403e8c1a199d04",
       "sema:DesignArchitect#mh:SHA-256:ac154160ca214e889cce53f96e35798b9f290a9b512217fbc567282948c491a7",
       "sema:DesignArchitect#mh:SHA-256:a4228704654ba9a8297638781f27175205c1febaf1779b2b4ccec476f5c093a4",
-      "sema:DesignArchitect#mh:SHA-256:7f6bef2156f06124719ed40031a6655516167875ce228905da35577a4d48b22f"
+      "sema:DesignArchitect#mh:SHA-256:7f6bef2156f06124719ed40031a6655516167875ce228905da35577a4d48b22f",
+      "sema:DesignArchitect#mh:SHA-256:48deccf62675d6cbfb1bf2efa163b35f6141f8863563d08cb8ca52b0c80231ce"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Our club needs someone to draft a new membership scheme and stress-test it before we commit.",
+      "Which agent can turn requirements into a system proposal that has already faced serious objections?",
+      "The architecture was revised after review, but nobody rechecked how the new version could fail."
     ]
   },
-  "sema_ref": "DesignArchitect#48de",
-  "sema_id": "sema:DesignArchitect#mh:SHA-256:48deccf62675d6cbfb1bf2efa163b35f6141f8863563d08cb8ca52b0c80231ce",
-  "sema_stub": "48de",
+  "sema_ref": "DesignArchitect#ff1f",
+  "sema_id": "sema:DesignArchitect#mh:SHA-256:ff1fb8f7d64a03c5d1629850ca4641f5209ca660ea984626d83f847fcc94bd40",
+  "sema_stub": "ff1f",
   "dependencies": {
     "composes_with": {
-      "pre_mortem": "sema:PreMortem#mh:SHA-256:e4c24813f33aa41fdb183e380d05707fe1fd813c46b4127602449a8988f47964",
-      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef",
-      "summarize": "sema:Summarize#mh:SHA-256:98dbf6e131bc82331b818b0b8fe816580020629f334d12e7c4c51b3f93c1c2d5",
-      "translate": "sema:Translate#mh:SHA-256:31ed60a9638151e862227245e0d9a4752ce6c59ee6023ddd84222c2e7afb63ea"
+      "pre_mortem": "sema:PreMortem#mh:SHA-256:a025b53000083328d2aa0f658a5c293df6b4a1cf0df8a402967a2943a220667d",
+      "steelman_check": "sema:SteelmanCheck#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "summarize": "sema:Summarize#mh:SHA-256:387d6f954c5b67cd828cff831c0aafd726bfd6988af5ada2ec60c7a2473e9409",
+      "translate": "sema:Translate#mh:SHA-256:154ada5f2ba94eb6672d48bedfd666f0549c207d861312c5d5e351ede73fddaf"
     },
     "yields": {
-      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:930aebe1a8b00fcfcf7c585e7c49b53f84c39988069e6d8c1721d568afe1a292"
+      "mechanistic_design_proposal": "sema:MechanisticDesignProposal#mh:SHA-256:b1b488a5f21eb95329e8e1ac42d6a35a8fb8d70e72cf56d83124328c2a8fb927"
     }
   },
   "sema_layer": "Mind",

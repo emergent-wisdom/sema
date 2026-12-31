@@ -1,15 +1,16 @@
 {
   "handle": "SynergisticMode",
-  "mechanism": "Broadcasts a 'Cognitive {{mode}}' {{signal}} (Generative vs. Verifier) to downstream {{agent}}s. Downstream solvers MUST adjust their `{{accept_spec}}` strictness to match the upstream mode. Utilizes {{compose}}.",
-  "gloss": "Protocol-level cognitive mode switching",
+  "mechanism": "Declare the {{mode}} and its matching {{accept_spec}} adjustment in the {{ontology_handshake}}. Broadcast the pair as a {{signal}}. Each target {{agent}} applies the adjustment under the agreed policy.",
+  "gloss": "Switch a shared mode together with its matching acceptance criteria",
   "failure_modes": [
     "{{mode}} Confusion: downstream agent misinterprets the intent of the upstream mode.",
-    "{{mode}} Locking: {{system}} sticks in Conservative mode and refuses to innovate.",
+    "The {{system}} remains in one mode despite a required transition.",
     "Silent non-receipt: the mode travels as a {{signal}} with no delivery guarantee, so an agent that never received it continues at the previous strictness."
   ],
   "invariants": [
     "Paired adjustment: a broadcast {{mode}} must carry the corresponding `{{accept_spec}}` adjustment; a mode change without a stated strictness change is not a SynergisticMode.",
-    "Explicit Declaration: {{mode}} must be part of the {{ontology_handshake}}."
+    "Agree the {{mode}} and its {{accept_spec}} adjustment in the {{ontology_handshake}}. Apply a broadcast pair only when it matches the agreement and the sender is authorized for the change.",
+    "Report a synchronized change only when every intended recipient is confirmed on the declared mode and corresponding adjustment."
   ],
   "_meta": {
     "tier": 2,
@@ -20,56 +21,63 @@
       "sema:SynergisticMode#mh:SHA-256:2463b5f3a7da2c5aa518c3e5e356bb04b0b72cb64a9e99b7f9984c8a44aeec97",
       "sema:SynergisticMode#mh:SHA-256:02f9f7de69042f961cc0662098cb379cf03e3d384c05147e9fb986de301021b7",
       "sema:SynergisticMode#mh:SHA-256:6fd87952020856cfa868104a4c125089a8438cc5420f9f70a68b8985d162a0b7",
-      "sema:SynergisticMode#mh:SHA-256:dfb23712167e7be27b13e00163ff62e334f5bc6f2c1245e7bc9fc0abec21ad11"
+      "sema:SynergisticMode#mh:SHA-256:dfb23712167e7be27b13e00163ff62e334f5bc6f2c1245e7bc9fc0abec21ad11",
+      "sema:SynergisticMode#mh:SHA-256:0ec733cad8aec135dae1a1efb3ea244eb6e1d36a470492abccaaf5f8b121541d"
     ],
     "path": [
       "Society",
       "Protocols"
     ],
-    "caution": "Upstream sets downstream strictness \u2014 a forged or mistaken broadcast loosens acceptance gates below it; authenticate senders and keep a floor no mode can relax."
+    "caution": "Upstream sets downstream strictness \u2014 a forged or mistaken broadcast loosens acceptance gates below it; authenticate senders and keep a floor no mode can relax.",
+    "situations": [
+      "We switched to brainstorming, but one person still judges ideas like final drafts.",
+      "When agents move from exploring to testing, how strict should everyone's pass threshold become?",
+      "One agent missed the phase change and kept approving work under the looser standard."
+    ]
   },
   "data_schema": {
     "type": "object",
     "required": [
       "mode",
-      "target_agents"
+      "target_agents",
+      "accept_spec_adjustment"
     ],
     "properties": {
       "mode": {
         "type": "string",
-        "enum": [
-          "Generative",
-          "Verifier"
-        ],
-        "description": "Cognitive mode being broadcast"
+        "pattern": "\\S",
+        "description": "Mode agreed for the exchange, for example Generative or Verifier."
       },
       "target_agents": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
-        "description": "Downstream agents to adjust"
+        "description": "Downstream agents to adjust",
+        "minItems": 1,
+        "uniqueItems": true
       },
       "accept_spec_adjustment": {
         "type": "object",
-        "description": "How to modify strictness"
+        "description": "How to modify strictness",
+        "minProperties": 1
       }
     }
   },
-  "sema_id": "sema:SynergisticMode#mh:SHA-256:0ec733cad8aec135dae1a1efb3ea244eb6e1d36a470492abccaaf5f8b121541d",
-  "sema_ref": "SynergisticMode#0ec7",
-  "sema_stub": "0ec7",
+  "sema_id": "sema:SynergisticMode#mh:SHA-256:b1bbbd6dda00b41642a41d1c34cd071dac1acebc469bd7634d3d4c1d21846c17",
+  "sema_ref": "SynergisticMode#b1bb",
+  "sema_stub": "b1bb",
   "dependencies": {
     "composes_with": {
-      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:a43c954f7a78f74aad3c49b507933cec20cc1dea54ffd5463f3a3054cb344235"
+      "ontology_handshake": "sema:OntologyHandshake#mh:SHA-256:58271098f122b1ed254f4fcd09122b16f6993b2d024a911d42ac09ca65ffbbf8"
     },
     "references": {
-      "accept_spec": "sema:AcceptSpec#mh:SHA-256:37fa28b93d390f8c8eb171eaab54ff4f9e57a95ef67af024422f823545a291cc",
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "compose": "sema:Compose#mh:SHA-256:196091975a98531824eec411da641b3e07a8b11d7c807e5f666d45eda717f5f7",
-      "mode": "sema:Mode#mh:SHA-256:29d368514a2a815e9790a384c2aec12bd20a30e1ee06288e0aa59fdcffea0800",
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "accept_spec": "sema:AcceptSpec#mh:SHA-256:6b7d489fcb09c0126722173e4d1e4bc1f877f94eb73ac1694e06351646eab306",
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "mode": "sema:Mode#mh:SHA-256:5510830fe3310711def1a752f658b7703241a0a34a591bd5c7bc3e5e7327aeae",
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Society",

@@ -1,14 +1,14 @@
 {
   "handle": "LayeredCheck",
-  "mechanism": "A {{check}} strategy that evaluates constraints in a declared {{hierarchy}}, cheapest first (e.g., existence -> {{validate}} (schema) -> {{understand}} (semantics), which is also increasing abstraction in the common case). It uses a {{sequence}} of {{gate}}s where lower-level failures halt execution immediately, preventing resource waste on higher-level checks for fundamentally broken inputs.",
+  "mechanism": "A {{check}} strategy that evaluates constraints in a declared {{hierarchy}}, running each layer after the layers it depends on and taking the cheapest ready layer first. A common order is existence, then {{validate}} for schema, then {{understand}} for semantics. The layers form a {{sequence}} of {{gate}}s, and a failure halts it before later checks run on a broken input.",
   "gloss": "Hierarchical verification strategy",
   "signature": [
     "Check(Hierarchy)"
   ],
   "invariants": [
-    "A lower layer's failure stops the {{sequence}}; the next layer does not run.",
-    "Layers run in their declared order, cheapest first.",
-    "Each layer declares whether a finding is a failure or a warning."
+    "A layer's failure stops the {{sequence}}. The next layer runs only after the current one completes without a failure.",
+    "Layers run in a declared order. Each runs after the layers it depends on, and the cheapest ready layer goes first.",
+    "Before it runs, each layer declares which findings are failures and which are warnings."
   ],
   "_meta": {
     "ring": 2,
@@ -20,30 +20,36 @@
       "sema:LayeredCheck#mh:SHA-256:3fad5e7a1a45108d71e962e4186b7ad170660f00d4cfca98d272238c3ad5d3d0",
       "sema:LayeredCheck#mh:SHA-256:6a86ad58c1141b1555efe8596df42dfaae516abed5c05a41092a3db7e5602aaa",
       "sema:LayeredCheck#mh:SHA-256:32044e5d4fc4f4220e4d91e116d232010f83e13582413309e2b4700a0e7d21f7",
-      "sema:LayeredCheck#mh:SHA-256:0e4e77be2cafaea604d99d39536fc6b9f6ab264c6e8b4b2fea3f2a71e01419e0"
+      "sema:LayeredCheck#mh:SHA-256:0e4e77be2cafaea604d99d39536fc6b9f6ab264c6e8b4b2fea3f2a71e01419e0",
+      "sema:LayeredCheck#mh:SHA-256:6d7379c20e7b733e77ee96409251b53d8e06133944506d9f7443b13178a38042"
     ],
     "path": [
       "Mind",
       "Inference"
+    ],
+    "situations": [
+      "Why inspect a car's engine in detail before confirming the paperwork even exists?",
+      "A pipeline tests file presence, then format, then meaning, stopping at the first failure.",
+      "The slow semantic review ran for an hour on a file that was malformed."
     ]
   },
-  "sema_ref": "LayeredCheck#6d73",
-  "sema_id": "sema:LayeredCheck#mh:SHA-256:6d7379c20e7b733e77ee96409251b53d8e06133944506d9f7443b13178a38042",
-  "sema_stub": "6d73",
+  "sema_ref": "LayeredCheck#d1de",
+  "sema_id": "sema:LayeredCheck#mh:SHA-256:d1deed7c6d700a9c578f819c3c83b7e2a9a218ac6b43af890ec0bf24363f3d82",
+  "sema_stub": "d1de",
   "failure_modes": [
-    "Misordered layers: an expensive check sits below a cheap one, so the halt saves nothing.",
+    "An expensive check runs before a cheaper ready check, so an early halt saves little.",
     "Warning inflation: findings are classed as warnings to keep the {{sequence}} running, which defeats the halt."
   ],
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "gate": "sema:Gate#mh:SHA-256:664dd801873a87e8aa3d67499e27e7c47923d5c0cdd129af6c09a7531ed7de15",
-      "sequence": "sema:Sequence#mh:SHA-256:0cae6b0951c4e93742259ff81ded009a85283d250c948f97cce3b9b3b8e58e1a"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "gate": "sema:Gate#mh:SHA-256:828caae83ef442b9b70965ab9e3560f128ed5f526ad8e722e0a0dcda36ccaca7",
+      "sequence": "sema:Sequence#mh:SHA-256:b6a381aa9374ea1d6b497fcd423dabe015238dd13c56c237fa38c9a171e13656"
     },
     "references": {
-      "hierarchy": "sema:Hierarchy#mh:SHA-256:5951b6a616f97ff8ef7b78407ed0631150191253d88f00bbb2ef429cc5a8cf85",
-      "understand": "sema:Understand#mh:SHA-256:9a6aeceb2c276db98b8f62227231f27f1478fccd32e47281c302047c2c806d7d",
-      "validate": "sema:Validate#mh:SHA-256:ffd128811cea63d7a4dac2c45c95fd8ac1d8a7d3788423fb6710b622167305ed"
+      "hierarchy": "sema:Hierarchy#mh:SHA-256:367fdd8a5bc35b8931fe82b1c91c1fffc8608958808ff742f862d8a075bc9ae7",
+      "understand": "sema:Understand#mh:SHA-256:e48275da2857240aa055accd3599b554c1b04ef5f19b7d3674ee9b53f96b8423",
+      "validate": "sema:Validate#mh:SHA-256:1972a4c96ed803b17db5a4353f5d1decd50f55dbdffbf7b38f3d955cfb21846c"
     }
   },
   "sema_layer": "Mind",

@@ -20,16 +20,24 @@
     "tier": 2,
     "related": [
       "Lucence",
-      "LeastToMost#942d"
+      "LeastToMost"
     ],
-    "minted": "2026-10-05T21:30:54+02:00"
+    "minted": "2026-10-05T21:30:54+02:00",
+    "supersedes": [
+      "sema:Farsimple#mh:SHA-256:220993e41362dea99d41146c35b81e70e707f84c509b2271ae5e797f15bd0046"
+    ],
+    "situations": [
+      "The doctor's simple summary hid exceptions that mattered, and I never knew they existed.",
+      "An agent must explain a model's decision plainly while showing which nuances were left out.",
+      "The lecture opened up all the complications but never came back to a clear explanation."
+    ]
   },
-  "sema_id": "sema:Farsimple#mh:SHA-256:220993e41362dea99d41146c35b81e70e707f84c509b2271ae5e797f15bd0046",
-  "sema_ref": "Farsimple#2209",
-  "sema_stub": "2209",
+  "sema_id": "sema:Farsimple#mh:SHA-256:0c54f1018b458121602a24d7b5eb540e636541a8111b2154266e745671389fd0",
+  "sema_ref": "Farsimple#0c54",
+  "sema_stub": "0c54",
   "dependencies": {
     "references": {
-      "decompose": "sema:Decompose#mh:SHA-256:69942e7e0dcdc7781144da58c8f09b2e8a17c247be435dadf3325cb0d0bbb22b"
+      "decompose": "sema:Decompose#mh:SHA-256:a2d7f3d4ff2caf2d244a0ccbca2d17bf567e70508cf1ecc1561220cd85ca2b1a"
     }
   },
   "sema_layer": "Mind",

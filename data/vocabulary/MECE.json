@@ -5,12 +5,14 @@
     "required": [
       "root_set",
       "subsets",
-      "completeness_proof"
+      "completeness_proof",
+      "criterion"
     ],
     "properties": {
       "root_set": {
         "type": "string",
-        "description": "The universe being partitioned"
+        "description": "The universe being partitioned",
+        "pattern": "\\S"
       },
       "subsets": {
         "type": "array",
@@ -18,11 +20,18 @@
       },
       "completeness_proof": {
         "type": "string",
-        "description": "How exhaustiveness was established, including the disposition of edge cases. Required because an unevidenced exhaustiveness claim is what False Exclusivity below consists of."
+        "pattern": "\\S",
+        "description": "Evidence of exhaustive coverage, including disposition of edge cases."
       },
       "criterion": {
         "type": "string",
-        "description": "The single dimension this level partitions along."
+        "description": "The single dimension this level partitions along.",
+        "pattern": "\\S"
+      },
+      "share_measure": {
+        "type": "string",
+        "description": "How the share assigned to Other is measured, such as probability or revenue. Member count applies when absent.",
+        "pattern": "\\S"
       }
     }
   },
@@ -34,8 +43,8 @@
     "False Exclusivity: edge cases quietly assigned to force a fit."
   ],
   "invariants": [
-    "Exclusivity: Intersection(Subset_i, Subset_j) == NULL.",
-    "Exhaustiveness: Union(Subsets) == UniversalSet, with any 'Other' subset within `misc_tolerance`.",
+    "At a given level, every pair of distinct subsets has empty intersection.",
+    "The union of the subsets equals the declared universe. The share of that universe assigned to Other is at most misc_tolerance, measured by member count or by another declared measure, with zero share for an empty universe.",
     "The subsets at a level partition along a single stated dimension."
   ],
   "parameters": [
@@ -49,14 +58,14 @@
       "name": "misc_tolerance",
       "type": "Float",
       "range": "[0.0, 0.1]",
-      "description": "Max % of items allowed in 'Other'"
+      "description": "Maximum share of the universe assigned to the Other subset at this level, by member count unless another measure is declared."
     }
   ],
   "_meta": {
     "tier": 2,
     "related": [
-      "sema:Decompose#mh:SHA-256:31c56ead72462a2b55d1056d6d4878a4e031ebb43b7160743b861aa1c294cafe",
-      "Labelsqueeze#5363"
+      "Decompose",
+      "Labelsqueeze"
     ],
     "ring": 2,
     "path": [
@@ -64,12 +73,18 @@
       "Data Structures"
     ],
     "supersedes": [
-      "sema:MECE#mh:SHA-256:da19e78dcf447f07e12eca8703f1992fe96f3b0d9b06d42dc349e11dad4ad23f"
+      "sema:MECE#mh:SHA-256:da19e78dcf447f07e12eca8703f1992fe96f3b0d9b06d42dc349e11dad4ad23f",
+      "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78"
+    ],
+    "situations": [
+      "Our household budget categories overlap, and some expenses fit nowhere.",
+      "Every support ticket should land in exactly one bucket, with none left over.",
+      "Half the survey answers ended up under miscellaneous, so the categories explain little."
     ]
   },
-  "sema_id": "sema:MECE#mh:SHA-256:ae1975b15fa25939a85a231371adec3b2431658837ad7ada72315f64b849cb78",
-  "sema_ref": "MECE#ae19",
-  "sema_stub": "ae19",
+  "sema_id": "sema:MECE#mh:SHA-256:df36ded9a936be73e19bbaf2e40257580300d447bfe661cdded206bc39eaad1d",
+  "sema_ref": "MECE#df36",
+  "sema_stub": "df36",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

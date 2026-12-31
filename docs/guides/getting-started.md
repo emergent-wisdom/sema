@@ -1,6 +1,9 @@
 # Getting Started
 
-Sema is a growing vocabulary of cognitive patterns with cryptographic identity. Each pattern has a handle (e.g. `StateLock#c9c2`) that is a hash of its definition — two agents using the same handle are provably talking about the same thing.
+Sema is a growing vocabulary of reasoning and coordination patterns.
+`StateLock` is a name. `StateLock#fbdc` adds a short hint for detecting
+drift. To agree on the definition, compare full IDs under the same
+canonicalization. The agents can still disagree about what happened.
 
 ## Install
 
@@ -54,17 +57,34 @@ A matching `SEMA_DISABLE_PULL=true` hides `sema_pull` for pinned-vocabulary depl
 
 Ask your agent:
 
-> Search sema for coordination patterns
+> Search sema for "reach consensus"
 
-You should see results like `Consensus#01ac`, `Vote#6ba4`, `StateLock#c9c2`.
+You should see `Consensus#05a6` first, then `ConsensusFinder#3826` and
+`LazyConsensus#8acb`.
+
+## Check what the other agent means
+
+For a single word, send the full ID returned by the peer and its
+canonicalization to `sema_handshake` with `strict=true`. Only `PROCEED`
+settles that comparison. A request for a full hash needs another exchange.
+If the lookup fails, [recover the agreed card](../../rust/README.md#recover-a-missing-definition)
+and repeat the handshake before relying on it. Send the actual case
+facts alongside the definition and confirm the receiver has them.
+
+Run `sema coverage Rollout --depth 1` to see which conditions a check
+addresses and which dependencies need their own evidence. The
+[Claims manual](../manuals/claims.md) shows how to check an individual
+question with the [Rust runtime](../../rust/README.md). From a source
+checkout with Cargo, run `./sema --library claims demo`. The Python
+installation provides the `sema` command. It omits the native executable.
 
 ## Use handles as words
 
 Sema handles are thinking tools, not footnotes:
 
-> "This uses `StateLock#c9c2` to prevent concurrent mutation"
+> "This uses `StateLock#fbdc` to prevent concurrent mutation"
 
-> "Apply `Decompose#6994` first, then `Prioritize#99f0` the subproblems"
+> "Apply `Decompose#a2d7` first, then `Prioritize#c0fa` the subproblems"
 
 ## Create your own vocabulary
 
@@ -83,7 +103,7 @@ Or pick specific patterns:
 
 ```bash
 printf "ChainOfThought\nVote\nConsensus\n" > patterns.txt
-sema build my-project.db --from patterns.txt
+sema build my-selection.db --from patterns.txt
 ```
 
 Dependencies are resolved automatically.
@@ -133,9 +153,9 @@ sema pull             # bundled DB -> active writable project DB
 sema pull --dry-run   # preview without writing
 ```
 
-`pull` is non-destructive — your custom patterns are preserved, your local
-`_meta.caution` and `_meta.related` annotations survive, and the whole
-operation is atomic (rolls back on failure). See
+`pull` keeps local cautions and additional related links. If a link has
+become a dependency, it appears only as a dependency. Review the preview
+for superseded local words before applying. A failed pull rolls back. See
 [CLI reference](../tools/cli.md#pull---sync-vocabulary-from-upstream) for
 the exclusion list and version-pinning options.
 
@@ -158,7 +178,9 @@ distinction.
 | `sema_resolve(handle)` | Full definition with dependencies |
 | `sema_tree()` | Browse the taxonomy tree |
 | `sema_handshake(ref, your_hash, strict, your_scheme, your_canonicalization)` | Detect drift by prefix; aggregate roots also require their scheme, and `strict=true` requires full-hash identity and the same canonicalization (none declared is read as 2) |
-| `sema_lookup(ref)` | Get pattern by exact reference |
+| `sema_lookup(ref)` | Retrieve the original card by full ID. A mismatched reference returns an error. |
+| `sema_validate(pattern_json)` | Check a received card without installing it. Compare the returned ID with the agreed ID. |
+| `sema_coverage(ref, depth)` | Read the clause review for the active definition and its dependencies |
 | `sema_root()` | Semantic-set and handle-binding fingerprints for the DB, with its canonicalization |
 | `sema_graph_skeleton()` | High-level layout of patterns + relationships |
 | `sema_use(db_path)` | Switch active vocabulary database |
@@ -172,6 +194,8 @@ distinction.
 
 ## Next
 
+- [Bootstrap review and migration](bootstrap-review.md)
+- [What a passing check can miss](verification-gaps.md)
 - [Core Philosophy](../core/philosophy.md) — why Sema exists
 - [The Pattern Card](../specification/schema.md) — how patterns are structured
 - [CLI Reference](../tools/cli.md) — full command reference

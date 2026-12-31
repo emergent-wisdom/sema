@@ -28,6 +28,11 @@
       "InnovationDiffusion",
       "DensityRatchet",
       "Sideinherit"
+    ],
+    "situations": [
+      "Farming families settle the next valley each generation until the whole island fills.",
+      "How soon will these beetles, breeding and crawling outward, reach the next forest?",
+      "New pottery appeared across the region, but did settlers arrive or just the style?"
     ]
   }
 }

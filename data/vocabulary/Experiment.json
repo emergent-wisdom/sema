@@ -1,12 +1,12 @@
 {
   "handle": "Experiment",
-  "mechanism": "A structured {{protocol}} for causal discovery. Unlike {{verification}}, which confirms a claim already made, Experiment generates a {{solution}} by comparing a control group against a treatment group differing in the variable under test and, so far as declared, nothing else.",
+  "mechanism": "Compare outcomes under control and treatment conditions that differ in the variable under test. Declare the contrast and account for other differences. Use the result for causal discovery or for {{verification}} of an existing assertion.",
   "gloss": "Structured causal discovery via variable isolation",
   "_meta": {
     "tier": 1,
     "ring": 2,
     "related": [
-      "sema:HypothesisLadder#mh:SHA-256:1e4cd70cfbf442861d0a8d486cc67a7d916354b29b20925cbee2606418c84701",
+      "HypothesisLadder",
       "RegressionToMean",
       "ConfoundedAttribution"
     ],
@@ -14,31 +14,33 @@
       "sema:Experiment#mh:SHA-256:c62fce3980caa782eba602ce44307edf9c4cb3f52eeab85523689348dd0db51e",
       "sema:Experiment#mh:SHA-256:40e5e923ead8721b039cd6afa4e49c864a5022483e1c3ff58a12d57fe9a87499",
       "sema:Experiment#mh:SHA-256:3a0d59370d8de7ea45998bd32a52cc52feb62e18aaed29cb76b3a13786c2360b",
-      "sema:Experiment#mh:SHA-256:08165b6c52dae531b39b4a900df552aff0987e341eec30108d6013bb80410a41"
+      "sema:Experiment#mh:SHA-256:08165b6c52dae531b39b4a900df552aff0987e341eec30108d6013bb80410a41",
+      "sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "Did the fertilizer help, or did those tomato plants simply get more sun?",
+      "We want to compare two prompts with everything else about the agent kept the same.",
+      "The treatment group also got a newer app version, so what caused the improvement?"
     ]
   },
   "invariants": [
-    "Control and treatment differ in the variable under test; every other difference is eliminated or written down.",
-    "The design commits in advance to learning from either outcome."
+    "Control and treatment differ in the variable under test. Every other relevant difference is eliminated, balanced by the design or reported with the result as a possible cause.",
+    "Before outcomes are compared, the design names the outcome measured and how each result, including an inconclusive one, will be read."
   ],
   "failure_modes": [
-    "Undeclared difference: something varied that the design did not name, so no cause is established.",
-    "Mechanism assumed: the comparison shows the variable mattered, not why."
+    "Undeclared difference. A relevant factor varied that the design neither balanced nor named, leaving the cause in doubt.",
+    "Reporting a causal mechanism that the comparison did not test."
   ],
-  "sema_id": "sema:Experiment#mh:SHA-256:421e41c03e27f10e09c08b1f884bbcb9addf0f232be0a5bf1097950b40f15748",
-  "sema_ref": "Experiment#421e",
-  "sema_stub": "421e",
+  "sema_id": "sema:Experiment#mh:SHA-256:0ea3427ad2492051e1405d9f9cc718309c96995060e1e45876edfa2b38664e0e",
+  "sema_ref": "Experiment#0ea3",
+  "sema_stub": "0ea3",
   "dependencies": {
     "references": {
-      "protocol": "sema:Protocol#mh:SHA-256:f583ad96f598ecf0c9068f5c1390bdf247d2eb67bd7a14c7ce615c357b957b46",
-      "verification": "sema:Verification#mh:SHA-256:c8de453752e750eb54e0494e7a222377cea99a739b049087ab426cd968b38778"
-    },
-    "yields": {
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "verification": "sema:Verification#mh:SHA-256:a3be78b41fb8df5134d153e902f2d367176c6b073c97163a4937586d8ceaa5fe"
     }
   },
   "sema_layer": "Mind",

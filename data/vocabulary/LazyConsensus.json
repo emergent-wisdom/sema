@@ -1,15 +1,15 @@
 {
   "handle": "LazyConsensus",
-  "mechanism": "Agents execute transactions immediately without waiting for global consensus, assuming everything is valid. If a conflict is detected later, they use a deterministic rollback rule (e.g., 'highest ID wins'). Maximizes speed over safety. It bypasses the blocking {{quorum}}, executing immediately and using the {{time_warp_log}} to resolve conflicts retroactively.",
-  "gloss": "Optimistic execution, retroactive verification",
+  "mechanism": "Agents execute reversible transactions immediately, without waiting for a blocking {{quorum}}. Each result is provisional while a conflict can still reverse it. Participants actively look for conflicts. They use the {{time_warp_log}} to resolve a conflict retroactively under one shared deterministic rule. They revert the rejected transaction and revert or re-evaluate work that depended on it.",
+  "gloss": "Apply reversible transactions immediately and resolve conflicts afterward",
   "failure_modes": [
     "Cascading rollbacks.",
     "Applied to irreversible external action (email sent, funds transferred, API called)\u2014rollback impossible, inconsistency permanent."
   ],
   "invariants": [
-    "Conflict resolution is pure: the same inputs always pick the same winner.",
-    "Reverting a transaction cannot corrupt unrelated state.",
-    "Applies only to reversible or low-stakes actions.",
+    "All participants use the same deterministic resolution rule. The same conflicting transactions always give the same result.",
+    "Reverting a transaction also reverts or re-evaluates work that depended on it and leaves unrelated state intact.",
+    "Apply only to reversible operations with no irreversible external effects.",
     "Conflicts are actively detected, not merely handled if noticed."
   ],
   "preconditions": [
@@ -17,7 +17,7 @@
     "Conflict detection mechanism is active"
   ],
   "postconditions": [
-    "Transaction applied optimistically",
+    "The transaction is applied and identified as provisional while it can still be reversed.",
     "Conflict resolution triggered if divergence detected"
   ],
   "_meta": {
@@ -28,20 +28,32 @@
       "sema:LazyConsensus#mh:SHA-256:81a36b7edd2128ea672990d4487c64770b4da347d359cd217564514017fa9032",
       "sema:LazyConsensus#mh:SHA-256:1c07589188212ac8d7519eb64501c0e6c21d9028fc6a4026adf572b5b2db77ab",
       "sema:LazyConsensus#mh:SHA-256:cb1be5ea25df833482f581771c52a12c2f24b1865b13306e18f6423a99fa94f0",
-      "sema:LazyConsensus#mh:SHA-256:efa93926a2943a952c01702ccf4aae37ca7246d83767ccd17a05a55011892c92"
+      "sema:LazyConsensus#mh:SHA-256:efa93926a2943a952c01702ccf4aae37ca7246d83767ccd17a05a55011892c92",
+      "sema:LazyConsensus#mh:SHA-256:76f5f9d3c8e5301625d4732cc79aaacf4174d411ff1fd81c0fe67f8f78382789"
     ],
     "path": [
       "Society",
       "Coordination"
+    ],
+    "situations": [
+      "Roommates edit the shared shopping list freely and sort out clashes later.",
+      "Can we begin a reversible edit immediately and check for conflicting changes later?",
+      "Two agents acted without waiting for approval, but one had already sent the email."
+    ],
+    "see_also": [
+      {
+        "handle": "ObjectionWindow",
+        "question": "Our rule lets us proceed if nobody objects in time. Has the deadline passed?"
+      }
     ]
   },
-  "sema_ref": "LazyConsensus#76f5",
-  "sema_id": "sema:LazyConsensus#mh:SHA-256:76f5f9d3c8e5301625d4732cc79aaacf4174d411ff1fd81c0fe67f8f78382789",
-  "sema_stub": "76f5",
+  "sema_ref": "LazyConsensus#8acb",
+  "sema_id": "sema:LazyConsensus#mh:SHA-256:8acb3a1f02b5e96eecac07237895db68c35d6579f4680b70334369eb08c0e2bf",
+  "sema_stub": "8acb",
   "dependencies": {
     "references": {
-      "quorum": "sema:Quorum#mh:SHA-256:2a33f05d34bfb2667645680393ca37865d4a7d05d2056eddf4c9df0c13b21744",
-      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:755f480a60517d8e99807da674019db06ab0b7b2edabcc806d833947da4446e4"
+      "quorum": "sema:Quorum#mh:SHA-256:ab99c90e79b95ac0d7b9aff685da364250478eac9e5d23f4893b58732a5104c0",
+      "time_warp_log": "sema:TimeWarpLog#mh:SHA-256:be06fcc63135cbedacddebeae9607bd013e1d7a675d37014ba5d10565dbb7e24"
     }
   },
   "sema_layer": "Society",

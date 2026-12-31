@@ -1,22 +1,23 @@
 {
   "handle": "BaseRateInclude",
-  "mechanism": "Prior probability anchor. Fix the reference class and its base rate before examining the specific case, then adjust for case-specific evidence. Vividness is not evidence. Evidence that places the case in a different reference class changes the prior by changing the class \u2014 a reclassification, not an adjustment.",
+  "mechanism": "Anchor an estimate on a prior probability. Choose the reference class from stated features of the case and fix its base rate before weighing case-specific evidence, then adjust for that evidence. Vivid detail alone does not move the estimate. Evidence that places the case in a different reference class changes the prior by changing the class and is recorded as a reclassification.",
   "gloss": "Outside view over inside view",
   "failure_modes": [
     "Reference Class Tennis: cherry-picking a favourable class.",
     "Stale prior: the class is right and its rate is out of date."
   ],
   "invariants": [
-    "The reference class and its base rate are fixed before the case is examined.",
+    "The reference class and its base rate are recorded before case-specific evidence adjusts the estimate. If the case was seen before the class was chosen, the record says so.",
     "The prior states its source; the posterior states the evidence that moved it.",
-    "A change of reference class is recorded as one, with the new base rate."
+    "A change of reference class is recorded as one, with the new base rate.",
+    "An adjustment uses only information beyond what the reference class already incorporates."
   ],
   "preconditions": [
     "A reference class with a base rate \u2014 measured, or estimated and labelled as such",
     "Specific case evidence"
   ],
   "postconditions": [
-    "Probability estimate adjusted towards mean"
+    "The estimate reflects the stated base rate and case evidence, with any reclassification recorded."
   ],
   "_meta": {
     "tier": 1,
@@ -29,12 +30,18 @@
       "Inference"
     ],
     "supersedes": [
-      "sema:BaseRateInclude#mh:SHA-256:8636331d386b5d9b9f7b6177fa3d3486699c5cc486e823cafb7065ae7554b5a5"
+      "sema:BaseRateInclude#mh:SHA-256:8636331d386b5d9b9f7b6177fa3d3486699c5cc486e823cafb7065ae7554b5a5",
+      "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569"
+    ],
+    "situations": [
+      "How long do kitchen renovations like ours usually take, before counting our special circumstances?",
+      "A forecasting agent starts from how often similar startups survive, then considers the pitch.",
+      "The vivid story swayed everyone, and nobody asked how common such cases are."
     ]
   },
-  "sema_id": "sema:BaseRateInclude#mh:SHA-256:1e637d4655d2b503d5cc333935aa74aabb13d09f174577f4d6cdf0de77688569",
-  "sema_ref": "BaseRateInclude#1e63",
-  "sema_stub": "1e63",
+  "sema_id": "sema:BaseRateInclude#mh:SHA-256:a2bbce908f968f735682224f10c5f527d03d6328093ca7836461a3ebefa8fd84",
+  "sema_ref": "BaseRateInclude#a2bb",
+  "sema_stub": "a2bb",
   "sema_layer": "Mind",
   "sema_category": "Inference"
 }

@@ -1,20 +1,20 @@
 {
   "handle": "CurriculumReplay",
-  "mechanism": "Agents re-train on their own high-scoring past outputs during downtime to reinforce successful behaviors. Self-distillation without external supervision. {{agent}} maintains a replay buffer of successful interactions ranked by outcome quality. During idle cycles, agent samples from buffer and fine-tunes on its own best work. {{decay}} function prioritizes recent successes over stale ones. It draws training examples from the {{experience_sharding}} database, filtering for high-quality outcomes.",
-  "gloss": "Self-supervised reinforcement via memory sampling",
+  "mechanism": "An {{agent}} scores its own past examples, selects high-quality cases and replays them from easier to harder. Replay can use idle cycles or scheduled practice. Selection can use {{decay}} for recency or draw from a history organized by {{experience_sharding}}. Compare performance and retention before and after the trial.",
+  "gloss": "Rehearse selected past successes in increasing order of difficulty",
   "failure_modes": [
     "Model Collapse: {{agent}} over-fits to its own outputs, drifting into a closed loop of hallucination."
   ],
   "invariants": [
-    "Examples ordered by complexity (easy to hard)",
-    "No catastrophic forgetting of earlier lessons"
+    "Use own examples meeting the declared quality standard and replay the selected cases in nondecreasing difficulty.",
+    "Test retention against a declared floor on earlier lessons. Do not report the retention target met if the measured score falls below it."
   ],
   "preconditions": [
-    "Dataset of task examples",
-    "Learning agent"
+    "At least one past output of the learning agent is available for scoring and replay.",
+    "The {{agent}} can change its later behavior through replay."
   ],
   "postconditions": [
-    "{{agent}} performance improved on target distribution"
+    "Report the observed change on the target evaluation, the result of the retention check and any evaluation cases that were also replayed."
   ],
   "_meta": {
     "tier": 1,
@@ -23,22 +23,28 @@
       "sema:CurriculumReplay#mh:SHA-256:a8f76f8f131ce81e85201e2ce5ba85892274510bfd20d1bbdeb9581e61cf28af",
       "sema:CurriculumReplay#mh:SHA-256:3ec21d0874761f9e9da74526e2e0ca3e9ac18ceb1fcc396b8715c0ae3baf1de1",
       "sema:CurriculumReplay#mh:SHA-256:589d2d325987c8acd19de7b7d390748518b1b41f35703be867492f0eab0e90c4",
-      "sema:CurriculumReplay#mh:SHA-256:0ef657942a69bcc9b32e05656bd6b5b4ca9de556c6e634174363c1c9e4c93723"
+      "sema:CurriculumReplay#mh:SHA-256:0ef657942a69bcc9b32e05656bd6b5b4ca9de556c6e634174363c1c9e4c93723",
+      "sema:CurriculumReplay#mh:SHA-256:d4ef056fd8d4bf96e9ec39a6983d0b5d169842fdb1188b9a7e52984088b725d1"
     ],
     "path": [
       "Mind",
       "Memory"
     ],
-    "caution": "Unsupervised self-modification in idle cycles \u2014 replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed."
+    "caution": "Unsupervised self-modification in idle cycles \u2014 replay reinforces whatever scored well, including gamed scores; keep a rollback checkpoint and audit what gets replayed.",
+    "situations": [
+      "A pianist revisits her best past performances, starting with simple pieces and building toward harder ones.",
+      "During idle time, a model retrains on its own top-scoring solutions, sorted from easy to hard.",
+      "Practising on its own old wins made the agent repetitive, and it forgot earlier lessons."
+    ]
   },
-  "sema_id": "sema:CurriculumReplay#mh:SHA-256:d4ef056fd8d4bf96e9ec39a6983d0b5d169842fdb1188b9a7e52984088b725d1",
-  "sema_ref": "CurriculumReplay#d4ef",
-  "sema_stub": "d4ef",
+  "sema_id": "sema:CurriculumReplay#mh:SHA-256:635f0984a50b1c051f6f3115cb2e3d09d9a47555f77513eed1c20a7c2bc6d172",
+  "sema_ref": "CurriculumReplay#635f",
+  "sema_stub": "635f",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "decay": "sema:Decay#mh:SHA-256:482b97f7196f35c8c50be1b2537ec6e04410a4920fcd8409bec735db3278737a",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:50ff836c2fc73c18fed683db6e3707a18525da22b100f3db23b6fd7604a8a85e"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "decay": "sema:Decay#mh:SHA-256:3eb77f33925379913375b5a09c533a2cb39faf91f8e30397f435a0df64e4bdc5",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4"
     }
   },
   "sema_layer": "Mind",

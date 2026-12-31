@@ -15,7 +15,7 @@
     "Records of practice available."
   ],
   "postconditions": [
-    "Evidence-backed candidate pattern(s), or a recorded no-recurrence-found result, returned."
+    "Return evidence-backed candidates or a no-recurrence-found result, and state which records were examined."
   ],
   "_meta": {
     "tier": 2,
@@ -24,22 +24,28 @@
       "sema:PatternEmergence#mh:SHA-256:6b399c301d6fb02ef7579d3ec54425646d83b2cbdf99873bb10534dfaa459fd0",
       "sema:PatternEmergence#mh:SHA-256:8eaa2ad1a9a8465f278536f20f2d3dad3ce579dab2fb28f23da8ae9d2c5ecf69",
       "sema:PatternEmergence#mh:SHA-256:2816103e8793806e339d12e1cd3ebff008f296a85bc3c0cd27ca13dda55d8541",
-      "sema:PatternEmergence#mh:SHA-256:cd8a9d7ed19c4aff92f6617ad198799ec57d497e54a44af46948ade08e577f2a"
+      "sema:PatternEmergence#mh:SHA-256:cd8a9d7ed19c4aff92f6617ad198799ec57d497e54a44af46948ade08e577f2a",
+      "sema:PatternEmergence#mh:SHA-256:c36a27715a030ff0eb89f29c6149a1e756bf7c24fc759ac21162d3edcf58152c"
     ],
     "path": [
       "Mind",
       "Reasoning"
+    ],
+    "situations": [
+      "People have worn a path across the lawn where no sidewalk was planned.",
+      "What habits do our agents already share that nobody ever wrote down?",
+      "That recurring habit in the logs is really a workaround for a broken tool."
     ]
   },
-  "sema_id": "sema:PatternEmergence#mh:SHA-256:c36a27715a030ff0eb89f29c6149a1e756bf7c24fc759ac21162d3edcf58152c",
-  "sema_ref": "PatternEmergence#c36a",
-  "sema_stub": "c36a",
+  "sema_id": "sema:PatternEmergence#mh:SHA-256:0c122b9cd5a8271a1a97975e5edad29af5116dd5829116dca6132131615b850b",
+  "sema_ref": "PatternEmergence#0c12",
+  "sema_stub": "0c12",
   "dependencies": {
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "generalize": "sema:Generalize#mh:SHA-256:29f133fe83dfe2cd7d2b432390f59e3a64a84866b964a2ca6199f8134ba64e7e",
-      "noise": "sema:Noise#mh:SHA-256:fd120b472352611acc251c4c87b08d06ae1187f9f4775d8a69b4ff9b326d2569",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "generalize": "sema:Generalize#mh:SHA-256:94caad95232f93e8bc81ea544272fe96fa29e60dc0ea9e0ea76f1f6133ade574",
+      "noise": "sema:Noise#mh:SHA-256:ae47a79785c481143c9aeb0c75361c2fc1e8309ae4039e7b0457e1d556613bdb",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d"
     }
   },
   "sema_layer": "Mind",

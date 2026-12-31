@@ -1,0 +1,5 @@
+#!/bin/sh
+# From a checkout, run the native CLI without replacing any installed Python command.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec cargo run --quiet --locked --release --manifest-path "$root/rust/Cargo.toml" -- "$@"

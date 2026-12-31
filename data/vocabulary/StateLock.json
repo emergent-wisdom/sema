@@ -1,11 +1,11 @@
 {
   "handle": "StateLock",
-  "mechanism": "A coordination pattern where two {{actor}}s temporarily 'fuse' a subset of their writable {{state}}. During the {{lock}}, changes require a cryptographic signature from both. Contention triggers {{backoff}} and {{cooldown}}.",
-  "gloss": "Atomic coordination via temporary state fusion",
+  "mechanism": "Two {{actor}}s jointly acquire one {{lock}} on write access to a {{state}} subset. The pair is the sole holder. It releases the grant on completion or declared timeout. Contention triggers {{backoff}} and {{cooldown}}.",
+  "gloss": "Temporary exclusive write grant held jointly by two actors",
   "failure_modes": [
     "Deadlock: both parties wait for each other indefinitely.",
-    "Livelock: lock acquired and released rapidly, denying access to others.",
-    "Premature dissolution: state auto-dissolves while legitimate work is in progress."
+    "The pair repeatedly releases and reacquires the lock, starving other contenders.",
+    "Premature expiry: The declared timeout ends the grant while legitimate work is in progress."
   ],
   "_meta": {
     "ring": 0,
@@ -15,33 +15,39 @@
       "sema:StateLock#mh:SHA-256:774b674f80993c49b0a348c384397f80027af319faa3440813d9d53b3eaa6a14",
       "sema:StateLock#mh:SHA-256:b91b68adbca94d80103e153ae63a987cbd7fb3a29463a5c8e6d88132b85cfa9a",
       "sema:StateLock#mh:SHA-256:7cd86a9de68522b752366ef04de32f743b57ef16232866522ccdafb1f35c6da9",
-      "sema:StateLock#mh:SHA-256:8bde7c49752578e5c76e46d33b995497728f486d69d99ff618b9dbeaa7586c78"
+      "sema:StateLock#mh:SHA-256:8bde7c49752578e5c76e46d33b995497728f486d69d99ff618b9dbeaa7586c78",
+      "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8"
     ],
     "path": [
       "Society",
       "Protocols"
+    ],
+    "situations": [
+      "Two executors must both sign each estate ledger change while nobody else may edit it.",
+      "Two agents must co-sign an escrow update while everyone else is kept from writing.",
+      "One partner changed the shared record alone during the period reserved for both."
     ]
   },
   "signature": [
     "Lock(State)"
   ],
-  "sema_ref": "StateLock#c9c2",
-  "sema_id": "sema:StateLock#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8",
-  "sema_stub": "c9c2",
+  "sema_ref": "StateLock#fbdc",
+  "sema_id": "sema:StateLock#mh:SHA-256:fbdc823d1d60a64104744d7cadd52b231ce1b843e70acb8541a7d04cdfd1bd2d",
+  "sema_stub": "fbdc",
   "invariants": [
-    "Both {{actor}}s sign every write to the fused {{state}} subset.",
-    "Exclusive over that subset: no third party writes it while the {{lock}} holds.",
-    "Temporary: the fusion ends on completion or timeout, never implicitly."
+    "Both distinct {{actor}}s sign the same write to the locked {{state}} subset before it takes effect.",
+    "Only the pair may write the subset, and only while its {{lock}} is held.",
+    "Release on completion or declared timeout ends all write access under this grant."
   ],
   "dependencies": {
     "composes_with": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "cooldown": "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df"
+      "cooldown": "sema:Cooldown#mh:SHA-256:ffee3941ed15f810f7716678ece16325616e372dfb5ae8d0b9e1d29387e06ce2"
     },
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8",
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "sema_layer": "Society",

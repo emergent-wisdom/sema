@@ -1,53 +1,60 @@
 {
   "handle": "SpotAudit",
-  "mechanism": "A probabilistic audit where a verifier requests a random sample of an agent's internal memory or logs. The agent must provide a Merkle proof for that specific slice. Keeps agents honest without full audits. Utilizes {{state_audit}}.",
-  "gloss": "Random sampling of internal state",
+  "mechanism": "Choose an unpredictable random sample from previously committed state or logs. For every requested slice verify the returned proof, such as a Merkle proof, against that slice and the prior commitment. Compare the slice with the expected value or rule. Keep a slice with a missing, late or invalid proof in the sample and mark it unverified. Record the result for every selected slice in an {{audit}}.",
+  "gloss": "Random sample checked against a prior commitment",
   "failure_modes": [
-    "Privacy leakage from the sample."
+    "Privacy leakage from the sample.",
+    "A deviation outside the sample, or an event left out of the committed state, goes undetected."
   ],
   "invariants": [
-    "The {{audit}} target is unpredictable to the auditee before selection.",
-    "Proof is returned within `response_deadline`."
+    "The sample is unpredictable to the auditee before selection.",
+    "A pass requires every originally selected slice to have a valid proof against the prior commitment within response_deadline and to meet the expected value or rule.",
+    "Record a result for each selected slice, including any missing, late or invalid response."
   ],
   "preconditions": [
-    "Auditor has authority key"
+    "The auditor has authority to request the sample and a trusted prior commitment."
   ],
   "postconditions": [
-    "{{audit}} result published to ledger"
+    "The {{audit}} records the verdict for the selected sample."
   ],
   "_meta": {
     "tier": 1,
     "ring": 1,
     "supersedes": [
       "sema:SpotAudit#mh:SHA-256:66730b2af0aece3adb72ca9e81b48085fc3654642b14cf82f3d8d2ae4890396d",
-      "sema:SpotAudit#mh:SHA-256:c00cb4b5955cf4cefc126978f1c4f06d5f1a9b505ff0b92f50af1b047b82c3dc"
+      "sema:SpotAudit#mh:SHA-256:c00cb4b5955cf4cefc126978f1c4f06d5f1a9b505ff0b92f50af1b047b82c3dc",
+      "sema:SpotAudit#mh:SHA-256:d3a9df6a57f06278d581310ad3f0cb57941311ced0fb7360a5041e9093231b8a"
     ],
     "path": [
       "Infrastructure",
       "Verification"
+    ],
+    "situations": [
+      "The treasurer submitted sealed records, so which receipts should be pulled without warning?",
+      "Checking every stored record is too costly, so random ones must prove they are unchanged.",
+      "One randomly chosen entry had no valid proof, so they swapped in another."
     ]
   },
-  "sema_id": "sema:SpotAudit#mh:SHA-256:d3a9df6a57f06278d581310ad3f0cb57941311ced0fb7360a5041e9093231b8a",
-  "sema_ref": "SpotAudit#d3a9",
-  "sema_stub": "d3a9",
+  "sema_id": "sema:SpotAudit#mh:SHA-256:ef7ed5124274ab794419c56fe50d481cc64ad018901aff7c66e91c2b8b8973f5",
+  "sema_ref": "SpotAudit#ef7e",
+  "sema_stub": "ef7e",
   "parameters": [
     {
       "name": "response_deadline",
       "type": "Duration",
-      "range": "unspecified",
-      "description": "How long the auditee has to return a proof. Referenced by the second invariant, which previously named a T_max nothing defined."
+      "range": "> 0",
+      "description": "Time from challenge to proof deadline."
     },
     {
       "name": "sample_size",
       "type": "Integer",
-      "range": "[1, 1000]",
+      "range": "positive integers",
       "description": "Slices requested per audit."
     }
   ],
   "dependencies": {
     "references": {
-      "audit": "sema:Audit#mh:SHA-256:be970add829f4f162533569b04c9ffd12ea4d070d53405a4993f0785d4074f77",
-      "state_audit": "sema:StateAudit#mh:SHA-256:63cfd2311667bd0cf3634a23d7c6bb15018d7903ec89e6f5453a827251d7a43c"
+      "audit": "sema:Audit#mh:SHA-256:65fe01d4c797a89da735aae4c23a6d675b645126184442e6efd57cdf24434be6"
     }
   },
   "sema_layer": "Infrastructure",

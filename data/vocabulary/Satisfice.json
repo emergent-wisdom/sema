@@ -1,7 +1,7 @@
 {
   "handle": "Satisfice",
   "mechanism": "Threshold Acceptance: Define minimum acceptable criteria upfront. Evaluate options sequentially. Accept first option meeting all thresholds. Stop searching. Optimality is sacrificed for speed and cognitive efficiency. It implements a relaxed version of {{optimal_stop}}, terminating the search as soon as the first valid candidate is found.",
-  "gloss": "Optimizing for speed via threshold acceptance",
+  "gloss": "Accept the first option that meets fixed minimum criteria",
   "failure_modes": [
     "Threshold Drift: Unconsciously lowering standards during the search to force a match."
   ],
@@ -14,30 +14,36 @@
     "Evaluation function exists."
   ],
   "postconditions": [
-    "{{option}} meeting threshold found OR space exhausted.",
+    "The search ended because an {{option}} met every threshold, the space was exhausted or a declared search limit was reached. The result states which.",
     "No backtracking occurred.",
-    "{{decision}} final."
+    "An accepted {{option}} is a final {{decision}}. Without a match, no option is accepted."
   ],
   "_meta": {
     "tier": 1,
     "ring": 2,
     "supersedes": [
       "sema:Satisfice#mh:SHA-256:91615d1f2766f4391d8b6b01a9ce2c576ecabf278336b638ce9309d916d1827d",
-      "sema:Satisfice#mh:SHA-256:ac34d966be2982e055c21bdd09f05f7f341c21f6d4f1f3966b11f443abf2af40"
+      "sema:Satisfice#mh:SHA-256:ac34d966be2982e055c21bdd09f05f7f341c21f6d4f1f3966b11f443abf2af40",
+      "sema:Satisfice#mh:SHA-256:29ce1b5967705cc8c613f750d35c2481d311a1c9308c1959cfd812635e2faf0e"
     ],
     "path": [
       "Mind",
       "Strategy"
+    ],
+    "situations": [
+      "I'll take the first apartment that meets my budget, commute and size requirements.",
+      "The agent should stop comparing suppliers once one meets every minimum requirement.",
+      "After weeks of viewings, we quietly lowered our minimum standards just to finish looking."
     ]
   },
-  "sema_id": "sema:Satisfice#mh:SHA-256:29ce1b5967705cc8c613f750d35c2481d311a1c9308c1959cfd812635e2faf0e",
-  "sema_ref": "Satisfice#29ce",
-  "sema_stub": "29ce",
+  "sema_id": "sema:Satisfice#mh:SHA-256:ddcf9abeb52e65f3ebb30b5321f9658ebe6e7828c5e255836d87b113b90438ad",
+  "sema_ref": "Satisfice#ddcf",
+  "sema_stub": "ddcf",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
       "optimal_stop": "sema:OptimalStop#mh:SHA-256:975a03119434e7abb3e4fb2e7176865203b46f9a6f282630c454303f8507157a",
-      "option": "sema:Option#mh:SHA-256:134bea703754281f36b52e9e6901090a3db9ce84f0d843a8e1d18151c0c5beb0"
+      "option": "sema:Option#mh:SHA-256:a8a31784bae571325b5d0e9b70529b61159e62722d471550f5603401bd4d1a89"
     }
   },
   "sema_layer": "Mind",

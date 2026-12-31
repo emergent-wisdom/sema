@@ -3,12 +3,11 @@
   "data_schema": {
     "type": "object",
     "required": [
-      "payload",
-      "source_id"
+      "payload"
     ],
     "properties": {
       "payload": {
-        "description": "The raw fact or value (any valid JSON)"
+        "description": "The value as received at this stage. Any valid JSON."
       },
       "source_id": {
         "type": "string",
@@ -20,19 +19,27 @@
       }
     }
   },
-  "mechanism": "A single unit of raw, unprocessed fact. Unlike information, it has no attached meaning yet, just existence. Singular of Data.",
-  "gloss": "Raw unit of fact",
+  "mechanism": "A single value taken as input before interpretation at the current stage. Its origin and any conclusion drawn from it are distinct from the value itself.",
+  "gloss": "One raw input value",
   "_meta": {
     "ring": 1,
     "tier": 1,
     "path": [
       "Infrastructure",
       "Data Structures"
+    ],
+    "supersedes": [
+      "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937"
+    ],
+    "situations": [
+      "The thermometer says 38.2, and I haven't decided what that means yet.",
+      "The pipeline should store the sensor reading separately from any conclusion drawn from it.",
+      "The log recorded 'user was angry' instead of what the user typed."
     ]
   },
-  "sema_id": "sema:Datum#mh:SHA-256:f90456c1067ac5db4e9825a82a22bc58086022f8acd0d0f63fdfeaeb6be2e937",
-  "sema_ref": "Datum#f904",
-  "sema_stub": "f904",
+  "sema_id": "sema:Datum#mh:SHA-256:f3cf1ccc776b09f66a0d2b17416130890fef7f65498721ef70472c25252a8efc",
+  "sema_ref": "Datum#f3cf",
+  "sema_stub": "f3cf",
   "sema_layer": "Infrastructure",
   "sema_category": "Data Structures"
 }

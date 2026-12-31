@@ -1,14 +1,14 @@
 {
   "handle": "IntentGap",
-  "mechanism": "Cognitive analysis of the divergence between intended {{decision}} and actual {{outcome}}. Examines why reality differed from intent: external factors, execution errors, model misspecification, or unforeseen consequences. Essential for learning and calibration.",
+  "mechanism": "Compare the intended result of a {{decision}} with the observed {{outcome}}. Assess the choice using information available when it was made. Examine execution, external events and model errors using the available evidence.",
   "gloss": "Analyzing intent-outcome divergence",
   "failure_modes": [
     "Hindsight Bias: Judging past decisions by outcomes rather than information available at decision time.",
-    "Attribution Error: Blaming external factors when internal errors caused the gap."
+    "A review blames circumstances for an internal error or a person for chance without evidence for that attribution."
   ],
   "invariants": [
-    "Analysis separates decision quality from outcome luck",
-    "Causal attribution must be evidence-based"
+    "Judge the {{decision}} by the intent stated and the information available when it was made. Assess the result separately.",
+    "Support any attribution with relevant evidence and identify remaining causal uncertainty."
   ],
   "preconditions": [
     "{{decision}} was made with explicit intent",
@@ -16,7 +16,7 @@
   ],
   "postconditions": [
     "Gap analysis produced",
-    "Learning opportunities identified"
+    "Report any lessons supported by the analysis or state what remains unknown."
   ],
   "_meta": {
     "tier": 2,
@@ -24,25 +24,31 @@
     "supersedes": [
       "sema:IntentGap#mh:SHA-256:5dc4af64c8178e975cb7d6c1325132b7af673a69e445a37f9dc1e4aa8565ef14",
       "sema:IntentGap#mh:SHA-256:98b23d5faa3bb1d941a148b9c7596f6725f1b70d3447ee247243944e75114e13",
-      "sema:IntentGap#mh:SHA-256:5248808e441eab02fd0fbc6ae41abca66c3c66e7883d3f623d2f1a802b3e1cd1"
+      "sema:IntentGap#mh:SHA-256:5248808e441eab02fd0fbc6ae41abca66c3c66e7883d3f623d2f1a802b3e1cd1",
+      "sema:IntentGap#mh:SHA-256:0c14e83c328756592d5d0d2e690522c3589d33778ce38871cbcaf594f8dd679f"
     ],
     "path": [
-      "Society",
-      "Protocols"
+      "Mind",
+      "Inference"
     ],
     "related": [
-      "Coursecandor#639e"
+      "Coursecandor"
+    ],
+    "situations": [
+      "The picnic got rained out despite a clear forecast. Was choosing that day a mistake?",
+      "The agent's rollout missed its goal. Was it the plan, execution or bad luck?",
+      "We're calling it a bad call only because it turned out badly."
     ]
   },
-  "sema_id": "sema:IntentGap#mh:SHA-256:0c14e83c328756592d5d0d2e690522c3589d33778ce38871cbcaf594f8dd679f",
-  "sema_ref": "IntentGap#0c14",
-  "sema_stub": "0c14",
+  "sema_id": "sema:IntentGap#mh:SHA-256:c9603639c3b634fef8ed7e78f495f24e939f06580e7734296a3b47ae0e612207",
+  "sema_ref": "IntentGap#c960",
+  "sema_stub": "c960",
   "dependencies": {
     "references": {
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
-      "outcome": "sema:Outcome#mh:SHA-256:753768dae28040f1291ee2849d2aac2a08bbffd836cfab679bdbea9a6ff7ec03"
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "outcome": "sema:Outcome#mh:SHA-256:ee1e5d421662c40de11d33fddfaf38f2d6a2660d9fc5cacce2a3425fa44771b3"
     }
   },
-  "sema_layer": "Society",
-  "sema_category": "Protocols"
+  "sema_layer": "Mind",
+  "sema_category": "Inference"
 }

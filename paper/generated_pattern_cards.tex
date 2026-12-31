@@ -7,99 +7,102 @@ Only semantic fields are included---these are the exact fields that produce the 
 Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emph{not} part of the hash.
 
 \Needspace{7\baselineskip}
-\subsection{sema:StateLock\#mh:SHA-256:c9c2809bdf97bb6ac17a8ffe428d4aa9a28294b99d64cc8a336a239d26a8afb8}
+\subsection{sema:StateLock\#mh:SHA-256:fbdc823d1d60a64104744d7cadd52b231ce1b843e70acb8541a7d04cdfd1bd2d}
 
 \begin{lstlisting}
 {
   "dependencies": {
     "composes_with": {
       "backoff": "sema:Backoff#mh:SHA-256:9e59718422f5408d7892feccb6d538a21103f9573b122b891ee3c8cf66303e72",
-      "cooldown": "sema:Cooldown#mh:SHA-256:c288d88055cb0aae80c4b67ed62afcd3ebcc5de18749fc6efb15e9f8c529b9df"
+      "cooldown": "sema:Cooldown#mh:SHA-256:ffee3941ed15f810f7716678ece16325616e372dfb5ae8d0b9e1d29387e06ce2"
     },
     "references": {
-      "actor": "sema:Actor#mh:SHA-256:86fc0930b97ffb4fe85d4820af8e17a43166b745d181895f576edf39edde6aa8",
-      "lock": "sema:Lock#mh:SHA-256:95c2ee952a5301d4b346a5e8693350829d88b3c600048eedcf87bb00c23ee5fb",
-      "state": "sema:State#mh:SHA-256:4f25e6a16ccd37dc0bc154cccc7055cb504d49daa8b712f372a425eb6c7b8cb2"
+      "actor": "sema:Actor#mh:SHA-256:d32ebb87e5627011eb46d5ae35fae7283672490da71304bdbcdd348c7710e6d5",
+      "lock": "sema:Lock#mh:SHA-256:f0aa079d3c0b9e6e464d2d58e3c9765b6e99aa0ffebca926e1c3302712889d49",
+      "state": "sema:State#mh:SHA-256:dd7a6a4d3b7ae6c7ba71aeeb6d3b7f28df4ef46bc03e90c761dbad7e5b17127a"
     }
   },
   "signature": [
     "Lock(State)"
   ],
-  "mechanism": "A coordination pattern where two {{actor}}s temporarily 'fuse' a subset of their writable {{state}}. During the {{lock}}, changes require a cryptographic signature from both. Contention triggers {{backoff}} and {{cooldown}}.",
-  "gloss": "Atomic coordination via temporary state fusion",
+  "mechanism": "Two {{actor}}s jointly acquire one {{lock}} on write access to a {{state}} subset. The pair is the sole holder. It releases the grant on completion or declared timeout. Contention triggers {{backoff}} and {{cooldown}}.",
+  "gloss": "Temporary exclusive write grant held jointly by two actors",
   "invariants": [
-    "Both {{actor}}s sign every write to the fused {{state}} subset.",
-    "Exclusive over that subset: no third party writes it while the {{lock}} holds.",
-    "Temporary: the fusion ends on completion or timeout, never implicitly."
+    "Both distinct {{actor}}s sign the same write to the locked {{state}} subset before it takes effect.",
+    "Only the pair may write the subset, and only while its {{lock}} is held.",
+    "Release on completion or declared timeout ends all write access under this grant."
   ],
   "failure_modes": [
     "Deadlock: both parties wait for each other indefinitely.",
-    "Livelock: lock acquired and released rapidly, denying access to others.",
-    "Premature dissolution: state auto-dissolves while legitimate work is in progress."
+    "The pair repeatedly releases and reacquires the lock, starving other contenders.",
+    "Premature expiry: The declared timeout ends the grant while legitimate work is in progress."
   ]
 }
 \end{lstlisting}
 
 \Needspace{7\baselineskip}
-\subsection{sema:FractalIntelligence\#mh:SHA-256:77398a38a5c907b5e94cc5ec7919f6a198299f3397c5d580783da9cd1e8b3d77}
+\subsection{sema:FractalIntelligence\#mh:SHA-256:e4eac7b43459d52560f891b6224b93f716a9f1983e8725c43973c4404b6266d5}
 
 \begin{lstlisting}
 {
   "dependencies": {
     "composes_with": {
-      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:a6dbe910a57206b1a10d3b60733dfe3b98fa85696e701674abe860ee0b730950",
-      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:661109205c507b2c26d683d091de7f8b782bf2d6c2e9192373b242a9b078ac71",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "problem_framer": "sema:ProblemFramer#mh:SHA-256:ad6b7fc1f14f2e26dd0d230f81382a2c602c365ebe4b9ad5fd390fb0c2d4c4fc",
-      "reason": "sema:Reason#mh:SHA-256:81ec8196c7c1c761fe353c8d26463bcb61b54f844aa3422a40019f82ef202321",
-      "recursion_dive": "sema:RecursionDive#mh:SHA-256:a86f17bad949a7a5405f04b4bc43a3e6be28c5c31e8328ccf178fa292719d754",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:ff4b4921d148c7672540eb0ec6201e5eed9b7c06b6442c6525399a856f121bfa",
-      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:d75752f332fe14ae3abf2253a45ab180034d2becc3a7e19e3e30da3c94b3c636",
-      "synthesis": "sema:Synthesis#mh:SHA-256:4f1fecba4183e6a79bfb3bd8f1981a6b6fb9f3dced92a484a9aa466c93ae249b"
+      "localized_learning": "sema:LocalizedLearning#mh:SHA-256:c97b255fb87ea8f4eadd42cb97b5af99ba48fa4216675ae86ff595e443a4e6f8",
+      "marginal_value_rule": "sema:MarginalValueRule#mh:SHA-256:47b9a347f0b197ce294b7dd11ac89be1966f633e6cd1808327362198c4c6e898",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "problem_framer": "sema:ProblemFramer#mh:SHA-256:101e698d8a02f0e6b72362e6ed7a9d3b148e98c8a39c9719645a6fa9898a72b2",
+      "reason": "sema:Reason#mh:SHA-256:feb605804f7de84e745d543d479e2b2170bd9bc8fd016336aab6cd4af82100f8",
+      "recursion_dive": "sema:RecursionDive#mh:SHA-256:02f48de0df0d5eefc000a3aa0c6f35ec4ab24d06a00001ccc0c9efb6c41b2a5a",
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96",
+      "solver_decomposition": "sema:SolverDecomposition#mh:SHA-256:1067380b04c86bc5884787941ddfc00ecdce9e47c8081432b202047d6b8645ee",
+      "state_snapshot": "sema:StateSnapshot#mh:SHA-256:cf3eafa1b28c0e5e8bb458bc9856d2a1c1d38196f158a9544ab1fc8a640eeade",
+      "synthesis": "sema:Synthesis#mh:SHA-256:3c4dc64bb6da0463d3592c536ec60b885a9f9ffaddae1ac3b39acde9d5e7b6cf"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "conservation": "sema:Conservation#mh:SHA-256:0b32d007b27a9b5201c46931bdbabd09d08ff9d7b01cf49469f61709989507c2",
-      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:50ff836c2fc73c18fed683db6e3707a18525da22b100f3db23b6fd7604a8a85e",
-      "specialize": "sema:Specialize#mh:SHA-256:799d587f9e409c7f9fbf13f5dc83a2437068df8a0738f9bcfb910ee00c0c20a1",
-      "strategy": "sema:Strategy#mh:SHA-256:3dc598d0c6af12389df445c204e17df03950dbc886656b85700e6c87c31b2eef",
-      "system": "sema:System#mh:SHA-256:f8eb318a1113a10fead02fbf14ae433767ac1a69c9579cdb584cc622068e90b3",
-      "task": "sema:Task#mh:SHA-256:a85010f508f85055170c396c8fa390125c1206888c565ac10651f3969a339f8d",
-      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:f9fba480ef013c98691c0ccb6cbbd58dab5183e60798c550ff0de093dbd30727"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "experience_sharding": "sema:ExperienceSharding#mh:SHA-256:ed383807c29b9556f87f8f2e30851c1431b2157766442c0526610d588fe8fdf4",
+      "solver": "sema:Solver#mh:SHA-256:6a7beadb2c139ef199f2b54735d71f367fe191405fc865f8bfd3190352c16fd7",
+      "specialize": "sema:Specialize#mh:SHA-256:e4ac76bcd5a0a5ec23fc974a39391729811c03370cf8ffb870cbea215fb81418",
+      "strategy": "sema:Strategy#mh:SHA-256:7adc45aba0c1617ffc4ba1c69dae4792bd41c4ef2cce88e29696d7f7f7a065ea",
+      "system": "sema:System#mh:SHA-256:12761ad412fb9b855aadd525f137f6e7b88cc644475b22ac0a7e85c531274e0d",
+      "task": "sema:Task#mh:SHA-256:29e15fd20896969732316836943e2e54559f0237caa9becad8c92c119bf0c44b",
+      "universal_solver_tree": "sema:UniversalSolverTree#mh:SHA-256:dd7c7d25ee82ce3fefb45529e9d84777952f63d7e51cb9d9acc35c7ae8df7c14"
     }
   },
   "signature": [
     "System(Reason)"
   ],
-  "mechanism": "Expansion of cognitive capability through {{solver_decomposition}}: a concept (problem or task) is broken into contract-bound sub-concepts, each governed by the same five-surface Solver Contract (Manifest, Execute, Consult, Verify, Feedback) that governs the parent. A few {{agent}}s can assign solver roles to themselves and perform lightweight fractal intelligence for a specific problem \u2014 the resulting structure may persist as a reusable pattern that improves through use, or may be torn down at completion; both are legitimate modes. The unified {{system}} of scalable cognition uses {{reason}} to orchestrate fractal expansion within the {{universal_solver_tree}}. A {{problem_framer}} initiates by formulating a high-level {{strategy}} before assigning a {{polymorphic_solver}} to a {{task}}; the solver executes a {{recursion_dive}} to spawn child nodes, each applying {{specialize}} with {{localized_learning}}, while {{experience_sharding}} and {{synthesis}} preserve global coherence. {{state_snapshot}} provides crash recovery for persistent instances. {{marginal_value_rule}} governs recursion depth. On failure, {{reframe}} restructures the tree.",
-  "gloss": "Expansion of cognitive capability through recursive decomposition of concepts into contract-bounded sub-concepts",
+  "mechanism": "One or more {{agent}}s use {{solver_decomposition}} to split concepts into independently callable roles. A {{problem_framer}} sets the {{strategy}} for a {{task}}. A {{polymorphic_solver}} can {{reason}} within the {{system}} and use {{recursion_dive}} to create children in the {{universal_solver_tree}}. Children {{specialize}}. Use {{synthesis}} to combine results, {{reframe}} on a framing failure and {{localized_learning}} for attributable feedback. A persistent tree can use {{experience_sharding}} and {{state_snapshot}}. A temporary tree may finish with the task.",
+  "gloss": "A way to expand capability by recursively dividing concepts into sub-concepts handled by solvers that share a contract",
   "invariants": [
-    "Fractal Self-Similarity: The process at the Root is identical to the process at the Leaf.",
-    "Bounded Expansion: Recursion is limited by Economic constraints (Marginal Value).",
-    "Memory {{conservation}}: Specialization must not result in the loss of global context."
+    "Every node, including root and leaves, obeys the same five-surface {{solver}} contract. Expose Manifest and Execute, declare support for Consult, Verify and Feedback and honor each supported surface.",
+    "Apply {{marginal_value_rule}} before each expansion. Expand only an eligible branch within the remaining budget.",
+    "Keep the global task context recoverable across every specialization and available for synthesis. Preserve its constraints on delegated work and on any combined result offered as a solution."
+  ],
+  "failure_modes": [
+    "Two locally valid results conflict when combined, for example by spending the same resource twice."
   ]
 }
 \end{lstlisting}
 
 \Needspace{7\baselineskip}
-\subsection{sema:SpectralTune\#mh:SHA-256:c0aab008d2cd2f653e56508356987477f9207b4cf6435f4416105b3f37bd544a}
+\subsection{sema:SpectralTune\#mh:SHA-256:47d753a688e0d9ce068d901aade928e35930d82ff4cb50801dfa3c4fdc111c97}
 
 \begin{lstlisting}
 {
   "dependencies": {
     "accepts": {
-      "signal": "sema:Signal#mh:SHA-256:6eaff8a06e08e75279670bc09d88175d130815240fdfb3a21252c0364769c1fc"
+      "signal": "sema:Signal#mh:SHA-256:58dbcc2a9351eadb3d79d8473b804c34d47ba4a5c6ac6ac8a1511aa278204af3"
     }
   },
-  "mechanism": "Instead of sending a message and hoping it is understood, the sender transmits a 'tuning {{signal}}'\u2014a sequence of hash-based challenges representing the semantic context (ontology, assumptions, version). The receiver must 'resonate' by proving they hold the matching semantic context.",
-  "gloss": "Verifying ontology alignment before data transfer",
+  "mechanism": "The sender issues a {{signal}} with challenges for an ordered representation of the shared context, including its version. The receiver compares the agreed digests with its local context and sends Tune_ACK for this exchange only on a complete match.",
+  "gloss": "Compare declared context before payload processing",
   "invariants": [
-    "No payload data is processed before Tune_ACK.",
+    "Process payload only after Tune_ACK for the matching challenges of this exchange and only under the context version that was compared.",
     "On hash mismatch, halt and escalate rather than retry."
   ],
   "preconditions": [
-    "Both agents possess valid hash function H"
+    "Both parties agree on the context scope, representation, ordering and hash algorithm."
   ],
   "postconditions": [
     "Channel is established with matching context hashes, OR connection terminated and escalated"
@@ -108,24 +111,25 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
     {
       "name": "context_chunks",
       "type": "PositiveInteger",
-      "range": "unspecified",
-      "description": "Prompts to hash"
+      "range": "positive integers",
+      "description": "Number of context chunks covered by the comparison."
     },
     {
       "name": "hash_algo",
       "type": "String",
       "range": "{BLAKE3, SHA256}",
-      "description": "Hash algorithm for semantic context verification"
+      "description": "Hash algorithm both parties use to compare the encoded context."
     }
   ],
   "failure_modes": [
-    "Over-strict halt: a benign version skew or encoding difference produces a hash mismatch and halts a channel whose parties would have understood each other. Hash equality admits no partial match, so any difference is total."
+    "Over-strict halt: a benign version skew or encoding difference produces a hash mismatch and halts a channel whose parties would have understood each other. Hash equality admits no partial match, so any difference is total.",
+    "Matching digests are read as shared interpretation although the parties apply the same context differently."
   ]
 }
 \end{lstlisting}
 
 \Needspace{11\baselineskip}
-\subsection{sema:SteelmanCheck\#mh:SHA-256:b004eb6d85a184da7f9bb7fc06d011bc869f6eb6ad1061f30cbbbcc4c2b8f6aa}
+\subsection{sema:SteelmanCheck\#mh:SHA-256:8437f4fb59a0754d0e9cb3ce22c842853c9098130f3c53b51ff4333bbf1ea3c1}
 
 \textbf{Note}: This pattern was downgraded to \textbf{Tier~2} following adversarial analysis.
 
@@ -134,17 +138,17 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
 {
   "dependencies": {
     "composes_with": {
-      "check": "sema:Check#mh:SHA-256:6890b221c38531710528cd84bbf3a957e29d9836dfc9c02669fc0a86709bcb00",
-      "critique": "sema:Critique#mh:SHA-256:646b71acb10a6b7f0874f3d5c7977c44d253f29f9c1231c974d85c7fba131980",
-      "judge": "sema:Judge#mh:SHA-256:704cbb71588d7a3bafa08b71c863005e31ec4400860b9cb8b094e660da9c7c6c"
+      "check": "sema:Check#mh:SHA-256:98c2054fe5ed5106fdde0c8b50f9d104a0bcdd057d5eaf1d77aae1d6120cdf89",
+      "critique": "sema:Critique#mh:SHA-256:cf82545e662e075e65e0df4c1aa667fbcb4bd13e2217553b66e5bba8ed1e55c9",
+      "judge": "sema:Judge#mh:SHA-256:def99f4d5419f8cf697e06b2541adea5290319853b5a84142e490626ce837fd1"
     },
     "references": {
-      "agent": "sema:Agent#mh:SHA-256:e127459069739fffc96a71d54ef6e8c97ca53471d5349c16aa72a092a33756cd",
-      "belief": "sema:Belief#mh:SHA-256:09e1c919d9829e30422f3fffee11c1af4af54ac7894d157ff371ed50b03f69b1",
-      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:c8a4abe2e0ce048be16d25f890a50f8c7095e099b5ab2de23aa059942328f387",
-      "decision": "sema:Decision#mh:SHA-256:b1407127acd4a39314fc24b418310e4b95e0347e4e22f376151ab765e2dfd2c7",
-      "loop": "sema:Loop#mh:SHA-256:37f953c0b21b9b0c72a639c4e1a54354faa71f07905531d271f6bbf40c341603",
-      "robustness": "sema:Robustness#mh:SHA-256:5304c7824b76c6f308bb1a33ba6171d41fd061a5b104f21710bbb6c7a7c85b43"
+      "agent": "sema:Agent#mh:SHA-256:54953fb7b129b887bdc20fd67a197477fa54af742f047c5295d64d58f7dffa68",
+      "belief": "sema:Belief#mh:SHA-256:00dee97848067cb549416234c70f53fddf5776ee7ce925f7cb15dcdf00d27b7d",
+      "cognitive_bias": "sema:CognitiveBias#mh:SHA-256:3d9ad05350a0c8f33b096a11f0c0598bd5aed983532c0493d966e6bbb9421b9d",
+      "decision": "sema:Decision#mh:SHA-256:ff058d811095b274f7698b2486a6fdaa9ea6e66bc5af38de58d7c0270c8b4a51",
+      "loop": "sema:Loop#mh:SHA-256:254c2c2f63cb7e6092a528fc5f986814ca5fcc49111ed8740d4db45221c22553",
+      "robustness": "sema:Robustness#mh:SHA-256:11a04c31ccd76537adab19b91c3c4fcb882ff1277d35427d711bf035525d88ff"
     }
   },
   "signature": [
@@ -152,12 +156,12 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
     "Critique(Belief)",
     "Judge(Critique)"
   ],
-  "mechanism": "Before finalizing a {{decision}} or output, the {{agent}} MUST generate a claim-specific counter-argument to its conclusion. It uses {{critique}} to challenge the underlying {{belief}}, {{judge}} to score the counter-argument, and {{check}} to test the {{decision}}'s {{robustness}} against any counter-argument that meets `strength_threshold`. A sub-threshold counter-argument is strengthened up to `iteration_limit`; if no adequate counter-argument is produced, release is blocked. Once an adequate counter-argument exists, a Falsified robustness result requires revision or discard, Unknown blocks release pending review, and only Verified permits finalization. It prevents confirmation {{cognitive_bias}}. For adversarial contexts, see adversarial steelmanning.",
+  "mechanism": "Before release, the {{agent}} uses {{critique}} to challenge the specific {{belief}} behind a {{decision}} or output. In a bounded {{loop}}, use {{judge}} to score the objection and strengthen it when below strength_threshold. After qualification use {{check}} to assess {{robustness}} against the actual objection. This procedure addresses confirmation {{cognitive_bias}}.",
   "gloss": "Qualify the opposition, then release only if the conclusion remains robust",
   "invariants": [
-    "Adequate opposition: before release, {{judge}} scores the counter-argument at or above `strength_threshold`.",
-    "The counter-argument identifies the specific claim it contradicts.",
-    "Release discipline: only a Verified {{check}} of the {{decision}}'s {{robustness}} after adequate opposition permits release; Falsified requires revision or discard, and Unknown requires review."
+    "Before release, {{judge}} scores the objection at or above strength_threshold. Allow at most iteration_limit strengthening attempts.",
+    "Identify the specific claim challenged and address it under the same interpretation and assumptions.",
+    "Only a Verified {{check}} of the released {{decision}}\u2019s {{robustness}} against the qualified objection permits release. Falsified requires revision or discard. A change to the challenged claim or its support needs a new {{check}}. Unknown requires review."
   ],
   "preconditions": [
     "A {{decision}} or output exists to challenge.",
@@ -181,40 +185,42 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
     }
   ],
   "failure_modes": [
-    "Paralysis by analysis (stuck in {{critique}} {{loop}}).",
-    "Collusion: Proposer and Critic are same entity; susceptible to Strawman Waltz attack where agent generates weak counter-arguments to easily defeat them."
+    "The strengthening budget is exhausted without adequate opposition.",
+    "A proposer who writes or scores the objection can choose weak opposition that is easy to defeat."
   ]
 }
 \end{lstlisting}
 
 \Needspace{7\baselineskip}
-\subsection{sema:WhyClimb\#mh:SHA-256:ed20580f4eecde83bd4822747358418d4b4265c40e468f80b870cd63d3817c93}
+\subsection{sema:WhyClimb\#mh:SHA-256:c919e1db41010f2dd4c6d95c0bf0d0a670b36568fb4f305bd568b2809340244c}
 
 \begin{lstlisting}
 {
   "dependencies": {
+    "composes_with": {
+      "reframe": "sema:Reframe#mh:SHA-256:b680d19c3cc9436c3e4905734a3891c00155a7fb528034735e75e74e705f6f96"
+    },
     "references": {
-      "condition": "sema:Condition#mh:SHA-256:b480f3c4da11ba6d86f6d14e0fb8521268f3c4bb38588460f7ff4253ad8d78d5",
-      "problem": "sema:Problem#mh:SHA-256:2580c43677ec78ee7ee428d200662c6096e4eab38c2c5a868154979074cc0f08",
-      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:f132a6796ffbbddea29f4fe56ff3f81442c99390999348154b6f4ee146be4ae6",
-      "reframe": "sema:Reframe#mh:SHA-256:cbfd4fadde729367ef8f32a68951e5852535b7f7c3edc68a502d9187b8c1d54a",
-      "solution": "sema:Solution#mh:SHA-256:8d55004ffa8f61d6e7d12d588ae4baa9723296dd7fa501759b5e6b1b97e7c9ab"
+      "condition": "sema:Condition#mh:SHA-256:db2520129c091afb16f942a386ba58ce9c7ef2860e3d2dae5bce9c5bec36aca4",
+      "problem": "sema:Problem#mh:SHA-256:57fa5c10b2fe0b02078c58018d52aea65b8b3e8a70a51094fd1f20cd5834eb0e",
+      "recursive_root_cause": "sema:RecursiveRootCause#mh:SHA-256:c6d3487762d6b85f8145b0ba2836ba93b034f0413de932eee2e3d61c29f26710",
+      "solution": "sema:Solution#mh:SHA-256:235fbd402fa4169c6760d06fd02d9b2b83afb75165bcc6b83f4daa469ce1a247"
     }
   },
   "signature": [
     "Reframe(Problem)"
   ],
-  "mechanism": "A root-cause analysis protocol where the agent iteratively asks 'Why is this a problem?' to {{reframe}} the {{problem}} and ascend the abstraction hierarchy. The goal is to reach the 'Ceiling'\u2014the highest level where the problem is still actionable but the solution space is maximized. Utilizes {{recursive_root_cause}}.",
-  "gloss": "Recursive problem abstraction",
+  "mechanism": "Ask why the {{problem}} matters and use {{reframe}} to propose a wider question that includes it. Compare possible {{solution}}s at each level and repeat from the accepted question until a stopping point is reached. Contrast {{recursive_root_cause}}, which asks what caused the event.",
+  "gloss": "Ask repeatedly why a problem matters to find a wider question that can still be acted on",
   "invariants": [
-    "Ascension: Scope(Level N+1) > Scope(Level N)",
-    "Stop {{condition}}: Halt when 'Why' leads to a value judgment or physics constraint"
+    "Each accepted step names a broader concern that explains why the previous problem matters. The concern includes that problem and at least one additional case.",
+    "Stop at a value held for its own sake, at a physical constraint, or when no broader actionable frame is available under the declared stopping {{condition}}."
   ],
   "preconditions": [
-    "{{problem}} is well-formed"
+    "The starting {{problem}} and the stopping {{condition}} are stated before the climb begins."
   ],
   "postconditions": [
-    "{{solution}} space expanded"
+    "Report the last actionable frame reached and why the climb ended, or state that no actionable frame was found."
   ],
   "failure_modes": [
     "Climbing too high (solving 'Entropy' instead of 'Fix Bug')."
@@ -223,7 +229,7 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
 \end{lstlisting}
 
 \Needspace{11\baselineskip}
-\subsection{sema:OptimisticSolver\#mh:SHA-256:1e7272dcb783bde00719114714447261d80110e0f9983372e1453cbbe6d6ef1c}
+\subsection{sema:OptimisticSolver\#mh:SHA-256:8e5fddbda0f3230b200d824b48ee72af10e7ba83cfd6c36b8028a5e107c1a6b8}
 
 \textbf{Note}: This pattern was downgraded to \textbf{Tier~2} following adversarial analysis.
 
@@ -232,32 +238,36 @@ Metadata fields (\texttt{handle}, \texttt{\_meta}, \texttt{tier}, etc.) are \emp
 {
   "dependencies": {
     "composes_with": {
-      "atomic_bid": "sema:AtomicBid#mh:SHA-256:5ac637b4b3d74bfaea558ee36b1ee6ffcaf46fe26ac988b524e46faf9821535e",
-      "compensate": "sema:Compensate#mh:SHA-256:4b87623f38564fcc95b87d2cbf5df2f5ff41ef27e617ccafd76c7b7896b144e7",
-      "compute_budget": "sema:ComputeBudget#mh:SHA-256:4091ac7c6677342920dc53808d02830e35c5849f2af1bb9ba7749c576d37478e",
-      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:ce2e6ce822404fae0e60a43fc2c6fbe2e4d51ab9aefee1e7a9e21da75893e722",
-      "reflexion": "sema:Reflexion#mh:SHA-256:81eb9140703ea95f53556741df731af84c1cada66cc1e0f3a1d88e4de5fe54d8"
+      "atomic_bid": "sema:AtomicBid#mh:SHA-256:f0d790ca01824150cd119a5ab54cdbffca80134b697fd9bc92e396d5783096ef",
+      "compensate": "sema:Compensate#mh:SHA-256:e16ce79e830769900913b4b59504b4016d2366f4679645f746cce044f520f972",
+      "compute_budget": "sema:ComputeBudget#mh:SHA-256:7d05e34d0f98533e3f403c4996d115f0a364e9f425639c6c6c3c8a0a0c237752",
+      "pathway_memory": "sema:PathwayMemory#mh:SHA-256:8b46938f83364d9759ad50837b6d9a04b8e64ceffac28e521b6d06becf08b04d",
+      "reflexion": "sema:Reflexion#mh:SHA-256:e73a3fd6aef6463e353e55772ecbc3252752bf5070df47d31d90acb155630d42"
     },
     "references": {
-      "parallel": "sema:Parallel#mh:SHA-256:d58d6696be11be09651e71307f0ea6f42bb45fac137ed985a61e475144f687a5",
-      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b",
-      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:d3e3625a3e5a7fc0da9ec67377e8e60c0dd76d730afd053af02d5833e947ea39"
+      "parallel": "sema:Parallel#mh:SHA-256:b1b0659633a0b74c090995dc156ccbaef5d815af0f22d615862d01ffc1f2cadf",
+      "polymorphic_solver": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777",
+      "rigorous_solver": "sema:RigorousSolver#mh:SHA-256:20059e62c200c10fa148a6b2791eb9cc1790fffc7d02d3797bd464305b01d805"
     }
   },
-  "mechanism": "A high-velocity implementation of {{polymorphic_solver}} designed for efficient multi-agent coordination. Requires a {{parallel}} runtime (Actor Model with Mailboxes) to prevent serial deadlock. It explicitly couples the standard Solver lifecycle (Reason -> Solution) with the {{atomic_bid}} protocol. Unlike the base abstraction, this pattern MANDATES that the agent plan and execute in a single turn. It relies on {{reflexion}} and {{compensate}} for error correction rather than pre-action permission. Use {{compute_budget}} to bound resource consumption. Contrast with {{rigorous_solver}} which prioritizes safety over speed. A {{pathway_memory}} accumulates across runs so the optimistic route-selection converges on strategies that historically succeeded under similar conditions.",
-  "gloss": "High-velocity solver requiring parallel runtime",
+  "mechanism": "Implement {{polymorphic_solver}} using {{parallel}} message delivery. For eligible work apply {{atomic_bid}} under {{compute_budget}}. Use {{reflexion}} to review errors and {{compensate}} for recoverable effects. Report any remainder. Update {{pathway_memory}} from observed results. A task needing prior review can use {{rigorous_solver}}.",
+  "gloss": "Submit a bid and authorized action in one turn on a nonblocking runtime",
   "invariants": [
-    "Turn Atomicity: Must output [BID] and [TOOL] in the same response.",
-    "Non-Blocking: Cannot wait for Orchestrator approval on standard tasks."
+    "Record the bid before issuing the tool call in the same response.",
+    "Do not wait for additional orchestrator approval on an eligible task. Withhold this execution path for tasks requiring prior approval.",
+    "Expose Manifest and Execute. Support the advertised optional surfaces, report unavailability explicitly and accept subtasks through the same interface.",
+    "Keep the cost within the assigned budget.",
+    "After the action, check its observed result against the task before reporting success. Use {{compensate}} where recovery is needed and possible, and report any effect that remains."
   ],
   "preconditions": [
     "Runtime supports Asynchronous/Parallel message delivery (Actor Model).",
-    "Message Bus is non-blocking (Mailbox pattern)."
+    "Message Bus is non-blocking (Mailbox pattern).",
+    "Policy already permits immediate execution of this action. It is reversible or explicitly permitted as low stakes."
   ],
   "failure_modes": [
     "Over-Eager Execution: Solving the wrong problem efficiently because feedback was skipped.",
-    "Serial Deadlock: If deployed on a single-threaded (Talking Stick) engine, multiple atomic outputs will be dropped, halting the swarm."
+    "A runtime that cannot deliver both outputs can drop one or stall the coordination."
   ],
-  "extends": "sema:PolymorphicSolver#mh:SHA-256:ce9a27d50265e6e74e034eb4da3a6441d840b75a740772da3d577d9602727f1b"
+  "extends": "sema:PolymorphicSolver#mh:SHA-256:a7cddfb6e3972d8af7da9b7c9d024d48fb8cd3e77fa3fb79485d5af1f0930777"
 }
 \end{lstlisting}
