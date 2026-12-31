@@ -70,30 +70,30 @@
 
 \begin{abstract}
 Two agents can use the same word while following different procedures.
-Sema lets them refer to an agreed definition by content, resolve it and check
-its identity independently. A checksummed file can also preserve wording.
-Sema adds readable references inside ordinary messages, field-level
-comparison and dependencies pinned to specific definitions.
+Sema lets an agent give a way of reasoning a name and a definition that
+others can check. The agent can call up that procedure again, pass it on
+in an ordinary sentence, or coin a new word when the old one no longer fits.
+For example, \emph{Lucence} asks an editor to make an argument clearer for
+a particular reader and show where each essential distinction survives
+the rewrite.
 
-The Bootstrap vocabulary contains \semaPatternCount~Pattern Cards.
-They describe procedures, data structures and models of behavior. A separate
-library links them to 816 executable Claims. A new check can be linked
-without changing the word's identity. A change to the definition can also
-change the identities of words that depend on it. A full reference match
-establishes agreement on a canonical definition. Each check establishes
-only its stated condition on the supplied observations.
+A Sema word pairs a readable name with the hash of its definition.
+Agents can retrieve the definition, compare individual fields, and verify
+that they have the same version even if they interpret it differently.
+A procedure can include other procedures as steps, each identified by
+its own hash. Adopting a revised step changes the identity of the whole
+procedure. Linking a new test leaves that identity intact.
 
-The primary checks fully cover 224 of 4,657 reviewed clauses. For
-475 words they cover none in full. Adding example situations raised
-top-five retrieval from 24 to 47 on 60 queries written from card text.
-The intended word appeared in the first three results for 45 of those
-queries, but for only 8 of 60 searches in a separate decision trial.
-In small trials of words and references Sema used more tokens and
-showed no clear decision advantage over direct answers, a second
-reading or a versioned file. On 24 synthetic policy cases, three sessions
-of one model matched a model-written key throughout, with or without a
-calculated answer. Substituting that answer for the entire policy would
-have caused four errors.
+We built a vocabulary of \semaPatternCount~Pattern Cards describing
+procedures, data structures, and models of behavior. A separate library
+links the cards to 816 executable Claims, each testing a specific
+condition on supplied observations. The primary checks fully cover 224
+of 4,657 reviewed clauses. Across 60 queries derived from the cards,
+the target word appeared in the first five results 24 times without
+usage examples and 47 times with them. In small trials, Sema used more
+tokens and showed no clear decision advantage over direct answers,
+a second reading, or a versioned file. Whether a shared vocabulary helps
+agents build on one another's reasoning over time remains open.
 \end{abstract}
 
 \keywords{Hash-Based Verifiable Words, Content-Addressed Semantics, Multi-Agent Systems, Verifiable References, Semantic Coordination, Merkle Commitments, Agent Vocabularies, Pattern Cards}
