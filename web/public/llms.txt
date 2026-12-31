@@ -78,5 +78,6 @@ identities. The deployed catalog may differ from a local checkout.
 - PyPI: https://pypi.org/project/semahash/
 - Changelog: https://github.com/emergent-wisdom/sema/blob/main/CHANGELOG.md
 - Authors: Henrik Westerberg (emergent-wisdom)
-- License: MIT for Sema's code, language, Bootstrap vocabulary and documentation.
+- The Sema 0.12.0 software and all 643 Bootstrap words use the [MIT License](https://github.com/emergent-wisdom/sema/blob/v0.12.0/LICENSE).
+- The paper remains under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Companion site: https://emergentwisdom.org

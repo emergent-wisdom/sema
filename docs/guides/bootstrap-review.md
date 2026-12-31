@@ -207,8 +207,8 @@ definition before offering its ID and honors the references in a group
 comparison. That comparison still uses a short catalog prefix. Check
 the full IDs and required rules separately.
 
-After installing the new Python package, the bundled read-only snapshot
-already contains the new words. For a named read-only library, run
+The read-only snapshot bundled with semahash 0.12.0 already contains
+all 643 words. For a named read-only library, run
 `sema update bootstrap` when the release is available through its source.
 For a **writable** workspace, keep a separate copy for historical replay,
 then run these commands against the active database.

@@ -1,6 +1,6 @@
 {
   "name": "sema",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "Content-addressed vocabulary protocol \u2014 shared meaning for AI agents",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",
@@ -9,7 +9,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "semahash[mcp]==0.11.0",
+        "semahash[mcp]==0.12.0",
         "sema",
         "mcp"
       ]

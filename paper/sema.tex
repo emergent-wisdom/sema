@@ -62,7 +62,7 @@
 \title{Sema: When the Hash Is the Word}
 \renewcommand{\shorttitle}{Sema: When the Hash Is the Word}
 \author{Henrik Westerberg\\Emergent Wisdom\\\texttt{henrik.westerberg@emergentwisdom.org}}
-\ewreviseddates{April 7, 2026}{December 25, 2026}
+\ewreviseddates{April 7, 2026}{December 31, 2026}
 
 \begin{document}
 
@@ -531,7 +531,7 @@ Typed interfaces decouple verbs from specific noun instances. (A \emph{verb} her
 
 The integrity of these compositions is enforced by the Explicit Wiring Rule, which welds the abstract type to the concrete logic. The validator mandates that every element in a pattern's \texttt{signature} (the claim, e.g., \texttt{Check(Safety)}) must be explicitly imported in the \texttt{dependencies} and invoked in the pattern's text fields (mechanism, invariants, preconditions, postconditions, or failure modes) via a template key. An accepted Pattern Card therefore cannot declare a signature without the required links in its hashed specification; this validates the card's wiring, not the behavior of an eventual implementation.
 
-The Pattern Card tooling resolves these high-level intents into concrete pattern handles. When an agent submits a polymorphic intent such as \texttt{Deep(Discover)}, the registry resolver looks for that exact declared signature (e.g., on \sema{DeepResearch}{86a8}) and returns the selected card with its dependency subgraph to the requested depth. The current \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/src/sema/core/registry.py\#L1101}{resolver} selects the first matching entry in registry iteration order; no match produces a not-found result. Different registries can therefore select different implementations of the same intent. Coordination verifies the resulting concrete full identifiers or context root (Section~\ref{sec:fail_closed}), rather than treating the signature alone as a shared definition. This resolution step decouples intent from a specific pattern definition, allowing the system to retarget the underlying procedure, such as swapping a heuristic check for a rigorous crypto-audit, without altering the agent's cognitive script. Executing the resolved procedure still requires an agent or implementation binding.
+The Pattern Card tooling resolves these high-level intents into concrete pattern handles. When an agent submits a polymorphic intent such as \texttt{Deep(Discover)}, the registry resolver looks for that exact declared signature (e.g., on \sema{DeepResearch}{86a8}) and returns the selected card with its dependency subgraph to the requested depth. The current \href{https://github.com/emergent-wisdom/sema/blob/v0.12.0/src/sema/core/registry.py\#L1351}{resolver} selects the first matching entry in registry iteration order; no match produces a not-found result. Different registries can therefore select different implementations of the same intent. Coordination verifies the resulting concrete full identifiers or context root (Section~\ref{sec:fail_closed}), rather than treating the signature alone as a shared definition. This resolution step decouples intent from a specific pattern definition, allowing the system to retarget the underlying procedure, such as swapping a heuristic check for a rigorous crypto-audit, without altering the agent's cognitive script. Executing the resolved procedure still requires an agent or implementation binding.
 
 \begin{table}[h]
 \centering
@@ -594,7 +594,7 @@ not exhaust every possible deployment context.
 
 The vocabulary is not a flat list; it is structured into four fundamental layers mimicking a civilization stack. At the base lies \textbf{Physics}, substrate primitives that obtain independently of any author (e.g., \sema{Entropy}{95a2}, \sema{Gradient}{f287}, \sema{Equilibrium}{c669}, \sema{Conservation}{165c}, \sema{Distance}{dea6}, \sema{PhaseTransition}{f239}, \sema{Attractor}{6943}, \sema{MutualInformation}{4e92}, and \sema{Measurement}{943b}). Above this rests \textbf{Mind}, mechanisms that structurally require cognition (e.g., \sema{BayesUpdate}{24b4}), where judgment must be exercised and a single isolated agent can execute the mechanism. Emerging from these is \textbf{Society}, mechanisms that structurally require $\geq 2$ independent parties with potentially divergent state (e.g., \sema{Consensus}{05a6}). Enclosing all three is \textbf{Infrastructure} (Figure~\ref{fig:stack}): authored structures and operations that do not require cognition to execute---data types, composite topologies, and mechanical operations (e.g., \sema{Lock}{f0aa} and \sema{Mutex}{4bb7}).
 
-The placement of each pattern is governed by the \emph{mechanism-sufficiency test}: what does the pattern's mechanism structurally require to execute? A pattern whose mechanism requires nothing more than substrate goes to Physics; one that requires authored structure but no cognition goes to Infrastructure; one that requires cognition but can be executed by a single isolated agent goes to Mind; one that structurally requires another party with separate state goes to Society. Placement follows the mechanism's execution requirements rather than its typical application domain or subject matter. This test is the governing principle recorded in \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/docs/core/philosophy.md}{\texttt{docs/core/philosophy.md~\S3.1}}.
+The placement of each pattern is governed by the \emph{mechanism-sufficiency test}: what does the pattern's mechanism structurally require to execute? A pattern whose mechanism requires nothing more than substrate goes to Physics; one that requires authored structure but no cognition goes to Infrastructure; one that requires cognition but can be executed by a single isolated agent goes to Mind; one that structurally requires another party with separate state goes to Society. Placement follows the mechanism's execution requirements rather than its typical application domain or subject matter. This test is the governing principle recorded in \href{https://github.com/emergent-wisdom/sema/blob/v0.12.0/docs/core/philosophy.md}{\texttt{docs/core/philosophy.md~\S3.1}}.
 
 The four-layer ordering is a design discipline for this bootstrap library; other semantic vocabularies may use different decompositions. Its motivation is operational rather than ontological: lower layers should not depend on higher layers because doing so makes mechanical guarantees depend on social or cognitive assumptions. Resource and execution guarantees should not depend on reasoning strategies or social protocols, while social protocols may safely depend on lower-level execution and reasoning primitives. The ``Semantic Inversion Attack'' analyzed in §\ref{sec:hardening} illustrates the dependency error this discipline rejects.
 
@@ -1544,7 +1544,7 @@ These attacks shaped the bootstrap library's four-layer organization of contract
 \subsection{The Babel Test as a Handshake Demonstration}
 \label{sec:verification}
 
-To exercise handshake-mediated coordination in a live setting, we conducted an agent-in-the-loop demonstration with \textbf{Gemini 3.0 Flash Preview}. An autonomous agent equipped with the \texttt{sema\_handshake} tool was presented with two scenarios: a valid four-character pattern stub and a value that did not match the stored definition. The available harness instructs the agent to call the tool and follow its verdict, uses automatic function calling, and classifies the final response heuristically.\footnote{Available \href{https://github.com/emergent-wisdom/sema/blob/v0.11.0/experiments/demos/agent_handshake.py}{demonstration harness}: \path{experiments/demos/agent_handshake.py}. It depends on an adapter that is not in the repository, so it does not run from a checkout. The excerpt below is quoted as first reported. The complete tool-event record is not in the repository. The \texttt{Abduction} card with the quoted identifier is in the historical vocabulary snapshot cited in Section~\ref{sec:vigilantflow}.}
+To exercise handshake-mediated coordination in a live setting, we conducted an agent-in-the-loop demonstration with \textbf{Gemini 3.0 Flash Preview}. An autonomous agent equipped with the \texttt{sema\_handshake} tool was presented with two scenarios: a valid four-character pattern stub and a value that did not match the stored definition. The available harness instructs the agent to call the tool and follow its verdict, uses automatic function calling, and classifies the final response heuristically.\footnote{Available \href{https://github.com/emergent-wisdom/sema/blob/v0.12.0/experiments/demos/agent_handshake.py}{demonstration harness}: \path{experiments/demos/agent_handshake.py}. It depends on an adapter that is not in the repository, so it does not run from a checkout. The excerpt below is quoted as first reported. The complete tool-event record is not in the repository. The \texttt{Abduction} card with the quoted identifier is in the historical vocabulary snapshot cited in Section~\ref{sec:vigilantflow}.}
 
 In the valid case, the agent reported that the cooperative prefix comparison returned \texttt{PROCEED} and accepted the proposed reference. In the counterfeit case it reported \texttt{HALT} and rejected coordination. The following excerpt records the two responses; the harness labels each reply by its scenario, so ``attacker'' marks the agent's answer to the counterfeit:
 
@@ -1825,7 +1825,9 @@ Sema holds no authority over what information may be addressed or how vocabulari
 The project repository is \url{https://github.com/emergent-wisdom/sema}.
 The version series is archived at
 \href{https://doi.org/10.5281/zenodo.19462702}{doi:10.5281/zenodo.19462702}.
-This paper describes the beta edition that follows release 0.11.0. Its identities use canonicalization v3. Run \texttt{./sema root} to compare the Bootstrap roots.
+This paper describes Sema 0.12.0, a beta release using canonicalization v3.
+The paper is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The software and Bootstrap vocabulary use the \href{https://github.com/emergent-wisdom/sema/blob/v0.12.0/LICENSE}{MIT License}. Run \texttt{./sema root} to compare the Bootstrap roots.
 Each has 643 leaves. Their schemes are \texttt{sema-semantic-set-v1}
 and \texttt{sema-catalog-v1}, respectively. Check the Claims 0.2.0 files
 against \path{libraries/claims/manifest.json}. These digests identify
@@ -1842,7 +1844,7 @@ Semantic set & \texttt{d82b22077e275266e654a504132ac591836a22b11da9a187ce1c5bcac
 Catalog & \texttt{303011ee07f8720738081ac6567ad6fb1fbe6fc790bdffd1accbaefd3f59167a} \\
 Claims & \texttt{7e33bc132114180b13f910d4c34f174079f82470db6bd51f9d2e1421ca5d252c} \\
 Mapping & \texttt{1c2f4c0a06c0d87aa9982557d22bb59f4e983f76b938f0b7d5830a5f997d72ab} \\
-Source & \texttt{91b1f7dda3260ddc15d45bca5fd8d3e29f21ab79af820022c143a26190ff26ed} \\
+Source & \texttt{69a6915c5dcbcab25100b3b21f9b44d1c92464fed15e957174d63542b47b2c3a} \\
 \end{tabular}
 \end{footnotesize}
 \end{center}

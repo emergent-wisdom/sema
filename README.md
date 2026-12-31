@@ -13,7 +13,8 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-blue)](https://registry.modelcontextprotocol.io/servers/io.github.emergent-wisdom/semahash)
 [![Paper](https://img.shields.io/badge/Paper-PDF-red)](https://github.com/emergent-wisdom/sema/blob/main/paper/sema.pdf)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19462702.svg)](https://doi.org/10.5281/zenodo.19462702)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Software and vocabulary: MIT](https://img.shields.io/badge/Software%20and%20vocabulary-MIT-green)](LICENSE)
+[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 
 Two agents agree on a word and carry on working. Later one of them holds
 a copy with a sentence missing. The name is unchanged, so neither notices.
@@ -42,6 +43,10 @@ The rule cannot tell whether those values are true. Check its
 on its answer.
 
 **Web:** [semahash.org](https://semahash.org) · **Discord:** [Join](https://discord.gg/hRhVqAuDYQ)
+
+**Upgrading to 0.12.0?** Of the 617 Bootstrap words in 0.11.0, 599 have new
+IDs. [Keep a copy of the old definitions](docs/guides/bootstrap-review.md#recover-a-decision-made-with-0110)
+before you update a workspace that uses them.
 
 ## Try two agents locally
 
@@ -80,7 +85,8 @@ a language whose compiler proves that a program keeps its stated contract.
 A's limit covers all payments together and B's covers each payment on its
 own. B would pay 20. The agents compare contracts through Sema first, and B
 pays nothing until it works under A's. The payments in this script come from
-Python copies of the programs. The compiler hasn't checked the originals yet.
+Python copies of the programs. The Rattle compiler checked each original
+against its own contract.
 The [example](examples/spending-cap/README.md) needs Python 3 as well as Rust.
 It also shows how to try this with your own two agents.
 
@@ -685,7 +691,7 @@ The long-term goal is cryptographically enforced safety constraints on agent-to-
 
 ## License
 
-**Sema and the full Bootstrap library are [MIT licensed](LICENSE).**
+**The software and all 643 Bootstrap words are [MIT licensed](LICENSE).**
 You can embed, modify and distribute them, including in commercial products.
 Keep the copyright and permission notice with copies or substantial portions.
 
@@ -695,6 +701,11 @@ in this edition. It also covers Sema’s own descriptions in the optional
 Agent Skills library. Upstream projects retain their own licenses.
 See [third-party notices](THIRD_PARTY_NOTICES.md) and
 [earlier contributions](CONTRIBUTING.md#earlier-contributions).
+
+The paper, including its text and figures, remains under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The
+[vocabulary in 0.11.0](https://github.com/emergent-wisdom/sema/blob/v0.11.0/LICENSE-CONTENT)
+also remains available under its original terms.
 
 For academic citation, see [`CITATION.cff`](CITATION.cff). GitHub renders this
 as a "Cite this repository" button on the project page that generates APA and

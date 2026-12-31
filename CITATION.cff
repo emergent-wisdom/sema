@@ -16,6 +16,7 @@ authors:
   - family-names: Westerberg
     given-names: Henrik
 type: software
+version: "0.12.0"
 url: "https://semahash.org"
 repository-code: "https://github.com/emergent-wisdom/sema"
 license: MIT
@@ -28,6 +29,7 @@ keywords:
   - mcp
 preferred-citation:
   type: article
+  license: CC-BY-4.0
   title: "Sema: When the Hash Is the Word"
   authors:
     - family-names: Westerberg

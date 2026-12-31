@@ -72,9 +72,9 @@ must still decide whether the first question suggested an answer.
 
 ## What the proof covers
 
-> The sources in this revision are newer than the recorded compiler run.
-> Until a new run is recorded, read this section as what the contracts state.
-> The [offline check](#check-the-recorded-inputs-offline) stops at the difference.
+The [recorded run](verified.json) covers all 643 Bootstrap rules and
+184 Agent Skills rules. The [agent run](../../rattle/verified.json)
+also covers the additional 173 Claims predicates and the effect gate.
 
 Every predicate is total and its return value must equal its AnTT specification
 for every input of the declared types. Both were generated from the same
@@ -345,9 +345,8 @@ executable, theorem and verdict, compares the executable byte for byte
 with its verdict and runs it. Then it compares all outputs with the 216
 recorded digests.
 
-The optional `--negative` step negates all function bodies together while
-keeping the specifications fixed. This revision has 827. The recorded run
-covers an edition with 826, and its compiler rejected each by name on its own
-proof obligation. Replay requires one such diagnostic for every function. An
-unrelated build failure cannot satisfy this check.
+The optional `--negative` step negates all 827 function bodies together while
+keeping the specifications fixed. In the recorded run the compiler rejected
+each by name on its own proof obligation. Replay requires one such diagnostic
+for every function. An unrelated build failure cannot satisfy this check.
 Changes to a rule require fresh review and new compiler evidence.

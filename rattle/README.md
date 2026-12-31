@@ -141,9 +141,10 @@ sensor observed the physical world correctly.
 
 ## What the proof covers
 
-> The sources in this revision are newer than the recorded compiler run.
-> Until a new run is recorded, read this section as what the contracts state.
-> The two offline commands [below](#rebuild-and-verify) stop at the difference.
+The [recorded run](verified.json) checked the 1,000 predicates and the
+three functions that govern the effect gate. It rejected each of the
+1,000 negated predicates and all three deliberately broken gate functions.
+Two Linux builds produced the same 270 outputs byte for byte.
 
 * The [827 card rules](../verification/rattle/README.md) are total functions with
   AnTT postconditions. Both runtimes use the same definitions, rule hashes,

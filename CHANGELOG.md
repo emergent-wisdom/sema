@@ -8,15 +8,20 @@ This file records vocabulary-level changes between versions — additions, renam
 
 ---
 
-## [Unreleased]
+## [0.12.0] - 2026-12-31
+
+Before upgrading, [save the definitions behind existing agreements](docs/guides/bootstrap-review.md#recover-a-decision-made-with-0110).
+Of the 617 words in 0.11.0, 599 have new IDs. The other 18 keep theirs.
 
 ### Added
 
 The [Rattle peer](rattle/README.md) can exchange Claims and signed readings
 with Rust on x86-64 Linux with AVX2. Both agents include the same 643 words,
 184 workflow descriptions, clause reviews and 816 experimental Claims.
-Its sources state contracts for 173 additional Claims functions and the
-effect gate.
+The Rattle compiler checked 1,000 predicates, including the 173 additional
+Claims functions, and the three functions that govern the effect gate.
+Two builds produced 270 matching outputs. Rust and Rattle agreed on all
+26,363 replays of the 877 links between words and Claims.
 
 The separate [Claims library](libraries/claims/) has 816 typed questions and
 877 reviewed links to 643 Bootstrap words. A word can have multiple claims
@@ -78,13 +83,12 @@ Claims are optional over MCP. Rust and Rattle offer `sema_claims` and
 
 The [MIT License](LICENSE) now covers Sema's language, Bootstrap library,
 code, Rattle rules and first-party documentation. Bootstrap releases
-include the MIT license alongside the archive. Earlier releases retain
-their terms. See [earlier contributions](CONTRIBUTING.md#earlier-contributions).
+include the MIT license alongside the archive. The [paper](paper/LICENSE)
+remains under CC BY 4.0. Earlier releases retain their terms. See
+[earlier contributions](CONTRIBUTING.md#earlier-contributions).
 
 After a [manual review](docs/guides/bootstrap-review.md) of the whole
-vocabulary, **599 of the 617 words published in 0.11.0 have new IDs.** Some
-of them changed only through a word that they use. Keep prior definitions
-with durable agreements.
+vocabulary, some words changed ID solely because a word they use changed.
 Check the exact references and renegotiate affected contexts. A strict
 catalog comparison with the old edition halts. The [profile history](verification/rattle/profile-revisions.jsonl)
 records revisions to each primary rule. The [Claims review](docs/guides/claims-review.md)

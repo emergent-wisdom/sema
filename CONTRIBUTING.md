@@ -220,16 +220,15 @@ workflow, so neither needs a login of yours.
 
 ## Licensing
 
-By contributing to Sema, you license your contribution under the
-[MIT License](LICENSE) and retain your copyright. This includes code,
-definitions, examples, verification rules, documentation, paper text and
-website copy. Identify third-party material, its source and its terms when
-submitting it. Preserve all applicable notices.
+You retain copyright in your contributions. Contributions to the code,
+definitions, examples, verification rules, documentation and website copy
+use the [MIT License](LICENSE). Contributions to the paper’s text and
+figures use [CC BY 4.0](paper/LICENSE). Identify third-party material,
+its source and its terms when submitting it. Preserve all applicable notices.
 
 ### Earlier contributions
 
-The MIT grant for this edition includes Sema’s own paper and website text
-in this repository. Earlier releases retain their original terms. Existing
+Earlier releases retain their original terms. Existing
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) grants continue
 to apply to copies received under those terms.
 
