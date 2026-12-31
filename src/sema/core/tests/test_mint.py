@@ -4,7 +4,7 @@ import os
 import shutil
 import sqlite3
 import tempfile
-from contextlib import closing
+from contextlib import closing, nullcontext
 
 import numpy as np
 import pytest
@@ -80,15 +80,22 @@ class TestMintPattern:
         assert result.success is False
         assert any("CamelCase" in e for e in result.errors)
 
-    def test_a_failed_write_does_not_lock_the_database(self, temp_store):
+    @pytest.mark.parametrize("batch", [False, True])
+    def test_a_failed_write_does_not_lock_the_database(self, temp_store, batch):
         """The MCP server keeps running after a refusal. Its next word must get in."""
         card = {"pattern": {"sema_id": f"sema:Same#mh:SHA-256:{'a' * 64}"}}
         temp_store.create_node(NodeType.PATTERN, "Same", metadata=card)
         with pytest.raises(sqlite3.IntegrityError) as refused:
-            temp_store.create_node(NodeType.PATTERN, "Same again", metadata=card)
+            with temp_store.transaction() if batch else nullcontext():
+                if batch:
+                    temp_store.create_node(NodeType.PATTERN, "Uncommitted")
+                temp_store.create_node(NodeType.PATTERN, "Same again", metadata=card)
         assert refused.tb  # the traceback still holds the failed write
         with closing(sqlite3.connect(temp_store.db_path, timeout=0)) as db:
             db.execute("BEGIN IMMEDIATE")
+            assert db.execute("SELECT text FROM nodes").fetchall() == [("Same",)]
+            db.execute("UPDATE nodes SET text = 'Next' WHERE text = 'Same'")
+            db.commit()
 
     @pytest.mark.parametrize("older_database", [False, True])
     def test_an_empty_dependencies_field_stays_in_the_definition(self, temp_store, older_database):

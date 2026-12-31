@@ -206,9 +206,10 @@ class GraphStore:
         if self._transaction is not None:
             yield self._transaction
             return
-        with closing(self._connect()) as conn:
+        # Roll back before closing. A traceback can keep a failed cursor alive
+        # and delay SQLite's implicit rollback until after the next write.
+        with closing(self._connect()) as conn, conn:
             yield conn
-            conn.commit()
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -219,7 +220,7 @@ class GraphStore:
         block if a write depends on it. After an exception the graph still holds the
         lost writes. Open the store again then.
         """
-        with closing(self._connect()) as conn:
+        with closing(self._connect()) as conn, conn:
             # Without this SQLite keeps readers out as soon as its cache is full.
             conn.execute("PRAGMA cache_spill = OFF")
             conn.execute("BEGIN IMMEDIATE")
@@ -227,7 +228,6 @@ class GraphStore:
             try:
                 self._read()
                 yield conn
-                conn.commit()
             finally:
                 self._transaction = None
 
